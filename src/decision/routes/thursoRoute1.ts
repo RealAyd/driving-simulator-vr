@@ -61,7 +61,7 @@ export const THURSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'Leaving the test centre: the end of Pennyland Drive, left on to Castlegreen Road',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(62.9,-166.8),
+      instructAt:p(82.8,-188.4),
       starts:[{actor:'pennyland-left-car',at:p(62.9,-166.8),delay:0}],
       endAt:p(163.6,-239.3),
       quietUntil:p(163.8,-227.3),
@@ -357,14 +357,14 @@ export const THURSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'castlegreen-into',
       turn:'right',
       title:'Right turn across oncoming traffic',
-      where:'Princes Street, right into Castlegreen Road',
+      where:'Ormlie Road, right into Castlegreen Road',
       instruction:'Take the next road on the right, please.',
       instructAt:p(577.3,124.7),
       starts:[{actor:'castlegreen-into-car',at:p(577.3,124.7),delay:0}],
       endAt:p(472.5,177.2),
       quiet:[{x:495,z:198,radius:14},{x:462,z:214,radius:22},{x:577,z:125,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(515.6,186.4)},frame:{yaw:0,pitch:20},state:'On Princes Street.'},
+        approach:{pause:{kind:'moving',at:p(515.6,186.4)},frame:{yaw:0,pitch:20},state:'On Ormlie Road.'},
         centre:{pause:{kind:'stop',at:p(494.8,198.3)},when:{actor:'castlegreen-into-car',at:p(461.6,214.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Castlegreen Road.'},
         clear:{pause:{kind:'stop',at:p(494.8,198.3)},when:{actor:'castlegreen-into-car',at:p(511.4,185.0)},frame:{yaw:40,pitch:32},
@@ -391,13 +391,13 @@ export const THURSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The blue car was coming along Princes Street towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The blue car was coming along Ormlie Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the blue car coming along Princes Street towards you has priority over you turning right.'
+          explain:'Wait: the blue car coming along Ormlie Road towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

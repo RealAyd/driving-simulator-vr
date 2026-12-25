@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'kingsland-square-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-290.6,-90.4)},when:{actor:'kingsland-square-right-car',at:p(-308.8,-150.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'kingsland-square-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-301.8,-109.3)},when:{actor:'kingsland-square-right-car',at:p(-308.8,-150.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Kingsland Square.'}},
   'edinburgh-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(294.6,208.9)},when:{actor:'edinburgh-right-car',at:p(319.3,231.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of March Street, at the edge of Edinburgh Road.'}},
   'innerleithen-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(598.6,631.8)},when:{actor:'innerleithen-roundabout-car',at:p(580.5,649.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(355.4,605.9)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(313.5,621.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On High Street, the crossing just ahead.'}},
-  'young-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-51.2,598.7)},when:{actor:'young-right-car',at:p(-112.0,598.5)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'On Eastgate, the High Street crossing just ahead.'}},
+  'young-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-73.2,598.9)},when:{actor:'young-right-car',at:p(-112.0,598.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Young Street.'}}
 };
 
@@ -68,12 +68,12 @@ export const PEEBLES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'kingsland-square-right-car',at:p(-266.6,-48.2),delay:0}],
       endAt:p(-280.9,-135.0),
       quietUntil:p(-250.3,-18.3),
-      quiet:[{x:-291,z:-90,radius:14},{x:-309,z:-150,radius:22},{x:-267,z:-48,radius:16},{x:-248,z:-153,radius:30},{x:-204,z:-82,radius:30},{x:-259,z:-42,radius:30}],
+      quiet:[{x:-302,z:-109,radius:14},{x:-309,z:-150,radius:22},{x:-267,z:-48,radius:16},{x:-248,z:-153,radius:30},{x:-204,z:-82,radius:30},{x:-259,z:-42,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-278.8,-69.4)},frame:{yaw:0,pitch:20},state:'On Rosetta Road.'},
-        centre:{pause:{kind:'stop',at:p(-290.6,-90.4)},when:{actor:'kingsland-square-right-car',at:p(-308.8,-150.0)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-301.8,-109.3)},when:{actor:'kingsland-square-right-car',at:p(-308.8,-150.0)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Kingsland Square.'},
-        clear:{pause:{kind:'stop',at:p(-290.6,-90.4)},when:{actor:'kingsland-square-right-car',at:p(-277.3,-73.8)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-301.8,-109.3)},when:{actor:'kingsland-square-right-car',at:p(-277.3,-73.8)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -127,7 +127,7 @@ export const PEEBLES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Rosetta Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-244.8,-3.3),
+      instructAt:p(-255.2,-30.4),
       starts:[{actor:'cyclist',at:p(-244.8,-3.3),delay:0}],
       endAt:p(-227.8,39.4),
       selfCancel:false,
@@ -429,12 +429,12 @@ export const PEEBLES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(12.9,593.5),
       starts:[{actor:'young-right-car',at:p(12.9,593.5),delay:0}],
       endAt:p(-83.6,569.7),
-      quiet:[{x:-51,z:599,radius:14},{x:-112,z:599,radius:22},{x:13,z:594,radius:16}],
+      quiet:[{x:-73,z:599,radius:14},{x:-112,z:599,radius:22},{x:13,z:594,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-27.3,597.2)},frame:{yaw:0,pitch:20},state:'On Old Town.'},
-        centre:{pause:{kind:'stop',at:p(-51.2,598.7)},when:{actor:'young-right-car',at:p(-112.0,598.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-73.2,598.9)},when:{actor:'young-right-car',at:p(-112.0,598.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Young Street.'},
-        clear:{pause:{kind:'stop',at:p(-51.2,598.7)},when:{actor:'young-right-car',at:p(-30.5,593.9)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-73.2,598.9)},when:{actor:'young-right-car',at:p(-30.5,593.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

@@ -29,15 +29,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
   'south-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(62.6,-10.9)},when:{actor:'south-right-car',at:p(49.5,23.2)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Driving Test Centre, at the edge of South Road.'}},
+    state:'At the end of the test centre\'s road, at the edge of South Road.'}},
   'kinmundy-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1066.2,-1607.5)},when:{actor:'kinmundy-roundabout-car',at:p(-1044.1,-1593.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'meethill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-294.2,-1749.2)},when:{actor:'meethill-roundabout-car',at:p(-271.7,-1736.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'south-right-2':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(269.5,-1101.8)},when:{actor:'south-right-2-car',at:p(259.4,-1069.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Skerry Drive, at the edge of South Road.'}},
-  'driving-test-centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(88.0,-25.1)},when:{actor:'driving-test-centre-right-car',at:p(50.7,20.2)},frame:{yaw:-10,pitch:40,shift:-4},
-    state:'Waiting to turn right into Driving Test Centre.'}}
+  'driving-test-centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(74.1,-10.0)},when:{actor:'driving-test-centre-right-car',at:p(50.7,20.2)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting to turn right into the test centre.'}}
 };
 
 export const PETERHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -62,7 +62,7 @@ export const PETERHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'south-right',
       turn:'right',
       title:'Emerging, right turn',
-      where:'Leaving the test centre: the end of Driving Test Centre, right on to South Road',
+      where:'Leaving the test centre: the end of its road, right on to South Road',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(-1.4,-42.2),
       starts:[{actor:'south-right-car',at:p(-1.4,-42.2),delay:0}],
@@ -70,7 +70,7 @@ export const PETERHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(6.3,62.9),
       quiet:[{x:63,z:-11,radius:18},{x:49,z:23,radius:14},{x:31,z:67,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(48.9,-22.5)},frame:{yaw:0,pitch:22},state:'On Driving Test Centre, South Road ahead.'},
+        approach:{pause:{kind:'moving',at:p(48.9,-22.5)},frame:{yaw:0,pitch:22},state:'On the test centre\'s road, South Road ahead.'},
         line:{pause:{kind:'stop',at:p(62.6,-10.9)},when:{actor:'south-right-car',at:p(49.5,23.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(62.6,-10.9)},when:{actor:'south-right-car',at:p(80.5,-21.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
@@ -255,7 +255,7 @@ export const PETERHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Meethill Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-218.8,-1571.1),
+      instructAt:p(-228.7,-1603.6),
       starts:[{actor:'cyclist',at:p(-218.8,-1571.1),delay:0}],
       endAt:p(-209.3,-1526.1),
       selfCancel:false,
@@ -475,17 +475,17 @@ export const PETERHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'driving-test-centre-right',
       turn:'right',
       title:'Right turn across oncoming traffic',
-      where:'South Road, right into Driving Test Centre',
+      where:'South Road, right into the test centre',
       instruction:'Take the next road on the right, please.',
       instructAt:p(137.1,-69.4),
       starts:[{actor:'driving-test-centre-right-car',at:p(137.1,-69.4),delay:0}],
-      endAt:p(44.7,-22.5),
-      quiet:[{x:88,z:-25,radius:14},{x:51,z:20,radius:22},{x:137,z:-69,radius:16}],
+      endAt:p(28.7,-35.3),
+      quiet:[{x:74,z:-10,radius:14},{x:51,z:20,radius:22},{x:137,z:-69,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(104.6,-42.4)},frame:{yaw:0,pitch:20},state:'On South Road.'},
-        centre:{pause:{kind:'stop',at:p(88.0,-25.1)},when:{actor:'driving-test-centre-right-car',at:p(50.7,20.2)},frame:{yaw:0,pitch:32},
-          state:'Waiting to turn right into Driving Test Centre.'},
-        clear:{pause:{kind:'stop',at:p(88.0,-25.1)},when:{actor:'driving-test-centre-right-car',at:p(99.9,-42.7)},frame:{yaw:40,pitch:32},
+        centre:{pause:{kind:'stop',at:p(74.1,-10.0)},when:{actor:'driving-test-centre-right-car',at:p(50.7,20.2)},frame:{yaw:0,pitch:32},
+          state:'Waiting to turn right into the test centre.'},
+        clear:{pause:{kind:'stop',at:p(74.1,-10.0)},when:{actor:'driving-test-centre-right-car',at:p(99.9,-42.7)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -522,14 +522,14 @@ export const PETERHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           buttons:['look-left','look-right','mirror-right','give-way','go'],
           neutral:['look-left','mirror-right'],
           rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Driving Test Centre',
-              message:'Look into Driving Test Centre before you turn: someone may be walking across its mouth.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into the test centre',
+              message:'Look into the test centre\'s road before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The black car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check Driving Test Centre is clear, then turn: the black car had gone by.'
+          explain:'Check the test centre\'s road is clear, then turn: the black car had gone by.'
         }
       ]
     }

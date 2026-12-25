@@ -429,8 +429,8 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:443,z:866,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(407.5,833.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on London Road.'},
-        line:{pause:{kind:'stop',at:p(425.1,844.7)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(425.1,844.7)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(412.6,836.4)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(412.6,836.4)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -481,8 +481,8 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Left turn, someone crossing the side road',
       where:'Station Road, left into Waterside Drive',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(793.1,-721.7),
-      starts:[{actor:'waterside-left-pedestrian',at:p(793.1,-721.7),delay:0}],
+      instructAt:p(791.1,-680.8),
+      starts:[{actor:'waterside-left-pedestrian',at:p(791.1,-680.8),delay:0}],
       endAt:p(750.6,-774.1),
       quiet:[{x:784,z:-767,radius:20},{x:794,z:-764,radius:16}],
       place:{
