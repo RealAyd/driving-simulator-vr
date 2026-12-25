@@ -296,11 +296,15 @@ export async function boot():Promise<void>{
     if(step!==undefined)busyStep.textContent=step;
     await drawn();
   };
+  /** The pictures of the street drawn so far; and until each mirror has had its turn since the `from`th (a second at most: none are
+   * drawn in a hidden tab), so that a loading card never goes from in front of the place before. */
+  let pictures=0;
+  const whole=async(from:number)=>{for(const end=performance.now()+1000;pictures-from<quality.mirrorUpdateInterval&&performance.now()<end;)await drawn()};
   /** Shows the loading screen (1–100%), lets the browser draw it, runs `work` (which reports as it goes), hides it. */
   const withLoading=async<T,>(text:string,work:(report:Report)=>T|Promise<T>):Promise<T>=>{
     busyText.textContent=text;busyStep.textContent='';busyBox.hidden=false;
     await report(1);
-    try{const result=await work(report);still.ask();await report(100);return result}finally{busyBox.hidden=true}
+    try{const result=await work(report);still.ask();const from=pictures;await report(100);await whole(from);return result}finally{busyBox.hidden=true}
   };
   /** Above none while a place is being built: the last picture stays behind the loading screen (drawing half a street takes time from it). */
   let laying=0;
@@ -2982,7 +2986,7 @@ export async function boot():Promise<void>{
       // One loading screen: the map data and the streets (the first half), then the place itself.
       const onScene=request.scene?sets.onScene(request.scene):null;
       onScene?.catch(()=>{/* said below, with the map's own */});
-      const built=await withLoading(request.label?`Building the streets round ${request.label}…`:'Building the streets…',async rep=>{
+      return await withLoading(request.label?`Building the streets round ${request.label}…`:'Building the streets…',async rep=>{
         const b=await buildArea(request,(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
         const routes=onScene?await onScene:[];
@@ -2998,19 +3002,18 @@ export async function boot():Promise<void>{
         // (A staged scene, a decision test's: its own exercise whichever card it was opened from.)
         EXERCISES[l.id]=request.stage?{scenario:sc.id}:{scenario:sc.id,test:mockTest.id,lesson:lessonScenario.id};
         await loadLocation(l.id,rep,50,100);
-        return b;
+        // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
+        const begin=(await request.stage)?.start?.position;
+        // (A prebuilt scene gives its origin in its description.)
+        const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(l.description??'');
+        const origin=b.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
+        if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin);refreshStreetPhoto()}
+        events.emit('area.built',{locationId:l.id,label:request.label||l.name,lat:request.lat,lon:request.lon,summary:b.summary});
+        areaStatus.textContent='';
+        // (The car put at its start before the card goes: the place is never seen from where the last one's car stood.)
+        showExercise(l.id);
+        return l.id;
       });
-      const {location:l}=built;
-      // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
-      const begin=(await request.stage)?.start?.position;
-      // (A prebuilt scene gives its origin in its description.)
-      const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(l.description??'');
-      const origin=built.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
-      if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin);refreshStreetPhoto()}
-      events.emit('area.built',{locationId:l.id,label:request.label||l.name,lat:request.lat,lon:request.lon,summary:built.summary});
-      areaStatus.textContent='';
-      showExercise(l.id);
-      return l.id;
     }catch(error){
       areaStatus.textContent=error instanceof Error&&/OpenStreetMap|dense|road/.test(error.message)?error.message:'Could not build this area (no connection, or no roads there). Try again or pick another place.';
       // (The sheet of the place before, as after a drive's results: put away, or its Start would drive that place instead.)
@@ -4132,8 +4135,8 @@ export async function boot():Promise<void>{
       }
     }
     if(!draw){perfOverlay?.end();return}
-    if(!moving)still.drew(performance.now(),seenFrom);
-    scene.render();
+    if(!moving)still.drew(performance.now(),seenFrom,covered);
+    scene.render();pictures++;
     if(!moving&&!fence){
       if(engine.webGLVersion>1){fence=picture.fenceSync(picture.SYNC_GPU_COMMANDS_COMPLETE,0);picture.flush()}
       if(!fence)still.done(performance.now());

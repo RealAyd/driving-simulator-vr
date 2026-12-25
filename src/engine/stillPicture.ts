@@ -12,8 +12,8 @@ const LONGEST_MS=3000;
 const FRESH=4,FRESH_SHARE=1;
 /** At a question the street is held still, all but the lamps that flash and the water: that often (ms) is as good as every frame. */
 const QUESTION_MS=100;
-/** And every frame until this many are drawn once the view has settled: the mirrors and the shadows take turns. */
-const SETTLE=12;
+/** A changed picture is whole only after this many drawings: the mirrors and the shadows take turns, one a frame. */
+const SETTLE=6;
 
 export class StillPicture{
   private view='';
@@ -33,13 +33,14 @@ export class StillPicture{
     if(question)return view!==this.view||this.settling>0||now-this.began>=QUESTION_MS;
     // (The one before still being drawn: another would only queue behind it.)
     if(this.drawing)return false;
+    if(this.settling>0)return true;
     if(!covered&&view!==this.view)return true;
     return now-this.began>=Math.max(APART_MS,Math.min(LONGEST_MS,((this.fresh>0?FRESH_SHARE:SHARE)+1)*this.took));
   }
 
-  /** A drawing begun at `now`; `done` says when it is finished. */
-  drew(now:number,view:string):void{
-    this.settling=view!==this.view?SETTLE:Math.max(0,this.settling-1);
+  /** A drawing begun at `now`; `done` says when it is finished. (Behind a card only what was asked for is made whole at once.) */
+  drew(now:number,view:string,covered=false):void{
+    this.settling=this.asked||view!==this.view&&!covered?SETTLE-1:Math.max(0,this.settling-1);
     this.began=now;this.view=view;if(!this.asked&&this.fresh>0)this.fresh--;this.asked=false;this.drawing=true;
   }
   done(now:number):void{if(this.drawing){this.drawing=false;this.took=now-this.began}}
