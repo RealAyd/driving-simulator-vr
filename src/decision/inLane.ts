@@ -24,6 +24,8 @@ export const VEHICLE=1.2;
 /** Into another road at more than this (radians) within TURN metres, the car crosses lines and lanes as it must; the ground
  * between the two is at most ACROSS wide. */
 const TURNING=.5,TURN=6,ACROSS=30;
+/** A left turn of less than this (radians) crosses no line. */
+const GENTLE=.9;
 /** Up to where it stands at a line it is still on its own side, though it turns from there: this far back from the line to this far
  * (metres, to its middle). */
 const STANDS=1.5,STRAIGHT=14;
@@ -107,7 +109,9 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
     return 0;
   };
   // (Waiting in the road to turn right out of it, the car is still straight, on its own side.)
-  const turning=(i:number)=>!!turned(i,-1)||(by=>!!by&&!(by>0&&roads[i]!.same>=STILL))(turned(i,1));
+  // (Joining a road by a gentle left, or leaving one, as by a slip road, the car is on the left all the way: Loughborough 2, Meadow Lane.)
+  const across=(by:number,way:1|-1)=>!!by&&!(way*by<0&&Math.abs(by)<GENTLE);
+  const turning=(i:number)=>across(turned(i,-1),-1)||(by=>across(by,1)&&!(by>0&&roads[i]!.same>=STILL))(turned(i,1));
   const small=(c:Partial<KerbFootprint>)=>(c.halfLength??VEHICLE)<VEHICLE;
   // (A bollard has a post of its own among what is on the road: that is the bollard, with the side it is passed on.)
   const itself=(c:Vec2)=>bollards.some(b=>Math.hypot(b.at.x-c.x,b.at.z-c.z)<.5);

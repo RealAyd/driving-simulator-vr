@@ -3,8 +3,9 @@ import {insidePolygon} from './roadGeometry';
 
 /** Plain geometry of outlines in the ground plane. */
 
-/** Triangles of a simple polygon in the ground plane (ear clipping); indices into `ring`. */
-export function triangulate(ring:readonly Vec2[]):number[]{
+/** Triangles of a simple polygon in the ground plane (ear clipping); indices into `ring`. `whole`: of one that touches itself too (a
+ * yard mapped round a building and back along the same line): where no plain ear is left, not given up with a hole in it. */
+export function triangulate(ring:readonly Vec2[],whole=false):number[]{
   const area=ring.reduce((s,p,i)=>{const q=ring[(i+1)%ring.length]!;return s+p.x*q.z-q.x*p.z},0)/2;
   const idx=ring.map((_,i)=>i);
   if(area<0)idx.reverse();
@@ -21,9 +22,22 @@ export function triangulate(ring:readonly Vec2[]):number[]{
       if(idx.some(j=>j!==ia&&j!==ib&&j!==ic&&inTri(ring[j]!,a,b,c)))continue;
       out.push(ia,ib,ic);idx.splice(i,1);clipped=true;break;
     }
-    if(!clipped)break;
+    if(clipped)continue;
+    if(!whole)break;
+    const at=(i:number)=>ring[idx[(i+idx.length)%idx.length]!]!,same=(p:Vec2,q:Vec2)=>Math.hypot(p.x-q.x,p.z-q.z)<1e-6;
+    // (A corner that turns nowhere, or the same place twice: gone, and nothing lost. Else an ear another corner only touches.)
+    let i=idx.findIndex((_,i)=>Math.abs(cross(at(i-1),at(i),at(i+1)))<=1e-9);
+    if(i<0){
+      const inside=(p:Vec2,a:Vec2,b:Vec2,c:Vec2)=>cross(a,b,p)>1e-6&&cross(b,c,p)>1e-6&&cross(c,a,p)>1e-6;
+      i=idx.findIndex((_,i)=>{const a=at(i-1),b=at(i),c=at(i+1);return cross(a,b,c)>0&&!idx.some(j=>{const p=ring[j]!;return !same(p,a)&&!same(p,b)&&!same(p,c)&&inside(p,a,b,c)})});
+      if(i<0)break;
+      out.push(idx[(i+idx.length-1)%idx.length]!,idx[i]!,idx[(i+1)%idx.length]!);
+    }
+    idx.splice(i,1);
   }
   if(idx.length===3)out.push(idx[0]!,idx[1]!,idx[2]!);
+  // (One that crosses itself has no such pieces: not filled beyond its own edge.)
+  if(whole&&out.reduce((n,k,i)=>i%3?n:n+Math.abs(cross(ring[k]!,ring[out[i+1]!]!,ring[out[i+2]!]!))/2,0)>Math.abs(area)*1.01+.5)return triangulate(ring);
   return out;
 }
 

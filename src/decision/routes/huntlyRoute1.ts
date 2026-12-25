@@ -301,7 +301,7 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-96,z:-77,radius:26},{x:-214,z:14,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-133.0,-92.9)},when:{actor:'depot-pedestrian',at:p(-95.8,-77.9)},frame:{yaw:0,pitch:28},
-          state:'On Depot Road.'},
+          state:'On Clashmach View.'},
         held:{pause:{kind:'stop',at:p(-110.9,-83.5)},when:{actor:'depot-pedestrian',at:p(-98.7,-72.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
@@ -478,7 +478,7 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(141.4,-90.6)},when:{actor:'king-pedestrian',at:p(123.6,-53.7)},frame:{yaw:0,pitch:28},
           state:'On King Street.'},
-        held:{pause:{kind:'stop',at:p(129.4,-69.7)},when:{actor:'king-pedestrian',at:p(119.5,-55.7)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(130.9,-69)},when:{actor:'king-pedestrian',at:p(119.5,-55.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

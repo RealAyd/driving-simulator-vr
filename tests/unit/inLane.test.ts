@@ -87,4 +87,11 @@ describe('the car in its lane',()=>{
       expect(right,`${back} ${over}`).toBeLessThan(-.875-.17);
     }
   });
+
+  it('is on its own side as it joins a road by a gentle left, as from a slip road',()=>{
+    // (The slip comes in at .6 radians from the left; planned on over the middle line of the road joined.)
+    const k={x:Math.sin(.6),z:-Math.cos(.6)},join=place({},[{id:'slip',name:'Slip',centreline:[{x:-80*k.x,z:-80*k.z},{x:0,z:0}],lanes:{count:1,width:3},oneway:true,pavementWidth:2}]);
+    const way=inLane(join,[...Array.from({length:26},(_,i)=>({x:(i-26)*3*k.x,z:(i-26)*3*k.z})),...Array.from({length:30},(_,i)=>({x:-.2,z:-2-i*2}))]);
+    for(const p of way)if(p.z<-2.5&&p.z>-6)expect(p.x,`${p.z.toFixed(1)}`).toBeLessThan(-.9);
+  });
 });

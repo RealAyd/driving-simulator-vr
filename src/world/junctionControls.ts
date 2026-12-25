@@ -1,7 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,nearRoad,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
-import {meetsRing,roundaboutRings} from './roundabouts';
+import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
 
 /**
  * Where a side road meets another road (a T-junction or crossroads mouth) and how traffic coming out is
@@ -240,7 +240,7 @@ function findMouths(location:Location):JunctionMouth[]{
         }
       }
       if(!main)continue;
-      if(!mapped&&!told&&(runByLights(location,piece,atEnd,own,main,main2)||main2&&offRing(piece,atEnd,rings,armsOf)))continue;
+      if(!mapped&&!told&&(runByLights(location,piece,atEnd,own,main,main2,ring?.roads.has(main)?ring:undefined)||main2&&offRing(piece,atEnd,rings,armsOf)))continue;
       if(own<12&&!whole&&!told)continue;
       let back=mainHalf+.5,skew=0;
       if(ring&&ring.roads.has(main)){
@@ -274,10 +274,17 @@ function findMouths(location:Location):JunctionMouth[]{
   return oneGivesWay(out,armsOf,new Set(location.giveWay?.filter(g=>g.to.length).map(g=>`mouth-${g.road}-${g.atEnd?'end':'start'}`)));
 }
 
-/** The lights this road was let on by run the road it comes to as well (metres back from its end): they say who goes. */
-const LIT=45;
-const runByLights=(location:Location,piece:Road,atEnd:boolean,own:number,main:Road,main2?:Road)=>location.signals.some(g=>g.kind==='junction'
-  &&g.stops.some(s=>s.roadId===piece.id&&s.dir===(atEnd?1:-1)&&(atEnd?own-s.along:s.along)<LIT)&&g.stops.some(s=>s.roadId===main.id||s.roadId===main2?.id));
+/** The lights this road was let on by hold the junction it comes to: they say who goes. That is so where the road it meets has a
+ * stop of the same set, or two others that come to the same place have (a crossing's lights on the way to a roundabout do not).
+ * Metres back from its end, and how near its end the others' are. */
+const LIT=45,SAME_PLACE=25;
+const runByLights=(location:Location,piece:Road,atEnd:boolean,own:number,main:Road,main2:Road|undefined,ring:Ring|undefined)=>location.signals.some(g=>{
+  if(g.kind!=='junction'||!g.stops.some(s=>s.roadId===piece.id&&s.dir===(atEnd?1:-1)&&(atEnd?own-s.along:s.along)<LIT))return false;
+  if(g.stops.some(s=>s.roadId===main.id||s.roadId===main2?.id))return true;
+  const end=atEnd?piece.centreline.at(-1)!:piece.centreline[0]!,ends=(r:Road)=>[r.centreline[0]!,r.centreline.at(-1)!];
+  const others=location.roads.filter(r=>r!==piece&&g.stops.some(s=>s.roadId===r.id));
+  return others.filter(r=>ring?ring.roads.has(r)||ends(r).some(p=>meetsRing(ring,p)):ends(r).some(p=>Math.hypot(p.x-end.x,p.z-end.z)<SAME_PLACE)).length>1;
+});
 /** A roundabout's way out where it comes together again with the way in, beyond the island between them: its traffic goes on. (The
  * map may have either as a two-way street: Lee-on-the-Solent, Stubbington Lane.) */
 const BY_RING=60;
@@ -425,6 +432,7 @@ export function schoolFrontages(location:Location):SchoolFrontage[]{
     if(b.use!=='school')continue;
     let best:{road:Road;s:ReturnType<typeof sampleRoad>}|null=null;
     for(const p of b.footprint)for(const road of location.roads){
+      if(!nearRoad(road,p.x,p.z,40))continue;
       const s=sampleRoad(road,p.x,p.z);
       if(s.distance<40&&(!best||s.distance<best.s.distance))best={road,s};
     }
