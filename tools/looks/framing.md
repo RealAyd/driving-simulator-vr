@@ -54,8 +54,17 @@ All 411 routes, 6,577 questions, each on a phone held upright and on its side, w
 - `chase.mjs --turned 90`, the view dragged to the side, 41 routes (170 km): inside or behind a building for 3,180 m as it was, 4 m now.
 - `chase.cjs`, at the wheel at ten places (four mock tests, four free drives, two lessons), two minutes each but Pwllheli (71 s in eight short drives): 0 s inside or behind anything solid. In an earlier run at Brentwood, stood still, a bus waited behind: 89 s inside it as the camera was, 0 s now.
 
+### Walls and Roofs Over a Third of the Picture
+
+Upright 5 pictures and on its side 3, as before this change; 19 and 11 before the second one. Drawn and clear: Morden 2 `cannon-hill-lights`, Pontefract 1 and 2, Folkestone 1.
+
+### Upright
+
+A touch phone held upright is asked to be turned and the drive waits, so on a phone the pictures seen are the ones on its side. The upright ones are for a tall window without touch.
+
 ### Left
 
+- **A name plate over the back of the car**: Morden 2 `hillcross-emerge/clear`, on its side.
 - **On the way to a question's picture and back** (about a second) the camera is not kept out of buildings.
 - **Bay parking** has its own raised camera, not looked at here.
 - **The car partly covered, on its side**: 52, from 50.
