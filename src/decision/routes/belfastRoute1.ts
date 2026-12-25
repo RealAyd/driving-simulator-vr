@@ -125,7 +125,8 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'boucher-lights-crossing-pedestrian',at:p(-169.9,328.3),delay:0}],
       lights:p(-206.87,388.65),
       endAt:p(-219.1,410.6),
-      quiet:[{x:-207,z:389,radius:18}],
+      // (The crossing alone: the road has three lanes one way, and others wait at the line beside the car.)
+      quiet:[{x:-207,z:391,radius:7}],
       place:{
         approach:{pause:{kind:'moving',at:p(-184.1,348.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Boucher Road, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-199.8,381.2)},lights:'red',when:{actor:'boucher-lights-crossing-pedestrian',at:p(-206.0,389.3)},frame:{yaw:0,pitch:30},
