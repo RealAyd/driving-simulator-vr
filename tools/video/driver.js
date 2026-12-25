@@ -312,7 +312,7 @@ driver.shot={along:h,at:{x:at.x,z:at.z},back:up?10.5:9.6,side:up?2.2:3.4,up:up?8
       for(let i=0;i<30/DT&&phase()!=='stopping';i++){set(0,speed,2.4);yield}
       mark('stop');
       for(let t=0;t<reaction;t+=DT){set(0,speed);yield}
-      driver.shot={...follow,side:up?3.4:5.6,back:up?8.4:5.5,up:up?3.4:2.4,...(up?{look:{ahead:1.2,right:0,up:.7}}:{}),over:.9};
+      driver.shot={...follow,side:up?3.4:5.8,back:up?8.4:6.4,up:up?3.4:2.4,look:{ahead:up?1.2:.3,right:0,up:up?.7:.6},over:.9};
       while(car().v>.02){pad.axes=[0,0,pedal(1)];yield}
       mark('stopped');
       yield* wait(4.6);

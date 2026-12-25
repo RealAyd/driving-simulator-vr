@@ -9,6 +9,7 @@ node tools/video/record.cjs <out folder> --only=01-main-roundabout-right --scan 
 node tools/video/record.cjs <out folder> --only=01-main-roundabout-right --look   # one of them, a picture a second
 node tools/video/record.cjs <out folder> --only=01-main-roundabout-right --keep   # film it
 node tools/video/record.cjs <out folder> --only=01-main-roundabout-right --cut    # cut the kept frames again
+node tools/video/record.cjs <out folder> --only=emergency-stop --sound                # a manoeuvre: its sound again, for the kept frames
 ```
 
 Needs Playwright with its Chromium (or `PW_CHROMIUM=/path/to/chromium`) and `ffmpeg` (or `FFMPEG=/path`). One browser at a time: about 2 GB of memory at 1920x1080, and about 0.9 s a frame on four busy cores.
