@@ -65,7 +65,7 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ridge-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(RIDGE_CAR)},
     // Behind the car along Forest Road, past it at the kerb, and left into Morden Way.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'reigate-car',name:'blue car',colour:'#2563eb',speed:11,path:pts(REIGATE_CAR)},
+    {id:'reigate-car',name:'blue car',colour:'#1e3a8a',speed:11,path:pts(REIGATE_CAR)},
     // Waiting at the Sutton Common Road zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-109.6,780.3],[-101.4,776.3]])},
     {id:'epsom-car',name:'black car',colour:'#1f2328',speed:10,path:pts(EPSOM_CAR)},

@@ -69,7 +69,7 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Behind the car along Old Farm Road, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'a320-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(A320_CAR)},
-    {id:'ring-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(RING_CAR)},
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(RING_CAR)},
     {id:'home-car',name:'black car',colour:'#1f2328',speed:9,path:pts(HOME_CAR)}
   ],
   challenges:[

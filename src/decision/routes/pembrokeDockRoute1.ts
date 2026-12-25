@@ -71,7 +71,7 @@ export const PEMBROKE_DOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
     {id:'ferry-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[773.4,-61.9],[783.6,-61.6]])},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     {id:'laws-car',name:'brown car',colour:'#6b4226',speed:9,path:pts(LAWS_CAR)},
-    {id:'commercial-car',name:'blue car',colour:'#2563eb',speed:9,waits:true,path:pts(COMMERCIAL_CAR)}
+    {id:'commercial-car',name:'blue car',colour:'#1e3a8a',speed:9,waits:true,path:pts(COMMERCIAL_CAR)}
   ],
   challenges:[
     {

@@ -69,7 +69,7 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the crossing on Sherwood Drive, from the far (west) kerb across the car's lane, on the red.
     {id:'jemima-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[294.3,20.9],[303.7,19.1],[304.3,22]])},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(EMERGE_CAR)}
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EMERGE_CAR)}
   ],
   challenges:[
     {

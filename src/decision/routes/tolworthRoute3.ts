@@ -65,7 +65,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'kc-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(KC_CAR)},
     // Behind the car along King Charles' Road, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'berry-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(BERRY_CAR)},
+    {id:'berry-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(BERRY_CAR)},
     // Across Ewell Road on the crossing, from the far kerb into the car's lane.
     {id:'ewell-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-323.1,-670],[-318.9,-670.6],[-314.8,-671.1]])},
     {id:'doug-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DOUG_CAR)}

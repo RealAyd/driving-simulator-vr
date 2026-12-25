@@ -64,7 +64,7 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'van',name:'white van',colour:'#e5e7eb',speed:8,path:pts(VAN)},
     // Behind the car down Radford Street, past it at the kerb, and on.
     {id:'grey-car',name:'grey car',colour:'#555b63',speed:9,path:pts(GREY_CAR)},
-    {id:'mini-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(MINI_CAR)},
+    {id:'mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(MINI_CAR)},
     // On the Harvey Road crossing, from the left kerb, late on the lights.
     {id:'harvey-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[32.5,358.4],[35.3,367.4]])},
     // On the crossing at Blue Peter Island, from the central island across the car's lane.

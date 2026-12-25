@@ -77,7 +77,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // Behind the car along Billingsley Road, and out round it at the kerb.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'hengham-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(HENGHAM_CAR)},
+    {id:'hengham-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HENGHAM_CAR)},
     // Set going as the car comes to the line, 21 m short of its point: from further back, paced through traffic, it was
     // past its point by the time the moment came (patterns 4 and 14).
     {id:'ring-car-2',name:'red car',colour:'#b91c1c',speed:5,path:pts(RING_CAR_2.slice(56))},

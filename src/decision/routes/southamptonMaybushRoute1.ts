@@ -55,7 +55,7 @@ export const SOUTHAMPTON_MAYBUSH_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
     {id:'centre-ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(CENTRE_RING_CAR)},
     {id:'lords-hill-ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(LORDS_HILL_RING_CAR)},
     {id:'romsey-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(ROMSEY_CROSSING_PEDESTRIAN)},
-    {id:'green-lane-car',name:'blue car',colour:'#1d4ed8',speed:10,path:pts(ROMSEY_SOUTH_CAR)}
+    {id:'green-lane-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(ROMSEY_SOUTH_CAR)}
   ],
   challenges:[
     {

@@ -58,7 +58,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Howson Road, between the cars parked along it.
   shifts:[{from:p(-115.3,-442.8),to:p(-108.2,-451.2),left:.5}],
   actors:[
-    {id:'leave-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(LEAVE_CAR)},
+    {id:'leave-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(LEAVE_CAR)},
     {id:'school-car',name:'orange car',colour:'#cc5a14',speed:10,path:pts(SCHOOL_CAR)},
     {id:'fisher-car',name:'white van',colour:'#e5e7eb',speed:10,path:pts(FISHER_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},

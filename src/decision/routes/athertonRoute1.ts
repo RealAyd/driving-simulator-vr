@@ -63,7 +63,7 @@ export const ATHERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(EXIT_CAR)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(MINI_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
-    {id:'talbot-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(TALBOT_CAR)},
+    {id:'talbot-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(TALBOT_CAR)},
     // Behind the car up Gibfield Park Way, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)}

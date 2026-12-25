@@ -62,7 +62,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Crossing the end of Primrose Hill, left to right, as the car comes to turn out of it.
     {id:'primrose-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[171.8,-29.2],[177.4,-39.6]])},
     {id:'rainsford-car',name:'green car',colour:'#15803d',speed:8,path:pts(RAINSFORD_CAR)},
-    {id:'roxwell-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(ROXWELL_CAR)},
+    {id:'roxwell-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(ROXWELL_CAR)},
     // Behind the car into Melbourne Avenue, to its pull-up, and past it.
     {id:'melbourne-car',name:'grey car',colour:'#555b63',speed:10,yields:true,path:pts(MELBOURNE_CAR)},
     // Waiting at the Melbourne Avenue zebra on the left, then across in front of the car.

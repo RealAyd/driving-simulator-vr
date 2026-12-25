@@ -80,7 +80,7 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'aerospace-car',name:'silver car',colour:'#9ca3af',speed:7,waits:true,path:pts(AEROSPACE_CAR)},
     {id:'pinehurst-car',name:'red car',colour:'#dc2626',speed:9,path:pts(PINEHURST_CAR)},
-    {id:'sulzers-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(SULZERS_CAR)},
+    {id:'sulzers-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(SULZERS_CAR)},
     {id:'meadowgate-car',name:'green car',colour:'#16a34a',speed:8,path:pts(MEADOWGATE_CAR)},
     {id:'eelmoor-car',name:'white car',colour:'#e5e7eb',speed:6,path:pts(EELMOOR_CAR)},
     // Round Beverley Crescent from behind the car at the kerb, past it, and on.

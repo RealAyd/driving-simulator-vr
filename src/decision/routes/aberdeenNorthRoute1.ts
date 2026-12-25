@@ -63,7 +63,7 @@ export const ABERDEEN_NORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'broadfold-car',name:'black car',colour:'#1f2328',speed:9,path:pts(BROADFOLD_CAR)},
     // On the crossing on Ellon Road, from the left kerb across the car's lane, on the red.
     {id:'ellon-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[377.5,-41.6],[381,-41.1],[384,-40.8],[388,-40.2],[391.5,-39.7]])},
-    {id:'ring-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(RING_CAR)},
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(RING_CAR)},
     // South down Scotstown Road behind the car, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // On the crossing on Scotstown Road, from the left kerb across the car's lane, on the red.

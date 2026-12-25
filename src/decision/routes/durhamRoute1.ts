@@ -67,7 +67,7 @@ export const DURHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // West along Brandon Lane from behind the car at the kerb, past it, and on towards Carr Avenue.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'pit-car',name:'grey car',colour:'#555b63',speed:9,path:pts(PIT_CAR)},
-    {id:'a690-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(A690_CAR)},
+    {id:'a690-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(A690_CAR)},
     {id:'oncoming-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ONCOMING_CAR)}
   ],
   challenges:[

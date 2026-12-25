@@ -68,7 +68,7 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   actors:[
     {id:'close-car',name:'white van',colour:'#e5e7eb',speed:7,path:pts(CLOSE_CAR)},
     {id:'ring-car',name:'red car',colour:'#dc2626',speed:9,path:pts(RING_CAR)},
-    {id:'swallow-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(SWALLOW_CAR)},
+    {id:'swallow-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(SWALLOW_CAR)},
     {id:'lights-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts(LIGHTS_PEDESTRIAN)},
     // Along Wetherby Road from behind the car at the kerb, past it, and on south.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

@@ -68,7 +68,7 @@ export const FARNBOROUGH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cant-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(CANT_CAR)},
     // Behind the car along Church Road East, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'farn-car',name:'blue car',colour:'#2563eb',speed:11,path:pts(FARN_CAR)}
+    {id:'farn-car',name:'blue car',colour:'#1e3a8a',speed:11,path:pts(FARN_CAR)}
   ],
   challenges:[
     {

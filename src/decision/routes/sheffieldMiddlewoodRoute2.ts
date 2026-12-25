@@ -72,7 +72,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
     {id:'mwr-car',name:'brown car',colour:'#6b4226',speed:11,path:pts(MWR_CAR)},
     // On the crossing over the slip to Penistone Road, left to right, as the lights turn green.
     {id:'parkside-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[123.4,246.6],[129.6,250.9]])},
-    {id:'halifax-car',name:'blue car',colour:'#2563eb',speed:12,path:pts(HALIFAX_CAR)},
+    {id:'halifax-car',name:'blue car',colour:'#1e3a8a',speed:12,path:pts(HALIFAX_CAR)},
     {id:'rbt-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(RBT_CAR)},
     // Down Wordsworth Avenue behind the car, past it at the kerb, and left on to Herries Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

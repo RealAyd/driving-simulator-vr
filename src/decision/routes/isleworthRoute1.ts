@@ -64,7 +64,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {from:p(-37.5,419.7),to:p(-47.1,411.4),left:-.6}],
   actors:[
     {id:'worton-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(WORTON_CAR)},
-    {id:'blue-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(BLUE_CAR)},
+    {id:'blue-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BLUE_CAR)},
     {id:'vangogh-car',name:'grey car',colour:'#555b63',speed:9,path:pts(VANGOGH_CAR)},
     // On the crossing just round the corner in Mogden Lane, from the far kerb to the island, late on the lights.
     {id:'mogden-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[560.1,283.3],[558.4,275.6]])},

@@ -58,7 +58,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(LEAVE_CAR)},
     {id:'thorn-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(THORN_CAR)},
-    {id:'red-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(RED_CAR)},
+    {id:'red-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(RED_CAR)},
     // Behind the car along Ravenswood Avenue, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'princes-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PRINCES_CAR)},

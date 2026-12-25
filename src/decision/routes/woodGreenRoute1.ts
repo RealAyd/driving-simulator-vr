@@ -76,7 +76,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'tgr-car',name:'red car',colour:'#b91c1c',speed:9,waits:true,path:pts(TGR_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     {id:'kevelioc-car',name:'grey car',colour:'#555b63',speed:9,path:pts(KEVELIOC_CAR)},
-    {id:'oncoming-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(ONCOMING_CAR)}
+    {id:'oncoming-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(ONCOMING_CAR)}
   ],
   challenges:[
     {

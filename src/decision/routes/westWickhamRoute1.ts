@@ -74,7 +74,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // On the crossing over Addington Road, from the kerb on the car's left, across in front of it.
     {id:'addington-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[201.6,370.5],[194.9,363.8]])},
-    {id:'oncoming-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(ONCOMING_CAR)},
     {id:'emerge-car',name:'grey car',colour:'#555b63',speed:9,path:pts(EMERGE_CAR)},
     {id:'lights-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(LIGHTS_CAR)}
   ],

@@ -69,7 +69,7 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Along Brickhill Drive from behind the car at the kerb, past it, and on north-east.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'mini-car',name:'yellow car',colour:'#eab308',speed:7,path:pts(MINI_CAR)},
-    {id:'brickhill-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(BRICKHILL_CAR)},
+    {id:'brickhill-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(BRICKHILL_CAR)},
     // Along the pavement of Brickhill Drive, across the end of Gainsborough Rise.
     {id:'mouth-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',
       path:pts([[-51.3,158],[-53.6,160],[-57.4,163.3],[-61.1,166.6],[-64.9,169.9],[-68.6,173.2],[-70.9,175.2]])},

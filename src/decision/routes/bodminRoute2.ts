@@ -64,7 +64,7 @@ export const BODMIN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'carminow-car',name:'red car',colour:'#b91c1c',speed:11,path:pts(CARMINOW_CAR)},
-    {id:'ring-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(RING_CAR)},
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(RING_CAR)},
     {id:'gilbert-car',name:'black car',colour:'#1f2328',speed:8,path:pts(GILBERT_CAR)},
     {id:'mini-car',name:'green car',colour:'#166534',speed:7,path:pts(MINI_CAR)},
     // Behind the car along Castle Canyke Road, past it at the kerb, and on.

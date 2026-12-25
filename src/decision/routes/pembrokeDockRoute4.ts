@@ -179,7 +179,7 @@ export const PEMBROKE_DOCK_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter
     {id:'slip-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[1035.4,652.7],[1038.4,660.1]])},
     // Across the end of Bush Street, as the car turns in.
     {id:'bush-pedestrian',name:'pedestrian',colour:'#6d28d9',speed:1.3,kind:'pedestrian',waits:true,path:pts([[781.4,184.3],[778.6,191.7]])},
-    {id:'laws-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(LAWS_CAR)},
+    {id:'laws-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(LAWS_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)}
   ],
   challenges:[

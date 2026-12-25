@@ -50,7 +50,7 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
   shifts:[{from:p(141.0,195.0),to:p(120.0,157.5),left:-0.8},{from:p(-386.4,191.1),to:p(-366.2,205.9),left:.5}],
   actors:[
     {id:'barkbythorpe-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BARKBYTHORPE_CAR)},
-    {id:'humberstone-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(HUMBERSTONE_CAR)},
+    {id:'humberstone-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HUMBERSTONE_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'waterside-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WATERSIDE_PEDESTRIAN)},
     {id:'wenlock-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(WENLOCK_CAR)},

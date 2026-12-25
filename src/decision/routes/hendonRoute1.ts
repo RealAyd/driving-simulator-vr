@@ -62,7 +62,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // And kept a little left coming down Heritage Avenue to its roundabout, clear of the bollard on the splitter island.
   shifts:[{from:p(211.9,467.1),to:p(194.2,491.4),left:.35},{from:p(-718.6,-474.3),to:p(-720,-462.9),left:.4}],
   actors:[
-    {id:'aero-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(AERO_CAR)},
+    {id:'aero-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(AERO_CAR)},
     {id:'burroughs-van',name:'blue van',colour:'#1e4a7a',speed:10,path:pts(BURROUGHS_VAN)},
     // Behind the car along The Burroughs, past it at the kerb, and right into Burroughs Gardens.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',yields:true,path:pts(CYCLIST)},

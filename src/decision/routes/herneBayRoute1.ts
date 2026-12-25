@@ -64,7 +64,7 @@ export const HERNE_BAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'south-ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(SOUTH_RING_CAR)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
-    {id:'mill-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(MILL_CAR)},
+    {id:'mill-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(MILL_CAR)},
     // Behind the car along Hunters Forstal Road, past it at the kerb, and on past Hawe Farm Way.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'mini-car',name:'green car',colour:'#15803d',speed:8,path:pts(MINI_CAR)},

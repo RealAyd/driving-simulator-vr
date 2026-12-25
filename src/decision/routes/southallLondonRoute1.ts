@@ -52,7 +52,7 @@ export const SOUTHALL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {id:'ruislip-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(RUISLIP_CROSSING_PEDESTRIAN)},
     {id:'ruislip-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',path:pts(RUISLIP_PEDESTRIAN)},
     {id:'mansell-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MANSELL_CAR)},
-    {id:'fermoy-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(FERMOY_CAR)},
+    {id:'fermoy-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(FERMOY_CAR)},
     {id:'mornington-car',name:'black car',colour:'#1f2328',speed:7,path:pts(MORNINGTON_CAR)}
   ],
   challenges:[
