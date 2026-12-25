@@ -27,6 +27,8 @@ class IndexedDbStore implements AttemptStore{
       tx.objectStore(STORE).add(result);
       tx.oncomplete=()=>resolve();
       tx.onerror=()=>reject(tx.error);
+      // (The device full: given up on without an error. Never answered, the results would never show.)
+      tx.onabort=()=>reject(tx.error??new Error('Not saved'));
     });
   }
 
