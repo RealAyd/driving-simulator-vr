@@ -45,7 +45,7 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Ballater: Hawthorn Place and Bridge Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:94.7,z:-24.7,headingDeg:317},
   through:pts([[-19.3,-155.7],[-0.5,-215.6],[60.4,-269.6],[196.8,-393.5],[330.5,-514.4],[349.8,-649.9],[339.5,-710.4],[459.9,-629.9],[405.4,-455.8],[270.4,-304.5],[197.1,-236.2],[110.1,-340],[49.4,-434.4],[-149.4,-526.6],[-302.5,-482.4],[-200,-413.8],[-109.7,-344.7],[-141.1,-274],[-19.3,-155.7],[59.8,-65.8]]),
-  shifts:[{from:p(281.0,-472.0),to:p(299.0,-489.2),left:0.5}],
+  shifts:[{from:p(281.0,-472.0),to:p(299.0,-489.2),left:0.5},{from:p(-350.4,-431.6),to:p(-350.7,-427.4),left:-0.7}],
   actors:[
     {id:'victoria-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(VICTORIA_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
