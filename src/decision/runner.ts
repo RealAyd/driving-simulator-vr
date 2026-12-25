@@ -12,7 +12,7 @@ import {colourOf,type ColourName} from '../actors/colourNames';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {ringGiveWay} from './ringGiveWay';
 import type {RingLanes} from '../world/roundaboutLanes';
-import {commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
+import {commitFor,commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
 
 /** The record of the lane and signal chosen before a junction (not one of the challenge's stages). */
 export const COMMIT_STAGE='commit';
@@ -327,17 +327,23 @@ export class DecisionRunner{
   private ending=false;
   private readonly at=new Map<object,number>();
 
-  /** The stretch of a roundabout where the left signal to leave it is on (an index into `leaves`), -1 off one. */
+  /** The stretch of a roundabout, or of the way in, where the car's signal is on (an index into `leaves`), -1 off one. */
   private leaving=-1;
 
-  private readonly leaves:ReadonlyArray<{from:number;to:number}>;
+  private readonly leaves:ReadonlyArray<{from:number;to:number;side:'left'|'right'}>;
 
   /** `rings`: the car's way round each roundabout on the path (path metres; plan.ts ringWays). */
   constructor(readonly route:DecisionRoute,readonly path:Vec2[],params:VehicleParams,private readonly scene:RunnerScene,
-    private readonly rings:readonly RingWay[]=[]){
+    private readonly rings:ReadonlyArray<Pick<RingWay,'on'|'off'>&Partial<RingWay>>=[]){
     this.assist=new SteeringAssist(path,params,BRAKING);
     for(const [p,s] of placeRoutePoints(route,path))this.at.set(p,s);
-    this.leaves=rings.flatMap(r=>r.left===undefined?[]:[{from:r.left,to:r.off}]);
+    // The signal to leave each roundabout; and the one on the way in, where no challenge asks the learner for it (between two
+    // scenarios, or where the question is about someone crossing).
+    const asked=(on:number)=>route.challenges.some(c=>this.s(c.instructAt)<=on&&this.s(c.endAt)>=on-2
+      &&(!!c.turn||!!commitFor(c.title,c.turn,1)||c.stages.some(st=>st.buttons.some(b=>b==='signal-left'||b==='signal-right'))));
+    this.leaves=rings.flatMap(r=>[
+      ...r.approach&&r.signal!==undefined&&!asked(r.on)?[{from:r.signal,to:r.approach==='left'?r.off+LEAVE_OFF:r.left??r.off,side:r.approach}]:[],
+      ...r.left===undefined?[]:[{from:r.left,to:r.off+LEAVE_OFF,side:'left' as const}]]);
   }
 
   /** Path metres of a route point: placed in route order (placeRoutePoints), any other point by its nearest. */
@@ -718,11 +724,11 @@ export class DecisionRunner{
   /** Once a simulation step (after the car and the road users have moved). */
   update():void{
     if(this.phase!=='drive')return;
-    // Round a roundabout: past the exit before its own the signal changes to the left, and goes off once the car has
+    // At a roundabout: the signal for its exit on the way in; past the exit before its own, left; and off once the car has
     // left (LEAVE_OFF metres on).
     {
-      const s=this.carS(),k=this.leaves.findIndex(l=>s>=l.from&&s<l.to+LEAVE_OFF);
-      if(k>=0&&k!==this.leaving)this.scene.setSignal('left');
+      const s=this.carS(),k=this.leaves.findIndex(l=>s>=l.from&&s<l.to);
+      if(k>=0&&k!==this.leaving)this.scene.setSignal(this.leaves[k]!.side);
       else if(k<0&&this.leaving>=0)this.scene.setSignal('off');
       this.leaving=k;
     }

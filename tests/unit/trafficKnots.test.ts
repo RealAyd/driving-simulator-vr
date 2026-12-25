@@ -43,6 +43,29 @@ describe('a busy mini-roundabout',()=>{
 });
 
 /**
+ * Bradford, Toller Lane: a car waited at the roundabout's line, the way across a side road; one coming out of that waited for
+ * it, its front in the way off the roundabout; and those going round, letting each other by, waited for that one: for good. Each
+ * waited for the next, and the one waved on is now followed along all of them.
+ */
+describe('a side road beside a roundabout',()=>{
+  it('has nobody standing for minutes (Bradford, Toller Lane)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/scenes/bradford-heaton-route-1.json.gz')).toString()).location);
+    prepareRoundabouts(loc);
+    const learner={pose:{position:{x:-106.5939106494926,y:0,z:289.40189014959054},heading:0},speed:0},still=new Map<string,number>();
+    const traffic=new Traffic(loc,{count:30,parked:kerbFootprints(layoutTownscape(loc)!),learner:()=>learner,seed:2});
+    let worst=0;
+    for(let t=0;t<490;t+=1/30){
+      traffic.fixedUpdate(1/30);
+      for(const c of traffic.cars){
+        const v=c.visible&&!c.parked&&c.speed<.2?(still.get(c.id)??0)+1/30:0;still.set(c.id,v);worst=Math.max(worst,v);
+      }
+    }
+    expect(worst,'the longest any of them stood (s)').toBeLessThan(75);
+  },240_000);
+});
+
+/**
  * Goodmayes, Green Lane at Aberdour Road: one car stood waiting to turn right for the one coming the other way, and that
  * one, turning left into the same road, stood waiting for it: for good, with the learner behind them. And a car waved on
  * out of a knot still gave way to those standing in it.

@@ -10,11 +10,13 @@ import {engine} from './draft/lib.mjs';
 const arg=(n,d)=>{const i=process.argv.indexOf(n);return i<0?d:process.argv[i+1]},LIST=process.argv.includes('--list'),[part,of]=arg('--part','1/1').split('/').map(Number),skip=arg('--part');
 const ids=process.argv.slice(2).filter(a=>!a.startsWith('--')&&a!==skip).flatMap(a=>a.split(','));
 if(!ids.length){console.log('node tools/centres/standing.mjs <scene ids|all> [--part 1/4] [--list]');process.exit(1)}
-const {L}=await engine(),{parseLocation}=await L('/src/contracts/index.ts'),{rightBuildings}=await L('/src/world/rightBuildings.ts'),{prepareRoundabouts}=await L('/src/world/roundabouts.ts'),{centralReservations}=await L('/src/world/dualCarriageway.ts');
+const {L}=await engine(),{parseLocation}=await L('/src/contracts/index.ts'),{rightBuildings}=await L('/src/world/rightBuildings.ts'),{prepareRoundabouts,roundaboutRings}=await L('/src/world/roundabouts.ts'),{centralReservations}=await L('/src/world/dualCarriageway.ts');
 const G=await L('/src/world/roadGeometry.ts'),{layoutTownscape}=await L('/src/world/townscape.ts'),{useVehicleSet}=await L('/src/assets/carSpecs.ts');
 useVehicleSet('traffic');
 const landmarks=JSON.parse(readFileSync('content/landmarks.json','utf8')),scenes=readdirSync('public/scenes').filter(f=>f.endsWith('.json.gz')).map(f=>f.slice(0,-8)).filter(s=>ids.includes('all')||ids.includes(s)).filter((_,i)=>i%of===part-1);
 const total={scenes:0,boards:0,'pavement by water, metres':0,'  of it open':0,'house walls in water':0,'  of them bare':0,'paths and drives':0,'  over paving or a road':0,'thin towers':0};
+// (By kind, once there are any: what stands on roundabout islands and between the halves of dual carriageways.)
+const more=k=>total[k]=(total[k]??0)+1;
 const HARD=new Set(['paved','yard','parking','street','access']),box=ring=>({ring,x0:Math.min(...ring.map(p=>p.x)),x1:Math.max(...ring.map(p=>p.x)),z0:Math.min(...ring.map(p=>p.z)),z1:Math.max(...ring.map(p=>p.z))});
 const inside=(p,list)=>list.some(b=>p.x>b.x0&&p.x<b.x1&&p.z>b.z0&&p.z<b.z1&&G.insidePolygon(p,b.ring));
 for(const scene of scenes){
@@ -30,6 +32,16 @@ for(const scene of scenes){
   for(const s of out.strips)if(s.kind==='fence'&&!s.rail){
     const m=mid(s);
     if(!gardens.has(`${m.x.toFixed(2)},${m.z.toFixed(2)}`)&&(road(m)?.kind==='pavement'||inside(m,paved))){total.boards++;say('boards',m)}
+  }
+  const rings=roundaboutRings(place).map(g=>box([...g.roads].flatMap(r=>r.centreline))),halves=place.roads.filter(r=>r.pavementProfile?.some(q=>q.reservation)).map(r=>({r,...box(r.centreline)}));
+  const between=p=>halves.some(({r,x0,x1,z0,z1})=>{
+    if(p.x<x0-25||p.x>x1+25||p.z<z0-25||p.z>z1+25)return false;
+    const q=G.sampleRoad(r,p.x,p.z),f=r.pavementProfile.reduce((a,b)=>Math.abs(b.along-q.along)<Math.abs(a.along-q.along)?b:a),half=G.roadHalfWidth(r);
+    return !!f.reservation&&q.lateral>half&&q.lateral<half+f.reservation+.1&&q.distance<=Math.abs(q.lateral)+.05;
+  });
+  for(const s of out.strips){
+    const m=mid(s),on=inside(m,rings)?'island':between(m)?'reservation':'';
+    if(on){const own=gardens.has(`${m.x.toFixed(2)},${m.z.toFixed(2)}`),what=`${on}: ${s.rail?'rail':s.kind}${own?' (garden)':''}`;more(what);if(!s.rail)say(what.replaceAll(' ','-'),m)}
   }
   if(water.length){
     const walls=out.strips.filter(s=>s.kind==='wall'&&inside(mid(s),water.map(w=>({...w,x0:w.x0-3,x1:w.x1+3,z0:w.z0-3,z1:w.z1+3})))||s.kind==='wall'&&water.some(w=>{const m=mid(s);return m.x>w.x0-3&&m.x<w.x1+3&&m.z>w.z0-3&&m.z<w.z1+3}));
