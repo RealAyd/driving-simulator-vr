@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {insidePolygon,nearRoad,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
+import {insidePolygon,nearRoad,roadsNear,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
 
@@ -215,7 +215,7 @@ function findMouths(location:Location):JunctionMouth[]{
       if(location.signals.some(g=>g.stops.some(s=>(s.mapped??[s]).some(p=>p.roadId===piece.id&&Math.abs(p.along-(atEnd?own:0))<25||whole&&p.roadId===whole.on.id&&own+Math.abs(p.along-(whole.onEnd?whole.rest:0))<25))))continue;
       // The road it meets, at its side (not its end: that is the same street carrying on, or a bend).
       let main:Road|null=null,mainHalf=0;
-      for(const o of location.roads){
+      for(const o of roadsNear(location.roads,end.x,end.z)){
         if(o===piece||o===whole?.on||o.level!==road.level||!nearRoad(o,end.x,end.z,roadHalfWidth(o)+1.5))continue;
         const s=sampleRoad(o,end.x,end.z),half=roadHalfWidth(o);
         if(s.distance>half+1.5||s.along<3||s.along>roadLength(o)-3)continue;
@@ -384,7 +384,7 @@ export function mouthTriangles(location:Location,m:JunctionMouth):Array<[Vec2&{d
     const from=m.lineAlong-m.dir*(6+back);
     if(tip<-2||tip>long+2||location.crossings.some(c=>c.roadId===m.road.id&&[tip,from].some(at=>Math.abs(at-c.along)<c.width/2+c.giveWayOffset+.5)||c.roadId===m.road.id&&(tip-c.along)*(from-c.along)<0)||[9.75,8,6].some(b=>{
       const p=mouthPoint(m,b+back,lane);
-      return location.roads.some(o=>{
+      return roadsNear(location.roads,p.x,p.z).some(o=>{
         if(o===m.road||o.level!==m.road.level||!nearRoad(o,p.x,p.z,roadHalfWidth(o)))return false;
         const s=sampleRoad(o,p.x,p.z);
         return s.distance<roadHalfWidth(o)&&Math.abs(s.direction.x*p.dir.x+s.direction.z*p.dir.z)<ALONGSIDE;

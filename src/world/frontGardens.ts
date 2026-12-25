@@ -6,6 +6,8 @@ import type {BoundaryKind,StreetLayout} from './streetscape';
 import type {TownBuilding,TownWall} from './townscape';
 import {withGateways,type InTheWay} from './routeWays';
 import {boxesMeet,standsOn} from './parkedCars';
+import {Spots} from './spots';
+import type {Steps} from './steps';
 
 /**
  * What stands between a mapped home and the pavement: a path to each front door, a drive where there is room (most
@@ -32,7 +34,7 @@ function styleOf(road:Road,t:TownBuilding):BoundaryKind|null{
 
 /** A car on a drive `deep` metres deep, most of the time: nearly always driven in forwards, close to the house or back
  * towards the pavement, always clear of both. */
-function parkOn(id:string,s:number,deep:number,at:(s:number,off:number)=>Vec2,out:Vec2,y:number,layout:StreetLayout,inWay:InTheWay):void{
+function parkOn(id:string,s:number,deep:number,at:(s:number,off:number)=>Vec2,out:Vec2,y:number,layout:StreetLayout,cars:Spots<ReturnType<typeof standsOn>>,inWay:InTheWay):void{
   const roll=(what:string)=>hash(`${id}-${what}`);
   if(roll('car')%100>=CARS)return;
   const models=driveCarModels().filter(m=>parkedSize(CAR_MODELS[m]).length<=deep-CAR_ROOM*2);
@@ -42,7 +44,8 @@ function parkOn(id:string,s:number,deep:number,at:(s:number,off:number)=>Vec2,ou
   if([-.5,0,.5].some(k=>inWay({x:c.x+out.x*k*size.length,z:c.z+out.z*k*size.length},1.3,1.9)))return;
   // (Nor on the car of the drive next to it, where two homes stand at an angle. Wallasey 1.)
   const box=standsOn({model,x:c.x,z:c.z,heading});
-  if(layout.cars.some(o=>Math.hypot(o.x-c.x,o.z-c.z)<7&&boxesMeet(standsOn(o),box)))return;
+  if(cars.near(c,7,o=>boxesMeet(o,box)))return;
+  cars.add(box);
   layout.cars.push({id:`drive-car-${id}`,model,colour:PARKED_CAR_COLOURS[roll('colour')%PARKED_CAR_COLOURS.length]!,x:c.x,z:c.z,heading,y});
   layout.colliders.push({id:`drive-car-${id}`,kind:'parked-vehicle',position:c,headingDeg:heading*180/Math.PI,size:{width:size.width,depth:size.length,height:size.height},occludes:true,shape:'box'});
 }
@@ -77,9 +80,10 @@ function onHardGround(areas:Location['areas']):(p:Vec2)=>boolean{
   return p=>!!cells.get(`${Math.floor(p.x/CELL)},${Math.floor(p.z/CELL)}`)?.some(b=>p.x>=b.x0&&p.x<=b.x1&&p.z>=b.z0&&p.z<=b.z1&&insidePolygon(p,b.polygon));
 }
 
-export function frontGardens(location:Location,fronts:readonly HomeFront[],out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay,between:(p:Vec2)=>boolean=()=>false):void{
-  const mapped=nearBoundary(location.boundaries),hard=location.ground==='paved'?()=>true:onHardGround(location.areas);
+export function* frontGardens(location:Location,fronts:readonly HomeFront[],out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay,between:(p:Vec2)=>boolean=()=>false):Steps{
+  const mapped=nearBoundary(location.boundaries),hard=location.ground==='paved'?()=>true:onHardGround(location.areas),cars=new Spots(7,out.cars.map(standsOn));
   for(const {building:t,wall:w,road} of fronts){
+    yield;
     const len=Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z),u={x:(w.b.x-w.a.x)/len,z:(w.b.z-w.a.z)/len},n=w.out;
     const at=(s:number,off:number):Vec2=>({x:w.a.x+u.x*s+n.x*off,z:w.a.z+u.z*s+n.z*off});
     // From the front wall straight out to the back of the pavement, `s` metres along the wall.
@@ -126,7 +130,7 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
       const away=d>(h.from+h.to)/2,s0=away?h.from+.15:h.to-.15-DRIVE_WIDTH,s1=s0+DRIVE_WIDTH;
       if(!free(at((s0+s1)/2,edge((s0+s1)/2)-1))||hard(at((s0+s1)/2,edge((s0+s1)/2)/2))||builtOn(s0,s1)||overRoad(s0,s1))continue;
       out.pads.push({kind:'drive',corners:[at(s0,edge(s0)),at(s1,edge(s1)),at(s1,0),at(s0,0)],y:y-.002});
-      parkOn(`${t.id}-drive-${h.from.toFixed(1)}`,(s0+s1)/2,edge((s0+s1)/2),at,n,y,out,(p,a,b)=>hard(p)||inWay(p,a,b));
+      parkOn(`${t.id}-drive-${h.from.toFixed(1)}`,(s0+s1)/2,edge((s0+s1)/2),at,n,y,out,cars,(p,a,b)=>hard(p)||inWay(p,a,b));
       gaps.push([s0-.05,s1+.05]);
     }
     if(!style||middle<1.6&&style==='hedge')continue;

@@ -4,6 +4,7 @@ import {areaOf,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRo
 import type {InTheWay} from './routeWays';
 import type {Pad,StreetLayout} from './streetscape';
 import type {TownBuilding} from './townscape';
+import type {Steps} from './steps';
 
 /**
  * What a works' yard has that the map does not say: it gives an industrial estate as one sheet of tarmac, up to the back of the
@@ -23,7 +24,7 @@ const shaped=(ring:readonly Vec2[]):Shape=>({ring,x0:Math.min(...ring.map(p=>p.x
 const within=(p:Vec2,list:readonly Shape[])=>list.some(s=>p.x>s.x0&&p.x<s.x1&&p.z>s.z0&&p.z<s.z1&&insidePolygon(p,s.ring));
 
 /** Adds it to the layout; `doorsOf`: the roller doors along a wall. Returns whether a point is on the grass (no space for a car). */
-export function dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay,doorsOf:(t:TownBuilding,length:number)=>{at:number[];wide:number}):(p:Vec2)=>boolean{
+export function* dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay,doorsOf:(t:TownBuilding,length:number)=>{at:number[];wide:number}):Steps<(p:Vec2)=>boolean>{
   const yards=location.areas.filter(a=>a.kind==='yard'&&areaOf(a.polygon)>=YARD.least).map(a=>shaped(a.polygon));
   if(!yards.length)return ()=>false;
   // (What the map does say of the ground there stays: a car park, a way in, water, a lawn is under the yard anyway.)
@@ -42,6 +43,7 @@ export function dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2
   for(const {road,box} of roads){
     const reach=PATCH.reach+12,here=yards.filter(y=>meets(y,box,reach));
     if(road.pavementWidth<=0||!here.length)continue;
+    yield;
     const bare=bareOf(here,known.filter(k=>meets(k,box,reach)));
     const half=roadHalfWidth(road),length=road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
     for(const side of [-1,1]){
@@ -87,6 +89,7 @@ export function dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2
   const far=(p:Vec2)=>!roads.some(({road,box:b})=>p.x>b.x0-APRON.back&&p.x<b.x1+APRON.back&&p.z>b.z0-APRON.back&&p.z<b.z1+APRON.back&&sampleRoad(road,p.x,p.z).distance<=APRON.back),bare=bareOf(yards,known);
   for(const t of out.town?.buildings??[]){
     if(t.use!=='utility'||!t.palette.startsWith('sheet'))continue;
+    yield;
     for(const w of t.walls){
       const len=Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z);
       if(!w.facesRoad||len<9)continue;
