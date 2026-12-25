@@ -306,11 +306,15 @@ export async function boot():Promise<void>{
   };
   /** Builds a place with the loading screen's percent going from `from` to `to`. */
   let streetKitLoading:Promise<void>|null=null;
+  let warmed:unknown=null;
   const loadLocation=async(id:string,rep:Report,from=0,to=100)=>{
     await streetKitLoading;
     await paced(locationStages(id),(p,step)=>rep(from+(to-from)*p/100,step));
+    // (The place's own only, and once: the car models' templates are never drawn as they stand.)
+    if(warmed===world)return;
     laying++;
-    try{await warmUp(scene.meshes)}finally{laying--}
+    try{await warmUp(world.root.getChildMeshes())}finally{laying--}
+    warmed=world;
   };
   // ---- Tutorial: the home and driving tours, first time by themselves, and from the Tutorial buttons ----
   const tutorial=new Tutorial();
