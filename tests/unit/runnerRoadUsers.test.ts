@@ -351,9 +351,8 @@ describe('road users a question is about',()=>{
     expect(r.asked).toBe(true);
     expect(r.t,'the first question waits for it').toBeGreaterThan(17);
     expect(off,'set going').toBe(0);
-    // (On its way already, as the car behind at a pull-up is: the first question does not wait for one that only drives off. Morden 2,
-    // Churston Drive.)
-    const away=(started:boolean)=>drive(route,line(at(0),at(-400),40),{cyclist:{...cyclist,started,present:started}},go.id,60,()=>[{id:'traffic-1',x:0,z:-122,heading:0,speed:5,halfWidth:.9,halfLength:2.2,why:''}]).t;
+    // (On its way already, as the car behind at a pull-up is: the first question does not wait. Morden 2, Churston Drive.)
+    const away=(started:boolean)=>drive(route,line(at(0),at(-400),40),{cyclist:{...cyclist,started,present:started,speed:started?6:0}},go.id,60,()=>[{id:'traffic-1',x:0,z:-122,heading:0,speed:5,halfWidth:.9,halfLength:2.2,why:''}]).t;
     expect(away(false)-away(true)).toBeGreaterThan(5);
   });
 
@@ -446,11 +445,11 @@ describe('road users a question is about',()=>{
     expect(put+90,'metres it has to come').toBeLessThan(55);
   });
 
-  it('one coming up behind waits for an everyday car there to go by, rather than start a long way back (Hendon 1, The Burroughs: 24 s at the kerb for the cyclist)',()=>{
+  for(const [where,starts] of [['set going on the way: Hendon 1, The Burroughs, 24 s at the kerb for the cyclist',-60],['set going at the kerb: Farnborough 1, Alexandra Road, 10 s',-99.5]] as const)it(`one coming up behind waits for an everyday car there to go by, rather than start a long way back (${where})`,()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[at(150),at(-300)];
     const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
-      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'cyclist',at:at(-90)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'cyclist',at:at(-60),delay:0}]}]};
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'cyclist',at:at(-90)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'cyclist',at:at(starts),delay:0}]}]};
     // An everyday car 60 m behind the learner's, which goes by as that pulls up, or stands there.
     const set=(goesBy:boolean)=>{
       let put=NaN,near=NaN,follower=60;

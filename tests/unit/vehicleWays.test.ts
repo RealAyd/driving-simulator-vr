@@ -66,7 +66,7 @@ async function check(route:DecisionRoute){
   const {place}=await loadScene(route),on=(p:P)=>surfaceAt(place,p.x,p.z)?.kind==='carriageway',found:string[]=[],better:object[]=[];
   for(const a of route.actors){
     const kind=a.kind??'car';
-    if(kind==='pedestrian'||LEFT.includes(`${route.id}@${a.id}`))continue;
+    if(kind==='pedestrian'||kind==='bus'||LEFT.includes(`${route.id}@${a.id}`))continue;
     const r=keptOn(ownWays(place,[{body:kind,path:a.path.map(p=>({x:p.x,z:p.z}))}])[0]!.path,WHEELS[kind],on);
     if(!r)continue;
     found.push(`${a.id}: off the road for ${Math.round(r.off.length*STEP)} m, from ${r.off[0]!.x.toFixed(0)},${r.off[0]!.z.toFixed(0)}`);

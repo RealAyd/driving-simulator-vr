@@ -15,7 +15,6 @@ async function asked(id:string,scenario:string){
 }
 describe('the lights a question is about',()=>{
   it.each([
-    ['cambridge-brookmount-court-1','hedges-drive-lights','its point in the middle of a wide junction: none were held'],
     ['northwich-1','winnington-lane-lights','the same'],
     ['southampton-maybush-1','romsey-crossing','the line of the way back was nearer; asked 78 m off'],
     ['hinckley-1','brookside-lights','the car stood at a line half a kilometre on'],
@@ -29,5 +28,10 @@ describe('the lights a question is about',()=>{
     const first=from('approach'),last=from('clear');
     expect(first.far).toBeLessThan(47);expect(first.ahead).toBeGreaterThan(10);
     expect(last.far).toBeLessThan(6);expect(last.ahead).toBeGreaterThan(0);
+  },120_000);
+  // (Its point in the middle of a wide junction: none were held. Asked once now, the lights changing with the car almost at the line.)
+  it('cambridge-brookmount-court-1, hedges-drive-lights: the line the car comes to, asked close to it',async()=>{
+    const {off,from}=await asked('cambridge-brookmount-court-1','hedges-drive-lights'),at=from('amber');
+    expect(off).toBeLessThan(3);expect(at.far).toBeLessThan(12);expect(at.ahead).toBeGreaterThan(5);
   },120_000);
 });
