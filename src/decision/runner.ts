@@ -1000,6 +1000,9 @@ export class DecisionRunner{
     // finishes, where junctions come close together).
     for(const ch of new Set([c,...this.inHand()]))for(const st of ch.starts){
       const key=`${ch.id}/${st.actor}`;
+      // (Not while a question at the very place the car stands for that one is still to be asked: at the kerb the one before waited for
+      // traffic to go by, and the cyclist of the next had gone by with it. Stafford 2, Mahogany Drive.)
+      if(ch!==c&&!this.released&&this.sameStand(c,ch,st.actor))continue;
       if(!this.started.has(key)&&(s>=this.s(st.at)&&!this.tooSoon(ch,st,s)||this.setOffNow(ch,st,s))){
         // (One already set going by another challenge, as a road user that two challenges share, goes on as it is.)
         if([...this.started].some(k=>k.endsWith(`/${st.actor}`))){this.started.add(key);continue}
@@ -1192,6 +1195,11 @@ export class DecisionRunner{
     return def.kind!=='pedestrian'&&car.speed>DRIVING_ON&&Math.hypot(car.x-from.x,car.z-from.z)<NEARER_CAR?null:0;
   }
 
+  /** Whether the car is to stand for the question it is at where it stands for the one a road user of the next challenge is about. */
+  private sameStand(c:ChallengeDef,next:ChallengeDef,id:string):boolean{
+    const here=c.place[this.stage]?.pause,then=this.momentOf(next,id)?.place.pause;
+    return here?.kind==='stop'&&then?.kind==='stop'&&Math.abs(this.s(here.at)-this.s(then.at))<AT_LINE;
+  }
   /** The moment a road user is set going for: the first that waits for it, in the challenge that starts it or the next. */
   private momentOf(c:ChallengeDef,id:string):{place:StagePlace;next:boolean}|null{
     const at=this.route.challenges.indexOf(c);
