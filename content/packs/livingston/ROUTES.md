@@ -57,3 +57,7 @@ counted as in the junction in hand); the car's line moved 0.6 m at the turn into
 pavement. The camera at the give way lines is turned further right than on earlier routes, so the car waited for is in
 the picture. After review: the mini-roundabout is asked as ahead, not a right turn (the way out is about 20 degrees
 off straight on, and the only other exit is on the left), and its car is met closer in, under 3 s away.
+
+### After the review, 25 December 2026
+
+Challenges 7 and 8 are said 256 m apart, not 300: the words for the lights now come 74 m before the question, in time to act on. The two places are 330 m apart.

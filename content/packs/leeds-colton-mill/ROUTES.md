@@ -14,7 +14,7 @@ From the centre by Bullerthorpe Lane and Stile Hill Way to Selby Road, left at t
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Roundabout, ahead: Bullerthorpe Lane at the Stile Hill Way roundabout | A white car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 1 | Roundabout, right: Bullerthorpe Lane at the Stile Hill Way roundabout | A white car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 2 | Traffic lights, left: Stile Hill Way on to Selby Road | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
 | 3 | Roundabout, left: Selby Road at Skyliner Roundabout | A grey car from the right | Mirrors, signal left; look right, give way; look right, go |
 | 4 | Pull up on Colton Lane | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |

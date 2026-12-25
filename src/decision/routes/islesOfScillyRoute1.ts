@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CARN_RIGHT_CAR,CHURCH_PEDESTRIAN,CYCLIST,OLD_TOWN_PEDESTRIAN,OLD_TOWN_RIGHT_CAR,THOMAS_RIGHT_CAR,WELL_RIGHT_CAR} from './islesOfScillyRoute1Paths';
 
 /**
- * St Mary's, Telegraph Road and Old Town Lane: eight challenges on a loop from the test centre in Hugh Town: right on to Carn Thomas, pulling up and moving off on Telegraph Road, right on to Parting Carn Lane, right into Old Town Lane across oncoming traffic, two pedestrians stepping out, and right into Well Cross across oncoming traffic. Chosen from the map and the published evidence (content/packs/isles-of-scilly/ROUTES.md). Scene isles-of-scilly-route-1
+ * St Mary's, Telegraph Road and Old Town Lane: eight challenges on a loop from the test centre in Hugh Town: right on to Carn Thomas, pulling up and moving off on Telegraph Road, right into Parting Carn Lane across oncoming traffic, right into Old Town Lane across oncoming traffic, two pedestrians stepping out, and right into Well Cross across oncoming traffic. Chosen from the map and the published evidence (content/packs/isles-of-scilly/ROUTES.md). Scene isles-of-scilly-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -28,10 +28,10 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'thomas-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-385.0,-88.6)},when:{actor:'thomas-right-car',at:p(-338.3,-103.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'thomas-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-379.6,-93.3)},when:{actor:'thomas-right-car',at:p(-338.3,-103.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Church Road, at the edge of Carn Thomas.'}},
-  'carn-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(376.2,-363.1)},when:{actor:'carn-right-car',at:p(408.7,-349.0)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Pump Road, at the edge of Parting Carn Lane.'}},
+  'carn-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(376.2,-363.1)},when:{actor:'carn-right-car',at:p(402.0,-394.1)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting to turn right into Parting Carn Lane.'}},
   'old-town-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(614.3,-309.0)},when:{actor:'old-town-right-car',at:p(649.1,-320.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Old Town Lane.'}},
   'well-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-481.5,45.3)},when:{actor:'well-right-car',at:p(-519.4,53.3)},frame:{yaw:-10,pitch:40,shift:-4},
@@ -45,7 +45,7 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   briefing:'Isles of Scilly: Telegraph Road and Old Town Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-610,z:72,headingDeg:82},
   through:pts([[-479.1,42.7],[-411.2,-50.1],[-118.4,-197.6],[249.9,-321.1],[490.9,-292.5],[561.3,-169.5],[465.7,99.9],[132.2,325.2],[-229.8,131.3],[-449,32.7],[-504,17.4]]),
-  shifts:[{from:p(-118.7,-199.4),to:p(-96.8,-211.3),left:0.5}],
+  shifts:[{from:p(-154.5,-173.7),to:p(-135.2,-187.6),left:0.5}],
   actors:[
     {id:'thomas-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(THOMAS_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -68,8 +68,8 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       quiet:[{x:-385,z:-89,radius:18},{x:-338,z:-103,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-397.3,-75.5)},frame:{yaw:0,pitch:22},state:'On Church Road, Carn Thomas ahead.'},
-        line:{pause:{kind:'stop',at:p(-385.0,-88.6)},when:{actor:'thomas-right-car',at:p(-338.3,-103.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-385.0,-88.6)},when:{actor:'thomas-right-car',at:p(-391.8,-93.6)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-379.6,-93.3)},when:{actor:'thomas-right-car',at:p(-338.3,-103.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-379.6,-93.3)},when:{actor:'thomas-right-car',at:p(-391.8,-93.6)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -126,14 +126,14 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       title:'Pulling up on the left',
       where:'Telegraph Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-151.1,-176.0),
-      starts:[{actor:'cyclist',at:p(-151.1,-176.0),delay:0}],
-      endAt:p(-96.8,-211.3),
+      instructAt:p(-185.2,-153.1),
+      starts:[{actor:'cyclist',at:p(-185.2,-153.1),delay:0}],
+      endAt:p(-135.8,-187.1),
       selfCancel:false,
-      quiet:[{x:-97,z:-211,radius:36},{x:-150,z:-177,radius:48}],
+      quiet:[{x:-136,z:-187,radius:36},{x:-150,z:-177,radius:48}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-118.7,-199.4)},frame:{yaw:-15,pitch:28},state:'On Telegraph Road.'},
-        stopped:{pause:{kind:'stop',at:p(-96.8,-211.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-156.1,-172.6)},frame:{yaw:-15,pitch:28},state:'On Telegraph Road.'},
+        stopped:{pause:{kind:'stop',at:p(-135.8,-187.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -182,15 +182,15 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       title:'Moving off',
       where:'Telegraph Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-96.8,-211.3),
-      starts:[{actor:'cyclist',at:p(-151.1,-176.0),delay:0}],
-      endAt:p(-61.8,-211.5),
-      quietUntil:p(-21.9,-208.7),
-      quiet:[{x:-97,z:-211,radius:42}],
+      instructAt:p(-135.8,-187.1),
+      starts:[{actor:'cyclist',at:p(-185.2,-153.1),delay:0}],
+      endAt:p(-106.7,-206.3),
+      quietUntil:p(-70.9,-212.0),
+      quiet:[{x:-136,z:-187,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-96.8,-211.3)},when:{actor:'cyclist',at:p(-115.1,-200.4)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-135.8,-187.1)},when:{actor:'cyclist',at:p(-152.7,-174.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-96.8,-211.3)},when:{actor:'cyclist',at:p(-61.3,-211.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-135.8,-187.1)},when:{actor:'cyclist',at:p(-106.7,-206.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -231,17 +231,19 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {
       id:'carn-right',
       turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Pump Road, right on to Parting Carn Lane',
-      instruction:'At the end of the road, turn right, please.',
+      title:'Right turn across oncoming traffic',
+      where:'Pump Road, right into Parting Carn Lane',
+      instruction:'Take the next road on the right, please.',
       instructAt:p(252.5,-323.2),
       starts:[{actor:'carn-right-car',at:p(252.5,-323.2),delay:0}],
       endAt:p(425.8,-339.4),
-      quiet:[{x:376,z:-363,radius:18},{x:409,z:-349,radius:14}],
+      quiet:[{x:376,z:-363,radius:14},{x:402,z:-394,radius:22},{x:252,z:-323,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(361.8,-352.5)},frame:{yaw:0,pitch:22},state:'On Pump Road, Parting Carn Lane ahead.'},
-        line:{pause:{kind:'stop',at:p(376.2,-363.1)},when:{actor:'carn-right-car',at:p(408.7,-349.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(376.2,-363.1)},when:{actor:'carn-right-car',at:p(394.3,-387.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(361.8,-352.5)},frame:{yaw:0,pitch:20},state:'On Pump Road.'},
+        centre:{pause:{kind:'stop',at:p(376.2,-363.1)},when:{actor:'carn-right-car',at:p(402.0,-394.1)},frame:{yaw:0,pitch:32},
+          state:'Waiting to turn right into Parting Carn Lane.'},
+        clear:{pause:{kind:'stop',at:p(376.2,-363.1)},when:{actor:'carn-right-car',at:p(364.2,-349.9)},frame:{yaw:40,pitch:32},
+          state:'Still waiting to turn right.'}
       },
       stages:[
         {
@@ -251,44 +253,40 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Parting Carn Lane know where you are going.'}},
+              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
+          next:{then:'centre'},
           explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Parting Carn Lane from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car coming along Parting Carn Lane from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The grey car was coming towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming along Parting Carn Lane from the right was close.'
+          explain:'Wait: the grey car coming towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['look-left','mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the grey car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Parting Carn Lane',
+              message:'Look into Parting Carn Lane before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and Parting Carn Lane was clear: this was the time to go.'}}
+              message:'The grey car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the grey car had gone by.'
+          explain:'Check Parting Carn Lane is clear, then turn: the grey car had gone by.'
         }
       ]
     },
