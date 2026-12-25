@@ -1268,10 +1268,11 @@ export class DecisionRunner{
     return this.focus(c,s,way,into,light);
   }
 
-  /** Whether the stage in hand is the first of its challenge to wait on this road user's place, and its answer is to go. */
+  /** Whether the stage in hand is about this road user though its way is clear of the car's: one to wait for (signalling to turn
+   * off before the car, and not to be trusted: Pontefract 2), or the first to wait on its place with going as the answer. */
   private firstAsked(c:ChallengeDef,id:string|undefined):boolean{
     const i=c.stages.findIndex(x=>x.id===this.stage);
-    return c.stages[i]?.safe==='go'&&!c.stages.slice(0,i).some(x=>c.place[x.id]?.when?.actor===id);
+    return c.stages[i]?.safe==='wait'||c.stages[i]?.safe==='go'&&!c.stages.slice(0,i).some(x=>c.place[x.id]?.when?.actor===id);
   }
   /** Whether someone at `at`, on their way to `next`, is still coming towards the car. */
   private isAhead(at:Vec2,next:Vec2,car:Vec2):boolean{return (next.x-at.x)*(car.x-at.x)+(next.z-at.z)*(car.z-at.z)>0}

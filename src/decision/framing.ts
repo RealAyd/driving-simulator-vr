@@ -111,7 +111,7 @@ export function bareRound(place:Location,car:Pose):Bare{
 }
 
 /** How far round from the place's own framing, how high, and how far back the camera may go. */
-const TURNS=[0,10,-10,20,-20,30,-30,40,-40,50,-50,60,-60,70,-70,80,-80,90,-90],PITCHES=[17,20,23,26,30,35,40],BACKS=[8.15,9.5,11,13,16,20];
+const TURNS=[0,10,-10,20,-20,30,-30,40,-40,50,-50,60,-60,70,-70,80,-80,90,-90,110,-110,130,-130,155,-155,180],PITCHES=[17,20,23,26,30,35,40],BACKS=[8.15,9.5,11,13,16,20];
 /** How much of the usual lens's width the picture takes in: drawn closer, what is far off is large enough to make out. */
 const CLOSER=[1,.7,.5],CLOSER_COST=[0,.3,.6];
 /** How high whoever or whatever the question is about is to be in the picture (a share of half its width; a wide
@@ -206,21 +206,25 @@ function along(e:Vec3,dx:number,dy:number,dz:number,t:Box):number{
   return a<b?a:Infinity;
 }
 /** What fills the free part of the picture near the camera: the shares that are walls, roofs, hedges and crowns, bare ground, and
- * signs, people and vehicles (`tall` without the learner's car). */
-function fills(e:Vec3,look:Vec3,lens:Lens,free:Free,tall:readonly Box[],bare:Bare):{built:number;bare:number;thing:number}{
+ * signs, people and vehicles (`tall` without the learner's car). `spare`: no need to go on once it costs more than this. */
+function fills(e:Vec3,look:Vec3,lens:Lens,free:Free,tall:readonly Box[],bare:Bare,spare=Infinity):{built:number;bare:number;thing:number}{
   const near=tall.filter(t=>!t.thin&&Math.hypot(t.x-e.x,t.z-e.z)-t.reach<(t.small?NEAR_FILL:FAR_FILL)),[across,up]=FILL_RAYS;
   const f={x:look.x-e.x,y:look.y-e.y,z:look.z-e.z},n=Math.hypot(f.x,f.y,f.z),flat=Math.hypot(f.x,f.z)||1e-9,sin=f.y/n,cos=flat/n,tx=Math.tan(lens.halfAcross),ty=Math.tan(lens.halfUp);
   let built=0,ground=0,thing=0;
-  for(let i=0;i<across;i++)for(let j=0;j<up;j++){
+  const all=across*up,shares=()=>({built:built/all,bare:ground/all,thing:thing/all});
+  for(let i=0;i<across;i++){
+    if(i&&fillCost(shares())>spare)break;
+    for(let j=0;j<up;j++){
     const X=(free.left+(free.right-free.left)*(i+.5)/across)*tx,Y=(free.bottom+(free.top-free.bottom)*(j+.5)/up)*ty,m=Math.sqrt(1+X*X+Y*Y);
     const dx=(f.x/n-f.z/flat*X-f.x/flat*sin*Y)/m,dy=(f.y/n+cos*Y)/m,dz=(f.z/n+f.x/flat*X-f.z/flat*sin*Y)/m;
     let far=Math.min(FAR_FILL,dy<0?-e.y/dy:Infinity),what:Box|null=null;
     for(const t of near){const d=along(e,dx,dy,dz,t);if(d<far){far=d;what=t}}
     if(what){if(what.small){if(far<NEAR_FILL)thing++}else built+=(what.leaves?.6:1)*Math.min(1,(FAR_FILL-far)/(FAR_FILL-NEAR_FILL))}
     else if(far<NEAR_FILL&&bare(e.x+dx*far,e.z+dz*far))ground++;
-  }
-  return {built:built/across/up,bare:ground/across/up,thing:thing/across/up};
+  }}
+  return shares();
 }
+const fillCost=(f:{built:number;bare:number;thing:number})=>Math.max(0,f.built-FILL.built)*FILL.builtCost+Math.max(0,f.bare-FILL.bare)*FILL.bareCost+Math.max(0,f.thing-FILL.thing)*FILL.thingCost;
 
 /** Where the next one would come from, as far back along its way as is seen from the car: not from behind the corner house. */
 function whereSeen({at,meets,gone}:Subject,tall:readonly Box[]):Vec2{
@@ -267,8 +271,6 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const others=(subject.also??[]).map(p=>({x:p.x,y:p.y,z:p.z})),turned:Vec3|null=into?{x:into.x,y:.3,z:into.z}:null;
   const large=usual.halfUp<usual.halfAcross?SEEN_WIDE:SEEN;
   const lenses=CLOSER.map(k=>closer(usual,k));
-  // (Drawn closer, further back is no smaller: it costs less.)
-  const move=(yaw:number,pitch:number,back:number,k:number)=>Math.abs(((yaw-frame.yaw+540)%360)-180)/(subject.up?22:45)+Math.abs(pitch-(frame.high??LOW))/14+(back-BACKS[0]!)/(k?7:3.5);
   /** What stands before the car, whoever is asked about and the road turned into, seen from there: its price (Infinity: no place for a
    * camera). The same however the camera there is turned, and whatever its lens. */
   const hides=(e:Eye):number=>{
@@ -323,41 +325,64 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(thin.length)c+=thin.reduce((s,t)=>{if(t.low)return s;const d=Math.hypot(t.x-e.x,t.z-e.z);if(d<AT_LENS&&e.y<t.height+1)return s+4;return d<NEAR_POST&&POST_AT.some(y=>y<=t.height&&inside(on({x:t.x,y,z:t.z}),free))?s+NEAR_POST_COST*Math.min(1,(NEAR_POST-d)/6):s},0);
     if(small.length)c+=small.filter(t=>{const d=Math.hypot(t.x-e.x,t.z-e.z);if(d>NEAR_LENS+Math.max(t.halfWidth,t.halfDepth))return false;const q=on({x:t.x,y:(t.from+t.height)/2,z:t.z});return !!q&&Math.abs(q.x)<1.25&&q.y<free.top&&q.y>free.bottom-.6}).length*1.5;
     if(c>=most)return Infinity;
-    const {built,bare:grass,thing}=fills(e,look,lens,free,round,bare);
-    return c+Math.max(0,built-FILL.built)*FILL.builtCost+Math.max(0,grass-FILL.bare)*FILL.bareCost+Math.max(0,thing-FILL.thing)*FILL.thingCost;
+    return c+fillCost(fills(e,look,lens,free,round,bare,most-c));
   };
   let best:{cost:number;shot:Shot}|null=null;
+  // The free part of the picture as angles from its middle, for each lens.
+  const parts=lenses.map(lens=>{
+    const tanX=Math.tan(lens.halfAcross),tanY=Math.tan(lens.halfUp);
+    return {lens,left:Math.atan((free.left+ROOM)*tanX),right:Math.atan((free.right-ROOM)*tanX),bottom:Math.atan((free.bottom+ROOM)*tanY),top:Math.atan((free.top-ROOM)*tanY),want:Math.atan((free.top-(free.top-free.bottom)*.2)*tanY)};
+  });
+  /** A place for a camera: what is the same for every lens and way of turning it there. */
+  interface From{e:Eye;hides?:number;to:number;l:number;r:number;wl:number;wr:number;t:number|null}
+  const places=new Map<number,From>();
+  const placeOf=(id:number,yaw:number,pitch:number,back:number):From=>{
+    const known=places.get(id);if(known)return known;
+    // (Angles from straight at the car; the road turned into, where it fits with them.)
+    const e=eyeAt(yaw,pitch,back),to=Math.atan2(-e.x,e.z),angle=(p:Vec3)=>{const a=Math.atan2(p.x-e.x,-(p.z-e.z))-to;return Math.atan2(Math.sin(a),Math.cos(a))};
+    const sides=must.map(angle),l=Math.min(...sides),r=Math.max(...sides),spread=loose?user.map(angle):[],from={e,to,l,r,wl:Math.min(l,...spread),wr:Math.max(r,...spread),t:turned?angle(turned):null};
+    places.set(id,from);return from;
+  };
   // (The nearest to the place's own framing first: most of the rest then cost more before anything is worked out.)
-  const cameras:Array<{base:number;yaw:number;pitch:number;back:number;k:number;from:{e:Eye;hides?:number}}>=[];
-  for(const turn of TURNS)for(const pitch of PITCHES)for(const back of BACKS){
-    const yaw=((frame.yaw+turn+540)%360)-180,from={e:eyeAt(yaw,pitch,back)};
-    CLOSER.forEach((_,k)=>cameras.push({base:move(yaw,pitch,back,k)+CLOSER_COST[k]!,yaw,pitch,back,k,from}));
-  }
-  cameras.sort((a,b)=>a.base-b.base);
-  for(const {base,yaw,pitch,back,k,from} of cameras){
+  for(const {base,turn,pitch,back,k,id} of cameras(!!subject.up,frame.high??LOW)){
     if(best&&base>=best.cost)break;
-    const lens=lenses[k]!,tanX=Math.tan(lens.halfAcross),tanY=Math.tan(lens.halfUp),across=(x:number)=>Math.atan(x*tanX),up=(y:number)=>Math.atan(y*tanY),e=from.e;
-    // Turned so that both fit across, the pair in the middle of the free part: angles from straight at the car.
-    const to=Math.atan2(-e.x,e.z),angle=(p:Vec3)=>{const a=Math.atan2(p.x-e.x,-(p.z-e.z))-to;return Math.atan2(Math.sin(a),Math.cos(a))};
-    // (And the road turned into, where it fits with them.)
-    const wanted=loose?user:[],sides=must.map(angle),spread=wanted.map(angle),fit=(l:number,r:number)=>{const least=r-across(free.right-ROOM),most=l-across(free.left+ROOM);return least>most||r-l>Math.PI*.9?null:{at:(least+most)/2,room:(most-least)/2}};
-    const l=Math.min(...sides),r=Math.max(...sides),t=turned?angle(turned):null;
-    const wl=Math.min(l,...spread),wr=Math.max(r,...spread);
-    const heading=(t===null?null:fit(Math.min(wl,t),Math.max(wr,t))??(loose?fit(Math.min(l,t),Math.max(r,t)):null))??(loose?fit(wl,wr):null)??fit(l,r);
+    const yaw=((frame.yaw+turn+540)%360)-180,from=placeOf(id,yaw,pitch,back),{e,to,l,r,wl,wr,t}=from,part=parts[k]!;
+    if(best&&base+(from.hides??0)>=best.cost)continue;
+    // Turned so that both fit across, the pair in the middle of the free part.
+    const fit=(l:number,r:number)=>{const least=r-part.right,most=l-part.left;return least>most||r-l>Math.PI*.9?null:{at:(least+most)/2,room:(most-least)/2}};
+    // (Not all of them: whoever is asked about, or where they would come from, before the road turned into.)
+    const heading=(t===null?null:fit(Math.min(wl,t),Math.max(wr,t)))??(loose?fit(wl,wr)??(t===null?null:fit(Math.min(l,t),Math.max(r,t))):null)??fit(l,r);
     if(heading===null)continue;
     // (Turned a little to either side of that too, where all still fit: a post or a wall is then out of the picture.)
     for(const pan of PANS){
-    if(pan&&(heading.room<PAN_ROOM||best&&base+PAN_COST+(from.hides??0)>=best.cost))continue;
-    const facing=to+heading.at+pan*heading.room;
-    // Tilted so that both fit up and down, with the sky line in the picture a little under the top where it can be.
-    const rise=(p:Vec3)=>{const f=(p.x-e.x)*Math.sin(facing)-(p.z-e.z)*Math.cos(facing);return f>.1?Math.atan2(p.y-e.y,f):-1.4};
-    const heights=must.map(rise),flattest=up(free.bottom+ROOM)-Math.min(...heights),steepest=up(free.top-ROOM)-Math.max(...heights);
-    if(flattest>steepest)continue;
-    const want=up(free.top-(free.top-free.bottom)*.2),down=Math.max(flattest,Math.min(steepest,want));
-    const reach=Math.hypot(e.x,e.z),look={x:e.x+Math.sin(facing)*reach,y:e.y-Math.tan(down)*reach,z:e.z-Math.cos(facing)*reach};
-    const c=cost(base+(pan?PAN_COST:0),from,look,lens,best?.cost??Infinity);
-    if(Number.isFinite(c)&&(!best||c<best.cost))best={cost:c,shot:{yaw,pitch,back,look,...(k?{halfAcross:lens.halfAcross}:{})}};
+      if(pan&&(heading.room<PAN_ROOM||best&&base+PAN_COST+(from.hides??0)>=best.cost))continue;
+      const facing=to+heading.at+pan*heading.room,sin=Math.sin(facing),cos=Math.cos(facing);
+      // Tilted so that both fit up and down, with the sky line in the picture a little under the top where it can be.
+      let lowest=Infinity,highest=-Infinity;
+      for(const p of must){const f=(p.x-e.x)*sin-(p.z-e.z)*cos,rise=f>.1?Math.atan2(p.y-e.y,f):-1.4;lowest=Math.min(lowest,rise);highest=Math.max(highest,rise)}
+      const flattest=part.bottom-lowest,steepest=part.top-highest;
+      if(flattest>steepest)continue;
+      const down=Math.max(flattest,Math.min(steepest,part.want));
+      const reach=Math.hypot(e.x,e.z),look={x:e.x+sin*reach,y:e.y-Math.tan(down)*reach,z:e.z-cos*reach};
+      const c=cost(base+(pan?PAN_COST:0),from,look,part.lens,best?.cost??Infinity);
+      if(Number.isFinite(c)&&(!best||c<best.cost))best={cost:c,shot:{yaw,pitch,back,look,...(k?{halfAcross:part.lens.halfAcross}:{})}};
     }
   }
   return best?.shot??null;
+}
+
+/** Every camera tried, the nearest to a place's own framing first: how far round from it, how high, how far back and with which lens, and
+ * what moving there costs. (The same for every question of a kind: worked out once.) */
+interface Camera{base:number;turn:number;pitch:number;back:number;k:number;id:number}
+const lists=new Map<string,Camera[]>();
+function cameras(up:boolean,high:number):Camera[]{
+  const key=`${up} ${high}`,known=lists.get(key);if(known)return known;
+  const all:Camera[]=[];let id=0;
+  // (Drawn closer, further back is no smaller: it costs less.)
+  for(const turn of TURNS)for(const pitch of PITCHES)for(const back of BACKS){
+    CLOSER.forEach((_,k)=>all.push({base:Math.abs(turn)/(up?22:45)+Math.abs(pitch-high)/14+(back-BACKS[0]!)/(k?7:3.5)+CLOSER_COST[k]!,turn,pitch,back,k,id}));
+    id++;
+  }
+  lists.set(key,all.sort((a,b)=>a.base-b.base));
+  return all;
 }
