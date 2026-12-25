@@ -220,6 +220,9 @@ describe('on the routes',()=>{
         if(s<last-.1)wrong.push(`${key}/${st.id}: before the question before it`);
         last=s;
         const {line}=pause.kind==='stop'?standFor(place,way,lines,c,st.id,was.get(c.place[st.id]!.pause.at)!):{line:undefined};
+        // (Never at a line of another place the way comes to later: 776 m on, the car stood at red lights for good. Hinckley 1, Brookside.)
+        const from=was.get(c.place[st.id]!.pause.at)!;
+        if(Math.abs(s-from)>40)wrong.push(`${key}/${st.id}: ${(s-from).toFixed(0)} m on from where it is written`);
         if(!line)continue;
         const by=behind(way,s,line.line),excused=EXCEPTIONS[key]??EXCEPTIONS[`${key}/${st.id}`];
         if(by<0||by>1&&!excused)wrong.push(`${key}/${st.id}: ${by.toFixed(2)} m behind ${line.line.id}`);

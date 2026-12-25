@@ -3,8 +3,9 @@ import {buildCentre,centreBbox} from './buildCentre.js';
 import {fetchArriving,fetchPatiently} from '../assets/arriving';
 import {fetchPacked} from '../assets/packed';
 import {hasFile} from '../assets/versioned';
-import {loadLandmarks,rightBuildings} from '../world/rightBuildings';
+import {loadLandmarks,rightSteps} from '../world/rightBuildings';
 import {Sea,type SeaPack} from '../world/sea';
+import {breath,inStretches} from '../world/steps';
 
 /**
  * Areas built on the phone: the OpenStreetMap data round a point (a test centre from the list, a postcode, a
@@ -130,7 +131,8 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
     built='Built just now from OpenStreetMap data';
   }
   const location=parseLocation(raw);
-  rightBuildings(location,landmarks);
+  await breath();
+  await inStretches(rightSteps(location,landmarks));
   if(stage&&!stage.lived)location.streetParking=0;
   if(stage?.blocks)location.blocks.push(...stage.blocks);
   const scenario=parseScenario({

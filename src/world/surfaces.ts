@@ -139,11 +139,11 @@ export function macroTexture(scene:Scene,kind:SurfaceKind):Texture{
         }
       }
     }
-    // (Grass is never one green: drier, yellower patches and lusher ones.)
+    // (Grass is never one green: drier, yellower patches and lusher ones; a little, or a lawn seen from above is brown here and blue there.)
     const dry=kind==='grass'?valueNoise(rand,7):null;
     for(let y=0,i=0;y<N;y++)for(let x=0;x<N;x++,i++){
       const v=Math.min(1,shade[i]!)*255,w=dry?dry(x*k,y*k)-.5:0;
-      img.data[i*4]=Math.min(255,Math.round(v*(1+w*.2)));img.data[i*4+1]=Math.round(v);img.data[i*4+2]=Math.min(255,Math.round(v*(1-w*.3)));img.data[i*4+3]=255;
+      img.data[i*4]=Math.min(255,Math.round(v*(1+w*.09)));img.data[i*4+1]=Math.round(v);img.data[i*4+2]=Math.min(255,Math.round(v*(1-w*.1)));img.data[i*4+3]=255;
     }
     ctx.putImageData(img,0,0);
     tex.update(true);
