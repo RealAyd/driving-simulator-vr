@@ -4,7 +4,7 @@ import {layoutTownscape,type TownBuilding} from '../../src/world/townscape';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import {planChurch} from '../../src/world/churches';
 import {buildingGeometry,parkedFootprints,shadeSize,type Geometry} from '../../src/world/streetscapeMesh';
-import {CAR_MODELS,parkedSize,type CarModelId} from '../../src/assets/carSpecs';
+import {CAR_MODELS,fewerParked,parkedSize,type CarModelId} from '../../src/assets/carSpecs';
 import {shopfrontVariant} from '../../src/assets/ukShopfronts';
 import {REGIONS,type RegionName} from '../../src/world/sceneryTextures';
 import {areaOf,insidePolygon} from '../../src/world/roadGeometry';
@@ -438,5 +438,16 @@ describe('the long wall of a row of homes',()=>{
       const panes=facesOf(d,'window').filter(f=>f.every(p=>Math.abs((p[0]!-w.a.x)*w.out.x+(p[2]!-w.a.z)*w.out.z)<.05)).map(f=>f.map(p=>(p[0]!-w.a.x)*u.x+(p[2]!-w.a.z)*u.z));
       for(const b of boxes)expect(panes.some(p=>Math.min(...p)<b.s1&&Math.max(...p)>b.s0),`pipe at ${b.s0.toFixed(1)} on wall ${i}`).toBe(false);
     }
+  });
+});
+
+describe('the parked cars a phone draws',()=>{
+  const cars=Array.from({length:400},(_,i)=>({id:i%5?`park-car-${i}`:`drive-car-${i}`,model:['van','small','saloon'][i%7%3]!,x:(i*37)%300,z:(i*53)%200}));
+  it('are half of each square of a car park, and the same ones when a car elsewhere goes',()=>{
+    const drawn=fewerParked(cars),square=(c:{x:number;z:number})=>`${Math.floor(c.x/100)},${Math.floor(c.z/100)}`;
+    expect(drawn.filter(c=>c.id.startsWith('drive'))).toHaveLength(80);
+    for(const k of new Set(cars.map(square)))expect(drawn.filter(c=>c.id.startsWith('park')&&square(c)===k).length).toBe(Math.floor(cars.filter(c=>c.id.startsWith('park')&&square(c)===k).length/2));
+    for(const k of new Set(cars.map(square)))for(const m of ['van','small','saloon']){const of=(l:typeof cars)=>l.filter(c=>c.id.startsWith('park')&&square(c)===k&&c.model===m).length;expect(Math.abs(of(drawn)-of(cars)/2)).toBeLessThanOrEqual(.5)}
+    expect(fewerParked(cars.slice(1)).map(c=>c.id)).toEqual(drawn.map(c=>c.id).filter(id=>id!=='drive-car-0'));
   });
 });
