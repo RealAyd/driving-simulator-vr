@@ -1,9 +1,8 @@
 {
  "brentwood-1": {
   "share": 0.8,
-  "known": 3,
+  "known": 2,
   "challenges": [
-   "station-crossing",
    "queens-road-roundabout",
    "high-street-lights"
   ]
@@ -18,7 +17,7 @@
   ]
  },
  "brentwood-3": {
-  "share": 0.91,
+  "share": 0.92,
   "known": 7,
   "challenges": [
    "crescent-emerge",
@@ -32,12 +31,14 @@
  },
  "brentwood-4": {
   "share": 0.99,
-  "known": 6,
+  "known": 8,
   "challenges": [
    "warley-hill-emerge",
    "drive-mini",
    "eagle-way-left",
    "clive-road-right",
+   "warley-gap-pull-up",
+   "warley-gap-move-off",
    "warley-road-emerge",
    "junction-road-left"
   ]
@@ -163,7 +164,7 @@
   ]
  },
  "gillingham-2": {
-  "share": 0.84,
+  "share": 0.83,
   "known": 0,
   "challenges": []
  },
@@ -252,7 +253,7 @@
   ]
  },
  "chesterfield-2": {
-  "share": 0.85,
+  "share": 0.84,
   "known": 3,
   "challenges": [
    "leave-test-centre",
@@ -364,10 +365,9 @@
  },
  "pembroke-dock-2": {
   "share": 0.81,
-  "known": 5,
+  "known": 4,
   "challenges": [
    "leave-test-centre",
-   "western-crossing",
    "tremeyrick-mini",
    "ferry-roundabout",
    "admiralty-mini"
@@ -432,7 +432,7 @@
   ]
  },
  "kettering-1": {
-  "share": 0.94,
+  "share": 0.93,
   "known": 6,
   "challenges": [
    "pytchley-roundabout",
@@ -444,7 +444,7 @@
   ]
  },
  "kettering-2": {
-  "share": 0.96,
+  "share": 0.95,
   "known": 4,
   "challenges": [
    "pytchley-lane-emerge",
@@ -478,13 +478,12 @@
  },
  "cardiff-llanishen-3": {
   "share": 0.99,
-  "known": 8,
+  "known": 7,
   "challenges": [
    "lambourne-emerge",
    "avenue-emerge",
    "heol-hir-roundabout",
    "fidlas-pull-up",
-   "fidlas-move-off",
    "avenue-crossing",
    "parc-left",
    "lambourne-left"
@@ -514,7 +513,7 @@
   ]
  },
  "upton-2": {
-  "share": 0.94,
+  "share": 0.93,
   "known": 3,
   "challenges": [
    "leave-test-centre",
@@ -534,7 +533,7 @@
   ]
  },
  "bletchley-2": {
-  "share": 0.91,
+  "share": 0.9,
   "known": 4,
   "challenges": [
    "church-green-emerge",
@@ -589,12 +588,13 @@
  },
  "preston-1": {
   "share": 0.96,
-  "known": 5,
+  "known": 6,
   "challenges": [
    "navigation-roundabout",
    "egerton-turn",
    "egerton-emerge",
    "tulketh-lights",
+   "larches-pull-up",
    "larches-move-off"
   ]
  },
@@ -659,6 +659,17 @@
    "blue-peter-crossing"
   ]
  },
+ "derby-alvaston-3": {
+  "share": 0.93,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "raynesway-island",
+   "snelsmoor-roundabout",
+   "thulston-roundabout",
+   "raynesway-park-lights"
+  ]
+ },
  "durham-1": {
   "share": 0.94,
   "known": 5,
@@ -693,7 +704,7 @@
   ]
  },
  "herne-bay-1": {
-  "share": 0.81,
+  "share": 0.82,
   "known": 5,
   "challenges": [
    "flyover-roundabout",
@@ -705,8 +716,9 @@
  },
  "herne-bay-2": {
   "share": 0.77,
-  "known": 3,
+  "known": 4,
   "challenges": [
+   "margate-pull-up",
    "kea-turn",
    "reculver-emerge",
    "flyover-roundabout"
@@ -714,10 +726,20 @@
  },
  "pontefract-1": {
   "share": 0.38,
-  "known": 2,
+  "known": 3,
   "challenges": [
    "colorado-roundabout",
+   "colorado-pull-up",
    "whistler-roundabout"
+  ]
+ },
+ "pontefract-2": {
+  "share": 0.31,
+  "known": 3,
+  "challenges": [
+   "colorado-roundabout",
+   "colorado-pull-up",
+   "thunderhead-roundabout"
   ]
  },
  "sidcup-london-1": {
@@ -906,11 +928,12 @@
  },
  "tolworth-london-2": {
   "share": 0.97,
-  "known": 5,
+  "known": 6,
   "challenges": [
    "leave-test-centre",
    "kingsdowne-roundabout",
    "brighton-crossing",
+   "thornhill-pull-up",
    "red-lion-mini",
    "ewell-zebra"
   ]
@@ -927,10 +950,9 @@
  },
  "tolworth-london-4": {
   "share": 0.54,
-  "known": 3,
+  "known": 2,
   "challenges": [
    "leave-test-centre",
-   "broadway-crossing",
    "ewell-lights"
   ]
  },
@@ -953,7 +975,7 @@
   ]
  },
  "bristol-avonmouth-1": {
-  "share": 0.96,
+  "share": 0.91,
   "known": 5,
   "challenges": [
    "merebank-emerge",
@@ -964,7 +986,7 @@
   ]
  },
  "bristol-avonmouth-2": {
-  "share": 0.8,
+  "share": 0.75,
   "known": 3,
   "challenges": [
    "merebank-emerge",
@@ -983,7 +1005,7 @@
   ]
  },
  "bredbury-manchester-2": {
-  "share": 0.9,
+  "share": 0.89,
   "known": 3,
   "challenges": [
    "essex-mini",
@@ -1027,8 +1049,18 @@
    "park-right"
   ]
  },
+ "burton-on-trent-2": {
+  "share": 0.66,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "park-left",
+   "eighth-mini",
+   "park-right"
+  ]
+ },
  "stevenage-1": {
-  "share": 0.98,
+  "share": 0.96,
   "known": 6,
   "challenges": [
    "leave-test-centre",
@@ -1037,6 +1069,17 @@
    "bridge-road-emerge",
    "high-street-zebra",
    "test-centre-right"
+  ]
+ },
+ "stevenage-2": {
+  "share": 0.95,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "barclay-left",
+   "haycroft-mini",
+   "high-street-zebra",
+   "drapers-left"
   ]
  },
  "glasgow-baillieston-1": {
@@ -1048,6 +1091,16 @@
    "easterhouse-lights",
    "easterhouse-crossing",
    "test-centre-right"
+  ]
+ },
+ "glasgow-baillieston-2": {
+  "share": 0.58,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "springhill-lights",
+   "easterhouse-right",
+   "parkway-court-right"
   ]
  },
  "hull-1": {
@@ -1210,13 +1263,14 @@
  },
  "tilbury-2": {
   "share": 0.87,
-  "known": 5,
+  "known": 6,
   "challenges": [
    "dock-road-move-off",
    "thurrock-park-way-roundabout",
    "chadwell-hill-roundabout",
    "st-chads-mini",
-   "st-chads-lights"
+   "st-chads-lights",
+   "dock-road-zebra"
   ]
  },
  "wolverhampton-1": {
@@ -1262,7 +1316,7 @@
   ]
  },
  "norris-green-liverpool-1": {
-  "share": 0.8,
+  "share": 0.79,
   "known": 6,
   "challenges": [
    "parthenon-emerge",
@@ -1274,7 +1328,7 @@
   ]
  },
  "norris-green-liverpool-2": {
-  "share": 0.55,
+  "share": 0.54,
   "known": 4,
   "challenges": [
    "townsend-crossroads",
@@ -1325,6 +1379,46 @@
    "kingstanding-lights"
   ]
  },
+ "clacton-on-sea-1": {
+  "share": 0.98,
+  "known": 4,
+  "challenges": [
+   "pier-mini",
+   "high-street-lights",
+   "st-pauls-right",
+   "carnarvon-roundabout"
+  ]
+ },
+ "clacton-on-sea-2": {
+  "share": 0.92,
+  "known": 5,
+  "challenges": [
+   "carnarvon-roundabout",
+   "coppins-mini",
+   "alton-park-mini",
+   "rosemary-lights",
+   "hayes-emerge"
+  ]
+ },
+ "swindon-1": {
+  "share": 0.76,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "tewkesbury-cross",
+   "hillmead-roundabout",
+   "fenn-close-right"
+  ]
+ },
+ "swindon-2": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "sparcells-roundabout",
+   "century-roundabout"
+  ]
+ },
  "guildford-1": {
   "share": 0.73,
   "known": 4,
@@ -1346,6 +1440,1595 @@
    "test-centre-turn"
   ]
  },
+ "rothesay-1": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "castle-left",
+   "leopold-right"
+  ]
+ },
+ "pitlochry-1": {
+  "share": 0.59,
+  "known": 3,
+  "challenges": [
+   "moulin-lights",
+   "st-colm-mini",
+   "atholl-right"
+  ]
+ },
+ "leeds-colton-mill-1": {
+  "share": 0.96,
+  "known": 4,
+  "challenges": [
+   "stile-hill-roundabout",
+   "cracked-egg-lights",
+   "skyliner-roundabout",
+   "stile-hill-right"
+  ]
+ },
+ "birmingham-cocks-moors-woods-1": {
+  "share": 0.57,
+  "known": 3,
+  "challenges": [
+   "alcester-left",
+   "school-roundabout",
+   "maypole-roundabout"
+  ]
+ },
+ "lanark-1": {
+  "share": 0.8,
+  "known": 4,
+  "challenges": [
+   "acorn-roundabout",
+   "ladyacre-roundabout",
+   "ladyacre-return-roundabout",
+   "acorn-return-roundabout"
+  ]
+ },
+ "nottingham-chilwell-1": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "nottingham-road-lights",
+   "high-road-lights"
+  ]
+ },
+ "swansea-1": {
+  "share": 0.93,
+  "known": 3,
+  "challenges": [
+   "langdon-roundabout",
+   "kings-road-lights",
+   "kings-road-roundabout"
+  ]
+ },
+ "lee-on-the-solent-1": {
+  "share": 0.93,
+  "known": 4,
+  "challenges": [
+   "stubbington-lights",
+   "stubbington-roundabout",
+   "peel-common-lights",
+   "daedalus-lights"
+  ]
+ },
+ "bristol-kingswood-1": {
+  "share": 0.61,
+  "known": 5,
+  "challenges": [
+   "station-left",
+   "siston-lights",
+   "station-roundabout",
+   "bridge-mini",
+   "centre-left"
+  ]
+ },
+ "slough-london-1": {
+  "share": 0.81,
+  "known": 5,
+  "challenges": [
+   "station-right",
+   "langley-lights",
+   "spencer-roundabout",
+   "high-street-lights",
+   "waterside-left"
+  ]
+ },
+ "aberystwyth-park-avenue-1": {
+  "share": 0.56,
+  "known": 5,
+  "challenges": [
+   "boulevard-right",
+   "parc-y-llyn-roundabout",
+   "ffordd-sulien-mini",
+   "northgate-crossing",
+   "centre-right"
+  ]
+ },
+ "watford-1": {
+  "share": 0.72,
+  "known": 4,
+  "challenges": [
+   "park-right",
+   "aldenham-lights",
+   "hartspring-lights",
+   "hartspring-roundabout"
+  ]
+ },
+ "gosforth-1": {
+  "share": 0.81,
+  "known": 2,
+  "challenges": [
+   "great-north-road-lights",
+   "sandy-lights"
+  ]
+ },
+ "sale-1": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "hope-left",
+   "marsland-lights"
+  ]
+ },
+ "plymouth-1": {
+  "share": 0.61,
+  "known": 4,
+  "challenges": [
+   "ernesettle-left",
+   "crownhill-roundabout",
+   "fletemoor-mini",
+   "centre-right"
+  ]
+ },
+ "darlington-1": {
+  "share": 0.61,
+  "known": 3,
+  "challenges": [
+   "yarm-right",
+   "geneva-lights",
+   "mcmullen-roundabout"
+  ]
+ },
+ "bishops-stortford-1": {
+  "share": 0.61,
+  "known": 3,
+  "challenges": [
+   "london-road-roundabout",
+   "crescent-right",
+   "south-road-roundabout"
+  ]
+ },
+ "glasgow-shieldhall-1": {
+  "share": 0.6,
+  "known": 5,
+  "challenges": [
+   "renfrew-right",
+   "langlands-lights",
+   "shieldhall-lights",
+   "kings-inch-roundabout",
+   "bogmoor-right"
+  ]
+ },
+ "airdrie-1": {
+  "share": 0.61,
+  "known": 3,
+  "challenges": [
+   "alexander-lights",
+   "deedes-right",
+   "high-street-lights"
+  ]
+ },
+ "nuneaton-1": {
+  "share": 0.64,
+  "known": 5,
+  "challenges": [
+   "black-a-tree-mini",
+   "tomkinson-left",
+   "barpool-mini",
+   "beaumont-pull-up",
+   "vernons-left"
+  ]
+ },
+ "stoke-on-trent-newcastle-under-lyme-1": {
+  "share": 0.73,
+  "known": 3,
+  "challenges": [
+   "lyme-drive-right",
+   "clayton-roundabout",
+   "seabridge-lights"
+  ]
+ },
+ "speke-liverpool-1": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "skyhawk-left",
+   "skyhawk-right"
+  ]
+ },
+ "taunton-1": {
+  "share": 0.87,
+  "known": 3,
+  "challenges": [
+   "crown-close-left",
+   "priorswood-left",
+   "nerrols-roundabout"
+  ]
+ },
+ "bridgend-1": {
+  "share": 0.7,
+  "known": 3,
+  "challenges": [
+   "stryd-lights",
+   "nant-right",
+   "angel-lights"
+  ]
+ },
+ "st-albans-1": {
+  "share": 0.76,
+  "known": 2,
+  "challenges": [
+   "hatfield-mini",
+   "bricket-right"
+  ]
+ },
+ "edinburgh-currie-1": {
+  "share": 0.85,
+  "known": 4,
+  "challenges": [
+   "lanark-right",
+   "lanark-pedestrian",
+   "riccarton-mains-pull-up",
+   "riccarton-mains-left"
+  ]
+ },
+ "southport-liverpool-1": {
+  "share": 0.73,
+  "known": 2,
+  "challenges": [
+   "portland-right",
+   "eastbank-left"
+  ]
+ },
+ "rugby-1": {
+  "share": 0.87,
+  "known": 2,
+  "challenges": [
+   "addison-right",
+   "somers-right"
+  ]
+ },
+ "york-1": {
+  "share": 0.92,
+  "known": 5,
+  "challenges": [
+   "jockey-roundabout",
+   "new-lane-mini",
+   "malton-lights",
+   "malton-roundabout",
+   "monks-cross-crossing"
+  ]
+ },
+ "newport-gwent-1": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "stephenson-left",
+   "stephenson-right"
+  ]
+ },
+ "worthing-1": {
+  "share": 0.84,
+  "known": 4,
+  "challenges": [
+   "strand-parade-roundabout",
+   "goring-road-lights",
+   "george-v-roundabout",
+   "strand-parade-return"
+  ]
+ },
+ "barnsley-1": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "pogmoor-right",
+   "gawber-road-lights"
+  ]
+ },
+ "wakefield-1": {
+  "share": 0.7,
+  "known": 4,
+  "challenges": [
+   "albert-right",
+   "goldsmith-pedestrian",
+   "flanshaw-way-pedestrian",
+   "wilfred-right"
+  ]
+ },
+ "chippenham-1": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "bumpers-way-pedestrian",
+   "bristol-road-pedestrian"
+  ]
+ },
+ "leighton-buzzard-stanbridge-road-1": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "leighton-road-pedestrian",
+   "leighton-road-pull-up"
+  ]
+ },
+ "gateshead-1": {
+  "share": 0.59,
+  "known": 3,
+  "challenges": [
+   "wellington-left",
+   "dunston-bank-lights",
+   "waterside-right"
+  ]
+ },
+ "chester-1": {
+  "share": 0.75,
+  "known": 3,
+  "challenges": [
+   "dunkirk-way-lights-left",
+   "dunkirk-roundabout",
+   "chester-gates-lights-right"
+  ]
+ },
+ "crawley-1": {
+  "share": 0.77,
+  "known": 4,
+  "challenges": [
+   "horsham-road-roundabout",
+   "bellevue-roundabout",
+   "horsham-road-return",
+   "test-centre-right"
+  ]
+ },
+ "doncaster-1": {
+  "share": 0.96,
+  "known": 5,
+  "challenges": [
+   "leger-right",
+   "wheatley-hall-roundabout",
+   "clay-lane-roundabout",
+   "thorne-road-mini",
+   "leger-way-roundabout"
+  ]
+ },
+ "edinburgh-musselburgh-1": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "clayknowes-lights",
+   "olive-bank-roundabout"
+  ]
+ },
+ "chorley-1": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "harpers-roundabout",
+   "lyons-roundabout"
+  ]
+ },
+ "grimsby-coldwater-1": {
+  "share": 0.67,
+  "known": 4,
+  "challenges": [
+   "woad-right",
+   "moody-right",
+   "moody-roundabout",
+   "pyewipe-roundabout"
+  ]
+ },
+ "yeovil-1": {
+  "share": 0.64,
+  "known": 4,
+  "challenges": [
+   "preston-roundabout",
+   "thorne-roundabout",
+   "larkhill-mini",
+   "preston-road-lights"
+  ]
+ },
+ "hartlepool-1": {
+  "share": 0.76,
+  "known": 4,
+  "challenges": [
+   "burn-road-roundabout",
+   "york-road-roundabout",
+   "oxford-road-lights",
+   "burn-road-crossing"
+  ]
+ },
+ "telford-1": {
+  "share": 0.97,
+  "known": 5,
+  "challenges": [
+   "hortonwood-30-left",
+   "crow-brook-roundabout",
+   "trench-lock-lights",
+   "hadley-park-roundabout",
+   "orchard-farm-roundabout"
+  ]
+ },
+ "dundee-1": {
+  "share": 0.95,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "kings-cross-right",
+   "harefield-lights",
+   "dunsinane-roundabout",
+   "carlunie-right"
+  ]
+ },
+ "scunthorpe-1": {
+  "share": 0.57,
+  "known": 3,
+  "challenges": [
+   "centre-exit",
+   "frodingham-crossing",
+   "warren-mini"
+  ]
+ },
+ "eastbourne-1": {
+  "share": 0.81,
+  "known": 3,
+  "challenges": [
+   "sovereign-roundabout",
+   "seaside-crossing",
+   "seaside-roundabout"
+  ]
+ },
+ "hamilton-1": {
+  "share": 0.57,
+  "known": 4,
+  "challenges": [
+   "graham-mini",
+   "auchincampbell-right",
+   "union-pedestrian",
+   "wellhall-lights"
+  ]
+ },
+ "irvine-1": {
+  "share": 0.89,
+  "known": 2,
+  "challenges": [
+   "greenwood-south",
+   "riverside-left"
+  ]
+ },
+ "yeading-london-1": {
+  "share": 0.68,
+  "known": 3,
+  "challenges": [
+   "parkway-roundabout",
+   "parkway-roundabout-back",
+   "cygnet-mini"
+  ]
+ },
+ "blackpool-1": {
+  "share": 0.82,
+  "known": 3,
+  "challenges": [
+   "avroe-right",
+   "squires-gate-lights",
+   "amy-johnson-roundabout"
+  ]
+ },
+ "newton-abbot-1": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "torquay-lights",
+   "chapel-right",
+   "brunel-mini"
+  ]
+ },
+ "loughton-london-1": {
+  "share": 0.81,
+  "known": 4,
+  "challenges": [
+   "rectory-mini",
+   "chigwell-lights",
+   "traps-mini",
+   "high-road-right"
+  ]
+ },
+ "camborne-1": {
+  "share": 0.7,
+  "known": 3,
+  "challenges": [
+   "carn-brea-left",
+   "agar-right",
+   "dudnance-roundabout"
+  ]
+ },
+ "gloucester-1": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "bristol-lights-right",
+   "olympus-lights"
+  ]
+ },
+ "nelson-1": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "lomeshaye-mini",
+   "manchester-lights",
+   "lomeshaye-lights"
+  ]
+ },
+ "lincoln-1": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "sadler-right",
+   "doddington-right"
+  ]
+ },
+ "maidstone-1": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "loose-lights-left",
+   "armstrong-lights-right"
+  ]
+ },
+ "hornchurch-london-1": {
+  "share": 0.67,
+  "known": 3,
+  "challenges": [
+   "abbs-cross-lights",
+   "north-street-lights",
+   "arm-pedestrian"
+  ]
+ },
+ "cheltenham-1": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "pittville-mini",
+   "hewlett-right"
+  ]
+ },
+ "stoke-on-trent-cobridge-1": {
+  "share": 0.91,
+  "known": 2,
+  "challenges": [
+   "waterloo-lights",
+   "elder-right"
+  ]
+ },
+ "heysham-1": {
+  "share": 0.84,
+  "known": 4,
+  "challenges": [
+   "rothesay-lights",
+   "trumacar-roundabout",
+   "smithy-turn",
+   "penrod-left"
+  ]
+ },
+ "merthyr-tydfil-1": {
+  "share": 0.63,
+  "known": 3,
+  "challenges": [
+   "merthyr-left",
+   "pentrebach-roundabout",
+   "centre-turn"
+  ]
+ },
+ "carlisle-1": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "caldcotes-lights",
+   "newtown-crossing"
+  ]
+ },
+ "barnstaple-1": {
+  "share": 0.8,
+  "known": 6,
+  "challenges": [
+   "riverside-right",
+   "riverside-pull-up",
+   "riverside-move-off",
+   "bypass-lights",
+   "rolle-roundabout",
+   "pilland-right"
+  ]
+ },
+ "ludlow-1": {
+  "share": 0.66,
+  "known": 3,
+  "challenges": [
+   "sheet-right",
+   "sheet-zebra",
+   "sheet-roundabout"
+  ]
+ },
+ "skipton-1": {
+  "share": 0.86,
+  "known": 4,
+  "challenges": [
+   "keighley-lights",
+   "rotary-way-roundabout",
+   "eller-lane-roundabout",
+   "carleton-mini"
+  ]
+ },
+ "wrexham-1": {
+  "share": 0.88,
+  "known": 4,
+  "challenges": [
+   "croesnewydd-roundabout",
+   "croesnewydd-crossing",
+   "centenary-lights",
+   "croesnewydd-right"
+  ]
+ },
+ "high-wycombe-1": {
+  "share": 0.87,
+  "known": 5,
+  "challenges": [
+   "crest-road-lights",
+   "holmers-farm-roundabout",
+   "cressex-lights",
+   "marlow-mini",
+   "marlow-hill-lights"
+  ]
+ },
+ "newport-isle-of-wight-1": {
+  "share": 0.78,
+  "known": 5,
+  "challenges": [
+   "dodnor-left",
+   "medina-lights",
+   "river-mini",
+   "daish-mini",
+   "monks-turn"
+  ]
+ },
+ "steeton-1": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "station-right",
+   "skipton-lights",
+   "station-lights"
+  ]
+ },
+ "winchester-1": {
+  "share": 0.74,
+  "known": 3,
+  "challenges": [
+   "centre-right",
+   "st-cross-lights",
+   "romsey-mini"
+  ]
+ },
+ "livingston-1": {
+  "share": 0.83,
+  "known": 5,
+  "challenges": [
+   "cousland-mini",
+   "cousland-crossing",
+   "houstoun-west-roundabout",
+   "houstoun-east-roundabout",
+   "grange-lights"
+  ]
+ },
+ "boston-1": {
+  "share": 0.91,
+  "known": 5,
+  "challenges": [
+   "spalding-left",
+   "liquorpond-roundabout",
+   "queen-street-lights",
+   "london-road-roundabout",
+   "spalding-crossing"
+  ]
+ },
+ "dunfermline-vine-1": {
+  "share": 0.96,
+  "known": 5,
+  "challenges": [
+   "scotland-mini",
+   "old-kirk-mini",
+   "appin-mini",
+   "halbeath-crossing",
+   "halbeath-lights"
+  ]
+ },
+ "folkestone-1": {
+  "share": 0.96,
+  "known": 6,
+  "challenges": [
+   "bouverie-left",
+   "castle-hill-south-roundabout",
+   "castle-hill-north-roundabout",
+   "cheriton-crossing",
+   "beachborough-lights",
+   "earls-right"
+  ]
+ },
+ "stirling-1": {
+  "share": 0.88,
+  "known": 4,
+  "challenges": [
+   "clifford-mini",
+   "lennox-right",
+   "wellgreen-lights",
+   "wellgreen-right"
+  ]
+ },
+ "galashiels-1": {
+  "share": 0.58,
+  "known": 3,
+  "challenges": [
+   "abbotsford-right",
+   "station-brae-roundabout",
+   "gala-water-roundabout"
+  ]
+ },
+ "elgin-1": {
+  "share": 0.84,
+  "known": 4,
+  "challenges": [
+   "haugh-mini-left",
+   "north-street-pedestrian",
+   "alexandra-roundabout",
+   "haugh-mini-right"
+  ]
+ },
+ "crewe-1": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "walthall-left",
+   "edleston-lights"
+  ]
+ },
+ "heckmondwike-1": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "cawley-right",
+   "church-lane-left",
+   "market-place-lights"
+  ]
+ },
+ "dorchester-1": {
+  "share": 0.74,
+  "known": 5,
+  "challenges": [
+   "peverell-roundabout",
+   "bridport-crossing",
+   "windsor-right",
+   "bridport-right",
+   "middle-farm-roundabout"
+  ]
+ },
+ "west-didsbury-manchester-1": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "princess-lights-east",
+   "princess-lights-west"
+  ]
+ },
+ "perth-arran-road-1": {
+  "share": 0.53,
+  "known": 3,
+  "challenges": [
+   "arran-lights",
+   "gowans-roundabout",
+   "bute-lights"
+  ]
+ },
+ "trowbridge-1": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "hilperton-roundabout",
+   "church-street-lights"
+  ]
+ },
+ "melton-mowbray-1": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "norman-lights",
+   "test-centre-right"
+  ]
+ },
+ "northallerton-1": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "bullamoor-mini",
+   "east-road-roundabout"
+  ]
+ },
+ "armagh-1": {
+  "share": 0.85,
+  "known": 2,
+  "challenges": [
+   "barrack-hill-crossing",
+   "hamiltonsbawn-pedestrian-back"
+  ]
+ },
+ "cookstown-1": {
+  "share": 0.82,
+  "known": 2,
+  "challenges": [
+   "drum-road-pedestrian",
+   "westland-mini"
+  ]
+ },
+ "craigavon-1": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "divinity-right",
+   "divinity-turn"
+  ]
+ },
+ "omagh-1": {
+  "share": 0.87,
+  "known": 2,
+  "challenges": [
+   "mullaghmenagh-right",
+   "derry-road-roundabout"
+  ]
+ },
+ "enniskillen-1": {
+  "share": 0.94,
+  "known": 4,
+  "challenges": [
+   "coa-roundabout",
+   "chanterhill-right",
+   "cherrymount-roundabout",
+   "coa-roundabout-back"
+  ]
+ },
+ "larne-1": {
+  "share": 0.78,
+  "known": 2,
+  "challenges": [
+   "antiville-roundabout",
+   "donaghys-turn"
+  ]
+ },
+ "newtownards-1": {
+  "share": 0.84,
+  "known": 2,
+  "challenges": [
+   "jubilee-lights",
+   "comber-lights"
+  ]
+ },
+ "belfast-1": {
+  "share": 0.8,
+  "known": 2,
+  "challenges": [
+   "balmoral-lights",
+   "lisburn-road-lights"
+  ]
+ },
+ "ballymena-1": {
+  "share": 0.96,
+  "known": 3,
+  "challenges": [
+   "pennybridge-roundabout",
+   "bridge-street-lights",
+   "pennybridge-turn"
+  ]
+ },
+ "newry-1": {
+  "share": 0.81,
+  "known": 2,
+  "challenges": [
+   "hilltown-roundabout",
+   "rathfriland-pedestrian"
+  ]
+ },
+ "downpatrick-1": {
+  "share": 0.99,
+  "known": 3,
+  "challenges": [
+   "cloonagh-left",
+   "flying-horse-right",
+   "flying-horse-turn"
+  ]
+ },
+ "redhill-aerodrome-1": {
+  "share": 0.7,
+  "known": 2,
+  "challenges": [
+   "kings-mill-right",
+   "test-centre-turn"
+  ]
+ },
+ "ashfield-1": {
+  "share": 0.99,
+  "known": 2,
+  "challenges": [
+   "hamilton-mini-left",
+   "hamilton-mini-right"
+  ]
+ },
+ "sunderland-1": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "riverbank-right",
+   "wessington-lights",
+   "castletown-way-lights"
+  ]
+ },
+ "sevenoaks-1": {
+  "share": 0.73,
+  "known": 2,
+  "challenges": [
+   "argyle-lights",
+   "london-road-lights"
+  ]
+ },
+ "llantrisant-1": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "school-road-roundabout",
+   "school-road-roundabout-back"
+  ]
+ },
+ "poole-1": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "harwell-right",
+   "harwell-turn"
+  ]
+ },
+ "exeter-1": {
+  "share": 0.79,
+  "known": 3,
+  "challenges": [
+   "thorverton-right",
+   "hennock-lights",
+   "thorverton-turn"
+  ]
+ },
+ "bishopbriggs-1": {
+  "share": 0.95,
+  "known": 3,
+  "challenges": [
+   "cole-road-roundabout",
+   "cadder-roundabout",
+   "torrance-roundabout"
+  ]
+ },
+ "tunbridge-wells-1": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "upper-grosvenor-pedestrian",
+   "meadow-lights"
+  ]
+ },
+ "basildon-1": {
+  "share": 0.79,
+  "known": 3,
+  "challenges": [
+   "paycocke-mini",
+   "cranes-farm-lights",
+   "gardiners-lights"
+  ]
+ },
+ "southend-on-sea-1": {
+  "share": 0.96,
+  "known": 6,
+  "challenges": [
+   "east-street-right",
+   "sutton-roundabout",
+   "sutton-zebra",
+   "victoria-lights",
+   "east-street-lights",
+   "tickfield-right"
+  ]
+ },
+ "redditch-1": {
+  "share": 0.6,
+  "known": 4,
+  "challenges": [
+   "hewell-roundabout",
+   "clive-right",
+   "hewell-mini",
+   "unicorn-crossing"
+  ]
+ },
+ "abergavenny-1": {
+  "share": 0.54,
+  "known": 4,
+  "challenges": [
+   "monmouth-right",
+   "cross-street-crossing",
+   "lion-street-pedestrian",
+   "monmouth-move-off"
+  ]
+ },
+ "featherstone-1": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "kittens-move-off",
+   "legs-roundabout",
+   "kittens-left"
+  ]
+ },
+ "cambridge-brookmount-court-1": {
+  "share": 0.54,
+  "known": 1,
+  "challenges": [
+   "leave-test-centre"
+  ]
+ },
+ "chingford-london-1": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "kings-road-lights",
+   "station-pedestrian"
+  ]
+ },
+ "horsforth-1": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "horsforth-roundabout",
+   "low-lane-left"
+  ]
+ },
+ "bolton-manchester-1": {
+  "share": 0.62,
+  "known": 3,
+  "challenges": [
+   "weston-pedestrian",
+   "manchester-left",
+   "grecian-pedestrian"
+  ]
+ },
+ "portsmouth-1": {
+  "share": 0.85,
+  "known": 2,
+  "challenges": [
+   "compass-road-lights",
+   "western-road-lights"
+  ]
+ },
+ "burgess-hill-1": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "jane-murray-pedestrian",
+   "york-pedestrian"
+  ]
+ },
+ "peterborough-1": {
+  "share": 0.73,
+  "known": 3,
+  "challenges": [
+   "fengate-pedestrian",
+   "newark-pedestrian",
+   "fengate-lights"
+  ]
+ },
+ "warwick-wedgenock-house-1": {
+  "share": 0.75,
+  "known": 2,
+  "challenges": [
+   "cape-pedestrian",
+   "wedgnock-lights"
+  ]
+ },
+ "bromley-london-1": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "burnt-ash-pedestrian",
+   "burnt-ash-north-pedestrian"
+  ]
+ },
+ "cheetham-hill-manchester-1": {
+  "share": 0.8,
+  "known": 2,
+  "challenges": [
+   "cheetham-hill-lights",
+   "waterloo-pedestrian"
+  ]
+ },
+ "ipswich-1": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "central-pedestrian",
+   "central-west-pedestrian"
+  ]
+ },
+ "worcester-1": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "berkeley-crossing",
+   "brindley-pedestrian"
+  ]
+ },
+ "rochdale-manchester-1": {
+  "share": 0.89,
+  "known": 4,
+  "challenges": [
+   "kingsway-lights",
+   "milnrow-lights",
+   "channing-left",
+   "vavasour-mini"
+  ]
+ },
+ "barnet-london-1": {
+  "share": 0.99,
+  "known": 5,
+  "challenges": [
+   "station-road-lights",
+   "potters-lane-right",
+   "meadway-lights",
+   "underhill-crossing",
+   "raydean-right"
+  ]
+ },
+ "birmingham-shirley-1": {
+  "share": 0.91,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "stratford-roundabout",
+   "longmore-lights",
+   "union-roundabout"
+  ]
+ },
+ "middlesbrough-1": {
+  "share": 0.88,
+  "known": 3,
+  "challenges": [
+   "sotherby-left",
+   "cargo-fleet-lights",
+   "sotherby-east-pedestrian"
+  ]
+ },
+ "blackburn-with-darwen-1": {
+  "share": 0.76,
+  "known": 2,
+  "challenges": [
+   "blackburn-road-lights",
+   "earcroft-pull-up"
+  ]
+ },
+ "lichfield-1": {
+  "share": 0.76,
+  "known": 3,
+  "challenges": [
+   "walsall-right",
+   "swan-road-roundabout",
+   "walsall-road-right"
+  ]
+ },
+ "birmingham-kings-heath-1": {
+  "share": 0.58,
+  "known": 3,
+  "challenges": [
+   "hawkhurst-left",
+   "ars-crossing",
+   "maypole-roundabout"
+  ]
+ },
+ "bury-st-edmunds-1": {
+  "share": 0.86,
+  "known": 5,
+  "challenges": [
+   "tayfen-mini",
+   "station-hill-right",
+   "parkway-move-off",
+   "kings-roundabout",
+   "risbygate-roundabout"
+  ]
+ },
+ "wednesbury-1": {
+  "share": 0.7,
+  "known": 3,
+  "challenges": [
+   "knowles-emerge",
+   "crankhall-right",
+   "wood-green-lights"
+  ]
+ },
+ "luton-1": {
+  "share": 0.82,
+  "known": 5,
+  "challenges": [
+   "stuart-place-emerge",
+   "dumfries-emerge",
+   "castle-lights",
+   "castle-roundabout",
+   "adelaide-right"
+  ]
+ },
+ "banbury-1": {
+  "share": 0.8,
+  "known": 5,
+  "challenges": [
+   "broughton-pedestrian",
+   "broughton-roundabout",
+   "fairway-roundabout",
+   "deacon-move-off",
+   "woodgreen-roundabout"
+  ]
+ },
+ "bury-manchester-1": {
+  "share": 0.78,
+  "known": 4,
+  "challenges": [
+   "smith-emerge",
+   "bell-lane-lights",
+   "parsonage-mini",
+   "kenyon-emerge"
+  ]
+ },
+ "southall-london-1": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "ruislip-pedestrian",
+   "mornington-mini"
+  ]
+ },
+ "wanstead-london-1": {
+  "share": 0.74,
+  "known": 4,
+  "challenges": [
+   "yard-emerge",
+   "spratt-hall-right",
+   "green-man-lights",
+   "high-street-lights"
+  ]
+ },
+ "mill-hill-london-1": {
+  "share": 0.8,
+  "known": 4,
+  "challenges": [
+   "bunns-pull-up",
+   "bunns-move-off",
+   "broadway-crossing",
+   "broadway-north-crossing"
+  ]
+ },
+ "coventry-1": {
+  "share": 0.81,
+  "known": 4,
+  "challenges": [
+   "coventry-road-lights",
+   "colliery-right",
+   "bayton-north-right",
+   "stephenson-roundabout"
+  ]
+ },
+ "dudley-1": {
+  "share": 0.64,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "second-avenue-left",
+   "test-centre-turn"
+  ]
+ },
+ "reading-1": {
+  "share": 0.95,
+  "known": 2,
+  "challenges": [
+   "hartland-right",
+   "whitley-roundabout"
+  ]
+ },
+ "nottingham-colwick-1": {
+  "share": 0.82,
+  "known": 4,
+  "challenges": [
+   "private-road-3-left",
+   "meadow-mini",
+   "chaworth-pull-up",
+   "private-road-5-right"
+  ]
+ },
+ "norwich-peachman-way-1": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "cranley-pedestrian",
+   "peachman-north-pedestrian"
+  ]
+ },
+ "sheffield-handsworth-1": {
+  "share": 0.69,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "market-street-left",
+   "orgreave-right"
+  ]
+ },
+ "oxford-cowley-1": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "hollow-way-right",
+   "slade-mini"
+  ]
+ },
+ "rotherham-1": {
+  "share": 0.82,
+  "known": 3,
+  "challenges": [
+   "car-hill-roundabout-left",
+   "car-hill-roundabout-right",
+   "mangham-way-right"
+  ]
+ },
+ "erith-london-1": {
+  "share": 0.92,
+  "known": 4,
+  "challenges": [
+   "anderson-roundabout",
+   "bronze-age-roundabout",
+   "norman-lights",
+   "picardy-crossing"
+  ]
+ },
+ "lowestoft-mobbs-way-1": {
+  "share": 0.58,
+  "known": 4,
+  "challenges": [
+   "hall-lane-roundabout",
+   "millennium-lights",
+   "peto-roundabout",
+   "mobbs-into-right"
+  ]
+ },
+ "macclesfield-1": {
+  "share": 0.66,
+  "known": 4,
+  "challenges": [
+   "green-left",
+   "hibel-crossing",
+   "park-green-lights",
+   "green-right"
+  ]
+ },
+ "grangemouth-1": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "caledon-right",
+   "beancross-roundabout"
+  ]
+ },
+ "halifax-1": {
+  "share": 0.56,
+  "known": 3,
+  "challenges": [
+   "pellon-new-right",
+   "mount-pellon-right",
+   "stretchgate-mini"
+  ]
+ },
+ "letchworth-1": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "baldock-right",
+   "pixmore-right"
+  ]
+ },
+ "kirkcaldy-1": {
+  "share": 0.5,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "gallatown-roundabout",
+   "test-centre-right"
+  ]
+ },
+ "shrewsbury-1": {
+  "share": 0.69,
+  "known": 4,
+  "challenges": [
+   "stafford-pedestrian",
+   "battlefield-roundabout",
+   "ellesmere-roundabout",
+   "archers-roundabout"
+  ]
+ },
+ "weston-super-mare-1": {
+  "share": 0.77,
+  "known": 3,
+  "challenges": [
+   "hildesheim-crossing",
+   "locking-road-lights",
+   "drove-roundabout"
+  ]
+ },
+ "widnes-1": {
+  "share": 0.82,
+  "known": 4,
+  "challenges": [
+   "ditchfield-right",
+   "hale-road-lights",
+   "marshgate-mini",
+   "ditchfield-road-lights"
+  ]
+ },
+ "basingstoke-1": {
+  "share": 0.93,
+  "known": 4,
+  "challenges": [
+   "sullivan-right",
+   "hatch-warren-right",
+   "woods-lane-roundabout",
+   "brighton-hill-right"
+  ]
+ },
+ "northwich-1": {
+  "share": 0.67,
+  "known": 4,
+  "challenges": [
+   "moss-left",
+   "chester-road-lights",
+   "winnington-lane-lights",
+   "penrhyn-left"
+  ]
+ },
+ "hastings-ore-1": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "ridge-right",
+   "pilot-right",
+   "ivyhouse-left"
+  ]
+ },
+ "inverness-longman-drive-1": {
+  "share": 1,
+  "known": 3,
+  "challenges": [
+   "henderson-drive-right",
+   "lotland-right",
+   "longman-return-right"
+  ]
+ },
+ "dumfries-1": {
+  "share": 0.64,
+  "known": 3,
+  "challenges": [
+   "annan-mini",
+   "balmoral-right",
+   "annan-left"
+  ]
+ },
+ "scarborough-1": {
+  "share": 0.75,
+  "known": 5,
+  "challenges": [
+   "seamer-lights",
+   "asquith-left",
+   "rosebery-right",
+   "seamer-pedestrian",
+   "hinderwell-right"
+  ]
+ },
+ "bridlington-1": {
+  "share": 0.85,
+  "known": 3,
+  "challenges": [
+   "bessingby-roundabout",
+   "quay-right",
+   "enterprise-right"
+  ]
+ },
+ "bradford-heaton-1": {
+  "share": 0.74,
+  "known": 2,
+  "challenges": [
+   "scotchman-left",
+   "toller-left"
+  ]
+ },
+ "bradford-thornbury-1": {
+  "share": 0.63,
+  "known": 5,
+  "challenges": [
+   "mid-point-lights",
+   "nottingham-right",
+   "leeds-road-right",
+   "rushton-right",
+   "dick-lane-left"
+  ]
+ },
+ "greenford-horsenden-lane-1": {
+  "share": 0.8,
+  "known": 6,
+  "challenges": [
+   "leave-test-centre",
+   "melville-right",
+   "whitton-mini",
+   "whitton-crossing",
+   "greenford-zebra",
+   "test-centre-right"
+  ]
+ },
+ "southampton-maybush-1": {
+  "share": 0.78,
+  "known": 4,
+  "challenges": [
+   "green-lane-pedestrian",
+   "upper-brownhill-right",
+   "romsey-crossing",
+   "green-lane-right"
+  ]
+ },
+ "borehamwood-london-1": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "furzehill-roundabout",
+   "stirling-corner"
+  ]
+ },
+ "glasgow-anniesland-1": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "anniesland-right",
+   "test-centre-turn"
+  ]
+ },
+ "leicester-cannock-street-1": {
+  "share": 0.67,
+  "known": 3,
+  "challenges": [
+   "barkbythorpe-left",
+   "humberstone-left",
+   "victoria-road-east-lights"
+  ]
+ },
+ "pinner-london-1": {
+  "share": 0.99,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "cuckoo-right",
+   "joel-mini",
+   "test-centre-left"
+  ]
+ },
  "huddersfield-1": {
   "share": 0.8,
   "known": 2,
@@ -1355,7 +3038,7 @@
   ]
  },
  "huddersfield-2": {
-  "share": 0.67,
+  "share": 0.66,
   "known": 3,
   "challenges": [
    "wiggan-turn",
@@ -1444,1503 +3127,12 @@
    "bosfield-place-turn"
   ]
  },
- "clacton-on-sea-1": {
-  "share": 0.98,
-  "known": 4,
-  "challenges": [
-   "pier-mini",
-   "high-street-lights",
-   "st-pauls-right",
-   "carnarvon-roundabout"
-  ]
- },
- "clacton-on-sea-2": {
-  "share": 0.92,
-  "known": 5,
-  "challenges": [
-   "carnarvon-roundabout",
-   "coppins-mini",
-   "alton-park-mini",
-   "rosemary-lights",
-   "hayes-emerge"
-  ]
- },
- "borehamwood-london-1": {
-  "share": 0.5,
-  "known": 2,
-  "challenges": [
-   "furzehill-roundabout",
-   "stirling-corner"
-  ]
- },
- "bradford-heaton-1": {
-  "share": 0.74,
-  "known": 2,
-  "challenges": [
-   "scotchman-left",
-   "toller-left"
-  ]
- },
- "bradford-thornbury-1": {
-  "share": 0.63,
-  "known": 5,
-  "challenges": [
-   "mid-point-lights",
-   "nottingham-right",
-   "leeds-road-right",
-   "rushton-right",
-   "dick-lane-left"
-  ]
- },
- "glasgow-anniesland-1": {
-  "share": 0.64,
-  "known": 2,
-  "challenges": [
-   "anniesland-right",
-   "test-centre-turn"
-  ]
- },
- "greenford-horsenden-lane-1": {
-  "share": 0.8,
-  "known": 6,
-  "challenges": [
-   "leave-test-centre",
-   "melville-right",
-   "whitton-mini",
-   "whitton-crossing",
-   "greenford-zebra",
-   "test-centre-right"
-  ]
- },
- "leicester-cannock-street-1": {
-  "share": 0.67,
-  "known": 3,
-  "challenges": [
-   "barkbythorpe-left",
-   "humberstone-left",
-   "victoria-road-east-lights"
-  ]
- },
- "pinner-london-1": {
-  "share": 0.99,
-  "known": 4,
-  "challenges": [
-   "leave-test-centre",
-   "cuckoo-right",
-   "joel-mini",
-   "test-centre-left"
-  ]
- },
- "southampton-maybush-1": {
-  "share": 0.78,
-  "known": 4,
-  "challenges": [
-   "green-lane-pedestrian",
-   "upper-brownhill-right",
-   "romsey-crossing",
-   "green-lane-right"
-  ]
- },
- "swindon-1": {
-  "share": 0.76,
-  "known": 4,
-  "challenges": [
-   "leave-test-centre",
-   "tewkesbury-cross",
-   "hillmead-roundabout",
-   "fenn-close-right"
-  ]
- },
- "swindon-2": {
-  "share": 0.54,
-  "known": 3,
-  "challenges": [
-   "leave-test-centre",
-   "sparcells-roundabout",
-   "century-roundabout"
-  ]
- },
- "sheffield-handsworth-1": {
-  "share": 0.69,
-  "known": 3,
-  "challenges": [
-   "leave-test-centre",
-   "market-street-left",
-   "orgreave-right"
-  ]
- },
- "oxford-cowley-1": {
-  "share": 0.54,
-  "known": 2,
-  "challenges": [
-   "hollow-way-right",
-   "slade-mini"
-  ]
- },
- "rotherham-1": {
-  "share": 0.82,
-  "known": 3,
-  "challenges": [
-   "car-hill-roundabout-left",
-   "car-hill-roundabout-right",
-   "mangham-way-right"
-  ]
- },
- "erith-london-1": {
-  "share": 0.92,
-  "known": 4,
-  "challenges": [
-   "anderson-roundabout",
-   "bronze-age-roundabout",
-   "norman-lights",
-   "picardy-crossing"
-  ]
- },
- "lowestoft-mobbs-way-1": {
-  "share": 0.58,
-  "known": 4,
-  "challenges": [
-   "hall-lane-roundabout",
-   "millennium-lights",
-   "peto-roundabout",
-   "mobbs-into-right"
-  ]
- },
- "macclesfield-1": {
-  "share": 0.65,
-  "known": 4,
-  "challenges": [
-   "green-left",
-   "hibel-crossing",
-   "park-green-lights",
-   "green-right"
-  ]
- },
- "grangemouth-1": {
-  "share": 0.56,
-  "known": 2,
-  "challenges": [
-   "caledon-right",
-   "beancross-roundabout"
-  ]
- },
- "halifax-1": {
-  "share": 0.56,
-  "known": 3,
-  "challenges": [
-   "pellon-new-right",
-   "mount-pellon-right",
-   "stretchgate-mini"
-  ]
- },
- "letchworth-1": {
-  "share": 0.67,
-  "known": 2,
-  "challenges": [
-   "baldock-right",
-   "pixmore-right"
-  ]
- },
- "kirkcaldy-1": {
-  "share": 0.5,
-  "known": 3,
-  "challenges": [
-   "leave-test-centre",
-   "gallatown-roundabout",
-   "test-centre-right"
-  ]
- },
- "shrewsbury-1": {
-  "share": 0.69,
-  "known": 4,
-  "challenges": [
-   "stafford-pedestrian",
-   "battlefield-roundabout",
-   "ellesmere-roundabout",
-   "archers-roundabout"
-  ]
- },
- "weston-super-mare-1": {
-  "share": 0.77,
-  "known": 3,
-  "challenges": [
-   "hildesheim-crossing",
-   "locking-road-lights",
-   "drove-roundabout"
-  ]
- },
- "widnes-1": {
-  "share": 0.81,
-  "known": 4,
-  "challenges": [
-   "ditchfield-right",
-   "hale-road-lights",
-   "marshgate-mini",
-   "ditchfield-road-lights"
-  ]
- },
- "basingstoke-1": {
-  "share": 0.93,
-  "known": 4,
-  "challenges": [
-   "sullivan-right",
-   "hatch-warren-right",
-   "woods-lane-roundabout",
-   "brighton-hill-right"
-  ]
- },
- "northwich-1": {
-  "share": 0.67,
-  "known": 4,
-  "challenges": [
-   "moss-left",
-   "chester-road-lights",
-   "winnington-lane-lights",
-   "penrhyn-left"
-  ]
- },
- "hastings-ore-1": {
-  "share": 0.8,
-  "known": 3,
-  "challenges": [
-   "ridge-right",
-   "pilot-right",
-   "ivyhouse-left"
-  ]
- },
- "inverness-longman-drive-1": {
-  "share": 1,
-  "known": 3,
-  "challenges": [
-   "henderson-drive-right",
-   "lotland-right",
-   "longman-return-right"
-  ]
- },
- "dumfries-1": {
-  "share": 0.64,
-  "known": 3,
-  "challenges": [
-   "annan-mini",
-   "balmoral-right",
-   "annan-left"
-  ]
- },
- "scarborough-1": {
-  "share": 0.75,
-  "known": 5,
-  "challenges": [
-   "seamer-lights",
-   "asquith-left",
-   "rosebery-right",
-   "seamer-pedestrian",
-   "hinderwell-right"
-  ]
- },
- "bridlington-1": {
-  "share": 0.85,
-  "known": 3,
-  "challenges": [
-   "bessingby-roundabout",
-   "quay-right",
-   "enterprise-right"
-  ]
- },
- "southall-london-1": {
-  "share": 0.67,
-  "known": 2,
-  "challenges": [
-   "ruislip-pedestrian",
-   "mornington-mini"
-  ]
- },
- "wanstead-london-1": {
-  "share": 0.75,
-  "known": 4,
-  "challenges": [
-   "yard-emerge",
-   "spratt-hall-right",
-   "green-man-lights",
-   "high-street-lights"
-  ]
- },
- "mill-hill-london-1": {
-  "share": 0.8,
-  "known": 4,
-  "challenges": [
-   "bunns-pull-up",
-   "bunns-move-off",
-   "broadway-crossing",
-   "broadway-north-crossing"
-  ]
- },
- "coventry-1": {
-  "share": 0.81,
-  "known": 4,
-  "challenges": [
-   "coventry-road-lights",
-   "colliery-right",
-   "bayton-north-right",
-   "stephenson-roundabout"
-  ]
- },
- "dudley-1": {
-  "share": 0.64,
-  "known": 3,
-  "challenges": [
-   "leave-test-centre",
-   "second-avenue-left",
-   "test-centre-turn"
-  ]
- },
- "reading-1": {
-  "share": 0.95,
-  "known": 2,
-  "challenges": [
-   "hartland-right",
-   "whitley-roundabout"
-  ]
- },
- "nottingham-colwick-1": {
-  "share": 0.82,
-  "known": 4,
-  "challenges": [
-   "private-road-3-left",
-   "meadow-mini",
-   "chaworth-pull-up",
-   "private-road-5-right"
-  ]
- },
- "norwich-peachman-way-1": {
-  "share": 0.59,
-  "known": 2,
-  "challenges": [
-   "cranley-pedestrian",
-   "peachman-north-pedestrian"
-  ]
- },
- "banbury-1": {
-  "share": 0.8,
-  "known": 5,
-  "challenges": [
-   "broughton-pedestrian",
-   "broughton-roundabout",
-   "fairway-roundabout",
-   "deacon-move-off",
-   "woodgreen-roundabout"
-  ]
- },
- "barnet-london-1": {
-  "share": 1.0,
-  "known": 5,
-  "challenges": [
-   "station-road-lights",
-   "potters-lane-right",
-   "meadway-lights",
-   "underhill-crossing",
-   "raydean-right"
-  ]
- },
- "birmingham-kings-heath-1": {
-  "share": 0.59,
-  "known": 3,
-  "challenges": [
-   "hawkhurst-left",
-   "ars-crossing",
-   "maypole-roundabout"
-  ]
- },
- "birmingham-shirley-1": {
-  "share": 0.91,
-  "known": 4,
-  "challenges": [
-   "leave-test-centre",
-   "stratford-roundabout",
-   "longmore-lights",
-   "union-roundabout"
-  ]
- },
- "blackburn-with-darwen-1": {
-  "share": 0.76,
-  "known": 2,
-  "challenges": [
-   "blackburn-road-lights",
-   "earcroft-pull-up"
-  ]
- },
- "bolton-manchester-1": {
-  "share": 0.62,
-  "known": 3,
-  "challenges": [
-   "weston-pedestrian",
-   "manchester-left",
-   "grecian-pedestrian"
-  ]
- },
- "bromley-london-1": {
-  "share": 0.6,
-  "known": 2,
-  "challenges": [
-   "burnt-ash-pedestrian",
-   "burnt-ash-north-pedestrian"
-  ]
- },
- "burgess-hill-1": {
-  "share": 0.58,
-  "known": 2,
-  "challenges": [
-   "jane-murray-pedestrian",
-   "york-pedestrian"
-  ]
- },
- "bury-manchester-1": {
-  "share": 0.78,
-  "known": 4,
-  "challenges": [
-   "smith-emerge",
-   "bell-lane-lights",
-   "parsonage-mini",
-   "kenyon-emerge"
-  ]
- },
- "bury-st-edmunds-1": {
-  "share": 0.86,
-  "known": 5,
-  "challenges": [
-   "tayfen-mini",
-   "station-hill-right",
-   "parkway-move-off",
-   "kings-roundabout",
-   "risbygate-roundabout"
-  ]
- },
- "cambridge-brookmount-court-1": {
-  "share": 0.54,
-  "known": 1,
-  "challenges": [
-   "leave-test-centre"
-  ]
- },
- "cheetham-hill-manchester-1": {
-  "share": 0.8,
-  "known": 2,
-  "challenges": [
-   "cheetham-hill-lights",
-   "waterloo-pedestrian"
-  ]
- },
- "chingford-london-1": {
-  "share": 0.52,
-  "known": 2,
-  "challenges": [
-   "kings-road-lights",
-   "station-pedestrian"
-  ]
- },
- "featherstone-1": {
-  "share": 0.52,
-  "known": 2,
-  "challenges": [
-   "legs-roundabout",
-   "kittens-left"
-  ]
- },
- "horsforth-1": {
-  "share": 0.52,
-  "known": 2,
-  "challenges": [
-   "horsforth-roundabout",
-   "low-lane-left"
-  ]
- },
- "ipswich-1": {
-  "share": 0.57,
-  "known": 2,
-  "challenges": [
-   "central-pedestrian",
-   "central-west-pedestrian"
-  ]
- },
- "lichfield-1": {
-  "share": 0.76,
-  "known": 3,
-  "challenges": [
-   "walsall-right",
-   "swan-road-roundabout",
-   "walsall-road-right"
-  ]
- },
- "luton-1": {
-  "share": 0.82,
-  "known": 5,
-  "challenges": [
-   "stuart-place-emerge",
-   "dumfries-emerge",
-   "castle-lights",
-   "castle-roundabout",
-   "adelaide-right"
-  ]
- },
- "middlesbrough-1": {
-  "share": 0.89,
-  "known": 3,
-  "challenges": [
-   "sotherby-left",
-   "cargo-fleet-lights",
-   "sotherby-east-pedestrian"
-  ]
- },
- "peterborough-1": {
-  "share": 0.73,
-  "known": 3,
-  "challenges": [
-   "fengate-pedestrian",
-   "newark-pedestrian",
-   "fengate-lights"
-  ]
- },
- "portsmouth-1": {
-  "share": 0.85,
-  "known": 2,
-  "challenges": [
-   "compass-road-lights",
-   "western-road-lights"
-  ]
- },
- "rochdale-manchester-1": {
-  "share": 0.89,
-  "known": 4,
-  "challenges": [
-   "kingsway-lights",
-   "milnrow-lights",
-   "channing-left",
-   "vavasour-mini"
-  ]
- },
- "warwick-wedgenock-house-1": {
-  "share": 0.75,
-  "known": 2,
-  "challenges": [
-   "cape-pedestrian",
-   "wedgnock-lights"
-  ]
- },
- "wednesbury-1": {
-  "share": 0.71,
-  "known": 3,
-  "challenges": [
-   "knowles-emerge",
-   "crankhall-right",
-   "wood-green-lights"
-  ]
- },
- "worcester-1": {
-  "share": 0.53,
-  "known": 2,
-  "challenges": [
-   "berkeley-crossing",
-   "brindley-pedestrian"
-  ]
- },
- "plymouth-1": {
-  "share": 0.61,
-  "known": 4,
-  "challenges": [
-   "ernesettle-left",
-   "crownhill-roundabout",
-   "fletemoor-mini",
-   "centre-right"
-  ]
- },
- "watford-1": {
-  "share": 0.72,
-  "known": 4,
-  "challenges": [
-   "park-right",
-   "aldenham-lights",
-   "hartspring-lights",
-   "hartspring-roundabout"
-  ]
- },
- "aberystwyth-park-avenue-1": {
-  "share": 0.56,
-  "known": 5,
-  "challenges": [
-   "boulevard-right",
-   "parc-y-llyn-roundabout",
-   "ffordd-sulien-mini",
-   "northgate-crossing",
-   "centre-right"
-  ]
- },
- "slough-london-1": {
-  "share": 0.81,
-  "known": 5,
-  "challenges": [
-   "station-right",
-   "langley-lights",
-   "spencer-roundabout",
-   "high-street-lights",
-   "waterside-left"
-  ]
- },
- "bristol-kingswood-1": {
-  "share": 0.61,
-  "known": 5,
-  "challenges": [
-   "station-left",
-   "siston-lights",
-   "station-roundabout",
-   "bridge-mini",
-   "centre-left"
-  ]
- },
- "swansea-1": {
-  "share": 0.93,
-  "known": 3,
-  "challenges": [
-   "langdon-roundabout",
-   "kings-road-lights",
-   "kings-road-roundabout"
-  ]
- },
- "nottingham-chilwell-1": {
-  "share": 0.5,
-  "known": 2,
-  "challenges": [
-   "nottingham-road-lights",
-   "high-road-lights"
-  ]
- },
- "lee-on-the-solent-1": {
-  "share": 0.93,
-  "known": 4,
-  "challenges": [
-   "stubbington-lights",
-   "stubbington-roundabout",
-   "peel-common-lights",
-   "daedalus-lights"
-  ]
- },
- "gosforth-1": {
-  "share": 0.81,
-  "known": 2,
-  "challenges": [
-   "great-north-road-lights",
-   "sandy-lights"
-  ]
- },
- "sale-1": {
-  "share": 0.6,
-  "known": 2,
-  "challenges": [
-   "hope-left",
-   "marsland-lights"
-  ]
- },
- "lanark-1": {
-  "share": 0.81,
-  "known": 4,
-  "challenges": [
-   "acorn-roundabout",
-   "ladyacre-roundabout",
-   "ladyacre-return-roundabout",
-   "acorn-return-roundabout"
-  ]
- },
- "birmingham-cocks-moors-woods-1": {
-  "share": 0.57,
-  "known": 3,
-  "challenges": [
-   "alcester-left",
-   "school-roundabout",
-   "maypole-roundabout"
-  ]
- },
- "leeds-colton-mill-1": {
-  "share": 0.96,
-  "known": 4,
-  "challenges": [
-   "stile-hill-roundabout",
-   "cracked-egg-lights",
-   "skyliner-roundabout",
-   "stile-hill-right"
-  ]
- },
- "pitlochry-1": {
-  "share": 0.59,
-  "known": 3,
-  "challenges": [
-   "moulin-lights",
-   "st-colm-mini",
-   "atholl-right"
-  ]
- },
- "rothesay-1": {
-  "share": 0.63,
-  "known": 2,
-  "challenges": [
-   "castle-left",
-   "leopold-right"
-  ]
- },
- "derby-alvaston-3": {
-  "share": 0.93,
-  "known": 5,
-  "challenges": [
-   "leave-test-centre",
-   "raynesway-island",
-   "snelsmoor-roundabout",
-   "thulston-roundabout",
-   "raynesway-park-lights"
-  ]
- },
- "pontefract-2": {
-  "share": 0.32,
-  "known": 3,
-  "challenges": [
-   "colorado-roundabout",
-   "colorado-pull-up",
-   "thunderhead-roundabout"
-  ]
- },
- "burton-on-trent-2": {
-  "share": 0.66,
-  "known": 4,
-  "challenges": [
-   "leave-test-centre",
-   "park-left",
-   "eighth-mini",
-   "park-right"
-  ]
- },
- "stevenage-2": {
-  "share": 0.96,
-  "known": 5,
-  "challenges": [
-   "leave-test-centre",
-   "barclay-left",
-   "haycroft-mini",
-   "high-street-zebra",
-   "drapers-left"
-  ]
- },
- "glasgow-baillieston-2": {
-  "share": 0.58,
-  "known": 4,
-  "challenges": [
-   "leave-test-centre",
-   "springhill-lights",
-   "easterhouse-right",
-   "parkway-court-right"
-  ]
- },
- "gateshead-1": {
-  "share": 0.59,
-  "known": 3,
-  "challenges": [
-   "wellington-left",
-   "dunston-bank-lights",
-   "waterside-right"
-  ]
- },
- "chester-1": {
-  "share": 0.75,
-  "known": 3,
-  "challenges": [
-   "dunkirk-way-lights-left",
-   "dunkirk-roundabout",
-   "chester-gates-lights-right"
-  ]
- },
- "crawley-1": {
-  "share": 0.77,
-  "known": 4,
-  "challenges": [
-   "horsham-road-roundabout",
-   "bellevue-roundabout",
-   "horsham-road-return",
-   "test-centre-right"
-  ]
- },
- "doncaster-1": {
-  "share": 0.96,
-  "known": 5,
-  "challenges": [
-   "leger-right",
-   "wheatley-hall-roundabout",
-   "clay-lane-roundabout",
-   "thorne-road-mini",
-   "leger-way-roundabout"
-  ]
- },
- "edinburgh-musselburgh-1": {
-  "share": 0.8,
-  "known": 3,
-  "challenges": [
-   "leave-test-centre",
-   "clayknowes-lights",
-   "olive-bank-roundabout"
-  ]
- },
- "stoke-on-trent-cobridge-1": {
-  "share": 0.91,
-  "known": 2,
-  "challenges": [
-   "waterloo-lights",
-   "elder-right"
-  ]
- },
- "cheltenham-1": {
-  "share": 0.51,
-  "known": 2,
-  "challenges": [
-   "pittville-mini",
-   "hewlett-right"
-  ]
- },
- "gloucester-1": {
-  "share": 0.54,
-  "known": 2,
-  "challenges": [
-   "bristol-lights-right",
-   "olympus-lights"
-  ]
- },
- "nelson-1": {
-  "share": 0.54,
-  "known": 3,
-  "challenges": [
-   "lomeshaye-mini",
-   "manchester-lights",
-   "lomeshaye-lights"
-  ]
- },
- "lincoln-1": {
-  "share": 0.63,
-  "known": 2,
-  "challenges": [
-   "sadler-right",
-   "doddington-right"
-  ]
- },
- "maidstone-1": {
-  "share": 0.65,
-  "known": 2,
-  "challenges": [
-   "loose-lights-left",
-   "armstrong-lights-right"
-  ]
- },
- "hornchurch-london-1": {
-  "share": 0.67,
-  "known": 3,
-  "challenges": [
-   "abbs-cross-lights",
-   "north-street-lights",
-   "arm-pedestrian"
-  ]
- },
- "yeading-london-1": {
-  "share": 0.68,
-  "known": 3,
-  "challenges": [
-   "parkway-roundabout",
-   "parkway-roundabout-back",
-   "cygnet-mini"
-  ]
- },
- "blackpool-1": {
-  "share": 0.82,
-  "known": 3,
-  "challenges": [
-   "avroe-right",
-   "squires-gate-lights",
-   "amy-johnson-roundabout"
-  ]
- },
- "newton-abbot-1": {
-  "share": 0.52,
-  "known": 3,
-  "challenges": [
-   "torquay-lights",
-   "chapel-right",
-   "brunel-mini"
-  ]
- },
- "loughton-london-1": {
-  "share": 0.81,
-  "known": 4,
-  "challenges": [
-   "rectory-mini",
-   "chigwell-lights",
-   "traps-mini",
-   "high-road-right"
-  ]
- },
- "camborne-1": {
-  "share": 0.7,
-  "known": 3,
-  "challenges": [
-   "carn-brea-left",
-   "agar-right",
-   "dudnance-roundabout"
-  ]
- },
- "dundee-1": {
-  "share": 0.95,
-  "known": 5,
-  "challenges": [
-   "leave-test-centre",
-   "kings-cross-right",
-   "harefield-lights",
-   "dunsinane-roundabout",
-   "carlunie-right"
-  ]
- },
- "scunthorpe-1": {
-  "share": 0.57,
-  "known": 3,
-  "challenges": [
-   "centre-exit",
-   "frodingham-crossing",
-   "warren-mini"
-  ]
- },
- "eastbourne-1": {
-  "share": 0.81,
-  "known": 3,
-  "challenges": [
-   "sovereign-roundabout",
-   "seaside-crossing",
-   "seaside-roundabout"
-  ]
- },
- "hamilton-1": {
-  "share": 0.57,
-  "known": 4,
-  "challenges": [
-   "graham-mini",
-   "auchincampbell-right",
-   "union-pedestrian",
-   "wellhall-lights"
-  ]
- },
- "irvine-1": {
-  "share": 0.89,
-  "known": 2,
-  "challenges": [
-   "greenwood-south",
-   "riverside-left"
-  ]
- },
- "chorley-1": {
-  "share": 0.53,
-  "known": 2,
-  "challenges": [
-   "harpers-roundabout",
-   "lyons-roundabout"
-  ]
- },
- "grimsby-coldwater-1": {
-  "share": 0.67,
-  "known": 4,
-  "challenges": [
-   "woad-right",
-   "moody-right",
-   "moody-roundabout",
-   "pyewipe-roundabout"
-  ]
- },
- "yeovil-1": {
-  "share": 0.64,
-  "known": 4,
-  "challenges": [
-   "preston-roundabout",
-   "thorne-roundabout",
-   "larkhill-mini",
-   "preston-road-lights"
-  ]
- },
- "hartlepool-1": {
-  "share": 0.76,
-  "known": 4,
-  "challenges": [
-   "burn-road-roundabout",
-   "york-road-roundabout",
-   "oxford-road-lights",
-   "burn-road-crossing"
-  ]
- },
- "telford-1": {
-  "share": 0.96,
-  "known": 5,
-  "challenges": [
-   "hortonwood-30-left",
-   "crow-brook-roundabout",
-   "trench-lock-lights",
-   "hadley-park-roundabout",
-   "orchard-farm-roundabout"
-  ]
- },
- "west-didsbury-manchester-1": {
-  "share": 0.55,
-  "known": 2,
-  "challenges": [
-   "princess-lights-east",
-   "princess-lights-west"
-  ]
- },
- "perth-arran-road-1": {
-  "share": 0.53,
-  "known": 3,
-  "challenges": [
-   "arran-lights",
-   "gowans-roundabout",
-   "bute-lights"
-  ]
- },
- "trowbridge-1": {
-  "share": 0.61,
-  "known": 2,
-  "challenges": [
-   "hilperton-roundabout",
-   "church-street-lights"
-  ]
- },
- "melton-mowbray-1": {
-  "share": 0.71,
-  "known": 2,
-  "challenges": [
-   "norman-lights",
-   "test-centre-right"
-  ]
- },
- "northallerton-1": {
-  "share": 0.65,
-  "known": 2,
-  "challenges": [
-   "bullamoor-mini",
-   "east-road-roundabout"
-  ]
- },
- "galashiels-1": {
-  "share": 0.58,
-  "known": 3,
-  "challenges": [
-   "abbotsford-right",
-   "station-brae-roundabout",
-   "gala-water-roundabout"
-  ]
- },
- "elgin-1": {
-  "share": 0.84,
-  "known": 4,
-  "challenges": [
-   "haugh-mini-left",
-   "north-street-pedestrian",
-   "alexandra-roundabout",
-   "haugh-mini-right"
-  ]
- },
- "crewe-1": {
-  "share": 0.5,
-  "known": 2,
-  "challenges": [
-   "walthall-left",
-   "edleston-lights"
-  ]
- },
- "heckmondwike-1": {
-  "share": 0.52,
-  "known": 3,
-  "challenges": [
-   "cawley-right",
-   "church-lane-left",
-   "market-place-lights"
-  ]
- },
- "dorchester-1": {
-  "share": 0.74,
-  "known": 5,
-  "challenges": [
-   "peverell-roundabout",
-   "bridport-crossing",
-   "windsor-right",
-   "bridport-right",
-   "middle-farm-roundabout"
-  ]
- },
- "livingston-1": {
-  "share": 0.83,
-  "known": 5,
-  "challenges": [
-   "cousland-mini",
-   "cousland-crossing",
-   "houstoun-west-roundabout",
-   "houstoun-east-roundabout",
-   "grange-lights"
-  ]
- },
- "boston-1": {
-  "share": 0.91,
-  "known": 5,
-  "challenges": [
-   "spalding-left",
-   "liquorpond-roundabout",
-   "queen-street-lights",
-   "london-road-roundabout",
-   "spalding-crossing"
-  ]
- },
- "dunfermline-vine-1": {
-  "share": 0.96,
-  "known": 5,
-  "challenges": [
-   "scotland-mini",
-   "old-kirk-mini",
-   "appin-mini",
-   "halbeath-crossing",
-   "halbeath-lights"
-  ]
- },
- "folkestone-1": {
-  "share": 0.96,
-  "known": 6,
-  "challenges": [
-   "bouverie-left",
-   "castle-hill-south-roundabout",
-   "castle-hill-north-roundabout",
-   "cheriton-crossing",
-   "beachborough-lights",
-   "earls-right"
-  ]
- },
- "stirling-1": {
-  "share": 0.83,
-  "known": 3,
-  "challenges": [
-   "clifford-mini",
-   "lennox-right",
-   "wellgreen-lights"
-  ]
- },
- "wrexham-1": {
-  "share": 0.88,
-  "known": 4,
-  "challenges": [
-   "croesnewydd-roundabout",
-   "croesnewydd-crossing",
-   "centenary-lights",
-   "croesnewydd-right"
-  ]
- },
- "high-wycombe-1": {
-  "share": 0.87,
-  "known": 5,
-  "challenges": [
-   "crest-road-lights",
-   "holmers-farm-roundabout",
-   "cressex-lights",
-   "marlow-mini",
-   "marlow-hill-lights"
-  ]
- },
- "newport-isle-of-wight-1": {
-  "share": 0.78,
-  "known": 5,
-  "challenges": [
-   "dodnor-left",
-   "medina-lights",
-   "river-mini",
-   "daish-mini",
-   "monks-turn"
-  ]
- },
- "steeton-1": {
-  "share": 0.8,
-  "known": 3,
-  "challenges": [
-   "station-right",
-   "skipton-lights",
-   "station-lights"
-  ]
- },
- "winchester-1": {
-  "share": 0.74,
-  "known": 3,
-  "challenges": [
-   "centre-right",
-   "st-cross-lights",
-   "romsey-mini"
-  ]
- },
- "heysham-1": {
-  "share": 0.84,
-  "known": 4,
-  "challenges": [
-   "rothesay-lights",
-   "trumacar-roundabout",
-   "smithy-turn",
-   "penrod-left"
-  ]
- },
- "merthyr-tydfil-1": {
-  "share": 0.63,
-  "known": 3,
-  "challenges": [
-   "merthyr-left",
-   "pentrebach-roundabout",
-   "centre-turn"
-  ]
- },
- "carlisle-1": {
-  "share": 0.52,
-  "known": 2,
-  "challenges": [
-   "caldcotes-lights",
-   "newtown-crossing"
-  ]
- },
- "barnstaple-1": {
-  "share": 0.8,
-  "known": 6,
-  "challenges": [
-   "riverside-right",
-   "riverside-pull-up",
-   "riverside-move-off",
-   "bypass-lights",
-   "rolle-roundabout",
-   "pilland-right"
-  ]
- },
- "ludlow-1": {
-  "share": 0.66,
-  "known": 3,
-  "challenges": [
-   "sheet-right",
-   "sheet-zebra",
-   "sheet-roundabout"
-  ]
- },
- "skipton-1": {
-  "share": 0.86,
-  "known": 4,
-  "challenges": [
-   "keighley-lights",
-   "rotary-way-roundabout",
-   "eller-lane-roundabout",
-   "carleton-mini"
-  ]
- },
- "tunbridge-wells-1": {
-  "share": 0.53,
-  "known": 2,
-  "challenges": [
-   "upper-grosvenor-pedestrian",
-   "meadow-lights"
-  ]
- },
- "basildon-1": {
-  "share": 0.79,
-  "known": 3,
-  "challenges": [
-   "paycocke-mini",
-   "cranes-farm-lights",
-   "gardiners-lights"
-  ]
- },
- "southend-on-sea-1": {
-  "share": 0.96,
-  "known": 6,
-  "challenges": [
-   "east-street-right",
-   "sutton-roundabout",
-   "sutton-zebra",
-   "victoria-lights",
-   "east-street-lights",
-   "tickfield-right"
-  ]
- },
- "redditch-1": {
-  "share": 0.61,
-  "known": 4,
-  "challenges": [
-   "hewell-roundabout",
-   "clive-right",
-   "hewell-mini",
-   "unicorn-crossing"
-  ]
- },
- "abergavenny-1": {
-  "share": 0.54,
-  "known": 4,
-  "challenges": [
-   "monmouth-right",
-   "cross-street-crossing",
-   "lion-street-pedestrian",
-   "monmouth-move-off"
-  ]
- },
- "bishopbriggs-1": {
-  "share": 0.95,
-  "known": 3,
-  "challenges": [
-   "cole-road-roundabout",
-   "cadder-roundabout",
-   "torrance-roundabout"
-  ]
- },
- "exeter-1": {
-  "share": 0.79,
-  "known": 3,
-  "challenges": [
-   "thorverton-right",
-   "hennock-lights",
-   "thorverton-turn"
-  ]
- },
- "poole-1": {
-  "share": 0.66,
-  "known": 2,
-  "challenges": [
-   "harwell-right",
-   "harwell-turn"
-  ]
- },
- "llantrisant-1": {
-  "share": 0.68,
-  "known": 2,
-  "challenges": [
-   "school-road-roundabout",
-   "school-road-roundabout-back"
-  ]
- },
- "sevenoaks-1": {
+ "ashford-kent-1": {
   "share": 0.73,
   "known": 2,
   "challenges": [
-   "argyle-lights",
-   "london-road-lights"
-  ]
- },
- "sunderland-1": {
-  "share": 0.54,
-  "known": 3,
-  "challenges": [
-   "riverbank-right",
-   "wessington-lights",
-   "castletown-way-lights"
-  ]
- },
- "ashfield-1": {
-  "share": 0.99,
-  "known": 2,
-  "challenges": [
-   "hamilton-mini-left",
-   "hamilton-mini-right"
-  ]
- },
- "redhill-aerodrome-1": {
-  "share": 0.7,
-  "known": 2,
-  "challenges": [
-   "kings-mill-right",
-   "test-centre-turn"
-  ]
- },
- "armagh-1": {
-  "share": 0.85,
-  "known": 2,
-  "challenges": [
-   "barrack-hill-crossing",
-   "hamiltonsbawn-pedestrian-back"
-  ]
- },
- "ballymena-1": {
-  "share": 0.96,
-  "known": 3,
-  "challenges": [
-   "pennybridge-roundabout",
-   "bridge-street-lights",
-   "pennybridge-turn"
-  ]
- },
- "belfast-1": {
-  "share": 0.8,
-  "known": 2,
-  "challenges": [
-   "balmoral-lights",
-   "lisburn-road-lights"
-  ]
- },
- "cookstown-1": {
-  "share": 0.82,
-  "known": 2,
-  "challenges": [
-   "drum-road-pedestrian",
-   "westland-mini"
-  ]
- },
- "craigavon-1": {
-  "share": 0.59,
-  "known": 2,
-  "challenges": [
-   "divinity-right",
-   "divinity-turn"
-  ]
- },
- "downpatrick-1": {
-  "share": 0.99,
-  "known": 4,
-  "challenges": [
-   "cloonagh-left",
-   "flying-horse-right",
-   "killough-pedestrian",
-   "flying-horse-turn"
-  ]
- },
- "enniskillen-1": {
-  "share": 0.94,
-  "known": 4,
-  "challenges": [
-   "coa-roundabout",
-   "chanterhill-right",
-   "cherrymount-roundabout",
-   "coa-roundabout-back"
-  ]
- },
- "larne-1": {
-  "share": 0.78,
-  "known": 3,
-  "challenges": [
-   "antiville-roundabout",
-   "pound-street-pedestrian",
-   "donaghys-turn"
-  ]
- },
- "newry-1": {
-  "share": 0.81,
-  "known": 2,
-  "challenges": [
-   "hilltown-roundabout",
-   "rathfriland-pedestrian"
-  ]
- },
- "newtownards-1": {
-  "share": 0.84,
-  "known": 2,
-  "challenges": [
-   "jubilee-lights",
-   "comber-lights"
-  ]
- },
- "omagh-1": {
-  "share": 0.87,
-  "known": 2,
-  "challenges": [
-   "mullaghmenagh-right",
-   "derry-road-roundabout"
+   "station-lights",
+   "magazine-roundabout"
   ]
  },
  "hinckley-1": {
@@ -2951,12 +3143,22 @@
    "rugby-lights"
   ]
  },
- "ashford-kent-1": {
-  "share": 0.73,
+ "buxton-1": {
+  "share": 0.66,
   "known": 2,
   "challenges": [
-   "station-lights",
-   "magazine-roundabout"
+   "west-lights",
+   "dale-lights"
+  ]
+ },
+ "hereford-1": {
+  "share": 0.68,
+  "known": 4,
+  "challenges": [
+   "faraday-emerge",
+   "holmer-roundabout",
+   "yazor-mini",
+   "faraday-right"
   ]
  },
  "rhyl-1": {
@@ -2965,6 +3167,49 @@
   "challenges": [
    "victoria-emerge",
    "victoria-right"
+  ]
+ },
+ "canterbury-1": {
+  "share": 0.78,
+  "known": 3,
+  "challenges": [
+   "dover-lights",
+   "watling-zebra",
+   "rhodaus-roundabout"
+  ]
+ },
+ "kendal-oxenholme-road-1": {
+  "share": 0.74,
+  "known": 2,
+  "challenges": [
+   "burton-lights",
+   "whinlatter-mini"
+  ]
+ },
+ "skegness-1": {
+  "share": 0.74,
+  "known": 2,
+  "challenges": [
+   "queens-emerge",
+   "burgh-lights"
+  ]
+ },
+ "ayr-1": {
+  "share": 0.81,
+  "known": 3,
+  "challenges": [
+   "boundary-emerge",
+   "heathfield-roundabout",
+   "boundary-right"
+  ]
+ },
+ "newtown-1": {
+  "share": 0.78,
+  "known": 3,
+  "challenges": [
+   "new-road-lights",
+   "canal-zebra",
+   "butterfly-right"
   ]
  },
  "oswestry-1": {
@@ -2984,20 +3229,28 @@
    "schneider-roundabout"
   ]
  },
- "kendal-oxenholme-road-1": {
-  "share": 0.74,
+ "haddington-1": {
+  "share": 0.61,
   "known": 2,
   "challenges": [
-   "burton-lights",
-   "whinlatter-mini"
+   "market-lights",
+   "dunbar-roundabout"
   ]
  },
- "skegness-1": {
-  "share": 0.74,
+ "carmarthen-1": {
+  "share": 0.58,
   "known": 2,
   "challenges": [
-   "queens-emerge",
-   "burgh-lights"
+   "tanerdy-roundabout",
+   "bronwydd-roundabout"
+  ]
+ },
+ "dumbarton-1": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "main-emerge",
+   "stirling-roundabout"
   ]
  },
  "bangor-1": {
@@ -3016,75 +3269,6 @@
    "toft-right"
   ]
  },
- "hereford-1": {
-  "share": 0.68,
-  "known": 4,
-  "challenges": [
-   "faraday-emerge",
-   "holmer-roundabout",
-   "yazor-mini",
-   "faraday-right"
-  ]
- },
- "ayr-1": {
-  "share": 0.81,
-  "known": 3,
-  "challenges": [
-   "boundary-emerge",
-   "heathfield-roundabout",
-   "boundary-right"
-  ]
- },
- "canterbury-1": {
-  "share": 0.78,
-  "known": 3,
-  "challenges": [
-   "dover-lights",
-   "watling-zebra",
-   "rhodaus-roundabout"
-  ]
- },
- "newtown-1": {
-  "share": 0.78,
-  "known": 3,
-  "challenges": [
-   "new-road-lights",
-   "canal-zebra",
-   "butterfly-right"
-  ]
- },
- "buxton-1": {
-  "share": 0.66,
-  "known": 2,
-  "challenges": [
-   "west-lights",
-   "dale-lights"
-  ]
- },
- "haddington-1": {
-  "share": 0.61,
-  "known": 2,
-  "challenges": [
-   "market-lights",
-   "dunbar-roundabout"
-  ]
- },
- "dumbarton-1": {
-  "share": 0.59,
-  "known": 2,
-  "challenges": [
-   "main-emerge",
-   "stirling-roundabout"
-  ]
- },
- "carmarthen-1": {
-  "share": 0.58,
-  "known": 2,
-  "challenges": [
-   "tanerdy-roundabout",
-   "bronwydd-roundabout"
-  ]
- },
  "brecon-1": {
   "share": 0.8,
   "known": 4,
@@ -3093,6 +3277,16 @@
    "heol-gouesnou-zebra",
    "heol-gouesnou-lights",
    "cerrigcochion-lights"
+  ]
+ },
+ "pwllheli-1": {
+  "share": 0.85,
+  "known": 4,
+  "challenges": [
+   "ffordd-caerdydd-mini",
+   "yr-ala-left",
+   "yr-ala-crossing",
+   "ffordd-y-cob-zebra"
   ]
  },
  "cumnock-1": {
@@ -3105,16 +3299,6 @@
    "auchinleck-crossing",
    "terringzean-view-lights",
    "ayr-mini"
-  ]
- },
- "pwllheli-1": {
-  "share": 0.85,
-  "known": 4,
-  "challenges": [
-   "ffordd-caerdydd-mini",
-   "yr-ala-left",
-   "yr-ala-crossing",
-   "ffordd-y-cob-zebra"
   ]
  },
  "wellingborough-1": {
@@ -3140,14 +3324,14 @@
    "heol-tegid-right"
   ]
  },
- "monmouth-1": {
-  "share": 0.54,
+ "penzance-1": {
+  "share": 0.53,
   "known": 4,
   "challenges": [
-   "dixton-right",
-   "dixton-move-off",
-   "dixton-roundabout",
-   "monnow-crossing"
+   "alverton-zebra",
+   "alverton-mini",
+   "new-lights",
+   "alexandra-roundabout"
   ]
  },
  "cardigan-1": {
@@ -3160,13 +3344,24 @@
    "north-crossing-2"
   ]
  },
- "hexham-1": {
-  "share": 0.55,
-  "known": 3,
+ "castle-douglas-1": {
+  "share": 0.52,
+  "known": 4,
   "challenges": [
-   "allendale-lights",
-   "corbridge-mini",
-   "station-zebra"
+   "st-andrew-right",
+   "king-right",
+   "king-right-3",
+   "king-left"
+  ]
+ },
+ "monmouth-1": {
+  "share": 0.54,
+  "known": 4,
+  "challenges": [
+   "dixton-right",
+   "dixton-move-off",
+   "dixton-roundabout",
+   "monnow-crossing"
   ]
  },
  "wallasey-1": {
@@ -3178,23 +3373,31 @@
    "king-lights"
   ]
  },
- "louth-1": {
-  "share": 0.66,
-  "known": 3,
+ "fraserburgh-1": {
+  "share": 0.59,
+  "known": 2,
   "challenges": [
-   "sycamore-mini",
-   "wood-mini",
-   "kenwick-left"
+   "mid-lights",
+   "broad-lights"
   ]
  },
- "penzance-1": {
-  "share": 0.53,
+ "hexham-1": {
+  "share": 0.55,
+  "known": 3,
+  "challenges": [
+   "allendale-lights",
+   "corbridge-mini",
+   "station-zebra"
+  ]
+ },
+ "alness-1": {
+  "share": 0.66,
   "known": 4,
   "challenges": [
-   "alverton-zebra",
-   "alverton-mini",
-   "new-lights",
-   "alexandra-roundabout"
+   "b817-roundabout",
+   "high-zebra",
+   "high-crossing",
+   "fyrish-right"
   ]
  },
  "peebles-1": {
@@ -3213,14 +3416,32 @@
    "town-street-old-malton-mini"
   ]
  },
- "castle-douglas-1": {
-  "share": 0.52,
+ "louth-1": {
+  "share": 0.66,
+  "known": 3,
+  "challenges": [
+   "sycamore-mini",
+   "wood-mini",
+   "kenwick-left"
+  ]
+ },
+ "montrose-1": {
+  "share": 0.62,
+  "known": 3,
+  "challenges": [
+   "ferry-right",
+   "basin-view-roundabout",
+   "hume-mini"
+  ]
+ },
+ "berwick-on-tweed-1": {
+  "share": 0.65,
   "known": 4,
   "challenges": [
-   "st-andrew-right",
-   "king-right",
-   "king-right-3",
-   "king-left"
+   "northumberland-crossing",
+   "cornhill-roundabout",
+   "etal-right",
+   "northumberland-left"
   ]
  },
  "whitby-1": {
@@ -3234,12 +3455,12 @@
    "abbots-lights"
   ]
  },
- "fraserburgh-1": {
-  "share": 0.59,
+ "peterhead-1": {
+  "share": 0.8,
   "known": 2,
   "challenges": [
-   "mid-lights",
-   "broad-lights"
+   "kinmundy-roundabout",
+   "meethill-roundabout"
   ]
  },
  "alnwick-1": {
@@ -3261,43 +3482,6 @@
    "north-mini"
   ]
  },
- "alness-1": {
-  "share": 0.65,
-  "known": 4,
-  "challenges": [
-   "b817-roundabout",
-   "high-zebra",
-   "high-crossing",
-   "fyrish-right"
-  ]
- },
- "berwick-on-tweed-1": {
-  "share": 0.65,
-  "known": 4,
-  "challenges": [
-   "northumberland-crossing",
-   "cornhill-roundabout",
-   "etal-right",
-   "northumberland-left"
-  ]
- },
- "montrose-1": {
-  "share": 0.62,
-  "known": 3,
-  "challenges": [
-   "ferry-right",
-   "basin-view-roundabout",
-   "hume-mini"
-  ]
- },
- "peterhead-1": {
-  "share": 0.8,
-  "known": 2,
-  "challenges": [
-   "kinmundy-roundabout",
-   "meethill-roundabout"
-  ]
- },
  "lerwick-1": {
   "share": 0.59,
   "known": 4,
@@ -3309,13 +3493,34 @@
   ]
  },
  "kelso-1": {
-  "share": 0.55,
+  "share": 0.56,
   "known": 4,
   "challenges": [
    "yetholm-right",
    "square-right",
    "coldstream-roundabout",
    "rotary-crossing"
+  ]
+ },
+ "stornoway-1": {
+  "share": 0.56,
+  "known": 4,
+  "challenges": [
+   "beach-crossing",
+   "sandwick-mini",
+   "perceval-roundabout",
+   "macleod-right"
+  ]
+ },
+ "forfar-1": {
+  "share": 0.73,
+  "known": 5,
+  "challenges": [
+   "new-road-lights",
+   "glamis-right",
+   "castle-mini",
+   "high-crossing",
+   "east-port-lights"
   ]
  },
  "orkney-1": {
@@ -3336,45 +3541,6 @@
    "arbirlot-right",
    "infirmary-mini",
    "westway-crossing"
-  ]
- },
- "stornoway-1": {
-  "share": 0.56,
-  "known": 4,
-  "challenges": [
-   "beach-crossing",
-   "sandwick-mini",
-   "perceval-roundabout",
-   "macleod-right"
-  ]
- },
- "isle-of-skye-portree-1": {
-  "share": 0.85,
-  "known": 4,
-  "challenges": [
-   "liseagaraidh-left",
-   "woodpark-roundabout",
-   "bridge-right",
-   "dunvegan-lights"
-  ]
- },
- "forfar-1": {
-  "share": 0.73,
-  "known": 4,
-  "challenges": [
-   "new-road-lights",
-   "glamis-right",
-   "castle-mini",
-   "east-port-lights"
-  ]
- },
- "barra-1": {
-  "share": 0.8,
-  "known": 3,
-  "challenges": [
-   "bhrianan-right",
-   "main-right",
-   "square-left"
   ]
  },
  "oban-1": {
@@ -3398,14 +3564,14 @@
    "tannery-roundabout"
   ]
  },
- "thurso-1": {
-  "share": 0.99,
+ "girvan-1": {
+  "share": 0.58,
   "known": 4,
   "challenges": [
-   "pennyland-left",
-   "castlegreen-right",
-   "traill-lights",
-   "castlegreen-into"
+   "piedmont-right",
+   "coalpots-left",
+   "old-street-left",
+   "bridge-lights"
   ]
  },
  "newton-stewart-1": {
@@ -3418,45 +3584,14 @@
    "station-left"
   ]
  },
- "callander-1": {
-  "share": 0.66,
+ "thurso-1": {
+  "share": 0.99,
   "known": 4,
   "challenges": [
-   "bridge-lights",
-   "glen-left",
-   "bracklinn-right",
-   "main-lights"
-  ]
- },
- "crieff-1": {
-  "share": 0.94,
-  "known": 5,
-  "challenges": [
-   "box-mini",
-   "terrace-left",
-   "king-right",
-   "high-left",
-   "burrell-crossing"
-  ]
- },
- "golspie-1": {
-  "share": 0.91,
-  "known": 4,
-  "challenges": [
-   "back-right",
-   "main-right",
-   "main-crossing",
-   "seaforth-right"
-  ]
- },
- "girvan-1": {
-  "share": 0.58,
-  "known": 4,
-  "challenges": [
-   "piedmont-right",
-   "coalpots-left",
-   "old-street-left",
-   "bridge-lights"
+   "pennyland-left",
+   "castlegreen-right",
+   "traill-lights",
+   "castlegreen-into"
   ]
  },
  "ballater-1": {
@@ -3478,6 +3613,26 @@
    "oban-mini"
   ]
  },
+ "callander-1": {
+  "share": 0.66,
+  "known": 4,
+  "challenges": [
+   "bridge-lights",
+   "glen-left",
+   "bracklinn-right",
+   "main-lights"
+  ]
+ },
+ "isle-of-skye-portree-1": {
+  "share": 0.85,
+  "known": 4,
+  "challenges": [
+   "liseagaraidh-left",
+   "woodpark-roundabout",
+   "bridge-right",
+   "dunvegan-lights"
+  ]
+ },
  "duns-1": {
   "share": 0.85,
   "known": 5,
@@ -3487,6 +3642,37 @@
    "berrywell-right",
    "station-mini",
    "new-road-right"
+  ]
+ },
+ "crieff-1": {
+  "share": 0.94,
+  "known": 5,
+  "challenges": [
+   "box-mini",
+   "terrace-left",
+   "king-right",
+   "high-left",
+   "burrell-crossing"
+  ]
+ },
+ "campbeltown-1": {
+  "share": 0.91,
+  "known": 4,
+  "challenges": [
+   "esplanade-right",
+   "high-left",
+   "millknowe-left",
+   "quay-roundabout"
+  ]
+ },
+ "golspie-1": {
+  "share": 0.91,
+  "known": 4,
+  "challenges": [
+   "back-right",
+   "main-right",
+   "main-crossing",
+   "seaforth-right"
   ]
  },
  "ullapool-1": {
@@ -3500,196 +3686,13 @@
    "castle-right"
   ]
  },
- "campbeltown-1": {
-  "share": 0.91,
-  "known": 4,
-  "challenges": [
-   "esplanade-right",
-   "high-left",
-   "millknowe-left",
-   "quay-roundabout"
-  ]
- },
- "airdrie-1": {
-  "share": 0.61,
+ "barra-1": {
+  "share": 0.79,
   "known": 3,
   "challenges": [
-   "alexander-lights",
-   "deedes-right",
-   "high-street-lights"
-  ]
- },
- "barnsley-1": {
-  "share": 0.54,
-  "known": 2,
-  "challenges": [
-   "pogmoor-right",
-   "gawber-road-lights"
-  ]
- },
- "bishops-stortford-1": {
-  "share": 0.61,
-  "known": 3,
-  "challenges": [
-   "london-road-roundabout",
-   "crescent-right",
-   "south-road-roundabout"
-  ]
- },
- "bridgend-1": {
-  "share": 0.7,
-  "known": 3,
-  "challenges": [
-   "stryd-lights",
-   "nant-right",
-   "angel-lights"
-  ]
- },
- "chippenham-1": {
-  "share": 0.65,
-  "known": 2,
-  "challenges": [
-   "bumpers-way-pedestrian",
-   "bristol-road-pedestrian"
-  ]
- },
- "darlington-1": {
-  "share": 0.61,
-  "known": 4,
-  "challenges": [
-   "yarm-right",
-   "yarm-pull-up",
-   "geneva-lights",
-   "mcmullen-roundabout"
-  ]
- },
- "edinburgh-currie-1": {
-  "share": 0.85,
-  "known": 4,
-  "challenges": [
-   "lanark-right",
-   "lanark-pedestrian",
-   "riccarton-mains-pull-up",
-   "riccarton-mains-left"
-  ]
- },
- "glasgow-shieldhall-1": {
-  "share": 0.6,
-  "known": 5,
-  "challenges": [
-   "renfrew-right",
-   "langlands-lights",
-   "shieldhall-lights",
-   "kings-inch-roundabout",
-   "bogmoor-right"
-  ]
- },
- "leighton-buzzard-stanbridge-road-1": {
-  "share": 0.67,
-  "known": 2,
-  "challenges": [
-   "leighton-road-pedestrian",
-   "leighton-road-pull-up"
-  ]
- },
- "newport-gwent-1": {
-  "share": 0.57,
-  "known": 2,
-  "challenges": [
-   "stephenson-left",
-   "stephenson-right"
-  ]
- },
- "nuneaton-1": {
-  "share": 0.64,
-  "known": 5,
-  "challenges": [
-   "black-a-tree-mini",
-   "tomkinson-left",
-   "barpool-mini",
-   "beaumont-pull-up",
-   "vernons-left"
-  ]
- },
- "rugby-1": {
-  "share": 0.87,
-  "known": 2,
-  "challenges": [
-   "addison-right",
-   "somers-right"
-  ]
- },
- "southport-liverpool-1": {
-  "share": 0.73,
-  "known": 2,
-  "challenges": [
-   "portland-right",
-   "eastbank-left"
-  ]
- },
- "speke-liverpool-1": {
-  "share": 0.58,
-  "known": 2,
-  "challenges": [
-   "skyhawk-left",
-   "skyhawk-right"
-  ]
- },
- "st-albans-1": {
-  "share": 0.76,
-  "known": 2,
-  "challenges": [
-   "hatfield-mini",
-   "bricket-right"
-  ]
- },
- "stoke-on-trent-newcastle-under-lyme-1": {
-  "share": 0.72,
-  "known": 3,
-  "challenges": [
-   "lyme-drive-right",
-   "clayton-roundabout",
-   "seabridge-lights"
-  ]
- },
- "taunton-1": {
-  "share": 0.87,
-  "known": 3,
-  "challenges": [
-   "crown-close-left",
-   "priorswood-left",
-   "nerrols-roundabout"
-  ]
- },
- "wakefield-1": {
-  "share": 0.7,
-  "known": 4,
-  "challenges": [
-   "albert-right",
-   "goldsmith-pedestrian",
-   "flanshaw-way-pedestrian",
-   "wilfred-right"
-  ]
- },
- "worthing-1": {
-  "share": 0.84,
-  "known": 4,
-  "challenges": [
-   "strand-parade-roundabout",
-   "goring-road-lights",
-   "george-v-roundabout",
-   "strand-parade-return"
-  ]
- },
- "york-1": {
-  "share": 0.92,
-  "known": 5,
-  "challenges": [
-   "jockey-roundabout",
-   "new-lane-mini",
-   "malton-lights",
-   "malton-roundabout",
-   "monks-cross-crossing"
+   "bhrianan-right",
+   "main-right",
+   "square-left"
   ]
  }
 }
