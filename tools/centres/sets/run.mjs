@@ -43,7 +43,7 @@ fs.mkdirSync(OUT,{recursive:true});
 /** A copy of the last commit to work in, with caches of its own: one worker's sets are not another's. */
 function copy(n){
   const w=path.join(OUT,`w${n}`);
-  if(!fs.existsSync(path.join(w,'package.json'))){git('worktree','prune');git('worktree','add','--detach',w,commit())}
+  if(!fs.existsSync(path.join(w,'package.json'))){git('worktree','prune');git('worktree','add','-q','--detach',w,commit())}
   const from=path.join(ROOT,'node_modules'),to=path.join(w,'node_modules');
   if(!fs.existsSync(to)){fs.mkdirSync(to);for(const f of fs.readdirSync(from))if(f==='.bin'||f==='.package-lock.json'||!f.startsWith('.'))fs.symlinkSync(path.join(from,f),path.join(to,f))}
   return w;
