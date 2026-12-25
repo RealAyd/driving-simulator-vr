@@ -2348,12 +2348,17 @@ export class Traffic implements SimModule{
         if(target<.5&&(!why||why.startsWith('facing ')||why.startsWith('waiting for ')))why=`waiting for ${place.who}`;
       }
       // Buses: pull up at each bus stop on their side, wait, then go on.
+      // (Not in front of the learner's car on a decision test's streets: that car drives itself and does not go round it, and
+      // to stand behind a bus at its stop with the other lane clear is no way to drive. Cambridge 1, the owner's drive.)
       if(car.kind==='bus'){
+        const followed=!!this.options.careful&&this.leadsLearner(car.pose,learner);
+        if(followed)d.dwell=0;
         if(d.dwell>0){d.dwell-=dt;target=0}
         else for(const [k,stop] of (this.options.busStops??[]).entries()){
           if(d.served.has(k))continue;
           const dx=stop.x-pos.x,dz=stop.z-pos.z,along=dx*fwd.x+dz*fwd.z,left=dx*fwd.z-dz*fwd.x;
           if(along<-2||along>40||left<.5||left>7)continue;
+          if(followed){d.served.add(k);continue}
           // The bus's front stops level with the stop.
           const toFront=along-car.halfLength;
           target=Math.min(target,Math.max(0,toFront*.45));
