@@ -28,9 +28,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'stockmans-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-65.7,770.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'stockmans-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-67.8,773.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Stockmans Lane. They are red.'}},
-  'boucher-lights-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-184.1,348.9)},lights:'red',when:{actor:'boucher-lights-crossing-pedestrian',at:p(-202.0,392.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'boucher-lights-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-182.4,350.2)},lights:'red',when:{actor:'boucher-lights-crossing-pedestrian',at:p(-202.0,392.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Boucher Road, the crossing just ahead.'}},
   'balmoral-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(49.9,124.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Balmoral Road. They are red.'}},
@@ -128,7 +128,7 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (The crossing alone: the road has three lanes one way, and others wait at the line beside the car.)
       quiet:[{x:-207,z:391,radius:7}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-184.1,348.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Boucher Road, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-182.4,350.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Boucher Road, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-199.8,381.2)},lights:'red',when:{actor:'boucher-lights-crossing-pedestrian',at:p(-206.0,389.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-199.8,381.2)},lights:'red',when:{actor:'boucher-lights-crossing-pedestrian',at:p(-212.0,384.9)},frame:{yaw:0,pitch:30},
@@ -361,9 +361,9 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-116.6,734.3),
       quiet:[{x:-106,z:748,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-65.7,770.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Stockmans Lane.'},
-        line:{pause:{kind:'stop',at:p(-82.6,758.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-82.6,758.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-67.8,773.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Stockmans Lane.'},
+        line:{pause:{kind:'stop',at:p(-84.8,761.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-84.8,761.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
