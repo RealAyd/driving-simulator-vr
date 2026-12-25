@@ -10,7 +10,7 @@ import type {Subject} from './framing';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {ringGiveWay} from './ringGiveWay';
 import type {RingLanes} from '../world/roundaboutLanes';
-import {COMES_BY,HeldUp,atLights,inTheWay} from './heldUp';
+import {COMES_BY,EACH_WAITS,HeldUp,atLights,inTheWay,waitsForLearner} from './heldUp';
 import {commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
 
 /** The record of the lane and signal chosen before a junction (not one of the challenge's stages). */
@@ -654,7 +654,8 @@ export class DecisionRunner{
       // (Whoever holds it, and however it moves to and fro: added up from the last question. Red lights are waited at:
       // RED_WAIT.)
       const traffic=this.scene.traffic?.()??[],backing=this.heldBy==='backing to make room';
-      if(this.heldUp.step(1/60,backing||!!held&&!atLights(held,traffic),backing?0:car0.speed)){
+      const both=waitsForLearner(traffic.find(q=>q.id===held))?EACH_WAITS:1;
+      if(this.heldUp.step(both/60,backing||!!held&&!atLights(held,traffic),backing?0:car0.speed)){
         const from=this.carS();
         for(const q of new Set([...traffic.filter(o=>o.id===held),...inTheWay(traffic,samples(this.path,Math.max(0,from-4),from+GIVE_WAY_AHEAD),GIVE_WAY_BESIDE)]))this.scene.retire?.(q.id);
         this.backTo=null;

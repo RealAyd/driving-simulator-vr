@@ -10,6 +10,8 @@ import type {Vec2} from '../contracts';
 /** Held up this long in all (seconds), the traffic in the way gives up its place; and so does whoever is in it next, this
  * often (seconds). */
 export const HELD_MOST=25,HELD_AGAIN=2;
+/** Held up by one that is itself waiting for the learner's car, neither goes: the time counts this many times over (10 s). */
+export const EACH_WAITS=2.5;
 /** The road user a question waits for, still not at its place this long (seconds) after the car was at its line: put there. */
 export const COMES_BY=35;
 /** Slower than this (m/s) the car is held up, not following. */
@@ -34,6 +36,9 @@ export class HeldUp{
 
 /** Those standing in a way: within `beside` metres of it. */
 export const inTheWay=<T extends Vec2>(all:readonly T[],way:readonly Vec2[],beside:number):T[]=>all.filter(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<beside));
+
+/** Whether one waits for the learner's car to go first: for it by name, or short of a junction kept clear for it. */
+export const waitsForLearner=(q:{why?:string;speed:number}|undefined):boolean=>!!q&&q.speed<.3&&/learner|kept clear/.test(q.why??'');
 
 /** Whether one is held up by traffic lights: by itself, or behind others waiting at them. */
 export function atLights(id:string,all:ReadonlyArray<{id:string;why?:string}>):boolean{

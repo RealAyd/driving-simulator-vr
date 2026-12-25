@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {HELD_AGAIN,HELD_MOST,HeldUp,atLights,inTheWay} from '../../src/decision/heldUp';
+import {HELD_AGAIN,HELD_MOST,HeldUp,atLights,inTheWay,waitsForLearner} from '../../src/decision/heldUp';
 import {DecisionRunner,type RunnerScene} from '../../src/decision/runner';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {LEARNER_CAR} from '../../src/vehicle/kinematics';
@@ -20,6 +20,8 @@ describe('a question comes, whatever everyday traffic does',()=>{
   it('knows who waits at lights, and who is in the way',()=>{
     const all=[{id:'a',why:'behind b'},{id:'b',why:'behind c'},{id:'c',why:'lights'},{id:'d',why:'behind e'},{id:'e',why:'behind d'}];
     expect(['a','c','d'].map(id=>atLights(id,all))).toEqual([true,true,false]);
+    expect(['learner','junction kept clear','behind b'].map(why=>waitsForLearner({why,speed:0}))).toEqual([true,true,false]);
+    expect(waitsForLearner({why:'learner (creeping past)',speed:2})).toBe(false);
     expect(inTheWay([{x:2,z:5},{x:6,z:5}],[{x:0,z:0},{x:0,z:5}],3)).toEqual([{x:2,z:5}]);
   });
   it('takes cars standing nose to nose with the learner out of its way in good time, though it backs and comes on again (Goodmayes 1)',()=>{
