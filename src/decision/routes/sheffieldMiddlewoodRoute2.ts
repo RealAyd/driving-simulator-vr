@@ -493,7 +493,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right and keep just left of the middle of Wordsworth Avenue.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

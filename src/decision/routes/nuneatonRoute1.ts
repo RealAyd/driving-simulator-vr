@@ -481,8 +481,8 @@ export const NUNEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-26,z:-77,radius:18},{x:-5,z:-88,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-9.1,-50.8)},frame:{yaw:0,pitch:22},state:'On Beaumont Road, Vernons Lane ahead.'},
-        line:{pause:{kind:'stop',at:p(-20.3,-69.7)},when:{actor:'vernons-car',at:p(-4.9,-87.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-20.3,-69.7)},when:{actor:'vernons-car',at:p(-53.1,-74.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-20.3,-69.7)},when:{actor:'vernons-car',at:p(-4.9,-87.7)},frame:{yaw:-60,pitch:26},state:'At the end of Beaumont Road, at the edge of Vernons Lane.'},
+        clear:{pause:{kind:'stop',at:p(-20.3,-69.7)},when:{actor:'vernons-car',at:p(-53.1,-74.0)},frame:{yaw:10,pitch:26},state:'Still at the end of Beaumont Road.'}
       },
       stages:[
         {
@@ -513,7 +513,7 @@ export const NUNEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming along Vernons Lane from the right was close.'
+          explain:'Wait: the red car coming along Vernons Lane from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

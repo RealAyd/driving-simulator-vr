@@ -236,4 +236,8 @@ describe('markings at junctions',()=>{
     const crossed=triangles.filter(({m,t:[p]})=>l.roads.some(r=>r!==m.road&&(s=>s.distance<roadHalfWidth(r)-.1&&Math.abs(s.direction.x*p.dir.x+s.direction.z*p.dir.z)<.8)(sampleRoad(r,p.x,p.z))));
     expect(crossed.map(c=>c.m.id)).toEqual([]);
   });
+  it('no scrap of grass between a corner\'s pavement and the square behind it (Worthing, Goring Road)',async()=>{
+    const l=await place('worthing-route-1');
+    for(const p of [{x:367.2,z:761.3},{x:367.8,z:760.9}])expect(surfaceAt(l,p.x,p.z)?.kind,`${p.x}, ${p.z}`).toBe('pavement');
+  });
 });
