@@ -131,6 +131,8 @@ const GAP_AHEAD=35,GAP_SHOWN=20;
 /** The picture at a question shows whoever comes into the car's way within this (metres); once they have gone by, their
  * road this far back from where they crossed. */
 const SUBJECT_AHEAD=80,COMES_FROM=25;
+/** Said of what the lights show (not a road's name: "on Green Lane"). */
+const LIGHTS_SAID=/\b(?:are|is|at|on|turned|gone|stay) (?:red|green)\b(?! [A-Z])/;
 /** A light's lamps, from the lowest to the highest (metres above the road). A place asked about, with nothing to say where: this
  * far ahead. The car has turned once its heading is TURNED (radians) from now, within TURN_REACH metres; the road it turned
  * into is shown INTO metres on. */
@@ -1498,7 +1500,7 @@ export class DecisionRunner{
     const c=this.route.challenges[this.challenge],place=c?.place[this.stage];
     if(!c||!place)return null;
     const s=this.carS(),ahead=samples(this.path,s,s+SUBJECT_AHEAD),way=samples(this.path,s+3,s+12),into=this.turnsInto(c,s),light=this.lightAhead(c,s);
-    const seen={way,into,...(light?{also:[{...light,y:LIGHT_UP[0]}]}:{})};
+    const seen={way,into,...(light?{also:[{...light,...(LIGHTS_SAID.test(place.state)?{y:(LIGHT_UP[0]+LIGHT_UP[1])/2,told:true}:{y:LIGHT_UP[0]})}]}:{})};
     // (Where there is nothing to wait for, whoever is on their way for the next question is not what this one is about: the
     // cyclist still far behind as the car pulls up.)
     const decides=['wait','go'].includes(c.stages.find(x=>x.id===this.stage)?.safe??'');

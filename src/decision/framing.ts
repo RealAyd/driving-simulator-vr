@@ -40,7 +40,9 @@ export interface Subject{
   /** They have gone by: `at` is where the next one would come from, and the road turned into matters as much. */
   gone?:boolean;
   /** What else belongs in the picture (`y` above the road): the lights at a crossing, a car waiting at the side road. */
-  also?:ReadonlyArray<Vec2&{y:number}>;
+  also?:ReadonlyArray<Vec2&{y:number;
+    /** The question says what it shows (a light): out of the picture or behind something, it cannot be answered. */
+    told?:boolean}>;
   /** Where its way meets the car's. */
   meets?:Vec2|null;
   /** The car's way from here, for the next few metres. */
@@ -84,7 +86,7 @@ export function fromCar(car:Pose,s:Subject,tall:readonly Tall[]):{subject:Subjec
   const {position:c,heading}=car,cos=Math.cos(heading),sin=Math.sin(heading);
   const local=(p:Vec2)=>{const x=p.x-c.x,z=p.z-c.z;return {x:x*cos+z*sin,z:-x*sin+z*cos}};
   return {subject:{at:local(s.at),meets:s.meets?local(s.meets):null,way:(s.way??[]).map(local),...(s.up?{up:s.up}:{}),into:s.into?local(s.into):null,...(s.gone?{gone:true}:{}),
-      ...(s.also?.length?{also:s.also.map(p=>({...local(p),y:p.y}))}:{})},
+      ...(s.also?.length?{also:s.also.map(p=>({...p,...local(p)}))}:{})},
     tall:tall.filter(t=>Math.hypot(t.x-c.x,t.z-c.z)<(t.thin||t.small||t.low?45:90)).map(t=>({...t,...local(t),heading:t.heading-heading}))};
 }
 /** A place's own framing as a camera: on its circle round the car, looking at the car, and on past it when behind it. */
@@ -142,6 +144,8 @@ const BESIDE=.03;
 const COVERED={any:2.5,each:14,most:9},POST_OVER={any:1,each:7,most:3.5};
 /** The same of whoever is asked about: by a house, a garden wall, a plate or someone, a post (besides what their middle hidden costs). */
 const USER_OVER={house:4,wall:5,plate:7,post:5};
+/** A light whose colour the question says, not to be seen in the picture. */
+const TOLD_COST=6;
 const CAR_AT:Vec2={x:0,z:0};
 /** What this near the camera (metres) is wall, roof, hedge or bare grass is not street: the share of the free part it may take, and
  * what more costs; and a bus, a van or a plate the same. A house counts for less the further off it is, to nothing at `FAR_FILL`. */
@@ -273,8 +277,9 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const round=tall.filter(t=>!t.small||Math.hypot(t.x,t.z)>1&&Math.hypot(t.x-at.x,t.z-at.z)>1);
   // (Gone by, with a road to turn into: either may be left out where no picture holds both, at a price.)
   const loose=!!subject.gone&&!!into,must=loose?car:[...car,...user],extra:Vec3[]=[...(subject.meets?[subject.meets]:[]),...(subject.way??[])].map(p=>({x:p.x,y:0,z:p.z}));
-  const others=(subject.also??[]).map(p=>({x:p.x,y:p.y,z:p.z})),turned:Vec3|null=into?{x:into.x,y:.3,z:into.z}:null;
+  const others=(subject.also??[]).map(p=>({x:p.x,y:p.y,z:p.z,told:!!p.told})),turned:Vec3|null=into?{x:into.x,y:.3,z:into.z}:null;
   const large=usual.halfUp<usual.halfAcross?SEEN_WIDE:SEEN;
+  const known=new Map<Vec3,Box[]>(),aside=(p:Vec3)=>known.get(p)??known.set(p,tall.filter(t=>!t.low&&Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x,t.z)<Math.hypot(p.x,p.z)+25)).get(p)!;
   const lenses=CLOSER.map(k=>closer(usual,k));
   /** What stands before the car, whoever is asked about and the road turned into, seen from there: its price (Infinity: no place for a
    * camera). The same however the camera there is turned, and whatever its lens. */
@@ -298,6 +303,8 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(post)c+=Math.min(POST_OVER.most,POST_OVER.any+post*POST_OVER.each);
     if(whoBy.length)over+=(hidden(e,middle,whoBy)?2.5:0)+share(e,covered,whoBy)*USER_OVER.plate;
     if(whoPost.length)over+=(hidden(e,middle,whoPost)?1.5:0)+share(e,covered,whoPost)*USER_OVER.post;
+    // (The lamp itself, its own pole and head aside.)
+    for(const p of others)if(p.told&&hidden(e,p,aside(p)))c+=TOLD_COST;
     // (Where the next one would come from is a stretch of road: something before a part of it hides less.)
     return c+over*(subject.gone?.6:1);
   };
@@ -317,7 +324,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     c+=SEEN_COST*Math.min(3.5,Math.max(0,large/((top-foot)/Math.max(1,depth)/Math.tan(lens.halfAcross))-1));
     if(turned){const q=on(turned);if(!inside(q,free))c+=5}
     for(const p of whole)if(!inside(on(p),free))c+=CUT_COST;
-    for(const p of others)if(!inside(on(p),free))c+=.8;
+    for(const p of others)if(!inside(on(p),free))c+=p.told?TOLD_COST:.8;
     if(extra.length)c+=extra.filter(p=>!inside(on(p),free)).length/extra.length*1.5;
     if(c>=most)return Infinity;
     if(from.hides===undefined)from.hides=hides(e);

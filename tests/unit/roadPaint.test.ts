@@ -90,6 +90,12 @@ describe('at lights',()=>{
     expect(near(await place('goodmayes-london-route-1'),476.9,-157.2)).toBe(0);
     expect(near(await place('llanelli-route-1'),24.5,392.5)).toBeGreaterThan(0);
   });
+  it('nor between two roads of one junction with no room to wait there; a slip road is no road of its own (Boston, Pen Street; Bridlington, the A165); the lights before them stay (Cambridge, Kings Hedges Drive)',async()=>{
+    const near=(l:Location,x:number,z:number)=>l.signals.flatMap(g=>g.stops).filter(s=>{const p=pointAtAlong(l.roads.find(r=>r.id===s.roadId)!,s.along);return Math.hypot(p.x-x,p.z-z)<5}).length;
+    expect(near(await place('boston-route-1'),741.5,-957)).toBe(0);
+    expect(near(await place('bridlington-route-1'),-578,-542.5)).toBe(0);
+    expect(near(await place('cambridge-brookmount-court-route-1'),-565.9,-204.5)).toBeGreaterThan(0);
+  });
   it('one stop line where the road bends at the lights (Stoke, Newcastle Road)',async()=>{
     const l=await place('stoke-on-trent-newcastle-under-lyme-route-1');
     expect(l.signals.find(g=>g.id==='signals-2')!.stops.filter(s=>s.roadId==='newcastle-road-165955485')).toHaveLength(1);

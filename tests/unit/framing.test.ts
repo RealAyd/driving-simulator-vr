@@ -73,6 +73,14 @@ describe('the picture at a question',()=>{
   const sees=(shot:Shot,p:{x:number;y:number;z:number},free:Free,l:Lens)=>{const q=onScreen(shotEye(shot),shot.look,p,lensOf(shot,l));return !!q&&q.x>=free.left&&q.x<=free.right&&q.y>=free.bottom&&q.y<=free.top?q:null};
   const high=(shot:Shot,at:{x:number;z:number},l:Lens,h:number,foot=0,top=1.7)=>{const u=lensOf(shot,l),e=shotEye(shot),q=(y:number)=>onScreen(e,shot.look,{...at,y},u)!.y;return (q(top)-q(foot))*h/2};
 
+  it('keeps the light whose colour the question says in the picture, with nothing before it (Chertsey 2, Abbots Way)',()=>{
+    const [,free,l]=SCREENS[0]!,at={x:-9,z:-26},lamp={x:4,z:-30,y:2.6},frame={yaw:0,pitch:40,shift:4},s=(told:boolean)=>({at,way:[{x:0,z:-4},{x:0,z:-8}],also:[{...lamp,...(told?{told}:{})}]});
+    const eye=shotEye(frameQuestion(frame,s(false),free,l)!),van:Tall={x:eye.x+(lamp.x-eye.x)*.75,z:eye.z+(lamp.z-eye.z)*.75,halfWidth:.7,halfDepth:.7,heading:0,height:6,from:0,small:true};
+    const shot=frameQuestion(frame,s(true),free,l,[van])!;
+    expect(standsBetween(eye,lamp,[van])).toBe(true);
+    expect(standsBetween(shotEye(shot),lamp,[van])).toBe(false);expect(sees(shot,lamp,free,l)).not.toBeNull();
+  });
+
   it('keeps a lamp post right at the camera out of the picture, though it covers nobody (Tilbury 1, the mini-roundabout: a bar from top to bottom)',()=>{
     const [,free,l]=SCREENS[1]!,at={x:6,z:-14},frame={yaw:0,pitch:26},bare=frameQuestion(frame,{at},free,l)!,eye=shotEye(bare);
     const post:Tall={x:eye.x-1.6,z:eye.z-3.5,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true};

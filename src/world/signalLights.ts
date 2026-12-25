@@ -17,10 +17,9 @@ export interface SignalPolePlan{
 const SEAT={back:2.7,right:.35},IN_VIEW=.84;
 /**
  * Pole positions, never in a carriageway (`onRoad`). A primary that would be (a side road's mouth at the line) moves
- * back along its own kerb. A secondary with no opposing pole to share stood 12 m past the line on the far side: at a
- * junction that is often in the road beyond (the owner's report, Wakefield: a pole in the middle of the lane, and the
- * assisted car ran into it). It now stands where it is off the road (past the line or at it, on the far side), or not
- * at all.
+ * back along its own kerb. The second light is across the junction, in view of a driver stopped at the line: on the
+ * opposing light's pole where that is in view, else on a pole of its own past the line, far right or left, wherever it
+ * is off the road; with none of these in view, the one nearest to it.
  */
 export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean):SignalPolePlan{
   // (A pole is 11 cm across: clear of the road by a little more.)
