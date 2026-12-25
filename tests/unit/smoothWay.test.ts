@@ -27,9 +27,9 @@ describe('a way without its swings',()=>{
   it('is left as it is before a line',()=>{const was=way(-1.5),s=new Line(was).length/2;expect(withoutSwings(place(),was,[],()=>[[s-2,s+2]])).toBe(was)});
 
   it('knows how much road there is inside a sharp turn, which the car cuts',()=>{
-    // (A street 7 m wide, .9 m from its left edge, turning left there; and gently.)
+    // (A street 7 m wide, .9 m from its left edge, turning left there, up to the turn; and gently.)
     const turn=(dx:number)=>new Line([{x:-2.6,z:20},{x:-2.6,z:0},{x:-2.6-dx,z:-8}]);
-    expect(insideRoom(place(),turn(8),14,26)).toBeCloseTo(.9,0);expect(insideRoom(place(),turn(8),14,26)).toBeLessThan(1.1);
+    expect(insideRoom(place(),turn(8),14,19.5)).toBeCloseTo(.9,0);expect(insideRoom(place(),turn(8),14,19.5)).toBeLessThan(1.1);
     expect(insideRoom(place(),turn(-8),14,26)).toBe(1.1);expect(insideRoom(place(),turn(1),14,26)).toBe(1.1);
   });
 });
