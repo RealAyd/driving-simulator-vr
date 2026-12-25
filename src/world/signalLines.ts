@@ -86,25 +86,45 @@ export function oneStopLine(location:Location):void{
 
 /** Studs at least this far apart (metres), and this far where there is room; a line belongs to the other way's this far on at most. */
 const STUDS=2.4,STUDS_WIDE=3.2,PAIR=18;
+/** The only line there goes this far back at most to make room for them (metres). */
+const ROOM=8;
+/** The ground of something painted right across a road, `deep` metres along it: places all over it. */
+function ground(s:Spot,deep:number):Vec2[]{
+  const {at,dir}=place(s),half=roadHalfWidth(s.road),n=Math.ceil(half/.2),m=Math.ceil(deep/.4);
+  return Array.from({length:m+1},(_,j)=>Array.from({length:2*n+1},(_,i)=>{const on=(j/m-.5)*deep,off=(i/n-1)*half;return {x:at.x+dir.x*on-dir.z*off,z:at.z+dir.z*on+dir.x*off}})).flat();
+}
+const meets=(a:readonly Vec2[],b:readonly Vec2[])=>a.some(p=>b.some(q=>apart(p,q)<.3));
 /** Lights in mid-road are for people crossing: where the map has no crossing at them, its studs go between the two ways' lines, or
  * beyond the only one. Lines with no room between them (the map had both ways' lights at one point) are drawn back to make it. */
 function studded(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road>):void{
   const spot=(s:SignalStop):Spot=>({road:roads.get(s.roadId)!,along:s.along,dir:s.dir}),out:NonNullable<SignalGroup['studs']>=[],done=new Set<SignalStop>();
+  const draw=(s:SignalStop,by:number)=>{const to=back(location,spot(s),by);s.mapped??=[{roadId:s.roadId,along:s.along}];s.roadId=to.road.id;s.along=to.along};
   for(const s of group.stops){
     if(done.has(s))continue;
     const here=place(spot(s));
-    if(location.crossings.some(c=>{const road=roads.get(c.roadId);if(c.kind!=='signal'||!road)return false;const q=pointAtAlong(road,c.along),x=q.x-here.at.x,z=q.z-here.at.z,on=x*here.dir.x+z*here.dir.z;return on>-3&&on<14&&Math.abs(x*here.dir.z-z*here.dir.x)<roadHalfWidth(roads.get(s.roadId)!)+1}))continue;
+    if(location.crossings.some(c=>{const road=roads.get(c.roadId);if(!road)return false;const q=pointAtAlong(road,c.along),x=q.x-here.at.x,z=q.z-here.at.z,on=x*here.dir.x+z*here.dir.z;return on>-3&&on<14&&Math.abs(x*here.dir.z-z*here.dir.x)<roadHalfWidth(roads.get(s.roadId)!)+1}))continue;
     const gap=(o:SignalStop)=>{const q=place(spot(o));if(along(q.dir,here.dir)>-.8)return null;const x=q.at.x-here.at.x,z=q.at.z-here.at.z,on=x*here.dir.x+z*here.dir.z;return Math.abs(x*here.dir.z-z*here.dir.x)<4&&on>-PAIR/2&&on<PAIR?on:null};
     const other=group.stops.filter(o=>!done.has(o)&&gap(o)!==null).sort((a,b)=>Math.abs(gap(a)!)-Math.abs(gap(b)!))[0];
     done.add(s);if(other)done.add(other);
     let between=other?gap(other)!:0;
     if(other&&between<2*BEFORE_STUDS+STUDS){
       const more=(BETWEEN-between)/2;
-      for(const q of [s,other]){const to=back(location,spot(q),more);q.mapped??=[{roadId:q.roadId,along:q.along}];q.roadId=to.road.id;q.along=to.along}
-      between=BETWEEN;
+      draw(s,more);draw(other,more);
+      // (Where the road ends too soon behind one line, the other goes back for both.)
+      for(const q of [s,other]){const short=BETWEEN-apart(place(spot(s)).at,place(spot(other)).at);if(short>.2)draw(q,short)}
+      between=Math.min(BETWEEN,apart(place(spot(s)).at,place(spot(other)).at));
     }
     // (Forward from the line, on to the next piece of the road where this one ends: that way is back for traffic coming the other way.)
-    const line=spot(s),width=other?Math.max(STUDS,Math.min(STUDS_WIDE,between-2*BEFORE_STUDS)):STUDS_WIDE,middle=back(location,{...line,dir:line.dir>0?-1:1},other?between/2:BEFORE_STUDS+width/2);
+    const width=other?Math.max(STUDS,Math.min(STUDS_WIDE,between-2*BEFORE_STUDS)):STUDS_WIDE,on=other?between/2:BEFORE_STUDS+width/2;
+    const beyond=(line:Spot)=>back(location,{...line,dir:line.dir>0?-1:1},on);
+    // (One way only: its line goes back as far as it takes for the studs to be clear of it, and of the lines and studs beside it.)
+    const clear=(by:number)=>{
+      const line=by?back(location,spot(s),by):spot(s),middle=beyond(line),studs=ground(middle,width);
+      return apart(place(line).at,place(middle).at)>on-.3&&!group.stops.some(o=>o!==s&&meets(studs,ground(spot(o),.3)))&&!out.some(c=>{
+        const there=ground({road:roads.get(c.roadId)!,along:c.along,dir:1},c.width);return meets(studs,there)||meets(ground(line,.3),there)});
+    };
+    if(!other){const by=Array.from({length:ROOM/.5+1},(_,k)=>k*.5).find(clear);if(by)draw(s,by)}
+    const middle=beyond(spot(s));
     out.push({roadId:middle.road.id,along:middle.along,width});
   }
   if(out.length)group.studs=out;

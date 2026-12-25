@@ -76,6 +76,14 @@ describe('lights in mid-road where the map has no crossing',()=>{
     expect(lines(l).sort((a,b)=>a.x-b.x)).toEqual([{x:76.5,east:1},{x:83.5,east:-1}]);
     const was=JSON.stringify(l.signals);oneStopLine(l);expect(JSON.stringify(l.signals)).toBe(was);
   });
+  it('at the end of the road: the line with road behind it goes back for both, and nothing is painted on another',()=>{
+    const l=bare([[1,-1]]),[a,b]=lines(l).map(q=>q.x).sort((p,q)=>p-q);
+    expect(b!-a!).toBeCloseTo(7);expect(overlaps(new RoadPaint(l).all())).toEqual([]);
+  });
+  it('none where the map has a zebra there',()=>{
+    const l=street([[76,1],[84,-1]],80,'crossing');l.crossings[0]!.kind='zebra';l.signals[0]!.crossings=[];oneStopLine(l);
+    expect(l.signals.every(g=>!g.studs)).toBe(true);
+  });
   it('one way only: beyond its line',()=>{
     const l=bare([[80,1]]);l.signals[0]!.studs!.forEach(c=>expect(c.along).toBeGreaterThan(80));
     expect(painted(l,'crossing').length).toBeGreaterThan(0);
