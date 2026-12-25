@@ -19,7 +19,7 @@ export const SPAN=4,MOST=.95;
 const PINCH=.55;
 /** Half the car across and what is looked at of its length (metres); the room it keeps from a kerb, the first of these that fits;
  * from something parked, and from a post or bollard. */
-const HALF=.875,LONG=1.62,ROOM=[.32,.15,.02],PARKED=.45,POST=.32,BOLLARD=.17;
+const HALF=.875,LONG=1.62,ROOM=[.32,.15,.02],PARKED=.45,POST=.44,BOLLARD=.17;
 /** How far before the corner a curve leaves the way and how far after it is back on it (metres), and how full it is beside the arc
  * of a circle. */
 const REACH=[1.5,2.5,3.5,4.5,5.5,7,8.5,10],FULL=[1,.87,1.15];
