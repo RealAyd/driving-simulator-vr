@@ -156,21 +156,34 @@ export const nearRoad=(road:Road,x:number,z:number,reach:number)=>{
  * (so answers are the same as trying every road; a town has hundreds and this is asked many times a frame). Each road
  * is in every cell its box comes within its reach plus 2 m of. Worked out once per list of roads.
  */
-const grids=new WeakMap<readonly Road[],{count:number;cells:Map<string,Road[]>}>();
-const GRID=25;
-export function roadsNear(roads:readonly Road[],x:number,z:number):readonly Road[]{
-  let g=grids.get(roads);
+const grids=new WeakMap<readonly Road[],{count:number;cells:Map<number,Road[]>}>(),closer:typeof grids=new WeakMap();
+const GRID=25,NONE:readonly Road[]=[];
+const cellOf=(i:number,j:number)=>i*65537+j;
+/** The roads by cell, each in every cell the boxes `of` gives for it come within its reach plus 2 m of. */
+function byCell(known:typeof grids,roads:readonly Road[],of:(road:Road)=>Iterable<{x0:number;x1:number;z0:number;z1:number}>):Map<number,Road[]>{
+  let g=known.get(roads);
   if(!g||g.count!==roads.length){
     g={count:roads.length,cells:new Map()};
     for(const road of roads){
-      const b=boundsOf(road),m=b.reach+2;
-      for(let cx=Math.floor((b.x0-m)/GRID);cx<=Math.floor((b.x1+m)/GRID);cx++)for(let cz=Math.floor((b.z0-m)/GRID);cz<=Math.floor((b.z1+m)/GRID);cz++){
-        const k=`${cx},${cz}`;(g.cells.get(k)??g.cells.set(k,[]).get(k)!).push(road);
+      const m=boundsOf(road).reach+2;
+      for(const b of of(road))for(let cx=Math.floor((b.x0-m)/GRID);cx<=Math.floor((b.x1+m)/GRID);cx++)for(let cz=Math.floor((b.z0-m)/GRID);cz<=Math.floor((b.z1+m)/GRID);cz++){
+        const k=cellOf(cx,cz),list=g.cells.get(k);
+        if(!list)g.cells.set(k,[road]);else if(list.at(-1)!==road)list.push(road);
       }
     }
-    grids.set(roads,g);
+    known.set(roads,g);
   }
-  return g.cells.get(`${Math.floor(x/GRID)},${Math.floor(z/GRID)}`)??[];
+  return g.cells;
+}
+export function roadsNear(roads:readonly Road[],x:number,z:number):readonly Road[]{
+  return byCell(grids,roads,road=>[boundsOf(road)]).get(cellOf(Math.floor(x/GRID),Math.floor(z/GRID)))??NONE;
+}
+/** Those of them that come within their reach plus 2 m of the point, and few others: by each piece of a road, not the box round
+ * all of it (a long road across a town has most of the town in its box). */
+function roadsAt(roads:readonly Road[],x:number,z:number):readonly Road[]{
+  return byCell(closer,roads,function*({centreline:c}){
+    for(let i=1;i<c.length;i++){const a=c[i-1]!,b=c[i]!;yield {x0:Math.min(a.x,b.x),x1:Math.max(a.x,b.x),z0:Math.min(a.z,b.z),z1:Math.max(a.z,b.z)}}
+  }).get(cellOf(Math.floor(x/GRID),Math.floor(z/GRID)))??NONE;
 }
 
 const minis=new WeakMap<object,{width:number;height:number}|null>();
@@ -202,7 +215,7 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
     const over=[...island.through].find(r=>nearRoad(r,x,z,roadHalfWidth(r))&&sampleRoad(r,x,z).distance<=roadHalfWidth(r)),road=over??[...island.ring.roads][0]!;
     return {height:road.surfaceHeight+(over?0:ISLAND_KERB),kind:over?'carriageway':'island',roadId:road.id};
   }
-  for(const road of roadsNear(location.roads,x,z)){
+  for(const road of roadsAt(location.roads,x,z)){
     if(!nearRoad(road,x,z,boundsOf(road).reach))continue;
     const s=sampleRoad(road,x,z),offset=s.distance;
     const half=roadHalfWidth(road);
@@ -233,7 +246,7 @@ export const clearOfRoad=(location:Location,p:Vec2,room:number)=>surfaceAt(locat
 export function onOtherCarriageway(location:Location,x:number,z:number,exceptRoadId:string,margin=0):boolean{
   for(const junction of location.junctions)
     if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+margin)return true;
-  return (margin<=2?roadsNear(location.roads,x,z):location.roads).some(road=>road.id!==exceptRoadId&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin);
+  return (margin<=2?roadsAt(location.roads,x,z):location.roads).some(road=>road.id!==exceptRoadId&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin);
 }
 
 /**

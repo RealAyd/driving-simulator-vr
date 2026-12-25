@@ -420,6 +420,7 @@ export function schoolFrontages(location:Location):SchoolFrontage[]{
     if(b.use!=='school')continue;
     let best:{road:Road;s:ReturnType<typeof sampleRoad>}|null=null;
     for(const p of b.footprint)for(const road of location.roads){
+      if(!nearRoad(road,p.x,p.z,40))continue;
       const s=sampleRoad(road,p.x,p.z);
       if(s.distance<40&&(!best||s.distance<best.s.distance))best={road,s};
     }
