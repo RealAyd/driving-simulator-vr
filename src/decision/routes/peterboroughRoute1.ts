@@ -58,14 +58,14 @@ export const PETERBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Pedestrian stepping out',
       where:'Fengate, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(172.6,85.7),
-      starts:[{actor:'fengate-pedestrian',at:p(172.6,85.7),delay:0}],
-      endAt:p(78.4,29.4),
-      quiet:[{x:112,z:51,radius:26}],
+      instructAt:p(217.7,102),
+      starts:[{actor:'fengate-pedestrian',at:p(217.7,102),delay:0}],
+      endAt:p(118.6,55.6),
+      quiet:[{x:152.8,z:76.1,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(161.6,80.9)},when:{actor:'fengate-pedestrian',at:p(111.0,52.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(206.3,98.2)},when:{actor:'fengate-pedestrian',at:p(152,77.8)},frame:{yaw:0,pitch:28},
           state:'On Fengate.'},
-        held:{pause:{kind:'stop',at:p(125.3,59.9)},when:{actor:'fengate-pedestrian',at:p(114.9,46.8)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(167.1,83.2)},when:{actor:'fengate-pedestrian',at:p(155.3,71.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

@@ -44,7 +44,7 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Taunton, Venture Way and Priorswood Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:285,z:203.5,headingDeg:261.7},
   through:pts([[165.0,119.0],[47.0,44.0],[-114.0,196.0],[-178.0,189.0],[-229.0,107.0],[-290.0,79.0],[-200.0,8.0],[50.0,-150.0],[218.0,-215.0],[235.0,-127.0],[250.0,-50.0],[200.0,-7.0],[165.0,119.0],[250.0,208.6]]),
-  shifts:[{from:p(160.5,86.8),to:p(165.3,114.4),left:.5},{from:p(181.5,216.1),to:p(181.5,216.1),left:-.4}],
+  shifts:[{from:p(158.7,79),to:p(164.1,106.5),left:.5},{from:p(181.5,216.1),to:p(181.5,216.1),left:-.4}],
   actors:[
     {id:'west-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(WEST_CAR)},
     {id:'south-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SOUTH_CAR)},
@@ -423,14 +423,14 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Crown Close, by the test centre',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(157.9,65.3),
+      instructAt:p(156.8,57.5),
       starts:[{actor:'cyclist',at:p(156.3,66.3),delay:0}],
-      endAt:p(165.3,114.4),
+      endAt:p(164.1,106.5),
       selfCancel:false,
-      quiet:[{x:163,z:100,radius:40}],
+      quiet:[{x:162,z:92,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(160.5,86.8)},frame:{yaw:-15,pitch:28},state:'On Crown Close.'},
-        stopped:{pause:{kind:'stop',at:p(165.3,114.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(158.7,79)},frame:{yaw:-15,pitch:28},state:'On Crown Close.'},
+        stopped:{pause:{kind:'stop',at:p(164.1,106.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -479,14 +479,14 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Crown Close, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(165.3,114.4),
+      instructAt:p(164.1,106.5),
       starts:[{actor:'cyclist',at:p(156.3,66.3),delay:0}],
-      endAt:p(167.6,139.3),
-      quiet:[{x:163,z:100,radius:46}],
+      endAt:p(167.2,131.3),
+      quiet:[{x:162,z:92,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(165.3,114.4)},when:{actor:'cyclist',at:p(161.1,96.9)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(164.1,106.5)},when:{actor:'cyclist',at:p(160.9,88.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(165.3,114.4)},when:{actor:'cyclist',at:p(168.3,144.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(164.1,106.5)},when:{actor:'cyclist',at:p(167.3,136.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

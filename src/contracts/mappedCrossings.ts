@@ -1,0 +1,38 @@
+import type {Location} from './location';
+import mapped from '../../content/crossings.json';
+
+/**
+ * Signal crossings that are on OpenStreetMap and that a place's file left out: the map has them where a road is split in two, or
+ * close to a junction, and the lights and the stop line were there with nothing for people to cross on (the owner, December 2026:
+ * "No pedestrian crossing at that point. So why are they headed there?"). By road (its id ends in the map's own way number):
+ * `node` the map's point, `along` how far along the road, `long` the road's length there, so that a road cut shorter by the edge
+ * of another place is left alone (metres). `lights`: what the set by it is, where the file has it wrong: the crossing's `own`, its
+ * stop lines put too far back; or a `junction`'s, whose traffic is let go before it comes to the crossing. Checked against the map with tools/centres/foot_spots.mjs --osm; never one that is not on it.
+ */
+const MAPPED:Readonly<Record<string,{node:number;along:number;long:number;lights?:string}>>=mapped;
+/** A stop line of the crossing's own is this far before its middle (metres). */
+const LINE=3.5;
+/** Same length: within this (metres). A crossing already there is within NEAR of it; its lights are the set within LIGHTS of it. */
+const SAME=.6,NEAR=6,LIGHTS=45;
+
+export function addMappedCrossings(location:Location):Location{
+  for(const road of location.roads){
+    const c=MAPPED[road.id];
+    if(!c)continue;
+    const line=road.centreline;let long=0,at=line[0]!;
+    for(let i=1;i<line.length;i++){
+      const a=line[i-1]!,b=line[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
+      if(long<=c.along&&long+l>=c.along){const t=(c.along-long)/(l||1);at={x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}}
+      long+=l;
+    }
+    if(Math.abs(long-c.long)>SAME||location.crossings.some(o=>o.roadId===road.id&&Math.abs(o.along-c.along)<NEAR))continue;
+    const id=`signal-${c.node}`,far=(g:Location['signals'][number])=>Math.hypot(g.position.x-at.x,g.position.z-at.z);
+    location.crossings.push({id,roadId:road.id,kind:'signal',along:c.along,width:3,giveWayOffset:1,zigzagMarks:0});
+    const lights=location.signals.reduce<Location['signals'][number]|null>((b,g)=>far(g)<LIGHTS&&(!b||far(g)<far(b))?g:b,null);
+    if(!lights)continue;
+    if(!lights.crossings.includes(id))lights.crossings.push(id);
+    if(c.lights==='junction')lights.kind='junction';
+    if(c.lights==='own')lights.stops=(road.oneway?[1] as const:[1,-1] as const).map(dir=>({roadId:road.id,along:Math.max(.6,Math.min(long-.6,c.along-dir*LINE)),dir,line:true,mapped:[]}));
+  }
+  return location;
+}
