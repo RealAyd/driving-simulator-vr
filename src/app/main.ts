@@ -1573,7 +1573,7 @@ export async function boot():Promise<void>{
   let wakeLock:{release():Promise<void>}|null=null;
   /** Time to put the phone in the headset before Start can be chosen, seconds. */
   const VIEWER_SETTLE=3;
-  /** Head-tracking readings older than this pause the exercise (stale or stopped sensor), milliseconds. */
+  /** No head-tracking readings for this long pauses the exercise (the sensor has stopped), milliseconds. */
   const TRACKING_STALE_MS=500;
   let viewers=loadViewers(localStore);
   let viewerSettings=activeSettings(viewers);
@@ -1698,7 +1698,7 @@ export async function boot():Promise<void>{
   const viewerResume=()=>{
     if(session.state!=='paused')return;
     if(viewerMode==='driving'&&!(controllerState?.connected&&controllerState.device===checkedDevice))return;
-    if(headTracker.readingAge>TRACKING_STALE_MS)return;
+    if(headTracker.silence>TRACKING_STALE_MS)return;
     viewerPauseReason='';
     resume();
   };
@@ -2016,7 +2016,7 @@ export async function boot():Promise<void>{
     }
     // Safety: a lost controller or lost head tracking stops the exercise; nothing resumes by itself.
     if(viewerMode==='driving'&&!(c.connected&&c.device===checkedDevice)){viewerPause('Controller disconnected');return}
-    if(headTracker.readingAge>TRACKING_STALE_MS){viewerPause('Head tracking stopped');return}
+    if(headTracker.silence>TRACKING_STALE_MS){viewerPause('Head tracking stopped');return}
     if(!ours)return;
     if(pressed.has('pause')){viewerPause('Paused');return}
     // Change view: the driver's seat or behind the car (practice only: no mirrors or shoulder checks from there).
@@ -2099,7 +2099,7 @@ export async function boot():Promise<void>{
           ok?`Resume: press Pause (${describeBinding(controller.bindings.pause)})`:'Reconnect the checked controller to resume',
           `Recentre: press Recentre (${describeBinding(controller.bindings.recentre)})`,`Exit: hold Brake (${describeBinding(controller.bindings.brake)}) for 2 seconds`,
           `Steering: ${VIEWER_STEERING_LABEL[viewerSteering]} (Signal left/right to change)`,
-          headTracker.readingAge>TRACKING_STALE_MS?'Head tracking has stopped: it must return before resuming':'',
+          headTracker.silence>TRACKING_STALE_MS?'Head tracking has stopped: it must return before resuming':'',
           'Traffic and timing are frozen while paused.'].filter(Boolean);
       }else{
         menu=['Paused (parked, not scored)','Look at a button below for a moment, or tap the screen to leave.'];
@@ -3495,6 +3495,7 @@ export async function boot():Promise<void>{
     },
     junctions:()=>decisionJunctions,
     narrowStop:()=>runtime?.traffic?.learnerStop()??null,
+    trafficWay:id=>runtime?.traffic?.way(id)??[],
     waveOn:id=>runtime?.traffic?.waveOn(id),
     retire:id=>runtime?.traffic?.retire(id),
     signals:()=>runtime?.trafficSignals?.stops??[],
@@ -3772,6 +3773,7 @@ export async function boot():Promise<void>{
     drawnFps+=(1000/Math.max(1,frameMs)-drawnFps)*Math.min(1,frameMs/500);
     perfOverlay?.begin();
     const dt=frameMs/1000;
+    headTracker.frame(frameMs);
     pollController();
     if(conditions.rain)weather.update(camera.position,performance.now()/1000);
     weather.follow({x:vehicle.state.position.x,z:vehicle.state.position.z,heading:vehicle.state.heading},carControls.isOn('main-beam')?'main':carControls.isOn('dipped')?'dipped':'off');

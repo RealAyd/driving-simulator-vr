@@ -44,7 +44,7 @@ const FORECOURT={wide:26,behind:12,reach:30,same:12};
  * A copy to look for the road on (surfaceAt) here, always: the roads are not finished yet (prepareRoundabouts), and what is
  * kept of the ones looked at, kerbs round corners that are no more, would stay.
  */
-const beforeFinished=(l:Location):Location=>({...l,roads:l.roads.map(r=>({...r})),junctions:l.junctions.map(j=>({...j}))});
+const beforeFinished=(l:Location):Location=>({...l,roads:l.roads.map(r=>({...r})),junctions:l.junctions.map(j=>({...j,entries:[...j.entries]}))});
 /** Its canopy (signage.ts), to see what is under it. */
 const CANOPY={length:14,width:8};
 
