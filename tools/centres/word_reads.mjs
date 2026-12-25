@@ -43,7 +43,7 @@ export function misfits({s,q,who,on,foot,roadNames}){
         else if(to<-.5&&v.far>8)flag('coming',`the ${main.name} goes away from the car, ${r0(v.far)} m off`);
         else if(v.far/main.speed>8&&/close/.test(own))flag('coming',`"close": the ${main.name} is ${r0(v.far)} m off at ${main.speed} m/s`);
       }
-      if(s.safe==='go'&&/had (?:gone|passed|turned)/.test(own)&&to>.7&&v.far>6&&main.speed>.5)flag('gone',`the ${main.name} is still coming, ${r0(v.far)} m off`);
+      if(s.safe==='go'&&!q.gone&&/had (?:gone|passed|turned)/.test(own)&&to>.7&&v.far>6&&main.speed>.5)flag('gone',`the ${main.name} is still coming, ${r0(v.far)} m off`);
       if(/\bwait(?:s|ing)\b/.test(own.replace(/(?:behind|while) .*$/,''))&&/car waits|car waiting/.test(own)&&main.speed>1)flag('coming',`"waiting": the ${main.name} goes at ${main.speed} m/s`);
       if(/towards you|other way|opposite/.test(own)&&s.safe==='wait'&&Math.abs(v.bearing)>75)flag('side',`"towards you": it is ${r0(Math.abs(v.bearing))} degrees to the ${v.bearing>0?'right':'left'}`);
     }else if(foot){
@@ -57,11 +57,12 @@ export function misfits({s,q,who,on,foot,roadNames}){
     }
   }
   // The lights that face the car, the nearest ahead of it.
-  const facing=q.lights.map(l=>({...l,...seen(car,l),turn:Math.abs(wrap((l.heading-car.heading)*RAD))})).filter(l=>l.turn<50&&l.ahead>-4&&Math.abs(l.right)<Math.max(9,l.ahead*.3)).sort((a,b)=>a.far-b.far)[0]
-    // (Round a bend, or on a roundabout: the scenario's own, by the place it names.)
-    ??(s.lightsAt?q.lights.map(l=>({...l,...seen(car,l),off:dist(l,s.lightsAt)})).filter(l=>l.off<9&&l.ahead>-4).sort((a,b)=>a.off-b.off)[0]:undefined);
+  const lamps=q.lights.map(l=>({...l,...seen(car,l),turn:Math.abs(wrap((l.heading-car.heading)*RAD)),off:s.lightsAt?dist(l,s.lightsAt):99}));
+  // (The scenario's own, by the place it names, round a bend too; or the nearest facing the car.)
+  const facing=lamps.filter(l=>l.off<9&&l.ahead>-4&&l.turn<100).sort((a,b)=>a.off-b.off)[0]
+    ??lamps.filter(l=>l.turn<50&&l.ahead>-4&&Math.abs(l.right)<Math.max(9,l.ahead*.3)).sort((a,b)=>a.far-b.far)[0];
   // (Waiting in the junction, they are behind the car.)
-  const past=/in the junction/i.test(`${state} ${s.explain}`);
+  const past=/in the junction|still waiting to turn|waiting at the lights to turn right/i.test(`${state} ${s.explain}`);
   const says=/(?:are|is|at|on|turned|were) (red|green)\b/.exec(state);
   if(says&&/light|red|green/.test(state)){
     if(!facing){if(!past)flag('lights',`"${says[0]}": no lights face the car here`)}
@@ -74,7 +75,7 @@ export function misfits({s,q,who,on,foot,roadNames}){
   const said=[...new Set([...`${state} ${s.explain} ${s.instruction??''}`.matchAll(/(mini-)?roundabout/g)].map(m=>!!m[1]))];
   if(said.length){
     const g=q.rounds.map(g=>({...g,...seen(car,g)})).filter(g=>g.ahead>-g.r-3).sort((a,b)=>(a.far-a.r)-(b.far-b.r))[0];
-    if(!g)flag('round','no roundabout near');
+    if(!g){if(/(?:at|approaching|line of) [^.]*roundabout/i.test(state))flag('round','no roundabout near')}
     else if(!said.includes(g.mini))flag('round',`called a ${said[0]?'mini-roundabout':'roundabout'}: the next, ${r0(g.far)} m on, is a ${g.mini?'mini-roundabout':'roundabout'}`);
   }
   // The car's own road, and whether it moves.
@@ -89,7 +90,7 @@ export function misfits({s,q,who,on,foot,roadNames}){
     if(!p.filter(b=>!side||(b.right>0)===(side==='right')).length)flag('thing',`"parked": none ${side?`on the ${side} `:''}near ahead`);
   }
   const rear=/\b(?:car|van|cyclist) (?:was |is )?behind/.test(`${state} ${s.explain}`),front=/\b(?:car|van|bus) (?:in front|ahead)\b/.test(`${state} ${s.explain}`);
-  if(rear&&!here.some(a=>{const v=seen(car,a);return v.ahead<0&&Math.abs(v.right)<6&&v.far<95}))flag('thing','"behind": nobody is');
+  if(rear&&!here.some(a=>{const v=seen(car,a);return v.ahead<0&&Math.abs(v.right)<15&&v.far<95&&Math.abs(wrap((a.heading-car.heading)*RAD))<45}))flag('thing','"behind": nobody is');
   if(front&&!here.some(a=>{const v=seen(car,a);return v.ahead>0&&Math.abs(v.right)<8&&v.far<60}))flag('thing','"ahead": nobody is');
   return out;
 }

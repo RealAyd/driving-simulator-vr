@@ -176,6 +176,8 @@ export function lineFor(way:Way,lines:readonly LineOnWay[],s:number):LineOnWay|n
   const near=lines.filter(l=>Math.abs(l.s-s)<25).flatMap(l=>{
     const by=behind(way,s,l.line),give=l.line.kind==='give-way'||l.line.kind==='roundabout';
     // (Lights and crossings on the road the car is turning into are not what it waits at.)
+    // (Past it by the way the car has come: once it has turned, the line it turned at is still level with it, metres behind.)
+    if(s+FRONT-l.s>PAST_GIVE_WAY+FRONT)return [];
     if(by>AHEAD||by<-(give?PAST_GIVE_WAY:PAST)||(!give&&l.line.kind!=='mini'&&by>0&&h.x*l.line.dir.x+h.z*l.line.dir.z<.8))return [];
     return [{l,by}];
   });
