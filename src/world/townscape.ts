@@ -99,6 +99,10 @@ const BESIDE=14;
 const TRUNK_CLEAR=1.1;
 /** A tree's lowest branches, as a share of its height (trees.ts), and how high they are over a road (metres). */
 const LOWEST_BRANCH=.27,OVER_ROAD=4.6;
+/** A post, lamp or sign this near one of the places kept clear (`kerbClear`: src/decision/kerbClear.ts) is the one meant; a
+ * bus stop's pole there goes this far back (metres). */
+export const CLEARED=.5;
+const STOP_BACK=1.5;
 const DOOR_COLOURS=['#f2f1ec','#1d2024','#26412f','#1f2b47','#7d1d17','#5b6168','#3d5f6e'];
 const FASCIAS=['#1f2a37','#14261c','#3b1f24','#22252a','#2b3a55','#4a3b2a','#0f3d3e'];
 
@@ -293,6 +297,8 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       const back=roadHalfWidth(road.r)+.45-Math.abs(road.s.lateral);
       at={x:at.x+outN.x*back,z:at.z+outN.z*back};on=surfaceAt(location,at.x,at.z);
     }
+    // (In someone's way: a step further back along the kerb.)
+    if(cleared(at,CLEARED))at={x:at.x-traffic.x*STOP_BACK,z:at.z-traffic.z*STOP_BACK};
     town.busStops.push({id:`bus-stop-${i}`,x:at.x,z:at.z,heading:f.facingDeg*Math.PI/180,y:on?on.height:0,
       traffic,out:outN,pavement:pavementWidthAt(road.r,road.s.along,side),...(f.name?{name:f.name}:{}),...(f.indicator?{indicator:f.indicator}:{}),shelter:f.shelter});
     out.colliders.push({id:`bus-stop-${i}`,kind:'wall',position:at,headingDeg:0,size:{width:.2,depth:.2,height:3.1},occludes:false,shape:'box'});
@@ -321,7 +327,7 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       // (Nor in any road's surface as the car meets it: a junction's mouth or a turning circle.)
       if(surfaceAt(location,p.x,p.z)?.kind==='carriageway')return null;
       if(crossingsOn(road.id).some(c=>Math.abs(c.along-along)<c.width/2+5))return null;
-      if(underDeck(location,p)||inBuilding(p,.8)||inWay(p,.5,1.3)||out.trees.some(t=>Math.hypot(t.x-p.x,t.z-p.z)<1.5))return null;
+      if(underDeck(location,p)||inBuilding(p,.8)||inWay(p,.5,1.3)||cleared(p,CLEARED)||out.trees.some(t=>Math.hypot(t.x-p.x,t.z-p.z)<1.5))return null;
       return p;
     };
     if(spacing>0)for(const side of [-1,1])for(let s=side<0?6:6+spacing/2;s<length-4;s+=spacing){
