@@ -203,7 +203,7 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       quiet:[{x:-61,z:101,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-63.2,133.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the lights on Longfield Road. They are red.'},
-        clear:{pause:{kind:'stop',at:p(-66.2,113.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        clear:{pause:{kind:'stop',at:p(-61.9,101.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
