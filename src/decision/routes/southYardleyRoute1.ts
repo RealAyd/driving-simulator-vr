@@ -324,7 +324,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // (Given past Wentworth Road, the road on the right before Richmond Road.)
       instructAt:p(309.5,497.4),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'barn-car',at:p(389.7,499),delay:0}],
+      starts:[{actor:'barn-car',at:p(329.9,501.1),delay:0}],
       endAt:p(428.3,540),
       // The junction, Barn Lane ahead, where the oncoming car comes from, and the mouth of Richmond Road.
       quiet:[{x:417,z:498,radius:20},{x:465,z:497,radius:30},{x:427,z:528,radius:16}],

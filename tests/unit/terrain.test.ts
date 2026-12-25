@@ -1,5 +1,7 @@
 import {describe,expect,it} from 'vitest';
-import {Terrain,terrainFor} from '../../src/world/terrain';
+import {Terrain} from '../../src/world/terrain';
+import brentwoodGround from '../../content/terrain/brentwood-paired-mini-roundabouts.json';
+import kingsRoadGround from '../../content/terrain/brentwood-kings-road-zebra.json';
 import brentwood from '../../content/locations/brentwood-paired-mini-roundabouts.json';
 import kingsRoad from '../../content/locations/brentwood-kings-road-zebra.json';
 
@@ -15,9 +17,9 @@ describe('terrain',()=>{
   });
 
   it('covers every road of the Brentwood locations, level at the origin, with plausible slopes',()=>{
-    for(const loc of [brentwood,kingsRoad]){
-      const t=terrainFor(loc.id)!;
-      expect(t,loc.id).toBeTruthy();
+    for(const [loc,ground] of [[brentwood,brentwoodGround],[kingsRoad,kingsRoadGround]] as const){
+      const t=new Terrain(ground);
+      expect(ground.locationId).toBe(loc.id);
       expect(Math.abs(t.heightAt(0,0))).toBeLessThan(.5);
       const e=t.extent;
       for(const r of loc.roads)for(const p of r.centreline){

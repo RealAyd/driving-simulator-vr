@@ -6,6 +6,7 @@ const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
 const SMALL={width:72,height:128};
 const BASE=process.env.STILL_BASE??'http://localhost:4175';
 
+const BUS_RED='#c8102e';
 /** set.txt: a picture a paragraph, its name first, then "what: values" lines (`car:` and `person:` once each). */
 function readSet(file=path.join(__dirname,'set.txt')){
   return fs.readFileSync(file,'utf8').split(/\n\s*\n/).map(b=>b.split('\n').filter(l=>l.trim()&&!l.startsWith('#'))).filter(b=>b.length).map(([name,...lines])=>{
@@ -14,8 +15,8 @@ function readSet(file=path.join(__dirname,'set.txt')){
       const [,k,v]=/^\s*(\w+):\s*(.*)$/.exec(l)??(()=>{throw new Error(`${name}: ${l}`)})(),w=v.trim().split(/\s+/);
       if(k==='route')s.route=v.trim();
       else if(k==='learner'||k==='car'){
-        const n=k==='car'?w.shift():'learner',[x,z,heading]=w.splice(0,3).map(Number);
-        const c={id:n,x,z,heading,signal:w.find(q=>q==='left'||q==='right')??'off',reverse:w.includes('reverse'),opposite:w.includes('opposite')};
+        const kind=k==='car'?w.shift():'learner',colour=w[0]?.startsWith('#')?w.shift():BUS_RED,[x,z,heading]=w.splice(0,3).map(Number);
+        const c={id:k==='car'?`${kind}${colour}`:kind,kind,colour,x,z,heading,signal:w.find(q=>q==='left'||q==='right')??'off',reverse:w.includes('reverse'),opposite:w.includes('opposite')};
         if(k==='car')s.cars.push(c);else s.learner=c;
       }else if(k==='person'){const [kind,x,z,heading,step,...more]=w;s.people.push({kind,x:+x,z:+z,heading:+heading,step:+(step??.3),steppingOut:more.includes('out'),as:more.find(q=>q!=='out')})}
       else if(k==='light')s.lights.push({x:+w[0],z:+w[1],state:w[2]});
@@ -51,7 +52,7 @@ async function open(browser,route,seed=1,shadows=1,people=[]){
 
 /** Puts everyone where the picture has them: only those it names are in it. */
 async function pose(p,s){
-  await p.evaluate(s=>{
+  await p.evaluate(async s=>{
     const dp=window.__drivingPractice,{scene,vehicle,crowd,people,cars,stops}=dp.stillScene(),rad=d=>d*Math.PI/180,t=dp.simTime();
     const l=s.learner;
     vehicle.state={...vehicle.state,position:{x:l.x,y:0,z:l.z},heading:rad(l.heading),speed:0,steerAngle:0};
@@ -63,12 +64,9 @@ async function pose(p,s){
     const near=stops.length?q=>stops.reduce((a,b)=>Math.hypot(a.lane.x-q.x,a.lane.z-q.z)<Math.hypot(b.lane.x-q.x,b.lane.z-q.z)?a:b):null;
     if(s.lights.length)for(const st of stops)st.state='red';
     for(const q of s.lights)near(q).state=q.state;
+    // (The picture's own vehicles, each its model and colour: the drive's are out of it.)
     for(const c of cars){c.visible=false;c.speed=0;c.indicating='off'}
-    for(const q of s.cars){
-      const c=cars.find(c=>c.id===q.id)??cars.find(c=>c.kind===q.id&&!c.visible);
-      if(!c)throw new Error('no such car: '+q.id);
-      c.pose={position:{x:q.x,y:0,z:q.z},heading:rad(q.heading)};c.visible=true;c.indicating=q.signal;
-    }
+    await dp.stillCars(s.cars.map((q,i)=>({id:`still-${i}`,kind:q.kind,colour:q.colour,x:q.x,z:q.z,heading:rad(q.heading),signal:q.signal})));
     // (Who someone is drawn as: `person: walk x z heading step rb-man-5`.)
     const modelOf=(id,child)=>people.animated?.urls[people.animated.modelFor(id,child)]?.replace(/^.*\/|\.glb$/g,'');
     let added=0;for(const id of people.ids())if(id.startsWith('still-'))people.remove(id);
@@ -123,7 +121,7 @@ async function vehicles(p,s){
   return p.evaluate(s=>{
     const rad=d=>d*Math.PI/180,L=s.learner,h=rad(L.heading),[ex,ey,ez]=s.eye,[lx,ly,lz]=s.look,v=[lx-ex,ly-ey,lz-ez],n=Math.hypot(...v),F=v.map(q=>q/n),m=Math.hypot(F[0],F[2]),R=[-F[2]/m,0,F[0]/m],U=[R[1]*F[2]-R[2]*F[1],R[2]*F[0]-R[0]*F[2],R[0]*F[1]-R[1]*F[0]],t=Math.tan(rad((s.fov??44)/2));
     const inside=(x,z,y)=>{const dx=x-L.x,dz=z-L.z,q=[dx*Math.cos(h)+dz*Math.sin(h)-ex,y-ey,-(dx*Math.sin(h)-dz*Math.cos(h))-ez],d=F[0]*q[0]+F[1]*q[1]+F[2]*q[2];return d>.5&&d<90&&Math.abs(R[0]*q[0]+R[2]*q[2])<=d*t&&Math.abs(U[0]*q[0]+U[1]*q[1]+U[2]*q[2])<=d*t*16/9};
-    const all=[...s.cars.map(c=>({x:c.x,z:c.z,h:rad(c.heading),l:/-[01]$/.test(c.id)?5.5:/-[23]$/.test(c.id)?.9:2.15})),...window.__drivingPractice.stillScene().parked.map(c=>({x:c.x,z:c.z,h:c.heading??0,l:2.1}))];
+    const all=[...s.cars.map(c=>({x:c.x,z:c.z,h:rad(c.heading),l:/^bus/.test(c.kind)?5.5:/^(cyclist|motorbike)/.test(c.kind)?.9:2.15})),...window.__drivingPractice.stillScene().parked.map(c=>({x:c.x,z:c.z,h:c.heading??0,l:2.1}))];
     let whole=0,cut=0;for(const c of all){const k=[-1,1].filter(a=>inside(c.x+Math.sin(c.h)*c.l*a,c.z-Math.cos(c.h)*c.l*a,.5)).length;if(k===2)whole++;else if(k===1&&Math.hypot(c.x-L.x,c.z-L.z)<30)cut++}
     return {whole,cut};
   },s);

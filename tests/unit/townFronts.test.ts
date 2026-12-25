@@ -43,7 +43,7 @@ describe('shops that stand back from the street',()=>{
   const shop=(back:number,wide:number,deep:number)=>{
     const {name:_,...plain}=real.buildings.find(b=>b.use==='shop'&&b.heightSource==='estimated')!;
     const z=roadHalfWidth(road)+road.pavementWidth+back,at=(x:number,z:number)=>({x,z});
-    const place={...real,roads:[{...road,centreline:[at(-200,0),at(200,0)]}],junctions:[],zones:[],
+    const place={...real,roads:[{...road,centreline:[at(-200,0),at(200,0)]}],junctions:[],crossings:[],signals:[],zones:[],
       buildings:[{...plain,id:'shop',levels:3,height:9.6,footprint:[at(-wide/2,z),at(wide/2,z),at(wide/2,z+deep),at(-wide/2,z+deep)]}]} as typeof real;
     return layoutTownscape(place)!.town!.buildings[0]!;
   };
