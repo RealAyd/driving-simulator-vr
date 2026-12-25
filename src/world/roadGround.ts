@@ -94,8 +94,12 @@ export class RoadGround{
     }
     // Mini-roundabouts are drawn as discs (buildWorld.ts): pavements stop at them.
     for(const j of location.junctions)this.lay(Array.from({length:48},(_,k)=>({x:j.position.x+Math.cos(k*Math.PI/24)*j.radius,z:j.position.z+Math.sin(k*Math.PI/24)*j.radius})));
-    for(const {at,arms} of nodes.values()){
-      if(arms.length<2||this.inJunction(at))continue;
+    for(const {at,arms:all} of nodes.values()){
+      if(all.length<2||this.inJunction(at))continue;
+      // (Not a stub: a last bit of road that stops before it is as long as it is wide.)
+      const stub=(a:Arm)=>a.straight<a.half&&(p=>node(p).arms.length<2)({x:at.x+a.ux*a.straight,z:at.z+a.uz*a.straight});
+      const arms=all.filter(a=>!stub(a));
+      if(arms.length<2)continue;
       arms.sort((p,q)=>p.angle-q.angle);
       const joints:Joint[]=[],gap=(a:Arm,b:Arm)=>((b.angle-a.angle)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)||2*Math.PI;
       arms.forEach((a,i)=>{const b=arms[(i+1)%arms.length]!,corner=this.corner(at,a,b,gap(a,b));if(corner)joints.push(corner)});
@@ -111,7 +115,35 @@ export class RoadGround{
     }
   }
 
-  private inJunction(p:Vec2):boolean{return this.location.junctions.some(j=>Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius)}
+  /** A roundabout's island, without what any road through it covers: its top and its kerb. */
+  island(outline:readonly Vec2[],centre:Vec2,y:number,high:number):GroundPieces{
+    const patches:GroundPatch[]=[],kerbs:KerbFace[]=[];
+    outline.forEach((p,i)=>{
+      const q=outline[(i+1)%outline.length]!,ring=cross(centre,p,q)>0?[centre,p,q]:[centre,q,p];
+      if(area(ring)>1e-4)for(const r of this.clear(ring))patches.push({part:'grass',ring:r,y:y+high});
+      if(Math.hypot(q.x-p.x,q.z-p.z)<1e-3)return;
+      const k=face(p,q,centre,y,y+high),out={x:-k.out.x,z:-k.out.z};
+      for(const [a,b] of this.kerb(p,q,out))kerbs.push({...k,out,a,b});
+    });
+    return {patches,kerbs};
+  }
+
+  /** The pavement round a mini-roundabout, from one road's to the next. */
+  round(junction:Location['junctions'][number]):GroundPieces{
+    const roads=this.location.roads.filter(r=>junction.entries.includes(r.id)||[r.centreline[0]!,r.centreline.at(-1)!].some(e=>this.near(junction,e))),wide=Math.min(...roads.map(r=>r.pavementWidth));
+    const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],y=0;
+    if(!roads.length||!(wide>0))return {patches,kerbs};
+    const c=junction.position,at=(k:number,r:number)=>({x:c.x+Math.cos(k*Math.PI/24)*r,z:c.z+Math.sin(k*Math.PI/24)*r}),top=y+roads[0]!.kerbHeight;
+    for(let k=0;k<48;k++){
+      for(const ring of this.clear([at(k,junction.radius),at(k,junction.radius+wide),at(k+1,junction.radius+wide),at(k+1,junction.radius)]))patches.push({part:'pavement',ring,y:top});
+      const f=face(at(k,junction.radius),at(k+1,junction.radius),c,y,top);
+      for(const [a,b] of this.kerb(f.a,f.b,f.out))kerbs.push({...f,a,b});
+    }
+    return {patches,kerbs};
+  }
+
+  private near(j:Location['junctions'][number],p:Vec2):boolean{return Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius}
+  private inJunction(p:Vec2):boolean{return this.location.junctions.some(j=>this.near(j,p))}
 
   private lay(ring:Vec2[]):void{
     let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
@@ -184,19 +216,24 @@ export class RoadGround{
   /** The outside of a bend: the wedge between two pieces' square ends (`turn` radians), its pavement and kerb. */
   private bend(at:Vec2,a:Arm,b:Arm,turn:number):Joint{
     const joint:Joint={at,tarmac:[],parts:[],kerbs:[]},y=a.road.surfaceHeight,top=y+a.road.kerbHeight;
-    const ba=this.beside(a.road,a.along,a.dir),bb=this.beside(b.road,b.along,-b.dir),bands=ba.length===bb.length&&ba.every((p,i)=>p.part===bb[i]!.part)?ba:[];
-    const widest=Math.max(a.half,b.half)+(bands.at(-1)?.to??0);
+    const ba=this.beside(a.road,a.along,a.dir),bb=this.beside(b.road,b.along,-b.dir),same=ba.length===bb.length&&ba.every((p,i)=>p.part===bb[i]!.part);
+    const widest=Math.max(a.half,b.half)+Math.max(ba.at(-1)?.to??0,bb.at(-1)?.to??0);
     if(turn*widest<.02)return joint;
     const n=Math.max(1,Math.ceil(turn/.3)),from=a.angle+Math.PI/2;
     const point=(k:number,off:(t:number)=>number)=>{const t=k/n,g=from+turn*t,r=a.half+(b.half-a.half)*t+off(t);return {x:at.x+Math.cos(g)*r,z:at.z+Math.sin(g)*r}};
     const edge=Array.from({length:n+1},(_,k)=>point(k,()=>0));
     joint.tarmac=[at,...edge];
     this.lay(joint.tarmac);
-    bands.forEach((band,i)=>{
-      const inner=i?(t:number)=>ba[i-1]!.to+(bb[i-1]!.to-ba[i-1]!.to)*t:()=>0,outer=(t:number)=>band.to+(bb[i]!.to-band.to)*t;
-      for(let k=0;k<n;k++)joint.parts.push({part:band.part,y:top,ring:[point(k,inner),point(k,outer),point(k+1,outer),point(k+1,inner)]});
-    });
-    if(bands.length)for(let k=0;k<n;k++)joint.kerbs.push(face(edge[k]!,edge[k+1]!,at,y,top));
+    for(let k=0;k<n;k++){
+      // (From one road's pavement to the other's; where only one has it, or a central reservation meets it, each has
+      // its own as far as half way, or all the way where the other has nothing.)
+      const [from,to]=same?[ba,bb]:(k+.5)/n<.5&&ba.length||!bb.length?[ba,ba]:[bb,bb];
+      from.forEach((band,i)=>{
+        const inner=i?(t:number)=>from[i-1]!.to+(to[i-1]!.to-from[i-1]!.to)*t:()=>0,outer=(t:number)=>band.to+(to[i]!.to-band.to)*t;
+        joint.parts.push({part:band.part,y:top,ring:[point(k,inner),point(k,outer),point(k+1,outer),point(k+1,inner)]});
+      });
+      if(from.length)joint.kerbs.push(face(edge[k]!,edge[k+1]!,at,y,top));
+    }
     return joint;
   }
 

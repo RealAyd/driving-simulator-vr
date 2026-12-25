@@ -256,8 +256,10 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   // A car park's bay lines (with the road paint) and the signs painted in blue badge bays.
   {const cp=carParkMarkings(scene,location);for(const m of [...cp.lines,...cp.signs])m.parent=root;add(white,...cp.lines)}
 
-  // Mini-roundabouts: junction surface, painted disc, give-way lines on each entry.
+  // Mini-roundabouts: junction surface and the pavement round it, painted disc, give-way lines on each entry.
+  const laidOnce=new GroundMeshes();
   for(const j of location.junctions){
+    laidOnce.add(roadGround.round(j));
     const surface=CreateDisc(`${j.id}-surface`,{radius:j.radius,tessellation:48},scene);
     surface.rotation.x=Math.PI/2;
     surface.position.set(j.position.x,.001,j.position.z);
@@ -291,26 +293,8 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   // above the road; splitters painted between the way in and the way out (white edges, diagonal hatching), with a
   // white bollard at the nose of each splitter island (its keep-left sign is in the sign plan).
   const roundabouts=layoutRoundabouts(location);
-  for(const island of roundabouts.islands){
-    const o=island.outline,c=island.centre,y=island.y,top=y+.12;
-    const positions:number[]=[c.x,top,c.z],indices:number[]=[];
-    for(const p of o)positions.push(p.x,top,p.z);
-    for(let k=0;k<o.length;k++)indices.push(0,1+(k+1)%o.length,1+k);
-    const disc=new Mesh(`${island.id}-grass`,scene);
-    const data=new VertexData();data.positions=positions;data.indices=indices;
-    const normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
-    // (Facing up whichever way round the outline runs.)
-    if(normals[1]!<0)for(let k=0;k<indices.length;k+=3){const t=indices[k+1]!;indices[k+1]=indices[k+2]!;indices[k+2]=t}
-    data.normals=[];VertexData.ComputeNormals(positions,indices,data.normals);
-    data.applyToMesh(disc);
-    disc.parent=root;
-    mapWorldUVs(disc,surfaceOf.get(grass)!);
-    add(grass,disc);
-    const loop=[...o,o[0]!];
-    const wall=CreateRibbon(`${island.id}-kerb`,{pathArray:[loop.map(p=>new Vector3(p.x,y,p.z)),loop.map(p=>new Vector3(p.x,top,p.z))],sideOrientation:2},scene);
-    wall.parent=root;
-    add(kerb,wall);
-  }
+  for(const i of roundabouts.islands)laidOnce.add(roadGround.island(i.outline,i.centre,i.y,.12));
+  for(const [part,mesh] of laidOnce.meshes(scene,'roundabouts',root))add(materialOf[part],mesh);
   const paintLine=(name:string,a:{x:number;z:number},b:{x:number;z:number},width:number,y:number)=>{
     const l=Math.hypot(b.x-a.x,b.z-a.z);
     if(l<.05)return;

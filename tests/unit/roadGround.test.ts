@@ -95,6 +95,36 @@ describe('a roundabout\'s island',()=>{
   });
 });
 
+describe('small roundabouts, and roads through big ones',()=>{
+  it('a road through a roundabout\'s island is not under its grass (Farnborough, Queen\'s Roundabout)',async()=>{
+    const l=await place('farnborough-route-1'),ground=new RoadGround(l),{islands}=layoutRoundabouts(l);
+    let through=0;
+    for(const i of islands){
+      const {patches}=ground.island(i.outline,i.centre,i.y,.12);
+      expect(patches.length,i.id).toBeGreaterThan(0);
+      for(const r of l.roads.filter(r=>!i.ring.roads.has(r)))for(let s=1;s<r.centreline.length*4;s++){
+        const a=r.centreline[s>>2]!,b=r.centreline[(s>>2)+1]??a,t=s%4/4,m={x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t};
+        if(!insidePolygon(m,i.outline))continue;
+        through++;
+        expect(patches.some(p=>insidePolygon(m,p.ring)),r.id).toBe(false);
+      }
+    }
+    expect(through).toBeGreaterThan(0);
+  });
+  it('a mini-roundabout has its pavement and kerb all round, open where its roads come in (Basildon)',async()=>{
+    const l=await place('basildon-route-1'),ground=new RoadGround(l);
+    expect(l.junctions.length).toBeGreaterThan(2);
+    for(const j of l.junctions){
+      const {patches,kerbs}=ground.round(j);
+      for(let k=0;k<72;k++){
+        const a=k*Math.PI/36+.01,p={x:j.position.x+Math.cos(a)*(j.radius+.6),z:j.position.z+Math.sin(a)*(j.radius+.6)},road=Math.min(...l.roads.map(r=>sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r)));
+        if(Math.abs(road)>.1)expect(patches.some(q=>insidePolygon(p,q.ring)),`${j.id} ${k}`).toBe(road>0);
+      }
+      for(const k of kerbs)expect(Math.hypot((k.a.x+k.b.x)/2-j.position.x,(k.a.z+k.b.z)/2-j.position.z)).toBeLessThan(j.radius+.01);
+    }
+  });
+});
+
 describe('markings at junctions',()=>{
   const on=(p:Vec2,r:Road)=>sampleRoad(r,p.x,p.z).distance<roadHalfWidth(r)-.1;
   it('a give way line runs along the roundabout\'s edge, not across it (Crawley, Bellevue Drive)',async()=>{
