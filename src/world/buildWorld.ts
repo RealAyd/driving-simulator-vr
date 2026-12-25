@@ -9,7 +9,7 @@ import type {QualityProfile} from '../engine/quality';
 import {onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
 import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
-import {junctionMouths,mouthLane,mouthLanes,mouthLine,mouthLineBack,mouthPoint,schoolFrontages,zigzagMarks} from './junctionControls';
+import {junctionMouths,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,schoolFrontages,zigzagMarks} from './junctionControls';
 import {layoutRoundabouts,splitterOutline} from './roundaboutLayout';
 import {bridgeMeshes} from './bridgeMesh';
 import type {Terrain} from './terrain';
@@ -429,13 +429,8 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     // triangle a few metres back, its point towards the driver approaching (diagrams 1003 and 1023).
     for(const row of [.1,.55])mouthLine(m,row,.6,.3).forEach(([a,b],i)=>stroke(`${m.id}-gw-${row}-${i}`,a,b,.2));
     if(m.short)continue;
-    const end=m.road.centreline.at(-1)!,long=sampleRoad(m.road,end.x,end.z).along;
-    for(const lane of mouthLanes(m)){
-      const back=mouthLineBack(m,lane),tip=m.lineAlong-m.dir*(9.75+back);
-      // (No room for it before the road's other end.)
-      if(tip<-2||tip>long+2)continue;
-      const apex=mouthPoint(m,9.75+back,lane),left=mouthPoint(m,6+back,lane-.7),right=mouthPoint(m,6+back,lane+.7);
-      ([[apex,left],[apex,right],[left,right]] as const).forEach(([a,b],i)=>stroke(`${m.id}-tri-${lane.toFixed(1)}-${i}`,a,b,.12));
+    for(const [apex,left,right] of mouthTriangles(location,m)){
+      ([[apex,left],[apex,right],[left,right]] as const).forEach(([a,b],i)=>stroke(`${m.id}-tri-${apex.x.toFixed(1)}-${i}`,a,b,.12));
     }
   }
   for(const f of schoolFrontages(location)){

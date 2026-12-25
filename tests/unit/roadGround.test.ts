@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Road,type Vec2} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
-import {junctionMouths,mouthLanes,mouthLine,zigzagMarks} from '../../src/world/junctionControls';
+import {junctionMouths,mouthLanes,mouthLine,mouthTriangles,zigzagMarks} from '../../src/world/junctionControls';
 import {RoadGround,type GroundPart,type GroundPatch} from '../../src/world/roadGround';
 import {insidePolygon,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {layoutRoundabouts} from '../../src/world/roundaboutLayout';
@@ -96,20 +96,26 @@ describe('a roundabout\'s island',()=>{
 });
 
 describe('small roundabouts, and roads through big ones',()=>{
-  it('a road through a roundabout\'s island is not under its grass (Farnborough, Queen\'s Roundabout)',async()=>{
+  it('an island\'s grass lies on no road: a ring wider in places, one through its middle (Farnborough, Queen\'s Roundabout)',async()=>{
     const l=await place('farnborough-route-1'),ground=new RoadGround(l),{islands}=layoutRoundabouts(l);
-    let through=0;
+    let over=0;
     for(const i of islands){
       const {patches}=ground.island(i.outline,i.centre,i.y,.12);
       expect(patches.length,i.id).toBeGreaterThan(0);
-      for(const r of l.roads.filter(r=>!i.ring.roads.has(r)))for(let s=1;s<r.centreline.length*4;s++){
-        const a=r.centreline[s>>2]!,b=r.centreline[(s>>2)+1]??a,t=s%4/4,m={x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t};
-        if(!insidePolygon(m,i.outline))continue;
-        through++;
-        expect(patches.some(p=>insidePolygon(m,p.ring)),r.id).toBe(false);
+      // Places all over the roads, a little in from their edges and ends.
+      for(const r of l.roads)for(let s=1;s<r.centreline.length;s++){
+        const a=r.centreline[s-1]!,b=r.centreline[s]!,len=Math.hypot(b.x-a.x,b.z-a.z),u={x:(b.x-a.x)/len,z:(b.z-a.z)/len},half=roadHalfWidth(r)-.2;
+        if(Math.hypot(a.x-i.centre.x,a.z-i.centre.z)>i.ring.reach+len+10)continue;
+        for(let t=.2;t<len-.1;t+=.7)for(let off=-half;off<=half;off+=half/5){
+          const p={x:a.x+u.x*t-u.z*off,z:a.z+u.z*t+u.x*off};
+          if(!insidePolygon(p,i.outline))continue;
+          over++;
+          expect(patches.some(q=>insidePolygon(p,q.ring)),`${i.id} ${r.id}`).toBe(false);
+        }
       }
     }
-    expect(through).toBeGreaterThan(0);
+    // (Its outline alone would lie on the road.)
+    expect(over).toBeGreaterThan(20);
   });
   it('a mini-roundabout has its pavement and kerb all round, open where its roads come in (Basildon)',async()=>{
     const l=await place('basildon-route-1'),ground=new RoadGround(l);
@@ -154,5 +160,11 @@ describe('markings at junctions',()=>{
       const line=roadHalfWidth(m.road)-k*m.road.lanes.width;
       for(const lane of mouthLanes(m))expect(Math.abs(lane-line)).toBeGreaterThan(.75);
     }
+  });
+  it('no triangle is painted out on the road a short side road starts from (Malton, Peasey Hills Road)',async()=>{
+    const l=await place('malton-route-1'),mouths=junctionMouths(l),triangles=mouths.flatMap(m=>m.short?[]:mouthTriangles(l,m).map(t=>({m,t})));
+    expect(triangles.length).toBeGreaterThan(mouths.length/2);
+    const crossed=triangles.filter(({m,t:[p]})=>l.roads.some(r=>r!==m.road&&(s=>s.distance<roadHalfWidth(r)-.1&&Math.abs(s.direction.x*p.dir.x+s.direction.z*p.dir.z)<.8)(sampleRoad(r,p.x,p.z))));
+    expect(crossed.map(c=>c.m.id)).toEqual([]);
   });
 });

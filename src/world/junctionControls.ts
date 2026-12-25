@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
+import {insidePolygon,nearRoad,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
 import {roundaboutRings} from './roundabouts';
 
 /**
@@ -80,6 +80,8 @@ function splitMain(arms:readonly Arm[],own:Arm,signed:boolean):[Road,Road]|null{
   return roadHalfWidth(a.road)>=roadHalfWidth(b.road)?[a.road,b.road]:[b.road,a.road];
 }
 
+/** Two roads running within about 35 degrees of each other (as a cosine). */
+const ALONGSIDE=.82;
 /** The line is followed at this many places across the lane, and no further back than this (metres). */
 const EDGE_STEPS=24,EDGE_BACK=25;
 /** Where the main road's edge is, all across a mouth's lane, for a side road that comes in at a slant or on a bend: a
@@ -248,6 +250,21 @@ export function mouthLanes(m:JunctionMouth):number[]{
 export function mouthLane(m:JunctionMouth):[number,number]{
   const half=roadHalfWidth(m.road);
   return m.road.oneway?[-half,half]:[0,half];
+}
+
+/** The triangles before the line, one in each lane (its point, then its base), where the road has room for them: not out
+ * on a road it crosses or starts from. */
+export function mouthTriangles(location:Location,m:JunctionMouth):Array<[Vec2&{dir:Vec2},Vec2,Vec2]>{
+  const end=m.road.centreline.at(-1)!,long=sampleRoad(m.road,end.x,end.z).along;
+  return mouthLanes(m).flatMap(lane=>{
+    const back=mouthLineBack(m,lane),tip=m.lineAlong-m.dir*(9.75+back),apex=mouthPoint(m,9.75+back,lane);
+    if(tip<-2||tip>long+2||location.roads.some(o=>{
+      if(o===m.road||!nearRoad(o,apex.x,apex.z,roadHalfWidth(o)))return false;
+      const s=sampleRoad(o,apex.x,apex.z);
+      return s.distance<roadHalfWidth(o)&&Math.abs(s.direction.x*apex.dir.x+s.direction.z*apex.dir.z)<ALONGSIDE;
+    }))return [];
+    return [[apex,mouthPoint(m,6+back,lane-.7),mouthPoint(m,6+back,lane+.7)] as [Vec2&{dir:Vec2},Vec2,Vec2]];
+  });
 }
 
 /** A zebra's zigzags end this far before a give way or stop line (metres). */
