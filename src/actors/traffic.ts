@@ -1839,6 +1839,11 @@ export class Traffic implements SimModule{
         // Out of a side road with give way or STOP lines: wait at the line for a safe gap in the main road's traffic
         // (and stop there first at STOP); turning right off the main road, wait for a gap in the oncoming traffic.
         const mouth=!d.leg.exit?this.mouths.get(`${d.leg.road.id}|${d.leg.dir>0?1:0}`):undefined;
+        // (Going, but not over the line yet, and someone comes who was not in sight as it decided: it stops there after all.)
+        if(mouth&&d.atLine==='going'&&!d.waved){
+          const toLine=remaining-Math.abs((d.leg.endAlong??0)-mouth.lineAlong)-car.halfLength;
+          if(toLine>car.speed*car.speed/(2*BRAKE)&&this.mainRoadComing(d,mouth.main,mouth.point,learner))d.atLine=mouth.kind==='stop'&&car.speed<.15?'stopped':undefined;
+        }
         if(mouth&&d.atLine!=='going'){
           // (Careful: with its nose short of the main road's edge, wherever the line is drawn, never out into its lane.)
           const nose={x:pos.x+fwd.x*car.halfLength,z:pos.z+fwd.z*car.halfLength};
