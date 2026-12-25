@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Carnarvon Road roundabout.'}},
   'coppins-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-196.3,-601.9)},when:{actor:'mini-car',at:p(-204.3,-598.4)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Coppins Road mini-roundabout.'}},
-  'old-road-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-285.5,-339.7)},when:{actor:'zebra-pedestrian',at:p(-289.3,-306.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'old-road-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-285.5,-339.7)},when:{actor:'zebra-pedestrian',at:p(-290.5,-306.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Old Road, the zebra crossing ahead.'}},
   'alton-park-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-462.5,-175.9)},when:{actor:'alton-car',at:p(-482.4,-184.9)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Alton Park Road mini-roundabout.'}},
@@ -208,7 +208,7 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-292,z:-307,radius:14},{x:-288,z:-306,radius:18},{x:-297,z:-308,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-285.5,-339.7)},frame:{yaw:0,pitch:22},state:'On Old Road, the zebra crossing ahead.'},
-        zebra:{pause:{kind:'stop',at:p(-290.7,-312.1)},when:{actor:'zebra-pedestrian',at:p(-289.3,-306.7)},frame:{yaw:0,pitch:30},
+        zebra:{pause:{kind:'stop',at:p(-290.7,-312.1)},when:{actor:'zebra-pedestrian',at:p(-290.5,-306.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-290.7,-312.1)},when:{actor:'zebra-pedestrian',at:p(-297,-308.1)},frame:{yaw:0,pitch:30},
           state:'Still at the zebra crossing.'}

@@ -11,6 +11,8 @@ import {steerLimit,type VehicleParams} from './kinematics';
 const BEND_LATERAL=2;
 /** Length of path a bend is measured over (metres). */
 const BEND_SPAN=6;
+/** The slowest a car that slows for the bends ahead goes round one (m/s; about). */
+const BEND_SLOW=3.5;
 /** Above this speed (m/s), the small turns of the wheel from where it is are tried too. */
 const FINE_FROM=2.5;
 /** Predictive steering looks this far ahead (seconds, and at least metres at a crawl), weighs the car's heading at the
@@ -21,7 +23,9 @@ const PREDICT_SECONDS=.7,PREDICT_METRES=3,PREDICT_HEADING=2,PREDICT_WITHIN=.6;
 export class SteeringAssist{
   private lengths:number[]=[];
 
-  constructor(private path:Vec2[],private readonly params:VehicleParams){
+  /** `braking`: whoever drives slows for the bends ahead of itself, this gently (m/s²: the decision tests' runner). A bend is
+   * then judged at the speed the car will have there, not the one it has now: it is not cut for being fast 10 m before it. */
+  constructor(private path:Vec2[],private readonly params:VehicleParams,private readonly braking=0){
     this.setPath(path);
   }
 
@@ -207,13 +211,13 @@ export class SteeringAssist{
 
   /**
    * Where (metres ahead) a bend within the next few metres that is sharper than the car's wheels allow at `speed`
-   * ends (0: none).
+   * ends (0: none); at the speed it will have slowed to by then, where it slows for bends.
    */
   private tightEnd(at:number,speed:number):number{
-    const reach=Math.max(8,4+.6*speed),most=steerLimit(this.params,speed)*.97;
+    const reach=Math.max(8,4+.6*speed),most=(d:number)=>steerLimit(this.params,this.braking?Math.max(Math.min(speed,BEND_SLOW),Math.sqrt(Math.max(0,speed*speed-2*this.braking*d))):speed)*.97;
     let end=0;
     for(let d=0;d<reach+6;d+=1.5){
-      const tight=Math.atan(this.params.wheelbase*Math.abs(this.turnBetween(at+d,at+d+3))/3)>most;
+      const tight=Math.atan(this.params.wheelbase*Math.abs(this.turnBetween(at+d,at+d+3))/3)>most(d);
       if(tight&&(d<reach||end))end=d+3;else if(end)break;
     }
     return end;

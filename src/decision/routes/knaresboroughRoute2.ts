@@ -428,7 +428,7 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       place:{
         approach:{pause:{kind:'moving',at:p(-32.1,-545.8)},frame:{yaw:0,pitch:22},state:'On Stockwell Lane, the Chain Lane mini-roundabouts ahead.'},
         line:{pause:{kind:'stop',at:p(6.2,-563)},when:{actor:'halfpenny-car',at:p(15.6,-573.9)},frame:{yaw:40,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(6.2,-563)},when:{actor:'halfpenny-car',at:p(-3.5,-555.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(6.2,-563)},when:{actor:'halfpenny-car',at:p(-17.1,-548.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

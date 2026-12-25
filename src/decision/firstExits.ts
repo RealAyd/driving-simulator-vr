@@ -13,7 +13,6 @@ export const FIRST_EXITS:ReadonlySet<string>=new Set([
   'hexham-1/corbridge-mini',
   'kendal-oxenholme-road-1/whinlatter-mini',
   'leicester-wigston-1/westminster-mini',
-  'letchworth-1/hillshott-mini',
   'lichfield-1/swan-road-roundabout',
   'lochgilphead-1/argyll-mini',
   'lochgilphead-1/oban-mini',

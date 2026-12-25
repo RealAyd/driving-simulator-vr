@@ -95,13 +95,15 @@ Avenue East lights into Parthenon Drive, left into Falklands Approach and right 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
 | 1 | Crossroads, straight across a dual carriageway | Parthenon Drive across Townsend Avenue (53.445512, -2.930955) | A red car coming down the south-going carriageway from the right | Interior mirror, no signal; look right, give way; look right and left, go | The Parthenon Drive and Townsend Avenue crossroads |
-| 2 | Emerging, left turn | The end of Parthenon Drive's north-west arm, left on to Strawberry Road (53.447488, -2.933734) | A green car coming down Parthenon Drive from the right | Mirrors, signal left; look right, give way; look right and left, go | Parthenon Drive 15 of 15 |
+| 2 | Left turn, someone crossing the road | The end of Parthenon Drive's north-west arm, left on to Strawberry Road (53.447488, -2.933734) | A pedestrian crossing Strawberry Road where the car turns in | Mirrors, signal left; wait; look right and left, left mirror, go | Parthenon Drive 15 of 15 |
 | 3 | Pulling up on the left | Strawberry Road, south of Fairfax Road (53.445901, -2.933054) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | None |
 | 4 | Moving off | Strawberry Road, from the kerb (53.445687, -2.932935) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 3 |
 | 5 | Roundabout, ahead (second exit) | Townsend Avenue at the north Broadway roundabout (53.442512, -2.931924) | A white car coming round from the south roundabout, on the right | Interior mirror, no signal on the way in; look right, give way; look right again, go | The Broadway double roundabouts (confirmed: four instructors' videos and the route list) |
 | 6 | Turning left, pedestrian crossing the side road | Utting Avenue, left into Broad Lane (53.441532, -2.934983) | A pedestrian crossing the mouth of Broad Lane | Mirrors, signal left; look into Broad Lane, give way; look and left mirror, go | Utting Avenue (likely) |
 | 7 | Roundabout, left turn (first exit) | Broad Lane at the Lorenzo Drive loop (53.440561, -2.924610) | A blue car coming round the loop, on the right | Mirrors, signal left; look right, give way; look right again, go | The Lorenzo Drive roundabout (likely); Lorenzo Drive |
 | 8 | Pedestrian crossing at the traffic lights | Lorenzo Drive at the Utting Avenue East lights, straight across (53.443039, -2.927539) | Red; a pedestrian crossing in front of the stop line | Interior mirror, slow down; wait; check both ways, go | The Parthenon Drive, Utting Avenue East and Lorenzo Drive lights |
+
+**Who has priority there** is not on the map (no give way line on either road), so the question is one that is right whoever has it: turning in, wait for the person crossing the road the car turns into (2).
 
 **The mix** (point 7): two roundabouts (5, 7), a crossroads across a dual carriageway (1), emerging left (2), a left turn
 with a pedestrian crossing the side road (6), a crossing at the lights (8) and the pull-up and move-off pair (3, 4). Route

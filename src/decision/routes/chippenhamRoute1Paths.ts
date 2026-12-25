@@ -4,7 +4,7 @@
 /** Across Bumpers Way from the near footway. */
 export const BUMPERS_WAY_PEDESTRIAN:readonly (readonly number[])[]=[[-14.5,-313],[-11,-313.3],[-7.6,-313.6],[-4.1,-313.9],[-0.6,-314.2]];
 /** Across Bristol Road from the near footway. */
-export const BRISTOL_ROAD_PEDESTRIAN:readonly (readonly number[])[]=[[100.3,-404.5],[99.3,-401.1],[98.2,-397.8],[97.2,-394.4],[96.2,-391.1]];
+export const BRISTOL_ROAD_PEDESTRIAN:readonly (readonly number[])[]=[[99.3,-401.1],[98.2,-397.8],[97.2,-394.4],[96.2,-391.1]];
 /** Along Bristol Road behind the car, out round it at the kerb, and on. */
 export const BRISTOL_ROAD_CYCLIST:readonly (readonly number[])[]=[[291.8,-284.2],[295.9,-281.2],[299.9,-278.3],[303.9,-275.4],[308,-272.4],[312,-269.5],[316,-266.4],[319.9,-263.4],[323.9,-260.3],[327.9,-257.2],[331.8,-254.2],[335.8,-251.1],[339.7,-248.1],[343.7,-245],[347.5,-241.8],[351.3,-238.6],[355.2,-235.4],[359,-232.2],[362.8,-228.9],[366.5,-225.5],[370.1,-222.1],[373.8,-218.7],[377.2,-215],[380.1,-210.8],[383.3,-206.9],[387,-203.5],[390.7,-200.1],[394.3,-196.7],[398,-193.4],[402.4,-190.7],[406.7,-188],[410.4,-184.7],[414,-181.2],[417.4,-177.5],[420.5,-173.6],[423.6,-169.7],[426.4,-165.6],[429.3,-161.5],[432.4,-157.6]];
 /** Along Woodlands Road from the right, past the end of Brook Street. */
@@ -12,6 +12,6 @@ export const WOODLANDS_CAR:readonly (readonly number[])[]=[[797.6,637],[797,632]
 /** Along Bristol Road from the right, past the end of Woodlands Road. */
 export const BRISTOL_ROAD_CAR:readonly (readonly number[])[]=[[1197.9,172.6],[1193.2,171],[1188.4,169.4],[1183.7,167.8],[1179,166.2],[1174.2,164.6],[1169.5,163],[1164.7,161.4],[1160,159.8],[1155.3,158.1],[1150.6,156.5],[1145.8,154.9],[1141.1,153.3],[1136.4,151.7],[1131.7,150],[1127,148.3],[1122.3,146.6],[1117.6,144.9],[1112.9,143.1],[1108.2,141.4],[1103.5,139.7],[1098.8,138],[1094.1,136.3],[1089.4,134.6],[1084.7,132.9],[1080,131.2],[1075.3,129.5],[1070.6,127.7],[1065.9,125.9],[1061.3,124.1],[1056.7,122.2],[1052,120.3],[1047.4,118.4],[1042.8,116.5],[1038.2,114.5],[1033.6,112.6],[1028.9,110.7],[1024.4,108.7],[1019.7,106.8],[1015.2,104.8],[1010.6,102.8],[1005.9,100.9],[1001.4,98.9],[996.8,96.9],[992.2,95],[987.6,93],[983.1,91.1],[983.4,91.3]];
 /** Across Bristol Road from the near footway. */
-export const BRISTOL_ROAD_EAST_PEDESTRIAN:readonly (readonly number[])[]=[[669.1,-27.4],[670.4,-30.7],[671.7,-33.9],[672.9,-37.2],[674.2,-40.5]];
+export const BRISTOL_ROAD_EAST_PEDESTRIAN:readonly (readonly number[])[]=[[670.4,-30.7],[671.7,-33.9],[672.9,-37.2],[674.2,-40.5]];
 /** Across Bristol Road from the near footway. */
-export const BRISTOL_ROAD_WEST_PEDESTRIAN:readonly (readonly number[])[]=[[221.7,-323.4],[223.8,-326.2],[225.8,-329],[227.9,-331.9],[229.9,-334.7]];
+export const BRISTOL_ROAD_WEST_PEDESTRIAN:readonly (readonly number[])[]=[[223.8,-326.2],[225.8,-329],[227.9,-331.9],[229.9,-334.7]];

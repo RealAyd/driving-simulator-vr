@@ -32,8 +32,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Ruislip Road, the crossing just ahead.'}},
   'mansell-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(361.5,-44.6)},when:{actor:'mansell-car',at:p(412.4,-40.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on The Broadway to turn right into Mansell Road.'}},
-  'fermoy-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(132.4,342.1)},when:{actor:'fermoy-car',at:p(90.3,312.5)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Mansell Road, at the edge of Fermoy Road.'}},
+  'fermoy-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(132.4,342.1)},when:{actor:'fermoy-car',at:p(106.8,367.3)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting on Mansell Road to turn right into Fermoy Road.'}},
   'mornington-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-168.9,373.4)},when:{actor:'mornington-car',at:p(-183.7,348.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}}
 };
@@ -389,17 +389,17 @@ export const SOUTHALL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {
       id:'fermoy-right',
       turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Mansell Road, right on to Fermoy Road',
-      instruction:'At the end of the road, turn right, please.',
+      title:'Crossroads, right turn across oncoming traffic',
+      where:'Mansell Road, right into Fermoy Road',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(169.6,282.9),
       starts:[{actor:'fermoy-car',at:p(169.6,282.9),delay:0}],
       endAt:p(88.5,312.9),
-      quiet:[{x:127,z:347,radius:18},{x:102,z:323,radius:14}],
+      quiet:[{x:107,z:367,radius:14},{x:127,z:347,radius:18},{x:102,z:323,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(142.7,325.0)},frame:{yaw:0,pitch:22},state:'On Mansell Road, Fermoy Road ahead.'},
-        line:{pause:{kind:'stop',at:p(132.4,342.1)},when:{actor:'fermoy-car',at:p(90.3,312.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(132.4,342.1)},when:{actor:'fermoy-car',at:p(137.2,357.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        centre:{pause:{kind:'stop',at:p(132.4,342.1)},when:{actor:'fermoy-car',at:p(106.8,367.3)},frame:{yaw:-10,pitch:30},state:'Waiting on Mansell Road to turn right into Fermoy Road.'},
+        clear:{pause:{kind:'stop',at:p(132.4,342.1)},when:{actor:'fermoy-car',at:p(142.3,323.4)},frame:{yaw:-10,pitch:30},state:'Still waiting on Mansell Road to turn right into Fermoy Road.'}
       },
       stages:[
         {
@@ -409,44 +409,42 @@ export const SOUTHALL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Fermoy Road know where you are going.'}},
+              message:'Signal right in good time, so everyone round you knows you are turning.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
+          next:{then:'centre'},
           explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Fermoy Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along Fermoy Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The blue car was coming along Mansell Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along Fermoy Road from the right was close.'
+          explain:'Wait: the blue car coming along Mansell Road towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
+              message:'Look left too before you go: someone may be coming along Fermoy Road from there.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right, into Fermoy Road, before you turn: someone may be coming along it, or walking across it.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and Fermoy Road was clear: this was the time to go.'}}
+              message:'The blue car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the blue car had gone by.'
+          explain:'Look right and left, then turn: the blue car had gone by.'
         }
       ]
     },

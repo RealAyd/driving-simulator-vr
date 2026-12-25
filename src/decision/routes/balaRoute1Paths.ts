@@ -1,8 +1,8 @@
 /**
  * Bala route 1's road users' paths (scene bala-route-1, metres: x east, z south): lane paths planned on the scene's roads, pedestrians' straight across, and the cyclist's the car's own lane eased out round it pulled up at the kerb. Regenerate with the scene's too.
  */
-/** Along Y Stryd Fawr from the right, past the end of Heol Aran. */
-export const Y_STRYD_FAWR_RIGHT_CAR:readonly (readonly number[])[]=[[49.5,-109.6],[45.9,-106.1],[42.4,-102.6],[38.8,-99.1],[35.2,-95.6],[31.7,-92.1],[28.1,-88.6],[24.5,-85.1],[21,-81.6],[17.4,-78.1],[13.8,-74.6],[10.3,-71.1],[6.7,-67.6],[3.1,-64.1],[-0.4,-60.6],[-4,-57.1],[-7.6,-53.6],[-11.1,-50.1],[-14.7,-46.6],[-18.3,-43],[-21.9,-39.5],[-25.5,-36.1],[-29.2,-32.8],[-33,-29.5],[-36.7,-26.1],[-40.4,-22.8],[-44.1,-19.5],[-47.9,-16.1],[-51.6,-12.8],[-55.3,-9.5],[-59.1,-6.1],[-62.8,-2.8],[-66.5,0.5],[-70.2,3.9],[-74,7.2],[-77.7,10.5],[-81.4,13.9],[-85.1,17.2],[-85.2,17.2]];
+/** Towards the car waiting to turn right, straight on. */
+export const Y_STRYD_FAWR_RIGHT_CAR:readonly (readonly number[])[]=[[-60.9,-79.9],[-57.5,-76.3],[-54,-72.7],[-50.6,-69],[-47.2,-65.4],[-43.7,-61.8],[-40.3,-58.2],[-36.8,-54.5],[-33.4,-50.9],[-29.9,-47.3],[-26.5,-43.7],[-22.8,-40.3],[-18.9,-37.2],[-15.6,-33.5],[-12.3,-29.6],[-9.1,-25.8],[-5.9,-22],[-2.6,-18.2],[0.6,-14.4],[3.8,-10.5],[6.8,-6.6],[9.9,-2.7],[13,1.3],[16.1,5.2],[19.1,9.2],[22.2,13.1],[25.2,17]];
 /** Across Y Stryd Fawr on the signal crossing. */
 export const Y_STRYD_FAWR_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[291.7,-347.9],[294,-345.3],[296.3,-342.6],[298.6,-340],[300.9,-337.4]];
 /** Along B4391 towards the car waiting to turn right. */

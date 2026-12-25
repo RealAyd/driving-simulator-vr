@@ -239,6 +239,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'middlesbrough-1/telford-pedestrian/approach',
   'morden-london-1/leave-test-centre/green',
   'nelson-1/hargreaves-pedestrian/approach',
+  'newport-isle-of-wight-1/river-mini/approach',
   'norris-green-liverpool-2/broad-lane-left/approach',
   'northallerton-1/high-street-crossing/approach',
   'northallerton-1/link-lights/approach',
