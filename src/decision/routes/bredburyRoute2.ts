@@ -211,7 +211,7 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'brinnington-lights',
       title:'Traffic lights, ahead',
       where:'Brinnington Road at the Northumberland Road lights, ahead',
-      instruction:'At the traffic lights, follow the road ahead, please.',
+      instruction:'At the end of the road, turn left, then go straight ahead at the traffic lights, please.',
       instructAt:p(-44.5,-178.6),
       starts:[],
       lights:p(-153.7,-58.9),
