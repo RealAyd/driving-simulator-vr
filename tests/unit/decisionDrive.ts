@@ -123,6 +123,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     traffic:()=>{const why=new Map((background?.reasons()??[]).map(r=>[r.id,r.why])),by=background?.goingBy();return others().map(c=>({id:c.id,goingBy:!!by?.has(c.id),x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,why:why.get(c.id)??''}))},
     junctions:()=>junctions,
     narrowStop:()=>background?.learnerStop()??null,
+    trafficWay:id=>background?.way(id)??[],
     waveOn:id=>background?.waveOn(id),
     retire:id=>{background?.retire(id);retired.push(id)},
     signals:()=>lights.stops,

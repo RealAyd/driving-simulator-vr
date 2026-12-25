@@ -275,6 +275,8 @@ const CORNER=3.5;
  * else's (metres, middle to middle, for a car), or past it this long before them (seconds); looked at again this often
  * (seconds). */
 const THROUGH_REACH=95,WAY_APART=2.6,WELL_BEFORE=2,THROUGH_EVERY=.2;
+/** How far ahead of a car its way is told (metres). */
+const WAY_SHOWN=45;
 /** Going on to a mini-roundabout or a small one: this much of its way on to it (metres) is kept clear for anyone going
  * round who comes by it within this long (seconds). */
 const ON_IT=7.5,COMES_BY=3;
@@ -667,6 +669,8 @@ export class Traffic implements SimModule{
     }
     return d.goes!=='meets';
   }
+  /** The way one is about to drive, from where it is: round the corner it is turning at, or about to, and on (metres and points as wayAhead has them). */
+  way(id:string):ReadonlyArray<Vec2>{const d=this.drivers.find(x=>x.car.id===id&&x.car.visible);return d?this.wayAhead(d,WAY_SHOWN):[]}
   /** Those whose way never comes near the learner's, or a scenario road user's: going by, as traffic does. */
   goingBy():ReadonlySet<string>{return new Set(this.drivers.filter(d=>d.car.visible&&d.goes==='never').map(d=>d.car.id))}
 

@@ -65,6 +65,8 @@ export interface RunnerScene{
     why?:string;
     /** Going by: its way never comes near the car's, or its road users'. Not given way to, or waited for. */
     goingBy?:boolean}>;
+  /** The way a background road user is about to drive, as it knows it itself: round the corner it is turning at too. */
+  trafficWay?(id:string):ReadonlyArray<Vec2>;
   /** Where the car is to wait for traffic coming through a narrow place ahead (past parked cars, room for one): its
    * front, in metres along its way, and who for; null: on it goes. */
   narrowStop?():{at:number;who:string}|null;
@@ -944,8 +946,19 @@ export class DecisionRunner{
       if(q.speed<CLEARING_SPEED)return false;
       // (All of it, from tail to nose: a bus whose middle had passed, half of it still across the car's way. Grantham 4, "the way was clear".)
       const fx=Math.sin(q.heading),fz=-Math.cos(q.heading),longer=Math.max(0,(q.halfLength??HALF_LENGTH)-HALF_LENGTH);
+      // (Turning, or about to: along its own way. Straight on from its heading, one turning in across the car's nose was missed: Enfield
+      // Innova 2, Queen's Drive.)
+      const turns=this.scene.trafficWay?.(q.id)??[],reach=longer+q.speed*ACROSS_SECONDS;
+      for(let i=1,on=0;i<turns.length;i++){
+        const u=turns[i-1]!,w=turns[i]!,l=Math.hypot(w.x-u.x,w.z-u.z);if(l<.01)continue;
+        if((on+=l)>reach)break;
+        const h=Math.atan2(w.x-u.x,u.z-w.z);
+        if(way.some(p=>Math.hypot(w.x-p.x,w.z-p.z)<ACROSS_NEAR&&Math.abs(Math.sin(h-p.heading))>Math.sin(ACROSS_ANGLE)))return true;
+      }
+      // (All of it that is behind its middle, where its way ahead is known.)
+      const upTo=turns.length>1?0:reach;
       return way.some(p=>{
-        const on=Math.max(-longer,Math.min(longer+q.speed*ACROSS_SECONDS,(p.x-q.x)*fx+(p.z-q.z)*fz));
+        const on=Math.max(-longer,Math.min(upTo,(p.x-q.x)*fx+(p.z-q.z)*fz));
         return Math.hypot(q.x+fx*on-p.x,q.z+fz*on-p.z)<ACROSS_NEAR&&Math.abs(Math.sin(q.heading-p.heading))>Math.sin(ACROSS_ANGLE);
       });
     });
