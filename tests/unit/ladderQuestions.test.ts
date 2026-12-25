@@ -173,6 +173,19 @@ describe('the car\'s way round a stopped bus',()=>{
     expect(st!.safe).toBe('go');expect(assessStage(clear,'coming',st!.accepted[0]!).faults).toEqual([]);
     expect(assessStage(clear,'coming',['mirror-interior','give-way']).faults.map(f=>f.ruleId)).toEqual(['hesitation']);
   },60_000);
+  it('marks each slip on the way round it by how much it matters, and none as dangerous with nobody coming',()=>{
+    const c={id:'bus',stages:passingBus('white car')},levels=(...q:string[])=>assessStage(c,'clear',q).faults.map(f=>f.level).sort();
+    const I='mirror-interior',R='mirror-right',S='signal-right';
+    expect(levels(R,I,S,'go')).toEqual(['feedback']);
+    expect(levels(S,I,R,'go')).toEqual(['minor','minor']);
+    expect(levels(I,S,R,'go')).toEqual(['minor']);
+    expect(levels(I,'signal-left',R,S,'go')).toEqual(['minor']);
+    expect(levels(R,S,'go')).toEqual(['feedback','minor','minor']);
+    expect(levels(I,S,'go')).toEqual(['minor','serious']);
+    expect(levels(I,R,'go')).toEqual(['serious']);
+    expect(levels('go')).toContain('serious');expect(levels('go')).not.toContain('dangerous');
+    expect(levels(I,R,'give-way')).toEqual(['minor']);
+  });
   it('asks for the checks, then the signal, then the decision',()=>{
     const [,clear]=passingBus('white car');
     expect(nextStep(clear,[])!.target).toBe('mirror-interior');

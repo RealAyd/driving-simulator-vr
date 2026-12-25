@@ -23,14 +23,16 @@ export function amberInTime(turn?:'left'|'right'):Stage{
   ]:[];
   const checks=['mirror-interior',...side&&signal?[side,signal]:[]];
   return {id:'amber',safe:'wait',go:'go',wait:'give-way',
-    buttons:['mirror-interior','mirror-left','mirror-right',...turn?['signal-left','signal-right']:[],'speed-up','give-way','go'],
+    buttons:['mirror-interior','mirror-left','mirror-right',...turn?['signal-left','signal-right']:[],'slow-down','speed-up','give-way','go'],
     neutral:['mirror-left','mirror-right'].filter(m=>m!==side),
     rules:[...turning,
-      {kind:'before',id:'mirror-before-stopping',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Braked before the mirror',
-        message:'Check the interior mirror before you brake: you need to know how close the traffic behind is.'}},
+      {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'feedback',heading:'Use of mirrors - change speed',title:'Braked before the mirror',
+        message:'Check the interior mirror first, then brake: you need to know how close the traffic behind is.'}},
+      {kind:'required',id:'no-mirror',anyOf:['mirror-interior'],when:'wait',fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Stopped without the mirror',
+        message:'Check the interior mirror before you stop: you need to know how close the traffic behind is.'}},
       {kind:'unsafe',id:'went-on-at-amber',action:'go',fault:{level:'serious',heading:LIGHTS,title:'Went on at amber with room to stop',
         message:'The lights changed with room to stop gently. Amber means stop at the line. The examiner had to stop the car.'}},
-      {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:LIGHTS,title:'Sped up to beat the lights',
+      {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:LIGHTS,title:'Sped up to beat the lights',
         message:'Amber means stop. Speeding up takes you into the junction as others are about to get their green.'}}],
     accepted:[[...checks,'give-way'],...side&&signal?[[side,'mirror-interior',signal,'give-way']]:[['mirror-interior','mirror-left','give-way']]],
     next:{wait:'done',go:'done'},
@@ -59,13 +61,17 @@ export function amberTooLate():Stage{
 /** The lights have turned green with someone still on the crossing: wait for them. */
 export function greenStillCrossing():Stage{
   return {id:'green',safe:'wait',go:'go',wait:'give-way',
-    buttons:['mirror-interior','look-right','look-left','horn','give-way','go'],
-    neutral:['mirror-interior','look-right','look-left'],
+    buttons:['mirror-interior','look-right','look-left','signal-left','signal-right','horn','give-way','go'],
+    neutral:['look-right','look-left'],
     rules:[
       {kind:'unsafe',id:'went-at-green',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Went at green with someone still crossing',
         message:'The lights had turned green, but the pedestrian was still on the crossing in front of you. Green means go only if the way is clear. The examiner had to stop the car.'}},
+      {kind:'required',id:'no-mirror',anyOf:['mirror-interior'],when:'wait',fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror',
+        message:'Check the interior mirror while you wait: you need to know who is behind you.'}},
+      ...(['left','right'] as const).map((s):StageRule=>({kind:'distractor',id:`signal-${s}`,action:`signal-${s}`,fault:{level:'minor',heading:'Signals - correctly',title:'Signal not needed',
+        message:'You are going straight on: a signal tells the person crossing, and everyone else, that you are turning.'}})),
       {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}],
-    accepted:[['mirror-interior','give-way'],['give-way'],['look-right','look-left','give-way'],['mirror-interior','look-right','look-left','give-way']],
+    accepted:[['mirror-interior','give-way'],['mirror-interior','look-right','look-left','give-way']],
     next:{wait:'done',go:'done'},
     explain:'Interior mirror, then wait: the lights were green, but the pedestrian was still on the crossing in front of you.'};
 }
