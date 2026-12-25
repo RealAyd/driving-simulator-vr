@@ -78,8 +78,6 @@ function lay(location:Location):Laid{
 const LEVEL={narrow:.6,over:.3,piece:2,reach:12} as const;
 export interface LevelStrip{road:Road;at:Vec2;rings:Vec2[][]}
 const strips=new WeakMap<Location,{roads:readonly Road[];all:LevelStrip[]}>();
-/** Once a place's reservations are found (dualCarriageway.ts): its strips are looked for afresh. */
-export const forgetStrips=(location:Location):void=>{strips.delete(location)};
 /** Where people cross a narrow strip between two carriageways: it stood through the zebras (Newton Abbot, the station). */
 export function levelStrips(location:Location):readonly LevelStrip[]{
   const was=strips.get(location);
