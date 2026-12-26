@@ -1,10 +1,9 @@
-Part 6 of 8, ff872499: 49 routes, 166 (146 of the routes, 20 of the doubtful) sheets, all looked at; bedford-2 and hartlepool-1 have no sheets, the app crashes in them.
+Part 6 of 8, ff872499: 51 routes, 172 (151 of the routes, 21 of the doubtful) sheets, all looked at; bedford-2 and hartlepool-1 taken on 52263600, where their crash is mended.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
 | car at its line | 3 | cardiff-llanishen-4 3, 4 | morrisons-roundabout / approach, clear | Told to be at the give way line, it stands on the roundabout beside the island, at a second line drawn across the circle, in the way of the car it gives way to |
 | words do not fit | 3 | knaresborough-2 9 | chain-lane-mini / approach | Give way to the car on the left, already on the mini-roundabout: it is still in its own road, short of its give way line, 18 m off |
-| never asked | 3 | bedford-2 11 on; hartlepool-1 7 on | from the crash onwards | The app crashes in the drive (peopleWith.ts, turnWheels: a person's gear is gone), four tries of four; the questions after it could not be looked at |
 | wrong signal | 2 | derby-alvaston-2 12 | blue-peter-crossing / approach | First exit, signalling left, but standing in the middle one of three lanes; the first exit goes on ahead |
 | indicator dark | 2 | buxton-1 2 | robertson-right / clear | Signal right is on, the lamp is not lit (only the red tail lamp) |
 | indicator dark | 2 | buxton-1 8 | london-pull-up / stopped | Signal left is on, the lamp is not lit |
@@ -76,3 +75,7 @@ Part 6 of 8, ff872499: 49 routes, 166 (146 of the routes, 20 of the doubtful) sh
 | empty street | 1 | berwick-on-tweed-1 1, 4, 5 | northumberland-crossing, cornhill-roundabout | Nobody but the one asked about |
 | empty street | 1 | golspie-1 14 | seaforth-right | Nobody but the one asked about |
 | subject too small | 1 | pwllheli-1 12, 14; berwick-on-tweed-1 1, 12; stornoway-1 1; girvan-1 9, 11; ballater-1 11, 13; golspie-1 7, 11, 12 | approach | The one crossing is a speck far off |
+| indicator dark | 1 | bedford-2 10 | shakespeare-emerge / clear | Signalling right, seen from the left side: no lit lamp to be seen |
+| empty street | 1 | bedford-2 9 | shakespeare-emerge | Nobody but the one asked about |
+| subject too small | 1 | bedford-2 11; hartlepool-1 1, 10 | approach | The one crossing is a speck far off |
+| light not to be read | 1 | bedford-2 1, 11, 12 | approach | Told they are red: dots a few pixels wide |
