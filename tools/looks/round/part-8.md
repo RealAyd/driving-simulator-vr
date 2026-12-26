@@ -1,4 +1,4 @@
-Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 89 sheets, 30 routes looked at so far.
+Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 104 sheets, 35 routes looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -60,3 +60,12 @@ Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 89 sheets, 30 
 | overlap | 1 | crawley-1 5 | bellevue-pull-up / approach | Two people 0.14 m in one another, far off |
 | empty street | 1 | crawley-1 4, 13, 14 | - | Three roundabouts nearly empty |
 | empty street | 1 | newport-gwent-1 1, 2, 16 | - | Works road with nobody about |
+| torn or floating | 1 | blyth-1 8 | rotary-roundabout / clear | A brick chimney close to the camera stands as a wide strip from top to bottom, mostly under the panel |
+| subject too small | 1 | blyth-1 1 | plessey-zebra / approach | The pedestrian on the zebra is dark on dark, before the far pavement: easy to miss |
+| empty street | 1 | dundee-1 1-4, 7, 10 | - | Test centre roads and roundabout with nobody |
+| empty street | 1 | wrexham-1 2, 13 | - | Roundabout and lights with nobody |
+| empty street | 1 | blyth-1 12 | - | Long street of houses, one person |
+| car on the line | 2 | folkestone-1 13, 14 | earls-right / approach, clear | Waiting to turn right astride the line between the two lanes (0.16 m over), as Swindon 2 |
+| walks at the road | 1 | folkestone-1 13 | earls-right / approach | One of the crowd (walker-127) walks at Shorncliffe Road 5.5 m ahead, no crossing |
+| subject covered | 1 | folkestone-1 1 | bouverie-left / approach | Upright only: posts, a sign and a person before the learner's car |
+| empty street | 1 | folkestone-1 5, 6 | - | Roundabout with one car |
