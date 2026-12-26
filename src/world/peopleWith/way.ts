@@ -76,6 +76,7 @@ export const ONE_IN=6;
 /** Kept between them, all they have with them, and anybody else (metres). */
 const CLEAR=.12;
 
+const EIGHTH=8;
 const far=(p:Vec2,a:Vec2,b:Vec2)=>{const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz,t=l?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l)):0;return Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t)};
 const line=(p:Person):[Vec2,Vec2]=>p.kind==='walker'?[p.a,p.b]:[p,p];
 
@@ -99,7 +100,8 @@ export function giveThings(people:Person[],free:(p:Vec2,room:number)=>boolean):v
     if(left<=0)break;
     const kinds=[...THINGS].sort((a,b)=>count[a]/SHARE[a]-count[b]/SHARE[b]);
     const mind=[...new Set([p.a,p.b].flatMap(q=>near.get(`${cell(q.x)},${cell(q.z)}`)??[]))].filter(o=>o!==p);
-    const found=kinds.map(kind=>fits(p,kind,mind,free)).find(q=>q);
+    let found:WithThing|null=null;
+    for(const kind of kinds)if((found=fits(p,kind,mind,free)))break;
     if(!found)continue;
     people[people.indexOf(p)]=found;for(const l of near.values()){const i=l.indexOf(p);if(i>=0)l[i]=found}
     count[found.with]++;left--;
@@ -114,11 +116,15 @@ function fits(p:Walker,kind:Thing,others:readonly Person[],free:(p:Vec2,room:num
     if(L-2*off<10)return null;
     const ox=p.out.x*over,oz=p.out.z*over,q:WithThing={...p,with:kind,a:{x:p.a.x+u.x*off+ox,z:p.a.z+u.z*off+oz},b:{x:p.b.x-u.x*off+ox,z:p.b.z-u.z*off+oz},speed:GOES[kind].speed*(.94+hash(p.id)%13/100)};
     const l=L-2*off,cycle=2*(legTime(l,q.speed)+BEFORE+ROUND[kind]+AFTER);
+    const times:number[]=[];
+    for(let t=0;t<cycle;t+=.3)times.push(t);
+    // (All of it has to be clear, so the order is free: every eighth moment first, as what is in the way is mostly there for a few in
+    // a row; and the other people before the ground, which takes the longest to look at.)
     let ok=true;
-    for(let t=0;t<cycle&&ok;t+=.3)ok=ground(q,poseWith(q,t-q.offset/q.speed)).every(g=>free(g,g.r)&&others.every(o=>{
+    for(let from=0;from<EIGHTH&&ok;from++)for(let k=from;k<times.length&&ok;k+=EIGHTH)ok=ground(q,poseWith(q,times[k]!-q.offset/q.speed)).every(g=>others.every(o=>{
       if(isWith(o))return clearOf(g,o);
       const [a,b]=line(o);return far(g,a,b)>g.r+.28+CLEAR;
-    }));
+    })&&free(g,g.r));
     if(ok)return q;
   }
   return null;

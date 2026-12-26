@@ -50,7 +50,7 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
   id:'cardiff-llanishen-3',
   title:'Cardiff (Llanishen): Tŷ Glas Road and Station Road',
   scene:'cardiff-llanishen-route-3',
-  briefing:'Cardiff (Llanishen), Tŷ Glas Road and Station Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Cardiff (Llanishen), Tŷ Glas Road and Station Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-127.21,z:400.09,headingDeg:356.87},
   // Lambourne Crescent, Parc Tŷ Glas north (the east side), Tŷ Glas Avenue west, Tŷ Glas Road east to the Heol Hir
   // roundabout, Station Road, Fidlas Road south to the mini-roundabout, Tŷ Glas Avenue west, Parc Tŷ Glas south, and

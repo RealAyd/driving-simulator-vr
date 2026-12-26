@@ -5,7 +5,7 @@ import {nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
 import {Spots} from './spots';
 import {all,type Steps} from './steps';
-import {nearRoad,roadsNear,clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {nearRoad,roadsNear,clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,onRoad,surfaceAt} from './roadGeometry';
 import {canopyPlaces} from './fuelStations';
 import {junctionMouths,schoolFrontages} from './junctionControls';
 import {hides,lightViews,polesOf,type LightView} from './lightView';
@@ -186,10 +186,13 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   const buildings=location.buildings;
   // (`margin`: 1.2 m at most.)
   const lit=new Spots(4,lamps),trunks=new Spots(4,trees);
+  // (The posts put up so far, those of the last few signs added when next asked.)
+  const posts=new Spots<Vec2>(4);let posted=0;
+  const byPost=(p:Vec2,d:number)=>{for(;posted<plan.panels.length;posted++)for(const q of plan.panels[posted]!.posts)posts.add(q);return posts.near(p,d)};
   const clearOfFurniture=(p:Vec2,margin:number,lampsAt:Spots=lit,stopsAt:readonly Vec2[]=stops)=>
     !lampsAt.near(p,margin)&&!trunks.near(p,margin+.3)&&
     !stopsAt.some(s=>Math.hypot(s.x-p.x,s.z-p.z)<margin+.5)&&
-    !plan.panels.some(s=>s.posts.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<margin+.3));
+    !byPost(p,margin+.3);
   const onPavement=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='pavement';
   /** No road within `room` of it on any side: at a bend or a corner the kerb is nearer than the road's width says. */
   const offRoad=(p:Vec2,room:number)=>!roadWithin(location,p,room);
@@ -208,11 +211,16 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   const things:Thing[]=[...lamps.map(l=>({x:l.x,z:l.z,half:.09,from:0,to:6})),
     ...trees.flatMap(t=>[{x:t.x,z:t.z,half:.25,from:0,to:t.height*.35},{x:t.x,z:t.z,half:t.radius*.8,from:t.height*.35,to:t.height}]),
     ...(location.signals.length?[...polesOf(location).primaries,...polesOf(location).secondaries].map(p=>({x:p.x,z:p.z,half:.17,from:0,to:3.1})):[])],readings:Reading[]=[];
-  const panelThings=(p:SignPanel):Thing[]=>[{x:p.x,z:p.z,half:p.width/2,from:p.y-p.height/2-height(p),to:p.y+p.height/2-height(p)}];
+  // (The ground under each is looked at once: every sign placed is asked about for each one after it.)
+  const under=new Map<SignPanel,number>(),panelThing=(p:SignPanel):Thing=>{
+    let y=under.get(p);
+    if(y===undefined)under.set(p,y=height(p));
+    return {x:p.x,z:p.z,half:p.width/2,from:p.y-p.height/2-y,to:p.y+p.height/2-y};
+  };
   const crossed=onCrossing(location);
   type Place={c:Vec2;dir:Vec2;eyes:Vec2[];put:()=>void};
   const bestOf=(places:Iterable<Place>,size:number,bottom:number,least=false):boolean=>{
-    const signs=plan.panels.filter(p=>p.posts.length&&p.face.kind!=='chevrons'&&p.face.kind!=='bus-flag').flatMap(panelThings);
+    const signs=plan.panels.filter(p=>p.posts.length&&p.face.kind!=='chevrons'&&p.face.kind!=='bus-flag').map(panelThing);
     let best:{p:Place;hid:number;reading:Reading}|null=null;
     for(const p of places){
       const reading:Reading={x:p.c.x,z:p.c.z,y:bottom+size/2,half:size/2,eyes:p.eyes},own:Thing={...p.c,half:size/2,from:bottom,to:bottom+size};
@@ -264,7 +272,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   // (They stay where they are, whatever is moved about them: a lamp, a bus stop or a light that made way for something else counts
   // where it was.)
   const wasLit=new Spots<Vec2>(4,lamps.map(l=>l.first??l)),wereStops=stops.map(s=>s.first??s);
-  const wereViews=location.signals.length?lightViews(location,planSignalPoles(new TrafficSignals(location).stops,(x,z)=>surfaceAt(location,x,z)?.kind==='carriageway')):[];
+  const wereViews=location.signals.length?lightViews(location,planSignalPoles(new TrafficSignals(location).stops,(x,z)=>onRoad(location,x,z))):[];
   const placed=new Set<string>();
   for(const e of ends){
     yield;
@@ -547,7 +555,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
       // The price board by the road, end on to the traffic.
       // (All of it off the road, with half a metre to spare: nearer the canopy where the road is close.)
       const totem=[2,1.5,1,.5].map(out=>({x:c.x+toRoad.x*(W/2+out)+axis.x*(L/2),z:c.z+toRoad.z*(W/2+out)+axis.z*(L/2)}))
-        .find(p=>[-1.2,0,1.2].every(u=>[-1,0,1].every(v=>surfaceAt(location,p.x+toRoad.x*u+axis.x*v,p.z+toRoad.z*u+axis.z*v)?.kind!=='carriageway')));
+        .find(p=>[-1.2,0,1.2].every(u=>[-1,0,1].every(v=>!onRoad(location,p.x+toRoad.x*u+axis.x*v,p.z+toRoad.z*u+axis.z*v))));
       if(totem){
         plan.panels.push({id:`fuel-${i}-totem`,face:{kind:'name-board',text:style.text,background:style.background,colour:style.colour,weight:style.weight},
           x:totem.x,y:height(totem)+3.2,z:totem.z,normal:axis,width:1.4,height:1.2,twoSided:true,round:false,
@@ -580,6 +588,7 @@ function nameBoardWall(location:Location,walls:readonly import('./townscape').To
     if(len(w)<3)continue;
     const mid={x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2};
     for(const r of location.roads){
+      if(!nearRoad(r,mid.x,mid.z,80))continue;
       const s=sampleRoad(r,mid.x,mid.z);
       if(s.distance>80)continue;
       const p=pointAtAlong(r,s.along),to={x:(p.x-mid.x)/(s.distance||1),z:(p.z-mid.z)/(s.distance||1)};

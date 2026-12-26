@@ -49,7 +49,7 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Belfast: Boucher Road and Stockmans Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVA result.',
   start:{x:246.2,z:268.2,headingDeg:306},
   through:pts([[-22,140],[-115,245],[-202,378],[-300,538],[-212,653],[-124,726],[-81,757],[-30,821],[-30,821],[-81,757],[-124,726],[-212,653],[-115,245],[-22,140],[93,28],[251,15]]),
-  shifts:[{from:p(41.3,928.2),to:p(24.9,909.4),left:0.5}],
+  shifts:[{from:p(-251.5,442.6),to:p(-245.5,434),left:1.2,ease:10},{from:p(41.3,928.2),to:p(24.9,909.4),left:0.5}],
   actors:[
     {id:'boucher-lights-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BOUCHER_LIGHTS_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
