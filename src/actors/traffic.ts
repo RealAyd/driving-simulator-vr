@@ -183,8 +183,6 @@ interface Driver{
   goes?:'never'|'before'|'meets'|undefined;goesAge?:number;
   /** Lights ahead of it that it is to stop at. */
   red?:boolean;
-  /** The lights whose junction it is in: over a line of theirs, and not out of it yet. */
-  inLit?:string|undefined;
   /** The way through the junction ahead to `to`, as worked out for that: the one it then drives. */
   via?:{to:Leg;leg:Leg}|undefined;
   /** At a narrow place (parked cars leaving room for one): whether it goes, or how far on it waits. */
@@ -442,9 +440,6 @@ const NEARLY_CLEAR=.35;
 const COMING_ON=2;
 /** Slower than this (m/s), the car ahead past a crossing is not going to make room there in time. */
 const ON_THE_MOVE=2;
-/** Coming to green lights: from this far off (metres) it looks for room beyond the junction, behind those slower than this (m/s), this far behind the one that
- * stands there (metres), with this much for each on the move before it. */
-const WAY_OUT_FROM=35,CRAWLS=1.5,WAY_OUT_GAP=2,QUEUE_ROOM=6.9,WAY_OUT_ROOM=12;
 /** The room past a crossing beyond a car's own length: what it leaves to the one it stands behind, and a little. */
 const BEHIND_STOOD=3.3;
 /** One turning in waits for one coming out of there this near its end (m), and this long (s). */
@@ -2786,17 +2781,10 @@ export class Traffic implements SimModule{
         if(Math.abs(st.lane.x-pos.x)>80||Math.abs(st.lane.z-pos.z)>80||Math.cos(st.heading-car.pose.heading)<.8)continue;
         const dx=st.lane.x-pos.x,dz=st.lane.z-pos.z,along=dx*fwd.x+dz*fwd.z;
         const front=along-car.halfLength;
-        if(front<-.5&&front>-4&&Math.abs(dx*fwd.z-dz*fwd.x)<=(st.reach??2.5))d.inLit=st.group;
         // (Wider where the car keeps to one side of its carriageway, coming out of a split.)
         if(front<-.5||along>70||Math.abs(dx*fwd.z-dz*fwd.x)>(st.reach??2.5)+Math.abs(d.lat-d.leg.lane))continue;
         if(!this.options.careful&&d.leg.road&&forAnotherRoad(st,this.lights,d.leg.road,d.leg.dir))continue;
-        if(st.state==='green'){
-          d.sawGreen={id:st.id,at:this.time};
-          // (No room to stand clear of the junction beyond it: at the line, until there is.)
-          const by=this.options.ways&&d.inLit!==st.group&&!d.waved&&!d.letOut&&front>car.speed*car.speed/6+.3&&front<WAY_OUT_FROM?this.wayOutTaken(d,st.group!,front):null;
-          if(by&&front-1.5+GAP<gap){gap=front-1.5+GAP;why=`behind ${by}`;leadSpeed=0;following=false}
-          continue;
-        }
+        if(st.state==='green'){d.sawGreen={id:st.id,at:this.time};continue}
         // (Once it has chosen to stop at amber it keeps to that: slowing, it would otherwise soon be "too close to stop"
         // at its lower speed, go on, speed up, choose to stop again, and so creep up to the line until the light was red.)
         // (Once it has chosen to go on at amber, too close to stop, it goes on over the line, at no less than its speed,
@@ -2829,7 +2817,6 @@ export class Traffic implements SimModule{
         if(front+GAP<gap){gap=front+GAP;why=`letting ${o.id}`;leadSpeed=0;following=false}
       }
       d.red=lightStop<Infinity;
-      if(d.inLit){const at=this.litJunction(d.inLit);if(!at||Math.hypot(pos.x-at.x,pos.z-at.z)>at.r+car.halfLength+1)d.inLit=undefined}
       let target=Math.min(d.leg.cruise,passCap);
       // (At a walking pace only where it is close by the learner; one in the next lane, or across the junction, is gone by at
       // its own speed. Creeping past from 20 m to the side, one was still in the junction when the question came: Portsmouth.)
@@ -4093,47 +4080,6 @@ export class Traffic implements SimModule{
     // carriageway's other half joins it there.)
     return (!!this.options.careful||on(lp))&&coming(lp,learner.pose.heading,Math.abs(learner.speed),2.15);
   }
-
-  /** Who stands, or crawls, on this one's way so near past a junction with lights that it would have to stop in the junction, `front` metres
-   * short of its line; null: there is room, or its way beyond is not known yet. (Those on the move ahead of it take up room there too.) */
-  private wayOutTaken(d:Driver,group:string,front:number):string|null{
-    const at=this.litJunction(group),{halfLength,id}=d.car;
-    if(!at||!d.leg.road)return null;
-    const way=this.wayAhead(d,front+2*at.r+2*halfLength+WAY_OUT_ROOM);
-    let out=-1;
-    for(const p of way)if(p.d>front+halfLength&&Math.hypot(p.x-at.x,p.z-at.z)<=at.r)out=p.d;
-    if(out<0||way.at(-1)!.d<out+2)return null;
-    let back=Infinity,by='';const moving:number[]=[];
-    for(const o of this.drivers){
-      if(o===d||!o.car.visible||o.car.parked)continue;
-      const q=o.car.pose.position,fx=Math.sin(o.car.pose.heading),fz=-Math.cos(o.car.pose.heading);
-      let on=-1,least=1.6;
-      for(let i=1;i<way.length;i++){
-        const a=way[i-1]!,b=way[i]!,off=Math.hypot(b.x-q.x,b.z-q.z);
-        // (Its points are 2 m apart: across the way, not to the nearest point.)
-        if(off>3||(b.x-a.x)*fx+(b.z-a.z)*fz<.7*Math.hypot(b.x-a.x,b.z-a.z))continue;
-        const across=Math.abs((q.x-b.x)*fz-(q.z-b.z)*fx);
-        if(across<least){least=across;on=b.d}
-      }
-      if(on<front+halfLength)continue;
-      if(o.car.speed>=CRAWLS){moving.push(on);continue}
-      // (One that waits for this one is not waited for.)
-      if(o.why?.includes(id))continue;
-      if(on-o.car.halfLength<back){back=on-o.car.halfLength;by=o.car.id}
-    }
-    return by&&back<out+2*halfLength+WAY_OUT_GAP+QUEUE_ROOM*moving.filter(m=>m<back).length?by:null;
-  }
-  /** The middle of a junction with lights, and how far off its stop lines are; null where nobody comes from the side (a crossing, roadworks). */
-  private litJunction(group:string):{x:number;z:number;r:number}|null{
-    let at=this.litAt.get(group);
-    if(at===undefined){
-      const own=this.lights.filter(st=>st.group===group),x=own.reduce((n,st)=>n+st.lane.x,0)/own.length,z=own.reduce((n,st)=>n+st.lane.z,0)/own.length;
-      const aside=own.some(st=>Math.abs(Math.sin(st.heading-own[0]!.heading))>.5);
-      this.litAt.set(group,at=aside?{x,z,r:Math.max(...own.map(st=>Math.hypot(st.lane.x-x,st.lane.z-z)))}:null);
-    }
-    return at;
-  }
-  private readonly litAt=new Map<string,{x:number;z:number;r:number}|null>();
 
   /** How far on (metres) to stop short of a road across this one, where the car ahead stands too near past it to stand behind; null: no need. */
   private noRoomPast(d:Driver):number|null{
