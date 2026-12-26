@@ -122,7 +122,8 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
   // And kept left of the splitter island's bollard leaving the Wickham Road roundabout on to High Street (the line
   // passed 1.6 m from it, and the car touched it).
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
-  shifts:[{from:p(-238.4,-281.3),to:p(-267.2,-313.2),left:0.6}],
+  // (Out to the left round the end of the side road's middle line, which it cut by up to 2 m.)
+  shifts:[{from:p(200.9,559.6),to:p(206,567),left:1.3,ease:10},{from:p(-238.4,-281.3),to:p(-267.2,-313.2),left:0.6}],
   actors:[
     {id:'leave-test-centre-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GLEBE_PEDESTRIAN)},
     {id:'high-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HIGH_CAR)},

@@ -49,7 +49,8 @@ export const BARRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Barry: Ffordd y Mileniwm and Broad Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-253.6,z:-116.7,headingDeg:25},
   through:pts([[-168,-181],[-246,100],[-232,389],[-90,626],[-47,621],[46,584],[-9,437],[-90,585],[-241,90],[-11,-101],[115,-210],[221,-249],[458,-251],[459,-251],[221,-249],[81,-343],[-109,-390],[-384,-219],[-458,-59],[-291,-62],[-219,-191],[-261,-107]]),
-  shifts:[{from:p(-172.8,-77.5),to:p(-169.1,-68.3),left:0.6},{from:p(291.3,-252.1),to:p(285.7,-254.3),left:0.5},{from:p(-57.3,-82.4),to:p(-34.6,-93.0),left:0.5}],
+  // (In its lane up to where the road parts into two halves ahead: it went over to the middle line before it.)
+  shifts:[{from:p(-246.6,346.3),to:p(-250,334.9),left:1,ease:8},{from:p(-172.8,-77.5),to:p(-169.1,-68.3),left:0.6},{from:p(291.3,-252.1),to:p(285.7,-254.3),left:0.5},{from:p(-57.3,-82.4),to:p(-34.6,-93.0),left:0.5}],
   actors:[
     {id:'mileniwm-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MILENIWM_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
