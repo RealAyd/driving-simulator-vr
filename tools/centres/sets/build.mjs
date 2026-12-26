@@ -1,7 +1,7 @@
 // Makes a centre's scenario sets by itself: ways round its streets, the scenarios each has room for, a varied eight (or
 // seven), checked against the map and driven; what fails is taken out and another put in, or the set is thrown away.
 //
-//   node tools/centres/sets/build.mjs <centre> [--to 10] [--only 5,7] [--ways 90] [--seed 1] [--out <dir>] [--ban <file>] [--traffic]
+//   node tools/centres/sets/build.mjs <centre> [--to 6] [--only 5,7] [--ways 90] [--seed 1] [--out <dir>] [--ban <file>] [--traffic]
 //
 // --traffic: driven with everyday traffic too (three drives, about 14 minutes for a set that passes): kept with the set (drives), so
 // that check.mjs --drives need not drive it again. Writes <dir>/<centre>-<n>.json (the form of content/sets) and <dir>/<centre>.log.json (what was tried, and why each
@@ -14,11 +14,12 @@ import {atTurn,choose,family,spots,TWO} from './choose.mjs';
 import {writeSet,titleOf,pretty} from './write.mjs';
 import {judgeKit,knownShare,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
 import {num} from './centre.mjs';
+import {MOST} from './number.mjs';
 import {cornerOf,alongShift} from './ways.mjs';
 import {memory,ofCode} from './givenUp.mjs';
 
 const TRAFFIC=process.argv.includes('--traffic'),args=process.argv.slice(2).filter(a=>a!=='--traffic'),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]};
-const TO=+opt('to',10),ONLY=opt('only',null)?.split(',').map(Number),WAYS=+opt('ways',90),SEED=+opt('seed',1),OUT=opt('out','content/sets'),BAN=opt('ban',null),key=args[0];
+const TO=+opt('to',MOST),ONLY=opt('only',null)?.split(',').map(Number),WAYS=+opt('ways',90),SEED=+opt('seed',1),OUT=opt('out','content/sets'),BAN=opt('ban',null),key=args[0];
 const t0=Date.now(),mins=()=>((Date.now()-t0)/60000).toFixed(1),say=(...a)=>console.log(`[${mins()}]`,...a);
 const E=await setEngine(),K=await judgeKit(E);let C=await ready(E,key);
 if(C.ev)K.known=new Set(C.knownRoads.keys());
@@ -102,11 +103,11 @@ const wanted=(ONLY??Array.from({length:TO},(_,i)=>i+1)).filter(n=>!done.has(n));
 
 /** What stops another set: how many of the ways left would have room for one as the rules are, and with each rule in turn left out. */
 function limits(apart){
-  const ways=surveys.filter(v=>v.offers.length),far=v=>v.offers.filter(o=>near(v.W,o)).map(o=>o.key),fits=how=>ways.filter(v=>[8,7].some(count=>choose(v.W,v.offers,{shares:sharesOn(v.W),count,most:TWO,used,banned,exclude:new Set([...apart.get(v.no)??[],...far(v)]),width:180,...how(v)}))).length;
-  return {ways:ways.length,out:surveys.length-ways.length,as_is:fits(()=>({})),one_known:fits(()=>({atKnown:1})),none_known:fits(()=>({atKnown:0})),any_distance:fits(v=>({exclude:apart.get(v.no)??new Set()})),repeats:fits(()=>({used:new Set(),shares:()=>[]})),two_shared:fits(()=>({shared:2})),faulty:fits(()=>({banned:new Set()}))};
+  const ways=surveys.filter(v=>v.offers.length),far=v=>v.offers.filter(o=>near(v.W,o)).map(o=>o.key),fits=how=>ways.filter(v=>[8,7].some(count=>choose(v.W,v.offers,{shares:sharesOn(v.W),count,most:TWO,used,banned,exclude:new Set([...apart.get(v.no)??[],...far(v)]),width:180,atKnown:1,...how(v)}))).length;
+  return {ways:ways.length,out:surveys.length-ways.length,as_is:fits(()=>({})),none_known:fits(()=>({atKnown:0})),any_distance:fits(v=>({exclude:apart.get(v.no)??new Set()})),repeats:fits(()=>({used:new Set(),shares:()=>[]})),two_shared:fits(()=>({shared:2})),faulty:fits(()=>({banned:new Set()}))};
 }
 for(const n of wanted){
-  const id=`${key}-${n}`,start=Date.now(),tries=[],apart=new Map();let good=null,sinceNew=0;apartBy=STRAIGHT;
+  const id=`${key}-${n}`,start=Date.now(),tries=[],apart=new Map();let good=null,sinceNew=0,atKnown=2;apartBy=STRAIGHT;
   for(let t=0;t<60&&!good;t++){
     const left=wanted.length-wanted.indexOf(n),knownLeft=new Set([...every.values()].filter(o=>o.known&&!used.has(o.key)&&!banned.has(o.key)).map(o=>o.key)).size;
     // (Lights, crossings and roundabouts are few in most places: shared out, so the last sets have some too.)
@@ -118,8 +119,8 @@ for(const n of wanted){
       for(const v of surveys){
         // (Worked out again only where something about it has changed.)
         // (By where each is on this way: its key stands for a longer stretch of the road, free elsewhere on another way.)
-        const out=new Set([...apart.get(v.no)??[],...v.offers.filter(o=>near(v.W,o)).map(o=>o.key)]),stamp=`${n}|${apartBy}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
-        v.best??={};const slot=size+(many?'+':'');if(v.best[slot]?.stamp!==stamp)v.best[slot]={stamp,b:choose(v.W,v.offers,{shares:sharesOn(v.W),count:size,most:many,used,banned,had,knownEach:knownLeft/left,exclude:out,sets:loopsDone.length,...(apartBy===CLOSER?{width:600}:{rare,seen,width:180})})};
+        const out=new Set([...apart.get(v.no)??[],...v.offers.filter(o=>near(v.W,o)).map(o=>o.key)]),stamp=`${n}|${apartBy}|${atKnown}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
+        v.best??={};const slot=size+(many?'+':'');if(v.best[slot]?.stamp!==stamp)v.best[slot]={stamp,b:choose(v.W,v.offers,{atKnown,shares:sharesOn(v.W),count:size,most:many,used,banned,had,knownEach:knownLeft/left,exclude:out,sets:loopsDone.length,...(apartBy===CLOSER?{width:600}:{rare,seen,width:180})})};
         const b=v.best[slot].b;if(!b)continue;
         // (Its own streets, where there are others; and no longer than it need be.)
         // (A way much like another set's loses to one that is not, however good its scenarios.)
@@ -131,6 +132,8 @@ for(const n of wanted){
     if(!best||best.size<8&&sinceNew<2&&batches.length){
       if(batches.length){look();forget();sinceNew++;continue}
       const back=G.second();if(back){say(`${id}: nothing else left: ${back} that failed once with traffic tried again`);continue}
+      // (Two at known junctions are the bar. One is enough before the set is left out: the owner, 26 December 2026.)
+      if(apartBy===CLOSER&&atKnown===2){say(`${id}: nothing left with two at known junctions: one`);atKnown=1;apartBy=STRAIGHT;continue}
       if(apartBy===CLOSER){tries.push({why:'nothing left that fits'});break}
       say(`${id}: nothing left ${STRAIGHT} m from the other sets' of its kind: ${CLOSER} m`);apartBy=CLOSER;continue;
     }
