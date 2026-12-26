@@ -296,7 +296,9 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-609.4,452.8),
       starts:[{actor:'deedes-car',at:p(-609.4,452.8),delay:0}],
       endAt:p(-627.8,436.6),
-      quiet:[{x:-666,z:462,radius:18},{x:-642,z:449,radius:14}],
+      // (And where Alexander Street's two lanes become one, on until the car is past it: an everyday car beside it cut in across its nose.)
+      quietUntil:p(-430,345.9),
+      quiet:[{x:-666,z:462,radius:18},{x:-642,z:449,radius:14},{x:-442,z:348,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-645.7,469.6)},frame:{yaw:0,pitch:22},state:'On Kennedy Drive, Deedes Street ahead.'},
         line:{pause:{kind:'stop',at:p(-663.6,470.3)},when:{actor:'deedes-car',at:p(-641.9,449.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},

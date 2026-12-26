@@ -43,7 +43,7 @@ export const LLANTRISANT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Llantrisant: School Road and Windsor Drive',
   scene:'llantrisant-route-1',
   briefing:'Llantrisant: School Road and Windsor Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:380,z:-192,headingDeg:250},
+  start:{x:379.6,z:-193.3,headingDeg:252},
   through:pts([[253,-148],[-58,61],[-344,296],[-390,167],[-300,212],[-235,215],[-280,280],[-58,61],[90,-120],[253,-148],[400,-200]]),
   shifts:[{from:p(-273.5,137.0),to:p(-291.2,130.4),left:-0.4},{from:p(-352.2,107.0),to:p(-370.8,90.3),left:.5}],
   actors:[

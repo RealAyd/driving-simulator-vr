@@ -32,7 +32,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line; leaving the test centre keeps a third: the red light, then someone still
  * crossing on green, are two hazards at one place. */
 const BEFORE:Record<string,BeforeMerge>={
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-775.9,159.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-780.5,157.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Tudor Drive lights. They are red.'}},
   // (At the line: the houses on the corner hide Ridge Road until there.)
   'forest-road-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-251.6,506.1)},when:{actor:'ridge-car',at:p(-253.3,525.8)},frame:{yaw:-60,pitch:28},
@@ -89,7 +89,7 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-719.2,198.1),
       quiet:[{x:-748,z:182,radius:32},{x:-734,z:191,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-775.9,159.8)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Tudor Drive lights.'},
+        approach:{pause:{kind:'moving',at:p(-780.5,157.9)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Tudor Drive lights.'},
         line:{pause:{kind:'stop',at:p(-768.2,163.9)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         green:{pause:{kind:'stop',at:p(-768.2,163.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-732.4,188.5)},frame:{yaw:0,pitch:36,shift:4},
           state:'At the stop line. The lights have turned green.'},

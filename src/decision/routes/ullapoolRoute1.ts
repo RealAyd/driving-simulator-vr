@@ -47,7 +47,7 @@ export const ULLAPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Ullapool: Riverside Terrace and Shore Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:129.8,z:194.3,headingDeg:340},
   through:pts([[81.5,59.4],[99.7,-100.2],[69.5,-322.1],[179.4,-292.4],[324.3,242.6],[227.7,419.1],[64.6,450.2],[-31.8,448.2],[-321.4,243.8],[-200,59.9],[-29.3,210.5],[50,255]]),
-  shifts:[{from:p(55.5,432.2),to:p(48.2,428.3),left:-0.4},{from:p(190.3,-271.1),to:p(200.7,-248.3),left:0.5}],
+  shifts:[{from:p(78,481.5),to:p(73.8,476.5),left:-0.5,ease:6},{from:p(55.5,432.2),to:p(48.2,428.3),left:-0.4},{from:p(190.3,-271.1),to:p(200.7,-248.3),left:0.5}],
   actors:[
     {id:'moss-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(MOSS_MINI_CAR)},
     {id:'north-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(NORTH_RIGHT_CAR)},
@@ -472,7 +472,8 @@ export const ULLAPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-184.3,60.8),
       starts:[{actor:'castle-right-car',at:p(-184.3,60.8),delay:0}],
       endAt:p(-61.3,122.2),
-      quiet:[{x:-89,z:74,radius:18},{x:-71,z:105,radius:14}],
+      // The junction, and the last of Castle Terrace: too narrow to meet anyone on (pushed back along it, they stood in the junction at the question).
+      quiet:[{x:-89,z:74,radius:18},{x:-71,z:105,radius:14},{x:-125,z:71,radius:24},{x:-168,z:65,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-107.2,72.2)},frame:{yaw:0,pitch:22},state:'On Castle Terrace, Quay Street ahead.'},
         line:{pause:{kind:'stop',at:p(-89.3,73.7)},when:{actor:'castle-right-car',at:p(-71.1,105.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
