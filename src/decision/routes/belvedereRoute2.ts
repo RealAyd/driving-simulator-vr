@@ -326,6 +326,7 @@ export const BELVEDERE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes along Parsonage Manorway, so it is there whatever held the car up on the way.)
       starts:[{actor:'brook-car',at:p(765.8,419.1),delay:0}],
       endAt:p(793,380.5),
+      laneClear:true,
       quiet:[{x:807,z:405,radius:16},{x:828,z:428,radius:24},{x:860,z:470,radius:26},{x:785,z:367,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(783,414.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Parsonage Manorway.'},

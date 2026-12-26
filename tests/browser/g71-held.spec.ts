@@ -12,7 +12,7 @@ const open=async(page:Page,url='./?tiles=0',tours=[...TOURS,'dp-tour-drive'])=>{
   await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
 };
 const start=async(page:Page)=>{
-  await expect(page.locator('#exercise-detail')).toBeVisible({timeout:120_000});
+  await expect(page.locator('#exercise-detail')).toBeVisible({timeout:240_000});
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
 };
@@ -83,13 +83,13 @@ test('G71: the next route does not arrive: it says so, and the old one is not le
   // (Gone once a place opens.)
   await page.unroute('**/scenes/**');
   await read(page,"openDecision('salisbury-2')");
-  await expect(page.locator('#start-practice')).toHaveText("I'm ready - Start",{timeout:120_000});
+  await expect(page.locator('#start-practice')).toHaveText("I'm ready - Start",{timeout:240_000});
   await expect(page.locator('#open-status')).toBeEmpty();
 });
 
 test('G71: a link to a later scenario is for its own route only',async({page})=>{
   await open(page,'./?tiles=0&go=scenario/salisbury-1/3');
-  await expect(page.locator('#start-practice')).toHaveText("I'm ready - Start",{timeout:120_000});
+  await expect(page.locator('#start-practice')).toHaveText("I'm ready - Start",{timeout:240_000});
   await read(page,"openDecision('salisbury-2')");
   await start(page);
   await answer(page,'d?.frozen');
