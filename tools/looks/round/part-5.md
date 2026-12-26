@@ -1,4 +1,4 @@
-Part 5 of 8, ff872499: going on, 130 sheets looked at.
+Part 5 of 8, ff872499: 52 routes, 173 sheets, all looked at (chelmsford-1 at 52263600, taken again after its mend; birmingham-garretts-green-3 at both). "Lit in the upright picture": the same question, taken a moment apart.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -20,7 +20,7 @@ Part 5 of 8, ff872499: going on, 130 sheets looked at.
 | empty street | 2 | kelso-1 1, 2, 6 | yetholm-right, river-pull-up | Nobody about, bare fields to one side |
 | empty street | 1 | barry-1 2, 9 | mileniwm-crossing, ceiniog-roundabout | Nobody about |
 | light not to be read | 1 | gillingham-3 1 | bowaters-out / approach | The red lights are turned half away and tiny among six heads |
-| never asked | 3 | birmingham-garretts-green-3 1, 2 | lea-village-roundabout | Neither question ever comes, in either of two traffic patterns: the car stands before traffic-9, which waits for the learner |
+| never asked | 3 | birmingham-garretts-green-3 1, 2 | lea-village-roundabout | Neither question ever comes, in either of two traffic patterns: the car stands before traffic-9, which waits for the learner. The same at 52263600 |
 | indicator dark | 2 | gillingham-3 11 | hvd-move-off / clear | Signal right, only the red tail light shows |
 | indicator dark | 2 | birmingham-garretts-green-3 10 | mackadown-pull-up / stopped | "Cancel the signal", and the left lamp is dark: only the red tail light (lit in the upright picture) |
 | indicator dark | 2 | birmingham-south-yardley-1 5 | clay-pull-up / stopped | The same |
@@ -92,3 +92,26 @@ Part 5 of 8, ff872499: going on, 130 sheets looked at.
 | empty street | 1 | borehamwood-london-1 9, 11, 12 | furzehill-roundabout, stirling-corner | Nobody about |
 | empty street | 1 | aberdeen-south-cove-1 1, 2, 11 | wellington-roundabout, charleston-drive-turn | Nobody about |
 | empty street | 1 | hinckley-1 1, 7, 8 | brookside-lights, pyeharps-emerge | Nobody about among houses |
+| subject covered | 1 | newtown-1 2 | park-emerge / clear | Seen from the car's left side: its right signal cannot be seen |
+| odd walker | 1 | newtown-1 8 | canal-move-off / check | Two 0.24 m in one another on the left pavement |
+| odd walker | 1 | brecon-1 8 | heol-gouesnou-mini / clear | One stands at the kerb facing the road, no crossing |
+| subject too small | 1 | monmouth-1 8 | dixton-roundabout / clear | Seen from far off: the car is a speck, grass all round it |
+| empty street | 1 | newtown-1 5, 12 | canal-zebra, cambrian-lights | Nobody but the one who crossed |
+| empty street | 1 | brecon-1 7, 10 | heol-gouesnou mini, zebra | Nobody but the one who crossed |
+| words do not fit | 2 | thurso-1 2 | pennyland-left / clear | "Then go", and a bus from the left is only just clear of the end of the road, 1.2 m over the middle, into the lane the learner is to turn into, a car close behind it |
+| words do not fit | 1 | banff-1 10, 11 | duncan-right | A STOP sign, line and word: question 10 says "Give way" and never stop |
+| subject covered | 1 | montrose-1 2 | ferry-right / clear | Seen from the car's left side: its right signal cannot be seen |
+| subject covered | 1 | thurso-1 3 | castlegreen-right / approach | A lamp post stands across the bonnet of the grey car asked about |
+| empty street | 1 | thurso-1 8, montrose-1 14 | move-off, george-pedestrian | Nobody on foot |
+| odd walker | 1 | campbeltown-1 3, 13 | kilkerran-move-off, millknowe-pedestrian | Two 0.13 m and 0.25 m in one another |
+| subject covered | 1 | campbeltown-1 11, 12 | millknowe-left | A sign's post stands across the learner's car, before its rear wheel |
+| subject too small | 1 | blackburn-with-darwen-1 1 | commercial-pedestrian / approach | The one stepping out is pale on a pale road, far off: hardly to be seen without the ring |
+| empty street | 1 | campbeltown-1 14 | millknowe-pedestrian / held | Nobody but the one who crossed |
+| indicator dark | 2 | exeter-1 13 | homburg-roundabout / clear | Signal left, only red (lit in the upright picture) |
+| indicator dark | 2 | burton-on-trent-1 13 | wellington-roundabout / clear | Signal left, no lamp lit on the car's left side (lit in the upright picture) |
+| indicator dark | 2 | cardiff-llanishen-3 4 | avenue-emerge / clear | Signal left, no lamp lit on the car's left side |
+| indicator dark | 2 | leeds-colton-mill-1 15 | stile-hill-right / clear | Signal right, only red (lit in the upright picture) |
+| indicator dark | 2 | birmingham-garretts-green-3 12 | mackadown-move-off / clear | At 52263600: signal right, only red, on its side and upright |
+| indicator dark | 2 | chelmsford-1 11 | hamlet-move-off / clear | At 52263600: signal right, seen from the front: dark (lit in the upright picture) |
+| subject covered | 1 | colchester-1 12, sheffield-middlewood-road-1 3 | port-lane-emerge, leave-test-centre / clear | Seen from the car's left side: its right signal cannot be seen |
+| empty street | 1 | chelmsford-1 4, 5 | britvic-roundabout | At 52263600: nobody about |
