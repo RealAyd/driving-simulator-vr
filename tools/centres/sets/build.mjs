@@ -15,6 +15,7 @@ import {writeSet,titleOf,pretty} from './write.mjs';
 import {judgeKit,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
 import {num} from './centre.mjs';
 import {cornerOf,alongShift} from './ways.mjs';
+import {memory,ofCode} from './givenUp.mjs';
 
 const TRAFFIC=process.argv.includes('--traffic'),args=process.argv.slice(2).filter(a=>a!=='--traffic'),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]};
 const TO=+opt('to',10),ONLY=opt('only',null)?.split(',').map(Number),WAYS=+opt('ways',90),SEED=+opt('seed',1),OUT=opt('out','content/sets'),BAN=opt('ban',null),key=args[0];
@@ -64,6 +65,12 @@ const standsOf=set=>set.challenges.forEach(c=>{const f=familyOf(c),q=Object.valu
 const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')):[]),failed=new Map(),loopsDone=C.sets.map(roadsOf),log={centre:key,sets:[],ways:0};
 const done=new Set(C.sets.map(r=>num(r.id)));
 for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(x));k.families.forEach(f=>count(f));see(k.spots);standsOf(JSON.parse(fs.readFileSync(`${OUT}/${f}`,'utf8')));taken.add(k.title);loopsDone.push(new Set(k.roads))}
+// What failed before a restart is not tried anew: by the same map and the same code only, so what is mended has its scenarios back.
+const G=memory(OUT==='content/sets'?null:`${OUT}/given-up.json`,ofCode(C.scene),{failed,banned});
+for(const c of G.corners)corners_.add(c);C.rough.push(...G.rough);
+const roundOf=v=>v.round.legs.map(l=>`${l.road.id}|${l.dir}`).join(' '),off=v=>G.ways.has(roundOf(v))||v.W.moves.some(m=>G.corners.has(cornerOf(m)))||G.rough.some(p=>{const n=v.W.near(p);return n.d<2.5&&Math.cos((v.W.head(n.s)-p.heading)*Math.PI/180)>.7});
+const forget=()=>{let n=0;for(const v of surveys)if(v.offers.length&&off(v)){v.offers=[];n++}return n};
+if(G.size)say(`given up before the restart: ${G.size} scenarios and places, ${forget()} ways out`);
 const wanted=(ONLY??Array.from({length:TO},(_,i)=>i+1)).filter(n=>!done.has(n));
 
 /** What stops another set: how many of the ways left would have room for one as the rules are, and with each rule in turn left out. */
@@ -95,21 +102,23 @@ for(const n of wanted){
       if(best)break;
     }
     if(!best||best.size<8&&sinceNew<2&&batches.length){
-      if(batches.length){look();sinceNew++;continue}
+      if(batches.length){look();forget();sinceNew++;continue}
+      const back=G.second();if(back){say(`${id}: nothing else left: ${back} that failed once with traffic tried again`);continue}
       if(apartBy===CLOSER){tries.push({why:'nothing left that fits'});break}
       say(`${id}: nothing left ${STRAIGHT} m from the other sets' of its kind: ${CLOSER} m`);apartBy=CLOSER;continue;
     }
+    if(best.size<8){const back=G.second();if(back){say(`${id}: ${best.size} only: ${back} that failed once with traffic tried again`);continue}}
     const {v}=best;
     v.tried=(v.tried??0)+1;
-    const W=v.W,chosen=best.b.l,out=(keys,faults)=>{const set=apart.get(v.no)??new Set();keys.forEach(k=>{set.add(k);const c=(failed.get(k)??0)+1;failed.set(k,c);if(c>=2)banned.add(k)});apart.set(v.no,set);tries.push({way:v.no,size:best.size,faults})};
+    const W=v.W,chosen=best.b.l,out=(keys,faults)=>{const set=apart.get(v.no)??new Set();keys.forEach(k=>{set.add(k);G.fail(k,how)});apart.set(v.no,set);tries.push({way:v.no,size:best.size,faults})};
     const title=titleOf(C,W,taken),set=writeSet(C,W,chosen,{id,title}),named=chosen.flatMap(o=>o.also?[o,o]:[o]),keyOf=c=>{const i=set.challenges.findIndex(q=>q.id===c);return i<0?null:named[i].key};
-    let faults=[];
+    let faults=[],how=null;
     try{
       const route=K.route(set),m=await onTheMap(K,route);faults=m.faults;
       if(!faults.length)faults=lines(K,route,m);
       if(!faults.length)faults=await driven(K,route,'plain');
       if(!faults.length)faults=await driven(K,route,'alone');
-      if(TRAFFIC)for(const how of DRIVES)if(!faults.length)faults=await driven(K,route,how);
+      if(TRAFFIC)for(const q of DRIVES)if(!faults.length)faults=await driven(K,route,how=q);
     }catch(e){faults=[{challenge:null,check:'made',text:String(e.message).slice(0,200)}]}
     if(!faults.length){good={set,chosen,W,v,size:best.size,title};break}
     fs.mkdirSync(`${OUT}/failed`,{recursive:true});fs.writeFileSync(`${OUT}/failed/${id}-try${t+1}.json`,pretty(set));
@@ -134,14 +143,14 @@ for(const n of wanted){
     if(corners.size||spots.length){
       const has=q=>q.W.moves.some(m=>corners.has(cornerOf(m)))||spots.some(p=>{const n=q.W.near(p);return n.d<2.5&&Math.cos((q.W.head(n.s)-p.heading)*Math.PI/180)>.7});
       let gone=0;for(const q of surveys)if(q.offers.length&&has(q)){q.offers=[];gone++}
-      C.rough.push(...spots);say(`  not driven again: ${[...corners,...spots.map(p=>`(${Math.round(p.x)}, ${Math.round(p.z)})`)].join(', ')}: ${gone} ways out`);
+      C.rough.push(...spots);corners.forEach(c=>G.corners.add(c));G.rough.push(...spots);G.keep();say(`  not driven again: ${[...corners,...spots.map(p=>`(${Math.round(p.x)}, ${Math.round(p.z)})`)].join(', ')}: ${gone} ways out`);
       tries.push({way:v.no,size:best.size,faults});continue;
     }
     // (A parked van in someone's way, or the car out round it into another parked car: the van's doing.)
     const van=set.challenges.find(c=>/-meeting(-\d+)?$/.test(c.id))?.id,by=f=>van&&(/route-parked/.test(f.text)||f.check==='parked')?van:f.challenge;
     const keys=[...new Set(faults.map(f=>by(f)&&keyOf(by(f))).filter(Boolean))];
-    if(!keys.length||faults.some(f=>/does not finish|^stands \d/.test(f.text)))v.offers=[];
-    out(keys,faults);
+    if(!keys.length||faults.some(f=>/does not finish|^stands \d/.test(f.text))){v.offers=[];G.ways.add(roundOf(v))}
+    out(keys,faults);G.keep();
   }
   const secs=Math.round((Date.now()-start)/1000);
   if(!good){const why=limits(apart);say(`${id}: NOT MADE after ${tries.length} tries, ${secs} s; ways with room ${JSON.stringify(why)}`);log.sets.push({id,made:false,why,tries,secs});continue}

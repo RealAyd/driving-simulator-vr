@@ -95,6 +95,7 @@ Then stop.
 
 ## For the session that starts them
 
-- `node tools/centres/sets/run.mjs --lists 20` prints the lists and how long each takes. They come from `room.json` and do not change as centres are done; any number of lists will do (`--lists 40`, `--list 3/40`). Each starts with the centres learners ask for most, and a finished centre is a commit of its own on its branch: take them as they come. No centre is in two lists, and no two lists write the same file.
+- `node tools/centres/sets/run.mjs --lists 20` prints the lists and how long each takes. They come from `room.json` and do not change as centres are done. Those learners have written for come first in a list; those whose map gets more traffic lights in the next release are left out until you add `--lights`, once these are in; any number of lists will do (`--lists 40`, `--list 3/40`). Each starts with the centres learners ask for most, and a finished centre is a commit of its own on its branch: take them as they come. No centre is in two lists, and no two lists write the same file.
 - All start from the same commit.
 - After merging the branches, once: `node tools/centres/sets/gather.mjs`, then the unit tests, then commit what it wrote.
+- To move a run to a later commit: between two centres, never in one (stop it when a centre has just been committed). Merge the commit on your branch, write its full id to `<out>/commit`, check out the same commit in `<out>/w1`, `w2` and `w3` (`git -C <out>/w1 checkout -q --detach <id>`), and start the same command. Stopped in the middle of a centre, a run goes on with the sets it has and does not try again what failed, on the same commit; on another it tries that anew.
