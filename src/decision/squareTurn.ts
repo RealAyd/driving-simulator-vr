@@ -29,7 +29,7 @@ const cross=(a:Vec2,b:Vec2)=>a.x*b.z-a.z*b.x,dot=(a:Vec2,b:Vec2)=>a.x*b.x+a.z*b.
 function oncoming(o:Opening,users:readonly RouteActor[]):number{
   let least=Infinity;const right={x:-o.dir.z,z:o.dir.x};
   for(const u of users){
-    if(u.kind==='pedestrian')continue;
+    if(u.kind==='pedestrian'||u.kind==='bus')continue;
     const way=new Way(u.path),half=u.kind==='cyclist'?.35:.9;
     for(let s=0;s<=way.length;s+=.7){
       const p=way.at(s),d={x:p.x-o.at.x,z:p.z-o.at.z},on=dot(d,o.dir);

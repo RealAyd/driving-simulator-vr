@@ -2,6 +2,7 @@ import type {DecisionRoute} from '../route';
 import {centreKey,fromWritten,toTenths,type WrittenSet} from '../sets/build';
 import type {SetStatus} from '../sets/index';
 import {withOwnerRules} from '../ownerRules';
+import {withStillCrossing} from '../stillCrossing';
 import {BRENTWOOD_ROUTE_1} from './brentwoodRoute1';
 import {BRENTWOOD_ROUTE_2} from './brentwoodRoute2';
 import {BRENTWOOD_ROUTE_3} from './brentwoodRoute3';
@@ -648,7 +649,9 @@ export const setStatus=(id:string):SetStatus|undefined=>WRITTEN.find(s=>s.id===i
  * Every route built, the held ones too, as the app has them (positions to 0.1 m). For the tests and the tools: the app
  * reads its routes from public/routes (src/decision/sets), built from these.
  */
-export const ALL_ROUTES:readonly DecisionRoute[]=[...RULED_ROUTES.map(toTenths),...WRITTEN.map(s=>fromWritten(s,id=>RULED.get(id)))];
+export const ALL_ROUTES:readonly DecisionRoute[]=atRed().map(withStillCrossing);
+/** The same with every crossing at red (tools/centres/still_crossing.mjs). */
+export function atRed():DecisionRoute[]{return [...RULED_ROUTES.map(toTenths),...WRITTEN.map(s=>fromWritten(s,id=>RULED.get(id)))]}
 /** Every route before the owner's rules (tools/centres/pull_up_junctions.mjs). */
 export const asAuthored=():DecisionRoute[]=>[...AUTHORED_ROUTES,...WRITTEN.map(s=>fromWritten(s,id=>RULED.get(id),r=>r))];
 /** The decision mock test routes a learner can open. */

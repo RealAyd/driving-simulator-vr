@@ -14,6 +14,8 @@ export interface DecisionReport{
     /** Where in the route (0-based), for practising it again. */
     index:number;
     worst:FaultLevel|null;
+    /** Too many minor faults in it, and none worse. */
+    tooMany:boolean;
     /** Each decision: what was chosen, what was marked, and what the right decision was there. */
     decisions:Array<{stageId:string;state:string;sequence:string[];faults:RecordedFault[];explain:string;intervened:boolean}>;
   }>;
@@ -26,6 +28,7 @@ export function decisionReport(r:DecisionRunResult):DecisionReport{
     challenges:r.driven.map(c=>({
       id:c.id,title:c.title,where:c.where,instruction:c.instruction,index:r.route.challenges.indexOf(c),
       worst:r.challenges.find(x=>x.id===c.id)?.worst??null,
+      tooMany:r.challenges.some(x=>x.id===c.id&&!x.passed&&x.worst==='minor'),
       decisions:r.records.filter(x=>x.challengeId===c.id).map(x=>({
         stageId:x.stageId,state:x.stageId===COMMIT_STAGE?'Before the junction: your lane and signal.':c.place[x.stageId]?.state??'',
         sequence:x.sequence,faults:x.verdict.faults,
