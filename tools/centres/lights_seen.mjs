@@ -37,7 +37,7 @@ for(const written of ALL_ROUTES.filter(r=>(ids.includes('all')||ids.includes(r.i
     if(pl.when){const a=actors.get(pl.when.actor);if(a){a.setTiming(0);a.reset();a.startFrom(runner.mark(pl))}}
     // (At the stop the question comes once they have changed: runner.ts redNow.)
     const colour=pl.lights==='red'&&pl.pause.kind==='moving'?'red':'green';
-    signals.hold(c.lights,colour==='red'?'red':c.lightsAll?'all-green':'green');
+    signals.hold(c.lights,colour==='red'?'red':c.lightsAll?'all-green':'green',[],true);
     const pose={position:{x:car.x,y:0,z:car.z},heading:car.heading},local=p=>F.fromCar(pose,{at:{x:p.x,z:p.z},meets:{x:p.x,z:p.z},way:[]},[]).subject.at;
     const fx=Math.sin(car.heading),fz=-Math.cos(car.heading),at=near(stops.map(q=>({x:q.lane.x,z:q.lane.z,q})),c.lights,15)?.q??null;
     // (The one there for the way the car comes: the nearest may be the other way's, the two green together.)
