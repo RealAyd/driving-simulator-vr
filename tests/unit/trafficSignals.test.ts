@@ -76,6 +76,8 @@ describe('traffic lights (Goodmayes, from the map)',()=>{
     const own=of(mine)[0]!,other=of(theirs)[0]!;
     // (The held set first, whatever is asked for others: here a stop of the held set, on another arm, as well.)
     signals.hold(own.lane,'red',[other.lane,of(mine).at(-1)!.lane]);
+    // (Amber and all red before it, as at any lights: a few seconds.)
+    for(let t=0;t<8;t+=.5)signals.fixedUpdate(.5);
     for(let t=0;t<120;t+=.5){
       signals.fixedUpdate(.5);
       expect(of(mine).map(s=>s.state).every(s=>s==='red')).toBe(true);
@@ -86,14 +88,46 @@ describe('traffic lights (Goodmayes, from the map)',()=>{
     expect(seen.has('red')).toBe(true);
   });
 
+  it('held or let go at any moment, every light goes on through amber (3 s) and red and amber (2 s), and ways that cross are never open together',()=>{
+    const signals=new TrafficSignals(goodmayes),order=['red','red-amber','green','amber'],last=new Map<string,{state:Aspect;since:number}>();
+    const lane=signals.stops.map(s=>s.lane),DT=1/60;let changes=0,seed=7;
+    const random=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+    for(let t=0,next=0;t<900;t+=DT){
+      // (Taken in hand, changed over and let go again at odd moments, as a drive does.)
+      if(t>=next){next=t+1+random()*14;const at=lane[Math.floor(random()*lane.length)]!,k=random();signals.hold(k<.25?null:at,k<.6?'green':'red')}
+      signals.fixedUpdate(DT);
+      for(const s of signals.stops){
+        const was=last.get(s.id);
+        if(!was){last.set(s.id,{state:s.state,since:-1});continue}
+        if(was.state===s.state)continue;
+        expect(order.indexOf(s.state),`${s.id} at ${t.toFixed(1)} s: ${was.state} to ${s.state}`).toBe((order.indexOf(was.state)+1)%4);
+        if(was.since>=0&&(was.state==='amber'||was.state==='red-amber'))expect(t-was.since,`${s.id}: ${was.state}`).toBeCloseTo(was.state==='amber'?3:2,1);
+        last.set(s.id,{state:s.state,since:t});changes++;
+      }
+      for(const a of signals.stops)for(const b of signals.stops)if(a.group===b.group&&a.state==='green'&&b.state!=='red')expect(Math.abs(Math.sin(a.heading-b.heading)),`${a.id} and ${b.id} at ${t.toFixed(1)} s`).toBeLessThan(.6);
+    }
+    expect(changes).toBeGreaterThan(200);
+  });
+
+  it('held red from green, it is amber that very step and red 3 s later; asked for at once, it is red at once',()=>{
+    const signals=new TrafficSignals(goodmayes),own=signals.stops[0]!;
+    signals.hold(own.lane,'green',[],true);expect(own.state).toBe('green');
+    signals.hold(own.lane,'red');expect(own.state).toBe('amber');
+    for(let i=0;i<179;i++)signals.fixedUpdate(1/60);
+    expect(own.state).toBe('amber');
+    signals.fixedUpdate(1/60);signals.fixedUpdate(1/60);expect(own.state).toBe('red');
+    signals.hold(own.lane,'green',[],true);signals.hold(own.lane,'red',[],true);expect(own.state).toBe('red');
+  });
+
   it('held green for the car waiting to turn right, a set is green for the car it waits for too, though their roads are not in line (Grantham 2)',async()=>{
     const signals=new TrafficSignals((await loadScene(GRANTHAM_ROUTE_2)).place),at=(x:number,z:number)=>signals.stops.reduce((a,b)=>Math.hypot(a.lane.x-x,a.lane.z-z)<Math.hypot(b.lane.x-x,b.lane.z-z)?a:b);
     const own=at(-514.6,-32.5),on=(name:string)=>signals.stops.find(s=>s.group===own.group&&s.road.name===name)!,facing=on('Springfield Road'),side=on('South Parade');
-    signals.hold(own.lane,'green',[facing.lane,side.lane]);
+    const wait=()=>{for(let t=0;t<8;t+=.1)signals.fixedUpdate(.1)};
+    signals.hold(own.lane,'green',[facing.lane,side.lane]);wait();
     expect([own.state,facing.state,side.state,on('London Road').state]).toEqual(['green','green','red','red']);
-    signals.hold(own.lane,'green',[]);
+    signals.hold(own.lane,'green',[]);wait();
     expect([own.state,facing.state]).toEqual(['green','red']);
-    signals.hold(own.lane,'red',[facing.lane]);
+    signals.hold(own.lane,'red',[facing.lane]);wait();
     expect([own.state,facing.state]).toEqual(['red','red']);
   });
 

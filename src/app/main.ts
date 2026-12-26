@@ -190,6 +190,7 @@ import {FIRST_EXITS} from '../decision/firstExits';
 import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
 import {ACTION_LOOK} from '../decision/actions';
+import {isAmber} from '../decision/amber';
 import {DecisionPanel} from '../ui/decisionPanel';
 import {RoomBehind} from '../decision/roomBehind';
 import {bareRound,frameQuestion,leaveOut,fromCar,inTheWay,lightsInTheWay,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
@@ -592,6 +593,8 @@ export async function boot():Promise<void>{
   let signPlan:SignPlan={panels:[],shelters:[],canopies:[],colliders:[]};
   let signage:BuiltSignage|null=null;
   let crowd:Person[]=[];
+  /** A decision test's own bus is got on to as the learner comes this near it (metres): seen from behind it, not over before. */
+  const GETS_ON=34;
   /** People at bus stops getting on the background buses (this drive's). */
   let boarding:BusStopBoarding|null=null;
   /** Cars parked at the kerb (generated areas): background traffic passes them. */
@@ -1206,6 +1209,14 @@ export async function boot():Promise<void>{
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
       ahead:()=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(Math.max(10,p.speed*5))}))]}):null;
     boarding=traffic&&level.traffic.buses>0?new BusStopBoarding(busStops,crowd.filter(p=>p.kind==='stander')):null;
+    // (The stop level with its front, on its left: the one across the road may be nearer, and people came over the road to get on.)
+    const stopOf=({position:p,heading:h}:Pose,half:number)=>{
+      let best=-1,least=12;
+      busStops.forEach((q,k)=>{const dx=q.x-p.x-Math.sin(h)*half,dz=q.z-p.z+Math.cos(h)*half,d=Math.hypot(dx,dz);if(d<least&&dx*Math.cos(h)+dz*Math.sin(h)<0){least=d;best=k}});
+      return best;
+    };
+    const ownBuses=()=>passers.filter(p=>p.def.body==='bus'&&p.present&&!p.started&&Math.hypot(p.pose.position.x-vehicle.state.position.x,p.pose.position.z-vehicle.state.position.z)<GETS_ON)
+      .map(p=>({stop:stopOf(p.pose,p.size.halfLength),pose:p.pose,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth}));
     for(const c of traffic?.cars??[])dynamicFootprints.push({id:c.id,shape:()=>({kind:'box',pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength}),active:()=>c.visible});
     // Background buses: solid road users that slow for the learner; never assessed.
     const buses=scenario.buses.map(d=>new Bus(d,place,learnerFootprint));
@@ -1231,7 +1242,9 @@ export async function boot():Promise<void>{
         :vehicleVisual(scene,c.id,()=>c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
 
       ...(follower?[vehicleVisual(scene,follower.id,follower.def.colour,()=>follower.pose,'car',()=>true,carModel,2*FOLLOWER_HALF_LENGTH,{side:()=>'off',...lamps(()=>follower.speed)})]:[]),
-      ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:p.def.body==='motorbike'?[motorbikeVisual(scene,p.id,()=>p.pose,()=>p.present&&drawn(p.pose),packModels.motorbike)]:p.def.body==='cyclist'?[cyclistVisual(scene,p.id,p.def.colour,()=>p.pose,()=>p.present&&drawn(p.pose),()=>cyclistModels,()=>vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,'cyclist',()=>p.present&&drawn(p.pose)))]:[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present&&drawn(p.pose),routeCarModel(p.def.name,i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),
+      ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:p.def.body==='motorbike'?[motorbikeVisual(scene,p.id,()=>p.pose,()=>p.present&&drawn(p.pose),packModels.motorbike)]:p.def.body==='cyclist'?[cyclistVisual(scene,p.id,p.def.colour,()=>p.pose,()=>p.present&&drawn(p.pose),()=>cyclistModels,()=>vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,'cyclist',()=>p.present&&drawn(p.pose)))]:p.def.body==='bus'
+        ?[busVisual(scene,{id:p.id,get pose(){return p.pose},get visible(){return p.present&&drawn(p.pose)},get indicating(){return p.indicating},def:{colour:p.def.colour}},BUS_SIZE,lamps(()=>p.started?p.speed:0),busModels.double)]
+        :[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present&&drawn(p.pose),routeCarModel(p.def.name,i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),
       ...buses.map(b=>busVisual(scene,b,BUS_SIZE,{...lamps(()=>b.speed),time:()=>clock.time},busModels[b.def.deck]))
     ];
     // Route guidance on the road is optional: off for an independent attempt, on while learning the controls.
@@ -1436,7 +1449,7 @@ export async function boot():Promise<void>{
       current:()=>mockAssessor?mockAssessor.current:assessor?assessor.current:movingOff?movingOff.current:[],
       renderVisuals(){
         for(const v of visuals)v.update();signalLights?.update();roadworks?.update(clock.time);patrols?.draw(clock.time,scene.activeCamera?.globalPosition??vehicle.pose.position);
-        if(traffic)boarding?.update(clock.time,traffic.atStops(),p=>traffic.canSee(p));
+        if(traffic)boarding?.update(clock.time,[...traffic.atStops(),...ownBuses()],p=>traffic.canSee(p));
       },
       dispose(){
         boarding=null;
@@ -3619,7 +3632,7 @@ export async function boot():Promise<void>{
     const standing=[...crowd.map(p=>({...personPose(p,clock.time),out:personId(p.id),...(isWith(p)?{halfWidth:GOES[p.with].half,halfLength:GOES[p.with].ahead}:{halfWidth:.25,halfLength:.25}),height:1.75})),...kerbCars.map(c=>({...c,height:c.height??1.5})),
       ...(runtime?.traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength,height:heightOf(c)})),
       ...(runtime?.buses??[]).filter(b=>b.visible).map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfLength:BUS_SIZE.halfLength,height:BUS_TALL})),
-      ...(runtime?.passers??[]).filter(p=>p.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:1.65}))];
+      ...(runtime?.passers??[]).filter(p=>p.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:p.def.body==='bus'?BUS_TALL:1.65}))];
     const seen=fromCar(vehicle.state,s,[...tall,...lightsInTheWay(lightPoles),...inTheWay(standing)]);
     const lens={halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*h/w)},at=frameQuestion(frame,seen.subject,free,lens,seen.tall,bareRound(place,vehicle.state));
     shotOut=at?leaveOut(at,seen.subject,free,lens,seen.tall):NONE;
@@ -3636,6 +3649,8 @@ export async function boot():Promise<void>{
   const driveView=()=>{forwardView();setBehind(decisionBehind);if(decisionBehind)aimCamera(0,null)};
   /** The picture while the lane and signal are chosen: from above and behind, the approach's lanes in view. */
   const COMMIT_FRAME:Frame={yaw:0,pitch:58,high:35};
+  /** The camera behind the car as the driver looks right and left before going on by itself (degrees). */
+  const LOOK_ROUND=38;
   let lookTimer=0;
   /** The decision panel put away, with its picture and the look it was holding. */
   const clearDecisionPanel=()=>{clearTimeout(lookTimer);decisionFrame=null;decisionPanel.hide()};
@@ -3693,7 +3708,9 @@ export async function boot():Promise<void>{
     const spots=at?at.challenge.place[at.stage.id]?.spots??[]:[];
     while(spotPins.length<spots.length){const el=document.createElement('div');el.className='spot-pin';el.textContent=String.fromCharCode(65+spotPins.length);spotPinsEl.appendChild(el);spotPins.push(el)}
     // (The instruction is on the panel too: its line along the top would cover the far places.)
-    if(document.body.classList.contains('spots')!==spots.length>0)document.body.classList.toggle('spots',spots.length>0);
+    // (And lights far off that have just changed: upright, it was over the very lamp.)
+    const clearTop=spots.length>0||isAmber(at?.challenge.place[at.stage.id]?.lights);
+    if(document.body.classList.contains('spots')!==clearTop)document.body.classList.toggle('spots',clearTop);
     const viewport=spots.length?camera.viewport.toGlobal(engine.getRenderWidth(),engine.getRenderHeight()):null,ratio=canvas.clientWidth/engine.getRenderWidth();
     spotPins.forEach((el,i)=>{
       const s=spots[i];
@@ -3711,7 +3728,8 @@ export async function boot():Promise<void>{
     gap:()=>decision?.runner.lastGap??null,
     continue:()=>decision?.runner.continue(),
     commitFor:at=>{
-      if(!decision||at.challenge.stages[0]?.id!==at.stage.id)return null;
+      // (Lights changed too late to stop: the car is signalling already, and there is no plan left to make.)
+      if(!decision||at.challenge.stages[0]?.id!==at.stage.id||at.place.lights==='late-amber')return null;
       const first=at.challenge.place[at.challenge.stages[0]!.id]!.pause.at;
       const taken=laneTaken(place,decision.route,at.challenge),lanes=at.challenge.lanes??approachLanes(place,decision.runner.path,first);
       // (In a lane between two, by the map's arrows: neither the left nor the right is the answer, so it is not asked.)
@@ -3749,6 +3767,13 @@ export async function boot():Promise<void>{
       const now=vehicle.indicators.state;
       if(side==='off'){if(now!=='off')vehicle.toggleIndicator(now,clock.time)}
       else if(now!==side)vehicle.toggleIndicator(side,clock.time);
+    },
+    // (From behind the car the camera swings that way; from the seat the head turns, as at a question.)
+    look:side=>{
+      if(!decision)return;
+      if(!side)driveView();
+      else if(behind)aimCamera(side==='right'?LOOK_ROUND:-LOOK_ROUND,null);
+      else head.hold(head.aimAt({x:side==='right'?6:-6,y:1.1,z:-2.5}));
     },
     say:text=>{examinerVoice.say(text,true);hud.setTask(text)},
     freeze:on=>{

@@ -5,6 +5,8 @@ import {metresToMeet,samples} from './gap';
 
 /** How often a give way's traffic has already passed by the time the car reaches the line. */
 export const PASSED_CHANCE=1/3;
+/** And how often nobody comes as the car comes up behind a bus at its stop: passing it at once is as much the lesson as waiting is. */
+export const CLEAR_BY_BUS=1/2;
 
 /** How far on from where it was depicted the road user is when the car waits for it, of the way to where it has gone by. */
 export const SOONER=0.3;
@@ -53,6 +55,12 @@ export function passingStage(c:ChallengeDef):{wait:Stage;clear:Stage}|null{
   return null;
 }
 
+/** A stopped bus with nobody coming the other way: the question as the car comes up behind it is to pass now. */
+function laneClear(c:ChallengeDef):ChallengeDef{
+  const wait=c.stages[0]!,clear=c.stages[1]!,{when:_,...place}=c.place[wait.id]!;
+  return {...c,stages:[{...clear,id:wait.id}],place:{[wait.id]:place},starts:c.starts.filter(s=>s.actor===c.passes),passed:true};
+}
+
 /**
  * The route as it is driven this time (where traffic is waited for, it is closer in than depicted, SOONER): at some give ways the road user has already gone by when the car reaches the
  * line (as on a real drive, traffic is not always there), and the right decision is to go, not to wait. The stage
@@ -63,6 +71,11 @@ export function passingStage(c:ChallengeDef):{wait:Stage;clear:Stage}|null{
 export function withPassedTraffic(route:DecisionRoute,random:()=>number=Math.random,way?:readonly Vec2[]|null):DecisionRoute{
   let changed=false;
   const challenges=route.challenges.map((c):ChallengeDef=>{
+    if(c.passes){
+      if(random()>=CLEAR_BY_BUS)return c;
+      changed=true;
+      return laneClear(c);
+    }
     const found=passingStage(c);
     if(!found||!found.wait.go||!found.wait.wait)return c;
     if(random()>=PASSED_CHANCE){
