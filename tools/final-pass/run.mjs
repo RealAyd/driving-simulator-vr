@@ -38,7 +38,7 @@ function run({tool,cmd:written}){
   const k=++n,out=join(TMP,`out${k}`),report=join(TMP,`report${k}.json`),began=Date.now();
   // (The JSON report beside the usual words.)
   const drives=c.tool==='drives'?join(TMP,`drives${k}`):null;
-  const cmd=share(c.cmd)+(c.vitest?` --reporter=json --outputFile=${report}`:'')+(drives?` --config ${fileURLToPath(new URL('./vitest.config.mjs',import.meta.url))}`:'');
+  const cmd=share(c.cmd)+(c.vitest?` --reporter=json --outputFile=${report}`:'')+(c.vitest&&!c.cmd.includes('--config')?` --config ${fileURLToPath(new URL('./vitest.config.mjs',import.meta.url))}`:'');
   return new Promise(done=>{
     let text='';
     const p=spawn('bash',['-c',cmd],{env:{...process.env,TMP,...(c.out?{OUT:out}:{}),...(c.free?{FREE_REPORT:out}:{}),...(drives?{DRIVES:drives}:{})}}),add=d=>{text+=d};
@@ -62,7 +62,7 @@ function run({tool,cmd:written}){
       }else{
         // (Without what it counts up at the end; one that says nothing else but ends with a 1 has found something.)
         const all=plain(text).split('\n').map(l=>l.trimEnd()).filter(Boolean);
-        found=all.filter(l=>!/^(\d+ |\{"|# )/.test(l));
+        found=all.filter(l=>!/^(\d+ |\{"|# |[{}]$|\s+'[^']+': \d+,?$)/.test(l));
         if(code===1&&!found.length)found.push(`ended with 1: ${all.at(-1)??''}`);
       }
       if((c.out||c.free)&&existsSync(out)){
