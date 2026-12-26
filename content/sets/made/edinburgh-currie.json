@@ -1,0 +1,30 @@
+{
+ "centre": "edinburgh-currie",
+ "scene": "edinburgh-currie-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "edinburgh-currie-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "stand_clear",
+     "what": [
+      "edinburgh-currie-3/palmer-left-walker [the road before] \"Forth View Crescent, left into Palmer Road\", but it stands on Curriehill Road p(-463,75.2)"
+     ]
+    }
+   ]
+  }
+ ],
+ "paused": [
+  {
+   "set": "edinburgh-currie-7",
+   "why": "paused: six sets for now"
+  }
+ ],
+ "minutes": 244,
+ "on": "0a70a62b9"
+}
