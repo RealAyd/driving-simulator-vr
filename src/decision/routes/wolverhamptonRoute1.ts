@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Manor Road, the Birmingham New Road lights just ahead, at red.'}},
   'coseley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(923.0,243.8)},when:{actor:'coseley-car',at:p(935.8,246.0)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of Coseley Road Island.'}},
-  'bilston-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(905.9,70.0)},when:{actor:'high-car',at:p(916.9,73.4)},frame:{yaw:-45,pitch:40,shift:-4},
+  'bilston-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(905,69.6)},when:{actor:'high-car',at:p(916.9,73.4)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Bilston roundabout.'}},
   'millfields-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(192.2,-85.5)},lights:'red',when:{actor:'millfields-pedestrian',at:p(169.0,-91.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Millfields Road, the crossing just ahead, at red.'}},
@@ -50,7 +50,7 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   id:'wolverhampton-1',
   title:'Wolverhampton: Coseley and Bilston',
   scene:'wolverhampton-route-1',
-  briefing:'Wolverhampton, Coseley and Bilston: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Wolverhampton, Coseley and Bilston: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-388.41,z:55.54,headingDeg:93.44},
   // Out of the estate and right on to Spring Road, Manor Road south, left on to Birmingham New Road, the Black Country Route east past Spring Vale, Coseley Road Island, Coseley Road, the Bilston roundabout, Millfields Road west, left at the Manor Road lights, Spring Road and back into the estate.
   through:pts([[-288,120],[-296,743],[-265,983],[-150,1125],[-40,1290],[200,1195],[600,915],[920,300],[915,125],[882,44],[700,25],[500,-10],[170,-94],[-200,-230],[-300,-150],[-288,40],[-380,60]]),
@@ -385,8 +385,8 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:924,z:49,radius:34},{x:936,z:67,radius:18},{x:860,z:55,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(903.2,95.7)},frame:{yaw:0,pitch:22},state:'On Coseley Road, the Bilston roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(905.9,70.0)},when:{actor:'high-car',at:p(916.9,73.4)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(905.9,70.0)},when:{actor:'high-car',at:p(891.9,62.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(905,69.6)},when:{actor:'high-car',at:p(916.9,73.4)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(905,69.6)},when:{actor:'high-car',at:p(891.9,62.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

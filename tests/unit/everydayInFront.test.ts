@@ -9,10 +9,10 @@ import {loadScene} from './decisionDrive';
 type P={x:number;z:number};
 const still=()=>{};
 /** Drives a straight road from 0 to -600, one of the everyday traffic where `way` has it, until the question of `stage` is asked; any other is answered. */
-function drive(route:DecisionRoute,stage:string,way:(t:number)=>number,x:number,answer:readonly string[],walker?:Record<string,unknown>,heading=0){
+function drive(route:DecisionRoute,stage:string,way:(t:number)=>number,x:number,answer:readonly string[],walker?:Record<string,unknown>,heading=0,why:(t:number)=>string=()=>''){
   const path:P[]=Array.from({length:61},(_,i)=>({x:0,z:-10*i}));
   let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},asked=false,go=false,t=0;
-  const scene={traffic:()=>[{id:'traffic-1',x,z:way(t),heading,speed:3,halfWidth:1.27,halfLength:5.5,why:''}],retire:still,actor:()=>walker,setSignal:still,say:still,freeze:still,finished:still,
+  const scene={traffic:()=>[{id:'traffic-1',x,z:way(t),heading,speed:why(t)?0:3,halfWidth:1.27,halfLength:5.5,why:why(t)}],retire:still,actor:()=>walker,setSignal:still,say:still,freeze:still,finished:still,
     car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),
     paused:(q:{stage:{id:string}}|null)=>{if(q?.stage.id===stage)asked=true;else if(q)go=true}} as unknown as RunnerScene;
   const runner=new DecisionRunner(route,path,LEARNER_CAR,scene);
@@ -67,6 +67,39 @@ describe('nobody of the everyday traffic is between the car and what a question 
     expect(r.asked).toBe(true);
     expect(r.front+5.5,'all of it past the line').toBeLessThan(-142);
     expect(r.speed).toBeGreaterThan(1.5);
+  });
+  it('let through late, with the car nearly there: it comes up slower, still rolling as they are (Wolverhampton 1, Knaresborough 1: asked whether to stop once it had)',()=>{
+    // (The question 20 m short of the line. The one in front stands on the crossing until the car is this far on its way, and drives off.)
+    const path=[{x:9,z:-145},{x:-5,z:-145}],who='island-pedestrian',stands=(until:number)=>(t:number)=>t<until?-133:-133-8*(t-until);
+    const asked=(until:number)=>{
+      const walker={started:true,present:true,travelled:0,speed:1.4,pace:null as number|null,path,pose:{position:{x:9,y:0,z:-145},heading:-Math.PI/2},setTiming:still,reset:still};
+      const cross:DecisionRoute={...route,actors:[{...from.actors.find(a=>a.id===who)!,path}],challenges:[{...route.challenges[0]!,place:{...route.challenges[0]!.place,[near]:{...place(near,{kind:'moving',at:at(-120)}),when:{actor:who,at:{x:2,z:-145}}}}}]};
+      return drive(cross,near,stands(until),0,answer,walker);
+    };
+    for(const until of [12,17,19,21,24]){
+      const r=asked(until);
+      expect(r.asked).toBe(true);
+      expect(r.speed,`the one in front off at ${until} s`).toBeGreaterThan(2);
+    }
+  });
+  /** Someone on foot who is to be met at x = 2.6, and one of the everyday traffic that stands just short of their way until `until`, for the reason given. */
+  const standing=(reason:string,until:(t:number,gone:number)=>boolean)=>{
+    const path=[{x:4,z:-145},{x:-9,z:-145}],who='island-pedestrian';
+    const walker={started:true,present:true,travelled:0,speed:1.4,pace:null as number|null,path,pose:{position:{x:4,y:0,z:-145},heading:-Math.PI/2},setTiming:still,reset:still};
+    const cross:DecisionRoute={...route,actors:[{...from.actors.find(a=>a.id===who)!,path}],challenges:[{...route.challenges[0]!,place:{...route.challenges[0]!.place,[near]:{...place(near,{kind:'moving',at:at(-100)}),when:{actor:who,at:{x:2.6,z:-145}}}}}]};
+    let off=Infinity;const stands=(t:number)=>{if(!until(t,walker.travelled))off=Math.min(off,t);return t<off};
+    return {...drive(cross,near,t=>stands(t)?-138.9:-138.9-8*(t-off),0,answer,walker,0,t=>stands(t)?reason:''),gone:walker.travelled};
+  };
+  it('one kept off them is not waited for (Knaresborough 1, York Road: a bus whose turn would sweep over them at the kerb stood until the learner was at the line)',()=>{
+    // (Off once they are 3 m on their way.)
+    const r=standing('kept off',(_t,gone)=>gone<=3);
+    expect(r.asked).toBe(true);
+    expect(r.speed).toBeGreaterThan(2);
+  });
+  it('one that waits short of their way is: they are not across by the time the question comes (Tottenham 1, Wilbury Way)',()=>{
+    const r=standing('crossing island-pedestrian',t=>t<18);
+    expect(r.asked).toBe(true);
+    expect(r.gone,'1.4 m on their way, where the question has them').toBeLessThan(3.4);
   });
   it('one coming the other way is not hung back for',()=>{
     // (On the car's side of the road, passing something, and out of its way again before they meet.)

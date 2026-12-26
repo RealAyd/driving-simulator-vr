@@ -164,7 +164,7 @@ export const IPSWICH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-256.7,-76.0),delay:0}],
       endAt:p(-353.2,-117.4),
       quietUntil:p(-480.0,-170.7),
-      quiet:[{x:-321,z:-104,radius:42},{x:-464,z:-165,radius:22}],
+      quiet:[{x:-321,z:-104,radius:42},{x:-464,z:-165,radius:22},{x:-403,z:-140,radius:42}],
       place:{
         check:{pause:{kind:'stop',at:p(-321.0,-103.7)},when:{actor:'cyclist',at:p(-300.6,-95.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},

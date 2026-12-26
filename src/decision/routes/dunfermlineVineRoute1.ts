@@ -199,7 +199,7 @@ export const DUNFERMLINE_VINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       selfCancel:false,
       quiet:[{x:-718,z:239,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-709.6,237.4)},frame:{yaw:-15,pitch:28},state:'On Garvock Hill.'},
+        approach:{pause:{kind:'moving',at:p(-709.1,239.8)},frame:{yaw:-15,pitch:28},state:'On Garvock Hill.'},
         stopped:{pause:{kind:'stop',at:p(-733.5,244.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

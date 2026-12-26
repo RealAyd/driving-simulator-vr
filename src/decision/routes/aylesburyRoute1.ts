@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the trees on the corner hide Bicester Road to the right until there.)
   'bicester-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-246.7,-405.7)},when:{actor:'bicester-van',at:p(-215.2,-406)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'bicester-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(364.7,-197.2)},lights:'red',when:{actor:'bicester-pedestrian',at:p(396.3,-184.8)},frame:{yaw:0,pitch:52,shift:-6},
+  'bicester-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(371.6,-194.4)},lights:'red',when:{actor:'bicester-pedestrian',at:p(396.3,-184.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Bicester Road, the crossing ahead, at red.'}},
   // (At the line: the planting on the island hides the traffic coming round from Gatehouse Road until there.)
   'haydon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(669.6,-91.7)},when:{actor:'haydon-car',at:p(670.4,-71.1)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -50,15 +50,15 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'aylesbury-1',
   title:'Aylesbury: Rabans Lane and Bicester Road',
   scene:'aylesbury-route-1',
-  briefing:'Aylesbury, Rabans Lane and Bicester Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Aylesbury, Rabans Lane and Bicester Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-513.1,z:1.9,headingDeg:40},
   // The business park's service way, Smeaton Close to its arm, the arm to Brunel Road, Brunel Road north-west to the
   // mini-roundabout, Rabans Lane north-east to Bicester Road, Bicester Road (the A41) east through the Meadowcroft and
   // Broadfields roundabouts, the crossings and the Griffin Lane mini-roundabout to the Haydon Road roundabout, all the
   // way round it and back to Griffin Lane, Griffin Lane south-west to Coldharbour Way, Coldharbour Way west through the
-  // Trenchard Street roundabout to the Brunel Road roundabout, Brunel Road north-west, the arm into Smeaton Close, and
-  // the service way.
-  through:pts([[-470.8,4.1],[-475.7,60.3],[-609.7,48.2],[-542.2,-170.3],[-235.2,-412.2],[268.5,-229.4],[625,-104],[600,-118],[455,-140],[355,24],[-100,388],[-323.9,277.6],[-437.1,145.9],[-474,60.3],[-528,19]]),
+  // Trenchard Street roundabout to the Brunel Road roundabout, Brunel Road north-west, and the arm into Smeaton Close, to
+  // the mouth of the service way. (Not up it: cars that come along the arm have no other way on, and stood parked at its end.)
+  through:pts([[-470.8,4.1],[-475.7,60.3],[-609.7,48.2],[-542.2,-170.3],[-235.2,-412.2],[268.5,-229.4],[625,-104],[600,-118],[455,-140],[355,24],[-100,388],[-323.9,277.6],[-437.1,145.9],[-474,60.3],[-493,-14.6]]),
   // Pulled in to the kerb on Griffin Lane (no side roads along this stretch, and room for the cyclist to pass).
   shifts:[{from:p(324.0,80.0),to:p(312.7,98.8),left:.5},{from:p(-486.8,-8.1),to:p(-493.6,-11.9),left:-.5}],
   actors:[
@@ -280,7 +280,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and Bicester Road past it.
       quiet:[{x:395,z:-183,radius:18},{x:368,z:-194,radius:18},{x:420,z:-175,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(364.7,-197.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
+        approach:{pause:{kind:'moving',at:p(371.6,-194.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(388.3,-187.5)},lights:'red',when:{actor:'bicester-pedestrian',at:p(396.3,-184.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(388.3,-187.5)},lights:'red',when:{actor:'bicester-pedestrian',at:p(393.8,-176.8)},frame:{yaw:0,pitch:30},

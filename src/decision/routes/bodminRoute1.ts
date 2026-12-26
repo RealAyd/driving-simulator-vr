@@ -51,7 +51,7 @@ export const BODMIN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'bodmin-1',
   title:'Bodmin: Castle Canyke, Priory Road and Carminow Cross',
   scene:'bodmin-route-1',
-  briefing:'Bodmin: Castle Canyke, Priory Road and Carminow Cross: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Bodmin: Castle Canyke, Priory Road and Carminow Cross: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:10.89,z:447.15,headingDeg:138.56},
   // The test centre's way out, Beatrice Road south-west, Normandy Way north-west, Omaha Road north, Castle Canyke Road
   // north-west to its end, St Nicholas Street north, Turf Street's mini-roundabout, Priory Road east over the signal
@@ -88,7 +88,10 @@ export const BODMIN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'leave-car',at:p(10.9,447.1),delay:0}],
       endAt:p(-6.2,485.5),
       // The way out, Beatrice Road to the left, where the orange car comes from, and to the right, where it goes.
-      quiet:[{x:22,z:462,radius:14},{x:48,z:443,radius:22},{x:5,z:479,radius:20},{x:-14,z:492,radius:18}],
+      // (And Normandy Way on to its bend, kept quiet until the car is past: narrow, with cars parked, a stream coming the
+      // other way through the one gap kept the car standing at it.)
+      quiet:[{x:22,z:462,radius:14},{x:48,z:443,radius:22},{x:5,z:479,radius:20},{x:-14,z:492,radius:18},{x:-52,z:448,radius:34}],
+      quietUntil:p(-64,438),
       place:{
         line:{pause:{kind:'stop',at:p(21.5,459.1)},when:{actor:'leave-car',at:p(43.8,450.8)},panel:'right',frame:{yaw:60,pitch:32},
           state:'At the end of the test centre\'s way out, at the edge of Beatrice Road.'},

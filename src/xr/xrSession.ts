@@ -1,6 +1,7 @@
 import type {PadLike} from './controllerInput';
 import {handPad} from './handControllers';
-import {WebXRState,type Scene,type TransformNode,type WebXRDefaultExperience} from '../engine/babylon';
+import {yawOf} from './headOrientation';
+import {Quaternion,Vector3,WebXRState,type Scene,type TransformNode,type WebXRDefaultExperience} from '../engine/babylon';
 
 export interface XrSupport{
   available:boolean;
@@ -57,14 +58,20 @@ export class SeatedXr{
     await base.enterXRAsync('immersive-vr','local');
     base.camera.parent=this.seatNode;
     base.camera.position.set(0,0,0);
+    // (It takes the turn of the screen's camera in the world, which has the car's heading in it: with the car's own, twice over.)
+    base.camera.rotationQuaternion.set(0,0,0,1);
     base.sessionManager.onXRSessionEnded.addOnce(()=>{this.wanted=false;this.onAway(false);this.onExit()});
     const session=base.sessionManager.session;
     session.addEventListener('visibilitychange',()=>this.onAway(session.visibilityState!=='visible'));
   }
 
-  /** Makes the current physical head position the seat position. */
+  /** Makes where the head is now the driver's seat, and the way it points now straight ahead (up and down stay as they are). */
   recentre():void{
-    this.experience?.baseExperience.sessionManager.resetReferenceSpace();
+    if(!this.active)return;
+    const {position,rotationQuaternion:turn}=this.experience!.baseExperience.camera,ahead=new Vector3(0,0,-1).applyRotationQuaternionInPlace(turn);
+    position.set(0,0,0);
+    // (Looking straight up or down, it points no way.)
+    if(Math.hypot(ahead.x,ahead.z)>.1)Quaternion.RotationAxis(Vector3.Up(),yawOf(ahead)).multiplyToRef(turn,turn);
   }
 
   get active():boolean{

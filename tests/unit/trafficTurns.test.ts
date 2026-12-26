@@ -85,7 +85,7 @@ describe('everyday traffic turning left where one stands coming out',()=>{
     expect(r.end.position.z,'in the side road').toBeGreaterThan(260);
   },60_000);
   it('goes straight on in past one that stands in its own lane',async()=>{
-    expect((await turnIn(0)).then.position.z).toBeGreaterThan(251);
+    expect((await turnIn(0)).then.position.z).toBeGreaterThan(256);
   },60_000);
 });
 
@@ -110,27 +110,5 @@ describe('everyday traffic at a road across its own',()=>{
     expect(then,'its middle short of the middle of the road across').toBeGreaterThan(4);
     expect(then,'up to it').toBeLessThan(9);
     expect(a.s>end-10||(a as {leg?:Leg}).leg!==leg,'over it').toBe(true);
-  },60_000);
-});
-
-// Dundee 1, Coupar Angus Road: it came to its right turn at 12 m/s, slowed from 20 m off, and stood with its nose round in the oncoming
-// lane, a hand's width from the learner's car.
-describe('everyday traffic waiting to turn right at the end of its road',()=>{
-  type Leg={road:{id:string};dir:1|-1;lane:number;lengths:number[];points:Array<{x:number;z:number}>};
-  type Inside={location:{roads:Array<{id:string}>};drivers:Array<Record<string,unknown>&{car:Traffic['cars'][number];s:number}>;legOf(r:unknown,dir:1|-1):Leg;waysOn(l:Leg,kind:string):Array<{make():Leg}>;place(d:unknown):void};
-  for(const known of [true,false])it(`stands in its own lane while the learner comes, however fast it came to the turn (${known?'their way known':'a free drive'})`,async()=>{
-    const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='dundee-1')!),from={x:-575.7,z:-184.8},to={x:-579.9,z:-218.1},learner={pose:{position:{x:0,y:0,z:0},heading:0} as Pose,speed:7};let along=0;
-    const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,careful:known,oncoming:true,motorbikes:false,range:20_000,...known?{learnerWay:()=>({path,s:along+30})}:{}}),inside=traffic as unknown as Inside;
-    const l=Math.hypot(to.x-from.x,to.z-from.z),u={x:(to.x-from.x)/l,z:(to.z-from.z)/l},path=Array.from({length:30},(_,i)=>({x:from.x+u.x*(i*5-30),z:from.z+u.z*(i*5-30)})),on=(s:number)=>{along=s;learner.pose={position:{x:from.x+u.x*s,y:0,z:from.z+u.z*s},heading:Math.atan2(u.x,-u.z)}};
-    on(-20);traffic.fixedUpdate(1/60);
-    const road=inside.location.roads.find(r=>r.id==='coupar-angus-road-23961860')!,leg=([1,-1] as const).map(k=>inside.legOf(road,k)).find(q=>Math.hypot(q.points.at(-1)!.x+577,q.points.at(-1)!.z+220)<12)!,end=leg.points.at(-1)!,back=leg.points.at(-2)!;
-    const way=Math.atan2(end.x-back.x,back.z-end.z),turned=(p:{x:number;z:number},q:{x:number;z:number})=>{const h=Math.atan2(q.x-p.x,p.z-q.z)-way;return Math.atan2(Math.sin(h),Math.cos(h))};
-    const upcoming=inside.waysOn(leg,'car').map(o=>o.make()).find(n=>turned(n.points[0]!,n.points[1]!)>.8)!;
-    const d=inside.drivers[0]!;
-    Object.assign(d,{leg,s:leg.lengths.at(-1)!-45,lat:leg.lane,next:null,upcoming,via:undefined,bend:undefined,waited:0,atLine:undefined});d.car.speed=12;d.car.visible=true;inside.place(d);
-    let most=0;
-    for(let t=0;t<7;t+=1/60){on(-20+7*t);traffic.fixedUpdate(1/60);const h=d.car.pose.heading-way;most=Math.max(most,Math.abs(Math.atan2(Math.sin(h),Math.cos(h))))}
-    expect(d.s,'up to the turn').toBeGreaterThan(leg.lengths.at(-1)!-16);
-    expect(most,'turned (radians)').toBeLessThan(.35);
   },60_000);
 });

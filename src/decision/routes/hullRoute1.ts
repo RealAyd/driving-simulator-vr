@@ -54,9 +54,10 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'hull-1',
   title:'Hull: Ferry Lane and Sutton Road',
   scene:'hull-route-1',
-  briefing:'Hull, Ferry Lane and Sutton Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  // In the test centre's car park, on its aisle, facing the access road.
-  start:{x:-549.8,z:436.3,headingDeg:210},
+  briefing:'Hull, Ferry Lane and Sutton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  // In the test centre's car park, on its aisle, facing the access road. (Nearer that than the aisle's far end: everyday traffic keeps
+  // off the road a drive starts by, and the way ends on this one. Three cars stood parked at its end, the learner's behind them.)
+  start:{x:-551.1,z:438.6,headingDeg:210},
   // The access road, Reservoir Road south, Clough Road east, the Clough Road roundabout ahead into Ferry Lane, the Ferry
   // Lane roundabout's first exit, Stoneferry Road north, the Holwell Road roundabout into Leads Road, Leads Road north-east
   // through the Lindengate Way lights to the Sutton Road lights, Sutton Road west to its roundabout, Holwell Road south,
@@ -65,9 +66,10 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-524,463],[-533,560],[-470,585],[-250,553],[-138,420],[0,110],[150,-30],[480,-392],[176,-482],[-268,-500],[-332,-181],
     [-115,420],[-250,572],[-470,597],[-532,560],[-524,463],[-566,438]]),
   // Pulled in to the kerb on Leads Road (no side roads along this stretch, and room for the cyclist to pass).
-  shifts:[{from:p(-7.6,116),to:p(11.7,100),left:.5}],
+  // And round into Reservoir Road on its own half, clear of the end of the middle line.
+  shifts:[{from:p(-7.6,116),to:p(11.7,100),left:.5},{from:p(-534.5,589.3),to:p(-534.7,585.3),left:.4,ease:5}],
   actors:[
-    {id:'reservoir-van',name:'white van',colour:'#e5e7eb',speed:9,path:pts(RESERVOIR_VAN)},
+    {id:'reservoir-van',name:'white van',colour:'#e5e7eb',speed:9,path:pts(RESERVOIR_VAN),signals:[{from:p(-529.7,507),to:p(-525.1,464.7),side:'off'}]},
     {id:'ring-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(RING_CAR)},
     // Along Leads Road from behind the car at the kerb, past it, and on north-east.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -541,7 +543,7 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(-488.9,600.4)},frame:{yaw:0,pitch:20},state:'On Clough Road, Reservoir Road ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-520.6,596.2)},when:{actor:'oncoming-car',at:p(-560.4,589.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Reservoir Road.'},
-        clear:{pause:{kind:'stop',at:p(-520.6,596.2)},when:{actor:'oncoming-car',at:p(-500.7,592.6)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-520.6,596.2)},when:{actor:'oncoming-car',at:p(-500.7,592.3)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

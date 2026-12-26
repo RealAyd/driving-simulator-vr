@@ -52,14 +52,14 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
   id:'burton-on-trent-2',
   title:'Burton on Trent: Clays Lane and Branston',
   scene:'burton-on-trent-route-2',
-  briefing:'Burton on Trent, Clays Lane and Branston: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Burton on Trent, Clays Lane and Branston: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:493.0,z:-392.2,headingDeg:216.9},
   // The test centre's way out, the Wellington Park roundabout, Wellington Park to the Wellington Road lights, Wellington
   // Road south-west to its roundabout, the way down to the Eighth Avenue roundabout, Eighth Avenue, Clays Lane south
   // to Main Street, Branston, Main Street to the A5121, Wellington Road north through the First Avenue lights and the
   // roundabout, east to the test centre crossroads, Wellington Park, the roundabout, and the way back in.
   through:pts([[428.9,-310.0],[330.1,-313.1],[215.0,-392.0],[-145.0,-360.0],[-84.0,-325.0],[-200.0,300.0],[-290.0,447.0],[-461.0,364.0],[-499.0,295.0],[-410.0,-39.0],[-110.0,-407.0],[180.0,-378.0],[330.1,-313.1],[459.5,-350.3],[484.2,-382.8]]),
-  shifts:[{from:p(-12.8,79.4),to:p(-21.9,91.3),left:.25},
+  shifts:[{from:p(-141.8,-336.6),to:p(-140.4,-330.8),left:0.35,ease:8},{from:p(-12.8,79.4),to:p(-21.9,91.3),left:.25},
     
     // Back in to the roundabout from Wellington Park: out from the bollard on its splitter (as route 1).
     {from:p(380.7,-282.6),to:p(386.1,-278.2),left:.35},

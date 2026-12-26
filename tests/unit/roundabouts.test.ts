@@ -3,6 +3,7 @@ import {parseLocation,type Location} from '../../src/contracts';
 import {RoadNetwork} from '../../src/test/route';
 import {routeLanePath} from '../../src/test/routePath';
 import {surfaceAt,roadHalfWidth} from '../../src/world/roadGeometry';
+import {offRing,ringIslands} from '../../src/world/roundaboutIslands';
 import {drivingView,roundaboutRings,prepareRoundabouts} from '../../src/world/roundabouts';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
@@ -36,9 +37,22 @@ describe('roundabouts',()=>{
       ['haddington-route-1',-241,-207,9],['nelson-route-1',-332,-1042,10],['skegness-route-1',645,289,1],['enfield-innova-route-4',1580,-911,4],
       ['middlesbrough-route-1',-906,-408,10],['enniskillen-route-1',-1029,569,6],['aberdeen-north-route-1',426,-190,8]] as const)
       expect(at(scene,x,z)?.roads.size,scene).toBe(pieces);
-    // Two dual carriageways crossing; the way round by the sea front; a town centre's one-way system.
-    for(const [scene,x,z] of [['wellingborough-route-1',589,790],['weston-super-mare-route-1',-569,-413],['stevenage-route-1',52,-310]] as const)
+    // Those not round at all, but called a roundabout most of the way: Whitton Road, the Hardwick, the Green Man, Rosehill, Coppins Bridge.
+    for(const [scene,x,z,pieces] of [['isleworth-fleming-way-route-1',181,996,8],['kings-lynn-route-1',-616,1344,11],['wanstead-london-route-1',-515,919,11],
+      ['morden-route-1',739,343,10],['newport-isle-of-wight-route-1',464,868,11]] as const)
+      expect(at(scene,x,z)?.roads.size,scene).toBe(pieces);
+    // Two dual carriageways crossing; the way round by the sea front; a town centre's one-way system; a main road's crossing named a circus.
+    for(const [scene,x,z] of [['hendon-london-route-1',358,1024],['wellingborough-route-1',589,790],['weston-super-mare-route-1',-569,-413],['stevenage-route-1',52,-310]] as const)
       expect(at(scene,x,z),scene).toBeUndefined();
+  });
+  it('a tunnel under one is out of sight all along, not only where it crosses; a flyover ends either side of it',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const place=(scene:string)=>{const l=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location) as Location;prepareRoundabouts(l);return l};
+    // The A12 under the Green Man: no scrap of it left beside the roundabout.
+    expect(place('wanstead-london-route-1').roads.filter(r=>/^eastern-avenue-(23659538|23659540|496746[56])/.test(r.id)).map(r=>r.id)).toEqual([]);
+    // The A47 over the Hardwick: none of it across the way round.
+    const lynn=place('kings-lynn-route-1'),ring=roundaboutRings(lynn).find(r=>Math.hypot(r.position.x+616,r.position.z-1344)<6)!;
+    expect(lynn.roads.filter(r=>r.id.startsWith('a47-5197335')).flatMap(r=>r.centreline).filter(p=>Math.hypot(p.x-ring.position.x,p.z-ring.position.z)<ring.radius*.6)).toEqual([]);
   });
   it('are wide, one junction with numbered exits, and the way round stays on the road',async()=>{
     const {gunzipSync}=await node('node:zlib'),{readFileSync,readdirSync}=await node('node:fs');
@@ -81,4 +95,21 @@ describe('roundabouts',()=>{
     expect(ringSaid/Math.max(1,said)).toBeGreaterThan(.95);
     expect(off/Math.max(1,points)).toBeLessThan(.005);
   },900_000);
+});
+
+it('the island of a long roundabout comes up to the road all the way round, also where its ring bends or gets narrower',async()=>{
+  const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+  // (The Hardwick, the Green Man, Coppins Bridge, and three smaller: its edge ran straight across their corners.)
+  for(const scene of ['kings-lynn-route-1','wanstead-london-route-1','newport-isle-of-wight-route-1','nelson-route-1','hinckley-route-1','yeovil-route-1']){
+    const l=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location) as Location;prepareRoundabouts(l);
+    const long=ringIslands(l).filter(i=>i.ring.line.some(p=>Math.abs(Math.hypot(p.x-i.ring.position.x,p.z-i.ring.position.z)-i.ring.radius)>i.ring.radius*.35));
+    expect(long.length,scene).toBeGreaterThan(0);
+    let worst=0,over=0,back=0;
+    for(const {ring,outline} of long)outline.forEach((p,i)=>{
+      const q=outline[(i+1)%outline.length]!,r=outline[(i+2)%outline.length]!,n=Math.ceil(Math.hypot(q.x-p.x,q.z-p.z)*4);
+      for(let k=0;k<n;k++){const off=offRing(ring,{x:p.x+(q.x-p.x)*k/n,z:p.z+(q.z-p.z)*k/n});worst=Math.max(worst,off);over=Math.max(over,-off)}
+      if(Math.min(Math.hypot(q.x-p.x,q.z-p.z),Math.hypot(r.x-q.x,r.z-q.z))<1&&(q.x-p.x)*(r.x-q.x)+(q.z-p.z)*(r.z-q.z)<0)back++;
+    });
+    expect(worst,`${scene}: off the road`).toBeLessThan(.45);expect(over,`${scene}: on the road`).toBeLessThan(.15);expect(back,`${scene}: doubles back`).toBe(0);
+  }
 });

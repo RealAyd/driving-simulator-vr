@@ -144,6 +144,89 @@ describe('An everyday car on the learner\'s own route',()=>{
     }
     expect(gap).toBeGreaterThan(.25);
   },120_000);
+  // Isleworth 1, Mogden Lane: drawn in two pieces that meet at Summerwood Road. It stood in the learner's lane, and the learner's car ran into it at 5 m/s.
+  it.each([9.6,12.6])('and where its road is drawn in two pieces that meet at the turn, coming at %s m/s',async speed=>{
+    const {place,parked,path,nearest,on}=await scene('isleworth-fleming-way-1');
+    const turn=nearest({x:246,z:336.5});let least=Infinity,stood=false;
+    // (The learner's car anywhere from 40 to 75 m short of the turn as it comes up to it.)
+    for(const off of [40,50,60,75]){
+      let s=turn-off;
+      const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked,learner:()=>({pose:on(s),speed:11.2}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as Inside;
+      traffic.fixedUpdate(1/60);
+      const d=inside.drivers[0]!,lane=(id:string)=>inside.location.roads.find(r=>r.id===id)!;
+      // (One that goes to the end of its piece, and has made up its mind to turn right there, from where it does so.)
+      type L=Leg&{rightTurn?:boolean;exit?:unknown};let leg:L;do leg=inside.legOf(lane('mogden-lane-5014291'),1,undefined,'car') as L;while(leg.exit);
+      const into=inside.legOf(lane('summerwood-road-23340631'),-1,undefined,'car');
+      Object.assign(d,{leg,next:null,upcoming:into,s:leg.lengths.at(-1)!-(speed>10?44:27),lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d);d.car.visible=true;d.car.speed=speed;
+      for(let k=0;k<(off+15)/11.2*60;k++){
+        s+=11.2/60;traffic.fixedUpdate(1/60);
+        const me=on(s),{pose,halfWidth,halfLength}=d.car;stood||=d.car.speed<.5;
+        least=Math.min(least,gapBetween({x:me.position.x,z:me.position.z,heading:me.heading,halfWidth:.9,halfLength:2.15},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}));
+      }
+      expect(d.leg===leg||d.leg===into,'still on its way there').toBe(true);
+    }
+    expect(stood,'it waited').toBe(true);
+    expect(least).toBeGreaterThan(.25);
+  },120_000);
+  // Leicester Cannock Street 1, Waterside Road: a street so narrow that it is by the learner's way all along. It stood with its nose round into the turn, and was run into.
+  it('and where the street is narrow, short of where its turn begins',async()=>{
+    const {place,parked,path,nearest,on}=await scene('leicester-cannock-street-1');
+    let s=100,slowest=Infinity,least=Infinity;
+    const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked,learner:()=>({pose:on(s),speed:11.2}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),oncoming:true,careful:true,motorbikes:false,range:4000}),inside=traffic as unknown as Inside;
+    traffic.fixedUpdate(1/60);
+    const d=inside.drivers[0]!,road=inside.location.roads.find(r=>r.id==='waterside-road-4805587')!;
+    type L=Leg&{points:{x:number;z:number}[];rightTurn?:boolean;exit?:{road:{id:string}}};let leg:L;do leg=inside.legOf(road,-1,undefined,'car') as L;while(leg.exit?.road.id!=='highcliffe-road-34871483'||!leg.rightTurn);
+    s=nearest(leg.points.at(-1)!)-60;
+    Object.assign(d,{leg,next:null,upcoming:undefined,s:leg.lengths.at(-1)!-48,lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d);d.car.visible=true;d.car.speed=12.7;
+    for(let k=0;k<72/11.2*60;k++){
+      s+=11.2/60;traffic.fixedUpdate(1/60);
+      const me=on(s),{pose,halfWidth,halfLength}=d.car;slowest=Math.min(slowest,d.car.speed);
+      least=Math.min(least,gapBetween({x:me.position.x,z:me.position.z,heading:me.heading,halfWidth:.9,halfLength:2.15},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}));
+    }
+    expect(slowest,'it waited').toBeLessThan(1.5);
+    expect(least).toBeGreaterThan(.25);
+  },120_000);
+  // Cardigan 1, Aberystwyth Road into Feidr Henffordd: waiting for others there, the learner's car behind it, it stopped dead where its turn begins or half round
+  // it, in the lane of the one it waited for: neither moved, and the drive took four and a half minutes longer.
+  it('but waiting for others, with the learner behind it, it goes on to the end of its lane',async()=>{
+    const {place,parked,path,on}=await scene('cardigan-1');
+    // (Where the learner's way comes along the same lane, 70 m before the turn.)
+    let l=0,s=0;for(let i=1;i<path.length&&!s;i++){l+=Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z);if(Math.hypot(path[i]!.x-609,path[i]!.z+376)<4&&path[i]!.x>path[i-1]!.x)s=l-70}
+    expect(s).toBeGreaterThan(0);
+    for(const speed of [0,11.2]){
+      let me=s;
+      const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked,learner:()=>({pose:on(me),speed}),seed:4,ways:()=>[],learnerWay:()=>({path,s:me}),oncoming:true,careful:true,motorbikes:false,range:4000}),inside=traffic as unknown as Inside&{oncomingComing():boolean};
+      traffic.fixedUpdate(1/60);
+      inside.oncomingComing=()=>true;
+      const d=inside.drivers[0]!,road=(id:string)=>inside.location.roads.find(r=>r.id===id)!;
+      type L=Leg&{exit?:unknown};let leg:L;do leg=inside.legOf(road('aberystwyth-road-591087479'),-1,undefined,'car') as L;while(leg.exit);
+      const into=inside.legOf(road('feidr-henffordd-72491009'),-1,undefined,'car'),end=leg.lengths.at(-1)!;
+      Object.assign(d,{leg,next:null,upcoming:into,s:end-22,lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d);d.car.visible=true;d.car.speed=7;
+      // (The learner's car comes up behind it, or stands.)
+      for(let k=0;k<4.5*60;k++){me+=speed*Math.max(0,1-k/300)/60;traffic.fixedUpdate(1/60)}
+      expect(d.leg,'it waits').toBe(leg);
+      expect(end-(d.s as number),`from the end of its lane, the learner at ${speed} m/s`).toBeLessThan(4);
+    }
+  },120_000);
+  // Campbeltown 1, Kinloch Road into the Esplanade: the learner's car still 100 m off, it stopped with its nose in the learner's lane and crept further in, and the learner stopped for it.
+  it('and with the learner still well off, out of the learner\'s lane',async()=>{
+    const {place,path,nearest,on}=await scene('campbeltown-1'),turn=nearest({x:27.5,z:37.9});let most=Infinity;
+    for(const off of [90,100,110,120]){
+      let s=turn-off;
+      const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>({pose:on(s),speed:11.2}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),oncoming:true,careful:true,motorbikes:false,range:4000}),inside=traffic as unknown as Inside&{oncomingComing():boolean};
+      traffic.fixedUpdate(1/60);
+      // (Others coming, one after another: it waits for them all the while.)
+      inside.oncomingComing=()=>true;
+      const d=inside.drivers[0]!,road=(id:string)=>inside.location.roads.find(r=>r.id===id)!;
+      const leg=inside.legOf(road('kinloch-road-26606267'),-1,undefined,'car'),into=[1,-1].map(dir=>inside.legOf(road('esplanade-1372601075'),dir as 1|-1,undefined,'car') as Leg&{points:{x:number;z:number}[]}).find(l=>Math.hypot(l.points[0]!.x-26.2,l.points[0]!.z-39.1)<6)!;
+      Object.assign(d,{leg,next:null,upcoming:into,s:leg.lengths.at(-1)!-12,lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d);d.car.visible=true;d.car.speed=6.7;
+      // (Until the learner's car is 12 m short of the turn: nothing of it in the way that car will take.)
+      for(;s<turn-12;s+=11.2/60)traffic.fixedUpdate(1/60);
+      const {pose,halfWidth,halfLength}=d.car;
+      for(let k=-10;k<8;k++){const w=on(turn+k);most=Math.min(most,gapBetween({x:w.position.x,z:w.position.z,heading:w.heading,halfWidth:.9,halfLength:.5},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}))}
+    }
+    expect(most).toBeGreaterThan(.1);
+  },120_000);
   it('leads it on round a turn, not stopping there for the junction kept clear',async()=>{
     const {route,place,path,nearest,on}=await scene('knaresborough-1'),quiet=route.challenges.find(c=>c.id==='york-road-lights')!.quiet,s=nearest({x:-706,z:-306.3}),turn=nearest({x:-758.4,z:-302.7});
     const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>({pose:on(s),speed:4.5}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),keepClear:()=>quiet,oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as {onItsWay(pose:unknown,planned:unknown):boolean};

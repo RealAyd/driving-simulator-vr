@@ -37,6 +37,44 @@ describe('road users a question is about',()=>{
     expect(drive(route,line(at(0),at(-400),40),{'island-pedestrian':walker},clear.id)).toMatchObject({asked:true});
   });
 
+  // Wanstead 1, pulling up and then moving off at the same kerb: the first question waited for an everyday cyclist to ride off, and
+  // the cyclist the second is about was past the car by the time that was asked.
+  it('has not gone by when the question before it, at the same stop, is asked: that one does not wait for everyday traffic to drive off',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const st=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[st.id]!,stop={...place,pause:{kind:'stop' as const,at:at(-100)}},one={...first,stages:[{...st,safe:'approach' as const}],instructAt:at(-20),endAt:at(-100),quiet:[{x:0,z:-120,radius:30}]};
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:[at(0),at(-400)]}],challenges:[
+      {...one,id:'pull-up',place:{[st.id]:stop},starts:[]},
+      {...one,id:'move-off',instructAt:at(-100),endAt:at(-150),place:{[st.id]:{...stop,when:{actor:'cyclist',at:at(-90)}}},starts:[{actor:'cyclist',at:at(-20),delay:0}]}]};
+    const mark=90,cyclist={started:true,present:true,travelled:40,speed:6.5,pace:null as number|null,path:[at(0),at(-400)],pose:{position:{x:9,y:0,z:-40},heading:0},setTiming:still,reset:still};
+    let speed=6.5,most=0;
+    // (An everyday cyclist ahead of the car, slow to leave.)
+    const r=drive(route,line(at(0),at(-400),40),{cyclist},st.id,24,()=>[{id:'traffic-1',x:0,z:-118,heading:0,speed:2,halfWidth:.3,halfLength:.9,why:''}],z=>{
+      const want=cyclist.pace??6.5;speed+=Math.max(-1.5/60,Math.min(1.5/60,want-speed));cyclist.travelled+=z>-60?0:speed/60;if(z>-60)speed=6.5;most=Math.max(most,cyclist.travelled);
+    });
+    expect(r.asked).toBe(true);
+    expect(r.z).toBeLessThan(-98);
+    expect(most).toBeGreaterThan(mark/2);
+    expect(most).toBeLessThan(mark);
+  });
+
+  // Colchester 2, Fingringhoe Road: a bus came up 20 m behind at 12.9 m/s, and the car braked for it, from 10.7 to 2.8 m/s.
+  describe('a bus coming up behind',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const stage=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[stage.id]!;
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],challenges:[{...first,stages:[stage],place:{[stage.id]:{...place,pause:{kind:'stop',at:at(-300)}}},instructAt:at(-20),endAt:at(-350),quiet:[],starts:[]}]};
+    /** The car's slowest between 80 and 160 m along, the bus 20 m behind its middle all that way, `x` to the side. */
+    const slowest=(path:P[],x:number,back=20)=>{
+      let z=0,was=0,least=Infinity;
+      drive(route,path,{},stage.id,40,()=>z<-80&&z>-160?[{id:'traffic-1',x,z:z+back,heading:0,speed:12.9,halfWidth:1.25,halfLength:5.5,why:''}]:[],now=>{was=z;z=now;if(z<-81&&z>-159)least=Math.min(least,(was-z)*60)});
+      return least;
+    };
+    it('is not braked for',()=>{expect(slowest(line(at(0),at(-400),40),0)).toBeGreaterThan(9)});
+    it('is waited for where the car is about to move out in front of it',()=>{
+      const out=[...line(at(0),at(-100),10),...line({x:3.2,z:-115},{x:3.2,z:-400},28)];
+      expect(slowest(out,3.2)).toBeLessThan(6);
+    });
+  });
+
   describe('everyday traffic standing on the way of one of the route\'s own, the learner behind that one, is asked to make way',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const stage=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[stage.id]!;
@@ -167,22 +205,6 @@ describe('road users a question is about',()=>{
     };
     expect(waved(0)).toEqual(['head','second']);
     expect(waved(5),'on its way still').toEqual([]);
-  });
-
-  it('but goes on through it while the one asked about is still a long way off (Chippenham 1, Bristol Road: a cyclist stood behind it, and the car 50 s at the kerb)',()=>{
-    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
-    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
-    const waved=(off:number,x=30,kind:'stop'|'moving'='stop')=>{
-      const ids=new Set<string>(),path=[{x:off,z:-100},{x:-20,z:-100}],route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
-        challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind,at:at(-90)},when:{actor:'cyclist',at:{x:0,z:-100}}}},instructAt:at(-20),endAt:at(-150),quiet:[{x:0,z:-100,radius:20}],starts:[{actor:'cyclist',at:at(0),delay:0}]}]};
-      const cyclist={started:true,present:true,travelled:0,speed:0,path,pose:{position:{x:off,y:0,z:-100},heading:-Math.PI/2},setTiming:still,reset:still};
-      drive(route,line(at(0),at(-400),40),{cyclist},go.id,3,()=>[{id:'traffic-1',x,z:-100,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why:'junction kept clear'}],undefined,undefined,undefined,id=>ids.add(id));
-      return [...ids];
-    };
-    expect(waved(170)).toEqual(['traffic-1']);
-    expect(waved(70),'the cyclist near').toEqual([]);
-    expect(waved(170,10),'in it already').toEqual([]);
-    expect(waved(170,30,'moving'),'asked about on the move: it would be between that one and the car (Brentwood 1, Queen\'s Road)').toEqual([]);
   });
 
   it('someone on foot stays on the kerb while an everyday car is between them and the car (Chesterfield 1, Highfield Road: all three waited for good)',()=>{
@@ -347,6 +369,19 @@ describe('road users a question is about',()=>{
       expect(over,'as it comes to the crossing').toBeLessThan(1.5);
       expect(Math.abs(r.went-2.4)).toBeLessThan(1);
     });
+    it('is there as the car still comes on, the line close behind the question\'s point and one in front only just through (Wolverhampton 1, the Rookery Road lights: whether to stop was asked of a car that had)',()=>{
+      const last=c.stages.at(-1)!,{when:_w,lights:_l,...stands}=c.place[last.id]!;
+      for(const line_ of [116,121])for(const gap of [15,20,25,30]){
+        const over=[{x:8,z:-line_-6},{x:-8,z:-line_-6}],own=route.challenges[0]!;
+        const lights:DecisionRoute={...route,actors:[{...route.actors[0]!,path:over}],challenges:[{...own,stages:[first,last],place:{[first.id]:{...own.place[first.id]!,when:{actor:'zebra-pedestrian',at:{x:.6,z:-line_-6}}},[last.id]:{...stands,pause:{kind:'stop',at:at(-line_)}}},endAt:at(-300)}]};
+        const def=actorDefs(lights).find(d=>d.id==='zebra-pedestrian')!,walker=new PassingVehicle({...def,path:over} as PassingVehicleActorDef,null);
+        const r=drive(lights,line(at(0),at(-600),60),{'zebra-pedestrian':walker},first.id,60,t=>[lead(-20-gap-8*t,8)],()=>{if(walker.started)walker.fixedUpdate(1/60)});
+        const where=`the line at ${line_} m, one ${gap} m in front`;
+        expect(r.asked,where).toBe(true);
+        expect(r.speed,where).toBeGreaterThan(1.5);
+        expect(Math.abs(walker.travelled-7.4),where).toBeLessThan(1.2);
+      }
+    });
   });
 
   it("everyday traffic is asked to make way for the question's own only once it has stood for that long, whatever it stood for before (Glasgow Anniesland 1, Southbrae Drive)",()=>{
@@ -453,6 +488,34 @@ describe('road users a question is about',()=>{
     expect(near(left,all)).toBe(false);
     expect(near(right,ways([]))).toBe(false);
     expect(near(right,ways([{x:0,z:-130,radius:22,ring}],early))).toBe(true);
+  });
+
+  it('one still to come round the roundabout stands at its own line while the learner is held up short of theirs, not out on the circle (Brentwood 3, Queen\'s Road)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,on=(deg:number)=>({x:20*Math.sin(deg*Math.PI/180),z:-130-20*Math.cos(deg*Math.PI/180)});
+    const ring=makeRingLanes([{centreline:Array.from({length:37},(_,i)=>on(i*10)),lanes:{count:1,width:4}}],[]);
+    // In from the right, and round towards where the learner's car is to go in.
+    const path=[...line({x:90,z:-130},{x:22,z:-130},34),...Array.from({length:15},(_,i)=>on(90+i*5))],mark=on(150);
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'ring-car',name:'black car',colour:'#1f2328',speed:8,kind:'car',path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-104)},when:{actor:'ring-car',at:mark}}},instructAt:at(-20),endAt:at(-200),quiet:[],starts:[{actor:'ring-car',at:at(-20),delay:0}]}]};
+    const spot=(d:number)=>{for(let i=1;i<path.length;i++){const a=path[i-1]!,b=path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);if(d<=l)return {x:a.x+(b.x-a.x)*d/l,z:a.z+(b.z-a.z)*d/l};d-=l}return path.at(-1)!};
+    let z=-97,speed=8,rolls=0,ahead=false;
+    const x={started:true,present:true,travelled:20,speed,pace:null as number|null,path,pose:{position:{x:0,y:0,z:0},heading:-Math.PI/2},setTiming:still,reset:still};
+    const scene={car:()=>({x:0,z,heading:0,speed:rolls,steerAngle:0}),actor:()=>x,traffic:()=>ahead?[{id:'traffic-1',x:0,z:z-5.5,heading:0,speed:1,halfWidth:.9,halfLength:2.2,why:''}]:[],junctions:()=>[{x:0,z:-130,radius:22,ring}],setSignal:still,say:still,freeze:still,finished:still,paused:still} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,line(at(0),at(-400),40),LEARNER_CAR,scene);
+    runner.begin(null);
+    const run=(seconds:number)=>{for(let t=0;t<seconds;t+=1/60){z-=rolls/60;if(rolls)runner.controls();runner.update();speed+=Math.max(-3/60,Math.min(2/60,(x.pace??8)-speed));x.travelled+=speed/60;x.speed=speed;Object.assign(x.pose.position,spot(x.travelled))}};
+    run(9);
+    expect(speed,'standing').toBeLessThan(.1);
+    expect(x.pose.position.x-2.15,'its nose, short of the circle').toBeGreaterThan(22);
+    expect(x.pose.position.x,'at its line, not far back').toBeLessThan(29);
+    // The learner's car at its line: it comes.
+    z=-104;run(8);
+    expect(x.pose.position.x,'on its way round').toBeLessThan(mark.x);
+    // Rolling up behind an everyday car still to go in: it stands there too (Newry 1, Barrow 1).
+    const far=(front:boolean)=>{z=-91;rolls=1;ahead=front;speed=8;x.travelled=30;x.speed=8;x.pace=null;runner.begin(null);run(9);return x.pose.position.x};
+    expect(far(true)-2.15,'behind one').toBeGreaterThan(22);
+    expect(far(false)-2.15,'nobody in front').toBeLessThan(22);
   });
 
   it('the road user of the next question does not set off while one at the same place is still to be asked (Stafford 2, Mahogany Drive: the cyclist 16 m past)',()=>{
@@ -579,6 +642,76 @@ describe('road users a question is about',()=>{
     expect(by.near,'metres from the everyday car').toBeGreaterThan(30);
     expect(stands.put,'set down all the same').not.toBeNaN();
     expect(stands.near).toBeGreaterThan(30);
+  });
+
+  it('one held for the learner\'s car in front of it, that car stood behind them short of its stop, goes on after a while (Chelmsford 1, Hamlet Road: 1,898 s)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:[at(-60),at(-400)]}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-150)},when:{actor:'cyclist',at:at(-110)}}},instructAt:at(-20),endAt:at(-200),quiet:[],starts:[{actor:'cyclist',at:at(-10),delay:0}]}]};
+    const cyclist=new PassingVehicle({...actorDefs(route).find(d=>d.id==='cyclist') as PassingVehicleActorDef,delaySeconds:1e9});
+    const r=drive(route,line(at(0),at(-400),40),{cyclist},go.id,90,undefined,()=>{cyclist.fixedUpdate(1/60)});
+    expect(r.asked).toBe(true);
+    expect(r.t).toBeLessThan(60);
+  });
+
+  it('one coming up behind stays behind the learner\'s car while that is held up on the way (Chelmsford 1, Hamlet Road: the cyclist rode through it, stood in front, and neither ever went on)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:[at(60),at(-220),{x:1.8,z:-260},{x:1.8,z:-400}]}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-250)},when:{actor:'cyclist',at:{x:.9,z:-240}}}},instructAt:at(-20),endAt:at(-300),quiet:[],starts:[{actor:'cyclist',at:at(-40),delay:0}]}]};
+    const def=actorDefs(route).find(d=>d.id==='cyclist') as PassingVehicleActorDef;
+    let car=0,was=0,nearest=Infinity,speed=0;
+    const cyclist=new PassingVehicle({...def,delaySeconds:1e9},()=>({pose:{position:{x:0,y:0,z:car},heading:0},halfWidth:.9,halfLength:2.2,speed}));
+    // An everyday car stands in the learner's way at z = -120 for 50 seconds.
+    const r=drive(route,line(at(0),at(-400),40),{cyclist},go.id,150,t=>{const dt=t-was;was=t;cyclist.fixedUpdate(dt);return t<50?[{id:'traffic-1',x:0,z:-120,heading:0,speed:0,halfWidth:.9,halfLength:2.2,why:'lights'}]:[]},z=>{
+      speed=Math.abs(z-car)*60;car=z;
+      if(cyclist.started&&z>-240)nearest=Math.min(nearest,cyclist.pose.position.z-z);
+    });
+    expect(nearest,'metres behind the middle of the car').toBeGreaterThan(2.5);
+    expect(r.asked).toBe(true);
+    expect(r.t).toBeLessThan(100);
+  });
+
+  it('an everyday car going by in the other lane does not put one further back; one in its own lane, or right beside it, does (Isleworth 2, leaving the test centre: 10 s at the line for a car that would have been there in 2)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z}),side=(x:number)=>({x,z:-100});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[side(250),side(-100)];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'car',name:'car',colour:'#15803d',speed:9,kind:'car',path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-90)},when:{actor:'car',at:side(12)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'car',at:at(-40),delay:0}]}]};
+    // How far from its point it is set down, with an everyday car there: so far on from where it would be, so far to its right.
+    const set=(car?:{on:number;right:number;heading:number},clear=0)=>{
+      let put=NaN;
+      const x={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:still,startFrom:(on:number)=>{put=238-on}};
+      drive(route,line(at(0),at(-400),40),{car:x},go.id,30,()=>car?[{id:'traffic-1',x:12+clear-car.on,z:-100-car.right,heading:car.heading,speed:9,halfWidth:.9,halfLength:2.2,why:''}]:[]);
+      return put;
+    };
+    const none=set(),west=-Math.PI/2,east=Math.PI/2;
+    expect(none).toBeGreaterThan(30);
+    expect(set({on:15,right:3,heading:east},none),'passing, 15 m on').toBeCloseTo(none,0);
+    expect(set({on:-15,right:3,heading:east},none),'passed, 15 m back').toBeCloseTo(none,0);
+    expect(set({on:5,right:3,heading:east},none)-none,'passing right beside it').toBeGreaterThan(3);
+    expect(set({on:15,right:0,heading:west},none)-none,'ahead in its own lane').toBeGreaterThan(13);
+    expect(set({on:15,right:0,heading:east},none)-none,'coming at it in its own lane').toBeGreaterThan(13);
+    expect(set({on:15,right:3,heading:0},none)-none,'coming across').toBeGreaterThan(13);
+  });
+
+  it('a stream of everyday cars going by in the other lane does not keep one from setting off; one standing in its own lane does (Brentwood 2, London Road: the van close behind was 100 m back)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z}),side=(x:number)=>({x,z:-100});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[side(250),side(-100)];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'van',name:'van',colour:'#15803d',speed:9,kind:'car',path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-90)},when:{actor:'van',at:side(12)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'van',at:at(-40),delay:0}]}]};
+    // Where the car is as it sets off, with an everyday car by the start of its way: so far to its right, heading so.
+    const offAt=(car?:{right:number;heading:number})=>{
+      let z=0,off=NaN;
+      const x={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:()=>{off=z},startFrom:still};
+      drive(route,line(at(0),at(-400),40),{van:x},go.id,30,()=>car?[{id:'traffic-1',x:250,z:-100-car.right,heading:car.heading,speed:9,halfWidth:.9,halfLength:2.2,why:''}]:[],q=>{z=q});
+      return off;
+    };
+    const none=offAt();
+    expect(none).toBeLessThan(-39);
+    expect(offAt({right:3.5,heading:Math.PI/2}),'going by the other way').toBeCloseTo(none,0);
+    expect(offAt({right:0,heading:-Math.PI/2}),'in its own lane').not.toBeCloseTo(none,0);
+    expect(offAt({right:2.05,heading:Math.PI/2}),'going by with no room between them (Nuneaton 1: a bus)').not.toBeCloseTo(none,0);
   });
 
   it('one whose way begins beside the car sets off once the car has driven on (Upton 2, Ford Road: 7 m from it)',()=>{

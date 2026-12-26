@@ -255,7 +255,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
-              message:'Signal left before you pull in, so the cyclist behind knows what you are doing.'}},
+              message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
             {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
               message:'Choose where to stop: on the stretch, well clear of the roundabout and any side road.'}},
             {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
@@ -418,6 +418,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       starts:[{actor:'main-car',at:p(-98.3,422.0),delay:0}],
       endAt:p(87.4,363.2),
       // The corner into Kittoch Street, the junction, Main Street to the right (south), where the grey car comes from, and to the north, where it and the car go.
+      laneClear:true,
       quiet:[{x:-66,z:470,radius:16},{x:102,z:388,radius:14},{x:115.0,z:414.7,radius:18},{x:85.3,z:358.7,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(72.9,399.8)},frame:{yaw:0,pitch:22},state:'On Kittoch Street, the end of the road ahead.'},

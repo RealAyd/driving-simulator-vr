@@ -50,7 +50,7 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
   shifts:[{from:p(141.0,195.0),to:p(120.0,157.5),left:-0.8},{from:p(-522.7,108.9),to:p(-497.8,121.8),left:0.65}],
   actors:[
     {id:'barkbythorpe-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BARKBYTHORPE_CAR)},
-    {id:'humberstone-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HUMBERSTONE_CAR)},
+    {id:'humberstone-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HUMBERSTONE_CAR),signals:[{from:p(-535.9,-1.9),to:p(-533.4,48.8),side:'off'}]},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'waterside-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WATERSIDE_PEDESTRIAN)},
     {id:'wenlock-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(WENLOCK_CAR)},
@@ -366,7 +366,7 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
       place:{
         approach:{pause:{kind:'moving',at:p(128.5,271.7)},when:{actor:'waterside-pedestrian',at:p(139.3,217.7)},frame:{yaw:0,pitch:28},
           state:'On Waterside Road.'},
-        held:{pause:{kind:'stop',at:p(137,233.6)},when:{actor:'waterside-pedestrian',at:p(146.2,219.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(138.1,233.8)},when:{actor:'waterside-pedestrian',at:p(146.2,219.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

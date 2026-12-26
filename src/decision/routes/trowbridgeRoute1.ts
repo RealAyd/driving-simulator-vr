@@ -21,7 +21,7 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
   through:[p(81,397),p(45,335),p(63,215),p(-62,125),p(-22,94),p(350,-35),p(440,-270),p(260,-500),p(50,-525),p(-80,-475),p(-210,-347),p(-340,-280),p(-295,-102),p(-170,60)],
   shifts:[{from:p(76.0,-556.5),to:p(74.2,-556.0),left:-0.3},{from:p(-334.5,-295.0),to:p(-344.2,-271.9),left:0.5}],
   actors:[
-    {id:'orchard-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(ORCHARD_LEFT_CAR)},
+    {id:'orchard-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(ORCHARD_LEFT_CAR),signals:[{from:p(123.1,328),to:p(76,349.1),side:'off'}]},
     {id:'county-way-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(COUNTY_WAY_CROSSING_PEDESTRIAN)},
     {id:'hilperton-roundabout-car',name:'black car',colour:'#1f2328',speed:8,path:pts(HILPERTON_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -202,7 +202,7 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       endAt:p(1.7,97.3),
       quiet:[{x:-61,z:101,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-61.2,132.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the lights on Longfield Road. They are red.'},
+        approach:{pause:{kind:'moving',at:p(-59.8,132)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the lights on Longfield Road. They are red.'},
         clear:{pause:{kind:'stop',at:p(-59,103.6)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[

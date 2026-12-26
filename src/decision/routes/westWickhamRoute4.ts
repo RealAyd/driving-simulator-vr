@@ -98,7 +98,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (In the junction: the oncoming car, not the map, sets when the car gets there.)
   'glebe-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(98.5,541.2)},when:{actor:'high-car',at:p(62.7,531.3)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Station Road. The lights are green.'}},
-  'station-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(116.9,136.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'station-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(110.9,126.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the station lights on Station Road. They are red.'}},
   // (At the line: the roundabout's island hides the car coming round until there.)
   'eden-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-544.4,-641.9)},when:{actor:'ring-car',at:p(-541,-670)},frame:{yaw:-55,pitch:40,shift:-4},
@@ -122,7 +122,8 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
   // And kept left of the splitter island's bollard leaving the Wickham Road roundabout on to High Street (the line
   // passed 1.6 m from it, and the car touched it).
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
-  shifts:[{from:p(-238.4,-281.3),to:p(-267.2,-313.2),left:0.6}],
+  // (Out to the left round the end of the side road's middle line, which it cut by up to 2 m.)
+  shifts:[{from:p(200.9,559.6),to:p(206,567),left:1.3,ease:10},{from:p(-238.4,-281.3),to:p(-267.2,-313.2),left:0.6}],
   actors:[
     {id:'leave-test-centre-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GLEBE_PEDESTRIAN)},
     {id:'high-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HIGH_CAR)},
@@ -277,7 +278,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The junction, and Beckenham Road past it.
       quiet:[{x:100,z:95,radius:26},{x:80,z:72,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(116.9,136.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the station lights.'},
+        approach:{pause:{kind:'moving',at:p(110.9,126.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the station lights.'},
         line:{pause:{kind:'stop',at:p(106.6,119.4)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(106.6,119.4)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

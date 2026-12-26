@@ -51,7 +51,7 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'bredbury-manchester-2',
   title:'Bredbury (Manchester): Brinnington',
   scene:'bredbury-manchester-route-2',
-  briefing:'Bredbury (Manchester), Brinnington: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Bredbury (Manchester), Brinnington: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:325.1,z:-431.9,headingDeg:170},
   // The car park and the test centre's service road, Lingard Lane west over the M60 and the Essex Road mini-roundabout,
   // the Brinnington Road mini-roundabout, Brinnington Road south through the Northumberland Road lights and both signal
@@ -532,6 +532,7 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // standing at the corner for them.)
       starts:[{actor:'home-pedestrian',at:p(280.6,-244.1),delay:0}],
       endAt:p(371.4,-287.3),
+      laneClear:true,
       quiet:[{x:380,z:-266,radius:16},{x:362,z:-257,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(342.2,-253.7)},frame:{yaw:0,pitch:22},state:'Coming along Lingard Lane, the test centre\'s road ahead on the left.'},

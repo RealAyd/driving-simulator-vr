@@ -71,7 +71,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
    "z": 256
   }
  ],
- "shifts": [{"from": {"x": 173.1, "z": 143.5}, "to": {"x": 165, "z": 167.2}, "left": 1.72}],
+ // (In its lane up to where the road parts into two halves ahead: it went over to the middle line before it.)
+ "shifts": [{"from": {"x": -81.2, "z": 323.7}, "to": {"x": -86, "z": 325}, "left": 0.8, "ease": 8}, {"from": {"x": 173.1, "z": 143.5}, "to": {"x": 165, "z": 167.2}, "left": 1.72}],
  "actors": [
     {"id":"upper-grosvenor-pedestrian","name":"pedestrian","colour":"#7c3aed","speed":1.3,"kind":"pedestrian","path":pts(UPPER_GROSVENOR_PEDESTRIAN)},
     {"id":"quarry-zebra-pedestrian","name":"pedestrian","colour":"#b45309","speed":1.3,"kind":"pedestrian","waits":true,"path":pts(QUARRY_ZEBRA_PEDESTRIAN)},
@@ -845,8 +846,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": 171.4,
-       "z": 141.3
+       "x": 173.1,
+       "z": 141.7
       }
      },
      "frame": {

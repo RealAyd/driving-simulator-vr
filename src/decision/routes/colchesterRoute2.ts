@@ -67,7 +67,7 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'leave-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',path:pts([[555.4,-855],[554.9,-828]])},
     {id:'heath-car',name:'green car',colour:'#15803d',speed:9,path:pts(HEATH_CAR)},
     // Behind the car along Fingringhoe Road, to its pull-up, out round it and on.
-    {id:'pass-car',name:'grey car',colour:'#555b63',speed:11,yields:true,path:pts(PASS_CAR)},
+    {id:'pass-car',name:'grey car',colour:'#555b63',speed:11,yields:true,path:pts(PASS_CAR),signals:[{from:p(584.2,174.3),to:p(595.3,211.4),side:'off'}]},
     {id:'weir-car',name:'red car',colour:'#b91c1c',speed:11,path:pts(WEIR_CAR)},
     {id:'black-car',name:'black car',colour:'#1f2328',speed:10,path:pts(BLACK_CAR)},
     // Waiting at the Mersea Road zebra on the left, then across in front of the car.

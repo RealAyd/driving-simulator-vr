@@ -47,7 +47,9 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Airdrie: Aitchison Street and Alexander Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-70,z:44,headingDeg:239},
   through:pts([[-200.0,140.0],[-380.0,290.0],[-577.0,403.0],[-791.0,540.0],[-855.0,655.0],[-380.0,340.0],[20.0,262.0],[300.0,125.0],[200.0,-108.0],[20.0,-12.0],[-75.0,48.0]]),
-  shifts:[{from:p(-671.3,570.2),to:p(-649.9,557.1),left:0.5}],
+  // (The second: straight on from Alexander Street's four lanes in the left-hand one. In the inner one it met the car beside it
+  // where the road narrows to one lane after the lights.)
+  shifts:[{from:p(-671.3,570.2),to:p(-649.9,557.1),left:0.5},{from:p(-487,360),to:p(-446,348.5),left:3.4}],
   actors:[
     {id:'deedes-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(DEEDES_CROSSING_PEDESTRIAN)},
     {id:'deedes-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DEEDES_CAR)},

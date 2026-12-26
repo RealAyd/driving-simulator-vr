@@ -56,7 +56,7 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'farnborough-2',
   title:'Farnborough: Pinehurst, Sulzers and Meadowgate',
   scene:'farnborough-route-2',
-  briefing:'Farnborough, Pinehurst, Sulzers and Meadowgate: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Farnborough, Pinehurst, Sulzers and Meadowgate: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the test centre's car park, on its aisle, facing the way out.
   start:{x:-604.5,z:826,headingDeg:180},
   // The car park aisle and the way out to Hercules Way, Hercules Way south to Aerospace Boulevard, Aerospace Boulevard
@@ -112,6 +112,7 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // through the Boundary Road lights on Farnborough Road: pattern 14, queued beside a car in the other lane, the car
       // stood with its front on the stop line, held by that car, and crept over the line on red when it moved.)
       quietUntil:p(664.2,-419.6),
+      laneClear:true,
       quiet:[{x:-631,z:924,radius:12},{x:-655,z:927,radius:24},{x:-605,z:922,radius:20},{x:-365,z:897,radius:24},{x:-165,z:823,radius:22},
         {x:659,z:-372,radius:22}],
       place:{

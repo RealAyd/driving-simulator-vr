@@ -55,7 +55,7 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'caledon-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CALEDON_RIGHT_CAR)},
     {id:'beancross-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(BEANCROSS_ROUNDABOUT_CAR)},
     {id:'wood-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(WOOD_ROUNDABOUT_CAR)},
-    {id:'dundas-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(DUNDAS_LEFT_CAR)},
+    {id:'dundas-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(DUNDAS_LEFT_CAR),signals:[{from:p(995.5,-726.3),to:p(947.7,-778.6),side:'off'}]},
     {id:'station-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(STATION_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],
@@ -503,7 +503,7 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(576.8,-636.6),delay:0}],
       endAt:p(519.2,-581.0),
       quietUntil:p(490.4,-553.3),
-      quiet:[{x:545,z:-605,radius:42}],
+      quiet:[{x:545,z:-605,radius:42},{x:563,z:-625,radius:42}],
       place:{
         check:{pause:{kind:'stop',at:p(544.7,-605.0)},when:{actor:'cyclist',at:p(558.6,-620.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},

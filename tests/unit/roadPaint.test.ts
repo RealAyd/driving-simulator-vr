@@ -1,10 +1,11 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
-import {junctionMouths,schoolFrontages} from '../../src/world/junctionControls';
-import {pointAtAlong,roadHalfWidth} from '../../src/world/roadGeometry';
+import {behindLine,hasMiddle,junctionMouths,mouthLane,mouthLinePoint,schoolFrontages} from '../../src/world/junctionControls';
+import {lanesOn} from '../../src/world/roadLanes';
+import {pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {RoadPaint,onStroke,overlaps,type PaintKind} from '../../src/world/roadPaint';
-import {prepareRoundabouts} from '../../src/world/roundabouts';
+import {prepareRoundabouts,roundaboutRings} from '../../src/world/roundabouts';
 import {oneStopLine} from '../../src/world/signalLines';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
@@ -120,5 +121,98 @@ describe('at lights',()=>{
   it('one stop line where the road bends at the lights (Stoke, Newcastle Road)',async()=>{
     const l=await place('stoke-on-trent-newcastle-under-lyme-route-1');
     expect(l.signals.find(g=>g.id==='signals-2')!.stops.filter(s=>s.roadId==='newcastle-road-165955485')).toHaveLength(1);
+  });
+});
+
+describe('a junction as the manual draws it (Traffic Signs Manual, chapter 3, figure 3-5; chapter 5, figures 5-1 and 6-3)',()=>{
+  const ends=(m:{strokes:ReadonlyArray<{a:{x:number;z:number};b:{x:number;z:number}}>})=>m.strokes.flatMap(s=>[s.a,s.b]),gap=(p:{x:number;z:number},q:{x:number;z:number})=>Math.hypot(p.x-q.x,p.z-q.z);
+  it('a side road\'s middle line runs right up to its give way line, and the main road\'s edge goes on across the other half (Tottenham, Paisley)',async()=>{
+    for(const scene of ['tottenham-route-1','paisley-route-1']){
+      const l=await place(scene),paint=new RoadPaint(l),streets=junctionMouths(l).filter(m=>m.edge?.length!==0&&hasMiddle(m.road)&&paint.markings.some(p=>p.id===`${m.id}-line`));
+      expect(streets.length).toBeGreaterThan(50);
+      // (On to a roundabout it begins at the far end of the painted island.)
+      const rings=new Set(roundaboutRings(l).flatMap(g=>[...g.roads])),plain=streets.filter(m=>!rings.has(m.main)),near=plain.filter(m=>{const p=mouthLinePoint(m,.65,mouthLane(m)[0]);return ends(paint.laneLines(m.road)).some(q=>gap(p,q)<.6)});
+      expect(near.length/plain.length,scene).toBeGreaterThan(.95);
+      const across=streets.filter(m=>m.across),edges=across.filter(m=>paint.markings.some(p=>p.id===`${m.id}-edge`));
+      expect(edges.length/across.length,scene).toBeGreaterThan(.95);
+      // (It carries on from the give way line's end at the middle, on the side traffic turns in by.)
+      for(const m of edges){
+        const edge=paint.markings.find(p=>p.id===`${m.id}-edge`)!,middle=mouthLinePoint(m,0,mouthLane(m)[0]);
+        for(const s of edge.strokes)expect(s.width).toBe(.1);
+        const left=(q:{x:number;z:number})=>(q.x-middle.x)*middle.dir.z-(q.z-middle.z)*middle.dir.x;
+        expect(Math.max(...ends(edge).map(left)),m.id).toBeLessThan(.3);
+      }
+      const joined=edges.filter(m=>{const p=mouthLinePoint(m,0,mouthLane(m)[0]);return ends(paint.markings.find(e=>e.id===`${m.id}-edge`)!).some(q=>gap(p,q)<1)});
+      expect(joined.length/edges.length,scene).toBeGreaterThan(.97);
+      // None on beyond the line, out in the main road.
+      for(const m of streets){const p=mouthLinePoint(m,0,mouthLane(m)[0]);for(const q of ends(paint.laneLines(m.road)))if(gap(p,q)<5)expect((q.x-p.x)*p.dir.x+(q.z-p.z)*p.dir.z,m.id).toBeLessThan(.2)}
+    }
+  });
+  it('two lanes round a roundabout have a line between them all the way, in the longer marks, one road or several (Lanark)',async()=>{
+    const l=await place('lanark-route-1'),paint=new RoadPaint(l),rings=roundaboutRings(l);
+    expect(rings.length).toBeGreaterThan(1);
+    for(const g of rings){
+      const round=g.line.slice(1).reduce((n,p,i)=>n+gap(p,g.line[i]!),0),painted=[...g.roads].filter(r=>lanesOn(r,1)>1).reduce((n,r)=>n+paint.laneLines(r).strokes.reduce((m,{a,b})=>m+gap(a,b),0),0);
+      if([...g.roads].every(r=>lanesOn(r,1)===2))expect(painted/round).toBeGreaterThan(.6);
+    }
+  });
+  const turn=(p:{a:{x:number;z:number};b:{x:number;z:number}},q:typeof p)=>{const t=Math.atan2(p.b.z-p.a.z,p.b.x-p.a.x)-Math.atan2(q.b.z-q.a.z,q.b.x-q.a.x);return Math.abs(Math.atan2(Math.sin(t),Math.cos(t)))*180/Math.PI};
+  it('the edge across a mouth has no spike in it where the side road bends just before its end (Brentwood, Grantham, Aberdeen)',async()=>{
+    for(const [scene,id] of [['brentwood-routes','mouth-crescent-road-147241450-end-edge'],['grantham-somerby-route-2','mouth-houghton-road-518530610-end-edge'],['aberdeen-north-route-1','mouth-north-donside-road-6247498-start-edge']] as const){
+      const edge=new RoadPaint(await place(scene)).markings.find(m=>m.id===id)!;
+      expect(edge.strokes.length,id).toBeGreaterThan(4);
+      expect(Math.max(...edge.strokes.slice(1).map((s,i)=>turn(edge.strokes[i]!,s))),id).toBeLessThan(35);
+    }
+  });
+  it('nor any of it on the pavement (Kettering, Waverley Road; Perth, Gilsay Place)',async()=>{
+    for(const [scene,id] of [['kettering-route-2','mouth-waverley-road-92097348-start-edge'],['perth-arran-road-route-1','mouth-gilsay-place-1312082841-start-edge']] as const){
+      const l=await place(scene),edge=new RoadPaint(l).markings.find(m=>m.id===id)!;
+      expect(edge.strokes.length,id).toBeGreaterThan(2);
+      for(const {a,b} of edge.strokes)expect(surfaceAt(l,(a.x+b.x)/2,(a.z+b.z)/2)?.kind,id).toBe('carriageway');
+    }
+  });
+  it('no mark goes round a sharp corner: its longer straight part is painted (Swindon, the test centre; Skipton)',async()=>{
+    for(const [scene,id] of [['swindon-route-1','driving-test-centre-167486314'],['skipton-route-1','unclassified-82211217']] as const){
+      const l=await place(scene),{strokes}=new RoadPaint(l).laneLines(l.roads.find(r=>r.id===id)!);
+      expect(strokes.length,id).toBeGreaterThan(4);
+      for(const [i,s] of strokes.slice(1).entries())if(Math.min(...[strokes[i]!.a,strokes[i]!.b].flatMap(p=>[gap(p,s.a),gap(p,s.b)]))<.15)expect(Math.min(turn(strokes[i]!,s),180-turn(strokes[i]!,s)),id).toBeLessThan(30);
+    }
+  });
+  const between=(p:{x:number;z:number},ss:ReadonlyArray<{a:{x:number;z:number};b:{x:number;z:number}}>)=>Math.min(...ss.flatMap(s=>[gap(p,s.a),gap(p,s.b)]));
+  it('a give way line follows the main road\'s edge past the end of its own road on the map, with no hook or fold in it (Fraserburgh, Bromley, Chichester)',async()=>{
+    for(const [scene,id] of [['fraserburgh-route-1','mouth-broad-street-727448374-start'],['bromley-london-route-1','mouth-lytchet-road-607526083-start'],['chichester-route-1','mouth-chichester-bypass-']] as const){
+      const l=await place(scene),all=new RoadPaint(l).markings.filter(m=>m.id.startsWith(id)&&m.kind==='line');
+      expect(all.length,id).toBeGreaterThan(0);
+      for(const {strokes} of all){
+        // (Its nearer row, mark by mark.)
+        const row=strokes.slice(0,strokes.findIndex((s,i)=>i>0&&gap(strokes[i-1]!.b,s.a)>2)>>>0);
+        expect(Math.max(...row.slice(1).map((s,i)=>turn(row[i]!,s))),id).toBeLessThan(45);
+      }
+    }
+  });
+  it('two roads that come out side by side have one line, no end of either across the other\'s way (Swansea, Chichester, Elgin)',async()=>{
+    for(const [scene,one,other] of [['swansea-route-1','mouth-quay-parade-15215845-end-line','mouth-king-s-road-11362091-end-line'],['chichester-route-1','mouth-arundel-road-1394427592-end-line','mouth-arundel-road-1394427593-end-line'],['elgin-route-1','mouth-bridge-street-67144105-start-line','mouth-lamb-street-67144108-start-line']] as const){
+      const l=await place(scene),paint=new RoadPaint(l).markings,[p,q]=[one,other].map(id=>paint.find(m=>m.id===id)!);
+      for(const [m,o] of [[p!,q!],[q!,p!]] as const){
+        const mouth=junctionMouths(l).find(x=>`${x.id}-line`===o.id)!;
+        expect(m.strokes.filter(s=>between(s.a,o.strokes)<4&&behindLine(mouth,{x:(s.a.x+s.b.x)/2,z:(s.a.z+s.b.z)/2})),`${m.id} across the way to ${o.id}`).toEqual([]);
+      }
+    }
+  });
+  it('no triangle between a crossing\'s zigzags, and still one before other lines (Belvedere, Nuxley Road; Luton)',async()=>{
+    for(const [scene,ids] of [['belvedere-london-route-1',['mouth-nuxley-road-34140317-end','mouth-albert-road-263005741-end']],['luton-route-1',['mouth-alma-street-52031540-end']]] as const){
+      const l=await place(scene),paint=new RoadPaint(l);
+      for(const id of ids){
+        expect(kinds(paint,'line').some(m=>m.id===`${id}-line`),id).toBe(true);
+        expect(kinds(paint,'triangle').filter(m=>m.id.startsWith(id)).map(m=>m.id)).toEqual([]);
+      }
+      expect(kinds(paint,'triangle').length).toBeGreaterThan(kinds(paint,'line').length*.6);
+    }
+  });
+  it('a line does not run on round its corner across the mouth of a side road just there (Abergavenny, Holywell Road at Fosterville Crescent)',async()=>{
+    const l=await place('abergavenny-route-1'),own=l.roads.find(r=>r.id==='holywell-road-53027189')!,side=l.roads.find(r=>r.id==='fosterville-crescent-113944521')!;
+    const line=new RoadPaint(l).markings.find(m=>m.id===`mouth-${own.id}-end-line`)!,off=(r:typeof own,p:{x:number;z:number})=>sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r);
+    expect(line.strokes.length).toBeGreaterThan(4);
+    for(const {a,b} of line.strokes){const p={x:(a.x+b.x)/2,z:(a.z+b.z)/2};expect(off(own,p)>.3&&off(side,p)<0).toBe(false)}
   });
 });
