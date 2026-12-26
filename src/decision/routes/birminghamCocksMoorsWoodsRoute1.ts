@@ -194,7 +194,10 @@ export const BIRMINGHAM_COCKS_MOORS_WOODS_ROUTE_1:DecisionRoute=withTurnButtons(
       starts:[{actor:'cyclist',at:p(645.8,32.8),delay:0}],
       endAt:p(613.3,94.8),
       selfCancel:false,
-      quiet:[{x:613,z:95,radius:36}],
+      quiet:[{x:613,z:95,radius:36},
+        // (And the road behind, as far back as the cyclist comes from: held at the end of the first circle, traffic stood in a queue on
+        // the cyclist's way, and touched as it moved.)
+        {x:638,z:47,radius:24},{x:655,z:8,radius:24},{x:663,z:-30,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(624.6,72.5)},frame:{yaw:-15,pitch:28},state:'On Highters Heath Lane.'},
         stopped:{pause:{kind:'stop',at:p(613.3,94.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -250,7 +253,7 @@ export const BIRMINGHAM_COCKS_MOORS_WOODS_ROUTE_1:DecisionRoute=withTurnButtons(
       starts:[{actor:'cyclist',at:p(645.8,32.8),delay:0}],
       endAt:p(596.3,125.4),
       quietUntil:p(577.5,160.7),
-      quiet:[{x:613,z:95,radius:42}],
+      quiet:[{x:613,z:95,radius:42},{x:638,z:47,radius:24},{x:655,z:8,radius:24},{x:663,z:-30,radius:24}],
       place:{
         check:{pause:{kind:'stop',at:p(613.3,94.8)},when:{actor:'cyclist',at:p(621.6,75.5)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
