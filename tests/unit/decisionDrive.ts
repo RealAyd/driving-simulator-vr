@@ -165,7 +165,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     retire:(id,inView,by)=>{background?.retire(id,inView,by);retired.push(id)},
     signals:()=>lights.stops,
     canStand:at=>!obstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
-    holdLights:(at,aspect,others)=>lights.hold(at,aspect,others),
+    holdLights:(at,aspect,others,red)=>lights.hold(at,aspect,others,false,red),
     setSignal:s=>signals.push(s),say:t=>{said.push(t);saidAt.push({text:t,t:driven,x:car.position.x,z:car.position.z,speed:car.speed})},freeze:on=>{frozen=on},
     paused:p=>{
       if(!p)return;
