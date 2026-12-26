@@ -1,4 +1,4 @@
-Part 3 of 8, ff872499: 153 sheets looked at so far.
+Part 3 of 8, ff872499: 52 routes, 154 sheets, all looked at.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -21,6 +21,8 @@ Part 3 of 8, ff872499: 153 sheets looked at so far.
 | odd walker | 2 | bishops-stortford-1 3 | london-road-pedestrian / approach | The one with the pram leans back with bent legs under the pram, as if sitting on nothing |
 | subject too small | 2 | bishops-stortford-1 3 | london-road-pedestrian / approach | The person stepping off the kerb is a speck beside a fence, round a bend |
 | signs and lines | 2 | dunoon-1 11, 12 | ferry-pedestrian | A give way triangle and give way lines lie aslant on the learner's own road, and the answer goes over them without a word about giving way |
+| never asked | 2 | grantham-somerby-3 1 | kfc-lights / approach | The first question comes only after 395 s of driving (elsewhere in this part 103 s at most), so the round gave up on it twice at 150 s |
+| light not to be read | 2 | grantham-somerby-3 1 | kfc-lights / approach | "They are red": the near light is turned side on and shows black; the only red is a dot across the junction |
 | empty street | 1 | brentwood-3 | queens-roundabout, junction-road-right | Nobody on foot and no traffic at the roundabout and on Warley Hill |
 | empty street | 1 | gillingham-1 | bowater-roundabout, will-adams-roundabout | Nobody at two big roundabouts |
 | empty street | 1 | grantham-somerby-3 | barrowby-roundabout, asda-roundabout, belton-lane-lights | Nobody near and no traffic at two roundabouts and the Belton Lane lights |
