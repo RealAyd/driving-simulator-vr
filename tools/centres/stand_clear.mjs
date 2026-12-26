@@ -42,11 +42,13 @@ export function standClear(K,r,{place},path){
   // (At a turn it stands on the road the words turn out of: not at the junction before, where two follow close on one another.)
   const plain=n=>n.toLowerCase().replace(/^the /,'').replace(/[’']/g,'');
   for(const c of app.challenges){
-    const from=/^The end of (.+?)(?: at .+)?, (?:left|right)\b/.exec(c.where)?.[1]??/^(.+?)(?: at (?:the |its ).+)?, (?:left|right) into /.exec(c.where)?.[1],st=c.stages.at(-1),q=c.place[st.id];if(!from||q.pause.kind!=='stop'||/crossing/i.test(c.title))continue;
+    const from=/^The end of (.+?)(?: at .+)?, (?:left|right)\b/.exec(c.where)?.[1]??/^(.+?)(?: at (?:the |its ).+)?, (?:left|right) into /.exec(c.where)?.[1],st=c.stages.at(-1),q=c.place[st.id];if(!from||q.pause.kind!=='stop')continue;
     const m=at(path,cum,points.get(q.pause.at)),on=G.roadsNear(place.roads,m.x,m.z).filter(r=>r.name&&G.sampleRoad(r,m.x,m.z).distance<=G.roadHalfWidth(r)+.5);
-    if(on.length&&!on.some(r=>plain(r.name)===plain(from))){out.push({challenge:c.id,check:'the road before',text:`"${c.where}", but it stands on ${on[0].name} p(${r1(m.x)},${r1(m.z)})`});continue}
+    // (On the road turned into already, it stands at a crossing there, or its last piece has that name.)
+    const [,side,to]=/, (left|right) (?:at .+ )?(?:into|on to) (.+)$/.exec(c.where)??[],named=n=>on.some(r=>plain(r.name)===plain(n));if(to&&named(to)&&!named(from))continue;
+    if(on.length&&!named(from)){out.push({challenge:c.id,check:'the road before',text:`"${c.where}", but it stands on ${on[0].name} p(${r1(m.x)},${r1(m.z)})`});continue}
     // (Nor with another road on that side still between it and its own: that one is the next. One it stands level with counts as passed.)
-    const [,side,to]=/^.+?, (left|right) into (.+)$/.exec(c.where)??[];if(!side)continue;
+    if(!side||!/ into /.test(c.where))continue;
     if(!K.mouths.has(place))K.mouths.set(place,K.controls.junctionMouths(place).map(q=>({at:K.controls.mouthPoint(q,0,q.road.oneway?0:q.road.lanes.width/2),road:q.road})));
     const s0=points.get(q.pause.at),h=way.dir(s0);let turn=s0;while(turn<s0+45&&turn<cum.at(-1)-1){const f=way.dir(turn);if(f.x*h.x+f.z*h.z<.87)break;turn+=.5}
     for(const o of K.mouths.get(place)){
