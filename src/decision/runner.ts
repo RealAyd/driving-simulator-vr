@@ -1065,7 +1065,8 @@ export class DecisionRunner{
    * a while, began the count again and the car stood there for minutes: Oban 1, Lynn Road).
    */
   private lastResorts():void{
-    if(this.carS()>this.nowhereFrom+STOOD_BY||this.carS()<this.nowhereFrom-STOOD_BY){this.nowhereFrom=this.carS();this.nowhere=0}else this.nowhere+=1/60;
+    // (Its own backing up to make room gets it nowhere: counted from the start again by that, it stood 68 s. Fraserburgh 1.)
+    if(this.carS()>this.nowhereFrom+STOOD_BY||this.carS()<this.nowhereFrom-STOOD_BY-BACKS*BACK_DISTANCE){this.nowhereFrom=this.carS();this.nowhere=0}else this.nowhere+=1/60;
     const car=this.scene.car(),s=this.carS(),traffic=this.scene.traffic?.()??[],find=(id:string|undefined)=>traffic.find(q=>q.id===id);
     // (On its way: having backed to make room, it is no further on.)
     if(this.stoodAt===null||s>this.stoodAt+STOOD_BY){this.stoodAt=s;this.moved()}
