@@ -296,6 +296,18 @@ export function misplaced(p:Awaited<ReturnType<typeof drive>>['pauses'][number])
   return u.meets!==null&&u.meets>=u.speed?null:`${who}, already in the car's way or not coming`;
 }
 
+/** What a question's words say its lights show: of the lights, not of a car or a road's name ("on Green Lane"). */
+const COLOUR_SAID=/\b(?:are|is|at|on|to|turned|gone|stay) (red|green|amber)\b(?! [A-Z])/;
+/** What is wrong with the learner's own lights at a pause, if anything: another colour than the question's words say, or, where they name
+ * none, than it is set to be asked at. (Red and amber is neither.) */
+export function miscoloured(p:Awaited<ReturnType<typeof drive>>['pauses'][number]):string|null{
+  const l=p.at.challenge.lights,set=p.at.place.lights,moving=p.at.place.pause.kind==='moving';
+  const said=COLOUR_SAID.exec(p.at.place.state)?.[1]??(set==='late-amber'?'amber':set==='red'&&!moving?undefined:set);
+  if(!l||!said)return null;
+  const own=p.lights.map(q=>({...q,off:Math.hypot(q.x-l.x,q.z-l.z)})).sort((a,b)=>a.off-b.off)[0],shows=own&&own.off<15?own.state:'nothing';
+  return shows===said?null:`${p.at.challenge.id}/${p.at.stage.id}: said to be ${said}, the lights show ${shows}`;
+}
+
 export const segDistance=(a:{x:number;z:number},b:{x:number;z:number},p:{x:number;z:number})=>{
   const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));
   return Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z);

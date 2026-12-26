@@ -75,6 +75,9 @@ export interface ChallengeDef extends ChallengeLogic{
   /** Background traffic kept out of `quiet` until the car passes here (by default, endAt): a narrow street just past
    * the challenge, with no room to meet traffic. */
   quietUntil?:Vec2;
+  /** Everyday traffic is told of the lane the car turns into as well, back from there: none comes along it that turns off just short of the
+   * car. Only where one after another does: "go" waits for one coming anyway (comingNear.ts). */
+  laneClear?:true;
   selfCancel?:false;
   /** The bus (a road user of the route) standing in the car's lane that it goes round here (roundBus.ts, passingBus.ts). */
   passes?:string;
