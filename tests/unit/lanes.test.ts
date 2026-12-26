@@ -1,4 +1,6 @@
 import {describe,expect,it} from 'vitest';
+import {loadScene} from './decisionDrive';
+import {Line,overMiddle} from '../../src/test/drivable';
 import {parseLocation,type Location,type Vec2} from '../../src/contracts';
 import {decisionPath,laneGates,routeBlocks} from '../../src/decision/plan';
 import {ALL_ROUTES} from '../../src/decision/routes';
@@ -147,4 +149,23 @@ describe('the other cars',()=>{
     expect(seen.between/(seen.middle+seen.between)).toBeLessThan(.1);
     expect(lanes.size).toBeGreaterThan(1);
   },120000);
+});
+
+describe('the way at a line and past what is parked',()=>{
+  // Before, by more than it had to be: 1.57 m over the middle at Hendon 2 to be in its lane at a line; out past parked cars on to an island's
+  // hatching (Wood Green 1, Erith 1).
+  for(const [id,x,z,was] of [['hendon-london-2',179.2,163.1,1.57],['dumfries-1',-251.4,-120.5,.41],['wood-green-london-1',418,-106,1.04],['erith-london-1',-113,753,.79]] as const)it(`stays off the middle line and the hatching (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),line=new Line(decisionPath(place,route,keepClear)!);
+    let near=0,most=0;
+    for(let s=1;s<line.length-1;s+=.5){const p=line.at(s);if(Math.hypot(p.x-x,p.z-z)<4){near++;most=Math.max(most,overMiddle(place,p,line.dir(s)))}}
+    expect(near).toBeGreaterThan(0);
+    expect(most,`over by ${most.toFixed(2)} m, ${was} before`).toBeLessThan(.06);
+  },60_000);
+
+  // Before: out round a car parked just before it, 1.9 m from its middle.
+  it('goes by a car waiting to turn with room between (Exeter 1, Thorverton Road)',async()=>{
+    const route=ALL_ROUTES.find(r=>r.id==='exeter-1')!,{place,keepClear}=await loadScene(route),line=new Line(decisionPath(place,route,keepClear)!);
+    let least=Infinity;for(let s=1;s<line.length-1;s+=.25){const p=line.at(s);least=Math.min(least,Math.hypot(p.x-152.2,p.z-25.1))}
+    expect(least).toBeGreaterThan(2.4);
+  },60_000);
 });
