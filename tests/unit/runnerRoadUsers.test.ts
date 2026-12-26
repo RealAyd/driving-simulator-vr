@@ -24,7 +24,7 @@ function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:
     if(go){go=false;runner.submit(answer!);runner.continue()}
     car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update();each?.(car.position.z);
   }
-  return {asked,z:car.position.z,t};
+  return {asked,z:car.position.z,t,speed:car.speed};
 }
 const line=(a:P,b:P,n:number):P[]=>Array.from({length:n+1},(_,i)=>({x:a.x+(b.x-a.x)*i/n,z:a.z+(b.z-a.z)*i/n}));
 
@@ -35,6 +35,28 @@ describe('road users a question is about',()=>{
     const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},challenges:[{...first,stages:[clear],place:{[clear.id]:{...place,pause:{kind:'stop',at:at(-100)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'island-pedestrian',at:at(-20),delay:0}]}]};
     const walker={started:true,present:true,travelled:3,path:[{x:4,z:-100-beyond},{x:-4,z:-100-beyond}],pose:{position:{x:1,y:0,z:-100-beyond},heading:0},setTiming:still,reset:still};
     expect(drive(route,line(at(0),at(-400),40),{'island-pedestrian':walker},clear.id)).toMatchObject({asked:true});
+  });
+
+  describe('everyday traffic standing on the way of one of the route\'s own, the learner behind that one, is asked to make way',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const stage=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[stage.id]!;
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{...from.actors[0]!,id:'own-car',kind:'car',path:[at(-20),at(-300)]}],challenges:[{...first,stages:[stage],place:{[stage.id]:{...place,pause:{kind:'stop',at:at(-200)}}},instructAt:at(-150),endAt:at(-250),quiet:[],starts:[]}]};
+    /** Who is asked, and when: one standing `d` metres in front of the route's own car, `x` to the side. */
+    const asked=(d:number,x=0)=>{
+      const own={started:true,present:true,speed:0,travelled:40,path:route.actors[0]!.path,pose:{position:{x:0,y:0,z:-60},heading:0},setTiming:still,reset:still};
+      let now=0;const by:Array<{id:string;t:number}>=[];
+      drive(route,line(at(0),at(-400),40),{'own-car':own},stage.id,60,t=>{now=t;return [{id:'traffic-1',x,z:-60-d,heading:Math.PI,speed:0,halfWidth:.9,halfLength:2.2,why:'letting learner by'}]},undefined,id=>{by.push({id,t:now})});
+      return by[0];
+    };
+    it('also a hand\'s width further off than it is looked for at first (Cardiff Llanishen 4, Parc Tŷ Glas: 12.06 m, and the learner\'s car stood there for good)',()=>{
+      expect(asked(11.9)!.t).toBeLessThan(9);
+      expect(asked(12.06)).toMatchObject({id:'traffic-1'});
+      expect(asked(12.06)!.t).toBeLessThan(11);
+    });
+    it('and further off still after longer, but nobody off its way',()=>{
+      expect(asked(25)!.t).toBeLessThan(25);
+      expect(asked(25,8)).toBeUndefined();
+    });
   });
 
   describe('the answer to go, with the road user it names gone by, comes',()=>{
@@ -227,6 +249,46 @@ describe('road users a question is about',()=>{
       expect(r.front+5.5,'all of it past the line').toBeLessThan(-142);
       expect(r.z,'the car still on its way to the line').toBeGreaterThan(-125);
       expect(ask(bus,3.2).t,'one in the other lane is no matter').toBeLessThan(r.t-5);
+    });
+    it('through first too where they queue, and the question, about a car, does not wait (Brentwood 2, The Drive mini-roundabout)',()=>{
+      const own={...from.actors[0]!,id:'own-car',kind:'car' as const,path:[at(-300),at(-150)]},first=route.challenges[0]!;
+      const about:DecisionRoute={...route,actors:[own],challenges:[{...first,place:{...first.place,[near]:{...first.place[near]!,when:{actor:'own-car',at:at(-150)}}}}]};
+      const r=ask(t=>t<6?-47-8*t:-95-2.4*(t-6),0,about);
+      expect(r.asked).toBe(true);
+      expect(r.front+5.5).toBeLessThan(-142);
+      expect(r.z,'asked where it is written').toBeGreaterThan(-104);
+    });
+    /** The one in front goes on at `on` m/s, and stands at z = -130 for as long as the other is on the move, and near. The question's
+     * point is `asks` metres on. */
+    const crossed=(on:number,asks=100)=>{
+      const own={...from.actors[0]!,id:'own-car',kind:'car' as const,speed:9,path:[{x:120,z:-150},{x:-60,z:-150}]},first=route.challenges[0]!;
+      const about:DecisionRoute={...route,actors:[own],challenges:[{...first,place:{...first.place,[near]:{...first.place[near]!,pause:{kind:'moving',at:at(-asks)},when:{actor:'own-car',at:{x:12,z:-150}}}},starts:[{actor:'own-car',at:at(-20),delay:0}]}]};
+      const def=actorDefs(about).find(d=>d.id==='own-car') as PassingVehicleActorDef,car=new PassingVehicle({...def,delaySeconds:1e9});
+      let z=-60,was=0,stood=0,passed=NaN;
+      const ahead=(t:number)=>{
+        const dt=t-was;was=t;car.fixedUpdate(dt);
+        const stops=z<-128&&z>-135&&car.started&&car.speed>.3&&car.pose.position.x<70,v=z>-120?8:on;
+        if(stops)stood+=dt;else z-=v*dt;
+        if(z<-153.5&&Number.isNaN(passed))passed=car.pose.position.x;
+        return [{id:'traffic-1',x:0,z,heading:0,speed:stops?0:v,halfWidth:.9,halfLength:2.2,why:stops?'crossing own-car':''}];
+      };
+      const r=drive(about,line(at(0),at(-600),60),{'own-car':car},near,60,ahead,undefined,undefined,c.stages.at(-1)!.accepted[0] as string[]);
+      return {...r,passed,stood,off:Math.abs(car.pose.position.x-12)};
+    };
+    it('one that stops for the car the question is about goes first: that one stands for it (Brentwood 1, the Crown Street mini-roundabout: each stood for the other, and the learner behind)',()=>{
+      const r=crossed(8);
+      expect(r.asked).toBe(true);
+      expect(r.passed,'through before the other came').toBeGreaterThan(12);
+      expect(r.off,'and that one at its place as the question comes').toBeLessThan(2);
+      expect(r.stood).toBeLessThan(8);
+    });
+    it('and the question still comes on the move (Brentwood 1, Chatham Way and Wilson\'s Corner: that one set off too late, and the learner was asked standing at the line)',()=>{
+      for(const on of [3,4,5]){
+        const r=crossed(on,131);
+        expect(r.asked,`${on} m/s`).toBe(true);
+        expect(r.speed,`${on} m/s`).toBeGreaterThan(1.5);
+        expect(r.off,`${on} m/s`).toBeLessThan(2);
+      }
     });
     it('no matter where the car is asked to pull up',()=>{
       const pullUp:DecisionRoute={...route,challenges:[{...route.challenges[0]!,stages:[{...stages[0]!,safe:'approach'},stages[1]!]}]};
