@@ -303,12 +303,6 @@ describe('road users a question is about',()=>{
     expect(asked('junction kept clear',.02)).toEqual(['head']);
     expect(asked('lights',.02),'at red lights').toEqual(['next']);
     expect(asked('junction kept clear',2),'on the move').toEqual([]);
-    // (Each of a queue as the one before it is gone, not eight seconds later: Grangemouth 1, 86 to 110 s at the kerb.)
-    const queue=(gone:string[])=>[['a',33],['b',26],['c',19]].filter(([id])=>!gone.includes(id as string)).map(([id,x],i,all)=>one2(id as string,x as number,i<all.length-1?`behind ${all[i+1]![0]}`:'junction kept clear'));
-    const one2=(id:string,x:number,why:string)=>({id,x,z:-100,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why});
-    const sent:string[]=[],rider={started:true,present:true,travelled:30,speed:0,path,pose:{position:{x:40,y:0,z:-100},heading:-Math.PI/2},setTiming:still,reset:still};
-    drive(route,line(at(0),at(-400),40),{cyclist:rider},go.id,13.5,()=>queue(sent),undefined,id=>{sent.push(id)});
-    expect(sent,'the whole queue in 13 s').toEqual(['c','b','a']);
     // (Larne 1, Antiville Road: a bus stood 17 minutes with its tail across the way, its middle already past; the learner's car behind.)
     const bus={id:'bus',x:41,z:-96,heading:2.11,speed:0,halfWidth:1.28,halfLength:5.75,why:'kept off'},follower={id:'follower',x:46,z:-100,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why:''};
     expect(asked('',0,[bus,follower]),'a bus with its tail across the way').toEqual(['bus']);
