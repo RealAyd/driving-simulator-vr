@@ -1,4 +1,4 @@
-Part 7 of 8, ff872499: 39 of 51 routes, 115 sheets, the rest to come.
+Part 7 of 8, ff872499: 45 of 51 routes, 133 sheets, the rest to come.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -71,3 +71,12 @@ Part 7 of 8, ff872499: 39 of 51 routes, 115 sheets, the rest to come.
 | subject covered | 1 | ipswich-1 13 | bluestem-east-pedestrian / approach | The one stepping off, in red, stands before a parked orange pickup, a few pixels |
 | subject too small | 1 | ipswich-1 15 | bluestem-north-pedestrian / approach | The one stepping off is a pale speck before parked cars |
 | empty street | 1 | horsforth-1 3 | several / approach, clear | Nobody at the roundabout and the pull up (3, 4, 6) |
+| subject covered | 1 | rotherham-1 5 | tenter-left / approach, clear | The Hope Street name plate stands across the learner's car, seen small from high up (5, 6) |
+| empty street | 1 | rotherham-1 1 | several / approach, clear | Nobody at the Car Hill roundabout, both times (1, 2, 11, 12) |
+| subject covered | 2 | scarborough-1 14 | hinderwell-pedestrian / approach | The one stepping off, in black, stands before a parked black car; cannot be told from it |
+| subject covered | 2 | shrewsbury-1 1 | stafford-pedestrian / approach | The one stepping off is far to the right, beyond a car park round the bend; the road he steps into cannot be seen as the car's own |
+| empty street | 1 | shrewsbury-1 3 | several / approach, clear | Nobody at the three roundabouts and the Harlescott Lane turn (2-6, 11-14) |
+| signs and lines | 1 | barrow-in-furness-1 13 | ramsden-zebra / clear | The zigzags before the zebra are two short strokes on each side, none in the middle; the car stands on the left one |
+| subject too small | 1 | barrow-in-furness-1 12 | ramsden-zebra / approach | The zebra lies edge-on, a white streak; the one stepping on is a dark speck between two walkers |
+| empty street | 1 | barrow-in-furness-1 4 | several / approach, clear | Nobody at the roundabout and the zebra (4, 13) |
+| subject covered | 1 | leicester-cannock-street-1 13 | wenlock-right / clear | The Cannock Street name plate stands before the learner's car, seen from high up |
