@@ -1,4 +1,4 @@
-Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 104 sheets, 35 routes looked at so far.
+Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 116 sheets, 39 routes looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -69,3 +69,12 @@ Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 104 sheets, 35
 | walks at the road | 1 | folkestone-1 13 | earls-right / approach | One of the crowd (walker-127) walks at Shorncliffe Road 5.5 m ahead, no crossing |
 | subject covered | 1 | folkestone-1 1 | bouverie-left / approach | Upright only: posts, a sign and a person before the learner's car |
 | empty street | 1 | folkestone-1 5, 6 | - | Roundabout with one car |
+| subject too small | 2 | bolton-manchester-1 1 | weston-pedestrian / approach | "Someone was stepping off the kerb ahead": 61 m off round the bend, half behind a tree's crown, one of five small people there |
+| bus | 2 | bolton-manchester-1 11 | grecian-left / approach | Two buses stand nose to side, blocked by one another, in the side road's mouth opposite (partly under the panel) |
+| walks at the road | 1 | bolton-manchester-1 13 | grecian-pedestrian / approach | One of the crowd (walker-133) walks at the road 6 m ahead, no crossing |
+| overlap | 1 | bolton-manchester-1 6 | manchester-crossing / approach | One walks through one who stands talking (0.23 m), beside the crossing |
+| indicator dark | 2 | ashfield-1 2 | hamilton-mini-left / clear | Signal left is on, no amber on its side; upright it is lit |
+| empty street | 1 | ashfield-1 4, 6, 7, 10-13, 15 | - | Estate edge: nobody in eight of fifteen |
+| empty street | 1 | enniskillen-1 1, 2, 8, 11, 15, 16 | - | Three roundabouts with one car each |
+| empty street | 1 | bolton-manchester-1 7, 9, 10 | - | Orlando Street with nobody |
+| empty street | 1 | basildon-1 4 | - | Mini-roundabout with nobody |
