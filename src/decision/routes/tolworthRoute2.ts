@@ -49,7 +49,7 @@ export const TOLWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'tolworth-london-2',
   title:'Tolworth: Upper Brighton Road and Red Lion Road',
   scene:'tolworth-route-2',
-  briefing:'Tolworth, Upper Brighton Road and Red Lion Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Tolworth, Upper Brighton Road and Red Lion Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:245.25,z:-185.78,headingDeg:114.79},
   // Sage Yard and Douglas Road, Ewell Road through the Ditton Road lights, Kingsdowne Road, the Upper Brighton Road
   // roundabout, Upper Brighton Road and Hook Road, Thornhill Road, the Red Lion Road mini-roundabout, Red Lion Road,

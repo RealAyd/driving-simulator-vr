@@ -53,7 +53,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'stafford-2',
   title:'Stafford: Chell Road and Doxey Road',
   scene:'stafford-route-2',
-  briefing:'Stafford, Chell Road and Doxey Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Stafford, Chell Road and Doxey Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:34.5,z:-307.54,headingDeg:352.41},
   // The way out and Greyfriars Way, Greyfriars Place down to the Pans Road lights, Pans Road, Foregate Street, the Gaol
   // Square one-way system, Chell Road, the Broad Eye roundabout, Broad Eye Bridge, Doxey Road, Timberfields Road and

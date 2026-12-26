@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
-import {hasMiddle,junctionMouths,mouthLane,mouthLinePoint,schoolFrontages} from '../../src/world/junctionControls';
+import {behindLine,hasMiddle,junctionMouths,mouthLane,mouthLinePoint,schoolFrontages} from '../../src/world/junctionControls';
 import {lanesOn} from '../../src/world/roadLanes';
 import {pointAtAlong,roadHalfWidth,surfaceAt} from '../../src/world/roadGeometry';
 import {RoadPaint,onStroke,overlaps,type PaintKind} from '../../src/world/roadPaint';
@@ -176,6 +176,37 @@ describe('a junction as the manual draws it (Traffic Signs Manual, chapter 3, fi
       const l=await place(scene),{strokes}=new RoadPaint(l).laneLines(l.roads.find(r=>r.id===id)!);
       expect(strokes.length,id).toBeGreaterThan(4);
       for(const [i,s] of strokes.slice(1).entries())if(Math.min(...[strokes[i]!.a,strokes[i]!.b].flatMap(p=>[gap(p,s.a),gap(p,s.b)]))<.15)expect(Math.min(turn(strokes[i]!,s),180-turn(strokes[i]!,s)),id).toBeLessThan(30);
+    }
+  });
+  const between=(p:{x:number;z:number},ss:ReadonlyArray<{a:{x:number;z:number};b:{x:number;z:number}}>)=>Math.min(...ss.flatMap(s=>[gap(p,s.a),gap(p,s.b)]));
+  it('a give way line follows the main road\'s edge past the end of its own road on the map, with no hook or fold in it (Fraserburgh, Bromley, Chichester)',async()=>{
+    for(const [scene,id] of [['fraserburgh-route-1','mouth-broad-street-727448374-start'],['bromley-london-route-1','mouth-lytchet-road-607526083-start'],['chichester-route-1','mouth-chichester-bypass-']] as const){
+      const l=await place(scene),all=new RoadPaint(l).markings.filter(m=>m.id.startsWith(id)&&m.kind==='line');
+      expect(all.length,id).toBeGreaterThan(0);
+      for(const {strokes} of all){
+        // (Its nearer row, mark by mark.)
+        const row=strokes.slice(0,strokes.findIndex((s,i)=>i>0&&gap(strokes[i-1]!.b,s.a)>2)>>>0);
+        expect(Math.max(...row.slice(1).map((s,i)=>turn(row[i]!,s))),id).toBeLessThan(45);
+      }
+    }
+  });
+  it('two roads that come out side by side have one line, no end of either across the other\'s way (Swansea, Chichester, Elgin)',async()=>{
+    for(const [scene,one,other] of [['swansea-route-1','mouth-quay-parade-15215845-end-line','mouth-king-s-road-11362091-end-line'],['chichester-route-1','mouth-arundel-road-1394427592-end-line','mouth-arundel-road-1394427593-end-line'],['elgin-route-1','mouth-bridge-street-67144105-start-line','mouth-lamb-street-67144108-start-line']] as const){
+      const l=await place(scene),paint=new RoadPaint(l).markings,[p,q]=[one,other].map(id=>paint.find(m=>m.id===id)!);
+      for(const [m,o] of [[p!,q!],[q!,p!]] as const){
+        const mouth=junctionMouths(l).find(x=>`${x.id}-line`===o.id)!;
+        expect(m.strokes.filter(s=>between(s.a,o.strokes)<4&&behindLine(mouth,{x:(s.a.x+s.b.x)/2,z:(s.a.z+s.b.z)/2})),`${m.id} across the way to ${o.id}`).toEqual([]);
+      }
+    }
+  });
+  it('no triangle between a crossing\'s zigzags, and still one before other lines (Belvedere, Nuxley Road; Luton)',async()=>{
+    for(const [scene,ids] of [['belvedere-london-route-1',['mouth-nuxley-road-34140317-end','mouth-albert-road-263005741-end']],['luton-route-1',['mouth-alma-street-52031540-end']]] as const){
+      const l=await place(scene),paint=new RoadPaint(l);
+      for(const id of ids){
+        expect(kinds(paint,'line').some(m=>m.id===`${id}-line`),id).toBe(true);
+        expect(kinds(paint,'triangle').filter(m=>m.id.startsWith(id)).map(m=>m.id)).toEqual([]);
+      }
+      expect(kinds(paint,'triangle').length).toBeGreaterThan(kinds(paint,'line').length*.6);
     }
   });
 });
