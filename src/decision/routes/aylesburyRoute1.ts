@@ -56,9 +56,9 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // mini-roundabout, Rabans Lane north-east to Bicester Road, Bicester Road (the A41) east through the Meadowcroft and
   // Broadfields roundabouts, the crossings and the Griffin Lane mini-roundabout to the Haydon Road roundabout, all the
   // way round it and back to Griffin Lane, Griffin Lane south-west to Coldharbour Way, Coldharbour Way west through the
-  // Trenchard Street roundabout to the Brunel Road roundabout, Brunel Road north-west, the arm into Smeaton Close, and
-  // the service way.
-  through:pts([[-470.8,4.1],[-475.7,60.3],[-609.7,48.2],[-542.2,-170.3],[-235.2,-412.2],[268.5,-229.4],[625,-104],[600,-118],[455,-140],[355,24],[-100,388],[-323.9,277.6],[-437.1,145.9],[-474,60.3],[-528,19]]),
+  // Trenchard Street roundabout to the Brunel Road roundabout, Brunel Road north-west, and the arm into Smeaton Close, to
+  // the mouth of the service way. (Not up it: cars that come along the arm have no other way on, and stood parked at its end.)
+  through:pts([[-470.8,4.1],[-475.7,60.3],[-609.7,48.2],[-542.2,-170.3],[-235.2,-412.2],[268.5,-229.4],[625,-104],[600,-118],[455,-140],[355,24],[-100,388],[-323.9,277.6],[-437.1,145.9],[-474,60.3],[-493,-14.6]]),
   // Pulled in to the kerb on Griffin Lane (no side roads along this stretch, and room for the cyclist to pass).
   shifts:[{from:p(324.0,80.0),to:p(312.7,98.8),left:.5},{from:p(-486.8,-8.1),to:p(-493.6,-11.9),left:-.5}],
   actors:[
