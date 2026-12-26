@@ -54,7 +54,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_1:DecisionRoute=withTurnButtons(withBe
   id:'leeds-old-fire-station-1',
   title:'Leeds (The Old Fire Station): Oakwood Lane and Oak Tree Drive',
   scene:'leeds-old-fire-station-route-1',
-  briefing:'Leeds (The Old Fire Station), Oakwood Lane and Oak Tree Drive: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Leeds (The Old Fire Station), Oakwood Lane and Oak Tree Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:36.4,z:620.1,headingDeg:179},
   // The car park, Gipton Approach, Wykebeck Valley Road, the mini-roundabout, Oakwood Lane, the Oakwood Lane roundabout,
   // Amberton Road, the Oak Tree Drive roundabout, Oak Tree Drive, the Foundry Approach roundabout, Foundry Approach,

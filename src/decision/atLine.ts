@@ -1,6 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
-import {laneMiddle,lanesOn} from '../world/roadLanes';
+import {dividerOf,laneMiddle,lanesOn} from '../world/roadLanes';
 import type {KerbFootprint} from '../world/townscape';
 import {Line,overMiddle,withBollards} from '../test/drivable';
 import {linesOn,Way,type LineOnWay} from './stopLines';
@@ -13,8 +13,13 @@ import {linesOn,Way,type LineOnWay} from './stopLines';
 /** Half the car across and its length; how far its front stands before the line (metres). */
 export const HALF=.875,LONG=2.03,BEHIND=.6;
 export interface Standing{road:Road;dir:1|-1;s:number;at:Vec2;lanes:number;/** Metres left of the road's middle, as driven. */left:number;/** Radians. */askew:number}
-/** How the car stands at a line on its way; null on a road of one lane its way. */
-export function standsAtLine(place:Location,way:Way,l:LineOnWay):Standing|null{
+/** The nearest corner of the car nearer the middle line than this (metres) is by it. The way is kept .1 clear of that line beside the car
+ * (inLane.ts), and standing a few degrees askew a corner was over it. But turning right the car keeps to the middle: by more than this
+ * (radians) within so far past the line (metres). */
+const BY_MIDDLE=.05,TO_RIGHT=.4,TURNS_BY=24;
+const turnsRight=(way:Way,from:number,line:number)=>{const f=way.dir(from),g=way.dir(line+TURNS_BY);return Math.atan2(f.x*g.z-f.z*g.x,f.x*g.x+f.z*g.z)>TO_RIGHT};
+/** How the car stands at a line on its way; null on a road of one lane its way, but (`near`) where it stands by the middle line and does not turn right. */
+export function standsAtLine(place:Location,way:Way,l:LineOnWay,near=false):Standing|null{
   const s=Math.max(1,l.s-LONG-BEHIND),at=way.at(s),f=way.dir(s);let on:{road:Road;k:ReturnType<typeof sampleRoad>;dir:1|-1}|null=null;
   for(const road of roadsNear(place.roads,at.x,at.z)){
     const k=sampleRoad(road,at.x,at.z),c=k.direction.x*l.line.dir.x+k.direction.z*l.line.dir.z;
@@ -22,7 +27,9 @@ export function standsAtLine(place:Location,way:Way,l:LineOnWay):Standing|null{
   }
   if(!on)return null;
   const {road,k,dir}=on,lanes=lanesOn(road,dir),d={x:k.direction.x*dir,z:k.direction.z*dir};
-  return lanes<2?null:{road,dir,s,at,lanes,left:-k.lateral*dir,askew:Math.atan2(f.x*d.z-f.z*d.x,f.x*d.x+f.z*d.z)};
+  const askew=Math.atan2(f.x*d.z-f.z*d.x,f.x*d.x+f.z*d.z),corner=-(k.lateral+dividerOf(road))*dir-HALF*Math.cos(askew)-LONG*Math.abs(Math.sin(askew));
+  if(lanes<2&&!(near&&lanes===1&&!road.oneway&&corner<BY_MIDDLE&&!turnsRight(way,s,l.s)))return null;
+  return {road,dir,s,at,lanes,left:-k.lateral*dir,askew};
 }
 
 /** Off its lane's middle by more than this it is put right, up to so much (metres); over how much of the way before the line and after it, the gentlest that fits. */
@@ -53,7 +60,7 @@ export function inLaneAtLines(place:Location,path:Vec2[],gates:ReadonlyArray<{x:
   for(const l0 of lines){
     if(on.path!==now){on=new Way(now);onIt=linesOn(place,on)}
     const way=on,l=onIt.filter(q=>q.line===l0.line||q.line.id===l0.line.id).sort((a,b)=>Math.abs(a.s-l0.s)-Math.abs(b.s-l0.s))[0];
-    const st=l&&standsAtLine(place,way,l);if(!st)continue;
+    const st=l&&standsAtLine(place,way,l,true);if(!st)continue;
     const far=(g:Vec2)=>Math.hypot(g.x-st.at.x,g.z-st.at.z),gate=gates.filter(g=>g.lanes>1&&g.dir===st.dir&&g.road===st.road&&far(g)<NEAR).sort((a,b)=>far(a)-far(b))[0];
     // (None known on this piece of road, as where the line is just past its beginning: in the lane it is nearest.)
     const middle=(n:number)=>laneMiddle(st.road,st.dir,n),nearest=Array.from({length:st.lanes},(_,i)=>i+1).reduce((a,b)=>Math.abs(st.left-middle(b))<Math.abs(st.left-middle(a))?b:a);

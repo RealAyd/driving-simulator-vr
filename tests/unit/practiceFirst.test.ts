@@ -30,13 +30,18 @@ it('the first scenario practised by itself starts a little before it, as any oth
   }
 },60_000);
 
-it('nor does it start on a roundabout, or just short of a bend (Gillingham 3, Ipswich 1: 30 m before it was on the ring)',async()=>{
-  for(const id of ['gillingham-3','ipswich-1']){
+it('nor does any start on a roundabout, in a junction or just short of a bend; moving off starts at the kerb (Gillingham 3, Ipswich 1, Brentwood 1 and 3)',async()=>{
+  for(const [id,which] of [['gillingham-3',0],['ipswich-1',0],['brentwood-3','hunter-zebra'],['brentwood-1','rose-valley-pull-up']] as const){
     const written=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(written),path=decisionPath(place,written,keepClear)!,route=withStops(place,written,path),still=()=>{},discs=junctionDiscs(place);
+    const k=typeof which==='number'?which:route.challenges.findIndex(c=>c.id===which),line=new Line(path);
     const scene={car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,traffic:()=>[],junctions:()=>discs,setSignal:still,say:still,freeze:still,paused:still,finished:still,holdLights:still} as unknown as RunnerScene;
-    const alone=new DecisionRunner(route,path,LEARNER_CAR,scene).startPose(0),line=new Line(path),told=line.at((new DecisionRunner(route,path,LEARNER_CAR,scene) as unknown as {s(p:object):number}).s(route.challenges[0]!.instructAt)-30);
+    const runner=new DecisionRunner(route,path,LEARNER_CAR,scene),s=(runner as unknown as {s(p:object):number}).s.bind(runner),alone=runner.startPose(k),told=s(route.challenges[k]!.instructAt),before=line.at(told-30);
+    const inOne=(p:{x:number;z:number})=>discs.some(j=>Math.hypot(j.x-p.x,j.z-p.z)<j.radius);
     // (Where it would be, 30 m before: in one.)
-    expect(discs.some(j=>Math.hypot(j.x-told.x,j.z-told.z)<j.radius),id).toBe(true);
-    expect(discs.some(j=>Math.hypot(j.x-alone.x,j.z-alone.z)<j.radius),id).toBe(false);
+    expect(inOne(before),`${id} ${which}`).toBe(true);
+    expect(inOne(alone),`${id} ${which}`).toBe(false);
+    // (And not far back.)
+    expect([...Array(111).keys()].some(back=>{const q=line.at(told-30-back);return Math.hypot(q.x-alone.x,q.z-alone.z)<2}),`${id} ${which}`).toBe(true);
+    for(const [n,c] of route.challenges.entries())if(/^moving off/i.test(c.title)){const p=runner.startPose(n),q=line.at(s(c.instructAt));expect(Math.hypot(p.x-q.x,p.z-q.z),`${id} ${c.id}`).toBeLessThan(10)}
   }
-},60_000);
+},120_000);

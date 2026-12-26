@@ -53,7 +53,7 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'chadderton-2',
   title:'Chadderton: Whitegate Lane and Foxdenton Lane',
   scene:'chadderton-route-2',
-  briefing:'Chadderton, Whitegate Lane and Foxdenton Lane: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chadderton, Whitegate Lane and Foxdenton Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-526.92,z:366.28,headingDeg:30.22},
   // The way out of the test centre, Broadgate south to its roundabout, Broadgate east to junction 21, Broadway (the
   // A663) north through the Gorse Street lights to the Whitegate Lane lights, Whitegate Lane east to the mini-roundabout,
