@@ -347,7 +347,7 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
   busStops();if(E.works)roadworks();
   return out;
 
-  // ---- roadworks that close the car's side, the other side free or a car coming (src/world/roadworks/README.md has the distances)
+  // ---- roadworks that close the car's side, the other side free, a car coming or a motorbike moving out ahead (src/world/roadworks/README.md has the distances)
   function roadworks(){
     const {placeOnStretch,standingOn,worksPoint,goingRoundWorks}=E.works,standing={...standingOn(C.layout??null),parked:[]},LONG=38;let n=0;
     for(let s=130;s<W.length-LONG-110;s+=36){
@@ -355,15 +355,18 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
       const P=W.at(s),{works,written}=placeOnStretch(place,{x:P.x,z:P.z,headingDeg:W.head(s),length:LONG},standing,8);if(!works)continue;
       const first=W.near(worksPoint(works,0,1.6),s-20,s+20).s,at=(d,lat)=>{const p=worksPoint(works,d,lat);return {x:p.x,z:p.z}},ask=first-42,stop=first-26,sets=first-85,end=first+LONG+30,said=follow(ask,sets-4);
       if(said<2||C.F.cross.some(q=>{const o=W.near(q,said,end+20);return o&&o.d<8}))continue;
-      const free=n++%3===2,[who,colour]=nextCar(),id=`${slug(A)}-roadworks`,actor=`${id}-car`,path=[];for(let d=150;d>=-100;d-=5)path.push(at(d,-1.6));
+      const form=n++%3,free=form===2,bike=form===1,[who,colour]=bike?['motorbike','#b91c1c']:nextCar(),id=`${slug(A)}-roadworks`,actor=`${id}-${bike?'motorbike':'car'}`,path=[];
+      // (The motorbike waits before the first cone, goes round and pulls back in.)
+      const lat=d=>{const k=[[-17,1.5],[-10,.9],[2,-.9],[12,-1.3],[34,-1.3],[50,.6],[62,1.6],[126,1.6]],i=Math.max(1,k.findIndex(q=>q[0]>=d)),[a,p]=k[i-1],[b,q]=k[i];return p+(q-p)*(d-a)/(b-a)};
+      if(bike)for(let d=-17;d<=124;d+=3)path.push(at(d,lat(d)));else for(let d=150;d>=-100;d-=5)path.push(at(d,-1.6));
       if(!free&&W.kerb.some(k=>path.some(q=>dist(q,k)<k.halfWidth+1.3)))continue;
       const clear={frame:[0,20],state:`Before the roadworks on ${the(A)}.`};
-      add({id,kind:free?'works-clear':'works',key:`works|${Math.round(P.x/70)},${Math.round(P.z/70)}|${Math.round(W.head(s)/90)}`,said,stops:free?[ask]:[ask,stop],end,works:[[r1(written.x),r1(written.z),r1(written.headingDeg),written.length]],
-        challenge:{id,title:'Going round roadworks',where:`${cap(the(A))}, roadworks on your side`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),starts:free?[]:[[actor,...pt(W.at(sets)),0]],endAt:pt(W.at(end)),
+      add({id,kind:free?'works-clear':bike?'works-motorbike':'works',key:`works|${Math.round(P.x/70)},${Math.round(P.z/70)}|${Math.round(W.head(s)/90)}`,said,stops:free?[ask]:[ask,stop],end,works:[[r1(written.x),r1(written.z),r1(written.headingDeg),written.length]],
+        challenge:{id,title:'Going round roadworks',where:`${cap(the(A))}, roadworks on your side`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),starts:free?[]:[[actor,...pt(W.at(bike?first-52:sets)),0]],endAt:pt(W.at(end)),
           quiet:[-10,10,30,50].map(d=>{const q=at(d,0);return [Math.round(q.x),Math.round(q.z),18]}),
-          place:free?{clear:{pause:['moving',...pt(W.at(ask))],...clear}}:{coming:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(at(48,-1.6))],frame:[0,20],state:`On ${the(A)}, roadworks ahead.`},clear:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(at(-38,-1.6))],...clear}},
-          stages:goingRoundWorks(free?null:{coming:who})},
-        actors:free?[]:[{id:actor,name:who,colour,speed:8,path:path.map(pt)}]});
+          place:free?{clear:{pause:['moving',...pt(W.at(ask))],...clear}}:{coming:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(bike?at(-8,.6):at(48,-1.6))],frame:[0,20],state:`On ${the(A)}, roadworks ahead.`},clear:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(bike?at(48,.4):at(-38,-1.6))],...clear}},
+          stages:goingRoundWorks(free?null:bike?{ahead:who}:{coming:who})},
+        actors:free?[]:[{id:actor,name:who,colour,...(bike?{kind:'motorbike',speed:6,waits:true}:{speed:8}),path:path.map(pt)}]});
     }
   }
 

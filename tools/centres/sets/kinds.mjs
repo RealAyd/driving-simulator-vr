@@ -10,7 +10,9 @@ export const KINDS={
   'lights-left':{family:'lights',worth:5},'lights-right':{family:'lights',worth:5},'lights-ahead':{family:'lights',worth:4.4},'lights-oncoming':{family:'lights',worth:5.2},
   mini:{family:'mini',worth:5},ring:{family:'ring',worth:5},
   zebra:{family:'zebra',worth:4.6},crossing:{family:'crossing',worth:4.4},
-  walker:{family:'walker',worth:2.6},meeting:{family:'meeting',worth:3.4},bus:{family:'bus',worth:6},works:{family:'works',worth:4.4},'works-clear':{family:'works',worth:4.2},pull:{family:'pull',worth:6},
+  walker:{family:'walker',worth:2.6},meeting:{family:'meeting',worth:3.4},bus:{family:'bus',worth:6},
+  // (An extra: never in place of the others, which are worth more.)
+  works:{family:'works',worth:2.5},'works-clear':{family:'works',worth:2.4},'works-motorbike':{family:'works',worth:2.5},pull:{family:'pull',worth:6},
 };
 
 /**

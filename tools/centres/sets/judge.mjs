@@ -52,10 +52,10 @@ export async function onTheMap(K,route){
     if(kerb.some(k=>line(a.path,k)))out.push(fault(whose(route,a.id),'parked',`a parked car in ${a.id}'s way`));
     if(a.kind==='pedestrian')return;
     for(const p of jinks(a.path))out.push(fault(whose(route,a.id),'jinks',`${a.id} jinks aside at (${Math.round(p.x)}, ${Math.round(p.z)})`));
-    const w=ways[i].path,wc=cumOf(w),half=a.kind==='cyclist'?.1:.8;let off=0;
+    const w=ways[i].path,wc=cumOf(w),half=a.kind==='cyclist'?.1:a.kind==='motorbike'?.3:.8;let off=0;
     for(let s=0;s<wc.at(-1);s+=1.3){const q=at(w,wc,s);if(![-1,1].every(k=>road({x:q.x-q.dz*half*k,z:q.z+q.dx*half*k})||road({x:q.x-q.dz*(half-.25)*k,z:q.z+q.dx*(half-.25)*k})))off++}
     if(off>1)out.push(fault(whose(route,a.id),'off the road',`${a.id}: off the road for ${Math.round(off*1.3)} m`));
-    const size=a.kind==='cyclist'?[.35,.9]:[.9,2.15];
+    const size=a.kind==='cyclist'?[.35,.9]:a.kind==='motorbike'?[.5,1.05]:[.9,2.15];
     for(let s=1;s<wc.at(-1)-6;s+=.8){const q=at(w,wc,s),h=S.obstacles.firstCollision({position:{x:q.x,y:0,z:q.z},heading:Math.atan2(q.dx,-q.dz)},...size);if(h&&!h.startsWith('edge-barrier')){out.push(fault(whose(route,a.id),'solid',`${a.id} meets ${h}, ${Math.round(s)} m along`));break}}
   });
   for(let s=1;s<cum.at(-1)-6;s+=.8){const q=at(path,cum,s),h=S.obstacles.firstCollision({position:{x:q.x,y:0,z:q.z},heading:Math.atan2(q.dx,-q.dz)},.95,2.15);if(h&&!h.startsWith('edge-barrier')){out.push({...fault(nearest(route,q),'solid',`the learner meets ${h}, ${Math.round(s)} m on`),at:{x:q.x,z:q.z}});break}}
