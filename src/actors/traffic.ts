@@ -2364,7 +2364,7 @@ export class Traffic implements SimModule{
       });
       // A right turn off this road, for which it may have to wait: slowing in good time for where it begins. (From 20 m out, at 12 m/s, one waiting to turn right came to
       // a stand with its nose round in the oncoming lane: Dundee 1, Coupar Angus Road.)
-      if(d.leg.road&&!onward&&remaining<TURN_AHEAD&&d.upcoming?.road&&!this.nodes[d.leg.endNode]?.junction){
+      if(this.options.careful&&d.leg.road&&!onward&&remaining<TURN_AHEAD&&d.upcoming?.road&&!this.nodes[d.leg.endNode]?.junction){
         const turn=this.bendOf(d);
         if(turn&&turnBetween(endDir(d.leg),startDir(d.upcoming))>SIGNAL_TURN)target=Math.min(target,Math.sqrt(CORNER**2+2*LINE_DECEL*Math.max(0,remaining-turn.before)));
       }
