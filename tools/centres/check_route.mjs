@@ -261,7 +261,7 @@ for(const id of args){
   if(problems.length)failed=true;
 }
 if(belowBar.length)console.log(`\nBelow the new bar (existing routes, warnings): ${belowBar.map(b=>`${b.id} ${Math.round(b.share*100)}% ${b.known??'?'}/8`).join(', ')}`);
-if(newArg){const now={...kept,...out};for(const k of Object.keys(out))delete out[k];for(const r of DECISION_ROUTES)if(now[r.id])out[r.id]=now[r.id]}
+if(newArg){const now={...kept,...out};for(const k of Object.keys(out))delete out[k];Object.assign(out,now)}
 if(jsonArg){fs.writeFileSync(jsonArg,JSON.stringify(out,null,1)+'\n');console.log(`\nWrote ${Object.keys(out).length} routes to ${jsonArg}`)}
 if(usedKnown.size)console.log(`\nKnown junctions used: ${[...usedKnown].map(([n,r])=>`${n} (${[...new Set(r)].join(', ')})`).join('; ')}`);
 await vite.close();

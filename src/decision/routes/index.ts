@@ -648,8 +648,15 @@ export const setStatus=(id:string):SetStatus|undefined=>WRITTEN.find(s=>s.id===i
  * reads its routes from public/routes (src/decision/sets), built from these.
  */
 export const ALL_ROUTES:readonly DecisionRoute[]=atRed().map(withStillCrossing);
+/** The sets written as data after the others of their centre, as the app's index has them (src/decision/sets/index.json). */
+function byCentre(routes:readonly DecisionRoute[],written:readonly DecisionRoute[]):DecisionRoute[]{
+  const more=new Map<string,DecisionRoute[]>(),last=new Map<string,number>();
+  for(const r of written){const k=centreKey(r.id);more.set(k,[...more.get(k)??[],r])}
+  routes.forEach((r,i)=>last.set(centreKey(r.id),i));
+  return [...routes.flatMap((r,i)=>last.get(centreKey(r.id))===i?[r,...more.get(centreKey(r.id))??[]]:[r]),...written.filter(r=>!last.has(centreKey(r.id)))];
+}
 /** The same with every crossing at red (tools/centres/still_crossing.mjs). */
-export function atRed():DecisionRoute[]{return [...RULED_ROUTES.map(toTenths),...WRITTEN.map(s=>fromWritten(s,id=>RULED.get(id)))]}
+export function atRed():DecisionRoute[]{return byCentre(RULED_ROUTES.map(toTenths),WRITTEN.map(s=>fromWritten(s,id=>RULED.get(id))))}
 /** Every route before the owner's rules (tools/centres/pull_up_junctions.mjs). */
 export const asAuthored=():DecisionRoute[]=>[...AUTHORED_ROUTES,...WRITTEN.map(s=>fromWritten(s,id=>RULED.get(id),r=>r))];
 /** The decision mock test routes a learner can open. */
