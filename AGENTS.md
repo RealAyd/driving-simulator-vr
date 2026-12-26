@@ -15,6 +15,7 @@ Exception, the owner's decision: the home screen keeps its line ("Learn Faster /
 - `src/`: the simulator (Babylon.js 9, TypeScript). `src/access/` is sign-in, sessions and the free try.
 - `server/`: the accounts, payments and support service (Node 22). See `server/README.md`.
 - `public/`: static pages (`admin.html`, `support.html`, `legal/`) and assets.
+- `tools/site/`: the pages search engines and AI assistants read (one for each test centre, `sitemap.xml`, `llms.txt`), made by the build.
 - `tests/unit/` (vitest), `tests/browser/` (Playwright), `server/test/`.
 
 ## Commands
