@@ -17,7 +17,7 @@ only <a part's name, or some of it; | between several>
 machines <how many at once; 14 without it>
 routes <after a mend: only these sets, commas between; `all`: every drive, and nothing else>
 checks <with routes: only these checks of them, commas between, as `drives`>
-others <with routes: `yes`, every other set driven once, in pattern 4, to compare with a version already checked>
+others <with routes: `yes`, every other set driven once, in pattern 4, to compare with a version already checked; `all`: in 14 and with Skip ahead too>
 ```
 
 Only `commit` has to be there. Without `before` or `live` nothing is asked again of that one. A new start whose commit message has

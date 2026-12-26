@@ -61,11 +61,11 @@ export function partsOf(ids,checks=''){
 
 /** Every other route on offer driven once, in pattern 4: to be compared with the drives of a version already checked (lines.mjs). A drive
  * that is the same there is taken to be the same in the rest; one that is not is driven in full. */
-export const others=(ids,n=6)=>Array.from({length:n},(_,i)=>({name:`others-${i+1}`,not:ids,run:[1,2,3].flatMap(j=>[1,2].map(h=>({tool:'drives',cmd:`ROUTES={others ${i*6+(j-1)*2+h}/${n*6}} ${vitest('unit/decisionDrive.centre')} -t 'pattern 4\\)'`})))}));
+export const others=(ids,how,n=how==='all'?16:6)=>Array.from({length:n},(_,i)=>({name:`others-${i+1}`,not:ids,run:[1,2,3].flatMap(j=>[1,2].map(h=>({tool:'drives',cmd:`ROUTES={others ${i*6+(j-1)*2+h}/${n*6}} ${vitest('unit/decisionDrive.centre')} -t '${how==='all'?'pattern|Skip ahead':'pattern 4\\)'}'`})))}));
 
-// parts.mjs [<part of a name>] [<routes, commas between; all: every drive; nothing: every part>] [<checks, commas between>] [<yes: the others too>]
+// parts.mjs [<part of a name>] [<routes, commas between; all: every drive; nothing: every part>] [<checks, commas between>] [<yes: the others too; all: those in every pattern>]
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const routes=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(',').filter(Boolean):null,from=routes?[...partsOf(routes,process.argv[4]),...process.argv[5]?others(routes):[]]:process.argv[3]==='all'?PARTS.filter(p=>/^drives/.test(p.name)):PARTS;
+  const routes=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(',').filter(Boolean):null,from=routes?[...partsOf(routes,process.argv[4]),...process.argv[5]?others(routes,process.argv[5]):[]]:process.argv[3]==='all'?PARTS.filter(p=>/^drives/.test(p.name)):PARTS;
   const only=process.argv[2]?new RegExp(process.argv[2]):/./,some=from.filter(p=>only.test(p.name));
   if(!some.length){console.error(`no part is called ${process.argv[2]}`);process.exit(1)}
   console.log(JSON.stringify(some.map(p=>({name:p.name,browser:!!p.browser,...(routes?{run:p.run,...(p.not?{not:p.not}:{})}:{})}))));
