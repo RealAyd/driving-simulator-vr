@@ -514,6 +514,9 @@ export class DecisionRunner{
     const way:Vec2[]=[];for(let d=line;d<=Math.min(line+LINE_ACROSS,this.assist.length);d++)way.push(this.assist.pointAt(d));
     const a=this.assist.pointAt(line-6),b=this.assist.pointAt(line-2),mine=Math.atan2(b.x-a.x,a.z-b.z);
     for(const q of this.scene.traffic?.()??[]){
+      // (Nor over with one standing just past it: the car stood behind that one, half out on the road it crossed. Norris Green 2,
+      // Strawberry Road.)
+      if(q.speed<1&&!q.why?.includes('learner')&&way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LINE_NEAR))return q.id;
       // (Not one of the car's own road, behind it or ahead of it; nor one going on along its way already, ahead of it: followed.)
       if(q.speed<1||Math.cos(q.heading-mine)>.8&&Math.hypot(q.x-b.x,q.z-b.z)<20)continue;
       if(way.some((p,k)=>{const n=way[k+1];return k>3&&!!n&&Math.hypot(p.x-q.x,p.z-q.z)<LINE_NEAR&&Math.cos(q.heading-Math.atan2(n.x-p.x,p.z-n.z))>.8}))continue;
@@ -717,7 +720,7 @@ export class DecisionRunner{
     const narrow=this.scene.narrowStop?.();
     // (Not once it has stood there a while and none of them comes on: they back out for the car, one after another, and it waited for each
     // to be out as the next came in, 92 s: Norris Green 2, pattern 5.)
-    if(narrow&&!(this.standFor>NARROW_LONG&&!this.comesOn()))v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,narrow.at-s-HALF_LENGTH-.2)),`narrow (${narrow.who})`);
+    if(narrow&&!(this.standFor>NARROW_LONG&&this.scene.traffic?.().find(q=>q.id===narrow.who)?.why?.startsWith('backing for')&&!this.comesOn()))v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,narrow.at-s-HALF_LENGTH-.2)),`narrow (${narrow.who})`);
     const cycleSpeeds=new Map<string,number>(),narrowRoom=!!this.scene.narrowStop;
     for(const q of this.scene.traffic?.()??[]){
       // (A cyclist, by its size: its speed now, to tell next step whether it is slowing.)
@@ -993,7 +996,9 @@ export class DecisionRunner{
   private askAt=RETIRE_AFTER;
   /** Long held at a narrow place by one coming through after another: the next ones wait for the car. */
   private stream=false;
-  private moved():void{this.standFor=0;this.stream=false;this.lastAsked='';this.askAt=RETIRE_AFTER;this.backs=0;this.asked=0;this.atRed=0;this.wavedOn.clear()}
+  /** Where one ahead of the car waits for a gap in it, if one does. */
+  private streamAt:Vec2|null=null;
+  private moved():void{this.standFor=0;this.stream=false;this.streamAt=null;this.lastAsked='';this.askAt=RETIRE_AFTER;this.backs=0;this.asked=0;this.atRed=0;this.wavedOn.clear()}
 
   /**
    * Held by everyday traffic a long while: ever stronger ways out, so the test never stands still for good. Counted from
@@ -1014,6 +1019,11 @@ export class DecisionRunner{
     this.standFor+=1/60;
     if(!held)return;
     if(this.standFor>STREAM_LONG&&this.heldBy.startsWith('narrow '))this.stream=true;
+    // (Behind one that waits at its line for a gap in a stream of them: the next ones are kept back there, and it goes. It stood until it was
+    // taken away, 40 s on: Norris Green 2, Strawberry Road.)
+    const first=find(this.headOf(held));
+    this.streamAt=this.standFor>STREAM_LONG&&first?.why==='giving way'?{x:first.x,z:first.z}:null;
+    if(this.streamAt)this.stream=true;
     const why=find(held)?.why??'',forCar=why.includes('learner');
     // One waiting in turn for the car is waved on. (Or short of a junction kept clear for it, the car behind: it goes on ahead of the
     // car. Each waited for the other, 25 s: Gillingham 2, Twydall Lane.)
@@ -1676,8 +1686,8 @@ export class DecisionRunner{
   /** Long held standing by a stream of traffic: the spot round the car, kept clear (STREAM_CLEAR). */
   private streamClear():ReadonlyArray<{x:number;z:number;radius:number}>{
     if(this.standFor<STREAM_CLEAR)return [];
-    const car=this.scene.car();
-    return [{x:car.x,z:car.z,radius:STREAM_RADIUS}];
+    const at=this.streamAt??this.scene.car();
+    return [{x:at.x,z:at.z,radius:STREAM_RADIUS}];
   }
 
   /** While the car is pulling out from where the drive starts (a test centre's way out): the road it joins, kept clear
