@@ -329,6 +329,9 @@ const GOES_ON=3,AMBER_STOP=8;
 /** Lights a question says are red are red by then: they turn to amber so much sooner, coming to it (metres). And the longest that question
  * waits for them (seconds), a car it let through having kept them green. */
 const RED_BY=AMBER*CRUISE,RED_WITHIN=AMBER+1;
+/** Said of what the lights show: green. A question that says so comes once they are, on the move no later than this (seconds), and stood at
+ * its place no later than GREEN_STOOD: the drive never stands there for good. */
+const GREEN_SAID=/\b(?:are|is|at|on|to|turned|gone|stay) green\b(?! [A-Z])/,GREEN_WITHIN=RED_AMBER+1,GREEN_STOOD=20;
 /** Past a bus at its stop the car goes no faster than this (m/s, 14 mph), within this of its middle (metres). */
 const BUS_SPEED=6.3,BY_BUS=9;
 /** Going on by itself once the lights are green and the way is clear, the driver looks right, then left, each this long (seconds). */
@@ -615,7 +618,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.firstWait=0;this.footHeld=null;this.stoodFor=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.redWaited=0;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.firstWait=0;this.redWaited=0;this.greenWaited=0;this.footHeld=null;this.stoodFor=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.redWaited=0;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
@@ -1331,6 +1334,10 @@ export class DecisionRunner{
     // (Said to be red, the lights are: amber first, as the car comes up to them.)
     if(pause.kind==='moving'&&place.lights==='red'&&this.redWaited<RED_WITHIN&&(this.shows(c)??'red')!=='red'){this.redWaited+=1/60;return}
     this.redWaited=0;
+    // (Said to be green, they are: held red until someone on foot has stepped out, they were at red and amber still as the question came.
+    // Wood Green 2, Bounds Green Road.)
+    if(GREEN_SAID.test(place.state)&&!isAmber(place.lights)&&(this.shows(c)??'green')!=='green'&&this.greenWaited<(pause.kind==='stop'?GREEN_STOOD:GREEN_WITHIN)){this.greenWaited+=1/60;return}
+    this.greenWaited=0;
     // (Stopped at red lights: the decision comes once they have changed to green.)
     if(pause.kind==='stop'&&(this.redNow(c)||(place.lights==='red'||place.lights==='green')&&(this.shows(c)??'green')!=='green'))return;
     if(place.when){
@@ -2050,6 +2057,8 @@ export class DecisionRunner{
   /** Seconds the lights of the challenge in hand have been at amber; and how long its question has waited for them to be red. */
   private amberFor=0;
   private redWaited=0;
+  /** And how long one that says they are green has waited for that. */
+  private greenWaited=0;
   /** Seconds the car has stood at the stop of the stage in hand. */
   private atLine=0;
 
