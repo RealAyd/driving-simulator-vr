@@ -1,9 +1,10 @@
-Part 6 of 8, ff872499: 44 routes, 128 sheets, looked at so far.
+Part 6 of 8, ff872499: 49 routes, 146 sheets, looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
 | car at its line | 3 | cardiff-llanishen-4 3, 4 | morrisons-roundabout / approach, clear | Told to be at the give way line, it stands on the roundabout beside the island, at a second line drawn across the circle, in the way of the car it gives way to |
 | words do not fit | 3 | knaresborough-2 9 | chain-lane-mini / approach | Give way to the car on the left, already on the mini-roundabout: it is still in its own road, short of its give way line, 18 m off |
+| never asked | 3 | bedford-2 11 on; hartlepool-1 7 on | from the crash onwards | The app crashes in the drive (peopleWith.ts, turnWheels: a person's gear is gone), four tries of four; the questions after it could not be looked at |
 | wrong signal | 2 | derby-alvaston-2 12 | blue-peter-crossing / approach | First exit, signalling left, but standing in the middle one of three lanes; the first exit goes on ahead |
 | indicator dark | 2 | buxton-1 2 | robertson-right / clear | Signal right is on, the lamp is not lit (only the red tail lamp) |
 | indicator dark | 2 | buxton-1 8 | london-pull-up / stopped | Signal left is on, the lamp is not lit |
@@ -14,6 +15,7 @@ Part 6 of 8, ff872499: 44 routes, 128 sheets, looked at so far.
 | indicator dark | 2 | burton-on-trent-2 9 | clays-move-off / clear | Signalling right, seen from the front: no lamp lit (it is lit upright) |
 | indicator dark | 2 | clacton-on-sea-2 8 | alton-park-mini / clear | Signalling left, the left lamp is red with the brakes, no amber (it is lit upright) |
 | car on the line | 2 | aberdeen-south-cove-2 4 | charleston-north-lights / approach | Astride the line between two lanes, 0.8 m over it, before the learner has signalled |
+| wrong signal | 2 | berwick-on-tweed-1 1 | northumberland-crossing / approach | Told to follow the road ahead, and the left signal is on |
 | car on the line | 1 | derby-alvaston-2 3 | raynesway-island / approach | Told to be in the right-hand lane, left wheels 0.4 m over the line between the lanes |
 | light not to be read | 1 | derby-alvaston-2 3 | raynesway-island / approach | The red is a dot far off |
 | subject too small | 1 | birmingham-cocks-moors-woods-1 14 | alcester-pedestrian / approach | The one stepping off the kerb is some 15 pixels high, about 40 m off |
@@ -69,3 +71,8 @@ Part 6 of 8, ff872499: 44 routes, 128 sheets, looked at so far.
 | empty street | 1 | kirkcaldy-1 10, 12, 13 | randolph | Nobody but the one asked about |
 | empty street | 1 | dumfries-1 16 | brooms-pedestrian / held | Nobody but the one asked about |
 | empty street | 1 | aberdeen-south-cove-2 1, 2, 13 | Wellington Road roundabout | Nobody but the one asked about |
+| indicator dark | 1 | girvan-1 14; golspie-1 15 | clear | Signal on, no lit lamp or almost none to be seen from this side |
+| empty street | 1 | pwllheli-1 5, 6 | ffordd-caerdydd-mini | Nobody but the one asked about |
+| empty street | 1 | berwick-on-tweed-1 1, 4, 5 | northumberland-crossing, cornhill-roundabout | Nobody but the one asked about |
+| empty street | 1 | golspie-1 14 | seaforth-right | Nobody but the one asked about |
+| subject too small | 1 | pwllheli-1 12, 14; berwick-on-tweed-1 1, 12; stornoway-1 1; girvan-1 9, 11; ballater-1 11, 13; golspie-1 7, 11, 12 | approach | The one crossing is a speck far off |
