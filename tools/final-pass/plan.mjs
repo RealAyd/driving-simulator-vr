@@ -31,6 +31,11 @@ if(process.argv[5]==='try'){
 if(process.argv[5]==='browser'){
   console.log(JSON.stringify(process.argv[3].split(',').map(f=>({name:`browser-${f}`,browser:true,run:[{tool:'browser',cmd:`npx playwright test ${f}`}]}))));process.exit(0);
 }
+// (`p14`, or `p4skip`, for the others: every drive of those patterns alone, the first of a pass where a mend may still come.)
+if(/^p(14|4skip)$/.test(process.argv[5]??'')){
+  const which=process.argv[5]==='p14'?'pattern 14\\)':'pattern 4\\)|with Skip ahead';
+  console.log(JSON.stringify(PARTS.filter(p=>/^drives-\d/.test(p.name)).map(p=>({name:`${process.argv[5]}-${p.name.slice(7)}`,browser:false,run:p.run.map(r=>({...r,cmd:`${r.cmd} -t '${which}'`}))}))));process.exit(0);
+}
 const routes=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(',').filter(Boolean):null,data=process.argv[6]?dataOf(process.argv[6].split(',').filter(Boolean)):[],from=routes?[...partsOf(routes,process.argv[4]),...data,...process.argv[5]?others(routes,process.argv[5]):[]]:process.argv[3]==='all'?PARTS.filter(p=>/^drives/.test(p.name)):PARTS;
 const only=process.argv[2]?new RegExp(process.argv[2]):/./,some=from.filter(p=>only.test(p.name));
 if(!some.length){console.error(`no part is called ${process.argv[2]}`);process.exit(1)}

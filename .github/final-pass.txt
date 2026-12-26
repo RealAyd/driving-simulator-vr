@@ -1,5 +1,5 @@
-commit cf9d23d9eaae15b3eb698cb6dccec4a93bbdd202
-routes opens
-others watch
-machines 1
-note what opened too late, step by step
+commit 325ee57aa2aeb5bbb070670496a9118c107bb6ef
+live 27f8a562cd598f5e890e67a9d9913a0fafa237f2
+others p14
+machines 16
+note first full pass of claude/realism-next-3: pattern 14
