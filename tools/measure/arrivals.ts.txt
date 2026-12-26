@@ -111,8 +111,19 @@ async function arrivals(authored:DecisionRoute){
     // After the answer: until the car moves on, and what held it.
     let j=k;while(j<steps.length&&steps[j]!.car.speed<.5&&steps[j]!.t<(run.pauses[n+1]?.t??Infinity))j++;
     const starts=new Map(c.starts.map(s=>[s.actor,s]));
+    // How far off the route has its road user as the question comes (written; meant: as the app has it), how far off it was, and, from
+    // when it came by that spot, the seconds until the question and what the car or the question was held by then.
+    const w=p.at.place.when,wa=w&&p.actors[w.actor],aw=w&&authored.challenges.find(q=>q.id===c.id)?.place[p.at.stage.id];
+    let asked:object|undefined;
+    if(w&&wa){
+      const off=(a:{x:number;z:number},b:{x:number;z:number})=>r1(Math.hypot(a.x-b.x,a.z-b.z));let by=-1,least=Infinity;
+      for(let i=k;i>=0;i--){const x=steps[i]!.actors.find(q=>q.id===w.actor);if(!x)break;const d=Math.hypot(x.x-w.at.x,x.z-w.at.z);if(d<least-.01){least=d;by=i}else if(d>least+6)break}
+      const held:Record<string,number>={};for(let i=Math.max(0,by)+1;i<=k;i++){const q=`${steps[i]!.state}: ${steps[i]!.heldBy}${steps[i]!.car.speed<.05?'':' (rolling)'}`;held[q]=(held[q]??0)+steps[i]!.t-steps[i-1]!.t}
+      asked={by:w.actor,written:aw?.when?off(aw.when.at,aw.pause.at):null,meant:off(w.at,at.at),off:off(wa,p.car.position),since:by<0?null:r1(p.t-steps[by]!.t),spot:r1(least),
+        held:Object.fromEntries(Object.entries(held).filter(q=>q[1]>.15).map(([a,b])=>[a,r1(b)]))};
+    }
     return {...{},route:route.id,challenge:c.id,stage:p.at.stage.id,title:c.title,safe:p.at.stage.safe??null,accepted:p.at.stage.accepted[0],passed:!!c.passed,...others(k),...(across.size?{across:Object.fromEntries(across)}:{}),...(p.quiet.length?{junction:p.quiet}:{}),pause:at.kind,mph:r1(p.car.speed*2.237),waited,late:r1(-late),
-      after:r1((steps[Math.min(j,steps.length-1)]?.t??p.t)-p.t),t:r1(p.t),when:p.at.place.when?.actor??null,
+      after:r1((steps[Math.min(j,steps.length-1)]?.t??p.t)-p.t),t:r1(p.t),when:p.at.place.when?.actor??null,...(asked?{asked}:{}),
       users:route.actors.filter(a=>starts.has(a.id)||a.id===p.at.place.when?.actor).map(a=>{
         const seen=p.actors[a.id]!,since=steps.findIndex(s=>s.actors.some(x=>x.id===a.id)),now=steps[k]?.actors.find(x=>x.id===a.id);
         // Stood in the road on its way there, before the first question about it (not one shown waiting at a junction).
