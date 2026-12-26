@@ -51,7 +51,7 @@ export const CARDIFF_LLANISHEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeA
   id:'cardiff-llanishen-4',
   title:'Cardiff (Llanishen): Thornhill Road and Heol y Deri',
   scene:'cardiff-llanishen-route-4',
-  briefing:'Cardiff (Llanishen), Thornhill Road and Heol y Deri: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Cardiff (Llanishen), Thornhill Road and Heol y Deri: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:847.25,z:450.08,headingDeg:356.87},
   // Lambourne Crescent, Parc Tŷ Glas north (the west side), Tŷ Glas Avenue and Tŷ Glas Road west to the Morrisons
   // roundabout, Thornhill Road north, Heol Llanishen Fach west, Heol y Deri south, Beulah Road east to the roundabout, Tŷ
