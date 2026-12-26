@@ -4,6 +4,7 @@
 import {cumOf,at,project,dist,hdg,roadAt} from '../draft/lib.mjs';
 import {CARS,PEOPLE,ORDINAL,marking} from './kinds.mjs';
 import {KNOWN_NEAR} from './centre.mjs';
+import {OFF_CROSSING} from './number.mjs';
 import {pullUpProblems} from '../pullUpPlace.mjs';
 import {away,armsAt,drive,half,nameOf,pt,r1,wrap} from './ways.mjs';
 
@@ -335,8 +336,8 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
         }
       }
     }
-    // Someone stepping out, from either side: not at a side road's end, nor from between parked cars.
-    if(!feature(16)&&!mouth(-14,14)&&clear(-26,9,11,true)&&s%18<9){
+    // Someone stepping out, from either side: not at a side road's end, nor from between parked cars; and not near a crossing on this road, where they would cross (the owner: "So why are they headed there?").
+    if(!C.F.cross.some(q=>passes(W,q,q.half+3).some(c=>Math.abs(c-s)<OFF_CROSSING))&&!feature(16)&&!mouth(-14,14)&&clear(-26,9,11,true)&&s%18<9){
       const near=Math.round(s/18)%2===0,w=half(road)+OFF_ROAD,c=project(road.centreline,cumOf(road.centreline),P),M=at(road.centreline,cumOf(road.centreline),c.s),l={x:P.dz,z:-P.dx},walk=[1,.5,0,-.5,-1].map(k=>({x:M.x+l.x*k*w*(near?1:-1),z:M.z+l.z*k*w*(near?1:-1)}));
       const wc=cumOf(walk),spot=d=>{const q=at(walk,wc,d);return {x:q.x,z:q.z}},mine=project(walk,wc,P).s,ask=s-38,stop=s-16,end=s+34,off=Math.max(4,ask-20),said=follow(ask,off),id=`${slug(A)}-pedestrian`,gone=Math.min(wc.at(-1)-.4,mine+3);
       // (From the far side they have the whole of the other lane to cross: asked when they are in it.)
