@@ -1,9 +1,10 @@
 import {describe,expect,it} from 'vitest';
-import {degToRad,type Pose} from '../../src/contracts';
+import {degToRad,type Pose,type Vec3} from '../../src/contracts';
 import {bareRound,filled,frameQuestion,fromCar,shotEye,standsBetween,tallThings,type Frame,type Free,type Lens,type Subject} from '../../src/decision/framing';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {decisionPath,ringWays} from '../../src/decision/plan';
 import {roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {porches} from '../../src/world/porches';
 import {loadScene} from './decisionDrive';
 
 /** Questions of the real routes whose pictures were wrong (tools/looks/looked-3.md, C3 and C5). */
@@ -33,6 +34,18 @@ describe('the picture at a question, at places where it was wrong',()=>{
     // (Told apart: with nothing known of what stands there, the camera is where a house and a wall take more.)
     const blind=frameQuestion({yaw:30,pitch:40,shift:4},subject,free,l)!,was=filled(blind,free,l,things,bare);
     expect(was.built+was.bare).toBeGreaterThan(built+grass);
+  },60000);
+
+  it('no porch across the picture (Stranraer 1, the crossing on Harbour Street)',async()=>{
+    // (The lens stood just over the flat roof above a door: a grey slab lay across the learner's car and the one crossing.)
+    const {place,layout,signs}=await loadScene(route('stranraer-1')),car=carAt(-508.76,-352.82,100.6),bare=bareRound(place,car);
+    const things=fromCar(car,{at:{x:0,z:0}},tallThings(place,layout,signs)).tall,porch=fromCar(car,{at:{x:0,z:0}},porches(layout!.town!)).tall;
+    const subject:Subject={at:{x:-0.32,z:-6.07},meets:{x:-0.32,z:-6.07},way:[{x:0.01,z:-3.0},{x:-0.02,z:-4.0},{x:-0.12,z:-4.99},{x:-0.21,z:-5.99},{x:-0.29,z:-6.99},{x:-0.34,z:-7.98}]},frame:Frame={yaw:0,pitch:44,shift:4},[free,l]=side(true);
+    const over=(e:Vec3)=>[...BODY,{...subject.at,y:.85}].filter(p=>standsBetween(e,p,porch)).length;
+    expect(over(shotEye(frameQuestion(frame,subject,free,l,things,bare)!))).toBe(0);
+    // (Told apart: not knowing of the porch, the camera is where it lies across them.)
+    const known=(t:{x:number;z:number})=>porch.some(p=>p.x===t.x&&p.z===t.z);
+    expect(over(shotEye(frameQuestion(frame,subject,free,l,things.filter(t=>!known(t)),bare)!))).toBeGreaterThan(0);
   },60000);
 
   it('name plates stand clear of the road, at the back of the pavement or at its kerb',async()=>{
