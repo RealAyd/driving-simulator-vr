@@ -171,13 +171,17 @@ for(const ref of signalNodes){
   const on=roads.filter(r=>roadNodes.get(r.id).includes(ref));
   for(const road of on){
     const ids=roadNodes.get(road.id),a=alongOf(road.centreline,P(nodes.get(ref))),L=a.length;
-    if(way==='forward'||way==='backward'){addStop(road,a.along,way==='forward'?1:-1,true);continue}
+    // (The map often splits a road exactly at its lights: they are for the piece that comes to them, just inside its end.)
+    const arrives=dir=>ids.at(dir>0?-1:0)===ref,inside=dir=>dir>0?L-1:1;
+    if(way==='forward'||way==='backward'){const dir=way==='forward'?1:-1;addStop(road,arrives(dir)?inside(dir):a.along,dir,true);continue}
     // No direction: on the junction node itself, a stop line 10 m back on each road into it; mid-road (a crossing),
     // both ways at the node.
     const junctionNode=on.length>1;
     if(!junctionNode){addStop(road,a.along,1,true);addStop(road,a.along,-1,true);continue}
-    if(ids.at(-1)===ref)addStop(road,L-10,1,true);
-    else if(ids[0]===ref)addStop(road,10,-1,true);
+    // (A piece too short for that, where the road only carries on: at its end.)
+    const short=L<11&&on.length===2&&on.every(r=>[roadNodes.get(r.id)[0],roadNodes.get(r.id).at(-1)].includes(ref));
+    if(ids.at(-1)===ref)addStop(road,short?inside(1):L-10,1,true);
+    else if(ids[0]===ref)addStop(road,short?inside(-1):10,-1,true);
     else{addStop(road,a.along-10,1,true);addStop(road,a.along+10,-1,true)}
   }
 }
