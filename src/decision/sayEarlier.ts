@@ -460,6 +460,7 @@ export const SAY_EARLIER:ReadonlyMap<string,number>=new Map([
   ['oban-1/lynn-lights',14],
   ['omagh-1/gortrush-pull-up',24],
   ['oxford-cowley-1/slade-pull-up',30],
+  ['paisley-1/griffin-roundabout',28],
   ['pembroke-dock-1/bush-pull-up',58],
   ['pembroke-dock-1/ferry-lights',54],
   ['pembroke-dock-2/waterloo-pull-up',80],
