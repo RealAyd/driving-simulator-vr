@@ -71,6 +71,7 @@ export const CAMBORNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Not sooner: it came to its place long before the car, and stood there in the road.)
       starts:[{actor:'wilson-car',at:p(-170,124.5),delay:0}],
       endAt:p(-151.3,85.2),
+      laneClear:true,
       quiet:[{x:-225,z:142,radius:19},{x:-135,z:108,radius:14},{x:-160,z:121,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-172.0,124.6)},frame:{yaw:0,pitch:22},state:'On Carn Brea Lane, Wilson Way ahead.'},
