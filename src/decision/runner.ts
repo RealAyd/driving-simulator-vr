@@ -242,6 +242,8 @@ const CAME_BACK=5;
 const WAY_BESIDE=2.6,WAY_PAST=6,WAY_EVERY=15;
 /** This near a circle kept clear (metres), it waits short of it. */
 const KEPT_SHORT=20;
+/** With the one the question waits for slower than this behind such a one (m/s), and this far on its way (metres), that one goes in after all. */
+const CREEPS=1,WELL_ON=5;
 /** Behind the learner's car, traffic this near is seen in its mirrors (metres). */
 const IN_MIRROR=60;
 /** Ahead of it, this near (metres). */
@@ -1116,8 +1118,13 @@ export class DecisionRunner{
       // then, and went into it just ahead of the question's own. East Kilbride 1, West Mains; Chertsey 2, The Knoll.)
       const to=this.mark(place)+WAY_PAST,from=x.started?x.travelled+3:0;
       if(from-3>=to)continue;
+      // (The question's own come to a stand behind everyday cars kept short of the circle, and the learner's car at its line for that one: asked
+      // once, long before, or only the first of them, they were kept there still. From then on those on its way go through, one after
+      // another. Belvedere 2, Brook Street, 73 s; Grangemouth 1, Earl's Road, 79 s, a cyclist from behind the car at the kerb.)
+      if(x.started&&car.speed<.05&&x.pace!==0&&(x.speed??CREEPS)<CREEPS&&x.travelled>WELL_ON)this.goThrough=place;
       for(const q of this.scene.traffic?.()??[]){
         const seen=Math.hypot(q.x-car.x,q.z-car.z)<this.sight(q);
+        if(this.goThrough===place&&q.why==='junction kept clear'&&samples(x.path,from,to).some(p=>Math.hypot(p.x-q.x,p.z-q.z)<WAY_BESIDE)){this.scene.waveOn?.(q.id);continue}
         if(!x.started&&seen)continue;
         // (One already asked, in the learner's sight, drove on and has stopped again with its nose in the way: taken off out of it.)
         const nose=x.started&&!seen&&this.noseIn(q,def.id,samples(x.path,from,Math.min(to,x.travelled+NOSE_AHEAD)));
@@ -1138,6 +1145,8 @@ export class DecisionRunner{
       }
     }
   }
+  /** The moment whose own road user has come to a stand behind everyday cars kept short of a circle. */
+  private goThrough:StagePlace|null=null;
   /** Stood giving way to a road user (`id`) with its nose in that one's way: a queue came out across Scotchman Road one after another,
    * each stopping for the car the question waits for and that car for it (Bradford Heaton 1: 38 s at the line). */
   private noseIn(q:ReturnType<NonNullable<RunnerScene['traffic']>>[number],id:string,way:readonly Vec2[]):boolean{

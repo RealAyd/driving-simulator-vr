@@ -129,6 +129,24 @@ describe('road users a question is about',()=>{
     expect(sent(50),'well short of it').toEqual(['traffic-1']);
   });
 
+  it('but those on the way of the one asked about go through, one after another, once it stands behind them and the car at its line (Belvedere 2, Brook Street; Grangemouth 1, Earl\'s Road)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:70,z:-100},{x:-20,z:-100}];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'grey-car',name:'grey car',colour:'#555b63',speed:9,path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-90)},when:{actor:'grey-car',at:{x:0,z:-100}}}},instructAt:at(-20),endAt:at(-150),quiet:[{x:0,z:-100,radius:20}],starts:[{actor:'grey-car',at:at(0),delay:0}]}]};
+    // (Each held at the edge of the circle until it is waved on; the next then comes up to it. One across the road is on nobody's way.)
+    const waved=(speed:number)=>{
+      const on:string[]=[];
+      const grey={started:true,present:true,travelled:27,speed,path,pose:{position:{x:43,y:0,z:-100},heading:-Math.PI/2},setTiming:still,reset:still};
+      const other=(id:string,x:number,why:string,z=-100)=>({id,x,z,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why});
+      const traffic=()=>[...on.includes('head')?[other('second',30,'junction kept clear')]:[other('head',30,'junction kept clear'),other('second',36,'behind head')],other('beside',30,'junction kept clear',-105)];
+      drive(route,line(at(0),at(-400),40),{'grey-car':grey},go.id,30,traffic,undefined,still,undefined,id=>{if(!on.includes(id))on.push(id)});
+      return on;
+    };
+    expect(waved(0)).toEqual(['head','second']);
+    expect(waved(5),'on its way still').toEqual([]);
+  });
+
   it('but goes on through it while the one asked about is still a long way off (Chippenham 1, Bristol Road: a cyclist stood behind it, and the car 50 s at the kerb)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
