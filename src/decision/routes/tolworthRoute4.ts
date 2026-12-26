@@ -49,7 +49,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Tolworth (London): Red Lion Road and Tolworth Broadway',
   scene:'tolworth-route-4',
   briefing:'Tolworth (London), Red Lion Road and Tolworth Broadway: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:0,z:0,headingDeg:115},
+  start:{x:1.3,z:-2.9,headingDeg:115},
   // Sage Yard, Douglas Road south, Thornhill Road, Fullers Avenue, Red Lion Road, Ravenswood Avenue, Cranborne Avenue,
   // Princes Avenue, Tolworth Junction, Tolworth Broadway, Ewell Road and Douglas Road.
   through:pts([[-29,246],[-130,630],[-28,767],[44,703],[87,744],[289,941],[501,927],[622,749],[850,519],[801,437],[647,231],[316,87],[54,-37],[30,60]]),
@@ -495,7 +495,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'ewell-lights',
       title:'Traffic lights, ahead',
-      where:'Tolworth Broadway at the Ewell Road lights, ahead on Ewell Road',
+      where:'Ewell Road at the Princes Avenue and Elgar Avenue lights, ahead',
       instruction:'At the traffic lights, follow the road ahead, please.',
       instructAt:p(626.7,226.5),
       starts:[],
