@@ -66,6 +66,14 @@ describe('Taking turns past parked cars (Lynn Road, Oban)',()=>{
     expect(next).toBe('b');
   });
 
+  it('one in it that backs, or stands aside, to make room is not waited for (Plymouth 1: the room it made went to nobody)',()=>{
+    reset();places.step(null,1/60);
+    expect(places.turn(on('a',1,0)).going).toBe(true);
+    expect(places.turn(on('b',-1,18)).who).toBe('a');
+    places.step(null,1/60);places.turn(on('a',1,0,0,{gives:true}));
+    expect(places.turn(on('b',-1,18)).going).toBe(true);
+  });
+
   it('nobody goes in to stand beside the parked car: not with red lights, or a queue, just beyond it',()=>{
     reset();places.step(null,1/60);
     expect(places.turn(on('a',-1,16,0,{stopAt:()=>16+5})).who).toBe('queue');

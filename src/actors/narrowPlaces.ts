@@ -52,7 +52,7 @@ const WORKS_NEAR=52;
 const HALF_LENGTH=2.2,QUEUED=6.9;
 
 type Dir=1|-1;
-interface Entry{dir:Dir;seen:number;still:number}
+interface Entry{dir:Dir;seen:number;still:number;/** Making room in it, not coming through. */gives?:boolean|undefined}
 interface Place{
   /** Who is in it, or on the way in with its turn: the way each goes. */
   readonly on:Map<string,Entry>;
@@ -86,6 +86,8 @@ export interface Mover{id:string;halfLength:number;speed:number;ways:readonly St
   worksOnly?:boolean;
   /** In a junction now, between roads. */
   crossing?:boolean;
+  /** Backing to make room, or stood aside in it to let another by: nobody waits for it to come through. */
+  gives?:boolean;
   /** The nearest standing or slow one ahead going the same way: how far its back is from this one's middle, and how many
    * go that way before it. */
   queue?:()=>{back:number;count:number};
@@ -323,7 +325,7 @@ export class NarrowPlaces{
   private first(p:Place,dir:Dir,but='',still=Infinity):string|null{
     for(const [id,e] of p.on){
       if(e.seen<this.tick-1){p.on.delete(id);continue}
-      if(e.dir===dir&&id!==but&&e.still<still)return id;
+      if(e.dir===dir&&id!==but&&!e.gives&&e.still<still)return id;
     }
     return null;
   }
@@ -356,7 +358,7 @@ export class NarrowPlaces{
     for(let i=0;i<ahead.length;i++){
       const a=ahead[i]!,p=a.part.place,mine=p.on.get(m.id),held=mine&&mine.seen>=this.tick-1&&mine.dir===a.dir?mine:undefined;
       if(a.line<-.4&&!(held&&a.start-m.halfLength>1.5)){
-        p.on.set(m.id,{dir:a.dir,seen:this.tick,still:m.speed<.3?(mine?.still??0)+this.dt:0});p.waits.delete(m.id);
+        p.on.set(m.id,{dir:a.dir,seen:this.tick,still:m.speed<.3?(mine?.still??0)+this.dt:0,gives:m.gives});p.waits.delete(m.id);
         going=true;places.push(p);out=Math.max(out,a.end);continue;
       }
       p.coming?.set(m.id,{dir:a.dir,seen:this.tick,time:a.line/Math.max(m.speed,1)});
