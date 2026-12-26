@@ -24,6 +24,15 @@ OWN = {
     1633882941,  # Trowbridge, Longfield Road, where it comes together with its other half, before the Bythesea Road lights
 }
 
+# Roads with room for one car and lights at both ends, one end green at a time. Left out: each end would have a set of its own, both
+# green at once, and be drawn as a crossing. They need one set with a stage for each end, all red while the road empties, no zigzags,
+# and the road drawn one lane wide.
+ONE_CAR = {
+    203678471,  # Chadderton, Grimshaw Lane, under the bridge: 68 m, drawn 2 lanes of 3.3 m
+    239330648,  # Pitlochry, Ferry Road: 29 m, one lane on the map
+    275958533,  # Lichfield, Chesterfield Road: 44 m, one way at a time on the map
+}
+
 
 def ask(kind, ids, store):
     """The map's ways or nodes by number, into the store (None: not on the map any more)."""
@@ -119,6 +128,8 @@ for n, ((x, z), at, roads, stops) in points:
         if any(math.hypot(sx - x, sz - z) < NEAR and hx * dx + hz * dz > .7 and abs((sx - x) * dz - (sz - z) * dx) < BESIDE for sx, sz, hx, hz in stops):
             continue
         to = sorted({int(way(i)) for i, _ in at if i != road})
+        if ONE_CAR & set(to):
+            continue
         # (Where another road runs in at the same point, a car at the point itself would wait in its way.)
         meets = len(to) > 1 and any(i != road and (e > 0 or not roads[i].get('oneway')) for i, e in at)
         back = not faces or meets
