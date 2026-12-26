@@ -73,6 +73,7 @@ jobs:
       - run: mkdir -p results && node "$RUNNER_TEMP/final-pass/run.mjs" "$PART" "results/$PART.txt"
         env:
           PART: ${{matrix.part.name}}
+          QUICKER: '1'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -142,6 +143,7 @@ jobs:
           node "$RUNNER_TEMP/final-pass/run.mjs" "$RUNNER_TEMP/part.json" "results/$AT/$NAME.txt"
         env:
           PART: ${{toJSON(matrix.part)}}
+          QUICKER: '1'
           NAME: ${{matrix.part.name}}
           AT: ${{matrix.part.at}}
       - uses: actions/upload-artifact@v4

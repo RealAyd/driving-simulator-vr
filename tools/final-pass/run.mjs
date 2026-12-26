@@ -10,6 +10,12 @@ import {KINDS,PARTS} from './parts.mjs';
 
 const [,,name,to]=process.argv,part=PARTS.find(p=>p.name===name)??(existsSync(name??'')?JSON.parse(readFileSync(name,'utf8')):null);
 if(!part||!to){console.error('run.mjs <part> <result file>');process.exit(2)}
+// QUICKER=1, as the workflow has it: an older version's search for a point on the way, by halving as the later ones do. The very same
+// points, and drives that take a fraction of the time. It changes the file, so not for a folder somebody works in.
+if(process.env.QUICKER){
+  const file='src/vehicle/steeringAssist.ts',was=readFileSync(file,'utf8'),slow='    let i=0;\n    while(i<this.path.length-2&&this.lengths[i+1]!<Math.min(target,total))i++;\n';
+  if(was.includes(slow))writeFileSync(file,was.replace(slow,'    const to=Math.min(target,total);let i=0,hi=this.path.length-2;\n    while(i<hi){const mid=(i+hi)>>1;if(this.lengths[mid+1]!<to)i=mid+1;else hi=mid}\n'));
+}
 const TMP=mkdtempSync(join(tmpdir(),'final-')),plain=s=>s.replace(/\u001b\[[0-9;]*m/g,''),lines=[];
 
 let ids=null;
