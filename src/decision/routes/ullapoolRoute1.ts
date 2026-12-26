@@ -427,7 +427,7 @@ export const ULLAPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-283.0,368.0)},when:{actor:'terrace-pedestrian',at:p(-295.0,329.9)},frame:{yaw:0,pitch:28},
           state:'On West Terrace.'},
-        held:{pause:{kind:'stop',at:p(-288.8,344.7)},when:{actor:'terrace-pedestrian',at:p(-288.3,327.8)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-290.2,345.1)},when:{actor:'terrace-pedestrian',at:p(-288.3,327.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
