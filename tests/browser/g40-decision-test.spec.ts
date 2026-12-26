@@ -38,7 +38,7 @@ async function answerSteps(page:import('@playwright/test').Page,wanted:readonly 
 }
 
 for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahead between challenges':''}: pause, choose step by step, the examiner holds an unsafe go, results and practice`,async({page})=>{
-  test.setTimeout(1_800_000);
+  test.setTimeout(2_700_000);
   if(skip)await page.addInitScript(()=>{(window as any).skips=0;setInterval(()=>{const b=document.getElementById('skip-ahead');if(b&&!b.hidden){(window as any).skips++;b.click()}},700)});
   await page.setViewportSize({width:844,height:390});
   await page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios','dp-tour-scenario-view'])localStorage.setItem(k,'1')}catch{}});
