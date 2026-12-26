@@ -1,0 +1,30 @@
+Part 6 of 8, ff872499: 19 routes, 56 sheets, looked at so far.
+
+| Cause | How bad | Route, question | Scenario / stage | What is wrong |
+| --- | ---: | --- | --- | --- |
+| car at its line | 3 | cardiff-llanishen-4 3, 4 | morrisons-roundabout / approach, clear | Told to be at the give way line, it stands on the roundabout beside the island, at a second line drawn across the circle, in the way of the car it gives way to |
+| wrong signal | 2 | derby-alvaston-2 12 | blue-peter-crossing / approach | First exit, signalling left, but standing in the middle one of three lanes; the first exit goes on ahead |
+| indicator dark | 2 | buxton-1 2 | robertson-right / clear | Signal right is on, the lamp is not lit (only the red tail lamp) |
+| indicator dark | 2 | buxton-1 8 | london-pull-up / stopped | Signal left is on, the lamp is not lit |
+| car at its line | 2 | chelmsford-2 3, 4 | primrose-emerge / line, clear | Told to be at the give way line, it stands a car's length short of it, with the triangle under the car |
+| words do not fit | 2 | chelmsford-2 4 | primrose-emerge / clear | Nothing more was coming along Rainsford Road, with a red double-decker just going by in the far lane |
+| indicator dark | 2 | sheffield-middlewood-road-2 8 | southey-green-roundabout / clear | Signalling right, the right lamp is red with the brakes, no amber |
+| car on the line | 1 | derby-alvaston-2 3 | raynesway-island / approach | Told to be in the right-hand lane, left wheels 0.4 m over the line between the lanes |
+| light not to be read | 1 | derby-alvaston-2 3 | raynesway-island / approach | The red is a dot far off |
+| subject too small | 1 | birmingham-cocks-moors-woods-1 14 | alcester-pedestrian / approach | The one stepping off the kerb is some 15 pixels high, about 40 m off |
+| light not to be read | 1 | chichester-2 10 | oving-lights / approach | Reds are dots, and the person crossing stands behind the pole |
+| car on the line | 1 | isle-of-skye-broadford-1 1, 2 | main-right | Half a metre over the middle at the give way line of a narrow road (no middle line painted) |
+| empty street | 1 | bishopbriggs-1 | all | 9 of 14 questions with nobody and no traffic but the one asked about |
+| light not to be read | 1 | hornchurch-london-1 4 | abbs-cross-lights / approach | Told the lights are red: two dots at the left kerb, some 80 m off, at 25 mph |
+| subject too small | 1 | hornchurch-london-1 12 | arm-pedestrian / approach | In dark clothes far off, beside a lamp post |
+| light not to be read | 1 | wallasey-1 13; buxton-1 3, 13; chelmsford-2 1 | approach | Told they are red: a dot a few pixels wide |
+| empty street | 1 | chelmsford-2 13, 14 | north-avenue-roundabout | Nobody but the one asked about |
+| empty street | 1 | sheffield-middlewood-road-2 7, 8 | southey-green-roundabout | Nobody but the one asked about |
+| subject too small | 1 | birmingham-south-yardley-2 13; cardiff-llanishen-4 5; chesterfield-2 5 | zebra or crossing / approach | The one crossing is a speck far off |
+| light not to be read | 1 | sheffield-middlewood-road-2 3, 15 | approach | Told they are red: small dots; at 15 the near light stands behind a bus stop sign |
+| indicator dark | 1 | birmingham-garretts-green-4 12; chesterfield-2 9 | clear | Signalling right, seen from the left side: no lit lamp to be seen |
+| empty street | 1 | northampton-2 14, 15 | merthyr-roundabout | Nobody but the one asked about |
+| empty street | 1 | colchester-2 6, 8, 9, 10 | fingringhoe, weir-right | Nobody but the one asked about |
+| overlap | 1 | northampton-2 9 | spencer-bridge-lights / approach | A walker's arm and leg go through a man standing talking, under the panel |
+| empty street | 1 | pontefract-2 3, 4, 10 | colorado and top roundabouts | Nobody but the one asked about |
+| subject too small | 1 | northampton-2 7; colchester-2 13 | zebra / approach | The one crossing is a speck far off |
