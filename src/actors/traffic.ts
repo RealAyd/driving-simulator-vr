@@ -111,6 +111,8 @@ interface Driver{
   /** Buses: seconds left at the current stop, and the stops already served on this leg. */
   dwell:number;served:Set<number>;stop?:number;
   /** Buses: the legs it has just come along, the last first, and the turn it came out of: where its back wheels still are. */
+  /** How long it has waited before a swing by the learner's car, or a question's own (seconds). */
+  swings?:number;
   past?:readonly Leg[];outOf?:Driver['bend'];before?:Driver['bend'];after?:Driver['bend'];
   /** Seconds stood still (not at a bus stop): after a while, a car stuck behind another that is also waiting creeps on. */
   waited:number;
@@ -485,8 +487,8 @@ const DECIDES=45;
 /** A long one keeps its body this clear of the learner's car as it swings (metres), looked at this far along its own way, with the learner's car this near
  * (metres). It swings where its body turns this much from its road (radians), at about this speed (m/s); the two meet there within so long of each other
  * (seconds: the learner's car ahead of it, or after it). It waits this far short of where it swings, this clear of
- * the learner's way (metres). */
-const SWING_CLEAR=.5,SWING_SEES=26,SWING_NEAR=90,SWING_TURN=.07,SWING_SPEED=3.5,SWING_BEFORE=5,SWING_AFTER=3,SWING_SHORT=1.5,SWING_WAITS=.3;
+ * the learner's way, or stays where it is, clear of that by a hand (metres). */
+const SWING_CLEAR=.5,SWING_SEES=26,SWING_NEAR=90,SWING_TURN=.07,SWING_SPEED=3.5,SWING_BEFORE=5,SWING_AFTER=3,SWING_SHORT=1.5,SWING_WAITS=.3,SWING_STAYS=.1;
 /** The learner's way comes by a turn within this far ahead of its car, and this near it (metres). */
 const MEETS=110,BY_TURN=6;
 /** A car waiting to come out of a side road keeps its nose this far short of the main road's edge (metres). */
@@ -2818,11 +2820,11 @@ export class Traffic implements SimModule{
         }
       }
       // A long one about to swing into the learner's way, or that of one a question is about: it waits before it does. (Not for ever, nor waved on.)
-      if(planned&&isLong(car.kind)&&!d.waved&&!d.slip&&d.waited<MOUTH_WAIT){
+      if(planned&&isLong(car.kind)&&!d.waved&&!d.slip&&(d.swings??0)<MOUTH_WAIT){
         // (Looking there may lay out its way round a roundabout, a lane picked by chance: as it was, where there is nothing to wait for.)
         const seed=this.seed,via=d.via,after=d.after,swing=this.swingsInto(d,learner,planned);
-        if(!swing){this.seed=seed;d.via=via;d.after=after}
-        else if(swing.on+SWING_SHORT>=car.speed*car.speed/(2*BRAKE)){target=Math.min(target,Math.sqrt(2*LINE_DECEL*swing.on));if(swing.on<2)why=swing.for==='learner'?'learner':`waiting for ${swing.for}`}
+        if(!swing){this.seed=seed;d.via=via;d.after=after;d.swings=0}
+        else if(swing.on+SWING_SHORT>=car.speed*car.speed/(2*BRAKE)){target=Math.min(target,Math.sqrt(2*LINE_DECEL*swing.on));if(car.speed<.2)d.swings=(d.swings??0)+dt;if(swing.on<2)why=swing.for==='learner'?'learner':`waiting for ${swing.for}`}
       }
       // The end of a road: slow for the turn; at a mini-roundabout or a T-junction, give way to anyone nearer to it.
       const remaining=d.leg.lengths.at(-1)!-d.s;
@@ -3667,14 +3669,21 @@ export class Traffic implements SimModule{
       const f=this.onWay(d,d.s+k+reach,beside),b=this.onWay(d,d.s+k-reach,beside);
       return {id:d.car.id,cx:(f.x+b.x)/2,cz:(f.z+b.z)/2,heading:Math.atan2(f.x-b.x,b.z-f.z),halfW:halfWidth-SWING_CLEAR+clear,halfD:halfLength};
     };
-    let turns=-1;
+    let turns=-1,here=false;
     for(let k=0;k<=SWING_SEES;k+=turns<0?.5:1){
       const me=body(k,SWING_CLEAR);
       if(turns<0){if(Math.abs(Math.atan2(Math.sin(me.heading-h0),Math.cos(me.heading-h0)))<=SWING_TURN)continue;turns=k}
       const t=k/SWING_SPEED,hit=theirs.find(o=>(o.at===undefined||o.at>t-SWING_BEFORE&&o.at<t+SWING_AFTER)&&Math.cos(o.heading-me.heading)<-.3&&boxesOverlap(me,o));
       if(!hit)continue;
-      // (In it already where it is: on, out of it.)
-      if(k===0)return null;
+      // (Near it already where it is, round the turn: it stays there if on is nearer still, and goes on, out of it, if not. A bus that had stood for the
+      // junction went on, and its back swung to .1 m of the car: South Yardley 1, Clay Lane.)
+      if(k===0){here=true;continue}
+      if(here){
+        const at=body(k,SWING_WAITS);
+        if(!theirs.some(o=>Math.cos(o.heading-at.heading)<-.3&&boxesOverlap(at,o)))continue;
+        const now=body(0,SWING_STAYS);
+        return theirs.some(o=>boxesOverlap(now,o))?null:{on:0,for:hit.id};
+      }
       // (Where it waits, its nose is out of the learner's way too, as that turns by it: short of there, where it can be.)
       const most=Math.max(0,turns-SWING_SHORT);
       for(let on=most;on>=0;on-=.5){const at=body(on,SWING_WAITS);if(!theirs.some(o=>boxesOverlap(at,o)))return {on,for:hit.id}}
