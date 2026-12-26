@@ -1,0 +1,27 @@
+// The sets of run.mjs driven once more, on the code as it is here now: for when the runner or the traffic has changed since they were
+// made. Two drives a set with everyday traffic, by the same rules as every drive (judge.mjs); nothing about a set is changed.
+//
+//   node tools/centres/sets/again.mjs [centres] [--part 1/3] [--how 14,4]
+//
+// What each drive found goes into the set's result (content/sets/results/<id>.json, `again`: the commit, and `ready` false where one
+// fails). Stopped, it carries on: a set driven on this commit already is left. The last lines name those that no longer pass.
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {setEngine} from './engine.mjs';
+import {judgeKit,driven} from './judge.mjs';
+
+const args=process.argv.slice(2),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]},[part,of]=opt('part','1/1').split('/').map(Number),HOW=opt('how','14,4').split(',');
+const DIR='content/sets/results',commit=execFileSync('git',['log','-1','--format=%h','--','src'],{encoding:'utf8'}).trim(),made=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+const ids=fs.readdirSync(DIR).filter(f=>f.endsWith('.json')).map(f=>f.slice(0,-5)).filter(id=>fs.existsSync(`content/sets/${id}.json`)&&(!args.length||args.includes(id.replace(/-\d+$/,'')))).filter((_,i)=>i%of===part-1);
+const E=await setEngine(),K=await judgeKit(E),bad=[];
+for(const id of ids){
+  const file=`${DIR}/${id}.json`,r=made(file);
+  if(r.again?.on!==commit){
+    const found=[];for(const how of HOW)for(const f of await driven(K,K.route(made(`content/sets/${id}.json`)),how))found.push(`pattern ${how}: ${f.challenge??'-'} [${f.check}] ${f.text}`);
+    r.again={on:commit,drives:HOW,...(found.length?{fail:found.slice(0,4)}:{})};r.ready=!found.length;fs.writeFileSync(file,`${JSON.stringify(r,null,1)}\n`);
+    console.log(`${id}: ${found.length?found.slice(0,2).join(' | ').slice(0,300):'passes'}`);
+  }
+  if(r.again.fail)bad.push(id);
+}
+console.log(`${ids.length} sets on ${commit}: ${ids.length-bad.length} pass${bad.length?`; NOT: ${bad.join(' ')}`:''}`);
+await E.vite.close();process.exit(bad.length?1:0);

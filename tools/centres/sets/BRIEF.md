@@ -45,12 +45,26 @@ A new folder each time: a folder keeps to the commit it began with. Look at **ev
 
 A set with a fault of its own: delete its two files (`content/sets/<id>.json`, `content/sets/results/<id>.json`), and add it to `left` in `content/sets/made/<centre>.json` as `{"set":"<id>","why":"looked at: <what is wrong>"}`. The numbers of the others stay as they are. The same fault in three sets or more is the builder's or the app's: write it down with the places and tell the session that started you at once.
 
+## Drive again
+
+The code of the drives (`src/actors/traffic.ts`, `src/decision/runner.ts`) may still change after START. When the session that started you names the final commit, merge it into your branch and, once your run is done or has been stopped:
+
+```sh
+for n in 1 2 3; do node tools/centres/sets/again.mjs --part $n/3 > <scratch>/again$n.log 2>&1 & done; wait
+```
+
+Two drives a set, about 10 minutes. Those it names as NOT passing are taken out as a set with a fault of its own is, with what it found as the `why`. No set is ready to hand on before that.
+
 ## Keep to
 
 - Push only to `claude/ten-NN`. No pull request, no force-push, no deploy, no message to learners.
 - Commit only `content/sets/`. Never `public/`, `src/`, or anything under `public/scenes` or `public/centres`: those would add 100 MB a commit. `npm run build` and `contentSets.test.ts` complain on your branch until the shared files are made after the merge: that is as it should be.
 - The repository is public: no secrets, no learner data. Never weaken or skip a check to get a set through.
 - Do not start other sessions.
+
+## Every hour
+
+One line to the session that started you: centres done, sets made, sets left out and the commonest reason.
 
 ## Hand back
 
