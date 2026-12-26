@@ -1348,18 +1348,7 @@ export class DecisionRunner{
     // about people crossing at red, and "go on" was marked as dangerous: Cambridge 1, Kings Hedges Road, the owner's drive.)
     if(pause.kind==='moving'&&this.firstWait<FIRST_WAIT&&this.stopAt()!==null&&this.canWait(place)&&this.inFront(c,place,s).length){this.firstWait+=1/60;return}
     this.firstWait=0;
-    // (Said to be red, the lights are: amber first, as the car comes up to them. That is counted from the amber: kept green till then for one
-    // still short of the line, a little to the side of the car's way, they were at amber as the question came. Brentwood 2, Brook Street.)
-    if(pause.kind==='moving'&&place.lights==='red'&&this.amberFor<RED_WITHIN&&this.keptGreen<LIGHTS_STOOD){
-      const own=this.ownLight(c);
-      if(own&&own.state!=='red'){
-        if(own.state!=='amber')this.keptGreen+=1/60;
-        // (At a crawl it stops for them, however near the line.)
-        if(car.speed<GOES_ON)this.amberGo.set(own.id,false);
-        return;
-      }
-    }
-    this.keptGreen=0;
+    if(this.notYetRed(c,place,car.speed))return;
     // (Stopped at red lights: the decision comes once they have changed to green.)
     if(pause.kind==='stop'&&(this.redNow(c)||(place.lights==='red'||place.lights==='green')&&(this.shows(c)??'green')!=='green'))return;
     if(place.when){
@@ -1387,13 +1376,9 @@ export class DecisionRunner{
     // (Not once whoever it is about has gone by: they were 15 to 54 m on by the time a bus only passing was off the junction. Brentwood 1
     // and Chesterfield 1, leaving the test centre. One across the car's way is waited for above, tail and all.)
     if(pause.kind==='stop'&&!next&&go&&!place.when&&this.clearing<CLEARING_LONG&&this.longAcross(c)){this.clearing+=1/60;return}
-    // (Said to be green, they are: held red until someone on foot has stepped out, they were at red and amber still as the question came.
-    // The last thing looked at, and only the lights: where they are green, or nothing says so, it changes nothing. Wood Green 2, Bounds
-    // Green Road.)
-    if(GREEN_SAID.test(place.state)&&!isAmber(place.lights)&&!plainGreen(c,this.stage)&&(this.shows(c)??'green')!=='green'&&this.greenWaited<(pause.kind==='stop'?LIGHTS_STOOD:GREEN_WITHIN)){this.greenWaited+=1/60;return}
-    this.greenWaited=0;
     this.clearing=0;
     if(plainGreen(c,this.stage)){this.released=true;return}
+    if(this.notYetGreen(c,place))return;
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
     this.holdLights();
@@ -2073,6 +2058,28 @@ export class DecisionRunner{
     const own=this.ownLight(c),place=c.place[this.stage];
     if(!own||!(this.scene.signals?.()??[]).some(st=>st.group===own.group&&st.id!==own.id&&(st.state==='green'||st.state==='amber')))return 0;
     return place?.when&&this.lightsOn(place.when.actor,x.path).some(l=>l.s>x.travelled-LIGHTS_OVER&&l.s<this.mark(place))?0:AMBER;
+  }
+  /**
+   * Whether a question that says the lights are green is to wait: they are not yet. Held red until someone on foot has stepped out, they were
+   * at red and amber still as it came (Wood Green 2, Bounds Green Road). The last thing looked at before a question, and only the lights:
+   * where they are green, or nothing says so, it changes nothing.
+   */
+  private notYetGreen(c:ChallengeDef,place:StagePlace):boolean{
+    const most=place.pause.kind==='stop'?LIGHTS_STOOD:GREEN_WITHIN,waits=GREEN_SAID.test(place.state)&&!isAmber(place.lights)&&(this.shows(c)??'green')!=='green'&&this.greenWaited<most;
+    this.greenWaited=waits?this.greenWaited+1/60:0;
+    return waits;
+  }
+  /**
+   * Whether a question on the move that says they are red is to: amber first, as the car comes up to them. That is counted from the amber: kept
+   * green till then for one still short of the line, a little to the side of the car's way, they were at amber as it came (Brentwood 2, Brook
+   * Street).
+   */
+  private notYetRed(c:ChallengeDef,place:StagePlace,speed:number):boolean{
+    const own=place.pause.kind==='moving'&&place.lights==='red'?this.ownLight(c):null,waits=!!own&&own.state!=='red'&&this.amberFor<RED_WITHIN&&this.keptGreen<LIGHTS_STOOD;
+    this.keptGreen=waits?this.keptGreen+(own.state==='amber'?0:1/60):0;
+    // (At a crawl it stops for them, however near the line.)
+    if(waits&&speed<GOES_ON)this.amberGo.set(own.id,false);
+    return waits;
   }
   /** What a challenge's lights show the car now; null: it has none. */
   private shows(c:ChallengeDef):string|null{return this.ownLight(c)?.state??null}
