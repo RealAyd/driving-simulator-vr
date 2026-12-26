@@ -1,0 +1,16 @@
+{
+ "centre": "aberystwyth-park-avenue",
+ "scene": "aberystwyth-park-avenue-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [
+  [
+   409.3,
+   -79.4
+  ]
+ ],
+ "left": [],
+ "minutes": 202,
+ "on": "0a70a62b9"
+}
