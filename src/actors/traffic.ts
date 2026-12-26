@@ -2142,7 +2142,10 @@ export class Traffic implements SimModule{
         if(facing>.3&&ringLeg){
           // (Wide enough to see one part way across into this lane, moving out to its exit: the next lane's middle is
           // over 3 m off.)
-          const k=this.alongWay(d,op,40,car.halfWidth+o.car.halfWidth+.8);
+          // (One standing in the next lane to let this one by is not on its way across: each waited for the other for good. Burton
+          // upon Trent.)
+          const lets=o.car.speed<.3&&o.why===`letting ${car.id} by`;
+          const k=this.alongWay(d,op,40,car.halfWidth+o.car.halfWidth+(lets?.1:.8));
           if(k<Infinity&&k-o.car.halfLength-car.halfLength<gap){gap=k-o.car.halfLength-car.halfLength;why=`behind ${o.car.id}`;leadSpeed=Math.max(0,o.car.speed*facing);following=true}
         }
         else if(facing>.3){
