@@ -208,11 +208,16 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   const things:Thing[]=[...lamps.map(l=>({x:l.x,z:l.z,half:.09,from:0,to:6})),
     ...trees.flatMap(t=>[{x:t.x,z:t.z,half:.25,from:0,to:t.height*.35},{x:t.x,z:t.z,half:t.radius*.8,from:t.height*.35,to:t.height}]),
     ...(location.signals.length?[...polesOf(location).primaries,...polesOf(location).secondaries].map(p=>({x:p.x,z:p.z,half:.17,from:0,to:3.1})):[])],readings:Reading[]=[];
-  const panelThings=(p:SignPanel):Thing[]=>[{x:p.x,z:p.z,half:p.width/2,from:p.y-p.height/2-height(p),to:p.y+p.height/2-height(p)}];
+  // (The ground under each is looked at once: every sign placed is asked about for each one after it.)
+  const under=new Map<SignPanel,number>(),panelThing=(p:SignPanel):Thing=>{
+    let y=under.get(p);
+    if(y===undefined)under.set(p,y=height(p));
+    return {x:p.x,z:p.z,half:p.width/2,from:p.y-p.height/2-y,to:p.y+p.height/2-y};
+  };
   const crossed=onCrossing(location);
   type Place={c:Vec2;dir:Vec2;eyes:Vec2[];put:()=>void};
   const bestOf=(places:Iterable<Place>,size:number,bottom:number,least=false):boolean=>{
-    const signs=plan.panels.filter(p=>p.posts.length&&p.face.kind!=='chevrons'&&p.face.kind!=='bus-flag').flatMap(panelThings);
+    const signs=plan.panels.filter(p=>p.posts.length&&p.face.kind!=='chevrons'&&p.face.kind!=='bus-flag').map(panelThing);
     let best:{p:Place;hid:number;reading:Reading}|null=null;
     for(const p of places){
       const reading:Reading={x:p.c.x,z:p.c.z,y:bottom+size/2,half:size/2,eyes:p.eyes},own:Thing={...p.c,half:size/2,from:bottom,to:bottom+size};
