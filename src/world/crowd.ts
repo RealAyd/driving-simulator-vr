@@ -158,10 +158,11 @@ export function* crowdSteps(location:Location,layout:StreetLayout|null,signs:Sig
     if(options.clearNearsideBehindStart&&lateralLeft>0&&ahead>-70&&ahead<15&&lateralLeft<12)return true;
     return false;
   };
+  const joins=new Boxes(location.junctions.map(({position:{x,z},radius})=>({x,z,r:radius+3,x0:x-radius-3,x1:x+radius+3,z0:z-radius-3,z1:z+radius+3})));
   const onPavement=(p:Vec2,edge=.8)=>{
     const s=surfaceAt(location,p.x,p.z);
     if(s?.kind!=='pavement')return false;
-    if(location.junctions.some(j=>Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius+3))return false;
+    if(joins.at(p).some(j=>Math.hypot(p.x-j.x,p.z-j.z)<j.r))return false;
     return !onOtherCarriageway(location,p.x,p.z,s.roadId,edge);
   };
   const clear=(p:Vec2,margin=.55)=>onPavement(p)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.45)&&!excluded(p);
