@@ -346,7 +346,9 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The end of Temeside, right on to Steventon Road',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(-62.0,247.8),
-      starts:[{actor:'steventon-right-car',at:p(-62.0,247.8),delay:0}],
+      // (Five seconds on: the everyday cars that lead the learner here go up Steventon Road first. Setting off at once, it met them
+      // beside the cars parked there, over the middle to get by, and they touched.)
+      starts:[{actor:'steventon-right-car',at:p(-62.0,247.8),delay:5}],
       endAt:p(16.1,335.8),
       quietUntil:p(33.0,430.0),
       quiet:[{x:-2,z:283,radius:18},{x:13,z:315,radius:14},{x:22,z:378,radius:42}],

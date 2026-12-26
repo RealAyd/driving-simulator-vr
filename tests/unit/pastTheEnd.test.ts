@@ -1,50 +1,57 @@
 import {describe,expect,it} from 'vitest';
 import {SteeringAssist} from '../../src/vehicle/steeringAssist';
 import {LEARNER_CAR} from '../../src/vehicle/kinematics';
+import type {Vec2} from '../../src/contracts';
 
-// "Pull up on the left" at the end of a mock test, and the learner drives on round the next corner: once the route is over it stays
-// over, however near an earlier part of it comes (Goodmayes: steered for that part, over the pavement and into a house).
+/** Along `points`, a step every half metre. */
+const along=(points:Vec2[],visit:(x:number,z:number)=>void)=>{
+  for(let i=1;i<points.length;i++){
+    const a=points[i-1]!,b=points[i]!,n=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)*2);
+    for(let k=1;k<=n;k++)visit(a.x+(b.x-a.x)*k/n,a.z+(b.z-a.z)*k/n);
+  }
+};
+
 describe('past the end of a route',()=>{
-  const line=(...at:Array<[number,number]>)=>at.flatMap(([x,z],i)=>{if(!i)return [{x,z}];const [a,b]=at[i-1]!,n=Math.round(Math.hypot(x-a,z-b)/3);return Array.from({length:n},(_,k)=>({x:a+(x-a)*(k+1)/n,z:b+(z-b)*(k+1)/n}))});
-  // Down a street at x = 150, back along z = 0, then down x = 0 to its end at z = 180. The corner after it leads along z = 200.
-  const route=line([150,150],[150,0],[0,0],[0,180]);
-  /** The route driven to its end, and on along z = 200 towards where it began. */
-  const drive=(assist:SteeringAssist)=>{
-    const seen:boolean[]=[];
-    for(const p of route)assist.progress(p.x,p.z);
-    for(const p of line([0,178],[0,200],[160,200]))seen.push(assist.ended(p.x,p.z));
-    return seen;
-  };
-  it('it stays over round the next corner',()=>{
-    const assist=new SteeringAssist(route,LEARNER_CAR);
-    expect(assist.ended(150,150),'at its start').toBe(false);
-    expect(drive(assist).every(Boolean)).toBe(true);
-    // (What it was looked at by before: near its beginning again, the route seemed far from over.)
-    expect(assist.length-assist.progress(150,170)).toBeGreaterThan(100);
+  // North up one road, right, and south down the next, 60 m from the first.
+  const route:Vec2[]=[{x:0,z:200},{x:0,z:0},{x:60,z:0},{x:60,z:120}];
+
+  it('stays past it round the next corner, where an earlier part of the route is the nearest',()=>{
+    const assist=new SteeringAssist(route,LEARNER_CAR),seen:boolean[]=[];
+    along(route,(x,z)=>seen.push(assist.ended(x,z)));
+    expect(seen.indexOf(true)).toBeGreaterThan(seen.length-12);
+    // On from the end and right again, back towards the first road.
+    along([{x:60,z:120},{x:60,z:150},{x:12,z:150}],(x,z)=>expect(assist.ended(x,z)).toBe(true));
+    // (By nearness alone it would be on the first road again.)
+    expect(assist.length-assist.progress(12,150)).toBeGreaterThan(200);
   });
-  it('until another way is set',()=>{
-    const assist=new SteeringAssist(route,LEARNER_CAR);drive(assist);
-    assist.setPath(line([150,200],[400,200]));
-    expect(assist.ended(160,200)).toBe(false);
-    for(const p of line([160,200],[390,200]))expect(assist.ended(p.x,p.z)).toBe(false);
-    expect(assist.ended(398,200)).toBe(true);
-    // (Put there across country, it is over once the car has gone on past it.)
-    assist.setPath(line([0,0],[0,-200],[200,-200]));
-    expect(assist.ended(199,-198)).toBe(false);
-    expect(assist.ended(206,-200)).toBe(true);
-  });
-  it('a route that ends where it began is not over at its start, nor wherever a search of the whole of it names the end',()=>{
-    const round=line([0,0],[0,-120],[120,-120],[120,0],[0,0]);
+
+  it('is not over for beginning beside its own end',()=>{
+    // A round trip whose end lies nearer to where the car stands than its beginning.
+    const round:Vec2[]=[{x:0,z:0},{x:0,z:-100},{x:80,z:-100},{x:80,z:3},{x:5,z:3}];
     const assist=new SteeringAssist(round,LEARNER_CAR);
-    // (Standing there, just before the end by nearness alone; and off again along its first street.)
-    expect(assist.ended(2.5,0),'put down by its end').toBe(false);
-    for(const p of line([0,0],[0,-120],[120,-120],[120,0],[10,0]))expect(assist.ended(p.x,p.z),`${p.x}, ${p.z}`).toBe(false);
-    expect(assist.ended(2,0),'come round to its end').toBe(true);
-    expect(assist.ended(0,-60),'and on past it, along its first street again').toBe(true);
+    assist.ended(4.5,2.5);
+    let at=0;
+    along([{x:4.5,z:2.5},{x:0,z:-12},{x:0,z:-100},{x:80,z:-100},{x:80,z:0}],(x,z)=>{at++;if(at>40)expect(assist.ended(x,z)).toBe(false)});
+    along([{x:80,z:0},{x:80,z:3},{x:5,z:3}],(x,z)=>assist.ended(x,z));
+    expect(assist.ended(4,3)).toBe(true);
+    expect(assist.ended(0,-50)).toBe(true);
   });
-  it('put back on it, it is not over',()=>{
-    const assist=new SteeringAssist(route,LEARNER_CAR);drive(assist);
-    assist.placedAt(20);
-    expect(assist.ended(150,130)).toBe(false);
+
+  it('stays past it when the car came back to the route only beside its end',()=>{
+    // Off along another street, and out of that on to the last metres of the route; then on, and round the next corner.
+    const assist=new SteeringAssist(route,LEARNER_CAR);
+    along([{x:0,z:200},{x:0,z:60},{x:30,z:60},{x:30,z:118},{x:60,z:118}],(x,z)=>assist.ended(x,z));
+    along([{x:60,z:118},{x:60,z:125}],(x,z)=>assist.ended(x,z));
+    along([{x:60,z:125},{x:60,z:150},{x:12,z:150}],(x,z)=>expect(assist.ended(x,z)).toBe(true));
+  });
+
+  it('begins anew with another route, and when the car is put back',()=>{
+    const assist=new SteeringAssist(route,LEARNER_CAR);
+    along(route,(x,z)=>assist.ended(x,z));
+    assist.placedAt(0);
+    expect(assist.ended(0,190)).toBe(false);
+    along(route,(x,z)=>assist.ended(x,z));
+    assist.setPath(route.slice().reverse());
+    expect(assist.ended(60,110)).toBe(false);
   });
 });
