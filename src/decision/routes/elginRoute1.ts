@@ -38,7 +38,9 @@ export const ELGIN_ROUTE_1:DecisionRoute={
       instructAt:p(-605.4,316.3),
       starts:[{actor:'haugh-mini-left-car',at:p(-605.4,316.3),delay:0}],
       endAt:p(-663.5,381.6),
-      quiet:[{x:-675,z:340,radius:16},{x:-650,z:333,radius:14},{x:-690,z:332,radius:14}],
+      quiet:[{x:-675,z:340,radius:16},{x:-650,z:333,radius:14},{x:-690,z:332,radius:14},
+        // (And the road to the right: with it open, a cyclist ahead of the car took it, across in front of the black car, and stood on the mini-roundabout.)
+        {x:-676,z:311,radius:12}],
       place:{
         approach:{
           pause:{kind:'stop',at:p(-667.7,337.5)},
