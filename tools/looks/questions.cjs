@@ -1,6 +1,7 @@
 // A picture of every question of a Scenarios route at the moment it is asked, on sheets to be looked at, and what the app
 // knew at that moment as a line of JSON each. How to run it and what to look for: README.md.
 //   NODE_PATH=$(npm root -g) node tools/looks/questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario,scenario]
+//     [--people] (only the questions about someone on foot or on a bicycle, and how well they can be seen: clear.js)
 //     [--phone=side|both] [--keep] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0] [--longest=150] [--conditions=night]
 const {chromium}=require('playwright');const {spawn}=require('child_process');
 const {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync,readdirSync}=require('fs');const {join,resolve}=require('path');
@@ -63,7 +64,9 @@ async function shoot(browser,id,place,folder){
   for(let i=0;i<200&&!await run(()=>window.__drivingPractice.simTime()>.5);i++)await run(()=>window.__clock.step(100));
   await page.addStyleTag({content:HIDE});
   const loaded=Date.now()-t0,rows=[];let drawn=0;
-  const about=place.def.challenges.map(c=>c.id).filter(c=>!o.only||String(o.only).split(',').includes(c));
+  const on=new Set(place.def.actors.filter(a=>a.kind==='pedestrian'||a.kind==='cyclist').map(a=>a.id)),whom=(c,stage)=>c.place[stage]?.when?.actor;
+  const about=place.def.challenges.filter(c=>!o.only||String(o.only).split(',').includes(c.id)).filter(c=>!o.people||c.stages.some(s=>on.has(whom(c,s.id)))).map(c=>c.id);
+  if(o.people)await run(readFileSync(join(__dirname,'clear.js'),'utf8'));
   const cdp=await page.context().newCDPSession(page);
   /** The question on the screen now: the camera come to rest on it, then drawn and photographed. The app draws a street held still for a
    * question every 100 ms, no more (stillPicture.ts): each step drawn is longer than that. */
@@ -92,6 +95,13 @@ async function shoot(browser,id,place,folder){
       }
       writeFileSync(join(folder,file),b);return file};
     const row=place.line({...await run(instant),screen:LYING?'side':'upright',file:await take(`${id}-${n}.jpg`,W,H)});
+    if(o.people){
+      // (Those it is about who are there still.)
+      const who=row.subject.filter(s=>on.has(s.id)&&!s.gone);row.clear=[];
+      // (Its number among all the route's questions, as a round counts them.)
+      let before=0;for(const c of place.def.challenges){if(c.id===row.scenario)break;before+=place.asked[c.id]}row.n=before+1+rows.filter(r=>r.scenario===row.scenario&&r.stage).length;
+      for(const s of who)row.clear.push(await run(id=>window.__clear(id),s.id));
+    }
     if(BOTH){
       // (Turned: the app frames the question anew for the other shape.)
       await turn(UP.w,UP.h);await settle();
