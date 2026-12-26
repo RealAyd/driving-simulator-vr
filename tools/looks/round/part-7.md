@@ -1,4 +1,4 @@
-Part 7 of 8, ff872499: 51 routes, 175 sheets, all looked at (148 of 50 routes, 19 doubtful, 8 of Cumnock 1, a scenario each).
+Part 7 of 8, ff872499: 51 routes, 179 sheets, all looked at (148 of 50 routes, 19 doubtful; Cumnock 1: 8 at ff872499, a scenario each, and 4 of the whole route at 52263600).
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -9,7 +9,6 @@ Part 7 of 8, ff872499: 51 routes, 175 sheets, all looked at (148 of 50 routes, 1
 | subject too small | 1 | mill-hill-london-1 13 | bunns-pedestrian / approach | The one stepping off is a dark speck on the bend, one of several walkers |
 | car on the line | 2 | west-didsbury-manchester-1 1 | princess-lights-east / approach | On the line between the two lanes our way (0.52 m over), 20.8 mph, lights ahead |
 | indicator dark | 1 | swindon-1 15 | fenn-close-right / clear | Right signal is on, but the lamp behind is only red on the phone on its side; lit in the upright picture |
-| never asked | 3 | cumnock-1 1 | whole route / every try | The app crashes each time (three tries, one with other traffic): "Cannot read properties of undefined (reading 'thing')", turnWheels in src/world/peopleWith/peopleWith.ts. With 14 kept, gearOf() drops the gear of someone drawn in the same step (nodes are enabled only after the loop). Looked at one scenario at a time instead |
 | words do not fit | 3 | hendon-london-1 10 | aerodrome-left / approach | "On green", "even on green", and the light beside the car shows red and amber |
 | subject too small | 1 | hendon-london-1 10 | aerodrome-left / approach | The pedestrian it is about is a few pixels at the corner, by the far light, before brick houses |
 | subject too small | 1 | hendon-london-1 14 | heritage-right / approach | The brown car coming is a dark speck far ahead, by the lamp post |
@@ -86,3 +85,5 @@ Part 7 of 8, ff872499: 51 routes, 175 sheets, all looked at (148 of 50 routes, 1
 | car on the line | 1 | inveraray-1 13 | front-right / approach, clear | 0.23 m over the middle of a narrow road at the give way line; no line is painted (13, 14) |
 | empty street | 1 | lochgilphead-1 5 | manse-right / approach, clear | Nobody about (5, 6) |
 | subject covered | 1 | cumnock-1 13 | ayr-mini / clear | A flat roof fills the lower left; the learner's car is small behind a street name plate |
+
+Mended since: Cumnock 1 stopped every time at ff872499 ("reading 'thing'", `src/world/peopleWith/peopleWith.ts`). At 52263600 the whole route is taken, all 13 questions.
