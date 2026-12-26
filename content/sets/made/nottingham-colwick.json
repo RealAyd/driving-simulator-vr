@@ -1,0 +1,42 @@
+{
+ "centre": "nottingham-colwick",
+ "scene": "nottingham-colwick-route-1",
+ "had": 1,
+ "made": 8,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "nottingham-colwick-10",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 144,
+    "out": 39,
+    "as_is": 0,
+    "one_known": 8,
+    "none_known": 20,
+    "any_distance": 67,
+    "repeats": 45,
+    "faulty": 6
+   },
+   "tries": 2
+  }
+ ],
+ "again": [
+  {
+   "set": "nottingham-colwick-4",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "arrivals",
+     "what": [
+      "7.1 nottingham-colwick-4       private-road-no-1-lights/green: Traffic lights, turn left  private-road-no-1-lights-pedestrian 7 m ahead, 0 m right, 0 m/s"
+     ]
+    }
+   ],
+   "again": true
+  }
+ ],
+ "minutes": 212,
+ "on": "56402d056"
+}
