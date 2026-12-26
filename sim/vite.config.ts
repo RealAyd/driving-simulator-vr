@@ -4,6 +4,7 @@ import {execSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import {sitePlugin} from '../tools/site/plugin.ts';
 
 // The simulator is an isolated preview: its HTML entry lives in sim/ so the
 // legacy production page at the repository root is never replaced by a build.
@@ -32,6 +33,7 @@ export default defineConfig({
     __BUILD_BRANCH__:JSON.stringify(branch),
     __BUILD_TIME__:JSON.stringify(new Date().toISOString().replace('T',' ').slice(0,16)+' UTC')
   },
+  plugins:[sitePlugin(repoRoot)],
   root:fileURLToPath(new URL('.',import.meta.url)),
   base:'./',
   publicDir:`${repoRoot}public`,
