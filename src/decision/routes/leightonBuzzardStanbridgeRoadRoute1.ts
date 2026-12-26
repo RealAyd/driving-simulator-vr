@@ -332,7 +332,7 @@ export const LEIGHTON_BUZZARD_STANBRIDGE_ROAD_ROUTE_1:DecisionRoute=withTurnButt
       endAt:p(-686.9,-139.5),
       quiet:[{x:-692.2,z:-142.1,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-743.5,-165.1)},when:{actor:'stanbridge-pedestrian',at:p(-690.5,-144.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-742.4,-163.4)},when:{actor:'stanbridge-pedestrian',at:p(-690.5,-144.9)},frame:{yaw:0,pitch:28},
           state:'On Stanbridge Road.'},
         held:{pause:{kind:'stop',at:p(-706.1,-150)},when:{actor:'stanbridge-pedestrian',at:p(-694.1,-138.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
