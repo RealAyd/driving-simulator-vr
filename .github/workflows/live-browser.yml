@@ -1,7 +1,6 @@
 name: Live browser
 
-# The whole browser suite on what is live, on the repaired version and on the corrected test-drive version, side by side: does anything
-# fail that passed before? On this scratch branch only; it is deleted afterwards.
+# The whole browser suite on the corrected test-drive version as it is to go out (what fails on live too is known from run 51855885247). On this scratch branch only; it is deleted afterwards.
 on:
   push:
     branches: [claude/live-browser]
@@ -19,9 +18,7 @@ jobs:
       matrix:
         part: [1, 2, 3, 4, 5, 6]
         v:
-          - {name: repaired, ref: fd20f01a08ab9a946cea1c42f715a5772bf5fc96}
-          - {name: live, ref: d21ce8a1ee06a2329c823835eaebbaf64aa43244}
-          - {name: corrected, ref: 43ec1e84ef1d0a99b824f11cc518b833380e2936}
+          - {name: corrected, ref: 973acf92922837d50904277d59e06dd4754891a8}
     name: ${{ matrix.v.name }} ${{ matrix.part }}
     steps:
       - uses: actions/checkout@v4
