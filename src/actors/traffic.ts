@@ -2886,7 +2886,7 @@ export class Traffic implements SimModule{
         target=Math.min(target,Math.sqrt(CORNER**2+2*LINE_DECEL*Math.max(0,this.toTurn(d,remaining))));
       }
       if(planned&&d.leg.road&&d.atLine!=='going'&&!d.waved&&remaining<LINE_LOOKAHEAD&&this.turnsRight(d)&&(this.oncomingComing(d,learner)||this.meetsLearner(d,learner,planned,learner.speed*SAFE_GAP))){
-        const toStop=this.shortOf(d,planned,remaining)??this.toTurn(d,remaining);
+        const toStop=this.shortOf(d,planned,remaining)??(this.meetsLearner(d,learner,planned,TURN_SEES)?this.toTurn(d,remaining):0);
         if(toStop>0)target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,Math.min(remaining-1.5,toStop)-.3)));
       }
       // (Where its road crosses the learner's way with no lines or lights for either, and the learner's car is about to come through: short of it. Neither
@@ -2988,8 +2988,10 @@ export class Traffic implements SimModule{
         // (Where it waits: its nose not yet round into the way the learner's car will go: its turn begins short of the end of its lane.
         // Durham 2, the A690. In that way already (null), it goes on.)
         // (On a street so narrow that it is as good as in that way all along: where its turn begins, or, past that, where it is: it crept
-        // on into the learner's lane as it waited. Basingstoke 1, Sullivan Road; Campbeltown 1, Kinloch Road.)
-        const short=right&&remaining<25&&planned?this.shortOf(d,planned,remaining):Infinity,toStop=Math.min(remaining-1.5,short??Math.max(0,this.toTurn(d,remaining)));
+        // on into the learner's lane as it waited. Basingstoke 1, Sullivan Road; Campbeltown 1, Kinloch Road. But only with the learner on the
+        // way there: waiting for others, stopped dead half round its turn, it stood in the lane of the one it waited for, and neither moved.
+        // Cardigan 1, Aberystwyth Road.)
+        const short=right&&remaining<25&&planned?this.shortOf(d,planned,remaining):Infinity,toStop=Math.min(remaining-1.5,short??(planned&&this.meetsLearner(d,learner,planned,TURN_SEES)?Math.max(0,this.toTurn(d,remaining)):Infinity));
         if(right&&d.atLine==='going'&&!d.waved&&!d.slip&&short!==null&&toStop>car.speed*car.speed/(2*BRAKE)&&(this.oncomingComing(d,learner,COMING_ON)||planned&&this.meetsLearner(d,learner,planned,learner.speed*SAFE_GAP)))d.atLine=undefined;
         if(mouth&&d.atLine!=='going'){
           // (Careful: with its nose short of the main road's edge, wherever the line is drawn, never out into its lane.)

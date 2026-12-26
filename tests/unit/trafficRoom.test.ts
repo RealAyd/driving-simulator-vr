@@ -186,6 +186,28 @@ describe('An everyday car on the learner\'s own route',()=>{
     expect(slowest,'it waited').toBeLessThan(1.5);
     expect(least).toBeGreaterThan(.25);
   },120_000);
+  // Cardigan 1, Aberystwyth Road into Feidr Henffordd: waiting for others there, the learner's car behind it, it stopped dead where its turn begins or half round
+  // it, in the lane of the one it waited for: neither moved, and the drive took four and a half minutes longer.
+  it('but waiting for others, with the learner behind it, it goes on to the end of its lane',async()=>{
+    const {place,parked,path,on}=await scene('cardigan-1');
+    // (Where the learner's way comes along the same lane, 70 m before the turn.)
+    let l=0,s=0;for(let i=1;i<path.length&&!s;i++){l+=Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z);if(Math.hypot(path[i]!.x-609,path[i]!.z+376)<4&&path[i]!.x>path[i-1]!.x)s=l-70}
+    expect(s).toBeGreaterThan(0);
+    for(const speed of [0,11.2]){
+      let me=s;
+      const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked,learner:()=>({pose:on(me),speed}),seed:4,ways:()=>[],learnerWay:()=>({path,s:me}),oncoming:true,careful:true,motorbikes:false,range:4000}),inside=traffic as unknown as Inside&{oncomingComing():boolean};
+      traffic.fixedUpdate(1/60);
+      inside.oncomingComing=()=>true;
+      const d=inside.drivers[0]!,road=(id:string)=>inside.location.roads.find(r=>r.id===id)!;
+      type L=Leg&{exit?:unknown};let leg:L;do leg=inside.legOf(road('aberystwyth-road-591087479'),-1,undefined,'car') as L;while(leg.exit);
+      const into=inside.legOf(road('feidr-henffordd-72491009'),-1,undefined,'car'),end=leg.lengths.at(-1)!;
+      Object.assign(d,{leg,next:null,upcoming:into,s:end-22,lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d);d.car.visible=true;d.car.speed=7;
+      // (The learner's car comes up behind it, or stands.)
+      for(let k=0;k<4.5*60;k++){me+=speed*Math.max(0,1-k/300)/60;traffic.fixedUpdate(1/60)}
+      expect(d.leg,'it waits').toBe(leg);
+      expect(end-(d.s as number),`from the end of its lane, the learner at ${speed} m/s`).toBeLessThan(4);
+    }
+  },120_000);
   // Campbeltown 1, Kinloch Road into the Esplanade: the learner's car still 100 m off, it stopped with its nose in the learner's lane and crept further in, and the learner stopped for it.
   it('and with the learner still well off, out of the learner\'s lane',async()=>{
     const {place,path,nearest,on}=await scene('campbeltown-1'),turn=nearest({x:27.5,z:37.9});let most=Infinity;
