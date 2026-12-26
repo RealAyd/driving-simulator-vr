@@ -16,7 +16,9 @@ function dataOf(ids){
 
 // (`watch` for the others: no checks, only what the screen says while a set opens on GitHub's machine; watch.spec.ts.)
 if(process.argv[5]==='watch'){
-  const cmd=`cp "$RUNNER_TEMP/final-pass/${process.argv[3]||'watch'}.spec.ts" tests/browser/zz-watch.spec.ts && npx playwright test zz-watch`;
+  // (`name@commit`: on that version too, after it, on the same machine: with its src, all else as it is.)
+  const [spec,other]=(process.argv[3]||'watch').split('@'),go='npx playwright test zz-watch';
+  const cmd=`cp "$RUNNER_TEMP/final-pass/${spec}.spec.ts" tests/browser/zz-watch.spec.ts && ${go}`+(other?`; one=$?; echo "at ${other.slice(0,9)}, from here on"; git fetch -q --depth 1 origin ${other} && rm -rf src && git checkout -q FETCH_HEAD -- src && npx vite build --config sim/vite.config.ts >/dev/null && ${go} && exit $one`:'');
   console.log(JSON.stringify([{name:'watch',browser:true,run:[{tool:'watch',cmd}]}]));process.exit(0);
 }
 // (`try` for the others: a set's question with its `laneClear` and without, in more patterns, and its six checks. The routes as set:challenge.)
