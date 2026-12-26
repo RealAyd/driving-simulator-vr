@@ -306,6 +306,17 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
 export const clearOfRoad=(location:Location,p:Vec2,room:number)=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'
   &&Array.from({length:16},(_,k)=>k*Math.PI/8).every(a=>surfaceAt(location,p.x+Math.cos(a)*room,p.z+Math.sin(a)*room)?.kind!=='carriageway');
 
+/** Where something mapped on a pavement stands: as mapped, or the nearest place within a metre on it that is `room` metres clear of the
+ * road, where the kerb comes nearer than that (round a corner's curve). */
+export function backFromKerb(location:Location,p:Vec2,room=.3):Vec2{
+  if(surfaceAt(location,p.x,p.z)?.kind!=='pavement'||clearOfRoad(location,p,room))return p;
+  for(let r=.1;r<1.05;r+=.1)for(let k=0;k<16;k++){
+    const q={x:p.x+Math.cos(k*Math.PI/8)*r,z:p.z+Math.sin(k*Math.PI/8)*r};
+    if(surfaceAt(location,q.x,q.z)?.kind==='pavement'&&clearOfRoad(location,q,room))return q;
+  }
+  return p;
+}
+
 /** True when (x, z) is on any junction, or the carriageway of any road but `except` (its id, or several). */
 export function onOtherCarriageway(location:Location,x:number,z:number,except:string|readonly string[],margin=0):boolean{
   const by=margin<=2?closeTo(location,x,z):null,other=typeof except==='string'?(r:Road)=>r.id!==except:(r:Road)=>!except.includes(r.id);

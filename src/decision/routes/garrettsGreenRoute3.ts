@@ -67,13 +67,13 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
   // along it here: room for the cyclist to pass). And kept off the inside corner turning from Granby Avenue into the
   // test centre (as route 2).
   shifts:[{from:p(-692.5,-25.9),to:p(-705.3,-38.4),left:.8},{from:p(-777.2,-248.9),to:p(-799.9,-259.3),left:.8},
-    {from:p(-819.5,-287.9),to:p(-812.6,-287),left:-.6},{from:p(-797.4,-289.8),to:p(-789.4,-295.8),left:.5},{from:p(-568.1,-474.2),to:p(-551.8,-493.1),left:.8},
+    {from:p(-797.4,-289.8),to:p(-789.4,-295.8),left:.5},{from:p(-568.1,-474.2),to:p(-551.8,-493.1),left:.8},
     {from:p(30.9,-148),to:p(1.5,-167),left:.5},{from:p(-70.2,612.5),to:p(-63.9,611.9),left:-.8}],
   actors:[
     // (Each paced to reach its point as the car reaches the line, as a driver easing up to it would.)
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // Across Kitts Green Road at the East Meadway lights, from the kerb on the car's left, on the red.
-    {id:'lights-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-163.7,-278.9],[-168.6,-270.7],[-170.1,-268.2]])},
+    {id:'lights-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-162.8,-280.4],[-163.7,-278.9],[-168.6,-270.7],[-170.1,-268.2]])},
     // On the crossing on East Meadway, from the kerb on the car's left, across in front of it.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[79,-345.4],[81,-334.6]])},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},

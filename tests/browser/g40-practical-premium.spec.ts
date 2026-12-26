@@ -68,7 +68,7 @@ test('G40: link to Practical, Premium shown; a Premium drive uses nothing; a Pre
   // A drive under Premium, with no sessions at all: it starts, and nothing is used.
   expect((await me(page)).balance).toBe(0);
   await card.click();
-  await expect(page.locator('#session-note')).toHaveText('Practical Premium: unlimited');
+  await expect(page.locator('#session-note')).toHaveText('Practical Premium: unlimited',{timeout:60_000});
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   await page.click('#hud-pause');

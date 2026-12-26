@@ -49,7 +49,7 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   briefing:'Slough: Langley Road and London Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:560,z:-810,headingDeg:95},
   through:pts([[652,-792],[794,-717],[721,-504],[690,-400],[660,-256],[383,-278],[-233,-393],[-322,-98],[-514,-154],[-689,-120],[-720,38],[-637,150],[-354,294],[108,625],[318,789],[487,734],[655,470],[741,260],[786,23],[822,-190],[690,-400],[745,-560],[794,-717],[652,-792],[560,-808]]),
-  shifts:[{from:p(-684.6,-152.2),to:p(-686.7,-150.0),left:-0.35},{from:p(427.3,846.2),to:p(436.9,849.1),left:-0.9},{from:p(84.4,-367.3),to:p(60.3,-360.8),left:0.5}],
+  shifts:[{from:p(-684.6,-152.2),to:p(-686.7,-150.0),left:-0.35},{from:p(84.4,-367.3),to:p(60.3,-360.8),left:0.5}],
   actors:[
     {id:'station-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(STATION_RIGHT_CAR)},
     {id:'spencer-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(SPENCER_ROUNDABOUT_CAR)},

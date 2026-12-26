@@ -41,7 +41,7 @@ const LAMP={red:2.85,amber:2.55,'red-amber':2.85,green:2.25},LAMP_PX=1.2;
 export async function marker(){
   const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),G=await E.L('/src/world/roadGeometry.ts');
   const {layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),F=await E.L('/src/decision/framing.ts'),{tallThings}=F;
-  const {planSignalPoles}=await E.L('/src/world/signalLights.ts');
+  const {polesOf}=await E.L('/src/world/lightView.ts');
   const {roadLines,behind,Way,withStops}=await E.L('/src/decision/stopLines.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts');
   const {routeParking}=await E.L('/src/decision/plan.ts'),{TrafficSignals}=E;
   const route=id=>ALL_ROUTES.find(r=>r.id===id);
@@ -105,7 +105,7 @@ export async function marker(){
       ...parked.map(b=>({x:b.x,z:b.z,heading:b.heading,w:b.halfWidth,l:b.halfLength,top:1.45,from:0,what:'a parked car'}))];
 
     // (All that can stand in a picture and stays: houses, trees, posts, signs, lights, parked cars.)
-    const stops=new TrafficSignals(P).stops,plan=planSignalPoles(stops,(x,z)=>G.surfaceAt(P,x,z)?.kind==='carriageway'),front=q=>({x:-Math.sin(q.heading),z:Math.cos(q.heading)});
+    const stops=new TrafficSignals(P).stops,plan=polesOf(P),front=q=>({x:-Math.sin(q.heading),z:Math.cos(q.heading)});
     const still=[...tallThings(P,S.layout,S.signs),...F.inTheWay(parked.map(b=>({...b,height:1.5}))),
       ...F.lightsInTheWay([...plan.primaries,...plan.secondaries.filter(p=>!p.on)].map(p=>({id:`signal-${p.on===undefined?'light':'secondary'}-${p.stop.id}`,x:p.x,z:p.z,faces:[front(p.stop),...plan.secondaries.filter(q=>q.on&&q.on===p.stop&&p.on===undefined).map(q=>front(q.stop))]})))];
     /** What picture.mjs measures of the picture as it was taken: its faults by name, and how bad it is all in all. */

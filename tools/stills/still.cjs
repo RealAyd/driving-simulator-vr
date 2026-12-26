@@ -2,7 +2,7 @@
 //   npm run build && npx http-server dist-sim -p 4175 -s &
 //   NODE_PATH=$(npm root -g) node tools/stills/still.cjs <out folder> [part of a name ...]
 // Every picture (or those named) of set.txt beside this file. README.md says how a picture is described there.
-const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
+const fs=require('fs'),path=require('path'),zlib=require('zlib'),{chromium}=require('playwright');
 const SMALL={width:72,height:128};
 const BASE=process.env.STILL_BASE??'http://localhost:4175';
 
@@ -28,6 +28,25 @@ function readSet(file=path.join(__dirname,'set.txt')){
   });
 }
 
+/** No real shop's name in a picture (they come with the map): each shop is called by what it sells, in its trade's colours. */
+const TRADES={hairdresser:['Barbers','Hairdresser','Hair Salon'],takeaway:['Fish & Chips','Pizza Takeaway','Kebab House'],restaurant:['Restaurant','Curry House','Bistro'],convenience:['Newsagent','Food & Wine','Mini Market'],
+  pub:['The Inn','Public House','Tavern'],cafe:['Café','Coffee Shop','Tea Room'],charity:['Charity Shop'],bank:['Bank'],pharmacy:['Pharmacy','Chemist'],supermarket:['Supermarket'],bookmaker:['Bookmaker'],
+  'post-office':['Post Office'],'estate-agent':['Estate Agent','Lettings'],shop:['Bakery','Florist','Butcher','Greengrocer','Shoes','Books','Gifts','Hardware','Toys','Cycles','Carpets','Dry Cleaner','Optician','Pet Shop','Furniture','Jeweller']};
+function plainShops(location){
+  const used={};
+  for(const b of location.buildings){
+    if(!b.name||!b.business&&b.use!=='shop')continue;
+    const trade=TRADES[b.business]?b.business:'shop',n=used[trade]=(used[trade]??-1)+1;
+    b.name=TRADES[trade][n%TRADES[trade].length];delete b.brand;
+  }
+  for(const f of location.furniture)if(f.kind==='fuel-station'){f.name='PETROL';delete f.brand}
+}
+async function plainScene(route){
+  const r=await route.fetch(),raw=Buffer.from(await r.body()),d=JSON.parse(raw[0]===0x1f?zlib.gunzipSync(raw):raw);
+  if(d.location?.buildings)plainShops(d.location);
+  await route.fulfill({status:200,contentType:'application/octet-stream',body:zlib.gzipSync(JSON.stringify(d),{level:1})});
+}
+
 async function launch(){return chromium.launch({executablePath:process.env.PW_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})}
 
 /** A page with a route's scene open and held still, its own traffic and people ready to be placed. `seed`: who is about (the people's looks differ). */
@@ -35,6 +54,7 @@ async function open(browser,route,seed=1,shadows=1,people=[]){
   // (Opened and built as a very small picture: software drawing is slow, and the building waits for it.)
   const p=await browser.newPage({viewport:SMALL,deviceScaleFactor:2});
   p.on('pageerror',e=>console.log('page error',e.message.slice(0,160)));
+  await p.route(/\/(scenes|centres)\/[^/]*\.json\.gz/,plainScene);
   await p.addInitScript(s=>{let a=s*7919;Math.random=()=>{a=(a+0x6d2b79f5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}},seed);
   // (A route's scene, or a practice of the app's own: practice/reverse-bay is its car park.)
   const practice=route.startsWith('practice/');
@@ -93,6 +113,8 @@ async function pose(p,s){
     for(const q of crowd)if(q.away){delete q.away;Object.assign(q,q.kind==='walker'?{a:{x:9e4,z:9e4},b:{x:9e4,z:9.1e4}}:{x:9e4,z:9e4})}
     // (A bay practice marks its bay and where to stop: not in a picture.)
     for(const m of scene.meshes)if(/^bay-(highlight|pin|ref)/.test(m.name))m.setEnabled(false);
+    // (The driver's-seat door mirrors hang beside the car's own when it is seen from outside.)
+    for(const m of scene.meshes)if(m.name.startsWith('mirror-'))m.layerMask=0;
     dp.stillView({eye:{x:s.eye[0],y:s.eye[1],z:s.eye[2]},look:{x:s.look[0],y:s.look[1],z:s.look[2]},fov:s.fov??44});
   },s);
 }

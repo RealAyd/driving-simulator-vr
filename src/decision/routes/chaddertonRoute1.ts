@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Greengate to the right until there.)
   'mainway-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-413.8,-798.2)},when:{actor:'emerge-car',at:p(-412.4,-769.4)},frame:{yaw:-75,pitch:40,shift:-4},
     state:'At the end of Mainway East.'}},
-  'greengate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-464,631.1)},lights:'red',when:{actor:'greengate-pedestrian',at:p(-461.6,673.2)},frame:{yaw:0,pitch:52,shift:-6},
+  'greengate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-466.3,630.8)},lights:'red',when:{actor:'greengate-pedestrian',at:p(-461.6,673.2)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Greengate, the crossing at the roundabout\'s lights just ahead, at red.'}},
   // (At the line: the island's planting hides the traffic coming round from Gateway Crescent until there.)
   'broadgate-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(411.9,415.2)},when:{actor:'ring-car',at:p(411.9,397.4)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -466,10 +466,10 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the roundabout past it.
       quiet:[{x:-465,z:673,radius:16},{x:-464,z:640,radius:18},{x:-455,z:700,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-464,631.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the roundabout\'s lights.'},
-        line:{pause:{kind:'stop',at:p(-465,663.2)},lights:'red',when:{actor:'greengate-pedestrian',at:p(-465.6,673)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-466.3,630.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the roundabout\'s lights.'},
+        line:{pause:{kind:'stop',at:p(-468.1,663.5)},lights:'red',when:{actor:'greengate-pedestrian',at:p(-465.6,673)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-465,663.2)},lights:'red',when:{actor:'greengate-pedestrian',at:p(-471.4,672.7)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-468.1,663.5)},lights:'red',when:{actor:'greengate-pedestrian',at:p(-471.4,672.7)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

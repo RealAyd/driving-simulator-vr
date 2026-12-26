@@ -82,6 +82,9 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
     'king-edward-emerge/approach':['mirror-interior','mirror-left','signal-left','look-right','give-way'],
     'king-edward-emerge/clear':['look-both','go']
   };
+  // (Every metre between the questions is driven, in the same steps, with three times as many of them to a picture: drawing
+  // the whole way in software took 20 minutes, and more than 30 on a slower machine.)
+  if(!skip)await page.evaluate(()=>(window as any).__drivingPractice.pace(3));
 
 
   const seen:string[]=[],commits:string[]=[];

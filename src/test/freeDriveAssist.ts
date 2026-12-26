@@ -24,7 +24,8 @@ export class FreeDriveAssist{
   private turnAt:number|null=null;
 
   constructor(private readonly net:RoadNetwork,private readonly parked:readonly KerbFootprint[],params:VehicleParams){
-    this.assist=new SteeringAssist([{x:0,z:0},{x:0,z:1}],params);
+    // (The assistance slows the car for the bends itself, brakeFor: each is taken at the speed it will have there, not cut early.)
+    this.assist=new SteeringAssist([{x:0,z:0},{x:0,z:1}],params,SLOWING);
   }
 
   /** Once a frame: the way ahead kept up to date. `speed` (m/s): a turning signalled is not one too near to slow for. */
@@ -39,7 +40,8 @@ export class FreeDriveAssist{
     const turning=onPath&&this.assist.length-along>TURN_AHEAD&&[4,8,12].some(d=>Math.abs(this.assist.turnBetween(along-TURN_BEHIND,along+d))>TURNING);
     if(signal!==this.signal&&!turning){this.signal=signal;this.spent=false}
     else if(this.turnAt!==null&&along>this.turnAt+15){this.spent=true;this.turnAt=null}
-    else if(this.assist.length-along>60&&onPath)return;
+    // (Nor is a way running short worked out again there: from halfway round, the new one left the turn half made too.)
+    else if(onPath&&(turning||this.assist.length-along>60))return;
     const turn=this.signal==='off'||this.spent?null:this.signal;
     // From where the car is; at the very end of a road (the map has the street carry on as another road that the
     // junctions do not join), from the road just ahead of the car instead.
@@ -56,11 +58,15 @@ export class FreeDriveAssist{
       for(let tries=0;tries<OTHER_WAYS;tries++){
         const way=this.net.wayAhead(pos,turn,undefined,undefined,Math.max(0,speed*speed-TURN_SPEED*TURN_SPEED)/(2*TURN_BRAKING),avoid);
         const onRoad=(x:number,z:number)=>surfaceAt(this.net.location,x,z)?.kind==='carriageway';
-        const line=ownWay(this.net.place,routeLanePath(way.legs,this.parked,this.net.location.junctions,onRoad),this.parked),bad=line.length<2?null:tooTight(line);
+        const line=ownWay(this.net.place,routeLanePath(way.legs,this.parked,this.net.location.junctions,onRoad),this.parked);
+        // (Also where it goes off nearly back the way the car came at its very start: at the tip of that island.)
+        const bad=line.length<2?null:turnsBack(pose.heading,line)?0:tooTight(line);
         // The one that goes furthest before the car must stop (the first of those that lead on).
-        const goes=bad!==null?pathLength(line.slice(0,bad+1)):way.ends?pathLength(line):Infinity;
+        const goes=bad===0?SOME_WAY:bad!==null?pathLength(line.slice(0,bad+1)):way.ends?pathLength(line):Infinity;
         if(goes>furthest){furthest=goes;({turnAt,ends}=way);path=line;tight=bad}
-        if(bad===null||turn)break;
+        // (The turning signalled is the driver's own choice; a bend before it, or with none to take, is not: signalling left off a
+        // roundabout, the car stood for good before a hairpin back round its island. Chichester, The Street.)
+        if(bad===null||way.turnAt!==null&&way.turnAt-TURN_AT<pathLength(line.slice(0,bad+1)))break;
         // The turn that bends there: the leg beginning nearest to it.
         let into:RouteLeg|null=null,near=TURN_AT;
         for(const leg of way.legs.slice(1)){const p=pointAtAlong(leg.road,leg.from),d=Math.hypot(p.x-line[bad]!.x,p.z-line[bad]!.z);if(d<near){near=d;into=leg}}
@@ -68,7 +74,8 @@ export class FreeDriveAssist{
         avoid.add(wayKey(into));
       }
       if(path.length<2)continue;
-      if(tight!==null){path=path.slice(0,tight+1);ends=true}
+      // (With no other way to take from the start, it is taken as it is.)
+      if(tight){path=path.slice(0,tight+1);ends=true}
       // (The road just ahead only where it carries on the car's way: one that doubles back from the end of this road,
       // two roads meeting at a point on the edge of the area, is no way on, and the car ran off the road trying.)
       if(ahead>0&&plan){const a=path[0]!,b=path[1]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1;if(((b.x-a.x)*Math.sin(pose.heading)-(b.z-a.z)*Math.cos(pose.heading))/l<CARRIES_ON)continue}
@@ -130,6 +137,8 @@ export class FreeDriveAssist{
 const TURNING=.5,TURN_BEHIND=4,TURN_AHEAD=12;
 /** A turn of more than ROUND_TURN radians between ROUND_BEHIND metres back and ROUND_AHEAD on is driven at ROUND_SPEED (m/s). */
 const ROUND_TURN=1.75,ROUND_BEHIND=7,ROUND_AHEAD=5,ROUND_SPEED=3.4;
+/** The braking the car is taken to slow for a bend with (m/s²). */
+const SLOWING=1.5;
 /** The road just ahead carries on the car's way when it starts within about 60° of the car's heading (the cosine). */
 const CARRIES_ON=.5;
 /** A path starting more than this far ahead of the car (metres) is joined to the car. */
@@ -165,6 +174,13 @@ function tooTight(path:readonly Vec2[]):number|null{
   }
   return null;
 }
+/** Whether a path sets off more than BACK radians round from the way the car points, over its first metres. */
+function turnsBack(heading:number,path:readonly Vec2[]):boolean{
+  const a=path[0]!,b=path.find(p=>Math.hypot(p.x-a.x,p.z-a.z)>=4)??path.at(-1)!,d=Math.atan2(b.x-a.x,-(b.z-a.z))-heading;
+  return Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))>BACK;
+}
+/** (Another way is taken instead only if it goes at least SOME_WAY metres.) */
+const BACK=1.9,SOME_WAY=30;
 /** More than this much turn (radians) within TIGHT_SPAN metres of path is under a 3.6 m radius: the car turns no
  * tighter than about 4.3 m. */
 const IMPOSSIBLE=2.2,TIGHT_SPAN=8;

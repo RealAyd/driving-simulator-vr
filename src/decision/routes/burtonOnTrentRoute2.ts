@@ -60,18 +60,18 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
   // roundabout, east to the test centre crossroads, Wellington Park, the roundabout, and the way back in.
   through:pts([[428.9,-310.0],[330.1,-313.1],[215.0,-392.0],[-145.0,-360.0],[-84.0,-325.0],[-200.0,300.0],[-290.0,447.0],[-461.0,364.0],[-499.0,295.0],[-410.0,-39.0],[-110.0,-407.0],[180.0,-378.0],[330.1,-313.1],[459.5,-350.3],[484.2,-382.8]]),
   shifts:[{from:p(-12.8,79.4),to:p(-21.9,91.3),left:.25},
-    {from:p(388.2,-272.4),to:p(384.6,-275.9),left:-.6},
+    
     // Back in to the roundabout from Wellington Park: out from the bollard on its splitter (as route 1).
     {from:p(380.7,-282.6),to:p(386.1,-278.2),left:.35},
     // And wide on the ring before the way off to the test centre, off its corner's kerb.
-    {from:p(396.4,-274.2),to:p(401,-273.7),left:-1.2},
+    
     // Left at the Eighth Avenue roundabout: into Eighth Avenue's own lane, clear of the bollard on its splitter.
     {from:p(-133.5,-319.6),to:p(-115.0,-320.2),left:1.0}
   ],
   // (No pull-in to the kerb for the stop on Clays Lane: the car stops in its lane, and the grey car goes out round it.)
   actors:[
     {id:'park-cyclist',name:'cyclist',colour:'#15803d',speed:5.5,kind:'cyclist',path:pts(PARK_CYCLIST)},
-    {id:'yard-car',name:'grey car',colour:'#6b7280',speed:6,path:pts(YARD_CAR)},
+    {id:'yard-car',name:'grey car',colour:'#6b7280',speed:6,waits:true,path:pts(YARD_CAR)},
     {id:'mini-cyclist',name:'cyclist',colour:'#f59e0b',speed:5,kind:'cyclist',waits:true,path:pts(MINI_CYCLIST)},
     {id:'pass-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PASS_CAR)},
     {id:'main-car',name:'red car',colour:'#dc2626',speed:9,path:pts(MAIN_CAR)},
