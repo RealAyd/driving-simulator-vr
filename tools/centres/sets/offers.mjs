@@ -148,6 +148,7 @@ export function offers(E,C,W,X){
     // (Where it starts to bend, seen from where it waits.)
     const back=dir==='right'?SHORT:4.5;let stop=Math.max(m.s-32,...W.moves.filter(q=>q.s<m.s-1&&parts(q)).map(q=>q.s+6));while(stop<m.s&&Math.abs(wrap(W.head(stop+back)-W.head(stop)))<12)stop+=.5;
     const end=endsAtCentre?m.s+14:ends(m,30);if(stop<8||end===null||!enough(end)||!stands(stop,tag)||!laneRight(stop,dir))continue;
+    if(sides(stop+3,m.s-6).some(q=>q.side===dir&&q.road!==m.to.road.id)){why(tag,'another road on that side between where it waits and its own');continue}
     // Said after the roads on that side before it, or as the second.
     const same=sides(0,m.s-9).filter(q=>q.side===dir&&q.s>m.s-140&&q.road!==m.to.road.id).map(q=>q.s).sort((a,b)=>b-a);
     let instruction=`Take the next road on the ${dir}, please.`,said=say(stop,(same[0]??-9)+5);
