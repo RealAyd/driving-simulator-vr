@@ -70,6 +70,8 @@ describe('and drives on for its 90 seconds',()=>{
   // (A way running short was worked out again halfway round a turn, and the car ran wide out of it.)
   for(const centre of ['Speke (Liverpool)','Leeds (Colton Mill)'])
     it(`${centre}: a turn is finished before the way on is worked out again`,async()=>{expect((await faults(centre)).drive.faults.filter(f=>f.what==='a wheel over the kerb')).toEqual([])},120_000);
+  // (By a hairpin no car gets round, with no other way on, it drove on and off the road.)
+  it('Newtownards: stops before a hairpin it cannot get round',async()=>{expect((await faults('Newtownards')).drive.faults.map(f=>f.what).filter(w=>w!=='the way stops at the end of a road')).toEqual([])},120_000);
   for(const centre of ['Llantrisant','Greenford (Horsenden Lane)'])
     it(`${centre}: round a sharp turn on the road`,async()=>{expect((await faults(centre)).drive.faults.filter(f=>f.what==='a wheel over the kerb')).toEqual([])},120_000);
 });
