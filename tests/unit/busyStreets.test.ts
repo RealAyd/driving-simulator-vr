@@ -1,0 +1,32 @@
+import {describe,expect,it} from 'vitest';
+import {picturedAt} from '../../src/decision/busy';
+import {BUSY_SETS} from '../../src/decision/busySets';
+import {gatherRound} from '../../src/decision/gather';
+import {ALL_ROUTES} from '../../src/decision/routes';
+import {drive} from './decisionDrive';
+
+const lens={halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*390/844)};
+const route=(id:string)=>ALL_ROUTES.find(r=>r.id===id)!;
+
+describe('everyday traffic brought into the picture at a question (a trial on three sets)',()=>{
+  it('a place counts where the picture shows it: not under the panel, behind the camera or before the one asked about',()=>{
+    const seen=picturedAt([],lens),m={key:'a',in:10,car:{x:0,z:0,heading:0},about:{x:-3,z:-40},frame:{yaw:0,pitch:28},right:false};
+    // (Coming the other way, 20 m on; far to the left, where the panel is; behind; and just before whoever is asked about.)
+    expect(seen(m,{x:3.2,z:-20},Math.PI)).toBe(true);
+    expect(seen(m,{x:-40,z:-20},Math.PI)).toBe(false);
+    expect(seen(m,{x:3,z:30},Math.PI)).toBe(false);
+    expect(seen(m,{x:-2.6,z:-34},0)).toBe(false);
+    // (With the buttons at the right it is the other side that is covered.)
+    expect(seen({...m,key:'b',right:true},{x:40,z:-20},Math.PI)).toBe(false);
+  });
+  it('more cars stand on the drives and in the car parks of those sets alone',()=>{
+    for(const id of BUSY_SETS)expect(gatherRound([route(id)])!.busy,id).toBe(true);
+    expect(gatherRound([route('hull-2')])!.busy).toBeUndefined();
+  });
+  it('at the questions of a set there is traffic ahead at most of them, none of it in the way, and the drive passes',async()=>{
+    const r=await drive({},null,30,4,route('paisley-1')),ahead=r.pauses.map(p=>p.traffic.filter(t=>{const x=t.x-p.car.position.x,z=t.z-p.car.position.z,d=Math.hypot(x,z);return d>8&&d<80&&(x*Math.sin(p.car.heading)-z*Math.cos(p.car.heading))/d>.55}).length);
+    expect(r.result?.passed).toBe(true);expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+    // (2 of 16 without.)
+    expect(ahead.filter(n=>n>0).length).toBeGreaterThan(8);
+  },300_000);
+});

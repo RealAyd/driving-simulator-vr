@@ -58,3 +58,11 @@ export function takenAway(location:Pick<Location,'gather'|'kerbClear'>):(p:Vec2)
   const inWay=inTheWay(location);
   return p=>inWay(p,.35,1.15)||!!location.kerbClear?.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<CLEARED);
 }
+
+/** Whether a place is by a scenario of a set that is to look busier (gather.busy). */
+export function busyRound({gather}:Pick<Location,'gather'>):(p:Vec2)=>boolean{
+  const at=gather?.busy?gather.at:[];
+  return p=>at.some(q=>Math.abs(q.x-p.x)<BUSY_ROUND&&Math.abs(q.z-p.z)<BUSY_ROUND);
+}
+/** How near (metres, each way). */
+const BUSY_ROUND=85;

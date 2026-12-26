@@ -7,7 +7,7 @@ import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
 import {polesOf} from './lightView';
 import {KERB_ROOM,roadWithin,zebraBeacons} from './zebraBeacons';
-import {CLEARED,inTheWay,withGateways} from './routeWays';
+import {CLEARED,inTheWay,withGateways,busyRound} from './routeWays';
 import {backFromKerb,areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
 import {inTheMiddle} from './dualCarriageway';
@@ -672,6 +672,7 @@ export function rollerDoors(length:number,height:number):{at:number[];wide:numbe
 /** What stands in the car parks and yards that a road sees: cars in the marked spaces, along the edges of a yard and
  * nose in to a works building between its doors, and a container in a large yard. At most CARS_A_SQUARE in each square
  * of SQUARE metres, none further from a road than SEEN; so many of a hundred spaces are taken. */
+const TAKEN_BUSY={parking:85,yard:62};
 const SQUARE=100,CARS_A_SQUARE=22,SEEN=60,TAKEN={parking:55,yard:34},EDGE=3.4,LARGE_YARD=1200,CONTAINER={length:6.06,width:2.44,back:14};
 /** Whether any of a container there (its middle, and the way it lies) is on a carriageway: all over it, not its middle line only. */
 const onCarriageway=(location:Location,c:Vec2,u:Vec2):boolean=>[-1,-.5,0,.5,1].some(a=>[-1,0,1].some(b=>{
@@ -683,6 +684,7 @@ function* fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,mar
     const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z),m=SEEN+roadHalfWidth(road);
     return {road,x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m};
   }),roadsBy=new Boxes(roads);
+  const busy=busyRound(location);
   const spaces:Array<Vec2&{heading:number;turn:number}>=[],near=(p:Vec2,list:readonly Vec2[],d:number)=>list.some(q=>Math.abs(q.x-p.x)<d&&Math.abs(q.z-p.z)<d);
   // (In no order: a car park filled from one end looks odd.)
   const add=(p:Vec2,heading:number)=>spaces.push({x:p.x,z:p.z,heading,turn:hash(`space-${p.x.toFixed(1)},${p.z.toFixed(1)}`)});
@@ -714,7 +716,7 @@ function* fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,mar
         }
       }
     }
-    for(const b of bays)if(hash(`bay-${b.x.toFixed(1)},${b.z.toFixed(1)}`)%100<TAKEN[area.kind]&&seen(b))add(b,b.heading);
+    for(const b of bays)if(hash(`bay-${b.x.toFixed(1)},${b.z.toFixed(1)}`)%100<(busy(b)?TAKEN_BUSY:TAKEN)[area.kind]&&seen(b))add(b,b.heading);
   }
   // Nose in to the works buildings, between the doors.
   for(const t of out.town?.buildings??[]){
@@ -738,7 +740,7 @@ function* fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,mar
   const standing=new Spots<KerbFootprint>(7,out.cars.map(standsOn));
   for(const [i,s] of spaces.entries()){
     const key=`${Math.floor(s.x/SQUARE)},${Math.floor(s.z/SQUARE)}`,here=count.get(key)??0;
-    if(here>=CARS_A_SQUARE)continue;
+    if(here>=CARS_A_SQUARE*(busy(s)?1.5:1))continue;
     yield;
     count.set(key,here+1);
     const h=hash(`park-car-${s.x.toFixed(1)},${s.z.toFixed(1)}`),model=models[h%models.length]!,size=parkedSize(CAR_MODELS[model]),heading=s.heading+(h%3===0?Math.PI:0);
