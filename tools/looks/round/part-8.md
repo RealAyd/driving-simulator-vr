@@ -1,4 +1,4 @@
-Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 59 sheets, 20 routes looked at so far.
+Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 74 sheets, 25 routes looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -41,3 +41,13 @@ Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 59 sheets, 20 
 | empty street | 1 | stafford-2 7, 13, 14 | - | Estate road and roundabout with nobody |
 | empty street | 1 | bristol-avonmouth-2 3, 4, 6, 14, 15 | - | Roundabout and two junctions with nobody |
 | empty street | 1 | sidcup-london-2 4, 5 | - | Crittall's Corner with one car |
+| car on the line | 2 | swindon-2 9, 10 | mustang-right / approach, clear | Waiting to turn right astride the painted line between the two lanes (0.16 m over) |
+| indicator dark | 2 | swindon-2 14 | mustang-move-off / clear | Signal right is on, no amber on its side; upright it is lit |
+| indicator dark | 2 | kings-lynn-2 8 | tennyson-pull-up / stopped | Signal left, the same |
+| never asked | 1 | kings-lynn-2 1 | oldmedow-end / approach | First try of 150 s ran out behind slow traffic-2 (moving, 13 mph); came at the second |
+| walks at the road | 1 | stevenage-2 1 | leave-test-centre / approach | One of the crowd (walker-43) walks at Primett Road 6 m ahead, no crossing |
+| signs and lines | 1 | stevenage-2 1 | leave-test-centre / approach | A second give way triangle is painted beside the car, pointing across its lane |
+| overlap | 1 | aylesbury-2 6 | coldharbour-pull-up / stopped | Two people 0.25 m in one another, far off |
+| car on the line | 1 | aylesbury-2 7 | coldharbour-move-off / check | The white van passes 2.6 m over the middle, nearly at the far kerb, 13 m before it reaches the car |
+| empty street | 1 | aylesbury-2 3, 4, 9, 11-14 | - | All four roundabouts with nobody but the one asked about |
+| empty street | 1 | norris-green-liverpool-2 9, 10 | - | City roundabout with one car |
