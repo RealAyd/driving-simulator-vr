@@ -1,0 +1,46 @@
+{
+ "centre": "sunderland",
+ "scene": "sunderland-route-1",
+ "had": 1,
+ "made": 3,
+ "sevens": 3,
+ "cars": [],
+ "left": [
+  {
+   "set": "sunderland-2",
+   "why": "measured: riverbank-left-walker [picture] approach: 23 pixels high on a phone, under 24"
+  },
+  {
+   "set": "sunderland-5",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 174,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 2,
+    "two_shared": 0,
+    "faulty": 0
+   },
+   "tries": 1
+  },
+  {
+   "set": "sunderland-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 174,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 2,
+    "two_shared": 0,
+    "faulty": 0
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 42,
+ "on": "0a70a62b9"
+}
