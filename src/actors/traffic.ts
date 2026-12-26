@@ -13,6 +13,7 @@ import {passingRoads} from '../world/passingRoads';
 import {roadHalfWidth} from '../world/roadGeometry';
 import type {ColourName} from './colourNames';
 import {FREE,NarrowPlaces,type Stretch,type Turn} from './narrowPlaces';
+import {Jam,STOOD_BY,headOf,lastSeconds} from './jam';
 import {insideWorks,nearWorks,roundWorks} from '../world/roadworks/turns';
 import type {Works} from '../world/roadworks/works';
 import {zebraLines,type ZebraLine} from './zebras';
@@ -475,6 +476,15 @@ const AT_KERB=1.35;
 /** One asked to make way backs this much further than it would (metres); asked again within this long (seconds), and still
  * there, it goes. */
 const MAKE_WAY=6,ASKED_AGAIN=25;
+/** Nose to nose with the learner: no more than this between them (metres), and this much beside its own half width at the most, so that
+ * neither goes by. */
+const FACE_TO_FACE=5,BY_SIDE=1.6;
+/** And one turned across: its middle and theirs no more than this beyond the half lengths of the two (metres). */
+const SHORT_OF_IT=2;
+/** Backed this far to make room (metres), the learner is somewhere else. */
+const BACKED_OFF=12;
+/** So many of the queue behind it back with it. */
+const QUEUE_BACKS=4;
 /** One standing out past a parked car this long (seconds) is not coming through. */
 const NOT_COMING=6;
 /** One the learner waited for at a narrow place goes on through a junction kept clear for this long after (seconds). */
@@ -693,6 +703,52 @@ export class Traffic implements SimModule{
     d.parked={x:p.x,z:p.z,cars};
     return cars;
   }
+  /**
+   * The learner and one coming the other way holding each other up, nose to nose, for good (a bus on a narrow street with a queue behind
+   * it and one behind the learner: five minutes, until the test was ended. Ayr, Moor Park Crescent): it makes way, and is gone in
+   * the end, by the decision tests' own rule (jam.ts; there the car's runner asks). Not one held by the lights or by another, nor
+   * one behind the learner, nor with the learner queued. Once begun, it goes on until the learner is on again, whoever stands ahead.
+   */
+  private clearJam(learner:{pose:Pose;speed:number},fwd:Vec2,atRed:boolean,dt:Seconds):void{
+    const p=learner.pose.position,from=this.jamAt;
+    // (Having backed to make room, the learner is no further on: until well back from there.)
+    if(!from||Math.hypot(p.x-from.x,p.z-from.z)>(this.jam.asked&&(p.x-from.x)*fwd.x+(p.z-from.z)*fwd.z<0?BACKED_OFF:STOOD_BY)){this.jamAt={x:p.x,z:p.z};this.jamWith=null;this.jam.over()}
+    const begun=this.jam.asked>0;
+    if(Math.abs(learner.speed)>1||(begun?atRed:this.learnerQueued))return;
+    const why=(id:string)=>{const d=this.drivers.find(q=>q.car.id===id&&q.car.visible);return d&&(d.why??'')};
+    let held:Driver|null=null,near=Infinity;
+    for(const d of this.drivers){
+      const c=d.car,dx=c.pose.position.x-p.x,dz=c.pose.position.z-p.z,on=dx*fwd.x+dz*fwd.z;
+      if(!c.visible||c.speed>1||on<=0||on>=near||on>c.halfLength+HALF_LENGTH+FACE_TO_FACE||Math.abs(dx*fwd.z-dz*fwd.x)>c.halfWidth+BY_SIDE)continue;
+      if(begun){if(/^(lights|stop line)/.test(why(headOf(c.id,why))??''))continue}
+      else{
+        // (Facing the learner with them in its way; or turning across in front of them, stopped just short of them.)
+        const turned=Math.cos(c.pose.heading-learner.pose.heading),faces=turned<-.5&&this.inWay(d,p,c.halfLength+HALF_LENGTH+FACE_TO_FACE,BY_SIDE);
+        if(!faces&&(turned>.5||Math.hypot(dx,dz)>c.halfLength+HALF_LENGTH+SHORT_OF_IT))continue;
+        // (Once they do, each time it comes on again too.)
+        if((d.backing??d.yieldTo)?.for!=='learner'&&!/^(learner|kept off)/.test(d.why??'')&&(this.jamWith!==d||/^(lights|behind)/.test(d.why??'')))continue;
+      }
+      held=d;near=on;
+    }
+    if(!held)return;
+    this.jamWith=held;
+    this.jam.stood+=dt;
+    const who=this.jam.next(held.car.id,id=>headOf(id,why));
+    if(who===null)return;
+    this.retire(who,lastSeconds(this.jam.stood));
+    // (The queue behind it backs as far: without room behind, it came on again at once.)
+    for(let back=this.drivers.find(d=>d.car.id===who),k=0;back?.car.visible&&back.backing&&k<QUEUE_BACKS;k++){
+      const id:string=back.car.id,way=back.car.pose.heading;
+      const next=this.drivers.find(d=>d.car.visible&&!d.backing?.extra&&(d.why===`behind ${id}`||d.backing?.for===id)&&Math.cos(d.car.pose.heading-way)>.5);
+      if(!next)break;
+      next.yieldTo=undefined;next.backing={for:id,moved:0,extra:MAKE_WAY};back=next;
+    }
+  }
+  private readonly jam=new Jam();
+  /** Who the learner stands nose to nose with. */
+  private jamWith:Driver|null=null;
+  /** Where the learner stopped. */
+  private jamAt:Vec2|null=null;
   /** Seconds since the learner last got 3 m on from where it was (standing, or edging to and fro, is waiting). */
   private learnerIdle=0;
   private learnerAnchor:Vec2|null=null;
@@ -2141,7 +2197,8 @@ export class Traffic implements SimModule{
     // vehicle close ahead going its way. Never gone round, as a car standing in the road would be: queued behind.
     const lp0=learner.pose.position,lf={x:Math.sin(learner.pose.heading),z:-Math.cos(learner.pose.heading)};
     const ahead0=(x:number,z:number,reach:number,width:number)=>{const dx=x-lp0.x,dz=z-lp0.z,a=dx*lf.x+dz*lf.z;return a>0&&a<reach&&Math.abs(dx*lf.z-dz*lf.x)<width};
-    this.learnerQueued=this.lights.some(st=>st.state!=='green'&&Math.cos(st.heading-learner.pose.heading)>.8&&ahead0(st.lane.x,st.lane.z,40,2.5))
+    const atRed=this.lights.some(st=>st.state!=='green'&&Math.cos(st.heading-learner.pose.heading)>.8&&ahead0(st.lane.x,st.lane.z,40,2.5));
+    this.learnerQueued=atRed
       // (Not one driving off, having just come by it: the next one, on its way round too, would turn back in behind it.)
       ||this.drivers.some(o=>o.car.visible&&o.car.speed<1.5&&Math.cos(o.car.pose.heading-learner.pose.heading)>.7&&ahead0(o.car.pose.position.x,o.car.pose.position.z,15,1.8)&&!ahead0(o.car.pose.position.x,o.car.pose.position.z,2,1.8))
       // (Or waiting its turn at a junction kept clear; or, careful, at any junction just ahead of it.)
@@ -2149,6 +2206,7 @@ export class Traffic implements SimModule{
       // (Or its turn at roadworks.)
       ||!!this.atWorks?.waits
       ||!!this.options.careful&&this.nodes.some(n=>n.junction&&ahead0(n.x,n.z,n.radius+15,6));
+    if(!this.options.learnerWay)this.clearJam(learner,lf,atRed,dt);
     for(const [i,d] of this.drivers.entries()){
       const car=d.car;
       if(!car.visible){if(this.rand()<.02)this.drivers[i]=this.spawn(d,i);continue}
@@ -3834,6 +3892,7 @@ export class Traffic implements SimModule{
 
   /** New positions for every car (a new attempt). The car objects stay the same: visuals and collisions hold them. */
   reset():void{
+    this.jam.over();this.jamAt=this.jamWith=null;
     this.afresh();
     const old=this.drivers;
     this.drivers=[];
