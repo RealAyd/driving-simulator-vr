@@ -1,3 +1,4 @@
-commit 02c802e2e55360de2bc5f4b61689b4533b7a846c
-others watch
-machines 1
+commit f9a5493f6a6f1908c637c85a8b4e0f739c42d4d8
+routes belvedere-london-2:brook-emerge,brentwood-4:eagle-way-left,camborne-1:carn-brea-left,darlington-1:harris-mini,bodmin-2:turf-mini,hull-2:reservoir-left,taunton-1:crown-close-left
+others try
+machines 4
