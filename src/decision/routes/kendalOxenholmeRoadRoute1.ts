@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'burton-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-198.7,-87.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'burton-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-206.6,-94.5)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Oxenholme Road. They are red.'}},
   'burton-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-422.0,-388.3)},when:{actor:'burton-zebra-pedestrian',at:p(-458.3,-423.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Burton Road, the crossing just ahead.'}},
@@ -70,7 +70,7 @@ export const KENDAL_OXENHOLME_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       endAt:p(-254.3,-126.2),
       quiet:[{x:-238,z:-115,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-198.7,-87.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Oxenholme Road.'},
+        approach:{pause:{kind:'moving',at:p(-206.6,-94.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Oxenholme Road.'},
         line:{pause:{kind:'stop',at:p(-214.8,-101.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-214.8,-101.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

@@ -304,6 +304,7 @@ export const WHITBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'green-right-car',at:p(130.7,-84.5),delay:0}],
       endAt:p(152.9,-5.2),
       quietUntil:p(-140.1,127.0),
+      laneClear:true,
       quiet:[{x:192,z:-46,radius:18},{x:170,z:-22,radius:14},{x:-128,z:105,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(180.1,-59.6)},frame:{yaw:0,pitch:22},state:'On Saint Mary\'s Crescent, Green Lane ahead.'},
@@ -368,6 +369,7 @@ export const WHITBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-42.3,91.5),
       starts:[{actor:'spital-bridge-left-car',at:p(-42.3,91.5),delay:0}],
       endAt:p(-150.2,149.6),
+      laneClear:true,
       quiet:[{x:-121,z:107,radius:18},{x:-117,z:78,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-103.5,110.0)},frame:{yaw:0,pitch:22},state:'On Green Lane, Spital Bridge ahead.'},

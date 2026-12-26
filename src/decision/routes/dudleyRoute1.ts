@@ -143,6 +143,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'first-pedestrian',at:p(146.6,447.8),delay:0}],
       endAt:p(216.7,364.3),
       // The end of First Avenue, and Dudley Road up to it.
+      laneClear:true,
       quiet:[{x:220,z:394,radius:16},{x:218,z:408,radius:14},{x:217,z:372,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(199.6,419.8)},frame:{yaw:0,pitch:22},state:'On Dudley Road, First Avenue ahead on the left.'},
