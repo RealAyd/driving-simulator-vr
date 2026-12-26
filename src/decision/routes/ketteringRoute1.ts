@@ -413,6 +413,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'emerge-car',at:p(528.1,-430.7),delay:0}],
       endAt:p(468.1,-415.6),
       // The junction, Pytchley Road to the right, where the blue car comes from, and to the left, where it goes.
+      laneClear:true,
       quiet:[{x:476,z:-450,radius:20},{x:484,z:-480,radius:26},{x:466,z:-415,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(505.4,-440.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Patrick Road.'},

@@ -17,8 +17,9 @@ const FROM=3,TO=26;
  * way too (metres). */
 const TURNED=.7,STRAIGHT=.12,LANE_BEFORE=14;
 
-/** One's way is known only so far: taken to go straight on for this much more (metres). */
-const BEYOND=30;
+/** One's way is known only so far: taken to go on for this much more (metres), this much to the side of where it was heading (metres), as the
+ * road bends. */
+const BEYOND=30,BENDS=5;
 
 type Heading=Vec2&{h:number};
 const turn=(a:number,b:number)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
@@ -54,12 +55,12 @@ export function comingNear(car:{x:number;z:number;heading:number},at:(d:number)=
     // (Its way as far as it is known, and straight on from there: a fast one is further off.)
     const [u,v]=q.way.slice(-2),l=u&&v?Math.hypot(v.x-u.x,v.z-u.z):0;
     const further=l>.1?Array.from({length:BEYOND/2},(_,i)=>({x:v!.x+(v!.x-u!.x)/l*2*(i+1),z:v!.z+(v!.z-u!.z)/l*2*(i+1)})):[];
-    for(const p of [...q.way,...further]){
+    for(const [i,p] of [...q.way,...further].entries()){
       far+=Math.hypot(p.x-was.x,p.z-was.z);was=p;
       if(far>q.speed*SOON)return false;
       // (Behind the car, in its own lane: it waits its turn.)
       if(Math.hypot(p.x-car.x,p.z-car.z)<2)return false;
-      if(near(mine,p,ON_WAY)||near(lane,p,IN_LANE))return true;
+      if(near(mine,p,ON_WAY)||near(lane,p,i<q.way.length?IN_LANE:BENDS))return true;
     }
     return false;
   })??null;
