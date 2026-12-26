@@ -122,6 +122,10 @@ export interface DecisionRunResult extends DecisionResult{
 
 /** A route's start this near its way (metres), facing along it, is on it. */
 const START_BESIDE=4;
+/** The first challenge practised by itself starts where the drive does if it would start this near it anyway (metres). */
+const START_NEAR=60;
+/** And no nearer than this to where one of the route's own road users stands or sets off (metres). */
+const START_CLEAR_OF=8;
 /** Cruising speed between challenges (m/s, 25 mph), sideways acceleration round bends and braking (m/s²). */
 const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
 /** The fastest it goes with the wheel right over (m/s). */
@@ -337,6 +341,8 @@ const BUS_SPEED=6.3,BY_BUS=9;
 const LOOK_EACH=.8;
 /** Turning at lights that change too late for a question to ask for the signal, the car gives it this far before the line (metres). */
 const SIGNALS_ITSELF=60;
+/** A direction to go on along the road (over lights too), whatever is said of a junction after it. */
+const FOLLOWS_ROAD=/^(?:at the (?:traffic )?lights, )?follow the road ahead\b/i;
 /** The lights a point is for are at the stop line nearest it, no further off than this (metres), as TrafficSignals.hold has it. */
 const ITS_LIGHTS=15;
 /** Practising one challenge, the car pulls up this far past it (metres). */
@@ -510,7 +516,8 @@ export class DecisionRunner{
   /** The stretch of a roundabout, or of the way in, where the car's signal is on (an index into `leaves`), -1 off one. */
   private leaving=-1;
 
-  private readonly leaves:ReadonlyArray<{from:number;to:number;side:'left'|'right'}>;
+  /** (`on`: where the roundabout begins, for a signal on the way in.) */
+  private readonly leaves:ReadonlyArray<{from:number;to:number;side:'left'|'right';on?:number}>;
 
   /** `rings`: the car's way round each roundabout on the path (path metres; plan.ts ringWays). */
   constructor(readonly route:DecisionRoute,readonly path:Vec2[],params:VehicleParams,private readonly scene:RunnerScene,
@@ -522,7 +529,7 @@ export class DecisionRunner{
     const asked=(on:number)=>route.challenges.some(c=>this.s(c.instructAt)<=on&&this.s(c.endAt)>=on-2
       &&(!!c.turn||!!commitFor(c.title,c.turn,1)||c.stages.some(st=>st.buttons.some(b=>b==='signal-left'||b==='signal-right'))));
     this.leaves=rings.flatMap(r=>[
-      ...r.approach&&r.signal!==undefined&&!asked(r.on)?[{from:r.signal,to:r.approach==='left'?r.off+LEAVE_OFF:r.left??r.off,side:r.approach}]:[],
+      ...r.approach&&r.signal!==undefined&&!asked(r.on)?[{from:r.signal,to:r.approach==='left'?r.off+LEAVE_OFF:r.left??r.off,side:r.approach,on:r.on}]:[],
       ...r.left===undefined?[]:[{from:r.left,to:r.off+LEAVE_OFF,side:'left' as const}]]);
     for(const c of route.challenges)if(c.turn&&c.lights&&Object.values(c.place).some(p=>p.lights==='late-amber')){
       const line=this.s(c.lights),end=this.s(c.endAt);
@@ -585,7 +592,7 @@ export class DecisionRunner{
 
   /** Where the car starts: the route's start, or a little before the challenge practised. */
   startPose(only:number|null=null):{x:number;z:number;heading:number}{
-    if(only===null||only===0){
+    if(only===null||only===0&&!this.startS(0)){
       // (On its way, where the start as written is beside it: put down on the middle of the road, it set off over the line and across.
       // Moving off from the kerb, it stands there as written: Tilbury 1 and 2.)
       const st=this.route.start,heading=st.headingDeg*Math.PI/180,on=this.poseAt(this.standAtS(.5));
@@ -608,11 +615,24 @@ export class DecisionRunner{
   }
   /** Where the examiner gives a challenge's direction (path metres). */
   private sayS(c:ChallengeDef):number{return this.s(c.instructAt)-(c.sayEarlier??0)}
+  /** The nearest place at or before `s` on a straight, in no junction or roundabout and by nobody of the route's own (from the route's start: none). */
+  private clearOf(s:number):number{
+    const junctions=this.scene.junctions?.()??[];
+    for(let at=s;at>0;at-=2){
+      const p=this.poseAt(at),near=(q:Vec2,r:number)=>Math.hypot(q.x-p.x,q.z-p.z)<r;
+      if([4,8,12].every(d=>Math.cos(this.poseAt(at+d).heading-p.heading)>.95)&&!junctions.some(j=>near(j,j.radius+HALF_LENGTH))&&!this.route.actors.some(a=>near(a.path[0]!,START_CLEAR_OF)))return at;
+    }
+    return 0;
+  }
   /** Path metres where practising challenge `only` starts. */
   private startS(only:number):number{
     // (Moving off starts from the kerb: 30 m before, the car would first pull in there, with no signal.)
     const c=this.route.challenges[only]!;
-    return this.standAtS(Math.max(0,this.s(c.instructAt)-(/^moving off/i.test(c.title)?0:30)));
+    // (The first one from the drive's start, where that is near. Not from any further: up to 3 km off, it was minutes before its question
+    // came, through all the streets' traffic. Haddington 1, Chelmsford 4.)
+    const at=Math.max(0,this.s(c.instructAt)-(/^moving off/i.test(c.title)?0:30));
+    if(only===0)return at<START_NEAR?0:this.standAtS(this.clearOf(at));
+    return this.standAtS(at);
   }
 
   /** From the start (the whole test), or practising one challenge, or (staging, for the admins) the whole test from
@@ -624,7 +644,7 @@ export class DecisionRunner{
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
     // and every question was asked at the start.)
-    this.assist.placedAt(only?this.startS(only):from?this.startS(from):0);
+    this.assist.placedAt(only!==null?this.startS(only):from?this.startS(from):0);
     this.showWaiting();
     this.heldKey='-';this.holdLights();
     this.scene.setSignal('off');
@@ -1175,6 +1195,13 @@ export class DecisionRunner{
     }
   }
 
+  /** Whether a question still to come before a roundabout tells the learner to follow the road ahead: the car's own signal on the way in
+   * waits until it is answered. (Ipswich 1, Central Avenue: "follow the road ahead" for someone crossing, and the left lamp flashing.) */
+  private aheadFirst(on:number):boolean{
+    return this.route.challenges.slice(this.challenge+(this.released?1:0),this.only===null?undefined:this.challenge+1)
+      .some(c=>FOLLOWS_ROAD.test(c.instruction)&&c.stages.some(q=>{const at=this.s(c.place[q.id]!.pause.at);return at<on&&at>=this.carS()-AT_LINE}));
+  }
+
   /** Once a simulation step (after the car and the road users have moved). */
   update():void{
     if(this.phase!=='drive')return;
@@ -1182,7 +1209,7 @@ export class DecisionRunner{
     // At a roundabout: the signal for its exit on the way in; past the exit before its own, left; and off once the car has
     // left (LEAVE_OFF metres on).
     {
-      const s=this.carS(),k=this.leaves.findIndex(l=>s>=l.from&&s<l.to);
+      const s=this.carS(),k=this.leaves.findIndex(l=>s>=l.from&&s<l.to&&!(l.on!==undefined&&this.aheadFirst(l.on)));
       if(k>=0&&k!==this.leaving)this.scene.setSignal(this.leaves[k]!.side);
       else if(k<0&&(this.leaving>=0||this.offAt!==null&&s>=this.offAt)){this.scene.setSignal('off');this.offAt=null}
       this.leaving=k;
@@ -1365,7 +1392,8 @@ export class DecisionRunner{
     // and Chesterfield 1, leaving the test centre. One across the car's way is waited for above, tail and all.)
     if(pause.kind==='stop'&&!next&&go&&!place.when&&this.clearing<CLEARING_LONG&&this.longAcross(c)){this.clearing+=1/60;return}
     this.clearing=0;this.wasBeside.clear();
-    if(plainGreen(c,this.stage)){this.released=true;return}
+    // (Its signal goes off after the turn, as after an answer: nothing took it off, and it flashed on to the next question, up to a kilometre.)
+    if(plainGreen(c,this.stage)){this.released=true;this.offAt=this.signalOff();return}
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
     this.holdLights();

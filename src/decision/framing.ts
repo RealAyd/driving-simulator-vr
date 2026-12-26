@@ -3,6 +3,7 @@ import {groundKindAt} from '../world/ground';
 import {insidePolygon} from '../world/roadGeometry';
 import {itemId,lampId,lightId,signId,treeId} from '../world/leaveOut';
 import type {SignPlan} from '../world/signage';
+import {porches} from '../world/porches';
 import type {StreetLayout} from '../world/streetscape';
 import {kindOf,loneTrees,woodOf} from '../world/trees';
 
@@ -64,11 +65,13 @@ export interface Subject{
 
 /** A pitched roof with its chimney stacks, over the eaves (metres). */
 const ROOF=3.4;
+/** How deep a petrol station's roof is (metres; signage.ts CANOPY_FASCIA). */
+const CANOPY=.9;
 /** How thick a flat roof is taken to be (metres). */
 const LID=.2;
 /** What a place has that can stand between the camera and a road user: buildings, trees, lamp posts and poles, and
  * (given them) its signs and name plates with their posts, and bus shelters. */
-export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<SignPlan,'panels'|'shelters'>|null):Tall[]{
+export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<SignPlan,'panels'|'shelters'>&Partial<Pick<SignPlan,'canopies'>>|null):Tall[]{
   // (In the order they are planted, main.ts: the map's own, then those of a wood too small to be one.)
   const lone=loneTrees(place.woods??[]),trees=[...(layout?.trees??[]),...lone.trees];
   return [
@@ -83,6 +86,9 @@ export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<S
       const xs=b.ring.map(p=>p.x),zs=b.ring.map(p=>p.z),x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs),x=(x0+x1)/2,z=(z0+z1)/2;
       return {x,z,halfWidth:(x1-x0)/2,halfDepth:(z1-z0)/2,heading:0,height:b.y+b.height,from:b.y+b.height-LID,ring:b.ring.map(p=>({x:p.x-x,z:p.z-z}))};
     }),
+    // (The flat roof over a way in, and a petrol station's over its pumps: open below. Stranraer 1, Harbour Street: the lens just over one.)
+    ...(layout?.town?porches(layout.town):[]),
+    ...(signs?.canopies??[]).map(c=>({x:c.x,z:c.z,halfWidth:c.length/2,halfDepth:c.width/2,heading:Math.atan2(c.axis.z,c.axis.x),height:c.y+c.height+CANOPY,from:c.y+c.height})),
     // (A conifer is widest near the ground, its lowest branches a tenth of the way up.)
     ...trees.map((t,i)=>{const low=kindOf(t)==='conifer',half=t.radius*(low?1:.8);return {x:t.x,z:t.z,halfWidth:half,halfDepth:half,heading:0,height:t.height,from:t.height*(low?.1:.35),leaves:true,out:treeId(i)}}),
     // (A wood: leaves from the ground up, and too many together for any to be left out.)
