@@ -47,7 +47,7 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Belfast: Boucher Road and Stockmans Lane',
   scene:'belfast-route-1',
   briefing:'Belfast: Boucher Road and Stockmans Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVA result.',
-  start:{x:245.3,z:269.4,headingDeg:306},
+  start:{x:246.2,z:268.2,headingDeg:306},
   through:pts([[-22,140],[-115,245],[-202,378],[-300,538],[-212,653],[-124,726],[-81,757],[-30,821],[-30,821],[-81,757],[-124,726],[-212,653],[-115,245],[-22,140],[93,28],[251,15]]),
   shifts:[{from:p(41.3,928.2),to:p(24.9,909.4),left:0.5}],
   actors:[
