@@ -19,12 +19,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {part: 1, routes: 'cardiff-llanishen-1 northwich-1 tolworth-london-1 uxbridge-london-1 barnstaple-1 brentwood-1 cheetham-hill-manchester-1 durham-4 gateshead-1 hamilton-1 llantrisant-1 pembroke-dock-4 rhyl-1 st-helens-liverpool-1 tolworth-london-4 whitby-1'}
-          - {part: 2, routes: 'enfield-innova-4 portsmouth-1 tolworth-london-2 wanstead-london-1 bedford-2 brentwood-2 chelmsford-1 elgin-1 gillingham-1 hartlepool-1 macclesfield-1 peterborough-1 rochdale-manchester-1 st-helens-liverpool-2 uxbridge-london-2 winchester-1'}
-          - {part: 3, routes: 'kings-lynn-1 preston-2 tolworth-london-3 aberfeldy-1 belvedere-london-1 brentwood-3 chelmsford-2 enfield-innova-1 goodmayes-london-1 hastings-ore-1 maidstone-1 pitlochry-1 salisbury-1 stafford-1 warrington-2 wrexham-1'}
-          - {part: 4, routes: 'kings-lynn-2 rothesay-1 tottenham-1 ashfield-1 bishops-stortford-1 canterbury-1 chelmsford-3 enfield-innova-3 grantham-somerby-2 high-wycombe-1 melton-mowbray-1 pontefract-1 salisbury-2 stafford-2 west-wickham-london-2'}
-          - {part: 5, routes: 'livingston-1 sheffield-middlewood-road-2 tottenham-2 atherton-manchester-2 bradford-thornbury-1 cardiff-llanishen-2 chorley-1 enniskillen-1 greenford-horsenden-lane-1 larne-1 morden-london-2 preston-1 scarborough-1 stevenage-1 west-wickham-london-3'}
-          - {part: 6, routes: 'morden-london-1 st-albans-1 trowbridge-1 barnsley-1 bredbury-manchester-2 chadderton-2 derby-alvaston-4 folkestone-1 haddington-1 lichfield-1 pembroke-dock-1 reading-1 southport-liverpool-1 swindon-2 west-wickham-london-4'}
+          - {part: 1, routes: 'trowbridge-1'}
+          - {part: 2, routes: 'durham-3'}
+          - {part: 3, routes: 'enfield-innova-4'}
+          - {part: 4, routes: 'cardiff-llanishen-1'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
