@@ -3,7 +3,7 @@
 // review checks: "next road" instructions and the gaps marked unsafe (reviewChecks).
 //
 //   node tools/centres/check_route.mjs <route-id> [<route-id> …] [--evidence <slug>] [--origin <lat>,<lon>]
-//   node tools/centres/check_route.mjs --all --json src/decision/routeEvidence.json
+//   node tools/centres/check_route.mjs --all --json src/decision/routeEvidence.json [--new]      --new: only those not in it yet
 //
 // The evidence file is content/sources/pass2/<slug>-evidence.json (slug: the route id without its "-N"). Known
 // junctions are placed with the scene's origin, from the scene file (build_scene.mjs records it) or --origin.
@@ -28,6 +28,9 @@ const args=process.argv.slice(2);
 const opt=k=>{const i=args.indexOf(k);return i<0?null:args.splice(i,2)[1]};
 const evidenceArg=opt('--evidence'),originArg=opt('--origin'),jsonArg=opt('--json');
 const allArg=args.includes('--all');if(allArg)args.splice(args.indexOf('--all'),1);
+const newArg=args.includes('--new');if(newArg)args.splice(args.indexOf('--new'),1);
+/** What the file has already (--new). */
+const kept=newArg&&jsonArg?JSON.parse(fs.readFileSync(jsonArg,'utf8')):{};
 if(!args.length&&!allArg){console.error('Usage: node tools/centres/check_route.mjs <route-id> [...] [--all] [--json <file>] [--evidence <slug>] [--origin <lat>,<lon>]');process.exit(2)}
 
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
@@ -40,7 +43,7 @@ const {TrafficSignals}=await vite.ssrLoadModule('/src/world/trafficSignals.ts');
 const HOLD_WITHIN=15;
 const {placeRoutePoints}=await vite.ssrLoadModule('/src/decision/routePoints.ts');
 // (Kept open to the end: the drive harness loads node modules as it goes.)
-if(allArg)args.push(...DECISION_ROUTES.map(r=>r.id).filter(id=>!args.includes(id)));
+if(allArg)args.push(...DECISION_ROUTES.map(r=>r.id).filter(id=>!args.includes(id)&&!kept[id]));
 
 const SPACING=300,PULL_UP_SPACING=130,KNOWN_NEAR=60,FEATURE_NEAR=35,SNAP=250;
 const MIX=['lights','roundabout','mini-roundabout','emerging-left','emerging-right','right-turn','crossing','pull-up','move-off'];
@@ -258,6 +261,7 @@ for(const id of args){
   if(problems.length)failed=true;
 }
 if(belowBar.length)console.log(`\nBelow the new bar (existing routes, warnings): ${belowBar.map(b=>`${b.id} ${Math.round(b.share*100)}% ${b.known??'?'}/8`).join(', ')}`);
+if(newArg){const now={...kept,...out};for(const k of Object.keys(out))delete out[k];for(const r of DECISION_ROUTES)if(now[r.id])out[r.id]=now[r.id]}
 if(jsonArg){fs.writeFileSync(jsonArg,JSON.stringify(out,null,1)+'\n');console.log(`\nWrote ${Object.keys(out).length} routes to ${jsonArg}`)}
 if(usedKnown.size)console.log(`\nKnown junctions used: ${[...usedKnown].map(([n,r])=>`${n} (${[...new Set(r)].join(', ')})`).join('; ')}`);
 await vite.close();

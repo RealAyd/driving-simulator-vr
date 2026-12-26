@@ -4,7 +4,8 @@
 //
 // The parked cars taken out of the new sets' way (content/sets/made) go into src/decision/kerbClear.json; then the app's files (npm run
 // sets). --quick stops there: enough to build the app and look at it. Without it, the lists too that are worked out from all the sets,
-// and what the other app reads (public/integrations). Run again, it changes nothing.
+// and what the other app reads (public/integrations). Run again, it changes nothing. (Not still_crossing.mjs: at the new sets' crossings
+// the builder has chosen between red and green, half and half, and they were driven so.)
 import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
 
@@ -17,4 +18,4 @@ for(const f of fs.existsSync(DIR)?fs.readdirSync(DIR):[]){
 if(added)fs.writeFileSync(KERB,`{\n${Object.keys(kerb).sort().map(s=>` ${JSON.stringify(s)}:${JSON.stringify(kerb[s])}`).join(',\n')}\n}\n`);
 console.log(`${centres} centres, ${sets} sets; ${added} parked cars taken out`);
 run('tools/routes/sets.mjs');
-if(!process.argv.includes('--quick'))for(const a of [['tools/centres/pull_up_junctions.mjs'],['tools/centres/first_exits.mjs'],['tools/centres/on_foot.mjs'],['tools/centres/still_crossing.mjs'],['tools/routes/sets.mjs'],['tools/centres/check_route.mjs','--all','--json','src/decision/routeEvidence.json'],['tools/centres/centre_routes.mjs','--new']])run(...a);
+if(!process.argv.includes('--quick'))for(const a of [['tools/centres/pull_up_junctions.mjs'],['tools/centres/first_exits.mjs'],['tools/centres/on_foot.mjs'],['tools/routes/sets.mjs'],['tools/centres/check_route.mjs','--all','--json','src/decision/routeEvidence.json','--new'],['tools/centres/centre_routes.mjs','--new']])run(...a);
