@@ -1,4 +1,4 @@
-Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 32 sheets, 11 routes looked at so far.
+Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 59 sheets, 20 routes looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -21,3 +21,23 @@ Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 32 sheets, 11 
 | subject too small | 2 | worcester-1 7, 9, 11, 13 | wainwright-pedestrian, -west-, -north-, brindley-pedestrian / approach | "Someone was stepping off the kerb": 15 or 16 pixels high, 58 m off, dark on dark road |
 | indicator dark | 2 | loughton-london-1 6, 10 | rectory-pull-up / stopped, chigwell-lights / clear | Signal is on (left, right), no amber on its side; upright it is lit |
 | empty street | 1 | bridlington-1 1, 2, 4 | - | Roundabout and a street of houses, nobody about |
+| never asked | 3 | haddington-1 1-2 | lydgait-emerge / approach, clear | Two tries of 150 s, a knot both times: held by traffic-4 at p(355.2,26.1), then backing for traffic-0 at p(325.8,47.9) |
+| light not to be read | 1 | hexham-1 7 | allendale-lights / approach | The red lamp is before a red brick building and small: hard to tell that it is lit |
+| indicator dark | 2 | hexham-1 14 | haugh-lane-industrial-estate-right / clear | Signal right is on, no amber on its side; upright it is lit |
+| indicator dark | 2 | loughborough-2 8 | belton-move-off / clear | The same |
+| subject too small | 1 | haddington-1 14 | dunbar-roundabout / clear | Half the picture is grass, the learner's car small and far |
+| empty street | 1 | haddington-1 4, 9, 10, 13, 14 | - | Nobody in the street or on the roundabout |
+| empty street | 1 | loughborough-2 3, 4, 9, 10 | - | Two town junctions with lights and nobody |
+| indicator dark | 2 | tottenham-2 4 | a10-lights / clear | Signal left is on, the left rear lamp shows red only on its side; upright it is lit |
+| indicator dark | 2 | preston-2 12 | chain-caul-turn / clear | Signal right, the same |
+| indicator dark | 2 | hendon-london-2 11 | montrose-move-off / clear | Signal right, front lamp dark on its side; upright it is lit |
+| car on the line | 1 | preston-2 5 | pedders-crossing / approach | 0.16 m over between two lanes, in the middle of a wide approach where no lane line is painted |
+| empty street | 1 | preston-2 3, 4, 8, 13 | - | Roundabout, dockside road and an estate with nobody about |
+| empty street | 1 | hendon-london-2 14, 15 | - | A London roundabout with a zebra and nobody |
+| words do not fit | 3 | stafford-2 3 | pans-crossing / approach | "The Pans Road lights ahead on green", and they are red and amber |
+| indicator dark | 2 | stafford-2 2, 12 | leave-test-centre / clear, timberfields-emerge / clear | Signal right is on, no amber on its side; upright it is lit |
+| subject covered | 1 | stafford-2 15 | greyfriars-way-emerge / approach | The name plate Greyfriars Place covers the feet of the pedestrian who is crossing |
+| car on the line | 1 | stafford-2 3 | pans-crossing / approach | 0.19 m over the middle of Greyfriars Place, no line painted |
+| empty street | 1 | stafford-2 7, 13, 14 | - | Estate road and roundabout with nobody |
+| empty street | 1 | bristol-avonmouth-2 3, 4, 6, 14, 15 | - | Roundabout and two junctions with nobody |
+| empty street | 1 | sidcup-london-2 4, 5 | - | Crittall's Corner with one car |
