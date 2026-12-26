@@ -31,10 +31,10 @@ if(process.argv[5]==='try'){
 if(process.argv[5]==='browser'){
   console.log(JSON.stringify(process.argv[3].split(',').map(f=>({name:`browser-${f}`,browser:true,run:[{tool:'browser',cmd:`npx playwright test ${f}`}]}))));process.exit(0);
 }
-// (`each` for the others: these drives alone, one command each, the routes as set:14, set:4 or set:skip.)
+// (`each` for the others: these drives alone, one command each, the routes as set:14, set:4 or set:skip; and a browser test's file by its beginning, on a machine of its own.)
 if(process.argv[5]==='each'){
-  const runs=process.argv[3].split(',').map(d=>d.split(':')).map(([id,p])=>({tool:'drives',cmd:`ROUTES=${id} npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=7200000 -t '${p==='skip'?'with Skip ahead':`pattern ${p}\\)`}'`})),n=Math.ceil(runs.length/3);
-  console.log(JSON.stringify(Array.from({length:n},(_,k)=>({name:`each-${k+1}`,browser:false,run:runs.filter((_,i)=>i%n===k)}))));process.exit(0);
+  const all=process.argv[3].split(','),tests=all.filter(d=>!d.includes(':')),runs=all.filter(d=>d.includes(':')).map(d=>d.split(':')).map(([id,p])=>({tool:'drives',cmd:`ROUTES=${id} npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=7200000 -t '${p==='skip'?'with Skip ahead':`pattern ${p}\\)`}'`})),n=Math.ceil(runs.length/3);
+  console.log(JSON.stringify([...Array.from({length:n},(_,k)=>({name:`each-${k+1}`,browser:false,run:runs.filter((_,i)=>i%n===k)})),...tests.map(f=>({name:`browser-${f}`,browser:true,run:[{tool:'browser',cmd:`npx playwright test ${f}`}]}))]));process.exit(0);
 }
 // (`final` for the others: every set once in pattern 14 and once in pattern 4, the named sets' own drives, the browser suite, and then Skip ahead.)
 if(process.argv[5]==='final'){
