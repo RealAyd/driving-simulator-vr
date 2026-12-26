@@ -393,6 +393,9 @@ const KERB_WAIT=1.5;
 const HALF_WIDTH=.9;
 /** Stopped this far short of where the car would touch background traffic ahead (metres, along its way). */
 const TRAFFIC_GAP=3.5;
+/** One backing for the car is stood for while it gets further back: held this long (seconds), no more; nor for longer than this in all
+ * (it backs 20 m in that time, all the room it asks for). Standing so from this speed down (m/s), this near where it would stop (metres). */
+const BACKING='backing for learner',BACK_HELD=.5,BACK_LONGEST=13,BACK_SLOW=2,BACK_NEAR=20;
 /** And kept at least this far from it sideways (metres, beyond a quarter-metre allowance on the car's width). */
 const TRAFFIC_MARGIN=.3;
 /** Traffic moving more than this off the car's way (radians), either way, is turning across it (not following it round
@@ -595,7 +598,7 @@ export class DecisionRunner{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
     this.stoodAt=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
-    this.standing.clear();this.standAt.clear();this.actorStand.clear();this.stoodBehind.clear();this.actorFrom.clear();
+    this.standing.clear();this.standAt.clear();this.backing.clear();this.actorStand.clear();this.stoodBehind.clear();this.actorFrom.clear();
   }
 
   /** Where the car starts: the route's start, or a little before the challenge practised. */
@@ -785,7 +788,10 @@ export class DecisionRunner{
         const margin=TRAFFIC_MARGIN+(across?ACROSS_ROOM:0)+(oncoming?ONCOMING_ROOM:0)+(cycleStopping?CYCLE_STOPPING_ROOM:0);
         if(nearer(me,other,margin)||nearer(me,soon,margin)){
           // (Stopped a car's length short of where it would touch; at once, where it already nearly does.)
-          v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-TRAFFIC_GAP)),`traffic ${q.id}`);
+          // (Not on after one that is backing for it: it stops only once there is room between the two, and backed 75 m so, those behind it
+          // pushed back into the junction asked about. Hastings Ore 1, Pilot Road; Bedford 2, Warwick Avenue.)
+          const stands=car.speed<BACK_SLOW&&d-TRAFFIC_GAP<BACK_NEAR&&this.makingRoom(q);
+          v=lim(v,stands?0:Math.sqrt(2*BRAKING*Math.max(0,d-TRAFFIC_GAP)),`traffic ${q.id}`);
           break;
         }
       }
@@ -1059,6 +1065,9 @@ export class DecisionRunner{
   private nowhereFrom=-Infinity;
   /** Long held at a narrow place by one coming through after another: the next ones wait for the car. */
   private stream=false;
+  /** Those backing for the car: where each was last further back, how long ago, and how long it has been at it (seconds). */
+  private readonly backing=new Map<string,{x:number;z:number;held:number;all:number}>();
+  private makingRoom(q:{id:string;why?:string}):boolean{const b=this.backing.get(q.id);return !!b&&q.why===BACKING&&b.held<BACK_HELD&&b.all<BACK_LONGEST}
   private moved():void{this.jam.over();this.stream=false;this.backs=0;this.atRed=0;this.wavedOn.clear()}
 
   /**
@@ -1202,6 +1211,10 @@ export class DecisionRunner{
       const at=this.standAt.get(q.id);
       if(!at||Math.hypot(q.x-at.x,q.z-at.z)>2){this.standAt.set(q.id,{x:q.x,z:q.z});this.standing.set(q.id,0)}
       else this.standing.set(q.id,(this.standing.get(q.id)??0)+1/60);
+      const b=this.backing.get(q.id);
+      if(q.why!==BACKING)this.backing.delete(q.id);
+      else if(!b)this.backing.set(q.id,{x:q.x,z:q.z,held:0,all:0});
+      else{b.all+=1/60;if(Math.hypot(q.x-b.x,q.z-b.z)>.1){b.x=q.x;b.z=q.z;b.held=0}else b.held+=1/60}
     }
     this.lastResorts();
     this.clearCircles();this.clearWay();
