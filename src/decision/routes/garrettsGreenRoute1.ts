@@ -535,7 +535,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the red car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: something may be coming down Admington Road towards you, or overtaking the parked cars.'}},
+              message:'Look left too before you go: something may be coming down Admington Road towards you, or overtaking a parked car.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The red car had gone by and Admington Road was clear: this was the time to go.'}}
           ],

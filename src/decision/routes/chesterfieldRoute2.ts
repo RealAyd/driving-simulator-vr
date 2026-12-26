@@ -508,6 +508,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       starts:[{actor:'approach-pedestrian',at:p(517.8,-138),delay:0}],
       endAt:p(531,-222.7),
       // The mouth of Approach Road, and Sheffield Road at it.
+      laneClear:true,
       quiet:[{x:543,z:-218,radius:18},{x:550,z:-240,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(531.4,-175.6)},frame:{yaw:0,pitch:22},state:'On Sheffield Road.'},
