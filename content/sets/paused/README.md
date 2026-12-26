@@ -1,0 +1,1 @@
+Sets beyond the six a centre has for now (tools/centres/sets/number.mjs, MOST), kept for later. The app does not read them. This file keeps the folder: empty, git takes it for renamed when branches are joined, and puts paused sets into the app.
