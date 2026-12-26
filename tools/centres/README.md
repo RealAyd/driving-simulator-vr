@@ -43,6 +43,7 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    (parked cars clear of everyone), `SOLID=<ids> … solidWays.test.ts` (no wall, tree or post in anyone's way),
    `BRIDGES=<ids> … roadBridges.test.ts`, and `ARRIVALS=<ids> OUT=<file> … arrivals.test.ts` with
    `python3 -I tools/centres/arrivals.py <file>` (road users come on time, and are in the picture).
+   `node tools/centres/narrow_roads.mjs <ids>`: where parked cars leave two everyday cars no room to pass, on the ways a set drives (`narrow-roads.md`: all of them).
    `node tools/centres/appear.mjs <ids>`: road users who come into being in plain view; `finish/further_back.mjs` works out where each has to begin.
    `node tools/centres/bollard_signs.mjs`: keep-left bollards at the nose, further back or none (one moved back has to be driven past:
    name it in `src/decision/kerbClear.json` if the car touches it), and `node tools/centres/paved_gaps.mjs`: wedges of grass in paving;
