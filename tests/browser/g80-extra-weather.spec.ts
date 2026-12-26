@@ -24,7 +24,7 @@ test.describe('on a phone',()=>{
     await choose(page,'snow');
     await page.click('#start-practice');await driving(page);
     expect(await read(page,'conditions()')).toBe('snow');
-    expect(await read(page,'extraWeather()')).toMatchObject({parts:expect.arrayContaining(['windscreen','snow','spray']),on:expect.arrayContaining(['dipped','wipers'])});
+    expect(await read(page,'extraWeather()')).toMatchObject({parts:expect.arrayContaining(['windscreen','snow']),on:expect.arrayContaining(['dipped','wipers'])});
     // The wipers go by themselves, and no more once they are switched off.
     await expect.poll(async()=>(await read(page,'extraWeather()')).sweeps,{timeout:60_000}).toBeGreaterThan(1);
     // Each of the others, one after another in the same drive.

@@ -49,12 +49,8 @@ uniform vec3 wwHouses;
 const SNOW=`#ifdef SNOWED
 // (Nothing is looked up for a wall.)
 if(normalW.y>wwNow.z){
-#ifdef SNOWSIMPLE
-  vec2 wwQ=texture2D(wwPatches,vPositionW.xz*.16).rg;float wwN=wwQ.r*.62+wwQ.g*.38,wwC;
-#else
-  vec2 wwP=texture2D(wwPatches,vPositionW.xz*.047).rg,wwQ=texture2D(wwPatches,vPositionW.xz*.31).rg;
-  float wwN=wwP.r*.5+wwQ.g*.32+wwQ.r*.18,wwC;
-#endif
+  // (One look at the patches: a second, broader one cost more than it showed.)
+  vec2 wwQ=texture2D(wwPatches,vPositionW.xz*.13).rg;float wwN=wwQ.r*.62+wwQ.g*.38,wwC;
 #ifdef SNOWROAD
   // Metres in from the kerb: swept snow along it, two wheel tracks to a lane, a little left between them and along the middle.
   float wwD=texture2D(wwMap,(vPositionW.xz-wwBox.xy)*wwBox.z).r*${REACH.toFixed(1)};
@@ -77,7 +73,12 @@ const PUDDLE=`#ifdef PUDDLES
 {
   vec4 wwM=texture2D(wwMap,(vPositionW.xz-wwBox.xy)*wwBox.z);
   float wwD=wwM.r*${REACH.toFixed(1)};
-  vec2 wwP=texture2D(wwPatches,vPositionW.xz*.021).rg,wwQ=texture2D(wwPatches,vPositionW.xz*.083).rg;
+  vec2 wwP=texture2D(wwPatches,vPositionW.xz*.021).rg;
+#ifdef WETSIMPLE
+  vec2 wwQ=wwP;
+#else
+  vec2 wwQ=texture2D(wwPatches,vPositionW.xz*.083).rg;
+#endif
   // Water stands along the kerb, where the road lies low, and in the odd hollow.
   float wwKerb=(1.-smoothstep(.2,1.,wwD))*smoothstep(.01,.06,wwD);
   float wwIn=smoothstep(.75,.835,wwKerb*.4+wwM.g*.35+wwP.r*.62+wwQ.g*.16);
@@ -108,7 +109,7 @@ class WetAndWhitePlugin extends MaterialPluginBase{
   static readonly Name='WetAndWhite';
   private readonly road:boolean;private readonly drains:boolean;
   constructor(private readonly owner:StandardMaterial,private readonly cover:number){
-    super(owner,WetAndWhitePlugin.Name,195,{PUDDLES:false,SNOWED:false,SNOWROAD:false,SNOWDRAIN:false,SNOWSIMPLE:false});
+    super(owner,WetAndWhitePlugin.Name,195,{PUDDLES:false,SNOWED:false,SNOWROAD:false,SNOWDRAIN:false,WETSIMPLE:false});
     this.road=owner.name===ROAD;this.drains=owner.name==='scenery-detail';
     this.registerForExtraEvents=true;
     this._enable(true);
@@ -119,7 +120,7 @@ class WetAndWhitePlugin extends MaterialPluginBase{
     defines['PUDDLES']=ready&&state.puddles&&this.road;
     defines['SNOWED']=ready&&state.snow;defines['SNOWROAD']=ready&&state.snow&&this.road;
     defines['SNOWDRAIN']=ready&&state.snow&&this.drains;
-    defines['SNOWSIMPLE']=state.simple;
+    defines['WETSIMPLE']=ready&&state.puddles&&this.road&&state.simple;
   }
   override getUniforms(){return {externalUniforms:['wwBox','wwNow','wwHorizon','wwZenith','wwHouses']}}
   override getSamplers(samplers:string[]):void{samplers.push('wwMap','wwPatches')}
