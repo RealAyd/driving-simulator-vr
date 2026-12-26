@@ -2,6 +2,7 @@ import {goneTown,saveCentre,savedCentre} from './savedCentre';
 import {NotArrived,OWN_PLACES,fetchOwnPlace,ownPlace,ownPlaceName} from './ownPlaces';
 import {nearPlane} from './nearPlane';
 import {reviewAsk,markReviewed} from './reviewPrompt';
+import {noticeOf} from '../decision/notice';
 import {withPassedTraffic} from '../decision/passing';
 import {withStops} from '../decision/stopLines';
 import {withStepsOff} from '../decision/onFootAt';
@@ -2505,7 +2506,7 @@ export async function boot():Promise<void>{
 
   // ---- Exercises: menu, settings and briefing, then Start practice ----
   /** `test`: the mock test at the same place (chosen on the home screen with Mock test / Free drive). */
-  const EXERCISES:Record<string,{scenario:string;intro?:string;test?:string;lesson?:string}>={
+  const EXERCISES:Record<string,{scenario:string;intro?:string;test?:string;lesson?:string;/** A scenario set's: all its start card says but its name (the Tutorial has the rest). */notice?:string}>={
     brentwood:{scenario:'brentwood-guided-traversal'},
     'kings-road':{scenario:'brentwood-kings-road-zebra'},
     goodmayes:{scenario:'goodmayes-free-drive',test:'goodmayes-mock-test',lesson:'goodmayes-lesson'},
@@ -2767,10 +2768,14 @@ export async function boot():Promise<void>{
       b.hidden=!runs.includes(b.dataset['run'] as typeof runs[number]);
       b.setAttribute('aria-pressed',String(b.dataset['run']===driveMode));
     }
+    // (Emptied, not only hidden: the start button is described by it.)
+    const notice=byId('set-notice');notice.textContent=entry?.notice??'';notice.hidden=!entry?.notice;
+    document.querySelector<HTMLElement>('.brief-links')!.hidden=!!entry?.notice;
     if(!chosen)return;
     const scenario=scenarios.get(chosen.scenario)!;
     byId('exercise-title').textContent=scenario.title;
     renderBriefing(byId('exercise-briefing'),scenario.briefing);
+    if(entry?.notice)byId('exercise-briefing').hidden=true;
     if(lessons){
       // Lessons done are ticked; the next one stands out.
       const done=lessonsDone(),next=LESSONS.find(l=>!done.includes(l.id));
@@ -3178,7 +3183,7 @@ export async function boot():Promise<void>{
         scenarios.set(mockTest.id,mockTest);
         scenarios.set(lessonScenario.id,lessonScenario);
         // (A staged scene, a decision test's: its own exercise whichever card it was opened from.)
-        EXERCISES[l.id]=request.stage?{scenario:sc.id}:{scenario:sc.id,test:mockTest.id,lesson:lessonScenario.id};
+        EXERCISES[l.id]=request.stage?{scenario:sc.id,...(request.set?{notice:noticeOf(sc.briefing)}:{})}:{scenario:sc.id,test:mockTest.id,lesson:lessonScenario.id};
         await loadLocation(l.id,rep,50,100,!!request.set);
         // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
         const begin=(await request.stage)?.start?.position;

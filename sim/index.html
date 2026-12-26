@@ -806,9 +806,10 @@ body:not(.staging-admin) #drive-map,.choice .ico:has(canvas) svg,.learn-row .til
 .choice .ico:has(canvas){width:56px;height:56px}
 #screen-start.sheet #lesson-list,#screen-start.sheet #lesson-back{order:3}
 #screen-start.sheet #run-modes{order:4}#screen-start.sheet #start-practice,#screen-start.sheet #start-watch{order:5}#screen-start.sheet #session-note,#screen-start.sheet #pad-screen-status{order:6}
-#screen-start.sheet #intro-option,#screen-start.sheet #see-place{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet .brief-links{order:9}
+#screen-start.sheet #intro-option,#screen-start.sheet #see-place{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet .brief-links,#screen-start.sheet #set-notice{order:9}
 #screen-start.sheet #drive-settings{order:10}
 .brief-links{display:flex;flex-wrap:wrap;gap:4px 20px}
+.set-notice{margin:0;font-size:13px;line-height:1.5;color:var(--soft)}
 /* Closed: the heading and the first three lines of the first paragraph; More opens the rest. */
 #screen-start.sheet #exercise-briefing:not(.open)>:nth-child(n+3){display:none}
 #screen-start.sheet #exercise-briefing:not(.open)>p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
@@ -1174,9 +1175,10 @@ start();
         </div>
         <div class="detail-side">
       <div id="run-modes" class="mode-switch run-modes" role="group" aria-label="What to drive" hidden><button type="button" data-run="lesson">Lesson</button><button type="button" data-run="free">Free drive</button><button type="button" data-run="test">Mock test</button></div>
-          <button id="start-practice" class="primary" type="button">Start practice</button>
+          <button id="start-practice" class="primary" type="button" aria-describedby="set-notice">Start practice</button>
           <div id="start-from" class="start-from" role="group" aria-label="Start at scenario" hidden></div>
           <button id="start-watch" type="button" class="wide" hidden>Watch first</button>
+          <p id="set-notice" class="set-notice" hidden></p>
           <p id="session-note" class="unit session-note" hidden></p>
           <p id="pad-screen-status" class="unit" role="status" hidden></p>
       <div id="intro-option" class="intro-option" hidden>
