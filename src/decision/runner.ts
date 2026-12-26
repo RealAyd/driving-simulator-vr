@@ -271,6 +271,9 @@ const PAST_OWN_LIGHTS=15;
 const OVER_LINE=3;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
 const WAIT_GIVE_UP=8;
+/** The learner's car slower than this (m/s) short of its line is held up there. One waiting for it at a roundabout's line stands this far
+ * short of the circle (metres). */
+const HELD_UP=.5,SHORT_OF_RING=1;
 /** One this far on in a single step (metres) was taken off and has come back. */
 const CAME_BACK=5;
 /** Everyday traffic this near the way of the road user a question waits for (metres) is on it, up to this far past its point
@@ -599,7 +602,7 @@ export class DecisionRunner{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
     this.stoodAt=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
-    this.standing.clear();this.standAt.clear();this.actorStand.clear();this.stoodBehind.clear();this.actorFrom.clear();
+    this.standing.clear();this.standAt.clear();this.actorStand.clear();this.stoodBehind.clear();this.atRing.clear();this.actorFrom.clear();
   }
 
   /** Where the car starts: the route's start, or a little before the challenge practised. */
@@ -651,7 +654,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.nearing=0;this.firstWait=0;this.keptGreen=0;this.greenWaited=0;this.footHeld=null;this.stoodFor=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.nearing=0;this.firstWait=0;this.keptGreen=0;this.greenWaited=0;this.footHeld=null;this.stoodFor=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.atRing.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
@@ -942,9 +945,34 @@ export class DecisionRunner{
     // least would slide past its point, and the moment would be lost.)
     // (On the move, there as the car is: the car does not wait.)
     x.pace=Math.max(Math.min(def.speed*least,PACE_HOLDABLE),Math.min(def.speed,left/(eta+(place.pause.kind==='moving'?0:PACE_MARGIN)+1e-3)));
+    // (Held up short of its line, how long is unknown: one still to come round a roundabout stands at its own line meanwhile, as drivers do.
+    // Held where it meets the car it stood on the circle, everyday traffic piled up behind it. Brentwood 3, the Queen's Road roundabout.)
+    // (So it is behind an everyday car still to go in: that would not go near the one standing on the circle for the learner, and each waited
+    // for the other, 130 s. Newry 1, the Crieve roundabout; Barrow 1, Schneider Square.)
+    if(def.kind!=='pedestrian'&&place.pause.kind==='stop'){
+      const room=this.ringLine(place,x.path,mark)-x.travelled,held=d>AT_LINE&&(speed<HELD_UP||this.heldBy.startsWith('traffic ')&&(this.atRing.has(place)||this.oneBetween(s,place)));
+      if(room>-.3&&held&&(this.atRing.get(place)??0)<LET_BY){
+        const most=Math.sqrt(2*EASE*Math.max(0,room));
+        this.atRing.set(place,(this.atRing.get(place)??0)+(most<.6?1/60:0));
+        x.pace=most<.3?0:Math.min(x.pace,most);return;
+      }
+    }
     // (The car stood just short of its line, for traffic already on the roundabout: how long is unknown, so the road user slows to stand
     // where it is held. Timed as if the car were rolling up, it came on at full speed and was past its point: Hendon 2, Grantham Somerby 1.)
     if(hold===HOLD_SHORT&&place.pause.kind==='stop'&&speed<.5){const most=Math.sqrt(2*EASE*Math.max(0,left-hold));x.pace=most<.3?0:Math.min(x.pace,most)}
+  }
+
+  /** Seconds the road user of a moment has stood at the line of a roundabout for the learner's car, held up. */
+  private readonly atRing=new Map<StagePlace,number>();
+  private readonly ringLines=new Map<StagePlace,number>();
+  /** How far along its way (metres) the road user of a moment stands with its nose at the line of the roundabout its point is on; none: -Infinity. */
+  private ringLine(place:StagePlace,path:readonly Vec2[],mark:number):number{
+    const known=this.ringLines.get(place);if(known!==undefined)return known;
+    const at=pointAt(path,mark),ring=(this.scene.junctions?.()??[]).find(j=>j.ring&&onRing(j.ring,at,1))?.ring;
+    let on=mark;while(ring&&on>0&&onRing(ring,pointAt(path,on),.5))on-=.5;
+    const line=ring&&on>0?on-HALF_LENGTH-SHORT_OF_RING:-Infinity;
+    this.ringLines.set(place,line);
+    return line;
   }
 
   /**
