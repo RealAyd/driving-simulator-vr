@@ -1,3 +1,8 @@
-commit 979dd93db759e173bdfb9e99232218fd7710735b
-only ^free-drives
-machines 2
+commit ab5ab60d96b71a0a370fd7ec9355b38bdff99732
+before 979dd93db759e173bdfb9e99232218fd7710735b
+only ^(some|data|reds)
+routes telford-1
+checks drives
+others code
+data telford-1
+machines 4

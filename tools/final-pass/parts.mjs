@@ -1,8 +1,7 @@
 // What the final pass does, a part for each machine (.github/workflows/final-pass.yml). Every command of a part runs three at a
 // time. `{ids k/n}`: the ids of that share of the routes.
 //
-//   node tools/final-pass/parts.mjs [<part of a name, | between>]      (the names, as the workflow's matrix)
-import {fileURLToPath} from 'node:url';
+//   node tools/final-pass/plan.mjs [<part of a name, | between>]      (the names, as the workflow's matrix)
 
 /** How what a command found is read. `vitest`: a line for each test that fails. `out`: also the lines of the file it writes to $OUT;
  * `keep`: only such lines of it. `free`: the places' faults it writes to $FREE_REPORT. */
@@ -59,19 +58,14 @@ export function partsOf(ids,checks=''){
   return Array.from({length:Math.ceil(runs.length/9)},(_,i)=>({name:`some-${i+1}`,run:runs.slice(i*9,i*9+9)}));
 }
 
-/** Every other route on offer driven once, in pattern 4: to be compared with the drives of a version already checked (lines.mjs). A drive
- * that is the same there is taken to be the same in the rest; one that is not is driven in full. */
+/** The other routes on offer, after those named: `yes`, driven once, in pattern 4, and `all`, in every pattern, to be compared with a
+ * version already checked (lines.mjs); `full`, a whole final pass with those named first; `code`, that too, but of the checks only those
+ * that go through the code of the drive, for a mend there: what reads the data alone is asked of the routes in `data` only. */
 export function others(ids,how){
-  const [n,at,t]={yes:[6,2," -t 'pattern 4\\)'"],all:[16,2," -t 'pattern|Skip ahead'"],full:[18,1,'']}[how];
+  const [n,at,t]={yes:[6,2," -t 'pattern 4\\)'"],all:[16,2," -t 'pattern|Skip ahead'"],full:[18,1,''],code:[18,1,'']}[how];
   const parts=Array.from({length:n},(_,i)=>({name:`others-${i+1}`,not:ids,run:Array.from({length:3*at},(_,j)=>({tool:'drives',cmd:`ROUTES={others ${i*3*at+j+1}/${n*3*at}} ${vitest('unit/decisionDrive.centre')}${t}`}))}));
-  // (`full`: a whole final pass, with these routes first.)
-  return how==='full'?[...parts,...PARTS.filter(p=>!/^drives/.test(p.name))]:parts;
-}
-
-// parts.mjs [<part of a name>] [<routes, commas between; all: every drive; nothing: every part>] [<checks, commas between>] [<yes, all or full: the others too>]
-if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const routes=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(',').filter(Boolean):null,from=routes?[...partsOf(routes,process.argv[4]),...process.argv[5]?others(routes,process.argv[5]):[]]:process.argv[3]==='all'?PARTS.filter(p=>/^drives/.test(p.name)):PARTS;
-  const only=process.argv[2]?new RegExp(process.argv[2]):/./,some=from.filter(p=>only.test(p.name));
-  if(!some.length){console.error(`no part is called ${process.argv[2]}`);process.exit(1)}
-  console.log(JSON.stringify(some.map(p=>({name:p.name,browser:!!p.browser,...(routes?{run:p.run,...(p.not?{not:p.not}:{})}:{})}))));
+  if(how==='full')return [...parts,...PARTS.filter(p=>!/^drives/.test(p.name))];
+  if(how==='code')return [...parts,...PARTS.filter(p=>/^(first-in-line|free-drives|browser)/.test(p.name)),
+    {name:'reds',run:[...tool('reds_seen','all',3),...tool('light_lines','--list'),...tool('on_foot','--check'),...tool('done_words','--check')]}];
+  return parts;
 }

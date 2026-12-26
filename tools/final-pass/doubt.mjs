@@ -1,11 +1,13 @@
 // What a final pass found, to be asked again of older versions: only that, in as few drives as will do.
 //   node tools/final-pass/doubt.mjs <results> <commit before> [<commit live>]      (prints the parts, as the workflow's matrix)
+// Not asked: what was found in the same way on the version last checked (known.txt.gz, report.mjs).
 // The live version is asked about the drives and the browser suite only: it has none of the other checks.
 import {pathToFileURL} from 'node:url';
 import {FREE,line,vitest} from './parts.mjs';
-import {finds,keyOf} from './report.mjs';
+import {finds,keyOf,known} from './report.mjs';
 
-const chunks=(all,n)=>Array.from({length:Math.ceil(all.length/n)},(_,i)=>all.slice(i*n,i*n+n)),q=s=>`'${s.replaceAll("'","'\\''")}'`;
+function chunks(all,n){return Array.from({length:Math.ceil(all.length/n)},(_,i)=>all.slice(i*n,i*n+n))}
+const q=s=>`'${s.replaceAll("'","'\\''")}'`;
 /** The route a find is about: at its beginning, or as the kerbs' lines have it. */
 const routeOf=f=>/"route":"([^"]+)"/.exec(f)?.[1]??/^(?:map |as the app has it )?([a-z][a-z0-9-]*-\d+)(?![\w-])/.exec(f)?.[1];
 const scenesOf=f=>f.match(/[a-z][a-z0-9-]*-(?:route-\d+|routes)(?![\w-])/g)??[];
@@ -13,7 +15,7 @@ const scenesOf=f=>f.match(/[a-z][a-z0-9-]*-(?:route-\d+|routes)(?![\w-])/g)??[];
 const DRIVES=['pattern 4\\)','pattern 14\\)','Skip ahead','to a pass','plans a way','decision rules'];
 const node=(tool,args,ids)=>`node tools/centres/${tool}.mjs ${args.replace('{}',ids.join(','))}`;
 /** By check: the commands that ask again about these finds. (said_earlier needs every drive there is: not asked.) */
-const ASK={
+export const ASK={
   drives:fs=>DRIVES.flatMap(d=>chunks([...new Set(fs.filter(f=>new RegExp(d).test(keyOf(f))).map(routeOf))],3).map(ids=>`ROUTES=${ids.join(',')} ${vitest('unit/decisionDrive.centre')} -t ${q(d)}`)),
   browser:fs=>chunks([...new Set(fs.map(f=>keyOf(f).split(' › ').at(-1)))],4).map(ts=>`npx playwright test -g ${q(ts.map(t=>t.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')).join('|'))}`),
   freeDriveAll:fs=>chunks([...new Set(fs.map(f=>f.split(': ')[0]))],20).map(ps=>`FREE_SECONDS=100 FREE_PLACES=${q(ps.join(';'))} ${FREE}`),
@@ -38,5 +40,5 @@ export function doubts(found,commits){
 }
 if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
   const [,,dir,before,live]=process.argv;
-  console.log(JSON.stringify(doubts(finds(dir).filter(f=>!/\| (NOTHING RAN|BROKE OFF|SLOW, )/.test(f)),[...before?[{at:'before',commit:before}]:[],...live?[{at:'live',commit:live}]:[]])));
+  console.log(JSON.stringify(doubts(finds(dir).filter(f=>!/\| (NOTHING RAN|BROKE OFF|SLOW, )/.test(f)&&!known(f)),[...before?[{at:'before',commit:before}]:[],...live?[{at:'live',commit:live}]:[]])));
 }
