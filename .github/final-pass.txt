@@ -1,5 +1,4 @@
-commit 93f05882be0046c79f52ddf91ec83f38e28c7309
+commit ff872499c352268fdfdd92b6db0c4398566a90ac
 before 0e1653616882e1fe471071971126ad650e73031f
 live d21ce8a1ee06a2329c823835eaebbaf64aa43244
-only ^(line-1|first-in-line-1|places-1|tools-1|free-drives-1)$
-machines 5
+machines 14
