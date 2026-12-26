@@ -1,6 +1,6 @@
 import type {Location,Vec2} from '../contracts';
 import {cutToSide} from './polygons';
-import {areaOf,surfaceAt} from './roadGeometry';
+import {areaOf,onRoad,surfaceAt} from './roadGeometry';
 
 /** How far apart an outline is looked at, how far round a point clear ground is looked for, and in how many directions (metres). */
 const EVERY=.25,ROUND=6,STEP=.1,WAYS=24;
@@ -24,14 +24,14 @@ const round=(p:Vec2,d:number,f:(q:Vec2)=>boolean)=>{for(let k=0;k<WAYS;k++){cons
  * outline itself where it is clear; null where it reaches too far over, or too much of the building would go.
  */
 export function offTheRoad(location:Location,ring:readonly Vec2[]):readonly Vec2[]|null{
-  const road=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='carriageway',over=[...reaching(ring,road)];
+  const road=(p:Vec2)=>onRoad(location,p.x,p.z),over=[...reaching(ring,road)];
   if(!over.length)return ring;
   if(over.some(p=>!round(p,OVER,q=>!road(q))))return null;
   return cutBack(ring,road,p=>!!surfaceAt(location,p.x,p.z)||round(p,KERB,road),areaOf(ring));
 }
 /** The same for one with no more than a corner over: to the kerb itself, where there is no room for that. */
 export const cornerOff=(location:Location,ring:readonly Vec2[]):readonly Vec2[]=>{
-  const road=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='carriageway';
+  const road=(p:Vec2)=>onRoad(location,p.x,p.z);
   return offTheRoad(location,ring)??cutBack(ring,road,road,areaOf(ring))??ring;
 };
 function cutBack(from:readonly Vec2[],road:(p:Vec2)=>boolean,taken:(p:Vec2)=>boolean,whole:number):Vec2[]|null{

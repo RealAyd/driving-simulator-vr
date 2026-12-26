@@ -54,7 +54,7 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'stafford-1',
   title:'Stafford: Stone Road and Beaconside',
   scene:'stafford-route-1',
-  briefing:'Stafford, Stone Road and Beaconside: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Stafford, Stone Road and Beaconside: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-375.18,z:1083.74,headingDeg:352.41},
   // The way out, Greyfriars Way and Greyfriars Place, Greyfriars to its roundabout, Stone Road north through the North
   // Avenue and Balfour Grove lights to the Beaconside roundabout, Beaconside, the Parkside Avenue loop, Beaconside on

@@ -5,8 +5,9 @@ import {pick} from './home';
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
 const TOURS=['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-scenarios','dp-tour-decision','dp-tour-scenario-view'];
 const open=async(page:Page,url='./?tiles=0',tours=[...TOURS,'dp-tour-drive'])=>{
-  // (A set is driven as far as its question, or to its end: over four minutes on one core without a graphics card.)
-  test.setTimeout(600_000);
+  // (A set is driven as far as its question, or to its end, and another opened: six and a half minutes on a good GitHub
+  // machine, eight and a half on one slow core.)
+  test.setTimeout(900_000);
   await page.addInitScript(keys=>{for(const k of keys)localStorage.setItem(k,'1')},tours);
   await page.goto(url);
   await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});

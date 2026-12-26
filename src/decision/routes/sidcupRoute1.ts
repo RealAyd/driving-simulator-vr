@@ -54,7 +54,7 @@ export const SIDCUP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'sidcup-london-1',
   title:'Sidcup: Ruxley Corner and Rectory Lane',
   scene:'sidcup-london-route-1',
-  briefing:'Sidcup, Ruxley Corner and Rectory Lane: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Sidcup, Ruxley Corner and Rectory Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:23.5,z:162.1,headingDeg:119.5},
   // The estate road and the test centre's way out, Maidstone Road, Ruxley Corner, North Cray Road, St James Way,
   // Ellenborough Road, Palm Avenue, Maidstone Road and Foots Cray High Street, the Foots Cray lights, Rectory Lane,
