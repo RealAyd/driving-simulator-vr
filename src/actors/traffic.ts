@@ -369,7 +369,7 @@ const ON_IT=7.5,COMES_BY=3;
 const MAKE_ROOM=4;
 /** One turning right that has set off waits after all for whoever comes on at this speed or more (m/s). */
 const COMING_ON=2;
-/** A turn at the end of a road is slowed for from this far (m). */
+/** A right turn at the end of a road is slowed for from this far (m). */
 const TURN_AHEAD=45;
 /** Slower than this (m/s), the car ahead past a crossing is not going to make room there in time. */
 const ON_THE_MOVE=2;
@@ -2362,11 +2362,11 @@ export class Traffic implements SimModule{
         if(r<reach+o.halfLength)return true;
         return (ofx*dx+ofz*dz)/(r||1)>.5&&r<80&&(r-reach-o.halfLength)/o.speed<SAFE_GAP;
       });
-      // A turn at the end of this road: slowing in good time for where it begins. (From 20 m out, at 12 m/s, one waiting to turn right came to
+      // A right turn off this road, for which it may have to wait: slowing in good time for where it begins. (From 20 m out, at 12 m/s, one waiting to turn right came to
       // a stand with its nose round in the oncoming lane: Dundee 1, Coupar Angus Road.)
-      if(d.leg.road&&!onward&&remaining<TURN_AHEAD&&d.upcoming?.road){
+      if(d.leg.road&&!onward&&remaining<TURN_AHEAD&&d.upcoming?.road&&!this.nodes[d.leg.endNode]?.junction){
         const turn=this.bendOf(d);
-        if(turn&&Math.abs(turnBetween(endDir(d.leg),startDir(d.upcoming)))>SIGNAL_TURN)target=Math.min(target,Math.sqrt(CORNER**2+2*LINE_DECEL*Math.max(0,remaining-turn.before)));
+        if(turn&&turnBetween(endDir(d.leg),startDir(d.upcoming))>SIGNAL_TURN)target=Math.min(target,Math.sqrt(CORNER**2+2*LINE_DECEL*Math.max(0,remaining-turn.before)));
       }
       if(d.leg.road&&remaining<20){
         const node=d.leg.endNode>=0?this.nodes[d.leg.endNode]!:null;
