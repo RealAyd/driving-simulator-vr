@@ -208,6 +208,23 @@ function withRest(piece:Road,atEnd:boolean,armsOf:(road:Road,atEnd:boolean)=>Arm
   return {road:{...piece,centreline:atEnd?line:line.reverse()},on:other.road,onEnd:other.atEnd,rest:roadLength(other.road)};
 }
 
+/** A road's lights are this near its end at the most (metres) where they are the junction's, and no line is painted there. */
+const LIGHTS_NEAR=25;
+/** Whether traffic coming to a road's end stops at lights that near it on a piece further back: the map cuts a road up wherever something about
+ * it changes, a few metres from the junction too. (Uxbridge 1, Cowley Mill Road: in pieces of 9 and 5 m, the light on the third.)
+ * On to a roundabout, a crossing's own lights do not say who goes there (Aylesbury 1, Bicester Road). */
+function lightsFurther(location:Location,piece:Road,atEnd:boolean,armsOf:(road:Road,atEnd:boolean)=>Arm[],toRing:boolean):boolean{
+  let far=roadLength(piece),on=piece,end=atEnd;
+  while(far<LIGHTS_NEAR){
+    const next=withRest(on,end,armsOf);
+    if(!next||next.on===piece)return false;
+    on=next.on;end=next.onEnd;
+    if(location.signals.some(g=>!(toRing&&g.kind==='crossing')&&g.stops.some(s=>s.dir===(end?1:-1)&&(s.mapped??[s]).some(p=>p.roadId===on.id&&far+(end?next.rest-p.along:p.along)<LIGHTS_NEAR))))return true;
+    far+=next.rest;
+  }
+  return false;
+}
+
 /** Pieces of the main road that begin within this of a mouth (metres) have an edge its line follows too. */
 const NEXT_PIECE=12;
 /** How steeply a line goes back or out from one place to the next across the lane, at the most; more than this and it is broken there. */
@@ -267,6 +284,7 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
         &&location.crossings.some(c=>c.roadId===piece.id&&!!g.crossings?.includes(c.id)&&(c.along-s.along)*s.dir>0&&(c.along-s.along)*s.dir<OWN_CROSSING
           &&toRing(ring,pointAtAlong(piece,c.along))-c.width/2>A_CAR));
       if(location.signals.some(g=>!(ring&&forCrossing(g,ring))&&g.stops.some(s=>(s.mapped??[s]).some(p=>p.roadId===piece.id&&Math.abs(p.along-(atEnd?own:0))<25||whole&&p.roadId===whole.on.id&&own+Math.abs(p.along-(whole.onEnd?whole.rest:0))<25))))continue;
+      if(lightsFurther(location,piece,atEnd,joined,!!ring))continue;
       // The road it meets, at its side (not its end: that is the same street carrying on, or a bend).
       let main:Road|null=null,mainHalf=0;
       for(const o of roadsNear(location.roads,end.x,end.z)){
