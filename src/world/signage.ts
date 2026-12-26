@@ -186,10 +186,13 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   const buildings=location.buildings;
   // (`margin`: 1.2 m at most.)
   const lit=new Spots(4,lamps),trunks=new Spots(4,trees);
+  // (The posts put up so far, those of the last few signs added when next asked.)
+  const posts=new Spots<Vec2>(4);let posted=0;
+  const byPost=(p:Vec2,d:number)=>{for(;posted<plan.panels.length;posted++)for(const q of plan.panels[posted]!.posts)posts.add(q);return posts.near(p,d)};
   const clearOfFurniture=(p:Vec2,margin:number,lampsAt:Spots=lit,stopsAt:readonly Vec2[]=stops)=>
     !lampsAt.near(p,margin)&&!trunks.near(p,margin+.3)&&
     !stopsAt.some(s=>Math.hypot(s.x-p.x,s.z-p.z)<margin+.5)&&
-    !plan.panels.some(s=>s.posts.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<margin+.3));
+    !byPost(p,margin+.3);
   const onPavement=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='pavement';
   /** No road within `room` of it on any side: at a bend or a corner the kerb is nearer than the road's width says. */
   const offRoad=(p:Vec2,room:number)=>!roadWithin(location,p,room);
@@ -585,6 +588,7 @@ function nameBoardWall(location:Location,walls:readonly import('./townscape').To
     if(len(w)<3)continue;
     const mid={x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2};
     for(const r of location.roads){
+      if(!nearRoad(r,mid.x,mid.z,80))continue;
       const s=sampleRoad(r,mid.x,mid.z);
       if(s.distance>80)continue;
       const p=pointAtAlong(r,s.along),to={x:(p.x-mid.x)/(s.distance||1),z:(p.z-mid.z)/(s.distance||1)};
