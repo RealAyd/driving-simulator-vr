@@ -527,7 +527,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       place:{
         approach:{pause:{kind:'moving',at:p(-498,494.4)},frame:{yaw:0,pitch:20},state:'At the Gipton Approach lights on green, turning right.'},
         centre:{pause:{kind:'stop',at:p(-528.2,490.5)},when:{actor:'oncoming-car',at:p(-563.5,474.9)},frame:{yaw:0,pitch:32},state:'Waiting in the junction to turn right into Gipton Approach.'},
-        clear:{pause:{kind:'stop',at:p(-528.2,490.5)},when:{actor:'oncoming-car',at:p(-494.8,476.1)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
+        clear:{pause:{kind:'stop',at:p(-528.2,490.5)},when:{actor:'oncoming-car',at:p(-478.2,478.8)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
       },
       stages:[
         {
