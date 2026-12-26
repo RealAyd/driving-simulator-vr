@@ -232,6 +232,9 @@ export class Mirror{
 
   get isActive():boolean{return this.active}
 
+  /** The mirror itself, on or off (`setActive`: only its picture). Off from outside the car: its body has mirrors of its own. */
+  setShown(on:boolean):void{this.glass.setEnabled(on);this.arm?.setEnabled(on)}
+
   /** Renders every `frames` frames: 1 while the driver is looking at this mirror. */
   setRefresh(frames:number):void{this.interval=Math.max(1,frames)}
   get refreshEvery():number{return this.interval}
