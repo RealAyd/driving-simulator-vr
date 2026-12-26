@@ -1,5 +1,5 @@
-commit aafb9af15d983e26287021c01ce3328fa77c018b
-live 27f8a562cd598f5e890e67a9d9913a0fafa237f2
-others final
-machines 19
-note the final pass before the release
+commit 9ac40ee65648a2fd3ad06aedf5c6d0364891b855
+routes canterbury-1:4,canterbury-1:14,canterbury-1:skip,derby-alvaston-4:4,derby-alvaston-4:14,derby-alvaston-4:skip,durham-3:4,durham-3:14,durham-3:skip,enfield-innova-3:4,enfield-innova-3:14,enfield-innova-3:skip,folkestone-1:4,folkestone-1:14,folkestone-1:skip,grantham-somerby-2:4,grantham-somerby-2:14,grantham-somerby-2:skip,grantham-somerby-3:4,grantham-somerby-3:14,grantham-somerby-3:skip,haddington-1:4,haddington-1:14,haddington-1:skip,lichfield-1:4,lichfield-1:14,lichfield-1:skip,scarborough-1:4,scarborough-1:14,scarborough-1:skip,stevenage-1:4,stevenage-1:14,stevenage-1:skip,g74-ten
+others each
+machines 12
+note the sets whose lights changed, and ten drives in a visit
