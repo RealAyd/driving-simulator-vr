@@ -1,9 +1,12 @@
-import {describe,expect,it} from 'vitest';
+import {describe,expect,it,vi} from 'vitest';
+vi.mock('../../src/assets/models',()=>import('./shippedModels'));
 import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
 import {Quaternion} from '@babylonjs/core/Maths/math.vector';
 import {Scene,TransformNode,Vector3} from '../../src/engine/babylon';
 import {needOf} from '../../src/world/peopleMesh';
-import {AnimatedPeople,type AnimatedFigure} from '../../src/world/animatedPeople';
+import {AnimatedPeople,PERSON_MODELS,type AnimatedFigure} from '../../src/world/animatedPeople';
+import {ALL_ROUTES} from '../../src/decision/routes';
+import {loadScene} from './decisionDrive';
 
 // Bromley 1, stepping out: walkers close before the question's camera were the plain figures, the full ones behind it.
 describe('who is drawn as a full figure',()=>{
@@ -38,6 +41,39 @@ describe('who is drawn as a full figure',()=>{
     expect([...people.update([one('b'),one('a'),one('c'),one('d'),one('e'),one('f'),one('kid',true)],1)].sort()).toEqual(['a','kid']);
     expect(slots.find(s=>s.owner==='kid')!.child).toBe(true);
   });
+});
+
+// Erith 1, Picardy Street: the man on the crossing was all in beige on a grey road, and not to be made out from the car. So was he
+// at 28 questions of a round, one visit's people drawn (tools/looks/questions.cjs --people).
+describe('someone a question is about',()=>{
+  const crossing=ALL_ROUTES.find(r=>r.id==='erith-london-1')!.actors.find(a=>a.id==='picardy-crossing-pedestrian')!,faint=['rb-man-5','rb-woman-7'];
+  const others=PERSON_MODELS.map(url=>url.split('/').pop()!.slice(0,-4)).filter(n=>!faint.includes(n));
+  const of=(id:string,priority:boolean,x=0):AnimatedFigure=>({id,height:1.75,pose:{x,y:0,z:0,heading:0,stride:0,walking:false},priority,child:false});
+  it('wears what can be seen on a road, whoever the visit loads and whoever is about',async()=>{
+    for(let visit=0;visit<3;visit++){
+      const scene=new Scene(new NullEngine()),people=(await AnimatedPeople.load(scene,()=>.5,[...faint,...others.slice(visit*6,visit*6+9)]))!;
+      const looks=()=>new Map(people.drawn().map(d=>[d.id,d.model.slice(0,-4)])),passers=Array.from({length:14},(_,i)=>of(`walker-${i}`,false,i));
+      // Each of a few hundred names, alone; the crossing's own among them.
+      for(const id of [crossing.id,...Array.from({length:300},(_,i)=>`p${i}`)]){people.update([of(`actor-${id}`,true)],0);expect(faint).not.toContain(looks().get(`actor-${id}`))}
+      // With everybody else's copy in use, and come upon after them.
+      people.update(passers,1);expect([...looks().values()]).toEqual(expect.arrayContaining(faint));
+      people.update([...passers,of(`actor-${crossing.id}`,true)],2);
+      expect(looks().has(`actor-${crossing.id}`)).toBe(true);expect(faint).not.toContain(looks().get(`actor-${crossing.id}`));
+      scene.dispose();
+    }
+  },60000);
+});
+
+describe('someone stepping out',()=>{
+  // (Halifax 1, Stretchgate Lane: only the top of their head above an orange car. Scarborough 1, Hinderwell Road: dark clothes, a dark car a step behind.)
+  it.each([['halifax-1','stretchgate-pedestrian'],['blackburn-with-darwen-1','commercial-return-pedestrian'],['scarborough-1','hinderwell-pedestrian'],['ipswich-1','bluestem-east-pedestrian'],
+    ['newton-abbot-1','quay-pedestrian'],['newport-gwent-1','avenue-pedestrian'],['ullapool-1','terrace-pedestrian'],['kirkcaldy-1','miller-pedestrian'],['burgess-hill-1','albert-pedestrian'],['newtownards-1','circular-pedestrian']])(
+    'has no parked car before them, nor right behind, as the learner is asked (%s %s)',async(id,scenario)=>{
+      const route=ALL_ROUTES.find(r=>r.id===id)!,{pause,when}=route.challenges.find(c=>c.id===scenario)!.place['approach']!,from=pause.at,to=when!.at;
+      const far=Math.hypot(to.x-from.x,to.z-from.z),u={x:(to.x-from.x)/far,z:(to.z-from.z)/far},{kerb}=await loadScene(route);
+      expect(kerb.length).toBeGreaterThan(0);
+      expect(kerb.filter(k=>{const x=k.x-from.x,z=k.z-from.z,on=x*u.x+z*u.z;return on>far-15&&on<far+12.5&&Math.abs(x*u.z-z*u.x)<2.3}).map(k=>[k.x,k.z])).toEqual([]);
+    },60000);
 });
 
 describe('looking along the road',()=>{

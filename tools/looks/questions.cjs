@@ -3,6 +3,7 @@
 //   NODE_PATH=$(npm root -g) node tools/looks/questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario,scenario]
 //     [--people] (only the questions about someone on foot or on a bicycle, and how well they can be seen: clear.js)
 //     [--phone=side|both] [--keep] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0] [--longest=150] [--conditions=night]
+//     [--looks=rb-man-2,rb-woman-7] (these people first among those the visit loads)
 const {chromium}=require('playwright');const {spawn}=require('child_process');
 const {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync,readdirSync}=require('fs');const {join,resolve}=require('path');
 const o={},ids=[];
@@ -52,7 +53,7 @@ async function shoot(browser,id,place,folder){
     window.__resized=0;addEventListener('resize',()=>{window.__resized++});
     {const ask=matchMedia.bind(window);window.matchMedia=q=>ask(/portrait.*coarse/.test(q)?'not all':q)} // (A phone held upright is asked to turn, and the drive waits for it.)
     try{localStorage.setItem('dp-visits-off','1');${o.conditions?`localStorage.setItem('dp-conditions','${String(o.conditions).replace(/[^a-z-]/g,'')}')`:''}}catch{}`});
-  await page.goto(`${base}/?${new URLSearchParams({tiles:'0',passed:String(o.passed??0),quality:o.quality??'desktop',shadows:'1'})}`);
+  await page.goto(`${base}/?${new URLSearchParams({tiles:'0',passed:String(o.passed??0),quality:o.quality??'desktop',shadows:'1',...(o.looks?{people:o.looks}:{})})}`);
   await until('the app',()=>!!window.__drivingPractice);
   await run(r=>window.__drivingPractice.openDecision(r),id);
   await until('the place',()=>!!document.querySelector('#start-practice')?.offsetParent);

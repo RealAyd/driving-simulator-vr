@@ -40,6 +40,18 @@ export const PERSON_MODELS=[
   'assets/models/people/rb-woman-6.glb',
   'assets/models/people/rb-woman-7.glb'
 ] as const;
+/**
+ * Looks hard to see on a road from some way off: all in beige, and grey-brown from head to foot (tools/looks/questions.cjs --people,
+ * every look against what was behind the person at 733 questions: the first was lost at 557 of them, the second at 19, none of the
+ * others at more than 10). Nobody a question is about has one while another is free: they are who the learner has to see.
+ */
+const FAINT=/rb-(man-5|woman-7)\.glb$/;
+export const hardToSee=(url:string)=>FAINT.test(url);
+/** The one of `all` that number `n` falls on or, that one being `faint`, the next that is not. */
+export const easilySeen=<T>(all:readonly T[],n:number,faint:(one:T)=>boolean):T|undefined=>{
+  const from=n%Math.max(1,all.length);
+  return [...all.slice(from),...all.slice(0,from)].find(q=>!faint(q))??all[from];
+};
 /** Children: on the pavements only, never the person an exercise is about (a child is a different hazard). */
 export const CHILD_MODELS=[
   'assets/models/people/rb-girl-1.glb',
@@ -63,7 +75,7 @@ const ANIMATED_AT_ONCE=13;
 const YIELD=2;
 
 type Clip='Walk'|'Idle'|'LookLeft'|'LookRight';
-interface Slot{model:number;child:boolean;height:number;walk:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null;
+interface Slot{model:number;child:boolean;faint?:boolean;height:number;walk:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null;
   /** The bones their head turns by, for a model with no clip of its own for looking; how far it is turned now (radians, to their right), and when that was. */
   head:TransformNode[];turned:number;at:number}
 
@@ -113,7 +125,7 @@ export class AnimatedPeople{
         const clips=new Map(copy.animationGroups.map(g=>{g.stop();return [g.name.startsWith(prefix)?g.name.slice(prefix.length):g.name,g] as const}));
         if(k===0)this.modelHeights[model]=measureHeight(inner,clips.get('Idle'));
         node.setEnabled(false);
-        this.slots.push({model,child:model>=containers.length-children,height:this.modelHeights[model]!,walk:walkSpeed(urls[model]!),node,inner,clips,playing:null,owner:null,
+        this.slots.push({model,child:model>=containers.length-children,faint:hardToSee(urls[model]!),height:this.modelHeights[model]!,walk:walkSpeed(urls[model]!),node,inner,clips,playing:null,owner:null,
           head:clips.has('LookLeft')?[]:['Neck','Head'].flatMap(n=>inner.getChildTransformNodes().filter(q=>q.name.endsWith(`-${n}`)).slice(0,1)),turned:0,at:0});
       }
     });
@@ -136,9 +148,9 @@ export class AnimatedPeople{
   get models():Array<{url:string;container:AssetContainer;height:number;walk:number}>{return this.containers.flatMap((container,i)=>container?[{url:this.urls[i]!,container,height:this.modelHeights[i]!,walk:walkSpeed(this.urls[i]!)}]:[])}
 
   /** The model a person always gets (so the same person keeps the same look as they come and go). */
-  modelFor(id:string,child=false):number{
-    const models=[...new Set(this.slots.filter(s=>s.child===child).map(s=>s.model))];
-    return models[hash(id)%models.length]??-1;
+  modelFor(id:string,child=false,about=false):number{
+    const of=[...new Map(this.slots.filter(s=>s.child===child).map(s=>[s.model,s])).values()];
+    return easilySeen(of,hash(id),s=>about&&!!s.faint)?.model??-1;
   }
 
   /**
@@ -154,10 +166,11 @@ export class AnimatedPeople{
     const place=new Map(ordered.map((f,i)=>[f.id,i]));
     for(const [i,f] of ordered.entries()){
       // Their own look if a copy is free, else any free copy (moving, not frozen, matters more than the look).
-      const slot=this.slots.find(s=>s.owner===f.id)??this.slots.find(s=>s.owner===null&&s.model===this.modelFor(f.id,f.child))
-        ??this.slots.find(s=>s.owner===null&&s.child===f.child)
-        // (None free: that of whoever needs one least, some way further down the list, so that two do not take it in turns.)
-        ??this.slots.filter(s=>s.child===f.child&&place.get(s.owner!)!>i+YIELD).sort((a,b)=>place.get(b.owner!)!-place.get(a.owner!)!)[0];
+      // (None free: that of whoever needs one least, some way further down the list, so that two do not take it in turns.)
+      const any=(may:(s:Slot)=>boolean)=>this.slots.find(s=>s.owner===null&&s.child===f.child&&may(s))
+        ??this.slots.filter(s=>s.child===f.child&&place.get(s.owner!)!>i+YIELD&&may(s)).sort((a,b)=>place.get(b.owner!)!-place.get(a.owner!)!)[0];
+      const slot=this.slots.find(s=>s.owner===f.id)??this.slots.find(s=>s.owner===null&&s.model===this.modelFor(f.id,f.child,f.priority))
+        ??(f.priority?any(s=>!s.faint):undefined)??any(()=>true);
       if(!slot)continue;
       slot.owner=f.id;
       drawn.add(f.id);

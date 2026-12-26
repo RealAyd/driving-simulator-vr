@@ -95,7 +95,9 @@ Run it in the background: it says a line for each route as it is done. About 2 m
 | `<route>.jsonl` | A line a question: the car (place, heading, metres over the middle line, kerb and hatching, `toLine`: metres its nose is short of the painted line), every road user within 40 m, the marks |
 | `marks.txt` | Every mark of every route in the folder |
 
-Other settings: `--conditions=night` (or `dusk`, `rain`), `--phone=side` (the phone on its side; the panel's part is darkened), `--only=scenario,scenario` (some scenarios of a route), `--seed=2` (other traffic), `--passed=1` (the traffic waited for has always gone by), `--quality=phone` (drawn as a phone does: less far, and coarser).
+Other settings: `--conditions=night` (or `dusk`, `rain`), `--phone=side` (the phone on its side; the panel's part is darkened), `--only=scenario,scenario` (some scenarios of a route), `--looks=rb-man-2,rb-woman-7` (these people first among those the visit loads), `--seed=2` (other traffic), `--passed=1` (the traffic waited for has always gone by), `--quality=phone` (drawn as a phone does: less far, and coarser).
+
+`--people` takes only the questions about someone on foot or on a bicycle, and measures how well they can be seen (`clear.js`; with `--phone=side`, as a learner most often has it). In the `.jsonl`, `clear` has for each of them: `look`, whose figure it is; `px`, how many pixels high; `free`, the share of them with nothing in front (about .9 is all of them: the outline is counted by halves); `by`, what is in front; and for `body` and `legs`, `off`: how far their colour is from what is right behind it (under about 14 for both, they are not to be made out). Which clothes a person has changes from visit to visit; `--seed` stays the same, so take other clothes with `--looks`.
 
 ## How it works
 

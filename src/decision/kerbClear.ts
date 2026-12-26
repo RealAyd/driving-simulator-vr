@@ -30,6 +30,11 @@ import data from './kerbClear.json';
  * birmingham-garretts-green-route-4 (-599.7, -325.2); blackburn-with-darwen-route-1 (-137.9, -231.2);
  * erith-london-route-1 (27.9, 247.8); boston-route-1 (309.6, -82.3); goodmayes-london-route-1 (-294.9, 258.7);
  * taunton-route-1 (170, 138.9); irvine-route-1 (-337.5, -11.3), (-339, -6.7), (-340.9, -1.7); larne-route-1 (281.4, -113.6).
+ * Between the learner and someone stepping out, or a dark car right behind them (26 December 2026; measured by
+ * tools/looks/questions.cjs --people): halifax-route-1 (10.5, 66.5); blackburn-with-darwen-route-1 (32.3, -92.3); barra-route-1
+ * (-131.6, 37.8), a bus stop's pole; scarborough-route-1 (-93.5, -125.9); ipswich-route-1 (-217.2, 134.3);
+ * newton-abbot-route-1 (-24.4, -310.2); newport-gwent-route-1 (-112.8, -150.7); ullapool-route-1 (-297.8, 322.7);
+ * kirkcaldy-route-1 (-620.3, 558.6); burgess-hill-route-1 (477.8, 23); newtownards-route-1 (-155.9, 52.3).
  */
 const SCENES=data as unknown as Record<string,[number,number][]>;
 export const kerbClear=(scene:string):Vec2[]=>(SCENES[scene]??[]).map(([x,z])=>({x,z}));
