@@ -19,12 +19,12 @@ export function outOfSight(tall:readonly Tall[]):(car:Pose,p:Vec2)=>boolean{
 /** How much of the screen the question's panel and the buttons along the top take (the phone on its side, shares of half of it), and a place's edge in what is left. */
 const PANEL=2*381/844,TOP=120/390,EDGE=.03;
 /**
- * Whether a car standing at a place would be seen in the picture at a question: in what the panel leaves free, no building before it, and not
- * itself before whoever the question is about. The picture is worked out as the app does when the question comes, with what stands
- * about then not yet known.
+ * How high a car standing at a place would be in the picture at a question (a share of the picture's height), or 0 where it would not be seen: under
+ * the panel, behind a building, or itself before whoever the question is about. The picture is worked out as the app does when the question comes,
+ * with what stands about then not yet known.
  */
-export function picturedAt(tall:readonly Tall[],lens:Lens):(m:Moment,p:Vec2,heading:number)=>boolean{
-  const views=new Map<string,(p:Vec2,heading:number)=>boolean>();
+export function picturedAt(tall:readonly Tall[],lens:Lens):(m:Moment,p:Vec2,heading:number)=>number{
+  const views=new Map<string,(p:Vec2,heading:number)=>number>();
   return (m,p,heading)=>{
     let view=views.get(m.key);
     if(!view){
@@ -33,12 +33,14 @@ export function picturedAt(tall:readonly Tall[],lens:Lens):(m:Moment,p:Vec2,head
       const shot=frameQuestion(m.frame,seen.subject,free,lens,seen.tall),walls=seen.tall.filter(t=>!t.thin&&!t.small&&!t.low&&!t.leaves),who=seen.subject.at;
       const eye=shot&&shotEye(shot),wide=shot&&lensOf(shot,lens);
       view=(q,h)=>{
-        if(!shot||!eye||!wide)return false;
+        if(!shot||!eye||!wide)return 0;
         const c=fromCar(car,{at:q},[]).subject.at,on=onScreen(eye,shot.look,{x:c.x,y:.8,z:c.z},wide);
-        if(!on||on.x<free.left+EDGE||on.x>free.right-EDGE||on.y<free.bottom||on.y>free.top||standsBetween(eye,{x:c.x,y:1.2,z:c.z},walls))return false;
+        if(!on||on.x<free.left+EDGE||on.x>free.right-EDGE||on.y<free.bottom||on.y>free.top||standsBetween(eye,{x:c.x,y:1.2,z:c.z},walls))return 0;
         // (Not before the one asked about, any of them.)
         const it=[{x:c.x,z:c.z,heading:h-m.car.heading,halfWidth:1.1,halfDepth:2.4,height:1.7,from:0}];
-        return !m.about||![-.8,0,.8].some(k=>[.3,1,1.6].some(y=>standsBetween(eye,{x:who.x+k,y,z:who.z},it)));
+        if(m.about&&[-.8,0,.8].some(k=>[.3,1,1.6].some(y=>standsBetween(eye,{x:who.x+k,y,z:who.z},it))))return 0;
+        const [top,foot]=[1.5,0].map(y=>onScreen(eye,shot.look,{x:c.x,y,z:c.z},wide));
+        return top&&foot?Math.abs(top.y-foot.y)/2:0;
       };
       if(views.size>30)views.clear();
       views.set(m.key,view);
