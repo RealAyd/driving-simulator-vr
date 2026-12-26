@@ -231,8 +231,9 @@ export function* crowdSteps(location:Location,layout:StreetLayout|null,signs:Sig
       const {x,z}=b.position,far=Math.hypot(b.size.width,b.size.depth)/2+1;
       return {pose:{position:{x,y:0,z},heading:b.headingDeg*Math.PI/180},w:b.size.width/2,d:b.size.depth/2,far,x0:x-far,x1:x+far,z0:z-far,z1:z+far};
     }),10);
-  giveThings(people,(p,r)=>onPavement(p)&&paved(p.x+r,p.z)&&paved(p.x-r,p.z)&&paved(p.x,p.z+r)&&paved(p.x,p.z-r)&&!blocked(p,r+.02)&&!inShelter(p,r)&&!nearBuilding(p,r+.05)
-    &&!solid.at(p).some(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<b.far&&pointToBox(p.x,p.z,b.pose,b.w,b.d)<r));
+  // (What stands there first: the ground takes the longest to look at.)
+  giveThings(people,(p,r)=>!blocked(p,r+.02)&&!solid.at(p).some(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<b.far&&pointToBox(p.x,p.z,b.pose,b.w,b.d)<r)&&!nearBuilding(p,r+.05)&&!inShelter(p,r)
+    &&onPavement(p)&&paved(p.x+r,p.z)&&paved(p.x-r,p.z)&&paved(p.x,p.z+r)&&paved(p.x,p.z-r));
   return people;
 }
 
