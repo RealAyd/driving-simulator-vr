@@ -36,9 +36,22 @@ describe('roundabouts',()=>{
       ['haddington-route-1',-241,-207,9],['nelson-route-1',-332,-1042,10],['skegness-route-1',645,289,1],['enfield-innova-route-4',1580,-911,4],
       ['middlesbrough-route-1',-906,-408,10],['enniskillen-route-1',-1029,569,6],['aberdeen-north-route-1',426,-190,8]] as const)
       expect(at(scene,x,z)?.roads.size,scene).toBe(pieces);
-    // Two dual carriageways crossing; the way round by the sea front; a town centre's one-way system.
-    for(const [scene,x,z] of [['wellingborough-route-1',589,790],['weston-super-mare-route-1',-569,-413],['stevenage-route-1',52,-310]] as const)
+    // Those not round at all, but called a roundabout most of the way: Whitton Road, the Hardwick, the Green Man, Rosehill, Coppins Bridge.
+    for(const [scene,x,z,pieces] of [['isleworth-fleming-way-route-1',181,996,8],['kings-lynn-route-1',-616,1344,11],['wanstead-london-route-1',-515,919,11],
+      ['morden-route-1',739,343,10],['newport-isle-of-wight-route-1',464,868,11]] as const)
+      expect(at(scene,x,z)?.roads.size,scene).toBe(pieces);
+    // Two dual carriageways crossing; the way round by the sea front; a town centre's one-way system; a main road's crossing named a circus.
+    for(const [scene,x,z] of [['hendon-london-route-1',358,1024],['wellingborough-route-1',589,790],['weston-super-mare-route-1',-569,-413],['stevenage-route-1',52,-310]] as const)
       expect(at(scene,x,z),scene).toBeUndefined();
+  });
+  it('a tunnel under one is out of sight all along, not only where it crosses; a flyover ends either side of it',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const place=(scene:string)=>{const l=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location) as Location;prepareRoundabouts(l);return l};
+    // The A12 under the Green Man: no scrap of it left beside the roundabout.
+    expect(place('wanstead-london-route-1').roads.filter(r=>/^eastern-avenue-(23659538|23659540|496746[56])/.test(r.id)).map(r=>r.id)).toEqual([]);
+    // The A47 over the Hardwick: none of it across the way round.
+    const lynn=place('kings-lynn-route-1'),ring=roundaboutRings(lynn).find(r=>Math.hypot(r.position.x+616,r.position.z-1344)<6)!;
+    expect(lynn.roads.filter(r=>r.id.startsWith('a47-5197335')).flatMap(r=>r.centreline).filter(p=>Math.hypot(p.x-ring.position.x,p.z-ring.position.z)<ring.radius*.6)).toEqual([]);
   });
   it('are wide, one junction with numbered exits, and the way round stays on the road',async()=>{
     const {gunzipSync}=await node('node:zlib'),{readFileSync,readdirSync}=await node('node:fs');
