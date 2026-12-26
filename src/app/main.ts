@@ -2623,11 +2623,11 @@ export async function boot():Promise<void>{
     for(const id of ['drive-pane','learn-pane','chapter-pane'])byId(id).hidden=true;markTab(b.dataset['driveMode']==='lesson'?'learn':'drive')});
   byId('place-back').addEventListener('click',()=>markTab('home'));
   for(const item of menu.querySelectorAll<HTMLElement>(':scope>button'))if(item.id==='tutorial-home')item.addEventListener('click',()=>showTab('home'),{capture:true});
-  /** Briefing text: paragraphs split on blank lines; a short first line is its heading. */
+  /** Briefing text: paragraphs split on blank lines; a first line that is no sentence is its heading (the longest title of a set has 91 letters). */
   const renderBriefing=(target:HTMLElement,text:string)=>{
     const parts=text.split(/\n\n+/);
     target.replaceChildren(...parts.map((part,i)=>{
-      const heading=i===0&&parts.length>1&&part.length<60&&!/[.:]$/.test(part);
+      const heading=i===0&&parts.length>1&&part.length<120&&!/[.:]$/.test(part);
       const el=document.createElement(heading?'h2':'p');
       el.textContent=part;
       return el;
