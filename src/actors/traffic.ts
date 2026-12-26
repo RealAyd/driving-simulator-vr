@@ -148,6 +148,8 @@ interface Driver{
   atLine?:'stopped'|'going'|undefined;
   /** The road along which, leading the learner, it has chosen again to go straight on (below). */
   led?:Leg|undefined;
+  /** A cyclist: how long it has led the learner's car (seconds), and the road at whose end it now turns off for that. */
+  leads?:number;turnsOff?:Leg|undefined;
   /** Backing up to make room for the learner (or another car) it met face to face where neither could pass: who it
    * makes room for, and how far it has backed. */
   backing?:{for:string;moved:number;least?:number;stuck?:number;far?:number;
@@ -473,6 +475,16 @@ const LINE_LOOKAHEAD=40;
 const EDGE_CLEAR=.4;
 /** The learner's middle within this of the edge of the road (metres) is pulled up at the kerb. */
 const AT_KERB=1.35;
+/** A cyclist within so far ahead of the learner's car (metres) on its way leads it; for this long (seconds), it turns off. Off the way, or
+ * further on, that is forgotten so many times as fast. */
+const LED_NEAR=45,LED_LONG=45,LED_FORGOT=3;
+/** With this much room before the turn (metres) to signal and be seen to; a turn no sharper than this (radians); this far from a circle
+ * kept clear (metres). */
+const SIGNAL_ROOM=25,LEFT_MOST=2.4,CLEAR_OF=10;
+/** Off the car's way: this far into the road (metres), and twice, it is no nearer the way than BESIDE_WAY; looked at so far on. */
+const OFF_WAY=15,BESIDE_WAY=6,WAY_SEEN=250;
+/** A cul-de-sac this long (metres) is somewhere to ride home to. */
+const HOME=60;
 /** One asked to make way backs this much further than it would (metres); asked again within this long (seconds), and still
  * there, it goes. */
 const MAKE_WAY=6,ASKED_AGAIN=25;
@@ -745,6 +757,65 @@ export class Traffic implements SimModule{
   private jamWith:Driver|null=null;
   /** Where the learner stopped. */
   private jamAt:Vec2|null=null;
+  /**
+   * A cyclist who has led the learner's car a while (it does not pass them) turns off its way: by the next side road on their left, or left
+   * or straight on at the end of the road where the car's way goes elsewhere. Never to the right, across whoever follows; never at a
+   * junction kept clear, nor so near that there is no time to signal.
+   */
+  private leadLong(d:Driver,learner:{pose:Pose},planned:{path:readonly Vec2[];s:number},dt:Seconds):void{
+    const p=d.car.pose.position,l=learner.pose.position;
+    // (Turning off already.)
+    if(d.turnsOff){if(d.turnsOff===d.leg)return;d.turnsOff=undefined;d.leads=0}
+    if(Math.hypot(p.x-l.x,p.z-l.z)>LED_NEAR||!this.nearWay(p,planned,d.car.pose.heading)){d.leads=Math.max(0,(d.leads??0)-dt*LED_FORGOT);return}
+    const before=d.leads??0,now=d.leads=before+dt,leg=d.leg,road=leg.road,room=leg.lengths.at(-1)!-d.s;
+    // (Looked for once a second, and all the while its next road is to be signalled for.)
+    if(now<LED_LONG||Math.floor(now)===Math.floor(before)&&(room>SIGNAL_AHEAD||room<SIGNAL_ROOM)||!road||d.backing||this.bending(d)||this.inQuiet(p))return;
+    const end=leg.lengths.at(-1)!,off=(road:Road,dir:1|-1,from:number)=>[OFF_WAY,OFF_WAY*2].every(m=>{
+      const q=pointAtAlong(road,Math.max(0,Math.min(roadLength(road),from+dir*m)));
+      return !this.nearWay(q,planned);
+    });
+    // (A cul-de-sac too, if it goes well out of the car's sight and nobody stands in it: there they are home.)
+    const fits=(road:Road,dir:1|-1)=>!this.closedTo(road,dir)&&!this.privateWay(road)&&(this.keepsGoing(road,dir)?roadLength(road)>=STANDING_ROOM:roadLength(road)>=HOME&&!this.drivers.some(o=>o.car.visible&&o.leg.road===road));
+    const here=leg.endAlong!-leg.dir*(end-d.s);
+    const side=(this.sideRoads.get(road)??[]).filter(e=>{
+      const on=(e.along-here)*leg.dir,left=(leg.endAlong!-e.along)*leg.dir;
+      if(on<SIGNAL_ROOM||left<(leg.exit?-.5:SIGNAL_ROOM/2)||!fits(e.road,e.dir))return false;
+      const way=pointAtAlong(road,e.along),out=pointAtAlong(e.road,e.dir>0?0:roadLength(e.road)).direction;
+      const turn=turnBetween({x:way.direction.x*leg.dir,z:way.direction.z*leg.dir},{x:out.x*e.dir,z:out.z*e.dir});
+      return turn<-SIGNAL_TURN&&turn>-LEFT_MOST&&!this.inQuiet(way,CLEAR_OF)&&!this.leadsBack(e.road,e.dir,road)&&off(e.road,e.dir,e.dir>0?0:roadLength(e.road));
+    }).sort((a,b)=>(a.along-b.along)*leg.dir)[0];
+    if(side){
+      const to=d.s+(side.along-here)*leg.dir,k=leg.lengths.findIndex(v=>v>=to-.5),q=pointAtAlong(road,side.along);
+      if(k<1)return;
+      const points=[...leg.points.slice(0,k),{x:q.x,z:q.z}],{then:_,thenVia:__,laneFor:___,ways:____,splitEnd:_____,easeEnd:______,...rest}=leg;
+      const lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]!+Math.hypot(points[i]!.x-points[i-1]!.x,points[i]!.z-points[i-1]!.z));
+      d.leg={...rest,points,lengths,endNode:-1,exit:{road:side.road,dir:side.dir},endAlong:side.along,rightTurn:false};
+      Object.assign(d,{upcoming:undefined,signal:undefined,deadEnd:undefined,atLine:undefined,bend:undefined,via:undefined,turnsOff:d.leg});
+      return;
+    }
+    // The end of the road, its way on chosen and near enough to signal for: another, if that is the car's.
+    const n=leg.endNode;
+    if(leg.exit||n<0||room<SIGNAL_ROOM||room>SIGNAL_AHEAD||!d.upcoming?.road||this.ringAt(n)||this.nodes[n]!.junction&&this.minis[n]||this.inQuiet(leg.points.at(-1)!,CLEAR_OF))return;
+    const startAt=(o:{road:Road;dir:1|-1;at?:number})=>o.at??(o.dir>0?0:roadLength(o.road));
+    if(off(d.upcoming.road,d.upcoming.dir,d.upcoming.dir>0?0:roadLength(d.upcoming.road)))return;
+    const other=this.waysOn(leg,'cycle').filter(o=>{
+      const t=pointAtAlong(o.road,startAt(o)).direction,turn=turnBetween(endDir(leg),{x:t.x*o.dir,z:t.z*o.dir});
+      return turn<SIGNAL_TURN&&turn>-LEFT_MOST&&fits(o.road,o.dir)&&off(o.road,o.dir,startAt(o));
+    })[0];
+    if(!other)return;
+    d.upcoming=other.make();d.signal=this.signalFor(leg,d.upcoming);d.turnsOff=leg;
+  }
+  /** Whether a point is on the way the learner's car will go, or beside it (and `heading` that way). */
+  private nearWay(p:Vec2,planned:{path:readonly Vec2[];s:number},heading?:number):boolean{
+    let run=0;
+    for(let i=1;i<planned.path.length&&run<planned.s+WAY_SEEN;i++){
+      const a=planned.path[i-1]!,b=planned.path[i]!,dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1;run+=l;
+      if(run<=planned.s)continue;
+      const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(l*l)));
+      if(Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z)<BESIDE_WAY&&(heading===undefined||(dx*Math.sin(heading)-dz*Math.cos(heading))/l>.7))return true;
+    }
+    return false;
+  }
   /** Seconds since the learner last got 3 m on from where it was (standing, or edging to and fro, is waiting). */
   private learnerIdle=0;
   private learnerAnchor:Vec2|null=null;
@@ -1674,11 +1745,12 @@ export class Traffic implements SimModule{
   }
 
   /** The roads a kind of road user keeps to: buses to the through roads (a centre line), where the bus stops are; cyclists
-   * to roads of 30 mph or less. */
+   * to roads of 30 mph or less. (None of those near a scenario's car: no cyclist is brought in there. Put on any road instead, one rode
+   * along the A167 at 70 mph ahead of the learner's car for minutes: Durham 2.) */
   private roadsFor(kind:TrafficCar['kind'],from:readonly Road[]):readonly Road[]{
     const open=from.filter(r=>roadLength(r)>30&&!this.privateWay(r)),wide=open.filter(r=>!singleTrack(r)),all=wide.length?wide:open;
     const own=kind==='bus'?all.filter(busRoad):kind==='cycle'?all.filter(r=>(r.speedLimitMph??30)<=30):all;
-    return own.length?own:all;
+    return own.length||kind==='cycle'&&this.options.ways?own:all;
   }
 
   /** Whether traffic may appear here: on a road that goes on, and clear of everyone and everything on it. `follow`: how
@@ -2222,6 +2294,7 @@ export class Traffic implements SimModule{
         }
         return at;
       });
+      if(planned&&car.kind==='cycle')this.leadLong(d,learner,planned,dt);
       if(d.backing){this.backUp(d,learner,dt);continue}
       // What is ahead in this car's path (a box 3.8 m wide, 40 m long): traffic going the same way, and the learner.
       let gap=Infinity;
