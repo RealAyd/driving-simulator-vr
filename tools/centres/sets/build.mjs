@@ -116,8 +116,8 @@ for(const n of wanted){
     const supply={};for(const o of every.values())if(!used.has(o.key)&&!banned.has(o.key))supply[family(o)]=(supply[family(o)]??0)+1;
     const scarce=Object.keys(supply).filter(f=>supply[f]/left<1.3),rare={families:new Set(scarce),each:Math.max(1,Math.ceil(scarce.reduce((s,f)=>s+supply[f],0)/left))};
     let best=null;
-    // (Eight, with one person stepping out at most; eight with two; then seven.)
-    for(const [size,many] of [[8,undefined],[8,TWO],[7,undefined]]){
+    // (Eight, with one person stepping out at most; eight with two; then seven, the same.)
+    for(const [size,many] of [[8,undefined],[8,TWO],[7,undefined],[7,TWO]]){
       for(const v of surveys){
         // (Worked out again only where something about it has changed.)
         // (By where each is on this way: its key stands for a longer stretch of the road, free elsewhere on another way.)
