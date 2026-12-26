@@ -112,6 +112,7 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // through the Boundary Road lights on Farnborough Road: pattern 14, queued beside a car in the other lane, the car
       // stood with its front on the stop line, held by that car, and crept over the line on red when it moved.)
       quietUntil:p(664.2,-419.6),
+      laneClear:true,
       quiet:[{x:-631,z:924,radius:12},{x:-655,z:927,radius:24},{x:-605,z:922,radius:20},{x:-365,z:897,radius:24},{x:-165,z:823,radius:22},
         {x:659,z:-372,radius:22}],
       place:{

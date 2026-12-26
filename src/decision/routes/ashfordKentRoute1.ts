@@ -47,7 +47,7 @@ export const ASHFORD_KENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   title:'Ashford: Magazine Road and Chart Road',
   scene:'ashford-kent-route-1',
   briefing:'Ashford: Magazine Road and Chart Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:532,z:572,headingDeg:289},
+  start:{x:532.6,z:570.8,headingDeg:299},
   through:pts([[463,545],[486,303],[542,-24],[461,-144],[374,-368],[429,-574],[275,-561],[30,-376],[-246,-321],[-543,-357],[-513,-361],[-316,-397],[-212,-345],[-5,-343],[202,-298],[366,-205],[469,-142],[543,-28],[486,303],[422,529],[493,552],[543,576]]),
   shifts:[{from:p(384.5,-435.8),to:p(392.7,-459.5),left:0.5}],
   actors:[

@@ -254,7 +254,8 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-543,527.5),
       starts:[{actor:'miller-pedestrian',at:p(-540.9,526.6),delay:0}],
       endAt:p(-654.9,569.6),
-      quiet:[{x:-613,z:553,radius:26}],
+      // Where they cross, and Miller Street beyond: narrow all along, and whoever is in it already comes on through.
+      quiet:[{x:-613,z:553,radius:26},{x:-655,z:570,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-570.2,536.5)},when:{actor:'miller-pedestrian',at:p(-612.1,555.7)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Miller Street.'},

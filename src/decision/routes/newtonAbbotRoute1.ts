@@ -49,7 +49,7 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(ZEBRA_PEDESTRIAN)},
     {id:'queen-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(QUEEN_CAR)},
     {id:'quay-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(QUAY_PEDESTRIAN)},
-    {id:'forde-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(FORDE_CAR)},
+    {id:'forde-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(FORDE_CAR),signals:[{from:p(54.6,-328.9),to:p(70.9,-377.1),side:'off'}]},
     {id:'mini-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(MINI_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],
