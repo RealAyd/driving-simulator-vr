@@ -141,6 +141,8 @@ export const SignalGroupSchema=z.object({
   stops:z.array(SignalStopSchema).min(1),
   /** Signal crossings (ids) that are part of this set. */
   crossings:z.array(z.string()).default([]),
+  /** Lights in mid-road where the map has no crossing: where its studs are (world/signalLines.ts). */
+  studs:z.array(z.object({roadId:z.string(),along:z.number(),width:z.number()}).strict()).optional(),
   source:z.string().optional()
 }).strict();
 

@@ -33,6 +33,15 @@ describe('the way of a mock test',()=>{
       for(const seed of [1,4])expect(planMock(fd.net,startOf(fd),3000,seed).length,`${c} ${seed}`).toBeGreaterThan(2300);
     }
   },60_000);
+  it('does not end with a turn into a road of a few metres (Bishops Stortford, Marlborough Close; Mallusk; Aylesbury)',async()=>{
+    for(const c of ['Bishops Stortford','Mallusk','Aylesbury']){
+      const fd=await open(c);
+      for(const seed of [1,4]){
+        const r=planMock(fd.net,startOf(fd),3000,seed),after=r.legs.reduce((n,l)=>n+Math.abs(l.to-l.from),0)-r.steps.at(-1)!.distance;
+        expect(after,`${c} ${seed}`).toBeGreaterThanOrEqual(20);
+      }
+    }
+  },60_000);
   it('does not go off a roundabout right beside the way on to it (Norwich, Green Lane North; Derby, Alvaston)',async()=>{
     // (No room to go on to the ring and off it again: the car went round and round, never past it.)
     for(const c of ['Norwich (Peachman Way)','Derby (Alvaston)']){

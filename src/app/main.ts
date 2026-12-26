@@ -103,7 +103,7 @@ import {TILT_SENSITIVITY,TiltSteering,isLandscape,type TiltPermission} from '../
 import {ScenarioRunner,type Outcome} from '../scenarios/scenarioRunner';
 import {ZoneTracker} from '../scenarios/zones';
 import {openAttemptStore} from '../storage/attempts';
-import {Hud} from '../ui/hud';
+import {Hud,setText} from '../ui/hud';
 import {renderResults} from '../ui/results';
 import {applyTextSize,loadTextSize,openGlossary} from '../ui/glossary';
 import {inApp} from './inApp';
@@ -163,6 +163,7 @@ import {setUpTheme} from '../ui/theme';
 import {reloadWhenStale} from './staleBuild';
 import {fetchArriving} from '../assets/arriving';
 import {AdaptiveScale,settleLevel} from '../engine/renderScale';
+import {StillPicture} from '../engine/stillPicture';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
 import {findSet,listedSets,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
@@ -206,6 +207,8 @@ const FRAME_CAP=30;
 const SETTLE_BUDGET_MS=22,SETTLE_LATE_MS=2500;
 /** Milliseconds a frame spent building a large area's scenery as the car moves. */
 const STREAM_MS=4;
+/** The same in a frame that is not drawn: behind a menu, and behind the loading card (a press there waits for nothing). */
+const STREAM_STILL_MS=8,STREAM_COVERED_MS=24;
 /** Whether a place is large enough to build its scenery near the car only (and has no terrain to drape it on). */
 const largeArea=(l:{roads:ReadonlyArray<{centreline:ReadonlyArray<{x:number;z:number}>}>},terrain:unknown)=>
   !terrain&&l.roads.some(r=>r.centreline.some(p=>Math.max(Math.abs(p.x),Math.abs(p.z))>LARGE_AREA));
@@ -285,6 +288,8 @@ export async function boot():Promise<void>{
     return 'home';
   });
   const driveKind=(id:string)=>id.endsWith('-mock-test')?'mock test':id.endsWith('-lesson')?'lesson':id.endsWith('-free-drive')?'free drive':'drill';
+  /** Draws the street only when it has changed, while no drive is running. */
+  const still=new StillPicture();
   // ---- Loading: building a place or starting a drive blocks the page for a few seconds; say so first ----
   const busyBox=byId('busy'),busyText=byId('busy-text'),busyStep=byId('busy-step'),busyPct=byId('busy-pct'),busyBar=byId('busy-bar');
   /** Lets the browser draw (two frames; a moment at most, should frames not come, as in a hidden tab). */
@@ -296,11 +301,15 @@ export async function boot():Promise<void>{
     if(step!==undefined)busyStep.textContent=step;
     await drawn();
   };
+  /** The pictures of the street drawn so far; and until each mirror has had its turn since the `from`th (a second at most: none are
+   * drawn in a hidden tab), so that a loading card never goes from in front of the place before. */
+  let pictures=0;
+  const whole=async(from:number)=>{for(const end=performance.now()+1000;pictures-from<quality.mirrorUpdateInterval&&performance.now()<end;)await drawn()};
   /** Shows the loading screen (1–100%), lets the browser draw it, runs `work` (which reports as it goes), hides it. */
   const withLoading=async<T,>(text:string,work:(report:Report)=>T|Promise<T>):Promise<T>=>{
     busyText.textContent=text;busyStep.textContent='';busyBox.hidden=false;
     await report(1);
-    try{const result=await work(report);await report(100);return result}finally{busyBox.hidden=true}
+    try{const result=await work(report);still.ask();const from=pictures;await report(100);await whole(from);return result}finally{busyBox.hidden=true}
   };
   /** Above none while a place is being built: the last picture stays behind the loading screen (drawing half a street takes time from it). */
   let laying=0;
@@ -453,7 +462,7 @@ export async function boot():Promise<void>{
   const applyConditions=()=>{
     // (While starting up there is no car yet, nor the rest of this: applied once it is there.)
     if(!conditionsCar)return;
-    weather.apply(conditions,streetLamps);
+    weather.apply(conditions,streetLamps);still.ask();
     // (Changed to dark part-way through a drive: the headlights come on, as they are at the start of one.)
     if(conditions.time!=='day'&&runtime)carControls.switchOn('dipped');
   };
@@ -1192,14 +1201,14 @@ export async function boot():Promise<void>{
       signals:()=>trafficSignals?.stops??[],parked:kerbCars,
       say:text=>{examinerVoice.say(text,true);hud.setTask(text)},show:text=>hud.setTask(text),
       unsay:text=>{examinerVoice.unsay(text);if(byId('hud-task').textContent===text)hud.setTask(runtime?.examiner?.lastSaid??examiner?.lastSaid??'',false)},
-      reminders:level.reminders,pulledUp:()=>{carParked=true}}):null;
+      reminders:level.reminders,pulledUp:()=>{carParked=true},assisted:()=>steeringNow()==='assist',next:()=>examiner?.steps[examiner.index]?.at??null}):null;
     // The examiner tells the marking and the instructor about each direction.
     const listeners:ExaminerListener[]=[mockAssessor,instructor].filter((x):x is NonNullable<typeof x>=>!!x);
     const listener:ExaminerListener={
       direction:step=>{for(const l of listeners)l.direction?.(step)},done:(step,ok)=>{for(const l of listeners)l.done?.(step,ok)},
       pullUp:()=>{for(const l of listeners)l.pullUp?.()},pulledUp:()=>{carParked=true;for(const l of listeners)l.pulledUp?.()},
       tellMe:(q,ok,a)=>{for(const l of listeners)l.tellMe?.(q,ok,a)},showMe:q=>{for(const l of listeners)l.showMe?.(q);viewerShowMe={q,until:clock.time+60}},
-      manoeuvreStart:k=>{for(const l of listeners)l.manoeuvreStart?.(k)},manoeuvreDone:(k,f,n)=>{for(const l of listeners)l.manoeuvreDone?.(k,f,n)}};
+      manoeuvreStart:k=>{for(const l of listeners)l.manoeuvreStart?.(k)},manoeuvreDone:(k,f,n,skipped)=>{for(const l of listeners)l.manoeuvreDone?.(k,f,n,skipped)}};
     const lessonScore=(r:import('../test/route').Route)=>lesson?r.steps.reduce((n,st)=>n+lesson.score(st),0)+(lesson.routeScore?.(r,place)??0):0;
     const onlyManoeuvre=lesson?.id==='manoeuvres'?chosenManoeuvre:null;
     // (A manoeuvre on its own: only the move-off words are spoken, recorded like the manoeuvre's own requests; its
@@ -1217,7 +1226,8 @@ export async function boot():Promise<void>{
       // A lesson: its own route (the topic's junctions), the instructor's words, no vehicle safety questions.
       ...(lesson?{
         planner:(start,target,seed)=>planLesson(net,lesson,place,start,target,seed),
-        words:lessonWords!
+        words:lessonWords!,toTheEnd:!!lesson.routeScore&&!lesson.goal,
+        alone:s=>level.reminders&&s.kind==='roundabout'&&lesson.coaching.includes('roundabout')
       }:{tellMe:pick(TELL_ME,testSeed),showMe:pick(SHOW_ME,Math.floor(testSeed/7))}),
       askTellMe:q=>{
         hud.setTask(examiner!.lastSaid,false);
@@ -1873,37 +1883,39 @@ export async function boot():Promise<void>{
         capturingExtra=null;
       }
     }
+    // (Written only where it has changed: the whole table written anew each frame kept the page repainting, and a slow phone or
+    // machine never got round to a press.)
     for(const action of EXTRA_ACTIONS){
       const row=checkRows.get(action)!;
-      row.binding.textContent=capturingExtra===action?(action==='steer'?'move the stick left or right now…':'press the button now…')
-        :controller.bindings[action]?describeBinding(controller.bindings[action]):extraBinding(action)?`${describeBinding(extraBinding(action))} (standard)`:'not set';
+      setText(row.binding,capturingExtra===action?(action==='steer'?'move the stick left or right now…':'press the button now…')
+        :controller.bindings[action]?describeBinding(controller.bindings[action]):extraBinding(action)?`${describeBinding(extraBinding(action))} (standard)`:'not set');
       const v=action==='steer'?st.stick:action==='view'?(st.view?1:0):action==='steer-left'?-st.steerButtons:st.steerButtons;
       const on=!capturingExtra&&(action==='steer'?v!==0:v>0);
       if(on)checkTested.add(action);
-      row.state.textContent=on?(action==='steer'?`● ${v<0?'left':'right'} ${Math.round(Math.abs(v)*100)}%`:'● received'):'–';
+      setText(row.state,on?(action==='steer'?`● ${v<0?'left':'right'} ${Math.round(Math.abs(v)*100)}%`:'● received'):'–');
       row.state.classList.toggle('on',on);
-      row.tested.textContent=checkTested.has(action)?'✓ works':'';
+      setText(row.tested,checkTested.has(action)?'✓ works':'');
     }
     for(const action of DRIVE_ACTIONS){
       const row=checkRows.get(action)!;
       const bound=controller.bindings[action];
-      row.binding.textContent=capturing===action?'press the control now…':describeBinding(bound);
+      setText(row.binding,capturing===action?'press the control now…':describeBinding(bound));
       const on=!capturing&&!!bound&&st.values[action]>0;
       if(on)checkTested.add(action);
-      row.state.textContent=on?'● received':'–';
+      setText(row.state,on?'● received':'–');
       row.state.classList.toggle('on',on);
-      row.tested.textContent=checkTested.has(action)?'✓ works':'';
+      setText(row.tested,checkTested.has(action)?'✓ works':'');
     }
     const kinds=new Set(Object.values(controller.bindings).map(b=>b?.kind==='key'?'keyboard':'controller'));
     const mixed=kinds.size>1;
     const all=DRIVE_ACTIONS.every(a=>checkTested.has(a));
-    byId('controller-raw').textContent=`Controller: ${st.raw.id??'none detected'}${st.raw.mapping?` (layout reported: ${st.raw.mapping})`:''}. Buttons held: ${st.raw.buttons.join(', ')||'none'}. Axes: ${st.raw.axes.join(', ')||'–'}. Last keys: ${st.raw.keys.join(', ')||'none'}.`;
+    setText(byId('controller-raw'),`Controller: ${st.raw.id??'none detected'}${st.raw.mapping?` (layout reported: ${st.raw.mapping})`:''}. Buttons held: ${st.raw.buttons.join(', ')||'none'}. Axes: ${st.raw.axes.join(', ')||'–'}. Last keys: ${st.raw.keys.join(', ')||'none'}.`);
     const untested=DRIVE_ACTIONS.filter(a=>!checkTested.has(a)).map(a=>DRIVE_ACTION_LABEL[a].replace(' (hold)',''));
-    byId('controller-check-status').textContent=mixed?'Use one device for all six controls (all controller buttons, or all keys).'
+    setText(byId('controller-check-status'),mixed?'Use one device for all six controls (all controller buttons, or all keys).'
       :!st.connected?'Connect the controller (or press one of its buttons) to finish.'
-      :all?`All six controls work on ${st.device}. Press Done.`:`To finish, press each of these once on the controller: ${untested.join(', ')}. (Set changes which button or key one uses.)`;
-    byId<HTMLButtonElement>('controller-done').disabled=!all||mixed||!st.connected;
-    byId('controller-done').textContent=all&&!mixed&&st.connected?'Done':`Done (press ${untested.length||'the controller'}${untested.length?` more`:''})`;
+      :all?`All six controls work on ${st.device}. Press Done.`:`To finish, press each of these once on the controller: ${untested.join(', ')}. (Set changes which button or key one uses.)`);
+    const done=byId<HTMLButtonElement>('controller-done'),wait=!all||mixed||!st.connected;if(done.disabled!==wait)done.disabled=wait;
+    setText(byId('controller-done'),all&&!mixed&&st.connected?'Done':`Done (press ${untested.length||'the controller'}${untested.length?` more`:''})`);
   };
   byId('controller-check-open').addEventListener('click',openControllerCheck);
   byId('controller-standard').addEventListener('click',()=>{
@@ -3007,7 +3019,7 @@ export async function boot():Promise<void>{
       // One loading screen: the map data and the streets (the first half), then the place itself.
       const onScene=request.scene?sets.onScene(request.scene):null;
       onScene?.catch(()=>{/* said below, with the map's own */});
-      const built=await withLoading(request.label?`Building the streets round ${request.label}…`:'Building the streets…',async rep=>{
+      return await withLoading(request.label?`Building the streets round ${request.label}…`:'Building the streets…',async rep=>{
         const b=await buildArea(request,(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
         const routes=onScene?await onScene:[];
@@ -3023,19 +3035,18 @@ export async function boot():Promise<void>{
         // (A staged scene, a decision test's: its own exercise whichever card it was opened from.)
         EXERCISES[l.id]=request.stage?{scenario:sc.id}:{scenario:sc.id,test:mockTest.id,lesson:lessonScenario.id};
         await loadLocation(l.id,rep,50,100);
-        return b;
+        // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
+        const begin=(await request.stage)?.start?.position;
+        // (A prebuilt scene gives its origin in its description.)
+        const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(l.description??'');
+        const origin=b.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
+        if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin);refreshStreetPhoto()}
+        events.emit('area.built',{locationId:l.id,label:request.label||l.name,lat:request.lat,lon:request.lon,summary:b.summary});
+        areaStatus.textContent='';
+        // (The car put at its start before the card goes: the place is never seen from where the last one's car stood.)
+        showExercise(l.id);
+        return l.id;
       });
-      const {location:l}=built;
-      // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
-      const begin=(await request.stage)?.start?.position;
-      // (A prebuilt scene gives its origin in its description.)
-      const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(l.description??'');
-      const origin=built.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
-      if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin);refreshStreetPhoto()}
-      events.emit('area.built',{locationId:l.id,label:request.label||l.name,lat:request.lat,lon:request.lon,summary:built.summary});
-      areaStatus.textContent='';
-      showExercise(l.id);
-      return l.id;
     }catch(error){
       areaStatus.textContent=error instanceof Error&&/OpenStreetMap|dense|road/.test(error.message)?error.message:'Could not build this area (no connection, or no roads there). Try again or pick another place.';
       // (The sheet of the place before, as after a drive's results: put away, or its Start would drive that place instead.)
@@ -3918,6 +3929,14 @@ export async function boot():Promise<void>{
   /** Milliseconds since the last frame drawn, and the frames drawn a second (smoothed). */
   let frameMs=16.7,drawnFps=60,lastDrawn=0;
   const fps=()=>frameCap&&!viewer.active&&!xr.active?drawnFps:engine.getFps();
+  /** The graphics chip's word that a still picture is finished: it draws after `render` has returned. */
+  const picture=engine._gl as WebGL2RenderingContext;
+  let fence:WebGLSync|null=null;
+  /** Where the picture is seen from, and its size. */
+  const viewKey=()=>{
+    const p=camera.position,r=camera.rotation,q=camera.rotationQuaternion,v=camera.viewport;
+    return [p.x,p.y,p.z,r.x,r.y,r.z,q?.x??0,q?.y??0,q?.z??0,q?.w??0,camera.fov].map(n=>n.toFixed(4)).join()+`,${v.x},${v.y},${v.width},${v.height},${engine.getRenderWidth()},${engine.getRenderHeight()}`;
+  };
   engine.runRenderLoop(()=>{
     if(laying)return;
     const now=performance.now();
@@ -3935,7 +3954,7 @@ export async function boot():Promise<void>{
     framePreview();
     showLeftOut();
     if(session.state==='running'&&runtime){
-      perf.record(frameMs);
+      if(!decision?.frozen)perf.record(frameMs);
       // (Watch at double speed: the simulation and the head's turns run at twice real time.)
       const rate=simRate();
       head.animate(dt*rate);
@@ -3944,6 +3963,7 @@ export async function boot():Promise<void>{
       if(overhead?.lens)camera.fov=degToRad(overhead.lens);else camera.fov+=Math.max(-3*dt,Math.min(3*dt,wantFov-camera.fov));
       observation.source=observationSource();
       clock.advance(dt*rate,step);
+      for(let more=pace-1;more>0&&!clock.isPaused&&session.state==='running';more--)clock.advance(dt*rate,step);
       if(watchOver)handOver();
       showGap();
       showSpots();
@@ -4034,7 +4054,16 @@ export async function boot():Promise<void>{
     // Reversing in or out of a bay: the reversing camera (on the screen only, not in a headset).
     const bayM=session.state==='running'&&bayDrill()?runtime?.examiner?.manoeuvre:null;
     rearCamera.show(!!bayM&&input.reverse&&(bayM.phase==='reverse'||bayM.phase==='out')&&!viewer.active&&!xr.active&&!overhead);
-    frameNo++;
+    // No drive running, nothing moving in the picture: drawn only now and then, or as the view of it changes (stillPicture.ts). All
+    // else in this loop goes on. (The frames DRAWN are counted: by them the mirrors and the shadows take turns.)
+    if(fence&&picture.getSyncParameter(fence,picture.SYNC_STATUS)===picture.SIGNALED){picture.deleteSync(fence);fence=null;still.done(performance.now())}
+    // (The menus are dark glass over the street, still behind them; rain is only drawn falling where the street itself is looked at.)
+    const covered=!busyBox.hidden,open=!covered&&(startScreen.hidden||startScreen.classList.contains('sheet'));
+    // (Held still for a question, a drive is a still picture too, but for the lamps that flash.)
+    const held=session.state==='running'&&!!decision?.frozen&&!conditions.rain;
+    const moving=session.state==='running'&&!held||viewer.active||xr.active||!!frameCost||!!showcase||conditions.rain&&open;
+    const seenFrom=moving?'':viewKey(),draw=moving||still.due(performance.now(),seenFrom,covered,held);
+    if(draw)frameNo++;
     rearCamera.update(pose,frameNo);
     mirrors.forEach((mirror,slot)=>{
       mirror.update(pose);
@@ -4123,7 +4152,7 @@ export async function boot():Promise<void>{
       // (Building keeps a share of each frame's time: at a low frame rate a fixed few milliseconds a frame builds too
       // little a second, and the car outruns its road and houses.)
       const begun=session.state==='running'||session.state==='paused';
-      const at=begun?vehicle.state.position:placedAt??spawnOf(place).position,until=performance.now()+Math.min(60,Math.max(STREAM_MS,frameMs*.3));
+      const at=begun?vehicle.state.position:placedAt??spawnOf(place).position,until=performance.now()+Math.min(60,Math.max(draw?STREAM_MS:busyBox.hidden?STREAM_STILL_MS:STREAM_COVERED_MS,frameMs*.3));
       for(const s of scenery)s.update(at.x,at.z,until);
       showBuildingSigns();
     }
@@ -4134,7 +4163,8 @@ export async function boot():Promise<void>{
     // tiles (the built world, whole, instead).
     if(quality.id==='phone'){
       if(session.state!=='running')driveSeconds=0;
-      else if((driveSeconds+=frameMs/1000)>SHED_SETTLE){
+      // (Not at a question, where most frames draw nothing: they say nothing of how the phone keeps up.)
+      else if(!held&&(driveSeconds+=frameMs/1000)>SHED_SETTLE){
         slowSeconds=frameMs>100?slowSeconds+frameMs/1000:Math.max(0,slowSeconds-frameMs/500);
         if(slowSeconds>SHED_AFTER&&shed<2){
           slowSeconds=0;shed++;
@@ -4143,7 +4173,13 @@ export async function boot():Promise<void>{
         }
       }
     }
-    scene.render();
+    if(!draw){perfOverlay?.end();return}
+    if(!moving)still.drew(performance.now(),seenFrom,covered);
+    scene.render();pictures++;
+    if(!moving&&!fence){
+      if(engine.webGLVersion>1){fence=picture.fenceSync(picture.SYNC_GPU_COMMANDS_COMPLETE,0);picture.flush()}
+      if(!fence)still.done(performance.now());
+    }
     // (Reading a pixel back waits for the graphics chip to finish.)
     if(frameCost){void engine.readPixels(0,0,1,1);frameCost(performance.now()-now)}
     perfOverlay?.end();
@@ -4153,10 +4189,13 @@ export async function boot():Promise<void>{
   // picture is resized whenever the canvas itself changes size, so it is never drawn small and stretched.
   if(typeof ResizeObserver==='function')new ResizeObserver(()=>{engine.resize();viewer.layout()}).observe(canvas);
 
+  /** Diagnostics (long browser tests): how many times over the drive goes on, in the same steps, between two pictures. */
+  let pace=1;
   let instrumentation:import('@babylonjs/core/Instrumentation/sceneInstrumentation').SceneInstrumentation|null=null;
   // Read-only handle for automated browser tests and manual diagnostics.
   Object.defineProperty(window,'__drivingPractice',{value:Object.freeze({
-    session:()=>session.state,
+    /** (A drive has begun once its loading card has gone: until then a press lands on the card.) */
+    session:()=>session.state==='running'&&!busyBox.hidden?'starting':session.state,
     /** Diagnostics (review screenshots): put the car at a point on the road, stationary. Not a driving feature. */
     placeCar:(x:number,z:number,headingDeg:number)=>{vehicle.setSpawn({position:{x,y:0,z},heading:degToRad(headingDeg)});vehicle.reset()},
     /** A decision test route (src/decision/routes), opened ready to start; and how it is going. */
@@ -4230,6 +4269,8 @@ export async function boot():Promise<void>{
     body:()=>({pitch:body.pitch,roll:body.roll}),
     events:()=>events.events.map(e=>({...e})),
     simTime:()=>clock.time,
+    /** Diagnostics (long browser tests): the drive goes on `times` as far between two pictures, in the same steps. */
+    pace:(times:number)=>{pace=Math.max(1,Math.round(times))},
     sound:()=>sound.stats,
     /** The menus' music: whether it plays, how loud, and whether it has been downloaded. */
     music:()=>music.stats,
