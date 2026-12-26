@@ -6,7 +6,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import type {StreetLayout} from './streetscape';
 import type {SignPlan} from './signage';
 import {nearBuildings} from './townscape';
-import {onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,surfaceAt} from './roadGeometry';
+import {onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,onRoad,surfaceAt} from './roadGeometry';
 
 /**
  * Background people: a modest number walking along pavements or waiting at
@@ -96,7 +96,7 @@ const ROOM_TO_TURN=3;
  * a road ahead, or beside where they turn round; null when less than `least` is left. */
 function shortOfRoads(location:Location,at:(s:number)=>Vec2,from:number,to:number,least:number,side:number):[number,number]|null{
   const a=at(from),b=at(to),l=Math.hypot(b.x-a.x,b.z-a.z)||1,ux=(b.x-a.x)/l,uz=(b.z-a.z)/l;
-  const within=(p:Vec2,dx:number,dz:number,far:number)=>{for(let d=1;d<=far;d++)if(surfaceAt(location,p.x+dx*d,p.z+dz*d)?.kind==='carriageway')return true;return false};
+  const within=(p:Vec2,dx:number,dz:number,far:number)=>{for(let d=1;d<=far;d++)if(onRoad(location,p.x+dx*d,p.z+dz*d))return true;return false};
   const road=(p:Vec2,way:1|-1)=>within(p,ux*way,uz*way,SHORT_OF_ROAD)||within(p,-uz*side,ux*side,ROOM_TO_TURN);
   while(to-from>=least&&road(at(to),1))to--;
   while(to-from>=least&&road(at(from),-1))from++;

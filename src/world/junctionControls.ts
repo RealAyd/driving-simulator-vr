@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {insidePolygon,nearRoad,roadsNear,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
+import {insidePolygon,nearRoad,roadsNear,onRoad,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {dividerOf,lanesOn} from './roadLanes';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
@@ -138,7 +138,7 @@ function edgeOf(location:Location,road:Road,atEnd:boolean,len:number,back:number
       const left=edge+way*(d+step),b=backAt(left);
       if(b>=far)break;
       const p=at(b,left);
-      if(surfaceAt(location,p.x,p.z)?.kind!=='carriageway')break;
+      if(!onRoad(location,p.x,p.z))break;
     }
     return d>CORNER_REACH-.3?0:d;
   };

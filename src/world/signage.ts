@@ -5,7 +5,7 @@ import {nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
 import {Spots} from './spots';
 import {all,type Steps} from './steps';
-import {nearRoad,roadsNear,clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {nearRoad,roadsNear,clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,onRoad,surfaceAt} from './roadGeometry';
 import {canopyPlaces} from './fuelStations';
 import {junctionMouths,schoolFrontages} from './junctionControls';
 import {hides,lightViews,polesOf,type LightView} from './lightView';
@@ -269,7 +269,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   // (They stay where they are, whatever is moved about them: a lamp, a bus stop or a light that made way for something else counts
   // where it was.)
   const wasLit=new Spots<Vec2>(4,lamps.map(l=>l.first??l)),wereStops=stops.map(s=>s.first??s);
-  const wereViews=location.signals.length?lightViews(location,planSignalPoles(new TrafficSignals(location).stops,(x,z)=>surfaceAt(location,x,z)?.kind==='carriageway')):[];
+  const wereViews=location.signals.length?lightViews(location,planSignalPoles(new TrafficSignals(location).stops,(x,z)=>onRoad(location,x,z))):[];
   const placed=new Set<string>();
   for(const e of ends){
     yield;
@@ -552,7 +552,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
       // The price board by the road, end on to the traffic.
       // (All of it off the road, with half a metre to spare: nearer the canopy where the road is close.)
       const totem=[2,1.5,1,.5].map(out=>({x:c.x+toRoad.x*(W/2+out)+axis.x*(L/2),z:c.z+toRoad.z*(W/2+out)+axis.z*(L/2)}))
-        .find(p=>[-1.2,0,1.2].every(u=>[-1,0,1].every(v=>surfaceAt(location,p.x+toRoad.x*u+axis.x*v,p.z+toRoad.z*u+axis.z*v)?.kind!=='carriageway')));
+        .find(p=>[-1.2,0,1.2].every(u=>[-1,0,1].every(v=>!onRoad(location,p.x+toRoad.x*u+axis.x*v,p.z+toRoad.z*u+axis.z*v))));
       if(totem){
         plan.panels.push({id:`fuel-${i}-totem`,face:{kind:'name-board',text:style.text,background:style.background,colour:style.colour,weight:style.weight},
           x:totem.x,y:height(totem)+3.2,z:totem.z,normal:axis,width:1.4,height:1.2,twoSided:true,round:false,
