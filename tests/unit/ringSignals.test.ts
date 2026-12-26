@@ -6,6 +6,9 @@ import {DecisionRunner,type RunnerScene} from '../../src/decision/runner';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {LEARNER_CAR} from '../../src/vehicle/kinematics';
 import {drive} from './decisionDrive';
+import {actorDefs} from '../../src/decision/actors';
+import {PassingVehicle} from '../../src/actors/passingVehicle';
+import type {PassingVehicleActorDef} from '../../src/contracts';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
 /** The point `s` metres along a path, and the way it goes there. */
@@ -82,4 +85,15 @@ describe('the signal for a turn at lights goes off after it',()=>{
     expect(d.signals[d.signals.indexOf('right')+1],'after the turn it is given for').toBe('off');
     expect(at('deedes-crossing')).toEqual(['off']);
   },120_000);
+});
+
+// Its own road bends, and it goes on along it: the oncoming car signalled right 35 m before the bend and drove straight on past the turning.
+describe("a set's car that keeps to its road round a bend does not signal",()=>{
+  it.each([['lairg-1','manse-right-car'],['oswestry-1','roft-emerge-car'],['taunton-1','oncoming-car']] as const)('%s, %s',(id,who)=>{
+    const def=actorDefs(ALL_ROUTES.find(r=>r.id===id)!).find(d=>d.id===who)! as PassingVehicleActorDef;
+    const car=new PassingVehicle(def,()=>({pose:{position:{x:1e6,y:0,z:1e6},heading:0},halfWidth:.9,halfLength:2.15,speed:0}));
+    car.setTiming(0);car.reset();const seen=new Set<string>();
+    for(let i=0;i<60*60;i++){car.fixedUpdate(1/60);seen.add(car.indicating)}
+    expect(car.travelled).toBeGreaterThan(140);expect([...seen]).toEqual(['off']);
+  });
 });
