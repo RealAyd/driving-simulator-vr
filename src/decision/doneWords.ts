@@ -9,6 +9,7 @@ export const WORDS_LEFT:ReadonlyMap<string,string>=new Map([
   ['blackburn-with-darwen-1/commercial-return-pedestrian','Follow the road ahead, please.'],
   ['bodmin-3/lostwithiel-emerge','At the end of the road, turn left, please.'],
   ['bredbury-manchester-2/brinnington-lights','At the traffic lights, go straight ahead, please.'],
+  ['cambridge-brookmount-court-1/hedges-bus','Follow the road ahead, please.'],
   ['canterbury-1/watling-zebra','Follow the road ahead, please.'],
   ['chelmsford-1/hamlet-pull-up','Pull up on the left at a convenient place, please.'],
   ['chelmsford-3/victoria-mini','At the mini-roundabout, turn right, please.'],

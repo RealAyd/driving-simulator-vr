@@ -8,9 +8,9 @@ chosen and built: `HOW_WE_BUILT_IT.md`.
 **Evidence.** One source: routepov.com's 3 recorded traces (Ffordd Y Mileniwm 3, Gladstone Bridge 3, Harbour Road 3, Hood Road 3, Barry Docks Link Road 2, Cardiff Road 2, Colcot Road 2, Ffordd y Mileniwm 2; the page lists only its most used roads).
 Every road counted is on those traces; none has a second source. 
 
-## Ffordd y Mileniwm and Broad Street (scene `barry-route-1`, 4.5 km)
+## Ffordd y Mileniwm and Broad Street (scene `barry-route-1`, 5.4 km): held
 
-Barry, Ffordd y Mileniwm and Broad Street: eight challenges on a loop from the test centre on Hood Road: right at the lights on to Ffordd y Mileniwm, a signal crossing, the lights by the shops, pulling up and moving off, the Heol Ceiniog roundabout, left at the Gladstone Bridge roundabout on to Broad Street, and left at the lights on to Island Road.
+Barry, Ffordd y Mileniwm and Broad Street: eight challenges on a loop from the test centre on Hood Road: right at the lights on to Ffordd y Mileniwm, a signal crossing, round a block on Barry Island (Plymouth Road, Amherst Crescent, Bromfield Road, Clive Road) and back, the lights by the shops, pulling up and moving off, the Heol Ceiniog roundabout, left at the Gladstone Bridge roundabout on to Broad Street, and left at the lights on to Island Road.
 Departure 51.39966, -3.27902; return 51.39970, -3.27894.
 
 | # | Challenge | Road users | Right answer |
@@ -28,10 +28,12 @@ Departure 51.39966, -3.27902; return 51.39970, -3.27894.
 
 ### Checker
 
-`node tools/centres/check_route.mjs barry-1`: 4.5 km; **77%** on traced roads; 2 of 8 at known junctions; no NOT MET.
+`node tools/centres/check_route.mjs barry-1`: 5.4 km; **68%** on traced roads; 2 of 8 at known junctions; no NOT MET.
 
 ### Drives
 
-**Not ready: no button.** On 23 December 2026 each challenge passes on its own and the checker is clean, but the first drive fails: the car goes over the kerb turning back through the gap in the central reservation on Ffordd y Mileniwm. The drives with traffic and Skip ahead have not been passed. It is kept out of `src/decision/routes/index.ts`, because a route in that list can be opened from the home screen; `tools/centres/draft/wire.py` puts it back.
+`ROUTES=barry-1 npx vitest run tests/unit/decisionDrive.centre.test.ts` and `ALONE=barry-1 npx vitest run tests/unit/decisionDrive.alone.test.ts`: the drive alone, the right answers, traffic pattern 14 and Skip ahead pass (25 December 2026). Traffic pattern 4 does not: beyond the Heol Ceiniog roundabout a passing car comes 0.24 m from the learner's, which is standing (0.25 m is the least).
+
+**Held, no button** (`HELD_ROUTES` in `src/decision/routes/index.ts`), until the owner has looked at it: only 3 traces cover these roads.
 
 Route map: `content/sources/pass2/barry/barry-route-1.png`.

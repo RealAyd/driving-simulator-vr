@@ -61,7 +61,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // And kept left into the Mogden Lane roundabout, clear of the bollard on the splitter island's nose.
   shifts:[{from:p(25.6,390.6),to:p(7.3,402.6),left:.9},{from:p(-339.5,498.5),to:p(-369.5,500.1),left:.35},
     // Off the pavement at the exit corner.
-    {from:p(-37.5,419.7),to:p(-47.1,411.4),left:-.6}],
+    ],
   actors:[
     {id:'worton-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(WORTON_CAR)},
     {id:'blue-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BLUE_CAR)},

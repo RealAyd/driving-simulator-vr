@@ -82,7 +82,7 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The way out of the test centre car park, right on to Primett Road',
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
       instructAt:p(-534.8,-151.0),
-      starts:[{actor:'primett-cyclist',at:p(-534.8,-151.0),delay:0}],
+      starts:[{actor:'primett-cyclist',at:p(-534.8,-151),delay:0}],
       endAt:p(-513.6,-121.3),
       // The end of the way out, Primett Road to the left, where the cyclist comes from, and to the right, where it goes.
       quiet:[{x:-525,z:-141,radius:14},{x:-512,z:-108,radius:26},{x:-528,z:-168,radius:20}],

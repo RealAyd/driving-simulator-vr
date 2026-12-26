@@ -76,8 +76,8 @@ export class CarControls{
     this.horn=Math.max(0,this.horn-dt);
   }
 
-  /** Switched on without a press (no event): the headlights at the start of a drive after dark. */
-  switchOn(id:CarControlId):void{if(CAR_CONTROLS.find(c=>c.id===id)?.kind==='toggle')this.on.add(id)}
+  /** Switched on (or off) without a press (no event): the headlights at the start of a drive after dark, the wipers in rain. */
+  switchOn(id:CarControlId,on=true):void{if(CAR_CONTROLS.find(c=>c.id===id)?.kind==='toggle'){if(on)this.on.add(id);else this.on.delete(id)}}
 
   /** Everything off (a new attempt). */
   reset():void{this.on.clear();this.frontWipe=this.rearWipe=this.horn=0}

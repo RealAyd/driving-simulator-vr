@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (In the junction: the oncoming car, not the map, sets when the car gets there.)
   'cowley-mill-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(286.3,329.6)},when:{actor:'oncoming-car',at:p(272.4,370.3)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction at the Cowley Mill Road lights to turn right. They are green.'}},
-  'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(23.6,310.3)},lights:'red',when:{actor:'centre-pedestrian',at:p(-25,316)},frame:{yaw:0,pitch:52,shift:-6},
+  'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(23.6,310.3)},lights:'red',when:{actor:'centre-pedestrian',at:p(-27.2,316)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the lights at the test centre on Cowley Mill Road. They are red.'}}
 };
 
@@ -60,7 +60,7 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Cowley Mill Road, between Wallingford Road and Ashley Road (room for the cyclist to pass).
   shifts:[{from:p(-166.8,312.2),to:p(-184.5,310.1),left:.5},
     // Into the test centre's little roundabout: kept left of the splitter island's bollard (the route ends before it on the way back).
-    {from:p(1,377.5),to:p(-18.1,395.4),left:1.6},
+    
     // The sharp left turn from How's Road into Wellington Road, kept off the inside corner's pavement.
     {from:p(239.3,-291.3),to:p(248.8,-277.1),left:-1}],
   actors:[

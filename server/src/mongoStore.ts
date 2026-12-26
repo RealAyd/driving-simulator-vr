@@ -1,8 +1,8 @@
 import {randomUUID} from 'node:crypto';
-import {MongoClient,MongoServerError,type Collection,type Db} from 'mongodb';
+import {MongoClient,MongoServerError,type Collection,type Db,type Filter} from 'mongodb';
 import {MongoSupportStore} from './mongoSupportStore.js';
 import type {VisitEvent} from './analytics.js';
-import {addDrive,countDrives,freshTrial,type Account,type AccountQuery,type Drive,type DriveOutcome,type DriveStatus,type Flag,type LedgerEntry,type LedgerQuery,type LoginCode,type Mode,type ReferrerCount,type Store,type Trial} from './store.js';
+import {APPLIED_KEPT,addDrive,countDrives,freshTrial,type Account,type AccountQuery,type Drive,type DriveOutcome,type DriveStatus,type Flag,type LedgerEntry,type LedgerQuery,type AppendOptions,type NewEntry,type LoginCode,type Mode,type ReferrerCount,type Store,type Trial} from './store.js';
 
 type Doc<T extends {id:string}>=Omit<T,'id'>&{_id:string};
 const out=<T extends {id:string}>(d:Doc<T>|null):T|null=>{
@@ -108,17 +108,42 @@ export class MongoStore implements Store{
     const a=await this.accounts.findOne({_id:accountId},{projection:{starterCheckout:1}});
     return a?.starterCheckout===checkoutSession?'same' as const:'lost' as const;
   }
-  async appendLedger(e:Omit<LedgerEntry,'id'|'createdAt'>,opts:{requireBalance?:boolean}={}){
-    const doc={...e,_id:randomUUID(),createdAt:new Date()} as Doc<LedgerEntry>;
-    const field=e.pot?`allowances.${e.pot}`:'balance',enough=opts.requireBalance&&e.sessionsDelta<0;
+  async appendLedger(e:NewEntry,opts:AppendOptions={}){
+    // (One that needs a balance is taken back if there is not enough, so nobody else may finish it: not marked.)
+    const doc={...e,_id:randomUUID(),createdAt:new Date(),...(opts.requireBalance?{}:{moved:false})} as Doc<LedgerEntry>;
     // The unique idempotency key first: a webhook delivered twice, a drive's end told twice (even at the same moment) moves
     // the balance once, and does not touch it in between, when another drive ending just then would find nothing left.
-    try{await this.entries.insertOne(doc)}catch(err){if(duplicate(err))return 'duplicate' as const;throw err}
-    // Where there have to be enough: one atomic update, so two drives ending at once cannot both have the last one.
-    const moved=await this.accounts.updateOne({_id:e.accountId,...(enough?{[field]:{$gte:-e.sessionsDelta}}:{})},{$inc:{[field]:e.sessionsDelta}});
-    if(enough&&moved.modifiedCount===0){await this.entries.deleteOne({_id:doc._id});return 'insufficient' as const}
+    try{await this.entries.insertOne(doc)}catch(err){
+      if(!duplicate(err))throw err;
+      // Stopped half-way before (or on its way at this moment): the rest is done here, once whoever does it.
+      const before=await this.entries.findOne({idempotencyKey:e.idempotencyKey,moved:false});
+      if(before){await this.move(before,opts);await this.settle(before._id)}
+      return 'duplicate' as const;
+    }
+    if(!await this.move(doc,opts)&&opts.requireBalance){await this.entries.deleteOne({_id:doc._id});return 'insufficient' as const}
+    if(doc.moved===false)await this.settle(doc._id);
     return 'ok' as const;
   }
+  /**
+   * The entry's balance and pass moved, with its id put on the account in the same update, only where it is not there yet:
+   * once, whatever stops in between. false: nothing moved (moved before, or not enough).
+   */
+  private async move(e:Doc<LedgerEntry>,opts:AppendOptions):Promise<boolean>{
+    const field=e.pot?`allowances.${e.pot}`:'balance',enough=opts.requireBalance&&e.sessionsDelta<0;
+    const once={_id:e.accountId,applied:{$ne:e._id}},mark={$push:{applied:{$each:[e._id],$slice:-APPLIED_KEPT}},$inc:{[field]:e.sessionsDelta}};
+    if(!opts.pass)
+      // Where there have to be enough: one atomic update, so two drives ending at once cannot both have the last one.
+      return (await this.accounts.updateOne({...once,...(enough?{[field]:{$gte:-e.sessionsDelta}}:{})},mark)).modifiedCount===1;
+    // (Worked out from the pass they have, and put there only if it is still that one: two passes at once both count.)
+    for(let tries=0;tries<20;tries++){
+      const a=await this.accounts.findOne(once,{projection:{unlimitedUntil:1}});
+      if(!a)return false;
+      const r=await this.accounts.updateOne({...once,unlimitedUntil:a.unlimitedUntil??null} as Filter<Doc<Account>>,{...mark,$set:{unlimitedUntil:opts.pass(a.unlimitedUntil)}});
+      if(r.modifiedCount===1)return true;
+    }
+    throw new Error('The pass kept changing: not added');
+  }
+  private async settle(id:string){await this.entries.updateOne({_id:id},{$set:{moved:true}})}
   async ledger(q:LedgerQuery){
     const filter:Record<string,unknown>={};
     if(q.accountId)filter['accountId']=q.accountId;

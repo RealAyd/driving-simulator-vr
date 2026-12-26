@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'alexandra-turn':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(511.1,-407.6)},when:{actor:'mouth-pedestrian',at:p(504.6,-420.6)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Alexandra Drive.'}},
   // (At the line: the houses on the corner hide Ewell Road to the right until there.)
-  'hollyfield-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-444.7,73.4)},when:{actor:'ewell-car',at:p(-459.8,60.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hollyfield-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-443.5,74.3)},when:{actor:'ewell-car',at:p(-459.8,60.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Hollyfield Road.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
   'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-246.4,251.5)},when:{actor:'oncoming-car',at:p(-257.7,280)},frame:{yaw:0,pitch:40,shift:-4},
@@ -60,7 +60,8 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-242,230],[-100,275],[385,455],[560.8,229.6],[564.8,-193.4],[478.5,-435],[223.1,-208.8],[-313,-16.4],[-320,175],[-243,235],[-275,247]]),
   // Kept wide of the kerb turning left at the roundabout into Raeburn Avenue (the lane path cut the corner over the
   // pavement); pulled in to the kerb on Raeburn Avenue, short of the Elgar Avenue crossroads (room for the cyclist to pass).
-  shifts:[{from:p(487,450.8),to:p(506.3,446.2),left:.4},{from:p(511.2,433.2),to:p(512.4,423.8),left:-.6},{from:p(581.1,177.2),to:p(587.1,136.2),left:.5}],
+  // (A little wider round the hairpin left out of Hollyfield Road: the car's middle touched the pavement.)
+  shifts:[{from:p(-446.4,75.4),to:p(-446.7,78.9),left:-.3,ease:6},{from:p(511.2,433.2),to:p(512.4,423.8),left:-.6},{from:p(581.1,177.2),to:p(587.1,136.2),left:.5}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     // On the signal crossing by Red Lion Road, from the pavement on the left across to the far one.
@@ -69,7 +70,7 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Up Raeburn Avenue from behind the car at the kerb, past it, and on towards Elgar Avenue.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // Along Raeburn Avenue's pavement, across the end of Alexandra Drive towards the car.
-    {id:'mouth-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[506.1,-425.4],[504.6,-420.6],[502.3,-413.6],[502.8,-406.5]])},
+    {id:'mouth-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[502.9,-426.3],[504.6,-420.6],[502.3,-413.6],[502.8,-406.5]])},
     {id:'ewell-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EWELL_CAR)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:7,path:pts(ONCOMING_CAR)}
   ],
@@ -473,8 +474,8 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-405,z:122,radius:20},{x:-375,z:140,radius:20},{x:-345,z:154,radius:20},{x:-315,z:168,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-423.8,60.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Hollyfield Road.'},
-        line:{pause:{kind:'stop',at:p(-444.7,73.4)},when:{actor:'ewell-car',at:p(-459.8,60.3)},frame:{yaw:-60,pitch:28},state:'At the end of Hollyfield Road.'},
-        clear:{pause:{kind:'stop',at:p(-444.7,73.4)},when:{actor:'ewell-car',at:p(-428.3,98.6)},frame:{yaw:-20,pitch:28},state:'Still at the end of Hollyfield Road.'}
+        line:{pause:{kind:'stop',at:p(-443.5,74.3)},when:{actor:'ewell-car',at:p(-459.8,60.3)},frame:{yaw:-60,pitch:28},state:'At the end of Hollyfield Road.'},
+        clear:{pause:{kind:'stop',at:p(-443.5,74.3)},when:{actor:'ewell-car',at:p(-428.3,98.6)},frame:{yaw:-20,pitch:28},state:'Still at the end of Hollyfield Road.'}
       },
       stages:[
         {

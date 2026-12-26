@@ -1,4 +1,4 @@
-// How a route's people go over the road, as the learner sees them: those who end in the road, come back to the side they left,
+// How a route's people go over the road, as the learner sees them: those who begin or end in the road, come back to the side they left,
 // or go over it aslant (more than SLANT degrees from straight across, or in the road SPARE metres longer than it is wide).
 //
 //   node tools/centres/crossing_way.mjs <route ids|all> [--part 1/3]
@@ -20,6 +20,7 @@ for(const written of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id
     if(!on.length)say.push('comes to no road');
     else{
       const first=on[0],last=on.at(-1);
+      if(first.s<.05)say.push('begins in the road');
       if(last.s>L-.15)say.push('ends in the road');
       // (The road most of the way is on: at a mouth the ground is two roads'.)
       const count=new Map();for(const o of on)count.set(o.road,(count.get(o.road)??0)+1);

@@ -50,7 +50,7 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:7.7,z:-58.8,headingDeg:147},
   through:pts([[90,45],[0,85],[200,350],[347,524],[470,650],[690,497],[1100,205],[1045,-110],[969,-440],[1010,-965],[950,-1013],[200,-320],[-80,20],[60,55],[31,-20]]),
   parked:[{x:16.6,z:65.2,headingDeg:62,kind:'car'}],
-  shifts:[{from:p(-4.6,93.8),to:p(-6.9,99.8),left:-1.2},{from:p(-21.2,72.5),to:p(-12.1,75.8),left:-2},{from:p(-36.2,74.5),to:p(-25.6,73.0),left:0.33},{from:p(0.7,74.2),to:p(4.3,72.6),left:0.52},{from:p(562.4,-622.7),to:p(544.7,-605.0),left:.5}],
+  shifts:[{from:p(-36.2,74.5),to:p(-25.6,73.0),left:0.33},{from:p(0.7,74.2),to:p(4.3,72.6),left:0.52},{from:p(562.4,-622.7),to:p(544.7,-605.0),left:.5}],
   actors:[
     {id:'caledon-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CALEDON_RIGHT_CAR)},
     {id:'beancross-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(BEANCROSS_ROUNDABOUT_CAR)},
@@ -345,15 +345,15 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Kerse Road from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming along Kerse Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The red car coming from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the red car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming along Kerse Road from the right was close.'
+          explain:'Give way: the red car coming from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

@@ -1,3 +1,4 @@
+import {everyButtonPasses} from './everyButton';
 import {describe,expect,it} from 'vitest';
 import {assessStage} from '../../src/decision/assess';
 import {decisionPath} from '../../src/decision/plan';
@@ -6,7 +7,7 @@ import {SALISBURY_ROUTE_1} from '../../src/decision/routes/salisburyRoute1';
 import {SALISBURY_ROUTE_2} from '../../src/decision/routes/salisburyRoute2';
 import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
-import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
+import {asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
 
 /** The Salisbury pilot routes (content/packs/salisbury/ROUTES.md): authored to the shared rules, and driven headless
  * as decisionDrive.test.ts drives Brentwood's and Chelmsford's. */
@@ -19,16 +20,16 @@ const PAUSES:Record<string,string[]>={
     'bishopdown-mini/approach','bishopdown-mini/clear',
     'denison-pull-up/approach','denison-pull-up/stopped',
     'denison-move-off/check','denison-move-off/clear',
-    'barrington-lights/approach','barrington-lights/clear',
-    'london-road-crossing/approach','london-road-crossing/clear',
+    'barrington-lights/approach',
+    'london-road-crossing/approach',
     'kelsey-right/approach','kelsey-right/clear'],
   'salisbury-2':['leave-test-centre/approach','leave-test-centre/clear',
     'kelsey-pull-up/approach','kelsey-pull-up/stopped',
     'kelsey-move-off/check','kelsey-move-off/clear',
     'milford-lights/approach','milford-lights/clear',
-    'castle-street-lights/approach','castle-street-lights/clear',
+    'castle-street-lights/approach',
     'castle-street-mini/approach','castle-street-mini/clear',
-    'castle-roundabout/approach','castle-roundabout/clear',
+    'castle-roundabout/approach',
     'manor-right/approach','manor-right/clear']
 };
 /** Where each drive ends: back on Rougemont Close by the test centre (its own way in is a driveway, not built). */
@@ -43,8 +44,7 @@ describe('Salisbury decision routes as authored',()=>{
       // first stage counts at the last.)
       const history=new Map<string,readonly string[]>();
       for(const st of c.stages){for(const seq of st.accepted)expect(assessStage(c,st.id,seq,history).faults,`${st.id}: ${seq.join(', ')}`).toEqual([]);history.set(st.id,st.accepted[0]!)}
-      const worst=c.stages.flatMap(st=>assessStage(c,st.id,st.buttons).faults.map(f=>f.level));
-      expect(worst.some(l=>l==='serious'||l==='dangerous')).toBe(true);
+      expect(everyButtonPasses(c)).toBe(false);
     });
     it(`${route.id} ${c.id}: every button is known, and the scene is set up for each stage`,()=>{
       for(const st of c.stages){
@@ -104,7 +104,7 @@ describe('Salisbury decision routes, driven',()=>{
       for(const a of route.actors)expect(near(a.path),a.id).toEqual([]);
     },60_000);
     it(`${route.id}: drives the right answers to a pass: each pause where it should be, the traffic as depicted, nothing hit, back at the centre`,async()=>{
-      const r=await drive({},null,0,undefined,route);
+      const r=await drive({},null,0,undefined,await asDriven(route));
       expect(r.result?.passed).toBe(true);
       expect(r.result?.faults).toEqual([]);
       expect(r.pauses.map(keyOf)).toEqual(PAUSES[route.id]);
@@ -123,7 +123,7 @@ describe('Salisbury decision routes, driven',()=>{
 
 describe('Salisbury decision routes with Skip ahead pressed whenever it is offered',()=>{
   for(const route of ROUTES)it(`${route.id}: every challenge still comes, as depicted, with traffic about; the drive is shorter`,async()=>{
-    const r=await drive({},null,30,4,route,true);
+    const r=await drive({},null,30,4,await asDriven(route),true);
     console.log(`${route.id} with skips: ${r.skips} skips, ${Math.round(r.driven)} s driven`);
     expect(r.skips).toBeGreaterThan(1);
     expect(r.result?.passed).toBe(true);
@@ -143,7 +143,7 @@ describe('Salisbury decision routes with Skip ahead pressed whenever it is offer
 describe('Salisbury decision routes with background traffic',()=>{
   for(const route of ROUTES)for(const seed of [4,14]){
     it(`${route.id}: drives the right answers to a pass as depicted, with traffic about (pattern ${seed})`,async()=>{
-      const r=await drive({},null,30,seed,route);
+      const r=await drive({},null,30,seed,await asDriven(route));
       console.log(`${route.id} pattern ${seed}: ${r.nearby.toFixed(1)} road users within 100 m on average; closest ${r.closestTraffic.toFixed(2)} ${r.closestTrafficWho}; stand ${r.longestStand.toFixed(1)} ${r.standAt}`);
       expect(r.result?.passed).toBe(true);
       expect(r.result?.faults).toEqual([]);
