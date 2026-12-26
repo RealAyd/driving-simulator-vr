@@ -1,0 +1,40 @@
+name: Live pairs
+
+# The sets that look no better on the repaired version, driven in twelve more traffic patterns on BOTH versions: one line a drive
+# ("FAIR new|old {...}"), nothing asserted. On this scratch branch only; it is deleted afterwards.
+on:
+  push:
+    branches: [claude/live-final-2]
+
+permissions:
+  contents: read
+
+jobs:
+  fair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1,2,3,4,5,6,7,8,9]
+    name: pair ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: how, sparse-checkout: fair}
+      - uses: actions/checkout@v4
+        with: {path: new, ref: 11e562029c22da7ba935990055d290540a553567}
+      - uses: actions/checkout@v4
+        with: {path: old, ref: d21ce8a1ee06a2329c823835eaebbaf64aa43244}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: new/package-lock.json
+      - run: cd new && npm ci
+      - run: cp -r new/node_modules old/node_modules
+      - name: Drive
+        run: |
+          cp how/fair/fair.test.ts new/tests/unit/zz-fair.test.ts
+          cp how/fair/fair.test.ts old/tests/unit/zz-fair.test.ts
+          s=$(sed -n '${{ matrix.part }}p' how/fair/pairs.txt)
+          for d in "31 32 33 34" "35 36 37 38" "39 40 41 42"; do echo "new|$s|$d"; echo "old|$s|$d"; done | xargs -P 4 -I{} bash how/fair/pair.sh {}
