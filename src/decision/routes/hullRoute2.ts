@@ -528,7 +528,6 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(493.9,-292.4),
       starts:[{actor:'mouth-pedestrian',at:p(493.9,-292.4),delay:0}],
       endAt:p(590.7,-320),
-      laneClear:true,
       // The end of Reservoir Road, and Clough Road up to it.
       quiet:[{x:590,z:-290,radius:16},{x:562,z:-287,radius:16}],
       place:{
