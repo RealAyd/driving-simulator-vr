@@ -491,6 +491,16 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   const clear=location.kerbClear;
   if(clear?.length){
     const inWay=(p:Vec2)=>clear.some(c=>Math.hypot(c.x-p.x,c.z-p.z)<.5);
+    // (Those that stand somewhere else instead: along the same kerb, straight along it, facing as they did.)
+    const elsewhere=(p:Vec2)=>clear.find(c=>c.to&&Math.hypot(c.x-p.x,c.z-p.z)<.5)?.to;
+    const colliders=new Map(out.colliders.map(c=>[c.id,c]));
+    for(const car of out.cars){
+      const to=car.id.startsWith('kerb-car')?elsewhere(car):undefined;if(!to)continue;
+      const road=location.roads.reduce((a,b)=>sampleRoad(b,car.x,car.z).distance<sampleRoad(a,car.x,car.z).distance?b:a),d=sampleRoad(road,to.x,to.z).direction;
+      const h=headingFromDirection(d),turned=Math.cos(h-car.heading)<Math.cos(h+Math.PI-car.heading),block=colliders.get(car.id);
+      car.x=to.x;car.z=to.z;car.heading=turned?h+Math.PI:h;
+      if(block){block.position={x:to.x,z:to.z};block.headingDeg=car.heading*180/Math.PI}
+    }
     out.cars=out.cars.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c)));
     out.colliders=out.colliders.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c.position)));
   }
