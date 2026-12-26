@@ -106,10 +106,10 @@ async function centre(k,w){
   // (A result counts for the app it was made on: moved to a later commit, the centre's sets are checked again.)
   const ready=id=>fs.existsSync(result(id))&&read(result(id)).code===code,need=Math.max(0,MOST-has_.get(k));
   // (Begun on another machine: on from the sets it had made. The builder works out again what each of them has.)
-  if(!fs.existsSync(log)){
-    for(const f of waiting(k))fs.copyFileSync(path.join(ROOT,WAITS,f),path.join(dir,f));
-    for(const f of waiting(k,PAUSED)){fs.mkdirSync(spare,{recursive:true});fs.copyFileSync(path.join(ROOT,PAUSED,f),path.join(spare,f))}
-  }
+  if(!fs.existsSync(log))for(const f of waiting(k))fs.copyFileSync(path.join(ROOT,WAITS,f),path.join(dir,f));
+  // (Paused ones in the repository that this folder does not know, put there by hand say: known from now on, so none is cleared away.)
+  const failed=fs.existsSync(path.join(dir,'failed'))?fs.readdirSync(path.join(dir,'failed')):[];
+  for(const f of waiting(k,PAUSED))if(!fs.existsSync(path.join(dir,f))&&!fs.existsSync(path.join(spare,f))&&!failed.some(q=>q.startsWith(`${f}.`))){fs.mkdirSync(spare,{recursive:true});fs.copyFileSync(path.join(ROOT,PAUSED,f),path.join(spare,f))}
   busy.add(k);
   const BAN=path.join(dir,'ban.list');if(!fs.existsSync(BAN))fs.writeFileSync(BAN,'[]');
   // No more than the centre may have (MOST): those that pass, in the order of their numbers. The rest wait in `paused`, and come back first where one fails.
