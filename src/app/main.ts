@@ -3828,7 +3828,7 @@ export async function boot():Promise<void>{
       const stop=near((runtime?.trafficSignals?.stops??[]).map(q=>q.lane),at,12);
       return near(lightPoles,stop??at,14);
     },
-    holdLights:(at,aspect,others)=>runtime?.trafficSignals?.hold(at,aspect,others),
+    holdLights:(at,aspect,others,red)=>runtime?.trafficSignals?.hold(at,aspect,others,false,red),
     canStand:at=>!staticObstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
     setSignal:side=>{
       const now=vehicle.indicators.state;

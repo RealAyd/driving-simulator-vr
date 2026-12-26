@@ -57,6 +57,24 @@ describe('road users a question is about',()=>{
     expect(most).toBeLessThan(mark);
   });
 
+  // Colchester 2, Fingringhoe Road: a bus came up 20 m behind at 12.9 m/s, and the car braked for it, from 10.7 to 2.8 m/s.
+  describe('a bus coming up behind',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const stage=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[stage.id]!;
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],challenges:[{...first,stages:[stage],place:{[stage.id]:{...place,pause:{kind:'stop',at:at(-300)}}},instructAt:at(-20),endAt:at(-350),quiet:[],starts:[]}]};
+    /** The car's slowest between 80 and 160 m along, the bus 20 m behind its middle all that way, `x` to the side. */
+    const slowest=(path:P[],x:number,back=20)=>{
+      let z=0,was=0,least=Infinity;
+      drive(route,path,{},stage.id,40,()=>z<-80&&z>-160?[{id:'traffic-1',x,z:z+back,heading:0,speed:12.9,halfWidth:1.25,halfLength:5.5,why:''}]:[],now=>{was=z;z=now;if(z<-81&&z>-159)least=Math.min(least,(was-z)*60)});
+      return least;
+    };
+    it('is not braked for',()=>{expect(slowest(line(at(0),at(-400),40),0)).toBeGreaterThan(9)});
+    it('is waited for where the car is about to move out in front of it',()=>{
+      const out=[...line(at(0),at(-100),10),...line({x:3.2,z:-115},{x:3.2,z:-400},28)];
+      expect(slowest(out,3.2)).toBeLessThan(6);
+    });
+  });
+
   describe('everyday traffic standing on the way of one of the route\'s own, the learner behind that one, is asked to make way',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const stage=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[stage.id]!;
