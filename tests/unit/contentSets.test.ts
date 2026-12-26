@@ -10,7 +10,10 @@ import examinerClips from '../../public/voice/examiner/index.json';
  * and no two sets of a centre ask the same thing: the same place, the same way through it, the same kind of road user.
  */
 const node=(m:string)=>import(/* @vite-ignore */ m);
-const {readdirSync,readFileSync}=await node('node:fs');
+const {readdirSync,readFileSync}=await node('node:fs'),{gunzipSync}=await node('node:zlib');
+const {onOneMap}=await node('../../tools/centres/sets/centre.mjs') as {onOneMap:(key:string,own:DecisionRoute[])=>{sets:DecisionRoute[]}};
+/** A centre's sets, their places all on one map: older ones can each have a map of their own. */
+const setsOf=(key:string)=>onOneMap(key,ALL_ROUTES.filter(r=>centre(r.id)===key).sort((a,b)=>+/\d+$/.exec(a.id)![0]-+/\d+$/.exec(b.id)![0])).sets;
 const ids:string[]=(readdirSync('content/sets') as string[]).filter(f=>/-\d+\.json$/.test(f)).map(f=>f.slice(0,-5));
 const centre=(id:string)=>id.replace(/-\d+$/,'');
 /** Two scenarios are in one place within this (metres). */
@@ -52,9 +55,18 @@ describe('the sets written as data',()=>{
   });
   it('no scenario comes twice, in one set of a centre or in two',()=>{
     for(const key of new Set(ids.map(centre))){
-      const all=ALL_ROUTES.filter(r=>centre(r.id)===key).flatMap(asked);
+      const all=setsOf(key).flatMap(asked);
       const same=all.flatMap((a,i)=>all.slice(i+1).filter(b=>b.what===a.what&&Math.hypot(a.x-b.x,a.z-b.z)<SAME).map(b=>`${a.route} ${a.id} and ${b.route} ${b.id}`));
       expect(same,key).toEqual([]);
+    }
+  });
+  it('sets on maps of their own are compared where they are on the earth',()=>{
+    for(const key of ['isleworth-fleming-way','pembroke-dock','salisbury']){
+      const own=ALL_ROUTES.filter(r=>centre(r.id)===key),sets=setsOf(key);
+      expect(new Set(own.map(r=>r.scene)).size,key).toBeGreaterThan(1);
+      const {location}=JSON.parse(gunzipSync(readFileSync(`public/scenes/${sets[0]!.scene}.json.gz`)).toString()) as {location:{roads:Array<{centreline:Array<{x:number;z:number}>}>}};
+      const toRoad=(p:{x:number;z:number})=>Math.min(...location.roads.flatMap(r=>r.centreline.slice(1).map((b,i)=>{const a=r.centreline[i]!,l=(b.x-a.x)**2+(b.z-a.z)**2||1,t=Math.max(0,Math.min(1,((p.x-a.x)*(b.x-a.x)+(p.z-a.z)*(b.z-a.z))/l));return Math.hypot(a.x+t*(b.x-a.x)-p.x,a.z+t*(b.z-a.z)-p.z)})));
+      for(const r of sets.slice(1))for(const q of asked(r))expect(toRoad(q),`${r.id} ${q.id}`).toBeLessThan(12);
     }
   });
   it('no two sets of a centre have the same title, either way round',()=>{

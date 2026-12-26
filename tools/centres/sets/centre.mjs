@@ -10,15 +10,35 @@ import {num} from './number.mjs';
 export const KNOWN_NEAR=60;
 const SNAP=250;
 
+/** Where on the earth a map's (0, 0) is. (Older scenes keep it only in the place's description: as check_route.mjs.) */
+export function originOf(key,scene){
+  const pack=JSON.parse(gunzipSync(fs.readFileSync(`public/scenes/${scene}.json.gz`)).toString()),written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(pack.location.description??'');
+  const origin=pack.origin??(written?{lat:+written[1],lon:+written[2]}:null);
+  if(!origin)throw new Error(`${key}: the map ${scene} does not say where it is`);
+  return origin;
+}
+/** A set's places (start, way, questions, shifts) as they are on another map, whose (0, 0) is `by` from its own: a centre's older
+ * sets can each have a map of their own, and none is to be compared with another before this. */
+export function moved(r,by){
+  if(!by.x&&!by.z)return r;
+  const m=p=>({...p,x:p.x+by.x,z:p.z+by.z});
+  return {...r,start:m(r.start),through:r.through.map(m),...(r.shifts?{shifts:r.shifts.map(h=>({...h,from:m(h.from),to:m(h.to)}))}:{}),
+    challenges:r.challenges.map(c=>({...c,place:Object.fromEntries(Object.entries(c.place).map(([k,v])=>[k,{...v,pause:{...v.pause,at:m(v.pause.at)}}]))}))};
+}
+
+/** A centre's sets with their places as they are on the first one's map, and where that map is. */
+export function onOneMap(key,own){
+  const at=new Map(own.map(r=>[r.scene,0]));for(const k of at.keys())at.set(k,originOf(key,k));
+  const origin=at.get(own[0].scene),KX=111320*Math.cos(origin.lat*Math.PI/180);
+  return {origin,sets:own.map(r=>{const o=at.get(r.scene);return moved(r,{x:(o.lon-origin.lon)*KX,z:-(o.lat-origin.lat)*111320})})};
+}
+
 /** `quick`: its roads only, without what stands beside them (ten times quicker). */
 export async function loadCentre(E,key,quick=false){
   const {ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{RoadNetwork}=await E.L('/src/test/route.ts');
   const own=ALL_ROUTES.filter(r=>r.id.replace(/-\d+$/,'')===key).sort((a,b)=>num(a.id)-num(b.id)),first=own[0];
   if(!first)throw new Error(`${key}: no set yet, so no map`);
-  const pack=JSON.parse(gunzipSync(fs.readFileSync(`public/scenes/${first.scene}.json.gz`)).toString());
-  // (Older scenes keep their origin only in the place's description: as check_route.mjs.)
-  const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(pack.location.description??''),origin=pack.origin??(written?{lat:+written[1],lon:+written[2]}:null);
-  if(!origin)throw new Error(`${key}: its map does not say where it is`);
+  const {sets,origin}=onOneMap(key,own);
   const evFile=`content/sources/pass2/${key}-evidence.json`,ev=fs.existsSync(evFile)?JSON.parse(fs.readFileSync(evFile,'utf8')):null;
   const bare={...first,actors:[],challenges:[],shifts:[],parked:[]};
   const S=quick?{place:E.loadRoads(bare),kerb:[],keepClear:[]}:await E.loadScene(bare),place=S.place,net=new RoadNetwork(place);
@@ -32,7 +52,7 @@ export async function loadCentre(E,key,quick=false){
     return near&&near.d<SNAP?{...q,x:near.v.x,z:near.v.z}:q;
   });
   const name=first.title.split(':')[0].replace(/ route \d+$/,'');
-  return {key,name,scene:first.scene,sets:own,first,start:first.start,end:first.through.at(-1),ev,knownRoads,known,net,origin,...S};
+  return {key,name,scene:first.scene,sets,first,start:first.start,end:first.through.at(-1),ev,knownRoads,known,net,origin,...S};
 }
 export {num};
 export const lengthOf=r=>{let l=0;for(let i=1;i<r.centreline.length;i++)l+=dist(r.centreline[i-1],r.centreline[i]);return l};

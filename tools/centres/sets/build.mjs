@@ -52,8 +52,13 @@ function look(){
 look();
 const kinds={};for(const o of every.values())kinds[o.kind]=(kinds[o.kind]??0)+1;say(Object.entries(kinds).map(q=>q.join(' ')).join(', '));
 
-/** The roads a route drives, and which way: how alike two ways round are. */
-function roadsOf(r){const p=C.net.planThrough(C.net.locate(r.start.x,r.start.z,r.start.headingDeg*Math.PI/180),r.through,20,12000);return new Set((p?.legs??[]).map(l=>`${l.road.id}|${l.dir}`))}
+/** The roads a route drives, and which way: how alike two ways round are. (One that leaves this map, on an older set's own: the
+ * roads its points are on, as far as they are on this one.) */
+function roadsOf(r){
+  const from=C.net.locate(r.start.x,r.start.z,r.start.headingDeg*Math.PI/180),p=from&&C.net.planThrough(from,r.through,20,12000);
+  if(p)return new Set(p.legs.map(l=>`${l.road.id}|${l.dir}`));
+  return new Set([r.start,...r.through].flatMap((q,i,all)=>{const t=all[i+1],at=t&&C.net.locate(q.x,q.z,Math.atan2(t.x-q.x,q.z-t.z),true);return at?[`${at.road.id}|${at.dir}`]:[]}));
+}
 const seen=new Map(),see=list=>list.forEach(q=>seen.set(q,(seen.get(q)??0)+1));
 const standsOf=set=>set.challenges.forEach(c=>{const f=familyOf(c),q=Object.values(c.place).at(-1).pause;if(STRAIGHTS.has(f))stood.push({f,at:{x:q[1],z:q[2]}})});
 const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')):[]),failed=new Map(),loopsDone=C.sets.map(roadsOf),log={centre:key,sets:[],ways:0};
