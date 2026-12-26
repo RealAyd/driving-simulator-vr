@@ -143,6 +143,9 @@ const FIRST_WAIT=30;
 const FIRST_STANDS=3;
 /** Someone on foot waiting for one in front sets off once it will be through this long (s) before they are at their point. */
 const FIRST_SPARE=1;
+/** Still on their way as the car passes the question's point: it comes on no slower than this (m/s), and is this far short of its line (metres)
+ * as they get to theirs. */
+const FIRST_ROLLS=2.2,FIRST_SHORT=2;
 /** A road user held short of its point while the car stands short of its line slows no harder than this for it (m/s²). */
 const EASE=1.2;
 /** The car this near its line (metres), waiting for a busy junction: no road user is set going to meet it there yet. */
@@ -233,6 +236,7 @@ const ONCOMING_ROOM=.35;
 const CYCLE_STOPPING_ROOM=1;
 
 type Box={x:number;z:number;heading:number;halfWidth:number;halfLength:number};
+type Everyday=ReturnType<NonNullable<RunnerScene['traffic']>>[number];
 /** Roughly how far apart two boxes are (metres; 0 or less: they touch), from each one's corners and side middles. */
 function boxGap(a:Box,b:Box):number{
   const pts=(c:Box)=>{const fx=Math.sin(c.heading),fz=-Math.cos(c.heading),rx=-fz,rz=fx;
@@ -438,7 +442,12 @@ export class DecisionRunner{
         const to=this.s(place.pause.at)-s;
         if(to<FIRST_FROM)for(const f of this.inFront(c,place,s))v=lim(v,Math.max(FIRST_SLOWEST,to/f.clear),`behind ${f.id}`);
         // (Someone on foot who waited for it is still on their way: the car is there no sooner than they are.)
-        if(this.footHeld===place){const left=this.footLeft(place);if(left>0)v=lim(v,Math.max(FIRST_SLOWEST,to/left),'someone on foot')}
+        // (Or, where that would be slower than FIRST_SLOWEST, still rolling up to its line as they are. Kept at that speed it stood at the
+        // line by then, and was asked whether to stop for the red light once it had: Wolverhampton 1, Knaresborough 1.)
+        if(this.footHeld===place){
+          const left=this.footLeft(place),slow=stop===null?FIRST_SLOWEST:Math.max(FIRST_ROLLS,Math.min(FIRST_SLOWEST,(stop-FIRST_SHORT-s)/left));
+          if(left>0)v=lim(v,Math.max(slow,to/left),'someone on foot');
+        }
       }
     }
     // Road users ahead on the way: the route's own (by where they are), and background traffic (by its outline: one
@@ -557,10 +566,16 @@ export class DecisionRunner{
     // (Everyday traffic between the car and someone on foot not yet off the kerb: they let it go by first, setting off as the last of
     // it will be through by the time they are there. Setting off only then, they were still on their way as the car stood at its line,
     // and it was asked about them there: Wolverhampton 1, Letchworth 1.)
-    if(def.kind==='pedestrian'&&place.pause.kind==='moving'&&place===c.place[this.stage]&&x.travelled<KERB_WAIT){
+    if(def.kind==='pedestrian'&&place.pause.kind==='moving'&&place===c.place[this.stage]){
       const front=this.inFront(c,place,s);
-      if(front.length)this.footHeld=place;
-      if(front.some(f=>f.stands||f.clear+FIRST_SPARE>left/def.speed)){x.pace=0;return}
+      if(front.length&&x.travelled<KERB_WAIT){
+        this.footHeld=place;
+        if(front.some(f=>!f.forThem&&(f.stands||f.clear+FIRST_SPARE>left/def.speed))){x.pace=0;return}
+      }
+      // (One stands there for them, and the car is past the question's point: they walk on out of its way, so that it can go. A bus whose
+      // turn would sweep over them at the kerb and they each waited for the other, and the car stood at its line by the time the
+      // question came: Knaresborough 1, York Road.)
+      if(d<=0&&front.some(f=>f.forThem)){x.pace=null;return}
     }
     if(left<hold&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
@@ -838,9 +853,9 @@ export class DecisionRunner{
     return list.length?Math.max(...list):null;
   }
 
-  /** The everyday traffic on the car's way between it and what a question on the move is about, and how long each will take to be past
-   * that (seconds). */
-  private inFront(c:ChallengeDef,place:StagePlace,s:number):Array<{id:string;clear:number;stands:boolean}>{
+  /** The everyday traffic on the car's way between it and what a question on the move is about, how long each will take to be past
+   * that (seconds), and whether it stands there for the road user the question waits for. */
+  private inFront(c:ChallengeDef,place:StagePlace,s:number):Array<{id:string;clear:number;stands:boolean;forThem:boolean}>{
     const to=this.aboutOf(c,place),car=this.scene.car();
     if(to===null)return [];
     const end=to+FIRST_PAST-s,near=(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-car.x,q.z-car.z)<end+(q.halfLength??CAR_HALF));
@@ -853,8 +868,15 @@ export class DecisionRunner{
       // (Not one coming the other way: it is not going to be through, and hanging back for it is no help.)
       const on=way[k]!,a=way[Math.max(0,k-1)]!,b=way[Math.min(way.length-1,k+1)]!;
       if(a!==b&&Math.cos(q.heading-Math.atan2(b.x-a.x,-(b.z-a.z)))<-.5)return [];
-      return [{id:q.id,clear:(end-on.d)/Math.max(FIRST_GOES,q.speed)+.5,stands:q.speed<FIRST_GOES}];
+      return [{id:q.id,clear:(end-on.d)/Math.max(FIRST_GOES,q.speed)+.5,stands:q.speed<FIRST_GOES,forThem:this.standsFor(place,q)}];
     });
+  }
+  /** Whether one of the everyday traffic stands for the someone on foot a question waits for, and is not in their way. */
+  private standsFor(place:StagePlace,q:Everyday):boolean{
+    const who=place.when?.actor,x=who&&this.scene.actor(who),why=q.why??'';
+    if(!x||q.speed>=.5||!why.startsWith('kept off')&&why.match(/^(?:blocked by|facing|crossing|waiting for) (\S+)/)?.[1]!==who)return false;
+    const body={x:q.x,z:q.z,heading:q.heading,halfWidth:q.halfWidth??HALF_WIDTH,halfLength:q.halfLength??CAR_HALF};
+    return ![0,1,2,3,4,5].some(d=>{const p=pointAt(x.path,x.travelled+d);return boxGap({x:p.x,z:p.z,heading:0,halfWidth:.3,halfLength:.3},body)<.2});
   }
   private readonly abouts=new Map<StagePlace,number|null>();
   private firstWait=0;

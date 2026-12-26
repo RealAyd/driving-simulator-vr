@@ -155,8 +155,9 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       starts:[{actor:'york-pedestrian',at:p(206.6,179),delay:0}],
       lights:p(122.6,111),lightsAll:true,
       endAt:p(81.8,107.1),
-      // Where the pedestrian crosses, in front of the stop line, and Wetherby Road behind the car.
-      quiet:[{x:121,z:108,radius:4},{x:150,z:132,radius:14}],
+      // Where the pedestrian crosses, in front of the stop line, Wetherby Road behind the car, and the middle of the junction, where
+      // Chain Lane and Wetherby Road come in.
+      quiet:[{x:121,z:108,radius:4},{x:150,z:132,radius:14},{x:118,z:105,radius:5},{x:128.5,z:104.5,radius:5}],
       place:{
         approach:{pause:{kind:'moving',at:p(166.9,148.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the York Road lights on Wetherby Road at 30 mph.'},
         line:{pause:{kind:'stop',at:p(126.1,116.2)},lights:'red',when:{actor:'york-pedestrian',at:p(121.6,107.3)},frame:{yaw:-30,pitch:30},state:'Stopped at the lights.'},
