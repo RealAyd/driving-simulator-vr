@@ -1,4 +1,4 @@
-Part 6 of 8, ff872499: 49 routes, 146 sheets, looked at so far.
+Part 6 of 8, ff872499: 49 routes, 166 (146 of the routes, 20 of the doubtful) sheets, all looked at; bedford-2 and hartlepool-1 have no sheets, the app crashes in them.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
