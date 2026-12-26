@@ -3057,11 +3057,16 @@ export async function boot():Promise<void>{
   const xrSupport=await detectXr();
   const xrButton=byId<HTMLButtonElement>('xr-button');
   xrButton.hidden=!xrSupport.available;
-  xrButton.addEventListener('click',async()=>{
+  xrButton.addEventListener('click',()=>{
+    if(startingPaid)return;
+    startingPaid=true;
     showExercise('zebra');
-    start('crossing-restricted-view');
-    try{await xr.enter()}
-    catch(error){hud.setStatus(`VR could not start: ${(error as Error).message}`)}
+    // (A drive like any other: the same check as Start, and counted once it is completed.)
+    void startPaid('crossing-restricted-view').then(async()=>{
+      if(session.state!=='running')return;
+      try{await xr.enter()}
+      catch(error){hud.setStatus(`VR could not start: ${(error as Error).message}`)}
+    }).finally(()=>{startingPaid=false});
   });
   xr.onExit=()=>{if(session.state==='running')pause()};
 
