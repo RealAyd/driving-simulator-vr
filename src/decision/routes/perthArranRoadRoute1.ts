@@ -746,7 +746,8 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
       instructAt:p(312.8,-229.5),
       starts:[{actor:'cyclist',at:p(389.8,-173.7),delay:0}],
       endAt:p(284.5,-250.1),
-      quiet:[{x:313,z:-229,radius:34}],
+      // (The second: the side road behind. Cars out of it stood in front of the cyclist, who came 40 s late.)
+      quiet:[{x:313,z:-229,radius:34},{x:370,z:-181,radius:14}],
       place:{
         check:{pause:{kind:'stop',at:p(312.8,-229.5)},when:{actor:'cyclist',at:p(330.6,-217.9)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(312.8,-229.5)},when:{actor:'cyclist',at:p(282.1,-251.9)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
