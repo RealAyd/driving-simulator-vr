@@ -366,7 +366,7 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
       add({id,kind:free?'works-clear':bike?'works-motorbike':'works',key:`works|${Math.round(P.x/70)},${Math.round(P.z/70)}|${Math.round(W.head(s)/90)}`,said,stops:free?[ask]:[ask,stop],end,works:[[r1(written.x),r1(written.z),r1(written.headingDeg),written.length]],
         challenge:{id,title:'Going round roadworks',where:`${cap(the(A))}, roadworks on your side`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),starts:free?[]:[[actor,...pt(W.at(bike?first-52:sets)),0]],endAt:pt(W.at(end)),
           quiet:[-10,10,30,50].map(d=>{const q=at(d,0);return [Math.round(q.x),Math.round(q.z),18]}),
-          place:free?{clear:{pause:['moving',...pt(W.at(ask))],...clear}}:{coming:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(bike?at(-8,.6):at(6,-1.6))],frame:[0,20],state:`On ${the(A)}, roadworks ahead.`},clear:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(bike?at(48,.4):at(-34,-1.6))],...clear}},
+          place:free?{clear:{pause:['moving',...pt(W.at(ask))],...clear}}:{coming:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(bike?at(-8,.6):at(0,-1.6))],frame:[0,20],state:`On ${the(A)}, roadworks ahead.`},clear:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(bike?at(48,.4):at(-34,-1.6))],...clear}},
           stages:goingRoundWorks(free?null:bike?{ahead:who}:{coming:who})},
         actors:free?[]:[{id:actor,name:who,colour,...(bike?{kind:'motorbike',speed:6,waits:true}:{speed:8}),path:path.map(pt)}]});
     }
@@ -397,7 +397,7 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
       add({id,kind:'bus',key:`bus|${Math.round(f.x/12)},${Math.round(f.z/12)}`,said,stops:[ask,stop],end,
         challenge:{id,passes:vehicle,title:'Passing a stopped bus',where:`${cap(the(A))}, a bus at its stop`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),
           starts:[[actor,...pt(W.at(sets)),0],[vehicle,...pt(W.at(leaves)),0]],endAt:pt(W.at(end)),quietUntil:pt(W.at(leaves)),quiet:[ring(M-66,14),ring(M-34,16),ring(M,22),ring(M+30,22),ring(M+61,22),ring(M+91,22)],
-          place:{coming:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(spot(M+28))],frame:[8,40,3],state:`On ${the(A)}, a bus at its stop ahead.`},clear:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(spot(M-62))],frame:[8,40,3],state:`Behind the bus on ${the(A)}.`}},...marking('bus',{who})},
+          place:{coming:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(spot(M+2))],frame:[8,40,3],state:`On ${the(A)}, a bus at its stop ahead.`},clear:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(spot(M-62))],frame:[8,40,3],state:`Behind the bus on ${the(A)}.`}},...marking('bus',{who})},
         actors:[{id:actor,name:who,colour,speed:9,path:path.map(pt)},{id:vehicle,name:'bus',colour:'#c8102e',speed:7,kind:'bus',waits:true,path:own.map(pt)}]});
     }
   }
