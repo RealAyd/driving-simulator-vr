@@ -401,8 +401,6 @@ const WAY_SHOWN=45;
 const ON_IT=7.5,COMES_BY=3;
 /** Held up this long (seconds) by one standing in its way at a junction: one of the two backs. */
 const MAKE_ROOM=4;
-/** One backing leaves the turn it was about to make only where that moves it no further than this (metres). */
-const SET_STRAIGHT=.1;
 /** Its turn at the end of the road is this near (metres). */
 const TURN_NEAR=15;
 /** One turning right that has set off waits after all for whoever comes on at this speed or more (m/s). */
@@ -417,6 +415,8 @@ const IN_MOUTH=20,MOUTH_WAIT=20;
 const TURN_ROOM=14;
 /** It backs at least this far (metres): less, and the next one of a ring is in the same place again. */
 const ROOM_MADE=3;
+/** No further than this from where it stood a step before (metres), it has not been set anywhere else. */
+const AS_IT_STANDS=.1;
 /** One of two turning across each other backs this far for the other (metres), waits for it so long (seconds) or until it is this far
  * off (metres). */
 const ACROSS_BACK=6,ACROSS_WAITS=12,ACROSS_GONE=16;
@@ -3589,12 +3589,13 @@ export class Traffic implements SimModule{
       // (Straight back without tucking in, where that alone is clear.)
       const brush=(b.stuck??0)>REFUSED?BRUSH:0;
       if(this.intoAnother(d,wasPose,brush)&&d.lat!==lat0){d.lat=lat0;this.place(d)}
-      // (And straight back, not along the turn it was about to make, one beside it there: its way on is chosen again. Only where that is
-      // where it stands already: from part-way round, it was set 1.9 m to the side, into the learner's car. Durham 1.)
+      // (And one standing straight on its road, not on the curve of the turn it is to make: straight back, its way on chosen again. Only
+      // where that is where it stands: set straight from the curve, it was 1.9 m to the side at once, in the learner's car. Durham 1.)
       if(d.leg.road&&d.s>BACK_ROOM&&d.upcoming&&this.intoAnother(d,wasPose,brush)){
-        const {upcoming,via,bend}=d;
+        const {upcoming,via,bend}=d,was=wasPose.position;
         d.upcoming=undefined;d.via=undefined;d.bend=undefined;this.place(d);
-        if(Math.hypot(car.pose.position.x-wasPose.position.x,car.pose.position.z-wasPose.position.z)>SET_STRAIGHT||this.intoAnother(d,wasPose,brush)){Object.assign(d,{upcoming,via,bend});this.place(d)}
+        const p=car.pose.position,there=Math.hypot(p.x-was.x,p.z-was.z)<AS_IT_STANDS&&Math.cos(car.pose.heading-wasPose.heading)>.99;
+        if(!there||this.intoAnother(d,wasPose,brush)||this.intoTouch(car,wasPose,car.pose,learner,false)){Object.assign(d,{upcoming,via,bend});this.place(d)}
       }
       b.touching=!!this.intoAnother(d,wasPose,brush)||this.intoTouch(car,wasPose,car.pose,learner,false);
       if(b.touching){d.s=s0;d.lat=lat0;car.pose=wasPose;b.moved=moved0}
