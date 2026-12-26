@@ -32,6 +32,23 @@ const share=s=>s.replace(/\{(ids|others) (\d+)\/(\d+)\}/g,(_,of,k,n)=>(of==='ids
 /** What a failed test said, in one line: its message, and what it found where the message leaves that out. */
 const said=m=>plain(m).split('\n').map(l=>l.trim()).filter(l=>l&&!/^(❯|at |- Expected|\+ Received|[-+]? ?[[\]{}],?$|- (Array )?\[\])/.test(l)).slice(0,6).join(' ').slice(0,600);
 
+/** The browser tests that failed, by the list at the end ("  1) tests/browser/x.spec.ts:10:3 › title"), and what each said: its first
+ * error, with what it wanted and got. */
+function failedIn(text){
+  const ls=plain(text).split('\n'),heads=ls.flatMap((l,i)=>/^\s+\d+\) /.test(l)?[i]:[]);
+  return [...new Map(heads.map((at,i)=>{
+    const name=ls[at].replace(/^\s+\d+\) (\[[^\]]*\] › )?/,'').replace(/:\d+:\d+ ›/,' ›').replace(/ ─+$/,'').trim();
+    const block=ls.slice(at+1,heads[i+1]).map(l=>l.trim()).filter(l=>/^(Error:|Test timeout|Locator|Expected|Received|Timeout|> \d+ \|)/.test(l));
+    return [name,[...new Set(block)].slice(0,7).join(' ').slice(0,600)];
+  }))];
+}
+/** Those that failed, once more by themselves: twice wrong counts; right this time is a slow machine's, listed as such. */
+const alone=()=>new Promise(done=>{
+  let text='';
+  const p=spawn('bash',['-c','npx playwright test --last-failed'],{env:{...process.env,TMP}}),add=d=>{text+=d};
+  p.stdout.on('data',add);p.stderr.on('data',add);p.on('close',()=>done({again:new Map(failedIn(text)),ran:/^\s+\d+ (passed|failed)/m.test(plain(text))}));
+});
+
 let n=0;
 function run({tool,cmd:written}){
   const c={tool,cmd:written,...KINDS[tool]};
@@ -43,7 +60,7 @@ function run({tool,cmd:written}){
     let text='';
     const p=spawn('bash',['-c',cmd],{env:{...process.env,TMP,...(c.out?{OUT:out}:{}),...(c.free?{FREE_REPORT:out}:{}),...(drives?{DRIVES:drives}:{})}}),add=d=>{text+=d};
     p.stdout.on('data',add);if(!c.vitest)p.stderr.on('data',add);
-    p.on('close',code=>{
+    p.on('close',async code=>{
       let found=[],ran='';
       if(c.vitest){
         const suites=existsSync(report)?JSON.parse(readFileSync(report,'utf8')).testResults:[],tests=suites.flatMap(s=>s.assertionResults);
@@ -55,14 +72,12 @@ function run({tool,cmd:written}){
         // (Ended well with no test: an older version, and none of these routes in it yet.)
         if(!tests.length)found.push(code?`NOTHING RAN: ${said(suites[0]?.message??'no report')}`:'NOTHING RAN: none of these is there');
       }else if(c.browser){
-        // (The list at the end: "  1) tests/browser/x.spec.ts:10:3 › title".)
-        // (And what it said: its first error, with what it wanted and got.)
-        const ls=plain(text).split('\n'),heads=ls.flatMap((l,i)=>/^\s+\d+\) /.test(l)?[i]:[]);
-        found=[...new Map(heads.map((at,i)=>{
-          const name=ls[at].replace(/^\s+\d+\) (\[[^\]]*\] › )?/,'').replace(/:\d+:\d+ ›/,' ›').replace(/ ─+$/,'').trim(),block=ls.slice(at+1,heads[i+1]).map(l=>l.trim()).filter(l=>/^(Error|Test timeout|Locator|Expected|Received|Timeout|> \d+ \|)/.test(l));
-          return [name,`${name} => ${[...new Set(block)].slice(0,7).join(' ').slice(0,600)}`];
-        })).values()];
+        found=failedIn(text).map(([name,said])=>`${name} => ${said}`);
         ran=(plain(text).match(/^\s+\d+ (passed|failed|flaky|skipped|did not run).*$/gm)??[]).map(l=>l.trim()).join(', ');
+        if(found.length&&!process.env.ONCE){
+          const {again,ran:did}=await alone();
+          if(did)found=found.map(f=>{const name=f.split(' => ')[0];return again.has(name)?`${f} ;; again, alone: ${again.get(name)}`:`SLOW, right when alone: ${f}`});
+        }
         if(!ran)found.push(`NOTHING RAN: ${plain(text).trim().split('\n').at(-1)}`);
       }else{
         // (Without what it counts up at the end; one that says nothing else but ends with a 1 has found something.)

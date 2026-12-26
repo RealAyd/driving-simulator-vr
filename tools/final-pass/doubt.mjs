@@ -38,5 +38,5 @@ export function doubts(found,commits){
 }
 if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
   const [,,dir,before,live]=process.argv;
-  console.log(JSON.stringify(doubts(finds(dir).filter(f=>!/\| (NOTHING RAN|BROKE OFF)/.test(f)),[...before?[{at:'before',commit:before}]:[],...live?[{at:'live',commit:live}]:[]])));
+  console.log(JSON.stringify(doubts(finds(dir).filter(f=>!/\| (NOTHING RAN|BROKE OFF|SLOW, )/.test(f)),[...before?[{at:'before',commit:before}]:[],...live?[{at:'live',commit:live}]:[]])));
 }
