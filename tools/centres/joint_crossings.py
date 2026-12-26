@@ -19,9 +19,10 @@ POINTS = {
     'ashfield-route-1': [8066478433], 'barrow-in-furness-route-1': [10157360538, 13932512531], 'bradford-thornbury-route-1': [12568504070],
     'cardiff-llanishen-route-1': [10029906894], 'gloucester-route-1': [4837280985], 'melton-mowbray-route-1': [3923436474],
     'birmingham-garretts-green-route-1': [2397543671], 'birmingham-south-yardley-route-1': [1557236589], 'chadderton-route-1': [8621384579],
-    'gillingham-route-1': [1024590601], 'nottingham-colwick-route-1': [3946882591], 'norwich-peachman-way-route-1': [685119359],
+    'gillingham-route-1': [1024590601], 'nottingham-colwick-route-1': [3946882591],
+    # (Not yet: Norwich Peachman Way 1, Broadland Way, 685119359. With its lights the learner met a car on the mini-roundabout at 225, 660.)
 }
-ALONE = {2397543671, 1557236589, 8621384579, 1024590601, 3946882591, 14073175127, 685119359}
+ALONE = {2397543671, 1557236589, 8621384579, 1024590601, 3946882591, 14073175127}
 # OUT: a one-way road that begins this near before its crossing (metres) begins at the junction: the crossing is on the way out.
 WITHIN, END, OUT = 32, 1.6, 10
 
