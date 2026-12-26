@@ -34,7 +34,7 @@ jobs:
           mkdir out
           for p in 1 2 3 4; do
             part=$(( (MACHINE-1)*4+p ))
-            COMING=all PART=$part/24 OUT=out/$part.jsonl npx vitest run tests/unit/comingAtGo.test.ts --testTimeout=36000000 > out/$part.log 2>&1 &
+            COMING=all SEEDS=4 PART=$part/24 OUT=out/$part.jsonl npx vitest run tests/unit/comingAtGo.test.ts --testTimeout=36000000 > out/$part.log 2>&1 &
           done
           wait
           grep -h "Tests " out/*.log
