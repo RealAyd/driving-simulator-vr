@@ -1,6 +1,7 @@
 // What is wrong with a set, found the way the checks find it but in one process: first against the map (seconds), then
 // by driving it. Each fault names its scenario where it can, so the builder can take that one out and put in another.
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {roadAt,cumOf,at,dist,project} from '../draft/lib.mjs';
 import {wordChecks,mouthsOf,appOf} from '../word_checks.mjs';
 import {pullUpProblems} from '../pullUpPlace.mjs';
@@ -123,8 +124,9 @@ async function unseen(K,route,run){
   return out;
 }
 
-/** What a set asks, whatever its number: its drives stand for it as long as this is the same. */
-export const mark=set=>createHash('sha256').update(JSON.stringify({...set,id:''})).digest('hex').slice(0,16);
+/** What a set asks, whatever its number, and the app's code it was driven on: its drives stand for it as long as this is the same. */
+let code=null;
+export const mark=set=>createHash('sha256').update(JSON.stringify({...set,id:''})).update(code??=execFileSync('git',['rev-parse','HEAD:src'],{encoding:'utf8'}).trim()).digest('hex').slice(0,16);
 /** The three drives with everyday traffic (tests/unit/decisionDrive.centre.test.ts has the same three, and the same rules): the short one first. */
 export const TRAFFIC=['skip','14','4'];
 
