@@ -1,17 +1,14 @@
 /* A set driven in several traffic patterns, each drive told in full on one line ("FAIR {...}"), nothing asserted, so that two versions
  * can be compared: SET=<route id> DRIVES="7 40 skip7" (skip: Skip ahead pressed whenever it is offered) [CARS=30] npx vitest run … */
 import {it} from 'vitest';
-import {decisionPath} from '../../src/decision/plan';
-import {withPassedTraffic} from '../../src/decision/passing';
 import {DECISION_ROUTES} from '../../src/decision/routes';
-import {drive,loadScene} from './decisionDrive';
+import {asDriven,drive} from './decisionDrive';
 const env=(k:string)=>(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env[k];
 const id=env('SET')??'';
 for(const d of (env('DRIVES')??'').split(' ').filter(Boolean))it.skipIf(!id)(`${id} ${d}`,async()=>{
   const skip=d.startsWith('skip'),seed=Number(d.replace('skip','')),r0=DECISION_ROUTES.find(r=>r.id===id)!,out:Record<string,unknown>={set:id,drive:d};
   try{
-    const {place,keepClear}=await loadScene(r0);
-    const r=await drive({},null,Number(env('CARS')??30),seed,withPassedTraffic(r0,()=>1,decisionPath(place,r0,keepClear)),skip);
+    const r=await drive({},null,Number(env('CARS')??30),seed,await asDriven(r0),skip);
     const key=(p:(typeof r.pauses)[number])=>`${p.at.challenge.id}/${p.at.stage.id}`;
     Object.assign(out,{
       passed:!!r.result?.passed,faults:r.result?.faults.length??-1,asked:r.pauses.length,last:Math.round(r.pauses.at(-1)?.t??0),
