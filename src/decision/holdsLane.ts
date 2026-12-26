@@ -80,7 +80,7 @@ export function holdsLane(place:Location,route:DecisionRoute,way:Vec2[],vehicles
       return made;
     };
     // What is ahead alone; what is behind only if it does not yet stand clear.
-    for(const some of [next,[...next,...last],last]){
+    for(const some of !last.length?[next]:!next.length?[last]:[next,[...next,...last],last]){
       const held=some.length?holdsAt(some):null;if(!held)continue;
       now=held;if(overMiddle(place,new Way(held).at(s0),f,-9)<=-CLEAR)break;
     }
