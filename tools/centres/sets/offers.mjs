@@ -330,10 +330,11 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
           place:{approach:{pause:['moving',...pt(W.at(ask))],when:[id,...pt(spot(step))],frame:[0,28,2],state:`On ${the(A)}.`},held:{pause:['stop',...pt(W.at(stop))],when:[id,...pt(spot(gone))],frame:[0,26],state:'Stopped short of where the pedestrian crossed.'}},...marking(step-OFF_ROAD>=STEPPED_OFF?'walker-out':'walker')},
         actors:[{id,name:'pedestrian',colour:PEOPLE[Math.round(s)%4],speed:1.3,kind:'pedestrian',path:walk.map(pt)}]});
     }
+    // (Asked with that car by the van, about 33 m off: from 51 m before it was a speck.)
     // A van parked on the car's side, and a car coming: it has priority, there is no room for both. (No side road as far as its clear
     // stretch goes: one coming out of it, the second question waited for that one until the car it is about was long past.)
     if(half(road)>=2.7&&half(road)<4.2&&s>170&&s%27<9&&!feature(24)&&!mouth(-34,102)&&!bus.some(b=>dist(b,P)<30)&&clear(-62,40,11,true)&&straightOn(s-95,s+45)&&[-60,-45,40].every(k=>Math.abs(W.turned(s+k,8))<9)&&W.road(s-85)?.name===A){
-      const off=half(road)-left-1.12,van={x:P.x+P.dz*off,z:P.z-P.dx*off},ask=s-51,stop=s-25,end=s+38,by=Math.max(4,ask-34),said=follow(ask,by),[who,colour]=nextCar(),id=`${slug(A)}-meeting`,actor=`${id}-car`,path=[];
+      const off=half(road)-left-1.12,van={x:P.x+P.dz*off,z:P.z-P.dx*off},ask=s-31,stop=s-25,end=s+38,by=Math.max(4,s-85),said=follow(ask,by),[who,colour]=nextCar(),id=`${slug(A)}-meeting`,actor=`${id}-car`,path=[];
       // (Down its own lane, the other side of the middle.)
       const lane=[];for(let q=Math.min(W.length-3,s+105);q>Math.max(3,s-120);q-=3){const l=W.left(q);if(l===null)break;const h=half(W.road(q));lane.push({v:W.at(q),o:l+Math.max(h/2,Math.min(h-1.05,2.7-l))})}
       // (Where one stretch of the road meets the next, a point can lie a metre or two aside: held to its neighbours, or the car jinks there.)
@@ -341,7 +342,7 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
       const pc=cumOf(path),spot=q=>{const v=W.at(q),o=project(path,pc,v),p=at(path,pc,o.s);return {x:p.x,z:p.z}};
       if(path.length>60&&turns.every(m=>m.s<s-100||m.s>s+110)&&!W.kerb.some(k=>path.some(q=>dist(q,k)<k.halfWidth+1.3)))add({id,kind:'meeting',key:`meeting|${cell}`,said,stops:[ask,stop],end,parked:[[r1(van.x),r1(van.z),r1(W.head(s)),'van','#1e4a7a']],vanAt:s,
         challenge:{id,turn:'right',title:'Meeting traffic',where:`${cap(the(A))}, a van parked on your side`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),starts:[[actor,...pt(W.at(by)),0]],endAt:pt(W.at(end)),quiet:[[Math.round(P.x),Math.round(P.z),40],[Math.round(W.at(s+62).x),Math.round(W.at(s+62).z),36]],
-          place:{approach:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(spot(s+12))],frame:[0,30],state:`On ${the(A)}, a van parked on your side ahead.`},held:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(spot(stop-9))],frame:[0,26],state:'Stopped behind the parked van.'}},...marking('meeting',{who})},
+          place:{approach:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(spot(s+2))],frame:[0,30],state:`On ${the(A)}, a van parked on your side ahead.`},held:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(spot(stop-9))],frame:[0,26],state:'Stopped behind the parked van.'}},...marking('meeting',{who})},
         actors:[{id:actor,name:who,colour,speed:8,path:path.map(pt)}]});
     }
   }
