@@ -47,7 +47,8 @@ export const SHEFFIELD_HANDSWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
   briefing:'Sheffield (Handsworth), Beaver Hill Road and Retford Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:270,z:-334,headingDeg:235},
   through:pts([[190,-262],[8,-443],[-186,-520],[-209,-428],[-258,-14],[-60,327],[109,568],[123,798],[214,746],[505,438],[737,332],[899,195],[1023,-52],[891,-86],[506,-100],[250,-177],[200,-268],[212,-295]]),
-  shifts:[{from:p(-257.4,42.4),to:p(-257.7,67.4),left:0.5}],
+  // (In its lane up to where the road parts into two halves ahead: it went over to the middle line before it.)
+  shifts:[{from:p(1022,-40),to:p(1022.3,-49),left:.8},{from:p(-257.4,42.4),to:p(-257.7,67.4),left:0.5}],
   actors:[
     {id:'exit-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(EXIT_CAR)},
     {id:'beaver-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',path:pts(BEAVER_PEDESTRIAN)},

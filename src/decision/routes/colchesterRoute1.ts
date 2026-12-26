@@ -53,7 +53,7 @@ export const COLCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'colchester-1',
   title:'Colchester: Old Heath Road and the Hythe',
   scene:'colchester-route-1',
-  briefing:'Colchester, Old Heath Road and the Hythe: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Colchester, Old Heath Road and the Hythe: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:356.55,z:669.93,headingDeg:39.6},
   // The test centre's way out, Grange Way, Whitehall Road, the mini-roundabout, Old Heath Road to the lights, Wimpole
   // Road, Harsnett Road, Port Lane, Hythe Hill, Maudlyn Road, Hythe Quay, the Haven Road roundabout, Haven Road, the

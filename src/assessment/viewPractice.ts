@@ -1,4 +1,4 @@
-import {IMPROVE,worldToLocal,type Pose,type SimEvent,type SimModule} from '../contracts';
+import {IMPROVE,INFO,worldToLocal,type Pose,type SimEvent,type SimModule} from '../contracts';
 
 /**
  * Beside the learner, outside door-mirror coverage (vehicle-local metres,
@@ -45,7 +45,7 @@ export class ViewPracticeSummary implements SimModule{
       used.size
         ?'Views used: '+[...used].map(([v,s])=>`${v} (${[...s].join(', ')})`).join('; ')+'.'
         :IMPROVE+'No mirror or shoulder views were used.',
-      'Looking at a mirror shows where you pointed the view, not what you noticed.'
+      INFO+'Looking at a mirror shows where you pointed the view, not what you noticed.'
     ];
   }
 

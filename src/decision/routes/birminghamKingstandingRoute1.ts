@@ -55,7 +55,8 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
   // the inside of the exit). Then pulled in to the kerb on Chingford Road (no cars parked either side there: room for
   // the cyclist to pass).
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
-  shifts:[{from:p(292.7,260.8),to:p(274.6,243.5),left:.5},
+  // (In its lane up to where the road parts into two halves ahead: it went over to the middle line before it.)
+  shifts:[{from:p(-164,-32.9),to:p(-159.3,-31.2),left:1},{from:p(292.7,260.8),to:p(274.6,243.5),left:.5},
     // The sharp right out of Warren Farm Road at the lights, a one-lane way: kept 0.6 m left round it (the car's body
     // crossed the pavement's edge on the inside of the turn).
     {from:p(-63.7,18),to:p(-67.8,27.6),left:.6},

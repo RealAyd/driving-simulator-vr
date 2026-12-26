@@ -54,7 +54,7 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'hull-2',
   title:'Hull: Bank Side and Beverley Road',
   scene:'hull-route-2',
-  briefing:'Hull, Bank Side and Beverley Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Hull, Bank Side and Beverley Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the test centre's car park, on its aisle, facing the access road.
   start:{x:575.2,z:-438.7,headingDeg:210},
   // The access road, Reservoir Road south, Clough Road east, the Clough Road roundabout's third exit, Bank Side south
