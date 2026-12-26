@@ -1,0 +1,132 @@
+{
+ "centre": "sunderland",
+ "scene": "sunderland-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "sunderland-4",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 266,
+    "out": 0,
+    "as_is": 0,
+    "one_known": 58,
+    "none_known": 60,
+    "any_distance": 8,
+    "repeats": 158,
+    "faulty": 7
+   },
+   "tries": 6
+  },
+  {
+   "set": "sunderland-5",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 266,
+    "out": 0,
+    "as_is": 0,
+    "one_known": 58,
+    "none_known": 60,
+    "any_distance": 7,
+    "repeats": 158,
+    "faulty": 11
+   },
+   "tries": 2
+  },
+  {
+   "set": "sunderland-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 266,
+    "out": 0,
+    "as_is": 0,
+    "one_known": 58,
+    "none_known": 60,
+    "any_distance": 7,
+    "repeats": 158,
+    "faulty": 11
+   },
+   "tries": 1
+  },
+  {
+   "set": "sunderland-7",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 266,
+    "out": 0,
+    "as_is": 0,
+    "one_known": 58,
+    "none_known": 60,
+    "any_distance": 7,
+    "repeats": 158,
+    "faulty": 11
+   },
+   "tries": 1
+  },
+  {
+   "set": "sunderland-8",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 266,
+    "out": 0,
+    "as_is": 0,
+    "one_known": 58,
+    "none_known": 60,
+    "any_distance": 7,
+    "repeats": 158,
+    "faulty": 11
+   },
+   "tries": 1
+  },
+  {
+   "set": "sunderland-9",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 266,
+    "out": 0,
+    "as_is": 0,
+    "one_known": 58,
+    "none_known": 60,
+    "any_distance": 7,
+    "repeats": 158,
+    "faulty": 11
+   },
+   "tries": 1
+  },
+  {
+   "set": "sunderland-10",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 266,
+    "out": 0,
+    "as_is": 0,
+    "one_known": 58,
+    "none_known": 60,
+    "any_distance": 7,
+    "repeats": 158,
+    "faulty": 11
+   },
+   "tries": 1
+  }
+ ],
+ "again": [
+  {
+   "set": "sunderland-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "word_reads",
+     "what": [
+      "sunderland-3/north-hylton-crossing/approach [on] \"North Hylton Road\": the car is on washington road | On North Hylton Road, the crossing just ahead. | Interior mirror, then slow down: the crossing lights were red. Wait: the pedestrian was on the crossing in front of you."
+     ]
+    }
+   ],
+   "again": true
+  }
+ ],
+ "minutes": 56,
+ "on": "56402d056"
+}
