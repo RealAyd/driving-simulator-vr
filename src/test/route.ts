@@ -127,9 +127,16 @@ export class RoadNetwork{
     return {road:best.road,dir,along:best.s.along,fit};
   }
 
+  /** Every decision on a road driven one way, worked out once: planning a route asks for the same roads many times. */
+  private readonly whole=new Map<Road,Partial<Record<1|-1,Decision[]>>>();
   /** The decisions ahead on a road driven one way from `along`: side roads, then the road's end. */
-  private decisions(pos:RoadPos):Decision[]{
-    const {road,dir,along}=pos,L=len(road);
+  private decisions({road,dir,along}:RoadPos):Decision[]{
+    const both=this.whole.get(road)??{},all=both[dir]??=this.allDecisions(road,dir);
+    this.whole.set(road,both);
+    return all.filter(d=>d.kind==='end'||(dir>0?d.along>along+4:d.along<along-4));
+  }
+  private allDecisions(road:Road,dir:1|-1):Decision[]{
+    const L=len(road);
     const out:Decision[]=[];
     const optionFrom=(o:{road:Road;dir:1|-1},at:number,from?:number):Option=>{
       const start=from??(o.dir>0?0:len(o.road));
@@ -137,7 +144,7 @@ export class RoadNetwork{
       const inDir=dirAt(road,at,dir),p0=pointAtAlong(o.road,start),p1=pointAtAlong(o.road,along(20));
       return {road:o.road,dir:o.dir,from:start,angle:turnAngle(inDir,dirAt(o.road,along(6),o.dir)),overall:turnAngle(inDir,{x:p1.x-p0.x,z:p1.z-p0.z})};
     };
-    for(const e of (this.sideRoads.get(road)??[]).filter(e=>dir>0?e.along>along+4:e.along<along-4).sort((p,q)=>dir*(p.along-q.along))){
+    for(const e of [...(this.sideRoads.get(road)??[])].sort((p,q)=>dir*(p.along-q.along))){
       const p=pointAtAlong(road,e.along);
       const o=optionFrom(e,e.along);
       // Not a side road that doubles back (joining at a sharp angle): almost a U-turn, not a test manoeuvre.
