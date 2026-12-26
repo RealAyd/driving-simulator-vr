@@ -1,4 +1,4 @@
-Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 125 sheets, 42 routes looked at so far.
+Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 140 sheets, 47 routes looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -81,8 +81,17 @@ Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 125 sheets, 42
 | words do not fit | 2 | erith-london-1 3 | anderson-roundabout / approach | "The white car was close": an everyday orange car comes round first, right before the learner's car, and the white one is behind it; a name plate lies across the orange one |
 | subject covered | 1 | erith-london-1 3 | anderson-roundabout / approach | Upright only: the learner's car partly covered by the name plate and posts |
 | subject too small | 1 | erith-london-1 8 | picardy-crossing / approach | "The crossing just ahead": the pedestrian is 46 m off to the right, tiny, before a pale wall; the lights are plain |
-| indicator dark | 2 | bury-st-edmunds-1 4 | station-hill-right / clear | Signal right is on, no amber on its side; upright it is lit |
+| indicator dark | 1 | bury-st-edmunds-1 4 | station-hill-right / clear | Signal right is on, but the camera on its side looks at the car's left: no lit lamp to be seen; upright it is |
 | subject covered | 1 | bury-st-edmunds-1 6 | tayfen-roundabout / clear | "Look right again": a blank house wall fills the free part, the roundabout is under the panel |
 | overlap | 1 | coventry-1 15 | stephenson-roundabout / clear | Two people 0.17 m in one another, far off |
 | empty street | 1 | erith-london-1 5, 6, 14 | - | Roundabout with nobody |
 | empty street | 1 | bury-st-edmunds-1 1, 2, 13, 14 | - | Mini-roundabout and roundabout with one car |
+| indicator dark | 1 | orkney-1 10 | junction-mini / clear | The same: signal right, the camera on the car's left |
+| car on the line | 2 | wellingborough-1 7 | queensway-lights / approach | Drives at the red lights astride the line between two lanes, 0.43 m over: the most of my part |
+| car at its line | 1 | wellingborough-1 13, 14 | queensway-left / approach, clear | 1.16 m short of the line; most stand at 0.3 to 0.4 m |
+| wrong signal | 2 | weston-super-mare-1 7 | hildesheim-crossing / approach | Signal right already on, going ahead at 24 mph with a red crossing before it; the answer asks for no signal here (the words speak of the roundabout after) |
+| torn or floating | 1 | weston-super-mare-1 9 | drove-roundabout / approach | Dark straight-edged patches lie on the grass, pavement and road with nothing there to cast them |
+| subject covered | 1 | pinner-london-1 3 | cuckoo-right / approach | A 30 sign's post stands before the learner's car |
+| empty street | 1 | pinner-london-1 9, 10 | - | Mini-roundabout with one car |
+| empty street | 1 | atherton-manchester-1 6-9 | - | Two roundabouts with one car each |
+| empty street | 1 | orkney-1 11, 13, 14 | - | School road and roundabout with nobody |
