@@ -1334,10 +1334,6 @@ export class DecisionRunner{
     // (Said to be red, the lights are: amber first, as the car comes up to them.)
     if(pause.kind==='moving'&&place.lights==='red'&&this.redWaited<RED_WITHIN&&(this.shows(c)??'red')!=='red'){this.redWaited+=1/60;return}
     this.redWaited=0;
-    // (Said to be green, they are: held red until someone on foot has stepped out, they were at red and amber still as the question came.
-    // Wood Green 2, Bounds Green Road.)
-    if(GREEN_SAID.test(place.state)&&!isAmber(place.lights)&&(this.shows(c)??'green')!=='green'&&this.greenWaited<(pause.kind==='stop'?GREEN_STOOD:GREEN_WITHIN)){this.greenWaited+=1/60;return}
-    this.greenWaited=0;
     // (Stopped at red lights: the decision comes once they have changed to green.)
     if(pause.kind==='stop'&&(this.redNow(c)||(place.lights==='red'||place.lights==='green')&&(this.shows(c)??'green')!=='green'))return;
     if(place.when){
@@ -1365,6 +1361,11 @@ export class DecisionRunner{
     // (Not once whoever it is about has gone by: they were 15 to 54 m on by the time a bus only passing was off the junction. Brentwood 1
     // and Chesterfield 1, leaving the test centre. One across the car's way is waited for above, tail and all.)
     if(pause.kind==='stop'&&!next&&go&&!place.when&&this.clearing<CLEARING_LONG&&this.longAcross(c)){this.clearing+=1/60;return}
+    // (Said to be green, they are: held red until someone on foot has stepped out, they were at red and amber still as the question came.
+    // The last thing looked at, and only the lights: where they are green, or nothing says so, it changes nothing. Wood Green 2, Bounds
+    // Green Road.)
+    if(GREEN_SAID.test(place.state)&&!isAmber(place.lights)&&!plainGreen(c,this.stage)&&(this.shows(c)??'green')!=='green'&&this.greenWaited<(pause.kind==='stop'?GREEN_STOOD:GREEN_WITHIN)){this.greenWaited+=1/60;return}
+    this.greenWaited=0;
     this.clearing=0;
     if(plainGreen(c,this.stage)){this.released=true;return}
     this.phase='paused';
