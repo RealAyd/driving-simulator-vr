@@ -158,7 +158,8 @@ describe('decision routes, driven',()=>{
     const r=await drive({'brook-street-lights/green':['look-left','go']},4,0,undefined,await asDriven(BRENTWOOD_ROUTE_2));
     expect(r.result?.interventions).toBe(1);
     expect(r.result?.faults.map(f=>[f.ruleId,f.level])).toEqual([['no-space','serious']]);
-    expect(r.pauses.map(p=>p.at.stage.id)).toEqual(['approach','green','clear']);
+    // (Held; once the brown car is out of the way the car goes by itself, as in PAUSES: nothing more is asked at these lights.)
+    expect(r.pauses.map(p=>p.at.stage.id)).toEqual(['approach','green']);
     expect(r.closest).toBeGreaterThan(3);
   },120_000);
 });
