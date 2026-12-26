@@ -490,6 +490,28 @@ describe('road users a question is about',()=>{
     expect(near(right,ways([{x:0,z:-130,radius:22,ring}],early))).toBe(true);
   });
 
+  it('a car asked about on the move is at its point though the learner brakes for one stopping in front, not past it (Morden 2, the Churston Drive mini-roundabout: 7 m past)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const q=first.stages[0]!,{when:__,lights:___,...place}=first.place[q.id]!,path=[{x:36,z:-130},{x:-60,z:-130}];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'green-car',name:'green car',colour:'#15803d',speed:8,kind:'car',path}],
+      challenges:[{...first,stages:[q],place:{[q.id]:{...place,pause:{kind:'moving',at:at(-100)},when:{actor:'green-car',at:{x:6,z:-130}}}},instructAt:at(-20),endAt:at(-200),quiet:[],starts:[{actor:'green-car',at:at(-58),delay:0}]}]};
+    // One in front that slows to a stand at the junction for `stands` seconds as the learner's car comes up, and drives on.
+    const past=(stands:number)=>{
+      const def=actorDefs(route).find(d=>d.id==='green-car')!,car=new PassingVehicle({...def,path} as PassingVehicleActorDef,null);let near=0,z=-127,speed=3.5;
+      const r=drive(route,line(at(0),at(-400),40),{'green-car':car},q.id,60,()=>[{id:'traffic-1',x:0,z,heading:0,speed,halfWidth:.9,halfLength:2.2,why:''}],own=>{
+        if(car.started)car.fixedUpdate(1/60);
+        if(own>-60){z=-127;speed=3.5;return}
+        near+=1/60;speed=Math.max(0,Math.min(8,speed+(near<1.5?-3:near<1.5+stands?0:2)/60));z-=speed/60;
+      });
+      return {...r,past:car.travelled-30};
+    };
+    for(const stands of [0,1,2,4]){
+      const r=past(stands);
+      expect(r.asked,`stood ${stands} s`).toBe(true);
+      expect(Math.abs(r.past),`metres off its point, one in front stood ${stands} s`).toBeLessThan(2);
+    }
+  });
+
   it('one still to come round the roundabout stands at its own line while the learner is held up short of theirs, not out on the circle (Brentwood 3, Queen\'s Road)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,on=(deg:number)=>({x:20*Math.sin(deg*Math.PI/180),z:-130-20*Math.cos(deg*Math.PI/180)});

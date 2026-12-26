@@ -385,6 +385,8 @@ const ON_WAY=1.6;
 const MARK_NEAR=1;
 /** The fastest a road user eased to meet the car still stops within HOLD_SHORT (slowing at 1.5 m/s², with half a metre spare). */
 const PACE_HOLDABLE=Math.sqrt(2*1.5*(HOLD_SHORT-.5));
+/** How a road user on wheels slows (m/s²), and no slower than this (m/s) for a slow car in front of the learner's. */
+const SLOWS=1.5,PACE_LEAST_SLOW=1;
 /** A pedestrian may be paced down further: people dawdle (a share of their speed). */
 const PACE_LEAST_ON_FOOT=.15;
 /** Out in the road, no less than this share. */
@@ -963,6 +965,9 @@ export class DecisionRunner{
     // least would slide past its point, and the moment would be lost.)
     // (On the move, there as the car is: the car does not wait.)
     x.pace=Math.max(Math.min(def.speed*least,PACE_HOLDABLE),Math.min(def.speed,left/(eta+(place.pause.kind==='moving'?0:PACE_MARGIN)+1e-3)));
+    // (On the move, the car about to brake for a much slower one in front: when it will be there is unknown, so the road user slows to stand at
+    // its point. Timed as if the car kept its speed it was 7 m past it: Morden 2, the Churston Drive mini-roundabout.)
+    if(def.kind!=='pedestrian'&&place.pause.kind==='moving'&&this.slowAhead(s,speed,place))x.pace=Math.min(x.pace,Math.max(PACE_LEAST_SLOW,Math.sqrt(2*SLOWS*left)));
     // (Held up short of its line, how long is unknown: one still to come round a roundabout stands at its own line meanwhile, as drivers do.
     // Held where it meets the car it stood on the circle, everyday traffic piled up behind it. Brentwood 3, the Queen's Road roundabout.)
     // (So it is behind an everyday car still to go in: that would not go near the one standing on the circle for the learner, and each waited
@@ -1034,6 +1039,11 @@ export class DecisionRunner{
     const way=samples(this.path,s+HALF_LENGTH,this.metAt(place));
     const all=this.scene.traffic?.()??[],atRed=(id:string)=>all.find(o=>o.id===this.queueOf(id).at(-1))?.why==='lights';
     return all.some(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE)&&!atRed(q.id)&&!(q.speed<.3&&q.why==='junction kept clear')&&!this.standsFor(place,q));
+  }
+  /** Whether an everyday car going less than half as fast as the learner's is on its way before where it meets whoever a moment is about. */
+  private slowAhead(s:number,speed:number,place:StagePlace):boolean{
+    const way=samples(this.path,s+HALF_LENGTH,this.metAt(place));
+    return (this.scene.traffic?.()??[]).some(q=>q.speed<speed/2&&way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE));
   }
   /** Whether one of the everyday traffic stands for the someone on foot a question waits for, near them and not in their way: they walk on,
    * so that it can go. (A bus whose turn would sweep over them at the kerb stood for them, and they for it, 30 s, the car at its line by
