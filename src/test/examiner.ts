@@ -129,6 +129,8 @@ const QUICK_AFTER=40;
 const LAST_STRETCH=300,LONGER=4;
 /** Pulling up is asked for this far after the last turn (metres). */
 const PULL_UP_AFTER=60;
+/** So much longer to stand before it is pulling up, once the one in the way is out of it (s). */
+const GO_ON=4;
 /** A new direction after the request is heard for this long (s), and slowed down for from there to the speed of a turn (m/s, m/s²). */
 const HEARD=3,TURN_SPEED=4,TURN_BRAKING=2.5;
 /** New directions are looked for with this much road left beyond that (metres). */
@@ -169,6 +171,8 @@ export class Examiner implements SimModule{
   private lastRedirect=-Infinity;
   private stoppedFor=0;
   private sincePullUp=0;
+  /** Something stood just in front of the learner a step ago. */
+  private wasBlocked=false;
   /** The metres of the test done before the way now followed was planned. */
   private planFrom=0;
   private routeDone=0;
@@ -414,7 +418,9 @@ export class Examiner implements SimModule{
         this.sincePullUp=0;
       }
       if(this.pullUpAsked){
-        this.stoppedFor=l.speed<.3&&!l.atLights?this.stoppedFor+dt:0;
+        // (Whoever was in the way has only just gone by, or is still going by: the learner waited for them, and goes on now.)
+        this.stoppedFor=l.speed>=.3||l.atLights?0:this.wasBlocked&&!l.blocked?-GO_ON:this.stoppedFor+dt;
+        this.wasBlocked=!!l.blocked;
         // Stopped at the side of the road; or stopped a while out in the road with nothing in front (a poor
         // place, but it is where the learner chose). Waiting in a queue is not pulling up.
         const place=stopPlace(this.net.location,l.x,l.z,l.heading);

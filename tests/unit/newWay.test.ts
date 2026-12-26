@@ -31,3 +31,19 @@ describe('a new way past the end of a test',()=>{
     expect(given).toBeGreaterThan(8);
   },60_000);
 });
+
+it('waiting for one coming the other way is not pulling up: not as they go by either (Ayr, Forbes Drive)',async()=>{
+  const fd=await openFreeDrive('Ayr',centreMap('Ayr')),car={x:-196.3,z:82.4,heading:rad(294),speed:0,blocked:true},said:string[]=[];
+  const examiner=new Examiner(fd.net,()=>car,{target:3000,seed:1,say:t=>said.push(t),events:new EventLog(()=>0),onComplete:()=>{}});
+  examiner.reset();
+  const e=examiner as unknown as {phase:string;pullUpAsked:boolean;sincePullUp:number},run=(s:number)=>{for(let t=0;t<s;t+=1/30)examiner.fixedUpdate(1/30)};
+  Object.assign(e,{phase:'pull-up',pullUpAsked:true,sincePullUp:80});
+  run(10);car.blocked=false;run(3.5);
+  expect(e.phase).toBe('pull-up');
+  // Still there well after: pulled up.
+  run(3.5);
+  expect(e.phase).toBe('stopping');
+  // With nobody in the way, as before.
+  Object.assign(e,{phase:'pull-up'});car.speed=5;run(.1);car.speed=0;run(2.2);
+  expect(e.phase).toBe('stopping');
+},60_000);
