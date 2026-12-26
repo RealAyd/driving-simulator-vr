@@ -338,6 +338,11 @@ describe('markings at junctions',()=>{
       expect(laid.flatMap(g=>g.kerbs).filter(k=>near(k.a)&&near(k.b)).length,scene).toBe(0);
     }
   },60_000);
+  it('a give way line follows the main road on past the end of a short piece of it, and does not run out into the road (Tolworth, Hollyfield Road)',async()=>{
+    const m=junctionMouths(await place('tolworth-route-1')).find(m=>m.id==='mouth-hollyfield-road-5405596-start')!,step=(m.span[1]-m.span[0])/(m.edge!.length-1);
+    expect(Math.min(...m.edge!)).toBeGreaterThan(-.5);
+    m.edge!.slice(1).forEach((b,i)=>expect(Math.abs(b-m.edge![i]!)/step,String(i)).toBeLessThan(1));
+  });
   it('no road\'s kerb stands on a roundabout\'s island it does not go through (Crawley, Brighton Road and Pease Pottage)',async()=>{
     const l=await place('crawley-route-1'),ground=new RoadGround(l),{islands}=layoutRoundabouts(l),by=islands.filter(i=>[{x:228,z:-619},{x:287,z:-321}].some(p=>i.outline.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<8)));
     expect(by.length).toBe(2);

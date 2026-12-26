@@ -186,6 +186,21 @@ function withRest(piece:Road,atEnd:boolean,armsOf:(road:Road,atEnd:boolean)=>Arm
   return {road:{...piece,centreline:atEnd?line:line.reverse()},on:other.road,onEnd:other.atEnd,rest:roadLength(other.road)};
 }
 
+/** Pieces of the main road that begin within this of a mouth (metres) have an edge its line follows too. */
+const NEXT_PIECE=12;
+/** How steeply a line goes back or out from one place to the next across the lane, at the most; more than this and it is broken there. */
+const breaks=({edge,span}:{edge?:readonly number[]|undefined;span:readonly [number,number]})=>edge?.length?Math.max(...edge.slice(1).map((b,i)=>Math.abs(b-edge[i]!)))*EDGE_STEPS/(span[1]-span[0]):0,BROKEN=2.5;
+/** The main road with the pieces it goes on as by one name, where one ends close by the mouth: past the end of a piece of a few metres its line
+ * found no edge, and ran out into the road (Tolworth, Hollyfield Road). */
+function withNext(mains:readonly Road[],at:Vec2,armsOf:(road:Road,atEnd:boolean)=>Arm[]):Road[]{
+  const all=[...mains];
+  for(const m of all)if(m.name)for(const atEnd of [false,true]){
+    const e=atEnd?m.centreline.at(-1)!:m.centreline[0]!;
+    if(Math.hypot(e.x-at.x,e.z-at.z)<NEXT_PIECE)for(const a of armsOf(m,atEnd))if(a.road.name===m.name&&!all.includes(a.road))all.push(a.road);
+  }
+  return all;
+}
+
 /** Each place's, kept while its roads, lights, junctions and crossings are the same lists. */
 const known=new WeakMap<Location,{of:readonly unknown[];mouths:readonly JunctionMouth[]}>();
 
@@ -281,8 +296,11 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       const on=whole&&!short?whole:null,end2=on?on.onEnd:atEnd;
       // (`road` runs the way of the last piece, that piece at its junction end; the one before may run the other way.)
       const lineAlong=on?(end2?on.rest+own-back:back-own):atEnd?own-back:back;
+      // (Past the end of a piece of the main road a few metres long the line found no edge, and ran out into the road.)
+      const mains=[main,...main2?[main2]:[]],next=!onRing&&breaks({edge,span})>BROKEN&&edge!.some(b=>b<.3-back)
+        ?edgeOf(location,road,atEnd,len,back,skew,withNext(mains,end,joined).filter(m=>m!==piece&&m!==whole?.on),.5,null):null,line=next&&breaks(next)<breaks({edge,span})/2?next:{edge,span};
       out.push({id:`mouth-${piece.id}-${atEnd?'end':'start'}`,road:on?on.on:piece,atEnd:end2,dir:end2?1:-1,lineAlong,main,
-        ...(main2?{main2}:{}),...(over?{crosses:true as const}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(edge?{edge}:{}),span});
+        ...(main2?{main2}:{}),...(over?{crosses:true as const}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(line.edge?{edge:line.edge}:{}),span:line.span});
     }
   }
   return oneGivesWay(out,armsOf,new Set(location.giveWay?.filter(g=>g.to.length).map(g=>`mouth-${g.road}-${g.atEnd?'end':'start'}`)));
