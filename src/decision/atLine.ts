@@ -47,9 +47,12 @@ function moved(way:Way,a:number,b:number,by:number,before:number,after:number):V
 }
 export function inLaneAtLines(place:Location,path:Vec2[],gates:ReadonlyArray<{x:number;z:number;road:Road;dir:1|-1;lane:number;lanes:number}>,parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>):Vec2[]{
   let now=path;const standing=withBollards(place,parked);
-  const lines=linesOn(place,new Way(path)).filter(l=>l.line.kind==='lights'||l.line.kind==='give-way'||l.line.kind==='stop');
+  // (The lines on the way are looked for again only once it has moved: for each of them, it was two fifths of planning a long route.)
+  let on=new Way(now),onIt=linesOn(place,on);
+  const lines=onIt.filter(l=>l.line.kind==='lights'||l.line.kind==='give-way'||l.line.kind==='stop');
   for(const l0 of lines){
-    const way=new Way(now),l=linesOn(place,way).filter(q=>q.line===l0.line||q.line.id===l0.line.id).sort((a,b)=>Math.abs(a.s-l0.s)-Math.abs(b.s-l0.s))[0];
+    if(on.path!==now){on=new Way(now);onIt=linesOn(place,on)}
+    const way=on,l=onIt.filter(q=>q.line===l0.line||q.line.id===l0.line.id).sort((a,b)=>Math.abs(a.s-l0.s)-Math.abs(b.s-l0.s))[0];
     const st=l&&standsAtLine(place,way,l);if(!st)continue;
     const far=(g:Vec2)=>Math.hypot(g.x-st.at.x,g.z-st.at.z),gate=gates.filter(g=>g.lanes>1&&g.dir===st.dir&&g.road===st.road&&far(g)<NEAR).sort((a,b)=>far(a)-far(b))[0];
     // (None known on this piece of road, as where the line is just past its beginning: in the lane it is nearest.)
