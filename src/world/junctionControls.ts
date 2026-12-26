@@ -236,10 +236,14 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       if(location.junctions.some(j=>Math.hypot(j.position.x-end.x,j.position.z-end.z)<=j.radius+4))continue;
       // On to a roundabout (the map often splits its ring where each road meets it: the piece nearest, end or not).
       const ring=rings.find(g=>!g.roads.has(piece)&&meetsRing(g,end));
-      // (Lights just before a roundabout for people crossing this road there, that stop nobody going round it: it is given way to all the same.
-      // Loughborough, the Forest Road roundabout. Lights right at a way on, as at an interchange, say who goes.)
-      const forCrossing=(g:Location['signals'][number],ring:Ring)=>!g.stops.some(s=>[...ring.roads].some(r=>r.id===s.roadId))&&g.stops.some(s=>s.roadId===piece.id&&s.dir===(atEnd?1:-1)
-        &&location.crossings.some(c=>c.roadId===piece.id&&!!g.crossings?.includes(c.id)&&(c.along-s.along)*s.dir>0&&(c.along-s.along)*s.dir<OWN_CROSSING));
+      // (Lights just before a roundabout for people crossing this road there, with room for a car after them, and none for those going round:
+      // it is given way to all the same. Loughborough, the Forest Road roundabout. Lights right at a way on, as at an interchange, say who
+      // goes: so do those of a roundabout with lights of its own further round. Bristol, Siston Hill.)
+      // (Straight to the ring's edge, not along a road that comes in at a slant.)
+      const toRing=(ring:Ring,p:Vec2)=>Math.min(...[...ring.roads].map(r=>sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r)));
+      const forCrossing=(g:Location['signals'][number],ring:Ring)=>!location.signals.some(o=>o.stops.some(s=>[...ring.roads].some(r=>r.id===s.roadId)))&&g.stops.some(s=>s.roadId===piece.id&&s.dir===(atEnd?1:-1)
+        &&location.crossings.some(c=>c.roadId===piece.id&&!!g.crossings?.includes(c.id)&&(c.along-s.along)*s.dir>0&&(c.along-s.along)*s.dir<OWN_CROSSING
+          &&toRing(ring,pointAtAlong(piece,c.along))-c.width/2>A_CAR));
       if(location.signals.some(g=>!(ring&&forCrossing(g,ring))&&g.stops.some(s=>(s.mapped??[s]).some(p=>p.roadId===piece.id&&Math.abs(p.along-(atEnd?own:0))<25||whole&&p.roadId===whole.on.id&&own+Math.abs(p.along-(whole.onEnd?whole.rest:0))<25))))continue;
       // The road it meets, at its side (not its end: that is the same street carrying on, or a bend).
       let main:Road|null=null,mainHalf=0;
@@ -312,6 +316,8 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
 
 /** A crossing is this near past the stop line of its own lights (metres). */
 const OWN_CROSSING=12;
+/** Room for a car to wait at the line, clear of the crossing behind it (metres). */
+const A_CAR=4.8;
 /** Room for a car to stand between a road it has crossed and its line (metres). */
 const STANDS=6;
 /** The first road that another goes over just before its line, with no room to stand after it: and how far along it is crossed. */
