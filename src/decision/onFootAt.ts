@@ -1,6 +1,7 @@
 import type {Location,Vec2} from '../contracts';
 import {surfaceAt} from '../world/roadGeometry';
 import type {DecisionRoute} from './route';
+import {GOES} from '../world/peopleWith/things';
 
 /** This far out from the kerb (metres), someone is crossing, no longer stepping off it. */
 const STEPPED_OFF=1.5;
@@ -72,12 +73,26 @@ export function withStepsOff(place:Location,route:DecisionRoute):DecisionRoute{
       const kerb=way.findIndex(inRoad),out=way[kerb+Math.round(STEPPING_OFF/STEP)];
       if(kerb<1||!out||nearest(way,q.when.at)>=kerb+Math.round(STEPPING_OFF/STEP)-1)continue;
       to.set(st.id,out);
-      const from=kerb-Math.round(AT_KERB/STEP);
+      const from=kerb-Math.round((AT_KERB+(who.with?GOES[who.with].ahead:0))/STEP);
       if(from>1){paths.set(who.id,[way[from]!,...path.filter((_,i)=>along(path,i)>from*STEP+.05)])}
     }
     return to.size?{...c,place:Object.fromEntries(Object.entries(c.place).map(([id,q])=>[id,to.has(id)?{...q,when:{...q.when!,at:to.get(id)!}}:q]))}:c;
   });
+  // Somebody with a pram, a dog, a wheelchair or a cane: at the pace that goes with it, and far enough back for it to be on the pavement too.
+  const goes=(a:DecisionRoute['actors'][number])=>{
+    const path=paths.get(a.id)??a.path;
+    return a.kind==='pedestrian'&&a.with?{...a,speed:GOES[a.with].speed,path:roomForIt(path,GOES[a.with].ahead,inRoad)}:{...a,path};
+  };
+  if(route.actors.some(a=>a.kind==='pedestrian'&&a.with))return {...route,challenges,actors:route.actors.map(goes)};
   return paths.size||challenges.some((c,i)=>c!==route.challenges[i])?{...route,challenges,actors:route.actors.map(a=>paths.has(a.id)?{...a,path:paths.get(a.id)!}:a)}:route;
+}
+/** A way that starts far enough from the road for what somebody has with them, that reaches so far ahead: straight back from where it starts, as far as that is no road. */
+function roomForIt(path:readonly Vec2[],ahead:number,inRoad:(p:Vec2)=>boolean):readonly Vec2[]{
+  const way=steps(path),short=AT_KERB+ahead-way.findIndex(inRoad)*STEP,a=path[0]!,b=path[1]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1;
+  if(inRoad(a)||!way.some(inRoad)||short<=0)return path;
+  const back=(d:number)=>({x:a.x-(b.x-a.x)/l*d,z:a.z-(b.z-a.z)/l*d});
+  let d=0;while(d<short&&!inRoad(back(d+STEP)))d+=STEP;
+  return d>0?[back(d),...path]:path;
 }
 /**
  * Someone's way ending a step on to the pavement (or the refuge) they cross to, if it does not: many went on into a garden, and a few

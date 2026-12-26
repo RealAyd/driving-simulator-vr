@@ -1,6 +1,7 @@
 import {headingFromDirection,type EventSink,type PassingVehicleActorDef,type Pose,type Seconds,type SimModule,type Vec2} from '../contracts';
 import {pointToBox} from '../world/collisions';
 import type {StepOut} from './stepOut';
+import {GOES} from '../world/peopleWith/things';
 
 export const BODY_SIZE={car:{halfWidth:.9,halfLength:2.15},cyclist:{halfWidth:.3,halfLength:.9},pedestrian:{halfWidth:.3,halfLength:.3},motorbike:{halfWidth:.5,halfLength:1.05}} as const;
 
@@ -55,6 +56,8 @@ export class PassingVehicle implements SimModule{
   /** Follows the learner's car when it is ahead on the path (keeping a gap of about a second), rather than only
    * braking for it: a car behind it on a decision route. Set by the app; not part of the scenario file. */
   followsLearner=false;
+  /** So does any road user of a decision once its moment is over, while the learner's car is in front (set by the runner). */
+  behindLearner=false;
   /** Drawn (and solid) while waiting to start, not only once moving: a car waiting at a junction. Set by the app. */
   shownWaiting=false;
   /** Its speed held to at most this now (m/s), or null: a decision test paces a road user to meet the learner's car
@@ -176,12 +179,14 @@ export class PassingVehicle implements SimModule{
   waitAtKerb=false;
   /** The next place they step out, while they are still on the pavement before it. */
   private get step():StepOut|undefined{return this.stepsOut.find(q=>q.at>this.s)}
-  /** How far along their way that is (metres), or null once they have; undefined where they step into no road. */
-  get kerb():number|null|undefined{return this.stepsOut.length?this.step?.at??null:undefined}
+  /** How far along their way that is (metres), or null once they have; undefined where they step into no road. (What they have with them is at the kerb first.) */
+  get kerb():number|null|undefined{const q=this.step;return this.stepsOut.length?q?q.at-this.ahead:null:undefined}
   /** Whether they are to step out at lights. */
   get crossesAtLights():boolean{return !!this.step?.lights}
   /** Standing at the kerb: facing the road, looking both ways. */
-  get atKerb():boolean{return this.started&&this.speed<.05&&!!this.step&&this.step.at-this.s<TO_KERB}
+  get atKerb():boolean{return this.started&&this.speed<.05&&!!this.step&&this.step.at-this.s<TO_KERB+this.ahead}
+  /** How far in front of them what they have with them reaches (metres): they stop that much short of the kerb. */
+  private get ahead():number{return this.def.with?GOES[this.def.with].ahead:0}
   /** Seconds at the kerb, wanting to cross. */
   wanting=0;
   /** Where they are about to cross: at the kerb, looking for a way over (traffic lets them). */
@@ -266,7 +271,7 @@ export class PassingVehicle implements SimModule{
     }
     let target=this.pace===null?this.cruise:Math.min(this.cruise,this.pace);
     if(this.speed>target)this.speed=Math.max(target,this.speed-1.5*dt);
-    if(this.def.yieldsToLearner&&this.learner&&this.followsLearner){
+    if((this.def.yieldsToLearner&&this.followsLearner||this.behindLearner)&&this.learner){
       const gap=this.gapToLearner();
       if(gap<Infinity){
         const ahead=Math.max(0,this.learner().speed??0);
@@ -330,7 +335,7 @@ export class PassingVehicle implements SimModule{
       }
     }
     // On foot: up to the kerb, and out into the road only once nothing is coming that could not stop for them.
-    const step=this.def.body==='pedestrian'?this.step:undefined,room=step?step.at-AT_KERB-this.s:Infinity;
+    const step=this.def.body==='pedestrian'?this.step:undefined,room=step?step.at-AT_KERB-this.ahead-this.s:Infinity;
     if(step&&room<TO_KERB){
       const free=!this.waitAtKerb&&(this.looks?.(step)??true);
       this.wanting=this.waitAtKerb?0:this.wanting+dt;
@@ -364,6 +369,7 @@ export class PassingVehicle implements SimModule{
     this.s=0;
     this.on=0;
     this.waitAtKerb=false;
+    this.behindLearner=false;
     this.wanting=0;
     this.pace=null;
     this.waited=0;
