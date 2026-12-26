@@ -3,6 +3,7 @@ import {insidePolygon,nearRoad,roadsNear,onRoad,onOtherCarriageway,pointAtAlong,
 import {layoutRoundabouts} from './roundaboutLayout';
 import {dividerOf,lanesOn} from './roadLanes';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
+import {Boxes,type Box} from './spots';
 import {all,type Steps} from './steps';
 
 /**
@@ -318,11 +319,21 @@ export const hasMiddle=(road:Road)=>!road.oneway&&!service(road)&&road.lanes.cou
 
 /** Room for a car to stand between a road it has crossed and its line (metres). */
 const STANDS=6;
+/** The roads by where a line could be that is just past one of them (each asked about at every line of a town). */
+const stood=new WeakMap<readonly Road[],{count:number;by:Boxes<Box&{road:Road}>}>();
+function standingBy(roads:readonly Road[]):Boxes<Box&{road:Road}>{
+  let k=stood.get(roads);
+  if(k?.count!==roads.length)stood.set(roads,k={count:roads.length,by:new Boxes(roads.map(road=>{
+    const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z),m=roadHalfWidth(road)+STANDS+2;
+    return {road,x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m};
+  }))});
+  return k!.by;
+}
 /** The first road that another goes over just before its line, with no room to stand after it: and how far along it is crossed. */
 export function crossedBefore(location:Location,road:Road,atEnd:boolean,line:number,not:readonly (Road|undefined)[]):{road:Road;along:number}|null{
   const dir=atEnd?1:-1,long=roadLength(road),at=pointAtAlong(road,line);
   let first:{road:Road;along:number}|null=null;
-  for(const o of location.roads){
+  for(const {road:o} of standingBy(location.roads).at(at)){
     if(o===road||not.includes(o)||o.level!==road.level||!nearRoad(o,at.x,at.z,roadHalfWidth(o)+STANDS+2))continue;
     const half=roadHalfWidth(o);
     for(let b=0;b<half+STANDS&&line-dir*b>0&&line-dir*b<long;b+=.5){
@@ -368,7 +379,7 @@ const runByLights=(location:Location,piece:Road,atEnd:boolean,own:number,main:Ro
   const end=atEnd?piece.centreline.at(-1)!:piece.centreline[0]!,ends=(r:Road)=>[r.centreline[0]!,r.centreline.at(-1)!];
   // Every other way in to where it ends has just been let on by the same lights too: two streams, one at a time. (Gillingham,
   // Sovereign Boulevard; Leeds, Thorpe Park.)
-  const coming=location.roads.filter(r=>r!==piece&&r.level===piece.level).flatMap(r=>([1,-1] as const).flatMap(dir=>{
+  const coming=location.roads.filter(r=>r!==piece&&r.level===piece.level&&nearRoad(r,end.x,end.z,1.5)).flatMap(r=>([1,-1] as const).flatMap(dir=>{
     if(r.oneway&&dir<0)return [];
     const s=sampleRoad(r,end.x,end.z),to=Math.max(0,Math.min(roadLength(r),s.along-dir*10));
     if(s.distance>1.5||Math.abs(to-s.along)<1)return [];
