@@ -58,7 +58,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
   const [,,from,to,drives]=process.argv;
   if(!from||!to){console.error('again.mjs <commit checked> <commit with the mend> [<drives of the pass>]');process.exit(2)}
   const {ids,all}=toDrive(from,to),bad=[...new Set(drivesIn(drives).filter(d=>wrong(d).length).map(d=>d.id))];
-  if(all.length)console.log(`# any drive can change: ${all.join(', ')}\nroutes all`);
+  if(all.length)console.log(`# any drive can change: ${all.join(', ')}\nroutes all\n# to go first, their own data changed: ${ids.join(',')}`);
   else if(!ids.length&&!bad.length)console.log('# no drive can change');
   else console.log(`# changed ${ids.length}, had something wrong ${bad.length}\nroutes ${[...new Set([...ids,...bad])].sort().join(',')}`);
 }
