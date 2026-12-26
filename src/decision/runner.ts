@@ -645,6 +645,9 @@ export class DecisionRunner{
         // one of it 25 m in front. Brentwood 2, The Drive.)
         if(to<FIRST_FROM)for(const f of this.inFront(c,place,s))v=lim(v,Math.max(to<FIRST_NEAR?FIRST_QUEUE:FIRST_SLOWEST,to/f.clear),`behind ${f.id}`);
         // (Someone on foot who waited for it is still on their way: the car is there no sooner than they are.)
+        // (Nor sooner than one on wheels who let everyday traffic go first: they came to their place as the car already stood at its line,
+        // and a question on the move was asked at a standstill. Brentwood 1, Chatham Way and Wilson's Corner.)
+        if(this.stoodFor?.place===place&&this.stoodFor.for<=LET_BY){const left=this.wheelsLeft(place);if(left>0)v=lim(v,Math.max(FIRST_QUEUE,to/left),'one who let others go first')}
         if(this.footHeld===place){const left=this.footLeft(place);if(left>0)v=lim(v,Math.max(FIRST_SLOWEST,to/left),'someone on foot')}
       }
     }
@@ -1281,7 +1284,7 @@ export class DecisionRunner{
   }
   private readonly abouts=new Map<StagePlace,number|null>();
   /** Everyday traffic just ahead of the car that stopped for whoever a question on the move is about, and since when (s). */
-  private stoodFor:{place:StagePlace;who:string;for:number;gone:number}|null=null;
+  private stoodFor:{place:StagePlace;who:string;for:number;gone:number;off:boolean}|null=null;
   /** Whether the road user a question is about, on wheels, lets one just ahead of the car go first: that one stopped for them, and they,
    * eased to be there as the car is, were as slow as it takes. It stood in front of the car, which came late or never to its place, and
    * they gave up waiting and were gone (Brentwood 1, Crown Street). Until it is through, a while at the most. */
@@ -1294,11 +1297,23 @@ export class DecisionRunner{
     if(!by||by.gone>.5){
       const who=front.find(f=>this.scene.traffic?.()?.find(q=>q.id===f.id)?.why?.includes(`crossing ${id}`));
       if(!who)return false;
-      by=this.stoodFor={place,who:who.id,for:by?.for??0,gone:0};
+      by=this.stoodFor={place,who:who.id,for:by?.for??0,gone:0,off:false};
     }
     if(by.for>LET_BY)return false;
+    // (They set off as the last of those in front will be through by the time they are there, as someone on foot does; and stand again only
+    // for one that stops again.)
+    const stands=front.some(f=>f.stands),left=this.wheelsLeft(place);
+    by.off=!stands&&(by.off||front.every(f=>f.clear+FIRST_SPARE<=left));
+    if(by.off)return false;
     by.for+=1/60;
     return true;
+  }
+  /** How long (s) the road user on wheels a question waits for still needs to their point, from the speed they are at. */
+  private wheelsLeft(place:StagePlace):number{
+    const x=place.when&&this.scene.actor(place.when.actor),def=this.route.actors.find(a=>a.id===place.when?.actor);
+    if(!x||!def)return 0;
+    const to=Math.max(0,this.mark(place)-x.travelled),u=Math.min(x.speed??0,def.speed),gather=(def.speed**2-u*u)/(2*SETTING_OFF);
+    return to<gather?(Math.sqrt(u*u+2*SETTING_OFF*to)-u)/SETTING_OFF:(def.speed-u)/SETTING_OFF+(to-gather)/def.speed;
   }
   private firstWait=0;
   /** The question on the move whose someone on foot waited for everyday traffic to be through. */
