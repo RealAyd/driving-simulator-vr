@@ -49,7 +49,7 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'stevenage-2',
   title:'Stevenage: Sish Lane and Haycroft Road',
   scene:'stevenage-route-2',
-  briefing:'Stevenage, Sish Lane and Haycroft Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Stevenage, Sish Lane and Haycroft Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-534.8,z:-151.0,headingDeg:178},
   // The car park's aisle and way out, Primett Road south to the Lytton Way roundabout, Trinity Road and Sish Lane east,
   // Barclay Crescent north, Haycroft Road west to the Letchmore Road mini-roundabout, Letchmore Road south-west through

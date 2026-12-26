@@ -27,10 +27,15 @@ function overlap(a,b){
   return Math.max(0,least);
 }
 
-/** Lights alone, red and then green, with nobody about: 277 scenarios that wait for the owner's practice ladder (25 December 2026). */
-export const waitsForOwner=c=>!!c.lights&&!c.starts.length&&c.stages.map(s=>s.safe).join()==='wait,go'&&!Object.values(c.place).some(p=>p.when)&&c.place[c.stages[0].id].lights==='red';
+/** The signal the learner's car has on at a question of a turning challenge: the last one its model answers before it gave (null: none given yet). */
+export const signalGiven=(c,stage)=>{
+  const before=c.stages.slice(0,Math.max(0,c.stages.findIndex(s=>s.id===stage)));
+  return c.turn?before.flatMap(s=>s.accepted[0]??[]).flatMap(a=>/^signal-(left|right)$/.exec(a)?.[1]??[]).at(-1)??null:null;
+};
+/** Lines between lanes going the same way that a body `half` wide is over, by how much (metres; 0: in its lane). `lateral`: right of the road's middle the way it goes, `side` half the road, `lanes` of `width` its way. */
+export const astride=(lateral,half,side,lanes,width)=>{let by=0;for(let k=1;k<lanes;k++)by=Math.max(by,half-Math.abs(lateral+side-k*width));return by};
 /** The colour a question's words say the lights are. */
-export const saidColour=t=>/\b(?:are|is|at|on|turned|gone|stay) (red|green)\b(?! [A-Z])/.exec(t??'')?.[1]??null;
+export const saidColour=t=>/\b(?:are|is|at|on|turned|gone|stay|changed to) (red|amber|green)\b(?! [A-Z])/.exec(t??'')?.[1]??null;
 /** The colour a question goes by: what its words say, or its answer ("the lights were red"; none where that names both), or that they are held at red for it. */
 export const colourOf=(set,explain)=>{const told=new Set([...(explain??'').matchAll(/\blights? (?:was|were|had turned|turned|at|on) (red|green)\b/g)].map(m=>m[1]));return saidColour(set?.state)??(told.size===1?[...told][0]:set?.pause.kind==='moving'&&set.lights==='red'?'red':null)};
 /** Everyday vehicles on the car's way between its front and `to` (both path metres). `on`: a vehicle's place on the way, {s, d: metres aside}. */
@@ -44,6 +49,9 @@ export async function marker(){
   const {polesOf}=await E.L('/src/world/lightView.ts');
   const {roadLines,behind,Way,withStops}=await E.L('/src/decision/stopLines.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts');
   const {asked}=await E.L('/src/decision/plainGreen.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),{TrafficSignals}=E;
+  const {lanesOn,dividerOf}=await E.L('/src/world/roadLanes.ts');
+  /** What stands at roadworks and is tall enough to hide something (metres). */
+  const WORKS_HIGH={'road-works':2.2,'keep-right':1.3,'keep-left':1.3,end:2,'wait-here':1.6,signal:3,digger:2.4,heap:.9,barrier:1,worker:1.8};
   const route=id=>ALL_ROUTES.find(r=>r.id===id);
 
   /** A route's place, ready to be asked about one question after another. */
@@ -73,17 +81,22 @@ export async function marker(){
       for(const side of [-1,1])for(const u of [-.7,0,.7]){let v=0;while(v<b.halfWidth&&on(point(b,u*b.halfLength,side*(b.halfWidth-v)))?.kind!=='carriageway')v+=.05;kerb=Math.max(kerb,v)}
       if(kerb)out.kerb=r2(kerb);
       const q=roads.get(here.roadId);
-      if(q&&!q.oneway&&q.lanes.count===2){
+      if(q&&!q.oneway){
         const k=G.sampleRoad(q,b.x,b.z),same=k.direction.x*f.x+k.direction.z*f.z;
-        out.middle=r2(Math.sign(same||1)*k.lateral+b.halfWidth); // (Negative: this far on its own side.)
+        out.middle=r2(Math.sign(same||1)*(k.lateral+dividerOf(q))+b.halfWidth); // (Negative: this far on its own side.)
         out.turning=Math.abs(same)<.97||atJunction(b);
+      }
+      if(q){
+        const k=G.sampleRoad(q,b.x,b.z),same=k.direction.x*f.x+k.direction.z*f.z,way=same<0?-1:1,by=astride(way*k.lateral,b.halfWidth,G.roadHalfWidth(q),lanesOn(q,way),q.lanes.width);
+        if(by>0&&Math.abs(same)>.97&&!atJunction(b))out.astride=r2(by);
       }
       let hatch=0;for(const o of islands)if(far(o[0],b)<25)for(let u=-1;u<=1;u+=.2)for(let v=-1;v<=1;v+=.2)if(inside(point(b,u*b.halfLength,v*b.halfWidth),o))hatch=Math.max(hatch,(1-Math.abs(v))*b.halfWidth+.05);
       if(hatch)out.hatching=r2(hatch);
       return out;
     }
     /** Out past a parked car (on its left, or just ahead or behind): said with the mark, being where it should be. */
-    const passing=b=>{const {f,r}=axes(b.heading);return parked.some(q=>{const dx=q.x-b.x,dz=q.z-b.z,v=dx*r.x+dz*r.z;return Math.abs(dx*f.x+dz*f.z)<16&&v<0&&v>-5})?' (passing a parked car)':''};
+    const works=S.works??[],closed=works.flatMap(w=>w.things.filter(t=>t.kind==='cone'));
+    const passing=b=>{const {f,r}=axes(b.heading);if(closed.some(q=>far(q,b)<25))return ' (passing roadworks)';return parked.some(q=>{const dx=q.x-b.x,dz=q.z-b.z,v=dx*r.x+dz*r.z;return Math.abs(dx*f.x+dz*f.z)<16&&v<0&&v>-5})?' (passing a parked car)':''};
     /** What stands in a line of sight, or null. */
     function blocks(eye,p,things){
       for(const t of things){
@@ -106,7 +119,7 @@ export async function marker(){
 
     // (All that can stand in a picture and stays: houses, trees, posts, signs, lights, parked cars.)
     const stops=new TrafficSignals(P).stops,plan=polesOf(P),front=q=>({x:-Math.sin(q.heading),z:Math.cos(q.heading)});
-    const still=[...tallThings(P,S.layout,S.signs),...F.inTheWay(parked.map(b=>({...b,height:1.5}))),
+    const still=[...tallThings(P,S.layout,S.signs),...F.inTheWay([...parked.map(b=>({...b,height:1.5})),...works.flatMap(w=>w.things).filter(t=>WORKS_HIGH[t.kind]).map(t=>({...t,height:WORKS_HIGH[t.kind]}))]),
       ...F.lightsInTheWay([...plan.primaries,...plan.secondaries.filter(p=>!p.on)].map(p=>({id:`signal-${p.on===undefined?'light':'secondary'}-${p.stop.id}`,x:p.x,z:p.z,faces:[front(p.stop),...plan.secondaries.filter(q=>q.on&&q.on===p.stop&&p.on===undefined).map(q=>front(q.stop))]})))];
     /** What picture.mjs measures of the picture as it was taken: its faults by name, and how bad it is all in all. */
     function measured(s,screen,users){
@@ -159,6 +172,10 @@ export async function marker(){
       if(own.off)mark('learner-off-road','learner','the learner\'s car is not on a road');
       if(own.kerb>.1)mark('learner-kerb','learner',`the learner's car is ${own.kerb} m over the kerb`);
       if(own.middle>OVER.learner&&!own.turning)mark('learner-middle','learner',`the learner's car is ${own.middle} m over the middle line${passing(car)}`);
+      if(own.astride>OVER.learner)mark('learner-astride','learner',`the learner's car is ${own.astride} m over the line between two lanes${passing(car)}`);
+      const given=challenge?signalGiven(challenge,s.stage):null,side=s.car.indicator;
+      if(given&&side!==given&&!(given==='right'&&side==='left'))mark('learner-signal','learner',`the learner's car signals ${side==='off'?'nothing':side}, and its signal ${given} was given at the question before`);
+      if(challenge?.turn==='left'&&side==='right'||!challenge?.turn&&challenge&&side!=='off'&&!challenge.passes)mark('learner-signal','learner',`the learner's car signals ${side}, and ${challenge.turn?'turns left':'goes ahead'}`);
       if(own.hatching>.1)mark('learner-hatching','learner',`the learner's car is ${own.hatching} m on the hatching`);
 
       const line_=set?.pause.kind==='stop'?toLine(car):null;
@@ -188,7 +205,7 @@ export async function marker(){
           if(row.on!=='carriageway'&&!u.route&&u.crowd!=='talking'){
             const {f}=axes(u.heading);
             for(let d=.5;d<=ROAD_NEAR;d+=.5){const p={x:u.x+f.x*d,z:u.z+f.z*d};
-              if(surface(p)==='carriageway'){if(toCrossing(p)>CROSSING_NEAR&&!/^waiting/.test(u.id))mark('faces-road',u.id,`${name(u)} ${u.walking?'walks towards':'stands facing'} the road ${d} m ahead, no crossing there`);break}}
+              if(surface(p)==='carriageway'){if(toCrossing(p)>CROSSING_NEAR&&!/^waiting/.test(u.id))mark(u.walking?'walks-to-road':'faces-road',u.id,`${name(u)} ${u.walking?'walks towards':'stands facing'} the road ${d} m ahead, no crossing there`);break}}
           }
         }else{
           const l=line(u);Object.assign(row,l.kerb?{kerb:l.kerb}:{},l.middle!==undefined?{middle:l.middle}:{});
@@ -200,10 +217,14 @@ export async function marker(){
         if(house)mark('in-building',u.id,`${name(u)} is inside a building`);
         rows.push(row);
       }
+      // How much of a street is in the picture: people, traffic, parked cars within 80 m.
+      const {position:at,forward:ahead_,halfAcross}=s.camera,shown=p=>{const x=p.x-at[0],z=p.z-at[2],on=x*ahead_[0]+z*ahead_[2],l=Math.hypot(ahead_[0],ahead_[2])||1;return on/l>1&&Math.abs(x*ahead_[2]-z*ahead_[0])/l<on/l*halfAcross&&Math.hypot(x,z)<80};
+      const street={people:users.filter(u=>u.kind==='person'&&!about.has(u.id)&&shown(u)).length,traffic:s.traffic.filter(shown).length,parked:parked.filter(shown).length};
+      if(!street.people&&!street.traffic)mark('empty-street','',`nobody about but who is asked about${street.parked?` (${street.parked} parked)`:', and no parked car'}`);
       // Bodies in one another.
       const bodies=[car,...users.filter(u=>u.away<=NEAR),...parked.filter(b=>far(b,car)<=NEAR)];
       for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){
-        const a=bodies[i],b=bodies[j];if(a.kind==='parked'&&b.kind==='parked'||a.crowd&&b.crowd||far(a,b)>8)continue;
+        const a=bodies[i],b=bodies[j];if(a.kind==='parked'&&b.kind==='parked'||far(a,b)>8)continue;
         const by=overlap(a,b);if(by>.12)mark('overlap',a.id,`${name(a)} and ${name(b)} are ${r2(by)} m in one another`);
       }
       // The road user the question is about: in the picture, above the panel, and with nothing before it.
@@ -227,8 +248,8 @@ export async function marker(){
         else if(px<12)mark('subject-small',id,`${name(u)} is ${px} pixels high, ${Math.round(u.away)} m off`);
       }
       return {route:id,scenario:s.challenge,title:challenge?.title,stage:s.stage,said:challenge?.still??challenge?.instruction,state:set?.state,safe:stage?.safe,answer:stage?.explain,model:s.model,
-        panelTop:Math.round(s.panelTop),panel:s.panel,file:s.file,shot:s.shot,leftOut:s.leftOut,simTime:r1(s.time),car:{x:r2(car.x),z:r2(car.z),headingDeg:r1((car.heading/RAD%360+360)%360),mph:r1(s.car.speed*2.237),signal:s.car.indicator,on:surface(car),middle:own.middle??null,kerb:own.kerb??0,hatching:own.hatching??0,toLine:line_?.to??null},
-        lights:s.lights,subject:seen,users:rows,marks,numbers:measured({...s,gone:seen.some(q=>q.gone)},s.screen??'upright',users)};
+        panelTop:Math.round(s.panelTop),panel:s.panel,file:s.file,shot:s.shot,leftOut:s.leftOut,simTime:r1(s.time),car:{x:r2(car.x),z:r2(car.z),headingDeg:r1((car.heading/RAD%360+360)%360),mph:r1(s.car.speed*2.237),signal:s.car.indicator,on:surface(car),middle:own.middle??null,kerb:own.kerb??0,hatching:own.hatching??0,...(own.astride?{astride:own.astride}:{}),toLine:line_?.to??null},
+        lights:s.lights,subject:seen,users:rows,marks,street,numbers:measured({...s,gone:seen.some(q=>q.gone)},s.screen??'upright',users)};
     };
   }
   return {place,route,asked,ids:ALL_ROUTES.map(r=>r.id),close:()=>E.vite.close()};
