@@ -3233,7 +3233,7 @@ export class Traffic implements SimModule{
         }
         // (One that cannot come by until this one goes, its queue waiting for another that waits for this: this one goes.)
         else if(theirs&&y.waited>MAKE_ROOM&&theirs.car.speed<.3&&this.heldUpBy(theirs)!==d&&this.waitsOn(theirs,car.id)){d.yieldTo=undefined;d.faceOff=-10}
-        else{target=0;why=`letting ${y.for} by`;want=Math.max(want,tuckIn)}
+        else{target=0;why=`letting ${y.for} by`;want=Math.max(want,Math.min(tuckIn,this.parkedRoom(d,1.5,true).left))}
       }
       // Going by the learner (round it, or tucked in to make room): kept clear of it sideways until by, not back to the
       // middle of its lane alongside it, into it.
@@ -3645,9 +3645,9 @@ export class Traffic implements SimModule{
 
   /** How far across its way it can be here, by the cars parked beside it (metres left of its way): at most `left`, for those
    * on its own side; at least `right`, for those on the other. `behind`: and as far back as this, for one backing. */
-  private parkedRoom(d:Driver,behind=0):{left:number;right:number}{
+  private parkedRoom(d:Driver,behind=0,always=false):{left:number;right:number}{
     const room={left:Infinity,right:-Infinity};
-    if(!this.options.learnerWay||!d.leg.road||d.leg.lane<=0)return room;
+    if(!this.options.learnerWay&&!always||!d.leg.road||d.leg.lane<=0)return room;
     const p=d.car.pose.position,fx=Math.sin(d.car.pose.heading),fz=-Math.cos(d.car.pose.heading),hw=d.car.halfWidth+.1;
     for(const q of this.parkedBy(d)){
       const dx=q.x-p.x,dz=q.z-p.z,along=dx*fx+dz*fz,reach=d.car.halfLength+(q.halfLength??2.2);
@@ -3993,7 +3993,7 @@ export class Traffic implements SimModule{
     const behindLearner=b.for==='learner'&&Math.cos(learner.pose.heading-car.pose.heading)>.85;
     // (Nor beside the cones of roadworks: just past them, its tail swung in among those behind it. Bredbury.)
     if(d.leg.road&&!behindLearner&&!nearWorks(this.works,pos)){
-      let tuck=Math.min(d.leg.lane+.55,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1,this.parkedRoom(d,1.5).left);
+      let tuck=Math.min(d.leg.lane+.55,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1,this.parkedRoom(d,1.5,true).left);
       // (On a corner, only as far as its wheels stay on the road.)
       const lane=laneAt(d.leg,d.s);
       if(Math.abs(tuck-lane)>.05&&this.bending(d))tuck=lane+(tuck-lane)*([1,.75,.5,.25].find(k=>this.onRoad(d,lane+(tuck-lane)*k))??0);
