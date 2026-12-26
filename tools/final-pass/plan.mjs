@@ -21,7 +21,7 @@ if(process.argv[5]==='watch'){
 }
 // (`try` for the others: a set's question with its `laneClear` and without, in more patterns, and its six checks. The routes as set:challenge.)
 if(process.argv[5]==='try'){
-  const sets=process.argv[3].split(',').map(q=>q.split(':')),near=(s,c,off)=>`cp "$RUNNER_TEMP/final-pass/near.test.ts" tests/unit/zz-near.test.ts && NEAR='${s} ${c}' SEEDS=${off?'1,4,7,8,14':'4,14,8,1,7'} ${off?'OFF=1 ':''}npx vitest run tests/unit/zz-near.test.ts --testTimeout=7200000 | grep -E '^NEAR|FAIL|Error'`;
+  const sets=process.argv[3].split(',').map(q=>q.split(':')),near=(s,c,off)=>`cp "$RUNNER_TEMP/final-pass/near.test.ts" tests/unit/zz-near.test.ts && NEAR='${s} ${c}' SEEDS=${off?'1,4,7,8,14':'4,14,8,1,7'} ${off?'OFF=1 ':''}npx vitest run --reporter=default tests/unit/zz-near.test.ts --testTimeout=7200000 | grep -E '^NEAR|FAIL|Error'`;
   const runs=[...sets.map(([s,c])=>({tool:'near',cmd:near(s,c)})),...sets.map(([s])=>({tool:'drives',cmd:`ROUTES=${s} npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=7200000`})),...sets.map(([s,c])=>({tool:'near',cmd:near(s,c,true)}))];
   console.log(JSON.stringify([0,1,2,3].map(k=>({name:`try-${k+1}`,browser:false,run:runs.filter((_,i)=>i%4===k)}))));process.exit(0);
 }

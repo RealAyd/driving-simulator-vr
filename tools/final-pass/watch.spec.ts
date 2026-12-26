@@ -4,7 +4,7 @@ import {test} from '@playwright/test';
 const LINKS=['./?tiles=0&go=scenario/salisbury-1/3','./?go=scenario/brentwood-1','./?tiles=0&go=scenario/brentwood-1'];
 for(const link of LINKS)test(`watch ${link}`,async({page})=>{
   test.setTimeout(500_000);
-  const from=Date.now(),say=(s:string)=>console.log(`${((Date.now()-from)/1000).toFixed(0)} s  ${s}`),asked=new Map<string,number>();
+  const from=Date.now(),say=(s:string)=>console.log(`at ${((Date.now()-from)/1000).toFixed(0)} s: ${s}`),asked=new Map<string,number>();
   page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')say(`console: ${m.text().slice(0,200)}`)});
   page.on('pageerror',e=>say(`page error: ${e.message.slice(0,200)}`));
   page.on('request',r=>asked.set(r.url(),Date.now()));
