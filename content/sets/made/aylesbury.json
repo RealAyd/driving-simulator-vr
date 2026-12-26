@@ -1,0 +1,29 @@
+{
+ "centre": "aylesbury",
+ "scene": "aylesbury-route-1",
+ "had": 2,
+ "made": 4,
+ "sevens": 0,
+ "cars": [],
+ "left": [],
+ "paused": [
+  {
+   "set": "aylesbury-7",
+   "why": "paused: six sets for now"
+  },
+  {
+   "set": "aylesbury-8",
+   "why": "paused: six sets for now"
+  },
+  {
+   "set": "aylesbury-9",
+   "why": "paused: six sets for now"
+  },
+  {
+   "set": "aylesbury-10",
+   "why": "paused: six sets for now"
+  }
+ ],
+ "minutes": 70,
+ "on": "d3b6ca0f5"
+}
