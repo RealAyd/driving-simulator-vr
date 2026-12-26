@@ -3,6 +3,7 @@ import {applyPose,rotationYFromHeading} from '../engine/babylonAdapter';
 import {Color3,CreateBox,Mesh,StandardMaterial,TransformNode,VertexData,type Scene} from '../engine/babylon';
 import type {Appearance} from '../world/crowd';
 import type {Figure} from '../world/peopleMesh';
+import type {Thing} from '../world/peopleWith/things';
 import type {CarModel} from '../assets/models';
 import {release,type RoadUserModel} from '../assets/roadUserModels';
 import type {FollowingVehicle} from './followingVehicle';
@@ -28,12 +29,14 @@ const waitingLook=(t:number):{look?:'left'|'right'}=>{const c=t%7;return c<1.6?{
 
 /** A road user on foot that walks a fixed path (a decision test's pedestrian): standing until it sets off, walking
  * along its path and on along the pavement, drawn while it is seen. */
-export function walkerFigure(p:{id:string;pose:import('../contracts').Pose;speed:number;started:boolean;seen:boolean;walkingOn:boolean;walked:number},look:Appearance,
+export function walkerFigure(p:{id:string;def?:{with?:Thing|undefined};pose:import('../contracts').Pose;speed:number;started:boolean;seen:boolean;walkingOn:boolean;walked:number;atKerb?:boolean},look:Appearance,
   groundAt:(x:number,z:number)=>number):Figure{
   return {
-    id:`actor-${p.id}`,look,visible:()=>p.seen,
-    pose:()=>({x:p.pose.position.x,y:groundAt(p.pose.position.x,p.pose.position.z),z:p.pose.position.z,heading:p.pose.heading,stride:p.walked,
-      walking:p.started&&(p.speed>.05||p.walkingOn)})
+    id:`actor-${p.id}`,look,visible:()=>p.seen,...(p.def?.with?{with:p.def.with}:{}),
+    pose:t=>({x:p.pose.position.x,y:groundAt(p.pose.position.x,p.pose.position.z),z:p.pose.position.z,heading:p.pose.heading,stride:p.walked,
+      walking:p.started&&(p.speed>.05||p.walkingOn),
+      // (Waiting to cross, they look along the road both ways.)
+      ...(!p.started||p.atKerb?waitingLook(t):{})})
   };
 }
 
@@ -359,7 +362,7 @@ export type {Indicating} from './vehicleLights';
 export interface Lamps{side:()=>Indicating;time:()=>number;speed?:()=>number;simTime?:()=>number;lightsOn?:()=>boolean}
 
 /** Drives a vehicle's lamps from its road user's state (see Lamps); call each frame. */
-function lampDriver(lights:VehicleLights,lamps:Lamps):()=>void{
+export function lampDriver(lights:VehicleLights,lamps:Lamps):()=>void{
   const brakes=new BrakeWatch();
   return ()=>{
     const on=lamps.lightsOn?.()??false;
@@ -382,7 +385,7 @@ function lampsOn(scene:Scene,root:TransformNode,id:string,key:string,options:Lam
  * `lamps`: what drives a car's lamps (indicators, brake, head and tail lamps): see Lamps.
  */
 export function vehicleVisual(scene:Scene,id:string,colourNow:string|(()=>string),pose:()=>import('../contracts').Pose,shape:'car'|'cyclist'='car',visible:()=>boolean=()=>true,model:CarModel|null=null,length=4.3,
-  lamps?:Lamps){
+  lamps?:Lamps,/** Adds to it as drawn (the root still at the origin). */dress?:(root:TransformNode)=>void){
   const root=new TransformNode(`actor-${id}`,scene),paintNow=()=>typeof colourNow==='string'?colourNow:colourNow();
   let drive:(()=>void)|null=null,colour=paintNow();
   const flash=()=>{if(drive&&visible())drive()};
@@ -390,6 +393,7 @@ export function vehicleVisual(scene:Scene,id:string,colourNow:string|(()=>string
     const copy=model.instantiate(root,id,colour,length);
     const lights=lamps?lampsOn(scene,root,id,`${model.spec.id}:${length}`,{vertexColours:true,highBrake:true},model.lens(copy)):null;
     if(lights&&lamps)drive=lampDriver(lights,lamps);
+    dress?.(root);
     let travelled=0,last=pose().position;
     return {
       update(){

@@ -55,7 +55,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'chertsey-london-1',
   title:'Chertsey: Pyrcroft Road and Free Prae Road',
   scene:'chertsey-london-route-1',
-  briefing:'Chertsey, Pyrcroft Road and Free Prae Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chertsey, Pyrcroft Road and Free Prae Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-338,z:430.5,headingDeg:212.5},
   // The test centre's way out, Hanworth Lane, The Knoll, Bell Bridge Road, the Pyrcroft Road roundabout, Pyrcroft Road,
   // Guildford Street, Heriot Road, London Street, Pound Road, Free Prae Road, Eastworth Road, Queen Street, Station Road,
@@ -63,10 +63,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // centre's way in.
   through:pts([[-380,448],[-440,336],[-390,50],[-240,-46],[-150,-110],[75,-215],[300,-385],[426,-190],[340,75],[175,214],[127,254],
     [50,268],[-138,129],[-320,147],[-405,188],[-436,339],[-380,448],[-345,434]]),
-  // Kept right past the signal post on the kerb at the Pyrcroft Road lights. And pulled in to the kerb on Free Prae Road
-  // (no cars parked along it: room for the cyclist to pass). (Back by Queen Street, not round the Eastworth Road
-  // roundabout into Victory Road: its tight exit put the car on the footway, a post on the splitter island beside it.)
-  shifts:[{from:p(-248.4,-57.1),to:p(-235.1,-53.1),left:-.4},
+  shifts:[
     {from:p(376.7,-31.3),to:p(371.7,-11.9),left:.6}],
   actors:[
     {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(EXIT_CAR)},
@@ -401,13 +398,13 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The grey car coming along Bridge Road towards you was a few seconds away, and turning right you give way to it. The examiner had to stop the car.'}},
+              message:'The grey car coming towards you was a few seconds away, and turning right you give way to it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the grey car coming along Bridge Road towards you has priority over you turning right.'
+          explain:'Wait: the grey car coming towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

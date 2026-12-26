@@ -19,7 +19,9 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
   briefing:'Perth (Arran Road), Dunkeld Road, Bute Drive and Arran Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-284.68,z:-301.22,headingDeg:161.76},
   through:[p(-230,-130),p(-350,-130),p(50,360),p(310,520),p(390,350),p(535,20),p(150,-360),p(15,-180),p(-260,-210),p(-220,-587)],
-  shifts:[{from:p(-349.2,-127.6),to:p(-352,-130.4),left:0.9},{from:p(227.8,563.9),to:p(231.8,564.1),left:-0.6},{from:p(333,-214.7),to:p(312.8,-229.5),left:0.5}],
+  // (The second: off the Gowans Terrace roundabout a little nearer its own kerb. A bus turning left on to it swung round within .2 m
+  // of the car.)
+  shifts:[{from:p(227.8,563.9),to:p(231.8,564.1),left:-0.6},{from:p(240,564.3),to:p(250,555.8),left:.35},{from:p(333,-214.7),to:p(312.8,-229.5),left:0.5}],
   actors:[
     {id:'gowans-roundabout-car',name:'grey car',colour:'#555b63',speed:8,path:pts(GOWANS_ROUNDABOUT_CAR)},
     {id:'bute-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(BUTE_CROSSING_PEDESTRIAN)},
@@ -595,7 +597,8 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
       starts:[{actor:'cyclist',at:p(389.8,-173.7),delay:0}],
       endAt:p(312.8,-229.5),
       selfCancel:false,
-      quiet:[{x:313,z:-229,radius:30}],
+      // (And the cyclist's way up to the car: everyday cars standing in it held the cyclist up, and the car at the kerb with it.)
+      quiet:[{x:313,z:-229,radius:30},{x:350,z:-202,radius:22},{x:385,z:-177,radius:26},{x:420,z:-151,radius:32}],
       place:{
         approach:{pause:{kind:'moving',at:p(333,-214.7)},frame:{yaw:-15,pitch:28},state:'On Bute Drive.'},
         stopped:{pause:{kind:'stop',at:p(312.8,-229.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -746,7 +749,8 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
       instructAt:p(312.8,-229.5),
       starts:[{actor:'cyclist',at:p(389.8,-173.7),delay:0}],
       endAt:p(284.5,-250.1),
-      quiet:[{x:313,z:-229,radius:34}],
+      // (And the cyclist's way up to the car, as above.)
+      quiet:[{x:313,z:-229,radius:34},{x:350,z:-202,radius:22},{x:385,z:-177,radius:26},{x:420,z:-151,radius:32}],
       place:{
         check:{pause:{kind:'stop',at:p(312.8,-229.5)},when:{actor:'cyclist',at:p(330.6,-217.9)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(312.8,-229.5)},when:{actor:'cyclist',at:p(282.1,-251.9)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}

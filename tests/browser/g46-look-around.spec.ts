@@ -16,7 +16,7 @@ test('G46: 360° observation sweeps the moving-off checks and holds on the cycli
   await pick(page,'moving-off');
   await read(page,"forceVariant('cyclist-then-late-car')");
   await page.click('#start-practice');
-  await expect.poll(()=>read(page,'session()')).toBe('running');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   const look=page.locator('#look-around');
   await expect(look).toBeVisible();
   // Once the cyclist is on its way, still well behind.

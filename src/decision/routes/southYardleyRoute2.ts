@@ -70,7 +70,7 @@ export const SOUTH_YARDLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
   shifts:[{from:p(281.46,823.25),to:p(275.7,852.67),left:.5},
     // Into the Castle Lane roundabout: kept 0.3 m in from the splitter island's bollard on the right (the car, put
     // back at the line by Skip ahead, clipped it).
-    {from:p(706.49,567.45),to:p(707.57,592.21),left:.3},
+    
     // Out on to Highwood Avenue: kept wide of the kerb's corner on the left (the line skimmed it).
     {from:p(733.71,633.81),to:p(728.82,641.7),left:-.8},
     // Out on to Castle Lane: kept in from the splitter's bollard on the right, from the mouth on (any sooner, the car cuts
@@ -533,6 +533,7 @@ export const SOUTH_YARDLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(86.16,-287.01),
       // The junction, Barn Lane to the right, where the orange car comes from (with the end of Wagon Lane), and to the
       // left, where it goes.
+      laneClear:true,
       quiet:[{x:125,z:-290,radius:18},{x:175,z:-292,radius:30},{x:85,z:-287,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(130.43,-249.23)},frame:{yaw:0,pitch:22},state:'Approaching the end of Richmond Road.'},

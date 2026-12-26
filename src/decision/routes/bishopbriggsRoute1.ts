@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CADDER_ROUNDABOUT_CAR,COLE_ROAD_ROUNDABOUT_CAR,CROSSHILL_CROSSING_PEDESTRIAN,CYCLIST,KIRKINTILLOCH_PEDESTRIAN,TORRANCE_ROUNDABOUT_CAR} from './bishopbriggsRoute1Paths';
+import {CADDER_ROUNDABOUT_CAR,COLE_ROAD_ROUNDABOUT_CAR,CROSSHILL_CROSSING_PEDESTRIAN,CROSSHILL_TURN_ROUND_CAR,CYCLIST,TORRANCE_ROUNDABOUT_CAR} from './bishopbriggsRoute1Paths';
 
 /**
  * Bishopbriggs, Crosshill Road and Kirkintilloch Road: eight challenges from the test centre on Crosshill Road. Chosen from the map and the published evidence (content/packs/bishopbriggs/ROUTES.md). Scene bishopbriggs-route-1
@@ -28,6 +28,8 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
+  'crosshill-turn-round':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(531.6,36.3)},when:{actor:'crosshill-turn-round-car',at:p(551,48.6)},frame:{yaw:-60,pitch:40,shift:-4},
+    state:'At the give way line of the roundabout.'}},
   'crosshill-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(23.1,-34.0)},lights:'red',when:{actor:'crosshill-crossing-pedestrian',at:p(54.6,-44.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Crosshill Road, the crossing just ahead.'}},
   'cole-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-117.2,-4.9)},when:{actor:'cole-road-roundabout-car',at:p(-134.6,-24.1)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -49,11 +51,11 @@ export const BISHOPBRIGGS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   through:pts([[55,-43],[272,148],[550,48],[272,148],[0,-32],[-230,54],[-510,190],[-650,295],[-500,-125],[-380,-335],[-240,-240],[-150,-85],[-100,-8]]),
   shifts:[{from:p(-492.9,185.2),to:p(-515.3,196.2),left:.5}],
   actors:[
+    {id:'crosshill-turn-round-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(CROSSHILL_TURN_ROUND_CAR)},
     {id:'crosshill-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CROSSHILL_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'cole-road-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(COLE_ROAD_ROUNDABOUT_CAR)},
     {id:'cadder-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(CADDER_ROUNDABOUT_CAR)},
-    {id:'kirkintilloch-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(KIRKINTILLOCH_PEDESTRIAN)},
     {id:'torrance-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(TORRANCE_ROUNDABOUT_CAR)}
   ],
   challenges:[
@@ -118,6 +120,68 @@ export const BISHOPBRIGGS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
           explain:'Look both ways along the crossing, then go: the pedestrian was across.'
+        }
+      ]
+    },
+    {
+      id:'crosshill-turn-round',
+      turn:'right',
+      title:'Roundabout, all the way round (second exit)',
+      where:'Crosshill Road at the roundabout at its far end, second exit, back along Crosshill Road',
+      instruction:'At the roundabout, take the second exit, back along Crosshill Road, please.',
+      instructAt:p(474.0,67.0),
+      starts:[{actor:'crosshill-turn-round-car',at:p(474.0,67.0),delay:0}],
+      endAt:p(477.7,68.9),
+      quiet:[{x:550,z:30,radius:18},{x:517,z:47,radius:14}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(508.1,51.3)},frame:{yaw:0,pitch:22},state:'On Crosshill Road, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(531.6,36.3)},when:{actor:'crosshill-turn-round-car',at:p(551,48.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(531.6,36.3)},when:{actor:'crosshill-turn-round-car',at:p(543.8,18.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: you are going all the way round, back along Crosshill Road.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+          ],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          next:{then:'line'},
+          explain:'Interior and right mirrors, then signal right.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','creep','give-way','go'],
+          neutral:['look-left'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
+              message:'The white car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
+              message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
+          ],
+          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Give way: the white car coming round from your right was close.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['look-left','mirror-interior'],
+          rules:[
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Look right again just before you go: another car may be coming round.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The white car had gone by and nothing else was coming round: this was the time to go.'}}
+          ],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look right again, then go: the white car had gone by.'
         }
       ]
     },
@@ -413,54 +477,6 @@ export const BISHOPBRIGGS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
           explain:'Look right again, then go: the grey car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'kirkintilloch-pedestrian',
-      title:'Pedestrian stepping out',
-      where:'Kirkintilloch Road, someone stepping out',
-      instruction:'Follow the road ahead, please.',
-      instructAt:p(-627.8,98.6),
-      starts:[{actor:'kirkintilloch-pedestrian',at:p(-627.8,98.6),delay:0}],
-      endAt:p(-579.5,12.2),
-      quiet:[{x:-598,z:44,radius:26}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-617.1,79.4)},when:{actor:'kirkintilloch-pedestrian',at:p(-599.0,43.6)},frame:{yaw:0,pitch:28},
-          state:'On Kirkintilloch Road.'},
-        held:{pause:{kind:'stop',at:p(-605.3,58.5)},when:{actor:'kirkintilloch-pedestrian',at:p(-592.9,47.0)},frame:{yaw:0,pitch:26},
-          state:'Stopped short of where the pedestrian crossed.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'wait',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
-              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
-              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
-          ],
-          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
-          next:{wait:'held',go:'held'},
-          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
-        },
-        {
-          id:'held',safe:'go',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
-          neutral:['mirror-interior','mirror-left'],
-          rules:[
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
-              message:'The pedestrian was across: this was the time to go on.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
-          ],
-          accepted:[['go'],['mirror-interior','go']],
-          next:{go:'done'},
-          explain:'Go on: the pedestrian was across.'
         }
       ]
     },

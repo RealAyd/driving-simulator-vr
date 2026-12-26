@@ -67,10 +67,11 @@ test('G73: a scenario set is not offered in the phone\'s holder, where its quest
 });
 
 test('G73: a download that stalls counts as failed: the app opens without the model, and a set says it did not open',async({page})=>{
-  // (Answered never: 20 seconds each.)
+  // (Answered never: 20 seconds each, on top of the app's own opening, which without a graphics card can take most of a minute.)
+  test.setTimeout(240_000);
   await page.route(u=>/traffic-car-01-parked/.test(u.pathname),()=>{});
   await page.goto('./?tiles=0');
-  await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:120_000});
   await page.route('**/scenes/**',()=>{});
   await page.click('[data-tab=drive]');
   await page.evaluate(()=>void (window as any).__drivingPractice.openDecision('lanark-1'));

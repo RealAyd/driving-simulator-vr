@@ -1,5 +1,6 @@
 import {z} from 'zod';
 import {addMappedCrossings} from './mappedCrossings';
+import {addMappedLights} from './mappedLights';
 
 /**
  * Location definition (the physical environment). Scenarios and assessment
@@ -141,6 +142,8 @@ export const SignalGroupSchema=z.object({
   stops:z.array(SignalStopSchema).min(1),
   /** Signal crossings (ids) that are part of this set. */
   crossings:z.array(z.string()).default([]),
+  /** Lights in mid-road where the map has no crossing: where its studs are (world/signalLines.ts). */
+  studs:z.array(z.object({roadId:z.string(),along:z.number(),width:z.number()}).strict()).optional(),
   source:z.string().optional()
 }).strict();
 
@@ -333,7 +336,9 @@ export const LocationSchema=z.object({
   streetParking:z.number().min(0).max(1).default(0),
   /** Where no car is parked at the kerb, and no post, lamp or sign stands: it would be in the way of a decision route's car
    * or road users. */
-  kerbClear:z.array(z.object({x:z.number(),z:z.number()})).optional(),
+  kerbClear:z.array(z.object({x:z.number(),z:z.number(),to:z.object({x:z.number(),z:z.number()}).optional()})).optional(),
+  /** Roadworks a set has on its road (world/roadworks): the side driven at `headingDeg` closed from `x`, `z` on. */
+  works:z.array(z.object({x:z.number(),z:z.number(),headingDeg:z.number(),length:z.number(),lights:z.literal(true).optional()})).optional(),
   /** Where a route's scenarios are (`at`): people gather round them, clear of the ways its own people walk (crowd.ts);
    * and nothing solid stands on those, nor where its cars go (`driven`: routeWays.ts). `seen`: what is to be seen at its questions,
    * as lines from the learner's car (townscape.ts). */
@@ -380,5 +385,5 @@ export function parseLocation(data:unknown):Location{
     throw new Error('Invalid location file:\n'+result.error.issues
       .map(i=>`  ${i.path.join('.')||'(root)'}: ${i.message}`).join('\n'));
   }
-  return addMappedCrossings(result.data);
+  return addMappedLights(addMappedCrossings(result.data));
 }

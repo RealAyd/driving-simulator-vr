@@ -14,6 +14,7 @@ test('G1: interior mirror shows the real scene behind, correctly oriented, and u
   await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
   await pick(page,'zebra');
   await page.click('#start-practice');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   await page.waitForTimeout(800);
 
   const rect=(await read(page,'mirrors()'))[0];
@@ -64,6 +65,7 @@ test('G1: road sits under the car, kerb raises it, and braking from 30 mph stops
   await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
   await pick(page,'zebra');
   await page.click('#start-practice');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
 
   const start=await read(page,'vehicle()');
   expect(start.position.y).toBeCloseTo(0,6);         // carriageway surface
@@ -79,6 +81,8 @@ test('G1: road sits under the car, kerb raises it, and braking from 30 mph stops
     const tick=(t:number)=>{const c=dp.vehicle();log.push({t,speed:c.speed,x:c.position.x,z:c.position.z,brake:dp.lastControls()?.brake??0});if(c.speed>0||log.length<3)requestAnimationFrame(tick)};
     requestAnimationFrame(tick);
   });
+  // (A frame in the log before the brake: at a low frame rate the first one it held could already have the brake on.)
+  await page.waitForFunction(()=>((window as any).__brakeLog as {brake:number}[]).some(f=>f.brake===0),null,{timeout:30_000});
   await page.keyboard.up('KeyW');
   await page.keyboard.down('Space');
   await page.waitForFunction(()=>(window as any).__drivingPractice.vehicle().speed===0,null,{timeout:60_000});
@@ -145,6 +149,7 @@ test('G1: rendering smoke test: frames keep rendering while driving (software fr
   await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
   await pick(page,'zebra');
   await page.click('#start-practice');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   await page.waitForTimeout(1000);
   await read(page,'resetPerf()');
   await page.keyboard.down('KeyW');

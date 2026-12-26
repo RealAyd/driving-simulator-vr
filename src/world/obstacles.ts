@@ -29,6 +29,12 @@ export function boxesOverlap(a:Box,b:Box):boolean{
     ||apart(Math.sin(b.heading),-Math.cos(b.heading))||apart(Math.cos(b.heading),Math.sin(b.heading)));
 }
 
+/** How deep two rectangles are in one another: the least way (metres) that parts them; 0 or less, clear of each other. */
+export function overlapDepth(a:Box,b:Box):number{
+  const dx=b.cx-a.cx,dz=b.cz-a.cz,far=(q:Box,x:number,z:number)=>q.halfD*Math.abs(x*Math.sin(q.heading)-z*Math.cos(q.heading))+q.halfW*Math.abs(x*Math.cos(q.heading)+z*Math.sin(q.heading));
+  return Math.min(...[a.heading,a.heading+Math.PI/2,b.heading,b.heading+Math.PI/2].map(h=>{const x=Math.sin(h),z=-Math.cos(h);return far(a,x,z)+far(b,x,z)-Math.abs(dx*x+dz*z)}));
+}
+
 /** Grid cell size for finding the boxes near a vehicle (metres). */
 const CELL=20;
 

@@ -55,7 +55,7 @@ export const FARNBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'farnborough-1',
   title:'Farnborough: Farnborough Road and Alexandra Road',
   scene:'farnborough-route-1',
-  briefing:'Farnborough, Farnborough Road and Alexandra Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Farnborough, Farnborough Road and Alexandra Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the test centre's car park, on its aisle, facing the way out.
   start:{x:-729.5,z:551,headingDeg:180},
   // The car park aisle and the way out to Hercules Way, Hercules Way south to Aerospace Boulevard, Aerospace Boulevard
@@ -70,7 +70,7 @@ export const FARNBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-540,628.6),to:p(-526,627.5),left:-.6},{from:p(-506,625.8),to:p(-503.7,625.1),left:.3},{from:p(-483.9,607.8),to:p(-470,610.5),left:-1.5},{from:p(717.3,71),to:p(723,142.1),left:.6},
     // (Coming back, kept between the island's corner and the splitter's bollard on the way out of the Aerospace Boulevard
     // roundabout, west.)
-    {from:p(-498.2,635.6),to:p(-500.3,632.6),left:-1.3},{from:p(-505,628.3),to:p(-515.5,629.4),left:.6}],
+    {from:p(-505,628.3),to:p(-515.5,629.4),left:.6}],
   actors:[
     {id:'hercules-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(HERCULES_CAR)},
     // On the zebra over Aerospace Boulevard, from the pavement on the car's left across to the central reservation.

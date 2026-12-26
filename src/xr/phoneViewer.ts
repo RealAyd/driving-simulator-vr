@@ -78,7 +78,9 @@ export class HeadTracker{
 
   get receiving():boolean{
     const last=this.stamps.at(-1);
-    return last!==undefined&&performance.now()-last<500;
+    // (Or, after one long frame, not silent for long counted frame by frame: the buttons looked at would go and come
+    // back, and the one looked at would be pressed twice.)
+    return last!==undefined&&(performance.now()-last<500||this.silence<500);
   }
 
   get rate():number{

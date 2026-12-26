@@ -49,7 +49,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
   id:'glasgow-baillieston-2',
   title:'Glasgow (Baillieston): Easterhouse and Westerhouse Road',
   scene:'glasgow-baillieston-route-2',
-  briefing:'Glasgow (Baillieston), Easterhouse and Westerhouse Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Glasgow (Baillieston), Easterhouse and Westerhouse Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:195.4,z:421.0,headingDeg:180},
   // Parkway Court, Springhill Parkway east to its roundabout and on to the Easterhouse Road lights, Easterhouse Road north
   // over the M8, Westerhouse Road west, Bogbain Road, Wardie Road, Baldinnie Road, Aberdalgie Road, Easterhouse Road back
@@ -60,7 +60,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
     {from:p(257.8,481.2),to:p(266.0,481.9),left:.5},
     // Off the roundabout on the way back, a tight left between the pavement's corner and the bollard on Springhill
     // Parkway's splitter: wide round the ring (toward the island), then to the left of the way off.
-    {from:p(276.0,496.9),to:p(271.0,490.0),left:-1.4},{from:p(264.0,483.7),to:p(257.6,483.4),left:1.2},
+    {from:p(264.0,483.7),to:p(257.6,483.4),left:1.2},
     // Pulled in to the kerb on Westerhouse Road, past the bus stop.
     {from:p(346,-355.1),to:p(339.7,-356.5),left:.35}
   ],

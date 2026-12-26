@@ -20,7 +20,7 @@ test('G9: the Moving off street is dressed from every view; parked cars and scen
   await pick(page,'moving-off');
   await read(page,"forceVariant('car-then-cyclist')");
   await page.click('#start-practice');
-  await expect.poll(()=>read(page,'session()')).toBe('running');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   await read(page,'freezeTime(true)');
   await read(page,'countDrawCalls()');
 

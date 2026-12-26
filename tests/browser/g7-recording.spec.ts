@@ -19,8 +19,8 @@ async function startMovingOff(page:Page,variant:string){
   await expect(page.locator('#exercise-briefing')).toContainText('A purple car may approach from behind on your right, and a yellow cyclist may approach from behind on your left.');
   await read(page,`forceVariant('${variant}')`);
   await page.click('#start-practice');
-  // (On a phone's size the picture is measured behind the loading card first.)
-  await expect.poll(()=>read(page,'variant()'),{timeout:60_000}).toBe(variant);
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
+  expect(await read(page,'variant()')).toBe(variant);
 }
 const tap=(page:Page,selector:string)=>page.locator(selector).dispatchEvent('pointerdown');
 const go=async(page:Page,down:boolean)=>page.locator('[data-hold=throttle]').dispatchEvent(down?'pointerdown':'pointerup');

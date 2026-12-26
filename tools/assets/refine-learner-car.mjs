@@ -7,7 +7,9 @@
 //     turn per clip; carSpecs wheelLoopMetres).
 //   * Glass of its own: the windows, painted dark in the body's colours, become a 'Screens' primitive, so the app
 //     gives them the glass finish (reflections) like the other cars' glass.
-// In place; a file already refined (it has a WheelSpin clip) is skipped. Then meshopt-compressed as compress-models.mjs.
+// In place. A file already refined (it has a WheelSpin clip) only has glass that was left with the body moved to the
+// windows (the middle of the back window, until December 2026); one with none left is skipped. Then meshopt-compressed as
+// compress-models.mjs.
 //
 //   node refine-learner-car.mjs public/assets/models/vehicles/v2/v2-peugeot-208.glb public/assets/models/vehicles/batch-b-compact-hatchback.glb
 //
@@ -23,7 +25,7 @@ await MeshoptEncoder.ready;await MeshoptDecoder.ready;
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
 
 const doc=await io.read(carFile),root=doc.getRoot();
-if(root.listAnimations().some(a=>a.getName()==='WheelSpin')){console.log(`${carFile}: already refined`);process.exit(0)}
+const refined=root.listAnimations().some(a=>a.getName()==='WheelSpin');
 const before=fs.statSync(carFile).size;
 await doc.transform(dequantize());
 const buffer=root.listBuffers()[0];
@@ -31,8 +33,9 @@ const accessor=(type,array)=>doc.createAccessor().setType(type).setArray(array).
 const tris=()=>root.listMeshes().reduce((n,m)=>n+m.listPrimitives().reduce((k,p)=>k+p.getIndices().getCount()/3,0),0);
 const trisBefore=tris();
 
-// Every mesh's node transform baked into its vertices (so the parts' corners can be matched across meshes).
-for(const node of root.listNodes()){
+// Every mesh's node transform baked into its vertices (so the parts' corners can be matched across meshes; a refined
+// file's wheels turn about their own nodes, which stay).
+if(!refined)for(const node of root.listNodes()){
   const mesh=node.getMesh();if(!mesh)continue;
   transformMesh(mesh,node.getWorldMatrix());
   node.setTranslation([0,0,0]).setRotation([0,0,0,1]).setScale([1,1,1]);
@@ -57,15 +60,44 @@ function setCorners(p,{P,C,N}){
 // ---- Glass: the dark faces of the windows' part (4.001) above the waistline, within the body's sides ----
 const prims=root.listMeshes().flatMap(m=>m.listPrimitives().map(p=>({mesh:m,p})));
 const lights=prims.find(x=>x.p.getMaterial()?.getName()==='4.001');
+/** Whether a triangle (its corners in the car's own metres, its colours linear) is window glass. */
+function isGlass(at,colour){
+  const y=(at[1]+at[4]+at[7])/3,x=(at[0]+at[3]+at[6])/3;
+  const e1=[at[3]-at[0],at[4]-at[1],at[5]-at[2]],e2=[at[6]-at[0],at[7]-at[1],at[8]-at[2]];
+  const area=Math.hypot(e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0])/2;
+  // (Linear colours: sRGB 48 is 0.03. A pane, larger than any lamp's dark face, may be a shade lighter at a corner: the
+  // middle of the back window is, and drawn as plain black it left two grey triangles of glass beside it.)
+  const least=area>.05?.05:.03;
+  for(let k=0;k<3;k++)for(let ch=0;ch<3;ch++)if(colour[k*4+ch]>least)return false;
+  // (Not the door mirrors, out beyond the body's sides: a mirror's dark back is not glass.)
+  return y>.66&&Math.abs(x)<.84;
+}
+if(refined){
+  const {P,C}=corners(lights.p),src=lights.p.getAttribute('NORMAL'),idx=lights.p.getIndices(),v=[0,0,0];
+  const M=root.listNodes().find(n=>n.getMesh()===lights.mesh).getWorldMatrix(),keep={P:[],C:[],N:[]},glass={P:[],C:[],N:[]};
+  for(let t=0;t<P.length/9;t++){
+    const at=[];
+    for(let k=0;k<3;k++){const [x,y,z]=P.slice(t*9+k*3,t*9+k*3+3);for(let a=0;a<3;a++)at.push(M[a]*x+M[4+a]*y+M[8+a]*z+M[12+a])}
+    const to=isGlass(at,C.slice(t*12,t*12+12))?glass:keep;
+    to.P.push(...P.slice(t*9,t*9+9));to.C.push(...C.slice(t*12,t*12+12));
+    for(let k=0;k<3;k++){src.getElement(idx.getScalar(t*3+k),v);to.N.push(...v)}
+  }
+  if(!glass.P.length){console.log(`${carFile}: already refined`);process.exit(0)}
+  const f=a=>new Float32Array(a),windows=lights.mesh.listPrimitives().find(p=>p.getMaterial()?.getName()==='Screens');
+  const old=corners(windows),oldN=[],n=windows.getAttribute('NORMAL'),wi=windows.getIndices();
+  for(let k=0;k<wi.getCount();k++){n.getElement(wi.getScalar(k),v);oldN.push(...v)}
+  setCorners(lights.p,{P:f(keep.P),C:f(keep.C),N:f(keep.N)});
+  setCorners(windows,{P:f([...old.P,...glass.P]),C:null,N:f([...oldN,...glass.N])});
+  await doc.transform(weld(),prune(),quantize(),meshopt({encoder:MeshoptEncoder,level:'medium'}));
+  await io.write(carFile,doc);
+  console.log(`${carFile}: ${glass.P.length/9} triangles more of glass, ${before} -> ${fs.statSync(carFile).size} bytes, ${trisBefore} -> ${tris()} triangles`);
+  process.exit(0);
+}
 const glassMat=doc.createMaterial('Screens').setBaseColorFactor([.02,.025,.03,1]).setRoughnessFactor(.1).setMetallicFactor(0);
 {
   const {P,C}=corners(lights.p),keep={P:[],C:[]},glass={P:[],C:[]};
   for(let t=0;t<P.length/9;t++){
-    const y=(P[t*9+1]+P[t*9+4]+P[t*9+7])/3,x=(P[t*9]+P[t*9+3]+P[t*9+6])/3;
-    // (Linear colours: sRGB 48 is 0.03.)
-    let dark=true;for(let k=0;k<3;k++)for(let ch=0;ch<3;ch++)if(C[(t*3+k)*4+ch]>.03)dark=false;
-    // (Not the door mirrors, out beyond the body's sides: a mirror's dark back is not glass.)
-    const to=dark&&y>.66&&Math.abs(x)<.84?glass:keep;
+    const to=isGlass(P.slice(t*9,t*9+9),C.slice(t*12,t*12+12))?glass:keep;
     to.P.push(...P.slice(t*9,t*9+9));to.C.push(...C.slice(t*12,t*12+12));
   }
   setCorners(lights.p,{P:new Float32Array(keep.P),C:new Float32Array(keep.C),N:new Float32Array(keep.P.length)});

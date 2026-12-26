@@ -22,9 +22,9 @@ export function renderDecisionResults(target:HTMLElement,report:DecisionReport,r
   target.hidden=false;
   target.append(el('p','The app\'s assessment of your decisions, not an official test result.','decision-disclaimer'));
   for(const c of report.challenges){
-    const card=el('section',undefined,`decision-result worst-${c.worst??'none'}`);
+    const card=el('section',undefined,`decision-result worst-${c.tooMany?'serious':c.worst??'none'}`);
     const head=el('div',undefined,'decision-result-head');
-    head.append(el('h3',c.title),el('span',STATUS[c.worst??'none'],'decision-status'));
+    head.append(el('h3',c.title),el('span',c.tooMany?'Too many minor faults':STATUS[c.worst??'none'],'decision-status'));
     card.append(head,el('p',`${c.where}. “${c.instruction}”`,'decision-where'));
     for(const d of c.decisions){
       const item=el('div',undefined,'decision-step');

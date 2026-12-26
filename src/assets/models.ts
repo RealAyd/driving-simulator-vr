@@ -1,14 +1,19 @@
 import {packed} from '../world/packed';
-import {Color3,CreateBox,Matrix,Mesh,StandardMaterial,TransformNode,Vector3,VertexData,type AbstractMesh,type Scene} from '../engine/babylon';
+import {Color3,CreateBox,Matrix,Mesh,Quaternion,StandardMaterial,TransformNode,Vector3,VertexData,type AbstractMesh,type Scene} from '../engine/babylon';
 import {CellStream,type StreamRange} from '../world/cellStream';
 import {isStaleImport,reportStaleBuild} from '../app/staleBuild';
 import {VertexBuffer} from '@babylonjs/core/Buffers/buffer';
+import type {FloatArray,IndicesArray} from '@babylonjs/core/types';
 import type {AssetContainer} from '@babylonjs/core/assetContainer';
 import type {AnimationGroup} from '@babylonjs/core/Animations/animationGroup';
 import type {BaseTexture} from '@babylonjs/core/Materials/Textures/baseTexture';
 
 import {CAR_MODELS,PART_LOOK,parkedModelIds,parkedSize,partMaterialName,vehiclePart,type CarModelId,type CarModelSpec,type VehiclePart} from './carSpecs';
 import {fetchArriving,whileArriving} from './arriving';
+import {parkedShape,type Geometry} from './workShapes';
+import {paintBus} from './busPaint';
+import type {BusColours} from './busColours';
+import type {ParkedVan} from '../world/parkedVans';
 import {versioned} from './versioned';
 import {ClothPlugin} from './cloth';
 import {applyFinish,applyParkedFinish,reflectivity,type FinishKind,cloneSharing} from './vehicleFinish';
@@ -204,6 +209,9 @@ export class CarModel{
     return holder;
   }
 
+  /** Draws its livery in other colours, on every copy. */
+  relivery(now:BusColours):void{if(this.spec.livery)paintBus(this.container.meshes,this.spec.livery,now)}
+
   /** Gives a copy another body colour. */
   repaint(copy:TransformNode,colour:string):void{const p=this.paints.get(copy);if(p)p.diffuseColor=Color3.FromHexString(colour)}
 
@@ -261,56 +269,51 @@ export class CarModel{
     w.group.goToFrame(w.group.from+t*(w.group.to-w.group.from));
   }
 
-  /** Adds this model's triangles, posed in the world and with colours baked in (body in `colour`), to `target`. */
-  bakeInto(target:BakedGeometry,scene:Scene,colour:string,x:number,y:number,z:number,heading:number):void{
-    const entries=this.container.instantiateModelsToScene(name=>`bake-${name}`,false,{doNotInstantiate:true});
-    const holder=new TransformNode('bake',scene);
-    holder.position.set(x,y,z);
-    holder.rotation.y=-heading+this.spec.yawOffset;
-    const size=parkedSize(this.spec),centreHeight=size.height*.45;
-    holder.scaling.setAll(size.scale);
-    for(const root of entries.rootNodes)root.parent=holder;
-    const paint=Color3.FromHexString(colour);
-    const p=new Vector3(),n=new Vector3();
-    for(const mesh of holder.getChildMeshes(false)){
-      if(!(mesh instanceof Mesh)||mesh.getTotalVertices()===0)continue;
-      const world=mesh.computeWorldMatrix(true);
-      const positions=mesh.getVerticesData(VertexBuffer.PositionKind)!,normals=mesh.getVerticesData(VertexBuffer.NormalKind),indices=mesh.getIndices()!;
+  /** The model's meshes as they are baked: what each is made of and where it lies in the model, looked up once (a street has hundreds of parked cars). */
+  private parts:BakedPart[]|null=null;
+  private bakedParts():BakedPart[]{
+    const local=(o:TransformNode)=>Matrix.Compose(o.scaling,o.rotationQuaternion??Quaternion.FromEulerVector(o.rotation),o.position);
+    return this.parts??=this.container.rootNodes.flatMap(root=>[root,...root.getChildMeshes(false)]).flatMap((mesh):BakedPart[]=>{
+      if(!(mesh instanceof Mesh)||mesh.getTotalVertices()===0)return [];
+      const lies:Matrix[]=[];
+      for(let o:TransformNode|null=mesh;o;o=o.parent as TransformNode|null)lies.unshift(local(o));
+      const positions=mesh.getVerticesData(VertexBuffer.PositionKind)!;
       // Glass tinted dark, as the moving cars' is (pale glass on a white or brown car read as one colour). The parts in
       // their shared look are already (vehiclePart).
-      const name=mesh.material?.name??'',own=(mesh.material as StandardMaterial|null)?.diffuseColor??Color3.Gray();
-      const c=this.painted(name)?paint:GLASS.test(name)&&!name.startsWith('vehicle-part-')?own.scale(.28):own;
+      const name=mesh.material?.name??'',painted=this.painted(name),tint=GLASS.test(name)&&!name.startsWith('vehicle-part-')?.28:1;
       // Colours baked into the vertices (the new set's parked models, from their textures), where there are some.
-      const vc=this.painted(mesh.material?.name)?null:mesh.getVerticesData(VertexBuffer.ColorKind);
-      const stride=vc&&positions.length?vc.length/(positions.length/3):4;
       // (Already in gamma space: converted at load.)
-      const colourAt=(v:number):[number,number,number]=>vc?[vc[v*stride]!,vc[v*stride+1]!,vc[v*stride+2]!]:[c.r,c.g,c.b];
+      const colours=painted?null:mesh.getVerticesData(VertexBuffer.ColorKind);
       // How much it reflects (the vertex alpha: see applyParkedFinish): each part as its finish.
       const part=/^vehicle-part-(.+)$/.exec(name)?.[1] as VehiclePart|undefined;
-      const shine=this.painted(name)?reflectivity('paint'):GLASS.test(name)&&!part?reflectivity('glass'):part?reflectivity(PART_FINISH[part]):.3;
-      const base=target.positions.length/3;
-      if(normals){
-        for(let i=0;i<positions.length;i+=3){
-          Vector3.TransformCoordinatesFromFloatsToRef(positions[i]!,positions[i+1]!,positions[i+2]!,world,p);
-          Vector3.TransformNormalFromFloatsToRef(normals[i]!,normals[i+1]!,normals[i+2]!,world,n);n.normalize();
-          target.positions.push(p.x,p.y,p.z);target.normals.push(n.x,n.y,n.z);target.colors.push(...colourAt(i/3),shine);
-        }
-        for(const i of indices)target.indices.push(base+i);
-        continue;
-      }
+      return [{mesh,lies,positions,normals:mesh.getVerticesData(VertexBuffer.NormalKind),indices:mesh.getIndices()!,colours,stride:colours&&positions.length?colours.length/(positions.length/3):4,
+        colour:painted?null:()=>((mesh.material as StandardMaterial|null)?.diffuseColor??Color3.Gray()).scale(tint),
+        shine:painted?reflectivity('paint'):GLASS.test(name)&&!part?reflectivity('glass'):part?reflectivity(PART_FINISH[part]):.3}];
+    });
+  }
+
+  /** Adds this model's triangles, posed in the world and with colours baked in (body in `colour`), to `target`. */
+  bakeInto(target:BakedGeometry,colour:string,x:number,y:number,z:number,heading:number):void{
+    const size=parkedSize(this.spec),centreHeight=size.height*.45;
+    const stands=Matrix.Compose(new Vector3(size.scale,size.scale,size.scale),Quaternion.FromEulerAngles(0,-heading+this.spec.yawOffset,0),new Vector3(x,y,z));
+    const paint=Color3.FromHexString(colour);
+    const p=new Vector3(),n=new Vector3();
+    for(const {mesh,lies,positions,normals,indices,colours,stride,colour:own,shine} of this.bakedParts()){
+      const world=lies.reduce((to,m)=>m.multiply(to),stands),c=own?.()??paint,base=target.positions.length/3;
       // No normals (simplified parked-car models): made once per model (smoothNormals) in the mesh's own frame.
-      const local=smoothNormals(mesh,Vector3.TransformCoordinates(new Vector3(x,y+centreHeight,z),Matrix.Invert(world)));
-      for(let i=0;i<positions.length;i+=3){
+      const facing=normals??smoothNormals(mesh,Vector3.TransformCoordinates(new Vector3(x,y+centreHeight,z),Matrix.Invert(world)));
+      for(let i=0,v=0;i<positions.length;i+=3,v+=stride){
         Vector3.TransformCoordinatesFromFloatsToRef(positions[i]!,positions[i+1]!,positions[i+2]!,world,p);
-        Vector3.TransformNormalFromFloatsToRef(local[i]!,local[i+1]!,local[i+2]!,world,n);n.normalize();
-        target.positions.push(p.x,p.y,p.z);target.normals.push(n.x,n.y,n.z);target.colors.push(...colourAt(i/3),shine);
+        Vector3.TransformNormalFromFloatsToRef(facing[i]!,facing[i+1]!,facing[i+2]!,world,n);n.normalize();
+        target.positions.push(p.x,p.y,p.z);target.normals.push(n.x,n.y,n.z);
+        if(colours)target.colors.push(colours[v]!,colours[v+1]!,colours[v+2]!,shine);else target.colors.push(c.r,c.g,c.b,shine);
       }
       for(const i of indices)target.indices.push(base+i);
     }
-    entries.dispose();
-    holder.dispose();
   }
 }
+/** A mesh of a model as it is baked: its own data, how it lies in the model (from the outside in), and its colour (none: the body's paint). */
+interface BakedPart{mesh:Mesh;lies:Matrix[];positions:FloatArray;normals:FloatArray|null;indices:IndicesArray;colours:FloatArray|null;stride:number;colour:(()=>Color3)|null;shine:number}
 
 /**
  * Normals for a mesh that has none (the simplified parked-car models), in its own frame, made once per model: each
@@ -368,14 +371,16 @@ export async function loadCarModels(scene:Scene):Promise<Map<CarModelId,CarModel
   return new Map(ids.map((id,i)=>[id,models[i]!]));
 }
 
-export interface ParkedCar{model:CarModelId;colour:string;x:number;y:number;z:number;heading:number}
+export interface ParkedCar{model:CarModelId;colour:string;x:number;y:number;z:number;heading:number;/** Drawn as this van, where the car would stand. */van?:ParkedVan}
 
 /**
  * All parked cars of a location as one static mesh with one material (colours
  * baked into the vertices): a single draw call however many cars there are.
  * A car whose model is missing is drawn as a plain box of the same size.
  */
-export function bakeParkedCars(scene:Scene,parent:TransformNode,cars:ParkedCar[],models:Map<CarModelId,CarModel|null>,stream:StreamRange|null=null):CellStream{
+export function bakeParkedCars(scene:Scene,parent:TransformNode,cars:ParkedCar[],models:Map<CarModelId,CarModel|null>,stream:StreamRange|null=null):CellStream&{
+  /** Those not standing there for now (roadworks), until told otherwise: the meshes built again for it. */
+  without(away:(car:ParkedCar)=>boolean):Mesh[]}{
   const material=new StandardMaterial('parked-cars',scene);
   material.specularColor=new Color3(.22,.22,.22);
   material.backFaceCulling=false;
@@ -388,11 +393,27 @@ export function bakeParkedCars(scene:Scene,parent:TransformNode,cars:ParkedCar[]
     const key=`${Math.floor(car.x/100)},${Math.floor(car.z/100)}`;
     (sections.get(key)??sections.set(key,[]).get(key)!).push(car);
   }
-  return new CellStream(100,sections.keys(),function*(key){
-    const mesh=yield* bakeSection(scene,parent,`parked-cars-${key}`,sections.get(key)!,models,material);
+  let gone=new Set<ParkedCar>();
+  const cells=new CellStream(100,sections.keys(),function*(key){
+    const mesh=yield* bakeSection(scene,parent,`parked-cars-${key}`,sections.get(key)!.filter(c=>!gone.has(c)),models,material);
     mesh.addLODLevel(160,null);
     return [mesh];
   },stream);
+  return Object.assign(cells,{without(away:(car:ParkedCar)=>boolean){
+    const next=new Set(cars.filter(away)),keys=new Set([...gone,...next].filter(c=>gone.has(c)!==next.has(c)).map(c=>`${Math.floor(c.x/100)},${Math.floor(c.z/100)}`));
+    gone=next;return cells.again(keys);
+  }});
+}
+
+/** A shape of our own among them (a van), at its place. */
+function bakeShape(g:BakedGeometry,s:Geometry,at:ParkedCar):void{
+  const base=g.positions.length/3,cos=Math.cos(at.heading),sin=Math.sin(at.heading);
+  for(let i=0;i<s.positions.length;i+=3){
+    const x=s.positions[i]!,z=s.positions[i+2]!,nx=s.normals[i]!,nz=s.normals[i+2]!;
+    g.positions.push(at.x+x*cos-z*sin,at.y+s.positions[i+1]!,at.z+x*sin+z*cos);g.normals.push(nx*cos-nz*sin,s.normals[i+1]!,nx*sin+nz*cos);
+  }
+  for(const c of s.colors)g.colors.push(c);
+  for(const i of s.indices)g.indices.push(base+i);
 }
 
 /** A section's cars as one mesh (a step for each car, and one for the mesh). */
@@ -400,8 +421,9 @@ function* bakeSection(scene:Scene,parent:TransformNode,name:string,cars:ParkedCa
   const g:BakedGeometry={positions:[],normals:[],colors:[],indices:[]};
   for(const car of cars){
     yield;
+    if(car.van){bakeShape(g,parkedShape(car.van.as,car.van.look),car);continue}
     const model=models.get(car.model);
-    if(model){model.bakeInto(g,scene,car.colour,car.x,car.y,car.z,car.heading);continue}
+    if(model){model.bakeInto(g,car.colour,car.x,car.y,car.z,car.heading);continue}
     const spec=parkedSize(CAR_MODELS[car.model]);
     const box=VertexData.CreateBox({width:spec.width,depth:spec.length,height:spec.height*.85});
     const c=Color3.FromHexString(car.colour),base=g.positions.length/3;

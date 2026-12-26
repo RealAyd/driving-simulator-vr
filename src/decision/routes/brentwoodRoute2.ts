@@ -50,7 +50,8 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [128,956],[243,755],[366,505],[447,321],[520,10],[473,16]]),
   // Pulled in to the kerb on London Road; and over to the middle of the narrow one-way link round the island at
   // Albert Street (the lane path keeps to its right-hand edge there).
-  shifts:[{from:p(-791,-345.5),to:p(-806.9,-337.2),left:0.58},{from:p(391,437),to:p(392.2,432.8),left:1}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-791,-345.5),to:p(-806.9,-337.2),left:0.58}],
   actors:[
     // Waiting at the Crescent Road zebra, the far side, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[514.8,-273.5],[522.4,-265.9],[518.8,-262]])},
@@ -64,7 +65,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'warley-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(WARLEY_CAR)},
     {id:'drive-car',name:'black car',colour:'#1f2328',speed:9,path:pts(DRIVE_CAR)},
     // Along the footway past the test centre's way in, from ahead.
-    {id:'tc-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts([[514.6,31],[514.6,-2]])}
+    {id:'tc-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts([[514.6,24.4],[514.6,-2]])}
   ],
   challenges:[
     {
@@ -203,7 +204,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'pullup-van',at:p(-585.4,-448.6),delay:0}],
       endAt:p(-804.3,-338.6),
       selfCancel:false,
-      quiet:[{x:-719,z:-385,radius:26},{x:-790,z:-346,radius:40}],
+      quiet:[{x:-540,z:-471,radius:14},{x:-719,z:-385,radius:26},{x:-790,z:-346,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(-693,-395.6)},frame:{yaw:20,pitch:28},state:'On London Road, Westwood Avenue ahead on the left, a van behind.'},
         stopped:{pause:{kind:'stop',at:p(-804.3,-338.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

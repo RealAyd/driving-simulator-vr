@@ -5,6 +5,7 @@ import {giveWayLines,type GiveWayLine,type Vehicle} from '../../src/assessment/g
 import {MockTestAssessor} from '../../src/assessment/mockTest';
 import {layoutSignage} from '../../src/world/signage';
 import {planSignalPoles} from '../../src/world/signalLights';
+import {onCrossing} from '../../src/world/zebraBeacons';
 import {layoutTownscape} from '../../src/world/townscape';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import {roadHalfWidth,surfaceAt} from '../../src/world/roadGeometry';
@@ -83,7 +84,7 @@ describe('at the line painted',()=>{
 describe('the light and the sign stand by their line',()=>{
   it('a side road coming in at the line: the light is just past it, not 8 m back (Macclesfield)',async()=>{
     const place=await loadCentre('macclesfield'),{stops}=new TrafficSignals(place),stop=stops.find(s=>s.id==='signals-3-5')!;
-    const at=planSignalPoles(stops,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway').primaries.find(p=>p.stop===stop)!;
+    const at=planSignalPoles(stops,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway',onCrossing(place)).primaries.find(p=>p.stop===stop)!;
     const on=(at.x-stop.x)*Math.sin(stop.heading)-(at.z-stop.z)*Math.cos(stop.heading);
     expect(at.pole).toBe(true);expect(on).toBeGreaterThan(-3.1);expect(on).toBeLessThan(6.1);
   },60_000);

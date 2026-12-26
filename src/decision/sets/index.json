@@ -60,6 +60,7 @@
 {"key":"swindon","centre":"Swindon","place":71,"sets":[[1,"Swindon: Roughmoor Way and Tewkesbury Cross",0],[2,"Swindon: Sparcells and Purton Road",0]]},
 {"key":"guildford","centre":"Guildford","place":72,"sets":[[1,"Guildford: Moorfield Road and Woking Road",1]]},
 {"key":"goodmayes-london","centre":"Goodmayes (London)","place":73,"sets":[[1,"Goodmayes (London): High Road and Felbrigge Road",5]]},
+{"key":"paisley","centre":"Paisley","place":301,"sets":[[1,"Paisley: Linwood Road and Griffin Avenue",9]]},
 {"key":"ballachulish","centre":"Ballachulish","sets":[[1,"Ballachulish: Loan Fern and West Laroch",0,"held"]]},
 {"key":"lairg","centre":"Lairg","sets":[[1,"Lairg: Main Street and Saval Road",0,"held"]]},
 {"key":"isle-of-skye-broadford","centre":"Isle of Skye (Broadford)","sets":[[1,"Broadford: Main Road and Ford Road",0,"held"]]},
@@ -320,4 +321,5 @@
 {"key":"ullapool","centre":"Ullapool","place":298,"sets":[[1,"Ullapool: Riverside Terrace and Shore Street",14]]},
 {"key":"aberfeldy","centre":"Aberfeldy","sets":[[1,"Aberfeldy: Kenmore Street and Dunkeld Street",0,"held"]]},
 {"key":"isles-of-scilly","centre":"Isles of Scilly","sets":[[1,"Isles of Scilly: Telegraph Road and Old Town Lane",0,"held"]]},
-{"key":"barra","centre":"Barra","place":286,"sets":[[1,"Barra: Castlebay and Rathad na Horgh",6]]}]}
+{"key":"barra","centre":"Barra","place":286,"sets":[[1,"Barra: Castlebay and Rathad na Horgh",6]]},
+{"key":"barry","centre":"Barry","sets":[[1,"Barry: Ffordd y Mileniwm and Broad Street",0,"held"]]}]}

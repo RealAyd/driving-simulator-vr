@@ -65,7 +65,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
     {id:'hill-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(HILL_CAR)},
     {id:'king-car',name:'blue car',colour:'#1e3a8a',speed:12,path:pts(KING_CAR)},
     // Across Kingstanding Road's northbound carriageway on the crossing, from the central reservation into the car's lane.
-    {id:'king-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[91.7,-916],[87.6,-916.8],[83.6,-917.6]])},
+    {id:'king-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[92.7,-915.8],[87.6,-916.8],[83.6,-917.6]])},
     // Behind the car along Shady Lane, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'waiting-car',name:'black car',colour:'#1f2328',speed:7,waits:true,path:pts(WAITING_CAR)}
@@ -79,7 +79,8 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
       instruction:'When you\'re ready, drive out of the test centre, and at the end of the road turn right, please.',
       instructAt:p(-294.7,4.6),
       // (Set going as the car moves off, so it comes up Birdbrook Road as the car reaches the line.)
-      starts:[{actor:'left-car',at:p(-294.7,4.6),delay:1}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'left-car',at:p(-298.4,-19.7),delay:1}],
       endAt:p(-332.8,-43.8),
       // The end of Rodlington Avenue, Birdbrook Road to the left, where the white car comes from, and to the right, where
       // it goes.

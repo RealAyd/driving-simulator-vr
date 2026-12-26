@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Falklands Approach, at the edge of Parthenon Drive.'}},
   'east-lancs-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(135.9,-467.3)},lights:'red',when:{actor:'slip-pedestrian',at:p(127.8,-508.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Townsend Avenue, the East Lancashire Road lights ahead. They are red.'}},
-  'walton-hall-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-249.2,-325.7)},lights:'red',when:{actor:'walton-pedestrian',at:p(-279,-300.3)},frame:{yaw:0,pitch:52,shift:-6},
+  'walton-hall-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-243.2,-329.2)},lights:'red',when:{actor:'walton-pedestrian',at:p(-279,-300.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On East Lancashire Road, the slip road to Parthenon Drive ahead. Its crossing\'s lights are red.'}},
   // (At the line: the central reserve's railings hide the north-going carriageway to the right until there.)
   'townsend-crossroads':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(6.2,181.6)},when:{actor:'townsend-car',at:p(12.5,204.3)},frame:{yaw:-70,pitch:40,shift:-4},
@@ -55,7 +55,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   id:'norris-green-liverpool-1',
   title:'Norris Green: East Lancashire Road and Parthenon Drive',
   scene:'norris-green-liverpool-route-1',
-  briefing:'Norris Green, East Lancashire Road and Parthenon Drive: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Norris Green, East Lancashire Road and Parthenon Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // On the test centre's way out, facing Falklands Approach.
   start:{x:83.9,z:359.8,headingDeg:139.4},
   // The way out to Falklands Approach, Parthenon Drive north-west to Townsend Avenue, right on to its north-going

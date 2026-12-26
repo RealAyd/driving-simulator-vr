@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CEINIOG_ROUNDABOUT_CAR,CYCLIST,GLADSTONE_ROUNDABOUT_CAR,MILENIWM_CROSSING_PEDESTRIAN} from './barryRoute1Paths';
 
 /**
- * Barry, Ffordd y Mileniwm and Broad Street: eight challenges on a loop from the test centre on Hood Road: right at the lights on to Ffordd y Mileniwm, a signal crossing, the lights by the shops, pulling up and moving off, the Heol Ceiniog roundabout, left at the Gladstone Bridge roundabout on to Broad Street, and left at the lights on to Island Road. Chosen from the map and the published evidence (content/packs/barry/ROUTES.md). Scene barry-route-1
+ * Barry, Ffordd y Mileniwm and Broad Street: eight challenges on a loop from the test centre on Hood Road: right at the lights on to Ffordd y Mileniwm, a signal crossing, round a block on Barry Island and back, the lights by the shops, pulling up and moving off, the Heol Ceiniog roundabout, left at the Gladstone Bridge roundabout on to Broad Street, and left at the lights on to Island Road. Chosen from the map and the published evidence (content/packs/barry/ROUTES.md). Scene barry-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -28,11 +28,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'hood-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-170.0,-71.4)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'hood-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-168.8,-71.7)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Hood Road. They are red.'}},
   'mileniwm-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-241.0,356.2)},lights:'red',when:{actor:'mileniwm-crossing-pedestrian',at:p(-223.0,398.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Ffordd Y Mileniwm, the crossing just ahead.'}},
-  'mileniwm-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-247.9,336.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'mileniwm-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-249.1,336.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Ffordd Y Mileniwm. They are red.'}},
   'ceiniog-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(297.5,-263.1)},when:{actor:'ceiniog-roundabout-car',at:p(305.1,-248.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -48,8 +48,8 @@ export const BARRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   scene:'barry-route-1',
   briefing:'Barry: Ffordd y Mileniwm and Broad Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-253.6,z:-116.7,headingDeg:25},
-  through:pts([[-168,-181],[-246,100],[-232,389],[-233,387],[-241,90],[-11,-101],[115,-210],[221,-249],[458,-251],[459,-251],[221,-249],[81,-343],[-109,-390],[-384,-219],[-458,-59],[-291,-62],[-219,-191],[-261,-107]]),
-  shifts:[{from:p(-172.8,-77.5),to:p(-169.1,-68.3),left:0.6},{from:p(-179.6,501.0),to:p(-170.2,518.6),left:0.7},{from:p(291.3,-252.1),to:p(285.7,-254.3),left:0.5},{from:p(-57.3,-82.4),to:p(-34.6,-93.0),left:0.5}],
+  through:pts([[-168,-181],[-246,100],[-232,389],[-90,626],[-47,621],[46,584],[-9,437],[-90,585],[-241,90],[-11,-101],[115,-210],[221,-249],[458,-251],[459,-251],[221,-249],[81,-343],[-109,-390],[-384,-219],[-458,-59],[-291,-62],[-219,-191],[-261,-107]]),
+  shifts:[{from:p(-172.8,-77.5),to:p(-169.1,-68.3),left:0.6},{from:p(291.3,-252.1),to:p(285.7,-254.3),left:0.5},{from:p(-57.3,-82.4),to:p(-34.6,-93.0),left:0.5}],
   actors:[
     {id:'mileniwm-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MILENIWM_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -69,7 +69,7 @@ export const BARRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-153.2,-7.1),
       quiet:[{x:-150,z:-13,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-170.0,-71.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Hood Road.'},
+        approach:{pause:{kind:'moving',at:p(-168.8,-71.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Hood Road.'},
         line:{pause:{kind:'stop',at:p(-162.6,-51.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-162.6,-51.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
@@ -191,7 +191,7 @@ export const BARRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-271.0,231.7),
       quiet:[{x:-271,z:284,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-247.9,336.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Ffordd Y Mileniwm.'},
+        approach:{pause:{kind:'moving',at:p(-249.1,336.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Ffordd Y Mileniwm.'},
         line:{pause:{kind:'stop',at:p(-255.9,317.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-255.9,317.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

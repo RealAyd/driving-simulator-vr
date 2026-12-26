@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import {pick} from './home';
+import {driving,pick} from './home';
 
 // iPhone 14 Pro Max in landscape (CSS pixels), touch input.
 test.use({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
@@ -18,8 +18,8 @@ async function startMovingOff(page:Page,variant:string){
   await expect(page.locator('#exercise-briefing')).toContainText('A purple car may approach from behind on your right, and a yellow cyclist may approach from behind on your left.');
   await read(page,`forceVariant('${variant}')`);
   await page.click('#start-practice');
-  // (On a phone's size the picture is measured behind the loading card first.)
-  await expect.poll(()=>read(page,'variant()'),{timeout:60_000}).toBe(variant);
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
+  expect(await read(page,'variant()')).toBe(variant);
 }
 const tap=(page:Page,selector:string)=>page.locator(selector).dispatchEvent('pointerdown');
 const go=async(page:Page,down:boolean)=>page.locator('[data-hold=throttle]').dispatchEvent(down?'pointerdown':'pointerup');
@@ -113,6 +113,7 @@ test('G6: pause freezes road users and timing during their approach; restart res
   await page.click('#menu-button');
   await pick(page,'zebra');
   await page.click('#start-practice');
+  await driving(page);
   expect(await read(page,'scenario()')).toBe('crossing-restricted-view');
   expect(await read(page,'passers()')).toEqual([]);
   expect(await read(page,'variant()')).toBeNull();
@@ -125,6 +126,7 @@ test('G6: the guided introduction keeps the car parked (Go does nothing) and off
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'moving-off');
   await page.click('#start-intro');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   await go(page,true);
   await page.waitForTimeout(1500);
   expect((await read(page,'vehicle()')).speed).toBe(0);

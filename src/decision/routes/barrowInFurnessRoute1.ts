@@ -49,7 +49,7 @@ export const BARROW_IN_FURNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   briefing:'Barrow In Furness: Abbey Road and Walney Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-627.8,z:87.2,headingDeg:6},
   through:pts([[-585,-33],[-432,-279],[-303,-505],[-17,-532],[204,-764],[459,-587],[543,-410],[646,-300],[648,-74],[414,183],[159,418],[27,548],[-18,590],[-85,647],[-101,740],[-52,764],[-47,739],[-71,742],[-110,731],[-216,617],[-324,584],[-400,654],[-550,529],[-648,197],[-630,105]]),
-  shifts:[{from:p(-443.4,-461.4),to:p(-445.4,-476.2),left:0.7},{from:p(-135.3,688.4),to:p(-139.8,696.0),left:1},{from:p(246.0,-776.8),to:p(270.7,-780.2),left:0.5}],
+  shifts:[{from:p(-443.4,-461.4),to:p(-445.4,-476.2),left:0.7},{from:p(246.0,-776.8),to:p(270.7,-780.2),left:0.5}],
   actors:[
     {id:'wilkie-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WILKIE_RIGHT_CAR)},
     {id:'schneider-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(SCHNEIDER_ROUNDABOUT_CAR)},

@@ -1,13 +1,16 @@
 import type {Vec2} from '../../contracts';
 import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
+import {passingBus} from '../passingBus';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CROSSING_PEDESTRIAN,CYCLIST,HEDGES_CAR,MOUTH_PEDESTRIAN,PARK_PEDESTRIAN} from './cambridgeBrookmountCourtRoute1Paths';
+import {amberInTime,amberTooLate,greenStillCrossing} from '../lightQuestions';
+import {CROSSING_PEDESTRIAN,CYCLIST,HEDGES_CAR,MOUTH_PEDESTRIAN,PARK_PEDESTRIAN,STOPPED_BUS} from './cambridgeBrookmountCourtRoute1Paths';
 
 /**
- * Cambridge (Brookmount Court), Kings Hedges Road and Milton Road: eight challenges on a loop from the test centre on Kirkwood Road: right on to Kings Hedges Road, its signal crossing, pulling up and moving off, left at the lights from Milton Road into Cambridge Science Park, someone stepping out in the Science Park, someone crossing a side road as the car turns in, and left at the lights from Kings Hedges Drive on to Kings Hedges Road. Chosen from the map and the published evidence (content/packs/cambridge-brookmount-court/ROUTES.md). Scene cambridge-brookmount-court-route-1
+ * Cambridge (Brookmount Court), Kings Hedges Road and Milton Road: eight challenges on a loop from the test centre on Kirkwood Road: a bus at its stop on Kings Hedges Road, that road's signal crossing, pulling up and moving off, left at the lights from Milton Road into Cambridge Science Park, someone stepping out in the Science Park, someone crossing a side road as the car turns in, and left at the lights from Kings Hedges Drive on to Kings Hedges Road. Chosen from the map and the published evidence (content/packs/cambridge-brookmount-court/ROUTES.md). Scene cambridge-brookmount-court-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
+ * The trial of questions that test a decision (lightQuestions.ts, passingBus.ts): the bus, the crossing and the two sets of lights.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
 const p=(x:number,z:number):Vec2=>({x,z});
@@ -28,16 +31,8 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-481.1,-100.7)},when:{actor:'hedges-car',at:p(-451.4,-84.2)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Kirkwood Road, at the edge of Kings Hedges Road.'}},
-  'hedges-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-275.8,102.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-246.3,130.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Kings Hedges Road, the crossing just ahead.'}},
-  'science-park-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(423.3,172.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
-    state:'Approaching the lights on Milton Road. They are red.'}},
   'park-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-229.5,-180.6)},when:{actor:'mouth-pedestrian',at:p(-241,-188)},panel:'right',frame:{yaw:15,pitch:40,shift:-2},
-    state:'Waiting to turn left into the side road.'}},
-  'hedges-drive-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-550.8,-234.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
-    state:'Approaching the lights on Kings Hedges Drive. They are red.'}}
+    state:'Waiting to turn left into the side road.'}}
 };
 
 export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -45,11 +40,12 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
   title:'Cambridge (Brookmount Court): Kings Hedges Road and Milton Road',
   scene:'cambridge-brookmount-court-route-1',
   briefing:'Cambridge (Brookmount Court), Kings Hedges Road and Milton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:-520,z:-55,headingDeg:41},
+  start:{x:-518.9,z:-54.2,headingDeg:38},
   through:pts([[-167.0,217.0],[137.0,550.0],[263.0,402.0],[420.0,211.0],[400.0,75.0],[219.0,136.0],[-40.0,-9.0],[-305.0,-211.0],[-410.0,-300.0],[-468.0,-366.0],[-560.0,-215.0],[-512.0,-135.0],[-500.0,-78.0]]),
   shifts:[{from:p(-31.9,360.0),to:p(-15.2,378.6),left:.5},{from:p(132.7,542.8),to:p(141.0,543.2),left:-.45}],
   actors:[
     {id:'hedges-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HEDGES_CAR)},
+    {id:'stopped-bus',name:'bus',colour:'#c8102e',speed:7,kind:'bus',waits:true,path:pts(STOPPED_BUS)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'park-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PARK_PEDESTRIAN)},
@@ -57,68 +53,24 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
   ],
   challenges:[
     {
-      id:'leave-test-centre',
-      turn:'right',
-      title:'Leaving the test centre: emerging, right turn',
-      where:'The end of Kirkwood Road, right on to Kings Hedges Road',
+      id:'hedges-bus',
+      passes:'stopped-bus',
+      title:'Passing a stopped bus',
+      where:'Kings Hedges Road, the bus stop just past Kirkwood Road',
       instruction:'At the end of the road, turn right, please.',
+      still:'Follow the road ahead, please.',
       instructAt:p(-515.8,-58.1),
-      starts:[{actor:'hedges-car',at:p(-515.8,-58.1),delay:0}],
-      endAt:p(-445.0,-81.9),
-      quiet:[{x:-474,z:-108,radius:16},{x:-440,z:-75,radius:16},{x:-505,z:-130,radius:14}],
+      starts:[{actor:'hedges-car',at:p(-505.0,-71.5),delay:0},{actor:'stopped-bus',at:p(-356.4,13.2),delay:0}],
+      endAt:p(-430.3,-66.9),
+      quietUntil:p(-356.4,13.2),
+      quiet:[{x:-474,z:-108,radius:16},{x:-505,z:-130,radius:14},{x:-449,z:-86,radius:22},{x:-428,z:-65,radius:22},{x:-406,z:-42,radius:22},{x:-386,z:-20,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-506.6,-69.9)},frame:{yaw:0,pitch:22},state:'On Kirkwood Road, Kings Hedges Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-481.1,-100.7)},when:{actor:'hedges-car',at:p(-451.4,-84.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-481.1,-100.7)},when:{actor:'hedges-car',at:p(-500.8,-126.4)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        coming:{pause:{kind:'moving',at:p(-469.4,-106.3)},when:{actor:'hedges-car',at:p(-431.8,-64.0)},frame:{yaw:8,pitch:40,shift:3},
+          state:'On Kings Hedges Road, a bus at its stop ahead.'},
+        clear:{pause:{kind:'stop',at:p(-465.8,-102.8)},when:{actor:'hedges-car',at:p(-500.8,-126.4)},frame:{yaw:8,pitch:40,shift:3},
+          state:'Behind the bus on Kings Hedges Road.'}
       },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Kings Hedges Road know where you are going.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
-          ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
-          rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Kings Hedges Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Kings Hedges Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
-          ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Kings Hedges Road from the right was close.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and Kings Hedges Road was clear: this was the time to go.'}}
-          ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by.'
-        }
-      ]
+      stages:passingBus('white car')
     },
     {
       id:'hedges-crossing',
@@ -131,59 +83,9 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       endAt:p(-227.1,152.3),
       quietUntil:p(-172.3,209.3),
       quiet:[{x:-248,z:132,radius:18},{x:-201,z:181,radius:26}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-275.8,102.1)},lights:'red',frame:{yaw:0,pitch:24},state:'On Kings Hedges Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(-252.0,126.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-247.0,131.3)},frame:{yaw:0,pitch:30},
-          state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-252.0,126.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-251.3,135.5)},frame:{yaw:0,pitch:30},
-          state:'Still at the crossing.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
-          neutral:['mirror-left','mirror-right'],
-          rules:[
-            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
-              message:'The crossing lights were red. Slow down in good time to stop at the line.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Sped up at a crossing',
-              message:'Someone was crossing. Speeding up to get through first puts them at risk.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
-          ],
-          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
-          next:{then:'line'},
-          explain:'Interior mirror, then slow down: the crossing lights were red.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go','horn'],
-          neutral:['look-right','look-left'],
-          rules:[
-            {kind:'unsafe',id:'line',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on with someone crossing',
-              message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
-          ],
-          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait: the pedestrian was on the crossing in front of you.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
-          rules:[
-            {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
-              message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a clear crossing',
-              message:'The pedestrian was across and no one else was waiting: this was the time to go.'}}
-          ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
-        }
-      ]
+      place:{green:{pause:{kind:'stop',at:p(-252.0,126.4)},lights:'green',when:{actor:'crossing-pedestrian',at:p(-247.0,131.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+        state:'Stopped at the crossing. The lights have just turned green.'}},
+      stages:[greenStillCrossing()]
     },
     {
       id:'hedges-pull-up',
@@ -303,53 +205,9 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       lights:p(439.7,136.2),lightsAll:true,
       endAt:p(419.2,93.7),
       quiet:[{x:436,z:112,radius:36},{x:404,z:210,radius:26}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(423.3,172.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Milton Road.'},
-        line:{pause:{kind:'stop',at:p(436.2,140.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(436.2,140.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left in good time: you are turning left at the lights.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
-          ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-right','look-left','mirror-interior'],
-          rules:[
-            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red, with traffic crossing in front. The examiner had to stop the car.'}}
-          ],
-          accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
-          rules:[
-            {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
-              message:'Green means go only if the way is clear. Check the junction for anyone late through before you move off.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the junction was clear: this was the time to go.'}}
-          ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Look right and left, then go: the lights were green and the way was clear.'
-        }
-      ]
+      place:{amber:{pause:{kind:'moving',at:p(423.3,172.2)},lights:'amber',frame:{yaw:0,pitch:44,shift:-4},
+        state:'Approaching the lights on Milton Road. They have just changed to amber.'}},
+      stages:[amberInTime('left')]
     },
     {
       id:'park-pedestrian',
@@ -473,53 +331,9 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       lights:p(-575.64,-188.08),lightsAll:true,
       endAt:p(-539.9,-153.8),
       quiet:[{x:-575,z:-188,radius:22}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-550.8,-234.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Kings Hedges Drive.'},
-        line:{pause:{kind:'stop',at:p(-563.6,-208.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-563.6,-208.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left in good time: you are turning left at the lights.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
-          ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-right','look-left','mirror-interior'],
-          rules:[
-            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red, with traffic crossing in front. The examiner had to stop the car.'}}
-          ],
-          accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
-          rules:[
-            {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
-              message:'Green means go only if the way is clear. Check the junction for anyone late through before you move off.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the junction was clear: this was the time to go.'}}
-          ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Look right and left, then go: the lights were green and the way was clear.'
-        }
-      ]
+      place:{amber:{pause:{kind:'moving',at:p(-560,-215)},lights:'late-amber',frame:{yaw:0,pitch:44,shift:-4},
+        state:'At the lights on Kings Hedges Drive, signalling left. They have just changed to amber.'}},
+      stages:[amberTooLate()]
     }
   ]
 },BEFORE));

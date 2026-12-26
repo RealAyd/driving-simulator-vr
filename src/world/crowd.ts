@@ -1,10 +1,12 @@
 import {Boxes,Spots} from './spots';
 import {all,type Steps} from './steps';
+import {pointToBox} from './collisions';
+import {giveThings,isWith,poseWith} from './peopleWith/way';
 import type {Location,Road,Vec2} from '../contracts';
 import type {StreetLayout} from './streetscape';
 import type {SignPlan} from './signage';
 import {nearBuildings} from './townscape';
-import {onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,surfaceAt} from './roadGeometry';
+import {onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,onRoad,surfaceAt} from './roadGeometry';
 
 /**
  * Background people: a modest number walking along pavements or waiting at
@@ -62,6 +64,7 @@ const TURN=1.2;
 export function personPose(p:Person,t:number):FigurePose{
   // People waiting look along the road now and then (2 s in every 9 s), each at their own moment.
   if(p.kind==='stander'){if(p.talking)return {x:p.x,y:p.y,z:p.z,heading:p.heading,stride:0,walking:false};const c=((t+p.x*7.3)%9+9)%9;return {x:p.x,y:p.y,z:p.z,heading:p.heading,stride:0,walking:false,...(c<2?{look:c<1?'right' as const:'left' as const}:{})}}
+  if(isWith(p))return poseWith(p,t);
   const dx=p.b.x-p.a.x,dz=p.b.z-p.a.z,L=Math.hypot(dx,dz)||1;
   const ux=dx/L,uz=dz/L;
   const walk=L/p.speed,pause=pauseOf(p),leg=walk+pause,cycle=2*leg;
@@ -93,7 +96,7 @@ const ROOM_TO_TURN=3;
  * a road ahead, or beside where they turn round; null when less than `least` is left. */
 function shortOfRoads(location:Location,at:(s:number)=>Vec2,from:number,to:number,least:number,side:number):[number,number]|null{
   const a=at(from),b=at(to),l=Math.hypot(b.x-a.x,b.z-a.z)||1,ux=(b.x-a.x)/l,uz=(b.z-a.z)/l;
-  const within=(p:Vec2,dx:number,dz:number,far:number)=>{for(let d=1;d<=far;d++)if(surfaceAt(location,p.x+dx*d,p.z+dz*d)?.kind==='carriageway')return true;return false};
+  const within=(p:Vec2,dx:number,dz:number,far:number)=>{for(let d=1;d<=far;d++)if(onRoad(location,p.x+dx*d,p.z+dz*d))return true;return false};
   const road=(p:Vec2,way:1|-1)=>within(p,ux*way,uz*way,SHORT_OF_ROAD)||within(p,-uz*side,ux*side,ROOM_TO_TURN);
   while(to-from>=least&&road(at(to),1))to--;
   while(to-from>=least&&road(at(from),-1))from++;
@@ -155,10 +158,11 @@ export function* crowdSteps(location:Location,layout:StreetLayout|null,signs:Sig
     if(options.clearNearsideBehindStart&&lateralLeft>0&&ahead>-70&&ahead<15&&lateralLeft<12)return true;
     return false;
   };
+  const joins=new Boxes(location.junctions.map(({position:{x,z},radius})=>({x,z,r:radius+3,x0:x-radius-3,x1:x+radius+3,z0:z-radius-3,z1:z+radius+3})));
   const onPavement=(p:Vec2,edge=.8)=>{
     const s=surfaceAt(location,p.x,p.z);
     if(s?.kind!=='pavement')return false;
-    if(location.junctions.some(j=>Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius+3))return false;
+    if(joins.at(p).some(j=>Math.hypot(p.x-j.x,p.z-j.z)<j.r))return false;
     return !onOtherCarriageway(location,p.x,p.z,s.roadId,edge);
   };
   const clear=(p:Vec2,margin=.55)=>onPavement(p)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.45)&&!excluded(p);
@@ -220,6 +224,17 @@ export function* crowdSteps(location:Location,layout:StreetLayout|null,signs:Sig
     people.push({kind:'walker',id:`walker-${n}`,a:c.a,b:c.b,y:c.y,out:c.out,speed:1.15+rand()*.4,offset:rand()*60,...person(n*13+5,options.walkers>50&&n%8===3)});
   }
   if(location.gather)yield* gather(location,location.gather,people,(p,margin=.45)=>onPavement(p,margin)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.4));
+  yield;
+  // Some of them with a pram, a dog, a wheelchair or a cane (peopleWith/): where all of it has room.
+  const paved=(x:number,z:number)=>surfaceAt(location,x,z)?.kind==='pavement',
+    // (By where they stand: a town has thousands of parked cars, and this is asked at every step of every way tried.)
+    solid=new Boxes(location.blocks.map(b=>{
+      const {x,z}=b.position,far=Math.hypot(b.size.width,b.size.depth)/2+1;
+      return {pose:{position:{x,y:0,z},heading:b.headingDeg*Math.PI/180},w:b.size.width/2,d:b.size.depth/2,far,x0:x-far,x1:x+far,z0:z-far,z1:z+far};
+    }),10);
+  // (What stands there first: the ground takes the longest to look at.)
+  giveThings(people,(p,r)=>!blocked(p,r+.02)&&!solid.at(p).some(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<b.far&&pointToBox(p.x,p.z,b.pose,b.w,b.d)<r)&&!nearBuilding(p,r+.05)&&!inShelter(p,r)
+    &&onPavement(p)&&paved(p.x+r,p.z)&&paved(p.x-r,p.z)&&paved(p.x,p.z+r)&&paved(p.x,p.z-r));
   return people;
 }
 
@@ -275,7 +290,9 @@ function* gather(location:Location,{at:places,clear}:NonNullable<Location['gathe
       const run=to-s>=STRETCH.least?shortOfRoads(location,p,s,to,STRETCH.least,side):null;
       if(run){
         const a=p(run[0]),b=p(run[1]),l=dist(a,b),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
-        let ok=true;for(let d=0;d<=l&&ok;d+=.75)ok=open({x:a.x+u.x*d,z:a.z+u.z*d});
+        // (Only one whose middle is by a scenario is ever walked: see `near`.)
+        const mid={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
+        let ok=places.some(w=>dist(mid,w)<GATHER);for(let d=0;d<=l&&ok;d+=.75)ok=open({x:a.x+u.x*d,z:a.z+u.z*d});
         if(ok)stretches.push({a,b,y:road.surfaceHeight+road.kerbHeight,key,from:run[0],to:run[1],length:l,out:{x:-u.z*side,z:u.x*side},wide:wide&&lane===0,taken:false});
       }
       s=to+2;

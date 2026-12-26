@@ -53,7 +53,7 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   id:'knaresborough-1',
   title:'Knaresborough: Arnold Kellett Way and Wetherby Road',
   scene:'knaresborough-route-1',
-  briefing:'Knaresborough, Arnold Kellett Way and Wetherby Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Knaresborough, Arnold Kellett Way and Wetherby Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the test centre's car park, on its way out, facing Grimbald Crag Close.
   start:{x:-46,z:161.3,headingDeg:303.4},
   // The car park's way out to Grimbald Crag Close, the Close to Grimbald Crag Way, east round the Grimbald Crag Road
@@ -288,7 +288,8 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       instructAt:p(-646.8,-307.2),
       // (Set going as the car comes along York Road, so they are crossing as the car arrives, whatever held it up.)
       starts:[{actor:'lights-pedestrian',at:p(-646.8,-307.2),delay:0}],
-      lights:p(-744.8,-307.5),lightsAll:true,
+      // (Not all of them green together: the way out of the tight left turn is across Wetherby Road's lane, whose traffic had green too.)
+      lights:p(-744.8,-307.5),
       endAt:p(-733.1,-280.6),
       // The lights, the crossing at the mouth of Wetherby Road (short of its stop line, where its traffic waits), and York
       // Road on both sides of the junction.
@@ -474,7 +475,7 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
         approach:{pause:{kind:'moving',at:p(-437.1,239.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Grimbald Bridge lights.'},
         line:{pause:{kind:'stop',at:p(-415.9,259.3)},lights:'red',when:{actor:'bridge-car',at:p(-398.8,280.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(-415.9,259.3)},lights:'red',when:{actor:'bridge-car',at:p(-433.6,247.1)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-415.9,259.3)},lights:'red',when:{actor:'bridge-car',at:p(-424.7,255.2)},frame:{yaw:0,pitch:30},
           state:'Still at the lights.'}
       },
       stages:[

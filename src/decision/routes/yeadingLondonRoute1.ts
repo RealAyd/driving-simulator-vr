@@ -48,7 +48,8 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   start:{x:220.91,z:290.33,headingDeg:341.98},
   through:pts([[260,200],[185,100],[-90,-79],[-230,-50],[-305,150],[-330,-28],[-300,-108],[-90,-79],[160,70],[290,137],[350,175],[340,201],[305,171],[260,200],[262,288]]),
   // (Pulled in to the kerb to stop; and kept on the one-lane carriageway where Willow Tree Lane runs into the roundabout's three-lane entry, and round the bend at the end of Yeading Fork.)
-  shifts:[{from:p(296.1,153.3),to:p(288.9,146.3),left:1.2},{from:p(15.5,-19.9),to:p(-4.7,-32.9),left:.5},{from:p(-308.0,152.3),to:p(-314.2,157.3),left:1.5}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(15.5,-19.9),to:p(-4.7,-32.9),left:.5},{from:p(-308.0,152.3),to:p(-314.2,157.3),left:1.5}],
   actors:[
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PARKWAY_RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

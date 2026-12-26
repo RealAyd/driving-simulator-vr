@@ -60,7 +60,8 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     [-740,-536],[-721,-500],[-620,-440],[-531,-473]]),
   // Pulled in to the kerb on The Burroughs, past Egerton Gardens (no cars parked along it: room for the cyclist to pass).
   // And kept a little left coming down Heritage Avenue to its roundabout, clear of the bollard on the splitter island.
-  shifts:[{from:p(211.9,467.1),to:p(192.4,493.8),left:0.6},{from:p(-718.6,-474.3),to:p(-720,-462.9),left:.4}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(211.9,467.1),to:p(192.4,493.8),left:0.6}],
   actors:[
     {id:'aero-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(AERO_CAR)},
     {id:'burroughs-van',name:'blue van',colour:'#1e4a7a',speed:10,path:pts(BURROUGHS_VAN)},

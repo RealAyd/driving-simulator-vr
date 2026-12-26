@@ -59,7 +59,7 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Montrose Avenue (no cars parked along it: room for the cyclist to pass). And kept wide
   // through Bristol Avenue's short link across Grahame Park Way's central reservation, off the inside kerb of the
   // right turn at its end.
-  shifts:[{from:p(-817.4,-109.9),to:p(-792.9,-127.2),left:.5},{from:p(182.4,139.4),to:p(176.8,170.1),left:1.5}],
+  shifts:[{from:p(181.2,161),to:p(179.9,168),left:1.3,ease:6},{from:p(-817.4,-109.9),to:p(-792.9,-127.2),left:.5},{from:p(182.4,139.4),to:p(176.8,170.1),left:1.5}],
   actors:[
     {id:'aero-e-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(AERO_E_CAR)},
     {id:'aero-w-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(AERO_W_CAR)},

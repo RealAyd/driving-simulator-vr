@@ -20,9 +20,9 @@ it.each([['inverness-longman-drive-1','longman-pedestrian'],['inverness-longman-
   expect(Math.hypot(at.x-was.x,at.z-was.z)).toBeGreaterThan(3);
 },120_000);
 
-// "Go: the pedestrian was across" came with them still in the road (111 questions), at Belfast 1 where their way stopped, and they
+// "Go: the pedestrian was across" came with them still in the road (111 questions), where their way stopped, and they
 // were gone from sight half a metre on to the pavement.
-it.each([['goodmayes-london-1','goodmayes-lights'],['wood-green-london-2','lordship-zebra'],['belfast-1','stockmans-pedestrian']])('%s, %s: the learner goes once they are across, and they walk on',async(id,scenario)=>{
+it.each([['goodmayes-london-1','goodmayes-lights'],['wood-green-london-2','lordship-zebra'],['southport-liverpool-1','eastbank-pedestrian']])('%s, %s: the learner goes once they are across, and they walk on',async(id,scenario)=>{
   const written=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear,obstacles}=await loadScene(written),app=withStops(place,written,decisionPath(place,written,keepClear));
   const go=(r:typeof written)=>{const c=r.challenges.find(q=>q.id===scenario)!;return c.place[c.stages.find(s=>s.safe==='go')!.id]!.when!},on=(p:{x:number;z:number})=>surfaceAt(place,p.x,p.z)?.kind;
   expect(on(go(written).at)).toBe('carriageway');

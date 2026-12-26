@@ -68,7 +68,7 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
   // clear of the splitter island's bollard, and off the kerb on the way out on to Garretts Green Lane. And kept off the
   // inside corner turning from Granby Avenue into the test centre.
   shifts:[{from:p(333.8,-599.9),to:p(321,-612.4),left:.8},{from:p(47.3,-503.1),to:p(23.8,-497.3),left:.8},{from:p(11.7,-488.8),to:p(-10,-493.7),left:.8},
-    {from:p(-402.3,307.7),to:p(-402.5,327.7),left:0.5},{from:p(144.3,308.1),to:p(167.8,297),left:.8},{from:p(206,273.7),to:p(222.5,280.6),left:-.6},
+    {from:p(-402.3,307.7),to:p(-402.5,327.7),left:0.5},
     {from:p(956.1,38.5),to:p(962.4,37.9),left:-.8}],
   actors:[
     {id:'ggl-s-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(GGL_S_CAR)},

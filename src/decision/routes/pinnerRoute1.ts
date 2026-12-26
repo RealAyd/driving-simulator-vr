@@ -300,7 +300,7 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'High Road Eastcote at the Joel Street mini-roundabout, right on to Joel Street',
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(-96.7,633.8),
-      starts:[{actor:'mini-car',at:p(-96.7,633.8),delay:0}],
+      starts:[{actor:'mini-car',at:p(-56.7,588.3),delay:0}],
       endAt:p(-161.9,671.6),
       quiet:[{x:-140,z:688,radius:14},{x:-165,z:660,radius:18},{x:-144,z:730,radius:16}],
       place:{

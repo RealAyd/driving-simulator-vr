@@ -47,8 +47,8 @@ if(!process.send){
     const rows=[];
     for(const l of gunzipSync(fs.readFileSync(path.join(folder,f))).toString().split('\n').filter(Boolean)){
       const q=JSON.parse(l);q.ground=groundOf(q.ground);
-      // (An older framing.ts knows no garden walls.)
-      const tall=knows?q.tall:q.tall.filter(t=>!t.low);
+      // (An older framing.ts knows no garden walls, nor that a sign's back may go.)
+      const tall=(knows?q.tall:q.tall.filter(t=>!t.low)).map(t=>t.sign&&!F.turnedAway?{...t,back:undefined,faces:undefined}:t);
       for(const [name,{w,h,free}] of Object.entries(screens(q.panel))){
         const usual=lens(w,h),t0=performance.now(),shot=F.frameQuestion(q.frame,q.subject,free,usual,tall,knows?(x,z)=>q.ground(x,z)==='grass':undefined),ms=+(performance.now()-t0).toFixed(2),use=shot??F.ownShot(q.frame),out=shot&&F.leaveOut?F.leaveOut(shot,q.subject,free,usual,tall):new Set(),m=measure(F,{...q,tall:q.tall.filter(t=>!out.has(t.out)&&!out.has(t.back))},use,free,usual);
         rows.push({route:q.route,scenario:q.scenario,stage:q.stage,screen:name,about:q.subject.up?q.subject.up[0]>1?'lights':'place':q.gone?'gone':'user',...(shot?{}:{none:true}),px:Math.round(m.high*h),lens:Math.round(F.lensOf(use,usual).halfAcross*360/Math.PI),yaw:Math.round(use.yaw),pitch:use.pitch,back:use.back,ms,without:out.size,...m});

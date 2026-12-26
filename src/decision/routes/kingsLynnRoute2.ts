@@ -51,7 +51,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'kings-lynn-2',
   title:'Kings Lynn: Hardwick Road and Gayton Road',
   scene:'kings-lynn-route-1',
-  briefing:'Kings Lynn, Hardwick Road and Gayton Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Kings Lynn, Hardwick Road and Gayton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-376,z:105.9,headingDeg:117},
   // Out of the test centre on to Rollesby Road, Oldmedow Road west, Hansa Road south, Hardwick Road west to the South Gates Roundabout, Vancouver Avenue, Goodwins Road, Tennyson Road and Tennyson Avenue north, Gaywood Road and Lynn Road east, Gayton Road east, Queen Elizabeth Way south to the Jubilee Roundabout, Greenyard Way, Scania Way, Oldmedow Road, Rollesby Road and back in.
   through:pts([[-366,116],[-528,409],[-762,669],[-954,647],[-1041,749],[-1181,791],[-1401,590],[-1539,265],[-1263,149],[-1221,-18],[-1089,-403],[-1049,-779],[-910,-1040],[-562,-1040],[-202,-1008],[372,-931],[805,-845],[1027,26],[365,548],[-359,603],[-640,710],[-660,650],[-528,409],[-378,124],[-366,112],[-345,70]]),
@@ -145,8 +145,8 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1054,z:844,radius:16},{x:-1037,z:809,radius:18},{x:-1075,z:856,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1036.2,806.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Hardwick Road lights on Hansa Road.'},
-        line:{pause:{kind:'stop',at:p(-1049.1,834.3)},lights:'red',when:{actor:'hansa-pedestrian',at:p(-1053.0,844.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-1049.1,834.3)},lights:'red',when:{actor:'hansa-pedestrian',at:p(-1058.8,841.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-1050.3,833.7)},lights:'red',when:{actor:'hansa-pedestrian',at:p(-1053.0,844.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-1050.3,833.7)},lights:'red',when:{actor:'hansa-pedestrian',at:p(-1058.8,841.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {

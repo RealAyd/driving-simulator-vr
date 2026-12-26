@@ -54,7 +54,7 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'aylesbury-2',
   title:'Aylesbury: Coldharbour Way and Oxford Road',
   scene:'aylesbury-route-2',
-  briefing:'Aylesbury, Coldharbour Way and Oxford Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Aylesbury, Coldharbour Way and Oxford Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-657.9,z:-787.9,headingDeg:40},
   // The business park's service way, Smeaton Close to its arm, the arm to Brunel Road, Brunel Road south-east to the
   // Coldharbour Way roundabout, Coldharbour Way east and south through the Trenchard Street, Griffin Lane, Keen Close,
@@ -403,7 +403,7 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(73.7,740.9),
       // (Set going as the car comes down Oxford Road, so it comes round whatever held the car up on the way.)
-      starts:[{actor:'oxford-car',at:p(73.7,740.9),delay:0}],
+      starts:[{actor:'oxford-car',at:p(131.6,699.3),delay:0}],
       endAt:p(-12.5,783.1),
       // The entry, the roundabout's north and east sides, where the black car comes round from Coldharbour Way, that way
       // in, and Oxford Road south-west, where it goes.

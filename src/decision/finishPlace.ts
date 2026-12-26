@@ -7,6 +7,7 @@ import {kerbSteps} from '../world/kerbCorners';
 import {all,type Steps} from '../world/steps';
 import {prepareRoundabouts} from '../world/roundabouts';
 import {clearOfSea,type Sea} from '../world/sea';
+import {roadsChanged} from '../world/roadGeometry';
 import {oneStopLine} from '../world/signalLines';
 import {gatherRound,waysOf} from './gather';
 import {giveWaySteps} from './giveWay';
@@ -16,6 +17,8 @@ import type {DecisionRoute} from './route';
 interface Finish{
   /** The scene a route is driven in, with every route on it; none: free drive, all of the place. */
   scene?:string|undefined;routes?:readonly DecisionRoute[];sea?:Sea|null;
+  /** Its file says which road passes at a bridge, as a scene's does (none: worked out here). */
+  passing?:boolean;
   /** Posts and cars in the way of a route's line left out (kerbClear.ts). */
   clear?:boolean;
   /** Told after each step (tests). */
@@ -29,18 +32,16 @@ interface Finish{
  * out afresh when next asked for. tests/unit/finishPlace.test.ts asks for everything after each step, and again of the finished place.
  */
 export const finishPlace=(l:Location,how:Finish={}):void=>all(finishSteps(l,how));
-export function* finishSteps(l:Location,{scene,routes=[],sea=null,clear=true,after}:Finish={}):Steps{
+export function* finishSteps(l:Location,{scene,routes=[],sea=null,passing=!!scene,clear=true,after}:Finish={}):Steps{
   const step=function*(name:string,change:()=>void|Steps):Steps{const more=change();if(more)yield* more;after?.(name);yield};
-  // (Which road passes at a bridge: a scene has it in its file.)
-  if(!scene)yield* step('bridges',()=>choosePassing(l));
+  // (Where its routes' people walk: a sharp corner's kerb goes by that.)
+  if(scene)yield* step('people',()=>{const round=gatherRound(routes);if(round){l.gather=round;roadsChanged(l)}});
+  if(!passing)yield* step('bridges',()=>choosePassing(l));
   yield* step('roundabouts',()=>prepareRoundabouts(l));
   yield* step('give way lines',()=>giveWaySteps(l,routes));
   yield* step('dual carriageways',()=>centralReservations(l));
   yield* step('stop lines',()=>oneStopLine(l));
-  if(scene){
-    if(clear)l.kerbClear=kerbClear(scene);
-    const round=gatherRound(routes);if(round)l.gather=round;
-  }
+  if(scene&&clear)l.kerbClear=kerbClear(scene);
   // (A road that just ends is closed off, but where a route of the scene goes on; where a route is driven, the roads off the map
   // stand open. Only hedges, walls and bollards: nothing kept goes by those.)
   yield* kerbSteps(l);

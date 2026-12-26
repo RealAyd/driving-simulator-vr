@@ -3,6 +3,8 @@ import {parseLocation,type Vec2} from '../../src/contracts';
 import {RoadNetwork} from '../../src/test/route';
 import {routeLanePath} from '../../src/test/routePath';
 import {Manoeuvre,kerbPosition,type ManoeuvreKind} from '../../src/test/manoeuvres';
+import {junctionsOf} from '../../src/test/pullUp';
+import {pointAtAlong,roadHalfWidth} from '../../src/world/roadGeometry';
 import {SteeringAssist} from '../../src/vehicle/steeringAssist';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {layoutTownscape} from '../../src/world/townscape';
@@ -134,4 +136,21 @@ it('a parking target is a car at the left kerb ahead, with room behind it',()=>{
   expect(t).not.toBeNull();
   const v:Vec2[]=parked;
   expect(v.length).toBeGreaterThan(0);
+});
+
+describe('a manoeuvre is asked for only where there is room',()=>{
+  const sp=goodmayes.spawn,here={x:sp.position.x,z:sp.position.z,heading:sp.headingDeg*Math.PI/180},k=kerbPosition(goodmayes,here.x,here.z,here.heading)!;
+  it('pulling up on the right: not where cars stand all along that kerb, nor near a junction',()=>{
+    expect(Manoeuvre.canAsk('pull-up-right',goodmayes,[],here)).toBe(true);
+    const half=roadHalfWidth(k.road),row=Array.from({length:60},(_,i)=>{const p=pointAtAlong(k.road,i*5);return {x:p.x-p.direction.z*k.dir*(half-1),z:p.z+p.direction.x*k.dir*(half-1)}});
+    expect(Manoeuvre.canAsk('pull-up-right',goodmayes,row,here)).toBe(false);
+    const way=Manoeuvre.rightWay(goodmayes,[],k)!,end=way.at(-1)!;
+    expect(junctionsOf(goodmayes).every(j=>Math.hypot(j.x-end.x,j.z-end.z)>=10)).toBe(true);
+  });
+  it('parallel parking: not where the car behind leaves no space',()=>{
+    const t=Manoeuvre.parkingTarget(goodmayes,parked,here)!,put=(back:number)=>{const p=pointAtAlong(t.road,t.along-t.dir*back),lx=p.direction.z*t.dir,lz=-p.direction.x*t.dir;return {x:p.x+lx*t.left,z:p.z+lz*t.left}};
+    const only=[put(0)];
+    expect(Manoeuvre.parkingTarget(goodmayes,only,here)).not.toBeNull();
+    expect(Manoeuvre.parkingTarget(goodmayes,[...only,put(13)],here)?.along).not.toBeCloseTo(t.along);
+  });
 });

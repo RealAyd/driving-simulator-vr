@@ -1,3 +1,4 @@
+import {everyButtonPasses} from './everyButton';
 import {describe,expect,it} from 'vitest';
 import {assessStage} from '../../src/decision/assess';
 import {decisionPath} from '../../src/decision/plan';
@@ -6,7 +7,7 @@ import {MORDEN_ROUTE_1} from '../../src/decision/routes/mordenRoute1';
 import {MORDEN_ROUTE_2} from '../../src/decision/routes/mordenRoute2';
 import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
-import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
+import {asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
 
 /** The Morden (London) pilot routes: the authoring rules every route keeps (tests/unit/decision.test.ts), and each
  * route driven headless with the right answers, without and with background traffic, and with Skip ahead. */
@@ -14,7 +15,7 @@ const ROUTES:DecisionRoute[]=[MORDEN_ROUTE_1,MORDEN_ROUTE_2];
 
 /** Every pause of each route driven right, in order. */
 const PAUSES:Record<string,string[]>={
-  'morden-london-1':['leave-test-centre/approach','leave-test-centre/green','leave-test-centre/clear',
+  'morden-london-1':['leave-test-centre/approach','leave-test-centre/green',
     'forest-road-mini/approach','forest-road-mini/clear',
     'forest-pull-up/approach','forest-pull-up/stopped',
     'forest-move-off/check','forest-move-off/clear',
@@ -37,7 +38,6 @@ const END:Record<string,{x:number;z:number}>={'morden-london-1':{x:-770.4,z:151.
 /** Challenges that go ahead (no turn to signal). */
 const AHEAD=new Set(['leave-test-centre','sutton-zebra','tudor-zebra','beverley-roundabout','churston-mini']);
 
-const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 
 describe('Morden routes as authored',()=>{
   for(const route of ROUTES){
@@ -61,7 +61,7 @@ describe('Morden routes as authored',()=>{
           history.set(st.id,st.accepted[0]!);
         }
         // Pressing every button never passes.
-        expect(c.stages.flatMap(st=>levels(assessStage(c,st.id,st.buttons))).some(l=>l==='serious'||l==='dangerous'),c.id).toBe(true);
+        expect(everyButtonPasses(c),c.id).toBe(false);
       }
     });
     it(`${route.id}: plans a way through the route on the scene's roads, clear of the cars parked at the kerbs`,async()=>{
@@ -128,20 +128,20 @@ function trafficRight(r:Run){
 describe('Morden routes, driven',()=>{
   for(const route of ROUTES){
     it(`${route.id}: drives the right answers to a pass, each pause as depicted, nothing hit`,async()=>{
-      const r=await drive({},null,0,undefined,route);
+      const r=await drive({},null,0,undefined,await asDriven(route));
       drivenRight(r,route);
       // The directions, in order; and between challenges far apart, that the drive goes on to the next.
       expect(r.said.filter(t=>t!==TO_NEXT&&t!==BACK_TO_CENTRE)).toEqual(route.challenges.map(c=>c.instruction));
       expect(r.said).toContain(TO_NEXT);
     },900_000);
     for(const seed of [4,14])it(`${route.id}: with background traffic (pattern ${seed})`,async()=>{
-      const r=await drive({},null,30,seed,route);
+      const r=await drive({},null,30,seed,await asDriven(route));
       console.log(`${route.id} pattern ${seed}: closest traffic ${r.closestTraffic.toFixed(2)} ${r.closestTrafficWho}; stand ${r.longestStand.toFixed(1)} ${r.standAt}`);
       drivenRight(r,route);
       trafficRight(r);
     },1_500_000);
     it(`${route.id}: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted`,async()=>{
-      const r=await drive({},null,30,4,route,true);
+      const r=await drive({},null,30,4,await asDriven(route),true);
       console.log(`${route.id} with skips: ${r.skips} skips, ${Math.round(r.driven)} s driven`);
       expect(r.skips).toBeGreaterThan(1);
       drivenRight(r,route);

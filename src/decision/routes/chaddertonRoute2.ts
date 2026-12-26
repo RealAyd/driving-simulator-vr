@@ -53,7 +53,7 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'chadderton-2',
   title:'Chadderton: Whitegate Lane and Foxdenton Lane',
   scene:'chadderton-route-2',
-  briefing:'Chadderton, Whitegate Lane and Foxdenton Lane: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chadderton, Whitegate Lane and Foxdenton Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-526.92,z:366.28,headingDeg:30.22},
   // The way out of the test centre, Broadgate south to its roundabout, Broadgate east to junction 21, Broadway (the
   // A663) north through the Gorse Street lights to the Whitegate Lane lights, Whitegate Lane east to the mini-roundabout,
@@ -71,7 +71,7 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'mini-car',name:'yellow car',colour:'#eab308',speed:7,path:pts(MINI_CAR)},
     // On the crossing across the mouth of Eaves Lane at the Broadway lights, from the island on the car's right across
     // its lane to the island on its left.
-    {id:'eaves-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[514.2,-24.6],[513,-22.6],[511.4,-20],[509.8,-17.4],[508.8,-15.7]])},
+    {id:'eaves-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[515.7,-27.2],[514.2,-24.6],[513,-22.6],[511.4,-20],[509.8,-17.4],[508.8,-15.7]])},
     // Along Foxdenton Lane from behind the car at the kerb, past it, and on north-west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'bend-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(BEND_CAR)},

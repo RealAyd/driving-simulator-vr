@@ -48,7 +48,7 @@ export const WORTHING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Worthing: Shaftesbury Avenue and Goring Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:40.35,z:38.52,headingDeg:262.79},
   through:pts([[-66.9,99.7],[-5.0,534.0],[29.0,790.0],[200.0,790.0],[388.0,700.0],[375.0,600.0],[150.0,610.0],[0.0,560.0],[-60.0,180.0],[-56.0,47.0],[70.0,31.3]]),
-  shifts:[{from:p(-48.6,61.4),to:p(-52.4,62.6),left:1.6},{from:p(359.4,767.0),to:p(368.4,765.9),left:0.8},{from:p(377.7,750.3),to:p(381.5,747.9),left:-0.75},{from:p(385.1,743.7),to:p(384.8,740.8),left:0.75},{from:p(384.6,731.8),to:p(384.7,726.8),left:-1.3},{from:p(-32.7,343.5),to:p(-29.2,366.3),left:.5}],
+  shifts:[{from:p(359.4,767.0),to:p(368.4,765.9),left:0.8},{from:p(385.1,743.7),to:p(384.8,740.8),left:0.75},{from:p(384.6,731.8),to:p(384.7,726.8),left:-1.3},{from:p(-32.7,343.5),to:p(-29.2,366.3),left:.5}],
   actors:[
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

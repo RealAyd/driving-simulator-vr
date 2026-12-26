@@ -54,7 +54,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Tolworth (London): King Charles\' Road and Berrylands Road',
   scene:'tolworth-route-3',
   briefing:'Tolworth (London), King Charles\' Road and Berrylands Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:0,z:0,headingDeg:115},
+  start:{x:1.3,z:-2.9,headingDeg:115},
   // Sage Yard, Douglas Road, Ewell Road west, Hollyfield Road, King Charles' Road north, Berrylands Road, Ewell Road south
   // and east, and Douglas Road.
   through:pts([[54,-37],[-82,-101],[-152,-174],[-12,-268],[136,-312],[3,-715],[-110,-1012],[-218,-1009],[-313,-1022],[-339,-811],[-311,-617],[-230,-298],[-141,-144],[-82,-101],[54,-37],[30,60]]),
@@ -84,9 +84,9 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of Douglas Road, Ewell Road to the right, where the orange car comes from, and to the left, where it goes,
       // and the end of Broomfield Road opposite.
       // (And the turn from Ewell Road into Hollyfield Road, kept quiet until the car is in it: in traffic, a car waiting
-      // there was squeezed past.)
+      // there was squeezed past. And the lights before it on Ewell Road: closed beyond them alone, traffic filled the junction and the car stood in it.)
       quiet:[{x:51.1,z:-34.2,radius:16},{x:81.1,z:-20.2,radius:22},{x:123.1,z:-1.2,radius:26},{x:13.1,z:-52.2,radius:24},{x:49.1,z:-46.2,radius:10},
-        {x:-155,z:-172,radius:22}],
+        {x:-155,z:-172,radius:22},{x:-140,z:-134,radius:22},{x:-110,z:-110,radius:22}],
       quietUntil:p(-104.2,-209),
       place:{
         approach:{pause:{kind:'moving',at:p(41.8,-4.5)},frame:{yaw:0,pitch:22},state:'Driving up Douglas Road from the test centre.'},

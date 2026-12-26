@@ -25,6 +25,16 @@ describe('the gap at a decision',()=>{
     expect(metresToMeet(right,from,60)).toBe(0);
     expect(metresToMeet(right,from,66)).toBeNull();
   });
+  it('counts one that goes by side by side, a little further off, but not one on the other side of the road',()=>{
+    // Into the left-hand lane of a roundabout, as someone goes round 3.3 m further in.
+    const join=samples([{x:0,z:0},{x:0,z:-4},{x:-3,z:-8},{x:-30,z:-8}],0,35);
+    expect(metresToMeet(join,[{x:30,z:-11.3},{x:-60,z:-11.3}],0)).toBeGreaterThan(24);
+    expect(metresToMeet(join,[{x:30,z:-11.3},{x:-60,z:-11.3}],0)).toBeLessThan(32);
+    expect(metresToMeet(join,[{x:30,z:-11.3},{x:-60,z:-11.3}],70)).toBeNull();
+    expect(metresToMeet(join,[{x:-60,z:-11.3},{x:30,z:-11.3}],0)).toBeNull();
+    // One whose way crossed the car's own, now just past it, is past.
+    expect(metresToMeet(ahead,crossing,63)).toBeNull();
+  });
   it('reads in seconds, and names who it was',()=>{
     expect(gapSeconds(33,11)).toBe(3);
     expect(gapSeconds(33,0)).toBe(Infinity);

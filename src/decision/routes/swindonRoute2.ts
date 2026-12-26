@@ -52,7 +52,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'swindon-2',
   title:'Swindon: Sparcells and Purton Road',
   scene:'swindon-route-2',
-  briefing:'Swindon, Sparcells and Purton Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Swindon, Sparcells and Purton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:80.5,z:464.5,headingDeg:0},
   // The test centre's car park, Fenn Close, Peatmoor Way east to the Wild Duck Mead roundabout, Mead Way north to the
   // Pepperbox roundabout, Pepperbox Hill to the mini-roundabout, Tower Road and Horcott Road north, Ratcoombe Road,
@@ -65,7 +65,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [261,535],[206,662],[50,493],[111.3,470],[111.3,442]]),
   // Pulled in to the kerb on Mustang Way on the straight past Eriskay Place (no side roads along this stretch,
   // and room for the cyclist to pass).
-  shifts:[{from:p(381.5,-406.5),to:p(403.4,-420.2),left:.5},
+  shifts:[{from:p(447.1,-493.1),to:p(457.6,-498.8),left:-1,ease:8},{from:p(381.5,-406.5),to:p(403.4,-420.2),left:.5},
     // (Up Tower Road, clear of the car parked on the left, and wide of the kerb round the corner after it.)
     {from:p(22,48.3),to:p(19.1,40),left:-.5},{from:p(14.9,32),to:p(11,28.5),left:-.5},
     // (Left at the corner of Mustang Way, wide of its kerb, which the line clipped.)

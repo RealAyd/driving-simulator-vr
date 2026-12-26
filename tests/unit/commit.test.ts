@@ -30,14 +30,14 @@ describe('the lane and signal before a junction',()=>{
     expect(commitQuestion({kind:'junction',direction:'right',lanes:1})).toBe('What do you signal?');
     expect(commitQuestion({kind:'junction',direction:'right',lanes:2})).toBe('Which lane, and what do you signal?');
   });
-  it('marks a wrong lane minor, a missing or needless signal minor, the wrong way serious',()=>{
+  it('marks a wrong lane or a needless signal minor, a missing one or the wrong way serious',()=>{
     const ahead={kind:'roundabout' as const,direction:'ahead' as const,lanes:2};
     const right=judgeCommit(ahead,{lane:'left',signal:'none'});
     expect(right.faults).toEqual([]);expect(right.line).toMatch(/^Right on both\. Left lane, no signal on the way in/);
     const wrong=judgeCommit(ahead,{lane:'right',signal:'right'});
     expect(wrong.faults.map(f=>[f.heading,f.level])).toEqual([['Positioning - lane discipline','minor'],['Signals - correctly','minor']]);
     const turn={kind:'junction' as const,direction:'left' as const,lanes:1};
-    expect(judgeCommit(turn,{lane:null,signal:'none'}).faults.map(f=>[f.heading,f.level])).toEqual([['Signals - necessary','minor']]);
+    expect(judgeCommit(turn,{lane:null,signal:'none'}).faults.map(f=>[f.heading,f.level])).toEqual([['Signals - necessary','serious']]);
     expect(judgeCommit(turn,{lane:null,signal:'right'}).faults.map(f=>f.level)).toEqual(['serious']);
     // (A lane picked where there is one lane is not marked.)
     expect(judgeCommit(turn,{lane:'right',signal:'left'}).faults).toEqual([]);

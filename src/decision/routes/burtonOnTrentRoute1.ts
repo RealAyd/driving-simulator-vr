@@ -51,7 +51,7 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   id:'burton-on-trent-1',
   title:'Burton on Trent: Wellington Road and Parkway',
   scene:'burton-on-trent-route-1',
-  briefing:'Burton on Trent, Wellington Road and Parkway: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Burton on Trent, Wellington Road and Parkway: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:33.0,z:497.8,headingDeg:216.9},
   // The test centre's yard and its way out, the Wellington Park roundabout, Wellington Park to the Wellington Road lights,
   // Wellington Road north-east to the Shobnall Road roundabout, Shobnall Road west to the Parkway roundabout, Parkway
@@ -65,11 +65,11 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {from:p(-79.3,607.4),to:p(-73.9,611.8),left:.35},
     // Parkway's splitter islands at the Fourth Avenue roundabout (in and out) and the Third Avenue roundabout (in): out
     // from the bollards on their noses.
-    {from:p(-162.9,-225.3),to:p(-163.9,-210.6),left:.8},
-    {from:p(-170.9,-178.9),to:p(-178,-169),left:.8},
-    {from:p(-507.4,216.7),to:p(-518.1,228.5),left:.8},
+    
+    
+    
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
-    {from:p(-59,616.4),to:p(-55.8,616.6),left:-.6},
+    
     // In to the kerb for the stop on Parkway: room for the cyclist to go by.
     {from:p(152.6,-625.7),to:p(146.9,-625.3),left:.3}],
   actors:[

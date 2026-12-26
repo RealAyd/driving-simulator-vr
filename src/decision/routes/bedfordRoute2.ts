@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Driving out of the test centre, the Manton Lane lights ahead on red.'}},
   'a600-roundabout':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(9.2,164.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Manton Lane roundabout. The lights are red.'}},
-  'manton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(73.8,114.5)},lights:'red',when:{actor:'manton-pedestrian',at:p(98.8,87.1)},frame:{yaw:0,pitch:52,shift:-6},
+  'manton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(74.2,115)},lights:'red',when:{actor:'manton-pedestrian',at:p(98.8,87.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Manton Lane. The lights are red.'}},
   'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(338,-128.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'On Manton Lane, the Brickhill Drive lights ahead. They are red.'}},
@@ -51,7 +51,7 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'bedford-2',
   title:'Bedford: Manton Lane and Clapham Road',
   scene:'bedford-route-2',
-  briefing:'Bedford, Manton Lane and Clapham Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Bedford, Manton Lane and Clapham Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the car park at the centre's map pin, on its one-way aisle, facing the way out.
   start:{x:278,z:-163,headingDeg:243},
   // Along the car park's aisle, out to Manton Lane's western arm, right at its lights and at the Brickhill Drive lights,
@@ -464,10 +464,10 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and Manton Lane past it.
       quiet:[{x:100,z:88,radius:16},{x:80,z:108,radius:18},{x:118,z:74,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(73.8,114.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
-        line:{pause:{kind:'stop',at:p(91.6,96.1)},lights:'red',when:{actor:'manton-pedestrian',at:p(98.8,87.1)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(74.2,115)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
+        line:{pause:{kind:'stop',at:p(92.8,97.3)},lights:'red',when:{actor:'manton-pedestrian',at:p(98.8,87.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(91.6,96.1)},lights:'red',when:{actor:'manton-pedestrian',at:p(103.2,92.1)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(92.8,97.3)},lights:'red',when:{actor:'manton-pedestrian',at:p(103.2,92.1)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

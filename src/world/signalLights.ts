@@ -1,6 +1,7 @@
-import {Color3,CreateBox,CreateCylinder,CreateDisc,Matrix,Mesh,StandardMaterial,TransformNode,type Scene} from '../engine/babylon';
+import {Color3,CreateBox,CreateCylinder,CreateDisc,Matrix,Mesh,StandardMaterial,TransformNode,VertexData,type Scene} from '../engine/babylon';
 import {groundAt,rotationYFromHeading} from '../engine/babylonAdapter';
 import {roadHalfWidth} from './roadGeometry';
+import {KERB_ROOM} from './zebraBeacons';
 import {dividerOf} from './roadLanes';
 import {LAMP_OUT,signalHoods} from './signalHood';
 import {lightId,NONE,rewrite,type LeftOut} from './leaveOut';
@@ -16,16 +17,21 @@ export interface SignalPolePlan{
 
 /** Where a driver stopped at the line sits: behind it, and right of the lane's middle (metres); and how far to the side a light across
  * the junction may be to be in view of them (as a tangent: 40 degrees). */
-const SEAT={back:2.7,right:.35},IN_VIEW=.84;
+export const SEAT={back:2.7,right:.35};
+const IN_VIEW=.84;
 /**
  * Pole positions, never in a carriageway (`onRoad`). A primary that would be (a side road's mouth at the line) moves
  * back along its own kerb. The second light is across the junction, in view of a driver stopped at the line: on the
  * opposing light's pole where that is in view, else on a pole of its own past the line, far right or left, wherever it
  * is off the road; with none of these in view, the one nearest to it.
  */
-export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean):SignalPolePlan{
+export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean,crossed?:(x:number,z:number)=>boolean):SignalPolePlan{
   // (A pole is 11 cm across: clear of the road by a little more.)
   const clear=(x:number,z:number)=>![[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]].some(([dx,dz])=>onRoad(x+dx!,z+dz!));
+  // (Best as far back from the kerb all round as on a straight road, and not where people walk on to a crossing: looked for where
+  // `crossed` is given. Name plates are placed as if it were not.)
+  const best=(x:number,z:number)=>clear(x,z)&&!crossed?.(x,z)&&![0,1,2,3,4,5,6,7].some(k=>onRoad(x+Math.cos(k*Math.PI/4)*KERB_ROOM,z+Math.sin(k*Math.PI/4)*KERB_ROOM));
+  const rules=crossed?[best,clear]:[clear];
   const primaries:SignalPolePlan['primaries']=[];
   for(const stop of stops){
     const half=roadHalfWidth(stop.road);
@@ -36,9 +42,9 @@ export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:num
     // On its own kerb by the line or further out, or just past it; failing that, by the line on the far kerb; only then back along
     // either. (Where a side road comes in at the line it went 12 m back along its own kerb, behind the car waiting for it.)
     const near=[side,side+.6,side+1.2],far=[-side,-side-.6];
-    search:for(const [across,ahead] of [[near,[.8,-1,-3]],[near,[2.5,4,6]],[far,[.8,-1,-3,2.5,4]],[near,[-5,-8,-12,-16]],[far,[-5,-8,-12,-16]]] as const)for(const v of across)for(const u of ahead){
+    search:for(const [across,ahead] of [[near,[.8,-1,-3]],[near,[2.5,4,6]],[far,[.8,-1,-3,2.5,4]],[near,[-5,-8,-12,-16]],[far,[-5,-8,-12,-16]]] as const)for(const stands of rules)for(const v of across)for(const u of ahead){
       const x=stop.x+lx*v+fx*u,z=stop.z+lz*v+fz*u;
-      if(clear(x,z)){at={x,z};break search}
+      if(stands(x,z)){at={x,z};break search}
     }
     primaries.push(at?{stop,...at,pole:true}:{stop,x:stop.x+lx*side+fx*.8,z:stop.z+lz*side+fz*.8,pole:false});
   }
@@ -51,19 +57,19 @@ export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:num
       return on<SEAT.back?Infinity:Math.abs(x*fz-z*fx)/on;
     };
     // Back to back with the light of the traffic coming the other way: the nearest that is in view.
-    let best:{p:SignalPolePlan['primaries'][number];d:number}|null=null;
+    let back:{p:SignalPolePlan['primaries'][number];d:number}|null=null;
     for(const p of primaries){
       const o=p.stop;
       if(o.group!==stop.group||Math.cos(o.heading-stop.heading)>-.85)continue;
       const d=(p.x-stop.x)*fx+(p.z-stop.z)*fz;
-      if(d>4&&d<60&&aside(p)<IN_VIEW&&(!best||d<best.d))best={p,d};
+      if(d>4&&d<60&&aside(p)<IN_VIEW&&(!back||d<back.d))back={p,d};
     }
-    if(best){secondaries.push({stop,x:best.p.x-fx*.26,z:best.p.z-fz*.26,on:best.p.stop});continue}
+    if(back){secondaries.push({stop,x:back.p.x-fx*.26,z:back.p.z-fz*.26,on:back.p.stop});continue}
     // Or on a pole of its own across the junction, on the far right or the far left: the first in view, or the most nearly so.
     let own:{x:number;z:number;aside:number}|null=null;
-    search:for(const out of [0,.6,1.2,2.2,3.5])for(const side of [1,-1])for(const ahead of [12,8,16,20,25,30,6,4,.8]){
+    search:for(const stands of rules)for(const out of [0,.6,1.2,2.2,3.5])for(const side of [1,-1])for(const ahead of [12,8,16,20,25,30,6,4,.8]){
       const across=side*(half+.45+out),p={x:stop.x+fx*ahead-fz*across,z:stop.z+fz*ahead+fx*across},a=aside(p);
-      if(own&&a>=own.aside||!clear(p.x,p.z))continue;
+      if(own&&a>=own.aside||!stands(p.x,p.z))continue;
       own={...p,aside:a};
       if(a<IN_VIEW)break search;
     }
@@ -72,6 +78,23 @@ export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:num
   return {primaries,secondaries};
 }
 
+/**
+ * How wide a lit lamp is drawn, `far` metres from the eye: as it is near by, and from a way off with a glow round it, as an eye sees a light, so that on
+ * a phone on its side it is GLOW_SEEN points across (a picture 844 wide of 95 degrees: a point is 2.6 mm a metre off), four of them solid. Drawn at its own size,
+ * a red 40 m ahead was a dot of two points, and the question said "the lights are red": so at 378 of 838.
+ */
+export const LENS=.22,GLOW_SEEN=5.6,GLOW_FAR=110,GLOW_MOST=.8;
+export const glowWidth=(far:number)=>Math.min(GLOW_MOST,Math.max(LENS,far*GLOW_SEEN*.002586));
+/** The solid part of the glow, of its width, the rest fading out; and how wide a lamp is solid, so far off. */
+const GLOW_HEART=.72;
+export const solidWidth=(far:number,faces=1)=>faces<GLOW_FACES?LENS:Math.max(LENS,glowWidth(far)*GLOW_HEART);
+/** The glow stands this far before the lamp (metres): clear of its hood. */
+const GLOW_BEFORE=.3;
+/** Seen from further round than this (as a cosine: 66 degrees), a lamp has none. */
+const GLOW_FACES=.4;
+/** From one lamp of a head to the next (metres). */
+const LAMPS_APART=.3;
+
 /** A pole with its heads: where it is, and which way each head's lamps show (unit vectors). */
 export interface LightPole{id:string;x:number;z:number;faces:ReadonlyArray<{x:number;z:number}>}
 /**
@@ -79,9 +102,12 @@ export interface LightPole{id:string;x:number;z:number;faces:ReadonlyArray<{x:nu
  * three-aspect head facing the traffic, its lamps lit by the current state, and a white stop line across the lane
  * for each way in (signalLines.ts). Project-owned geometry; the lamps glow (emissive).
  */
-export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean):{update():void;poles:LightPole[];
+export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean,crossed?:(x:number,z:number)=>boolean):{update():void;poles:LightPole[];
   /** Not drawn until told otherwise: those poles with all on them (`lightId`). */
-  leaveOut(out:LeftOut):void;dispose():void}{
+  leaveOut(out:LeftOut):void;
+  /** The lamps lit now, near (x, z): where and what colour. */
+  lit(x:number,z:number,range:number):Array<{x:number;y:number;z:number;colour:readonly number[];/** How squarely it faces there (1: straight at it, 0: side on). */faces:number;
+    /** With another of its head lit: 1 the higher of the two, -1 the lower; alone 0. */with:number}>;dispose():void}{
   const root=new TransformNode('signal-lights',scene);
   const mat=(name:string,c:Color3,lit:boolean)=>{
     const m=new StandardMaterial(name,scene);
@@ -108,7 +134,7 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     const world=parent.computeWorldMatrix(true);
     heads.push({stop,pole,square:square(parent.position),lamps:ASPECTS.map((_,i)=>Matrix.Translation(0,2.85-i*.3,-LAMP_OUT).multiply(world)),shown:null});
   };
-  const plan=planSignalPoles(stops,onRoad);
+  const plan=planSignalPoles(stops,onRoad,crossed);
   const primaries=new Map<LiveStop,{x:number;z:number;node:TransformNode}>();
   for(const {stop,x,z,pole:standing} of plan.primaries){
     const half=roadHalfWidth(stop.road);
@@ -180,14 +206,15 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     });
     return {here,places,sets};
   });
-  let away:LeftOut=NONE;
+  // (`stale`: a lamp has changed since the glow was last drawn.)
+  let away:LeftOut=NONE,stale=true;
   const update=()=>{
     for(const {here,places,sets} of squares){
       let changed=false;
       here.forEach((h,n)=>{
         const now=away.has(lightId(h.pole))?'away':h.stop.state;
         if(h.shown===now)return;
-        h.shown=now;changed=true;
+        h.shown=now;changed=stale=true;
         ASPECTS.forEach((aspect,i)=>sets.forEach(({at},s)=>{
           const k=(n*3+i)*16,shown=now!=='away'&&LIT[now].includes(aspect)===(s===0);
           places[n*3+i]!.copyToArray(at,k);
@@ -198,6 +225,44 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     }
   };
   update();
+  // The glow round the lit lamps near the eye, turned to it: one disc, solid in the middle and fading out.
+  const halo=(()=>{
+    const mesh=new Mesh('signal-glow',scene),SEG=16,positions=[0,0,0],colours=[1,1,1,1],indices:number[]=[];
+    for(const [r,a] of [[GLOW_HEART/2,1],[.5,0]] as const)for(let i=0;i<SEG;i++){const t=i/SEG*Math.PI*2;positions.push(Math.cos(t)*r,Math.sin(t)*r,0);colours.push(1,1,1,a)}
+    for(let i=0;i<SEG;i++){const j=(i+1)%SEG,a=1+i,b=1+j,c=a+SEG,d=b+SEG;indices.push(0,a,b,a,c,d,a,d,b)}
+    const data=new VertexData();data.positions=positions;data.colors=colours;data.indices=indices;data.applyToMesh(mesh);
+    const m=new StandardMaterial('signal-glow',scene);
+    m.disableLighting=true;m.diffuseColor=Color3.Black();m.specularColor=Color3.Black();m.emissiveColor=Color3.White();
+    m.transparencyMode=2;m.disableDepthWrite=true;m.backFaceCulling=false;
+    mesh.material=m;mesh.hasVertexAlpha=true;mesh.parent=root;mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;mesh.isVisible=false;
+    const at=new Float32Array(heads.length*2*16),tint=new Float32Array(heads.length*2*4);
+    mesh.thinInstanceSetBuffer('matrix',at,16,false);mesh.thinInstanceSetBuffer('color',tint,4,false);
+    // (Never none: made ready to draw with none in it, it was drawn without their colours, white.)
+    mesh.thinInstanceCount=Math.min(1,heads.length);
+    return {mesh,m,at,tint};
+  })();
+  let eyeWas={x:NaN,y:NaN,z:NaN};
+  const glow=()=>{
+    const eye=scene.activeCamera?.globalPosition;if(!eye||!heads.length)return;
+    if(!stale&&Math.hypot(eye.x-eyeWas.x,eye.y-eyeWas.y,eye.z-eyeWas.z)<.3)return;
+    stale=false;eyeWas={x:eye.x,y:eye.y,z:eye.z};
+    let n=0;
+    // (The nearest last, over those behind it.)
+    const near=lit(eye.x,eye.z,GLOW_FAR).map(l=>({l,d:(eye.x-l.x)**2+(eye.z-l.z)**2})).sort((a,b)=>b.d-a.d);
+    for(const {l} of near){
+      const dx=eye.x-l.x,dy=eye.y-l.y,dz=eye.z-l.z,far=Math.hypot(dx,dy,dz),wide=glowWidth(far);
+      // (Side on, its hood hides it.)
+      if(wide<=LENS||l.faces<GLOW_FACES)continue;
+      // (Red and amber together: far enough apart to be seen as two, the red higher, the amber lower.)
+      const up=l.with?Math.max(0,wide*GLOW_HEART-LAMPS_APART)/2*l.with:0;
+      // (Its face to the eye, a little before the lamp and its hood.)
+      const f=[dx/far,dy/far,dz/far] as const,flat=Math.hypot(f[0],f[2])||1,r=[f[2]/flat,0,-f[0]/flat] as const,u=[f[1]*r[2],f[2]*r[0]-f[0]*r[2],-f[1]*r[0]] as const,k=n*16;
+      halo.at.set([r[0]*wide,0,r[2]*wide,0,u[0]*wide,u[1]*wide,u[2]*wide,0,f[0],f[1],f[2],0,l.x+f[0]*GLOW_BEFORE,l.y+up+f[1]*GLOW_BEFORE,l.z+f[2]*GLOW_BEFORE,1],k);
+      halo.tint.set([l.colour[0]!,l.colour[1]!,l.colour[2]!,1],n*4);n++;
+    }
+    halo.mesh.isVisible=n>0;halo.mesh.thinInstanceCount=Math.max(1,n);
+    if(n){halo.mesh.thinInstanceBufferUpdated('matrix');halo.mesh.thinInstanceBufferUpdated('color')}
+  };
   const leaveOut=(out:LeftOut)=>{
     for(const [id,parts] of drawn){
       const go=out.has(lightId(id));
@@ -205,7 +270,17 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     }
     away=out;update();
   };
-  return {update,poles,leaveOut,dispose(){root.dispose(false,true);for(const m of [housing,white,glowing,dark])m.dispose()}};
+  const lit=(x:number,z:number,range:number)=>heads.flatMap(h=>{
+    const at=h.lamps[0]!.m;
+    if(!h.shown||h.shown==='away'||Math.hypot(at[12]!-x,at[14]!-z)>range)return [];
+    // (Its face, away from the lamp's back: seen from in front only.)
+    const faces=((x-at[12]!)*-at[8]!+(z-at[14]!)*-at[10]!)/(Math.hypot(x-at[12]!,z-at[14]!)||1);
+    if(faces<0)return [];
+    const both=LIT[h.shown].length>1;
+    return LIT[h.shown].map(l=>{const m=h.lamps[ASPECTS.indexOf(l)]!.m;return {x:m[12]!,y:m[13]!,z:m[14]!,colour:COLOURS[l][0],faces,with:both?l==='red'?1:-1:0}});
+  });
+  const seen=scene.onBeforeRenderObservable.add(glow);
+  return {update,poles,leaveOut,lit,dispose(){scene.onBeforeRenderObservable.remove(seen);halo.m.dispose();root.dispose(false,true);for(const m of [housing,white,glowing,dark])m.dispose()}};
 }
 type Lamp='red'|'amber'|'green';
 const ASPECTS:readonly Lamp[]=['red','amber','green'];

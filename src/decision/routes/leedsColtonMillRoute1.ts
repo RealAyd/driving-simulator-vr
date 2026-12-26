@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'stile-hill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(412.4,422.6)},when:{actor:'stile-hill-roundabout-car',at:p(387.2,412.8)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
-  'cracked-egg-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(345.1,72.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'cracked-egg-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(344.8,74.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Stile Hill Way. They are red.'}},
   'skyliner-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-243.1,-418.2)},when:{actor:'skyliner-roundabout-car',at:p(-243.0,-440.8)},frame:{yaw:-60,pitch:40,shift:6},
     state:'At the give way line of the roundabout.'}},
@@ -47,7 +47,7 @@ export const LEEDS_COLTON_MILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   briefing:'Colton Mill: Stile Hill Way and Colton Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:540,z:163,headingDeg:203},
   through:pts([[485,292],[425,412],[343,331],[320,225],[336,115],[350,64],[201,-150],[36,-243],[-187,-395],[-288,-290],[-435,12],[-379,216],[-60,333],[142,310],[353,350],[425,412],[485,292],[540,163]]),
-  shifts:[{from:p(403.6,418.5),to:p(409.7,421.3),left:-0.5},{from:p(-381.9,-127.0),to:p(-388.3,-102.9),left:0.5}],
+  shifts:[{from:p(-381.9,-127.0),to:p(-388.3,-102.9),left:0.5}],
   actors:[
     {id:'stile-hill-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(STILE_HILL_ROUNDABOUT_CAR)},
     {id:'skyliner-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(SKYLINER_ROUNDABOUT_CAR)},
@@ -131,7 +131,7 @@ export const LEEDS_COLTON_MILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       endAt:p(339.0,-3.1),
       quiet:[{x:382,z:9,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(345.1,72.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Stile Hill Way.'},
+        approach:{pause:{kind:'moving',at:p(344.8,74.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Stile Hill Way.'},
         line:{pause:{kind:'stop',at:p(349.7,52.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(349.7,52.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

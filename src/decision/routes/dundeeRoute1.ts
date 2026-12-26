@@ -52,7 +52,8 @@ export const DUNDEE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // cuts the corner there by about a metre: with the line moved further left it crossed the pavement's corner, and the
   // splitter's bollard is on the other side). Then pulled in to the kerb on Dunsinane Avenue. Last, eased 0.5 m right
   // round the tight left turn at (25, -204), whose inside corner the car's middle crossed.
-  shifts:[{from:p(-559,-319.6),to:p(-553,-327.6),left:.4},{from:p(-533.8,-338.2),to:p(-529.4,-332.2),left:-.4},{from:p(-520.3,-331.8),to:p(-518.3,-331.6),left:.1},{from:p(-321.9,-316.6),to:p(-297,-314.8),left:.5},{from:p(28.3,-204.9),to:p(23.1,-200.5),left:-.5}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-520.3,-331.8),to:p(-518.3,-331.6),left:.1},{from:p(-321.9,-316.6),to:p(-297,-314.8),left:.5},{from:p(28.3,-204.9),to:p(23.1,-200.5),left:-.5}],
   actors:[
     {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEAVE_CAR)},
     {id:'kings-cross-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(KINGS_CROSS_CAR)},
@@ -249,8 +250,9 @@ export const DUNDEE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'crossing-pedestrian',at:p(212.3,283.9),delay:0}],
       lights:p(167.3,282),
       endAt:p(122.5,280.2),
-      quietUntil:p(-545.4,-123.3),
-      quiet:[{x:-534,z:-108,radius:26},{x:164,z:282,radius:22},{x:192,z:283,radius:16},{x:134,z:281,radius:16}],
+      // (Then the junction further on: an everyday car turning right there stopped with its nose in the learner's lane.)
+      quietUntil:p(-580.4,-236),
+      quiet:[{x:-534,z:-108,radius:26},{x:-578,z:-222,radius:16},{x:164,z:282,radius:22},{x:192,z:283,radius:16},{x:134,z:281,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(194.3,283)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(173.3,282.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(164.6,280.5)},frame:{yaw:0,pitch:30},

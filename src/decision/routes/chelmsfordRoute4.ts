@@ -48,7 +48,7 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'chelmsford-4',
   title:'Chelmsford: Princes Road and the Britvic Roundabout',
   scene:'chelmsford-route-4',
-  briefing:'Chelmsford, Princes Road and the Britvic Roundabout: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chelmsford, Princes Road and the Britvic Roundabout: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-558.51,z:-378.15,headingDeg:14.54},
   // Cromar Way, Waterhouse Lane south, Writtle Road east, New London Road north, Parkway (round the Market
   // Roundabout) east to the Odeon Roundabout and the Army & Navy, Van Dieman's Road, Princes Road, the Princes Road
@@ -56,7 +56,8 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Westway, Waterhouse Lane and Cromar Way.
   through:pts([[-891,-470],[-935,-270],[-958,-117],[-606,-81],[-292,-2],[-36,-278],[210,-485],[576,-530],[665,-487],[793,-400],[1000,-199],[972,-7],[870,135],[718,232],[209,476],[-240,418],[-577,392],[-803,402],[-1046,424],[-974,-140],[-935,-280],[-891,-480],[-726,-506],[-549,-409]]),
   // 1.6 m left round the small roundabout at Parkinson Drive on Writtle Road (as planned, the car cut over the corner of its island); pulled in to the kerb on Writtle Road (room for the cyclist to pass); and 1.8 m out from the Army & Navy's island (in the right-hand lane the line ran over the chevron posts on the island's edge).
-  shifts:[{from:p(-657.1,-100.9),to:p(-634.6,-104.8),left:1.6},{from:p(-614.8,-85.5),to:p(-588.1,-77.3),left:.5},{from:p(1059.7,-175.6),to:p(1066,-111.6),left:1.8}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-614.8,-85.5),to:p(-588.1,-77.3),left:.5}],
   actors:[
     // Along Writtle Road from behind the car at the kerb, past it, and on east.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

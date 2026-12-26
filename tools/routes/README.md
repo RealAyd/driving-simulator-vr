@@ -51,6 +51,8 @@ Positions are scene metres (x east, z south), kept to 0.1 m. What each field mea
 }
 ```
 
+A road user on foot (`"kind": "pedestrian"`) may have `"with": "pram"`, `"dog"`, `"wheelchair"` or `"cane"`: `src/world/peopleWith/README.md`.
+
 The marking is either:
 
 - `like` and `names`: another challenge's, as the app has it. `--markings` lists each different one with the names to change and its stages. The two must turn the same way. For pulling up, take one that asks (or does not ask) about stopping at the junction, as the new place needs.

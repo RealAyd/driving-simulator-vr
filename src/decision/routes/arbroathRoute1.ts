@@ -45,7 +45,7 @@ export const ARBROATH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Arbroath: Westway and Viewfield Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-240.2,z:469.7,headingDeg:54},
   through:pts([[-204.1,287.8],[-232.4,-48.2],[-0.1,-390.5],[197.3,-445.6],[452.5,-272.3],[622.2,-61.2],[681,120],[498.3,266.6],[101,441.9],[-78.2,482],[-204.9,447.2]]),
-  shifts:[{from:p(102.4,-417.8),to:p(126.5,-424.4),left:.5}],
+  shifts:[{from:p(102.4,-417.8),to:p(126.5,-424.4),left:.5},{from:p(-134.7,402.1),to:p(-138.4,403.2),left:-.9}],
   actors:[
     {id:'westway-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WESTWAY_LEFT_CAR)},
     {id:'arbirlot-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(ARBIRLOT_RIGHT_CAR)},

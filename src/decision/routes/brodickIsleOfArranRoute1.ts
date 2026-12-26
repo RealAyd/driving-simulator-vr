@@ -131,6 +131,7 @@ export const BRODICK_ISLE_OF_ARRAN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       instructAt:p(-416.7,-113.0),
       starts:[{actor:'glencloy-left-pedestrian',at:p(-416.7,-113.0),delay:0}],
       endAt:p(-478.8,-163.1),
+      laneClear:true,
       quiet:[{x:-456,z:-188,radius:20},{x:-448,z:-195,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-435.7,-164.6)},frame:{yaw:0,pitch:22},state:'On Shore Road, Glencloy Road ahead on the left.'},
@@ -505,13 +506,13 @@ export const BRODICK_ISLE_OF_ARRAN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The red car was coming along the A841 towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The red car was coming towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the red car coming along the A841 towards you has priority over you turning right.'
+          explain:'Wait: the red car coming towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

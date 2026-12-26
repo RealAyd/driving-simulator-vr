@@ -68,6 +68,8 @@ export function measure(F,q,shot,free,usual){
   // (Of what is in the free part, how much is covered; whoever is out of it is not in the picture at all.)
   const inside=p=>{const s=F.onScreen(e,shot.look,p,lens);return !!s&&s.x>=free.left&&s.x<=free.right&&s.y>=free.bottom&&s.y<=free.top};
   const far=Math.hypot(at.x,at.z)||1,wide=q.subject.up?.3:.7,user=[-1,0,1].flatMap(k=>[.12,.5,.88].map(h=>({x:at.x-at.z/far*wide*k,y:foot+(top-foot)*h,z:at.z+at.x/far*wide*k})));
+  // (The whole of a car asked about, end to end: how much of it a sign, a name plate or its posts stand before.)
+  const him=q.subject.up?null:tall.find(t=>t.small&&!t.sign&&!t.out&&Math.hypot(t.x-at.x,t.z-at.z)<=1&&Math.hypot(t.x,t.z)>1),sides=him?[-1,1].flatMap(i=>[-1,-.6,-.2,.2,.6,1].flatMap(j=>[.3,.8,1.3].map(y=>{const u=i*him.halfWidth*.9,v=j*him.halfDepth*.95;return {x:him.x+u*him.c-v*him.s,y,z:him.z+u*him.s+v*him.c}}))):user;
   const share=(ps,only)=>+(ps.filter(p=>before(p,only)).length/ps.length).toFixed(2);
   const lo=F.onScreen(e,shot.look,{...at,y:foot},lens),hi=F.onScreen(e,shot.look,{...at,y:top},lens),mid=F.onScreen(e,shot.look,{...at,y:(foot+top)/2},lens);
   const pct=k=>+(n2[k]/all).toFixed(3);
@@ -78,13 +80,13 @@ export function measure(F,q,shot,free,usual){
   // (The learner's car: how much of the whole picture's width it takes.)
   const carWide=+((Math.max(...X)-Math.min(...X))/2).toFixed(3);
   // (The GIVE WAY or STOP sign the car waits at, its face to the camera: how much of it is behind another sign or a post. A post or a lamp
-  // so near the camera that it is cut open. The backs of traffic lights within 6 m of it.)
+  // so near the camera that it is cut open. The backs of lights and signs within 6 m of it.)
   const signs=tall.filter(t=>t.says&&Math.hypot(t.x,t.z)<9&&(e.x-t.x)*t.says.x+(e.z-t.z)*t.says.z>0&&inside({x:t.x,y:(t.from+t.height)/2,z:t.z})),apart=t=>Math.hypot(Math.max(0,Math.hypot(t.x-e.x,t.z-e.z)-Math.max(t.halfWidth,t.halfDepth)),Math.max(0,t.from-e.y,e.y-t.height));
   const sign=Math.max(0,...signs.map(t=>{const by=tall.filter(o=>o!==t&&(o.small||o.thin)&&Math.hypot(o.x-t.x,o.z-t.z)>.6);return [-.6,0,.6].filter(k=>F.standsBetween(e,{x:t.x+Math.cos(t.heading)*t.halfWidth*k,y:(t.from+t.height)/2,z:t.z+Math.sin(t.heading)*t.halfWidth*k},by)).length/3}));
-  const cut=tall.filter(t=>(t.thin||t.out)&&!t.low&&apart(t)<1.9).length,backs=tall.filter(t=>t.faces&&t.small&&apart(t)<6&&!(F.showsLamps?F.showsLamps(e,t):t.faces.some(f=>f.x*(e.x-t.x)+f.z*(e.z-t.z)>0))).length;
+  const cut=tall.filter(t=>(t.thin||t.out)&&!t.low&&apart(t)<1.9).length,backs=tall.filter(t=>t.faces&&t.small&&apart(t)<6&&(F.turnedAway?F.turnedAway(e,t):!t.sign&&!F.showsLamps?.(e,t))).length;
   return {own:carWide,sign:+sign.toFixed(2),cut,backs,
     ...(into?{into:inside({x:into.x,y:.3,z:into.z})?1:0}:{}),
-    car:share(CAR),carBy:share(CAR,t=>t.small||t.thin),user:behindCar?1:share(user),userBy:share(user,t=>t.small||t.thin),out:+(user.filter(p=>!inside(p)).length/user.length).toFixed(2),
+    car:share(CAR),carBy:share(CAR,t=>t.small||t.thin),user:behindCar?1:share(user),userBy:share(user,t=>t.small||t.thin),plate:q.subject.up?0:share(sides,t=>t.sign&&t.small),wall:q.subject.up?0:share(sides,t=>!t.small&&!t.thin&&!t.leaves&&!t.low),out:+(user.filter(p=>!inside(p)).length/user.length).toFixed(2),
     high:lo&&hi?+((hi.y-lo.y)/2).toFixed(4):0,edge:mid?+Math.min(mid.x-free.left,free.right-mid.x,mid.y-free.bottom,free.top-mid.y).toFixed(2):-1,
     built:+(pct('wall')+pct('roof')+pct('fence')).toFixed(3),house:+(house/all).toFixed(3),front:+(front/all).toFixed(3),crown:+(crown/all).toFixed(3),next:road.length?share(road,t=>!(t.small&&!t.out)):0,grass:pct('grass'),thing:pct('thing'),post:pct('post'),tree:pct('tree'),sky:pct('sky'),road:pct('road')
   };
@@ -95,6 +97,8 @@ export const FAULTS={
   'car covered (sign, post, person, car)':r=>r.carBy>=.1?r.carBy:0,
   'car covered by a quarter or more':r=>r.car>=.25?r.car:0,
   'the one asked about covered (sign, post, person, car)':r=>r.about!=='gone'&&r.userBy>=.3?r.userBy:0,
+  'a sign or plate over a tenth of the one asked about':r=>r.about!=='gone'&&r.plate>=.1?r.plate:0,
+  'a building over a quarter of the one asked about':r=>r.about!=='gone'&&r.wall>=.25?r.wall:0,
   'the one asked about half hidden or more':r=>r.about!=='gone'&&r.user>=.45?r.user:0,
   'the one asked about cut or out of the picture':r=>r.about!=='gone'&&r.out>0?r.out:0,
   'the one asked about at the very edge':r=>r.about!=='gone'&&r.out===0&&r.edge<.05?1:0,
@@ -114,7 +118,7 @@ export const FAULTS={
   'the learner\'s car under a tenth of the width upright, a twelfth on its side':r=>r.own<(r.screen==='upright'?.1:1/12)?1:0,
   'the sign it waits at behind another':r=>r.sign>=.5?1:0,
   'a post cut open by the near plane':r=>r.cut>0?1:0,
-  'the back of a traffic light within 6 m of the camera':r=>r.backs>0?1:0,
+  'the back of a light or a sign within 6 m of the camera':r=>r.backs>0?1:0,
   'no sky line':r=>r.sky<=0?1:0
 };
 /** One number for a picture's faults, for telling a better from a worse one. */

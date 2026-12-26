@@ -1,3 +1,4 @@
+import {everyButtonPasses} from './everyButton';
 import {describe,expect,it} from 'vitest';
 import {decisionPath} from '../../src/decision/plan';
 import {SHEFFIELD_MIDDLEWOOD_ROUTE_1} from '../../src/decision/routes/sheffieldMiddlewoodRoute1';
@@ -5,7 +6,7 @@ import {SHEFFIELD_MIDDLEWOOD_ROUTE_2} from '../../src/decision/routes/sheffieldM
 import {assessStage} from '../../src/decision/assess';
 import {TURN_BUTTONS} from '../../src/decision/turnButtons';
 import type {DecisionRoute} from '../../src/decision/route';
-import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
+import {asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
 
 /** Sheffield (Middlewood Road)'s decision routes driven headless (as tests/unit/decisionDrive.test.ts drives Brentwood
@@ -16,17 +17,17 @@ const PAUSES:Record<string,string[]>={
     'worrall-emerge/approach','worrall-emerge/clear',
     'wadsley-pull-up/approach','wadsley-pull-up/stopped',
     'wadsley-move-off/check','wadsley-move-off/clear',
-    'middlewood-crossing/approach','middlewood-crossing/clear',
-    'leppings-lights/approach','leppings-lights/clear',
+    'middlewood-crossing/approach',
+    'leppings-lights/approach',
     'winn-gardens-right/approach','winn-gardens-right/clear'],
   'sheffield-middlewood-road-2':['leave-test-centre/approach','leave-test-centre/clear',
-    'parkside-lights/approach','parkside-lights/green','parkside-lights/clear',
+    'parkside-lights/approach','parkside-lights/green',
     'southey-green-right/approach','southey-green-right/clear',
     'southey-green-roundabout/approach','southey-green-roundabout/clear',
     'wordsworth-pull-up/approach','wordsworth-pull-up/stopped',
     'wordsworth-move-off/check','wordsworth-move-off/clear',
     'wordsworth-emerge/approach','wordsworth-emerge/clear',
-    'herries-lights/approach','herries-lights/clear']
+    'herries-lights/approach']
 };
 /** Where each drive ends: back in the test centre's car park off Winn Gardens. */
 const END:Record<string,{x:number;z:number}>={
@@ -70,8 +71,7 @@ describe('Sheffield (Middlewood Road) decision challenges as authored',()=>{
       // first stage counts at the last.)
       const history=new Map<string,readonly string[]>();
       for(const st of c.stages){for(const seq of st.accepted)expect(assessStage(c,st.id,seq,history).faults,`${st.id}: ${seq.join(', ')}`).toEqual([]);history.set(st.id,st.accepted[0]!)}
-      const worst=c.stages.flatMap(st=>assessStage(c,st.id,st.buttons).faults.map(f=>f.level));
-      expect(worst.some(l=>l==='serious'||l==='dangerous')).toBe(true);
+      expect(everyButtonPasses(c)).toBe(false);
       for(const st of c.stages)for(const b of st.buttons)expect(assessStage(c,st.id,[b]).faults.some(f=>f.ruleId.startsWith('unnecessary-')),`${st.id}: ${b}`).toBe(false);
       if(c.turn)for(const st of c.stages.filter(x=>x.id!=='stopped'))for(const b of TURN_BUTTONS)expect(st.buttons,`${st.id}: ${b}`).toContain(b);
       for(const st of c.stages){
@@ -101,7 +101,7 @@ describe('Sheffield (Middlewood Road) decision routes, driven',()=>{
       for(const a of route.actors)expect(near(a.path),a.id).toEqual([]);
     },60_000);
     it(`${route.id}: drives the right answers to a pass: each pause where it should be, the traffic as depicted, nothing hit`,async()=>{
-      const r=await drive({},null,0,undefined,route);
+      const r=await drive({},null,0,undefined,await asDriven(route));
       expect(r.result?.passed).toBe(true);
       expect(r.result?.faults).toEqual([]);
       expect(r.pauses.map(keyOf)).toEqual(PAUSES[route.id]);
@@ -120,7 +120,7 @@ describe('Sheffield (Middlewood Road) decision routes, driven',()=>{
 
 describe('Sheffield (Middlewood Road) decision routes with Skip ahead pressed whenever it is offered',()=>{
   for(const route of ROUTES)it(`${route.id}: every challenge still comes, as depicted, with traffic about; the drive is shorter`,async()=>{
-    const r=await drive({},null,30,4,route,true);
+    const r=await drive({},null,30,4,await asDriven(route),true);
     console.log(`${route.id} with skips: ${r.skips} skips, ${Math.round(r.driven)} s driven`);
     expect(r.skips).toBeGreaterThan(1);
     expect(r.result?.passed).toBe(true);
@@ -140,7 +140,7 @@ describe('Sheffield (Middlewood Road) decision routes with Skip ahead pressed wh
 describe('Sheffield (Middlewood Road) decision routes with background traffic',()=>{
   for(const route of ROUTES)for(const seed of [4,14]){
     it(`${route.id}: drives the right answers to a pass as depicted, with traffic about (pattern ${seed})`,async()=>{
-      const r=await drive({},null,30,seed,route);
+      const r=await drive({},null,30,seed,await asDriven(route));
       console.log(`${route.id} pattern ${seed}: ${r.nearby.toFixed(1)} road users within 100 m on average, ${r.ahead.toFixed(1)} of them ahead; quiet ${JSON.stringify(r.pauses.map(p=>p.quiet))}; met ${r.metWho}; closest ${r.closestTraffic.toFixed(2)} ${r.closestTrafficWho}; stand ${r.longestStand.toFixed(1)} ${r.standAt}`);
       expect(r.result?.passed).toBe(true);
       expect(r.result?.faults).toEqual([]);

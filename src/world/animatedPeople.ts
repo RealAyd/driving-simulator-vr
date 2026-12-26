@@ -1,5 +1,6 @@
 import {inViewTogether} from '../actors/inView';
 import {TransformNode,Vector3,type Scene} from '../engine/babylon';
+import {Space} from '@babylonjs/core/Maths/math.axis';
 import type {AnimationGroup} from '@babylonjs/core/Animations/animationGroup';
 import type {AssetContainer} from '@babylonjs/core/assetContainer';
 import {applyPose} from '../engine/babylonAdapter';
@@ -39,6 +40,18 @@ export const PERSON_MODELS=[
   'assets/models/people/rb-woman-6.glb',
   'assets/models/people/rb-woman-7.glb'
 ] as const;
+/**
+ * Looks hard to see on a road from some way off: all in beige, and grey-brown from head to foot (tools/looks/questions.cjs --people,
+ * every look against what was behind the person at 733 questions: the first was lost at 557 of them, the second at 19, none of the
+ * others at more than 10). Nobody a question is about has one while another is free: they are who the learner has to see.
+ */
+const FAINT=/rb-(man-5|woman-7)\.glb$/;
+export const hardToSee=(url:string)=>FAINT.test(url);
+/** The one of `all` that number `n` falls on or, that one being `faint`, the next that is not. */
+export const easilySeen=<T>(all:readonly T[],n:number,faint:(one:T)=>boolean):T|undefined=>{
+  const from=n%Math.max(1,all.length);
+  return [...all.slice(from),...all.slice(0,from)].find(q=>!faint(q))??all[from];
+};
 /** Children: on the pavements only, never the person an exercise is about (a child is a different hazard). */
 export const CHILD_MODELS=[
   'assets/models/people/rb-girl-1.glb',
@@ -62,12 +75,16 @@ const ANIMATED_AT_ONCE=13;
 const YIELD=2;
 
 type Clip='Walk'|'Idle'|'LookLeft'|'LookRight';
-interface Slot{model:number;child:boolean;height:number;walk:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null}
+interface Slot{model:number;child:boolean;faint?:boolean;height:number;walk:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null;
+  /** The bones their head turns by, for a model with no clip of its own for looking; how far it is turned now (radians, to their right), and when that was. */
+  head:TransformNode[];turned:number;at:number}
 
 export interface AnimatedFigure{id:string;height:number;pose:FigurePose;priority:boolean;child:boolean}
 
 /** A walker and all their reach, arms and stride: a ball of this many metres. */
 const FIGURE=1.7;
+/** Looking along the road, the head is turned this far (radians), this fast (radians a second), the neck's share of it and its own. */
+const LOOK=.9,HEAD_TURNS=3.5,HEAD_SHARE=[.35,.65],UP=new Vector3(0,1,0);
 /**
  * Height of a skinned model as drawn: the skeleton's own scale (the armature carries the character's size) is only
  * applied through the skin, so the mesh's unskinned bounds cannot be used.
@@ -89,7 +106,7 @@ export class AnimatedPeople{
   /** Each model's standing height as drawn (metres, skinned, Idle pose): people are scaled from this to their own height. */
   readonly modelHeights:number[]=[];
 
-  private constructor(private readonly scene:Scene,containers:Array<AssetContainer|null>,children:number,private readonly urls:readonly string[]){
+  private constructor(private readonly scene:Scene,private readonly containers:Array<AssetContainer|null>,children:number,private readonly urls:readonly string[]){
     const copies=Math.max(1,Math.round(ANIMATED_AT_ONCE/Math.max(1,containers.filter(c=>c).length)));
     containers.forEach((c,model)=>{
       if(!c)return;
@@ -108,7 +125,8 @@ export class AnimatedPeople{
         const clips=new Map(copy.animationGroups.map(g=>{g.stop();return [g.name.startsWith(prefix)?g.name.slice(prefix.length):g.name,g] as const}));
         if(k===0)this.modelHeights[model]=measureHeight(inner,clips.get('Idle'));
         node.setEnabled(false);
-        this.slots.push({model,child:model>=containers.length-children,height:this.modelHeights[model]!,walk:walkSpeed(urls[model]!),node,inner,clips,playing:null,owner:null});
+        this.slots.push({model,child:model>=containers.length-children,faint:hardToSee(urls[model]!),height:this.modelHeights[model]!,walk:walkSpeed(urls[model]!),node,inner,clips,playing:null,owner:null,
+          head:clips.has('LookLeft')?[]:['Neck','Head'].flatMap(n=>inner.getChildTransformNodes().filter(q=>q.name.endsWith(`-${n}`)).slice(0,1)),turned:0,at:0});
       }
     });
   }
@@ -126,19 +144,21 @@ export class AnimatedPeople{
   }
 
   get capacity(){return this.slots.length}
+  /** This visit's looks, as loaded: for those drawn with a pram, a dog or a wheelchair (peopleWith/). */
+  get models():Array<{url:string;container:AssetContainer;height:number;walk:number}>{return this.containers.flatMap((container,i)=>container?[{url:this.urls[i]!,container,height:this.modelHeights[i]!,walk:walkSpeed(this.urls[i]!)}]:[])}
 
   /** The model a person always gets (so the same person keeps the same look as they come and go). */
-  modelFor(id:string,child=false):number{
-    const models=[...new Set(this.slots.filter(s=>s.child===child).map(s=>s.model))];
-    return models[hash(id)%models.length]??-1;
+  modelFor(id:string,child=false,about=false):number{
+    const of=[...new Map(this.slots.filter(s=>s.child===child).map(s=>[s.model,s])).values()];
+    return easilySeen(of,hash(id),s=>about&&!!s.faint)?.model??-1;
   }
 
   /**
    * Draws `wanted` (people who are part of an exercise first, then in the order given: the nearest to the camera) with free copies of their model;
-   * returns the ids drawn, so the instanced renderer leaves them out.
+   * returns the ids drawn, so the instanced renderer leaves them out. `besides`: how many are drawn in full besides these (peopleWith/): as many fewer here.
    */
-  update(wanted:AnimatedFigure[],t:number):Set<string>{
-    const ordered=[...wanted].sort((a,b)=>Number(b.priority)-Number(a.priority));
+  update(wanted:AnimatedFigure[],t:number,besides=0):Set<string>{
+    const ordered=[...wanted].sort((a,b)=>Number(b.priority)-Number(a.priority)).slice(0,besides?Math.max(1,this.slots.length-besides):undefined);
     const wantedIds=new Set(ordered.map(f=>f.id));
     // Copies whose person is no longer wanted are freed; people keep the copy they already have.
     for(const s of this.slots)if(s.owner&&!wantedIds.has(s.owner))s.owner=null;
@@ -146,10 +166,11 @@ export class AnimatedPeople{
     const place=new Map(ordered.map((f,i)=>[f.id,i]));
     for(const [i,f] of ordered.entries()){
       // Their own look if a copy is free, else any free copy (moving, not frozen, matters more than the look).
-      const slot=this.slots.find(s=>s.owner===f.id)??this.slots.find(s=>s.owner===null&&s.model===this.modelFor(f.id,f.child))
-        ??this.slots.find(s=>s.owner===null&&s.child===f.child)
-        // (None free: that of whoever needs one least, some way further down the list, so that two do not take it in turns.)
-        ??this.slots.filter(s=>s.child===f.child&&place.get(s.owner!)!>i+YIELD).sort((a,b)=>place.get(b.owner!)!-place.get(a.owner!)!)[0];
+      // (None free: that of whoever needs one least, some way further down the list, so that two do not take it in turns.)
+      const any=(may:(s:Slot)=>boolean)=>this.slots.find(s=>s.owner===null&&s.child===f.child&&may(s))
+        ??this.slots.filter(s=>s.child===f.child&&place.get(s.owner!)!>i+YIELD&&may(s)).sort((a,b)=>place.get(b.owner!)!-place.get(a.owner!)!)[0];
+      const slot=this.slots.find(s=>s.owner===f.id)??this.slots.find(s=>s.owner===null&&s.model===this.modelFor(f.id,f.child,f.priority))
+        ??(f.priority?any(s=>!s.faint):undefined)??any(()=>true);
       if(!slot)continue;
       slot.owner=f.id;
       drawn.add(f.id);
@@ -174,6 +195,10 @@ export class AnimatedPeople{
     const at=f.pose.walking?f.pose.stride/(s.walk*scale):t+(hash(f.id)%97)/10;
     const loop=((at%length)+length)%length;
     g.goToFrame(g.from+(g.to-g.from)*loop/length);
+    // (Most models have no clip for looking along the road, and stood staring ahead: their head is turned, over a moment.)
+    const want=f.pose.look==='right'?LOOK:f.pose.look==='left'?-LOOK:0,dt=Math.max(0,Math.min(.1,t-s.at)),step=want-s.turned;
+    s.at=t;s.turned+=Math.sign(step)*Math.min(Math.abs(step),HEAD_TURNS*dt);
+    if(s.turned)for(const [i,bone] of s.head.entries()){bone.parent?.computeWorldMatrix(true);bone.rotate(UP,-s.turned*HEAD_SHARE[i]!,Space.WORLD);bone.computeWorldMatrix(true)}
   }
 
   /**

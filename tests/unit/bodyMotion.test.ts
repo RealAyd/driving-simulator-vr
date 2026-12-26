@@ -1,5 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {BodyMotion} from '../../src/cockpit/bodyMotion';
+import {FixedStepClock} from '../../src/engine/clock';
 
 const DEG=Math.PI/180,DT=1/60;
 /** Runs `seconds` of driving: speed and heading from functions of time. */
@@ -82,5 +83,20 @@ describe('body motion on a fast screen',()=>{
     for(let i=0;i<180;i++)at120.update(1/120,13.4-7.5*Math.floor(i/2)/60,0);
     expect(at120.pitch).toBeGreaterThan(at60.pitch*.85);
     expect(at120.pitch).toBeLessThan(at60.pitch*1.15);
+  });
+});
+
+describe('body motion on a slow machine',()=>{
+  /** The furthest it dips in braking at 8 m/s² from 11 to 7 m/s, drawn every `frame` seconds. */
+  const dip=(frame:number)=>{
+    const clock=new FixedStepClock(),b=new BodyMotion();
+    let speed=11,most=0;
+    b.update(clock.caughtUp(frame),speed,0);
+    while(speed>=7){clock.advance(frame,dt=>{speed-=8*dt});b.update(clock.caughtUp(frame),speed,0);most=Math.max(most,b.pitch)}
+    return most/DEG;
+  };
+  it('drawn slower than the drive catches up, braking dips it as far as at four frames a second',()=>{
+    expect(dip(.25)).toBeGreaterThan(1.3);
+    for(const frame of [.4,.524,.75,1])expect(dip(frame),`${frame} s a frame`).toBeCloseTo(dip(.25),6);
   });
 });

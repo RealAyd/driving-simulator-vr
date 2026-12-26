@@ -52,6 +52,12 @@ describe('a place is finished in one order, and nothing worked out before then i
     expect(everything(plain)===was,'the same worked out again now').toBe(true);
   },60_000);
 
+  it('a sharp corner is rounded no further than where a route\'s person waits or ends (Knaresborough, York Road; Chichester, Oving Road)',async()=>{
+    for(const [scene,x,z] of [['knaresborough-route-1',-756.5,-303.2],['knaresborough-route-2',126.6,108.7],['chichester-route-2',-1198.9,858.4]] as const){
+      expect(surfaceAt(await finished(`scenes/${scene}`,false),x,z)?.kind,scene).not.toBe('carriageway');
+    }
+  },60_000);
+
   // What is kept by the place itself is not let go with its roads. Each of these is what a step above made (rings, islands, bridges,
   // closed ends) or looks at the lists it was made from; anything new is kept by `location.roads`.
   it('nothing else is kept by the place',async()=>{

@@ -11,7 +11,8 @@ test.afterAll(()=>stopServer(api));
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
 
 test('G74: ten drives in a visit: each its own, and nothing adds up',async({page})=>{
-  test.setTimeout(1_200_000);
+  // (Sixteen minutes on one core without a graphics card; GitHub's machines can be slower.)
+  test.setTimeout(1_800_000);
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{
     for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios','dp-tour-decision','dp-tour-scenario-view'])localStorage.setItem(k,'1');
@@ -30,7 +31,7 @@ test('G74: ten drives in a visit: each its own, and nothing adds up',async({page
   await page.request.post('/api/dev/signin',{data:{email:'boss@example.com'},headers:{Origin:'http://localhost:4173'}});
   await page.goto('./?tiles=0&weather=live&passed=1&routeSeed=7');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
-  await expect(page.locator('#account-chip')).toHaveText('Admin');
+  await expect(page.locator('#account-chip')).toHaveText('Admin',{timeout:60_000});
 
   const home=async()=>{for(const id of ['#exercise-back','#place-back','#chapter-back'])if(await page.locator(id).isVisible())await page.click(id);await page.click('[data-tab=home]')};
   const set=(id:string)=>async()=>{await read(page,`openDecision('${id}')`)};

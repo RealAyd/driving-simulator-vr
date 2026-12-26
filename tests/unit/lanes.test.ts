@@ -1,10 +1,14 @@
 import {describe,expect,it} from 'vitest';
+import {loadScene} from './decisionDrive';
+import {Line,overMiddle} from '../../src/test/drivable';
 import {parseLocation,type Location,type Vec2} from '../../src/contracts';
 import {decisionPath,laneGates,routeBlocks} from '../../src/decision/plan';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {giveWayWhereWaited} from '../../src/decision/giveWay';
 import {lightLine} from '../../src/decision/runner';
-import {linesOn,Way} from '../../src/decision/stopLines';
+import {standsAtLine} from '../../src/decision/atLine';
+import {linesOn,Way,withStops} from '../../src/decision/stopLines';
+import {placeRoutePoints} from '../../src/decision/routePoints';
 import {junctionMouths,mouthTriangles} from '../../src/world/junctionControls';
 import {pointAtAlong,roadHalfWidth,sampleRoad} from '../../src/world/roadGeometry';
 import {dividerOf,giveLanes,laneMiddle,lanesEach,lanesFor,lanesOn} from '../../src/world/roadLanes';
@@ -100,6 +104,13 @@ describe('the lanes each way',()=>{
     expect(Math.hypot(over.x-stop.lane.x,over.z-stop.lane.z)).toBeLessThan(stop.reach);
   },60000);
 
+  it('are waited at in one lane where the road only just widens to two or three (Bedford 2, Manton Lane; Kings Lynn 2, Lynn Road)',async()=>{
+    for(const [id,line] of [['bedford-2','signals-7-1'],['kings-lynn-2','signals-26-7']] as const){
+      const {place,path}=await roadsOf(id),way=new Way(path),st=standsAtLine(place,way,linesOn(place,way).find(l=>l.line.id===line)!)!;
+      expect(Math.min(...Array.from({length:st.lanes},(_,i)=>Math.abs(st.left-laneMiddle(st.road,st.dir,i+1)))),id).toBeLessThan(.45);
+    }
+  },60000);
+
   it('are seen in time from the lane at the side of a wide road, and turning left at the line',async()=>{
     const seen=(path:Vec2[],stop:{x:number;z:number;lane:{x:number;z:number};reach?:number;heading:number},back:number)=>{
       const way=new Way(path);let at=0,least=Infinity;for(let s=0;s<way.length;s+=.5){const p=way.at(s),d=Math.hypot(p.x-stop.x,p.z-stop.z);if(d<least){least=d;at=s}}
@@ -139,4 +150,62 @@ describe('the other cars',()=>{
     expect(seen.between/(seen.middle+seen.between)).toBeLessThan(.1);
     expect(lanes.size).toBeGreaterThan(1);
   },120000);
+});
+
+describe('the way at a line and past what is parked',()=>{
+  // Before, by more than it had to be: 1.57 m over the middle at Hendon 2 to be in its lane at a line; out past parked cars on to an island's
+  // hatching (Wood Green 1, Erith 1).
+  for(const [id,x,z,was] of [['hendon-london-2',179.2,163.1,1.57],['dumfries-1',-251.4,-120.5,.41],['wood-green-london-1',418,-106,1.04],['erith-london-1',-113,753,.79]] as const)it(`stays off the middle line and the hatching (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),line=new Line(decisionPath(place,route,keepClear)!);
+    let near=0,most=0;
+    for(let s=1;s<line.length-1;s+=.5){const p=line.at(s);if(Math.hypot(p.x-x,p.z-z)<4){near++;most=Math.max(most,overMiddle(place,p,line.dir(s)))}}
+    expect(near).toBeGreaterThan(0);
+    expect(most,`over by ${most.toFixed(2)} m, ${was} before`).toBeLessThan(.06);
+  },60_000);
+
+  // Before: out round a car parked just before it, 1.9 m from its middle.
+  it('goes by a car waiting to turn with room between (Exeter 1, Thorverton Road)',async()=>{
+    const route=ALL_ROUTES.find(r=>r.id==='exeter-1')!,{place,keepClear}=await loadScene(route),line=new Line(decisionPath(place,route,keepClear)!);
+    let least=Infinity;for(let s=1;s<line.length-1;s+=.25){const p=line.at(s);least=Math.min(least,Math.hypot(p.x-152.2,p.z-25.1))}
+    expect(least).toBeGreaterThan(2.4);
+  },60_000);
+
+  // Before: moving over from 35 m before it, .04 m from the middle line where it stopped for the one coming (Brentwood 1), .5 m out of its lane
+  // for someone stepping out (Ullapool 1).
+  for(const [id,challenge,x,z,lane] of [['brentwood-1','queens-road-meeting',862.8,-849.2,1.55],['ullapool-1','terrace-pedestrian',-299.7,317.4,1.4]] as const)it(`stops in its lane behind what is parked, and goes out round it from there (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id===challenge)!.place['held']!.pause.at)!,p=line.at(s),f=line.dir(s);
+    const at=place.roads.map(r=>sampleRoad(r,p.x,p.z)).filter(k=>Math.abs(k.direction.x*f.x+k.direction.z*f.z)>.9).sort((a,b)=>a.distance-b.distance)[0]!;
+    expect(at.distance,'from the middle of the road where it stops').toBeGreaterThan(lane);
+    let least=Infinity,turn=0;for(let u=s;u<s+45;u+=.25){const q=line.at(u);least=Math.min(least,Math.hypot(q.x-x,q.z-z));turn=Math.max(turn,line.turn(u))}
+    expect(least,'from the middle of what is parked').toBeGreaterThan(2.3);
+    expect(turn,'the sharpest it turns on the way out').toBeLessThan(.3);
+  },60_000);
+  // Before: still coming back in, .10 and .04 m from the middle of the road where it stopped, 15 to 19 m past a parked car.
+  for(const [id,challenge,stage] of [['chelmsford-2','primrose-emerge','line'],['isle-of-skye-portree-1','home-farm-pedestrian','held']] as const)it(`is back in its lane at a stop past what is parked (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id===challenge)!.place[stage]!.pause.at)!;
+    expect(-overMiddle(place,line.at(s),line.dir(s),-9),'from the middle line').toBeGreaterThan(.5);
+    let turn=0;for(let u=s-14;u<=s;u+=.25)turn=Math.max(turn,line.turn(u));
+    expect(turn,'the sharpest it turns coming in (.85: as tight as it goes)').toBeLessThan(.5);
+  },60_000);
+});
+
+describe('a question on the move',()=>{
+  // Before: asked while the car was still crossing into its lane before the lights, .5 to 1 m over the line between two lanes.
+  for(const [id,challenge] of [['kendal-oxenholme-road-1','burton-lights'],['newport-isle-of-wight-1','medina-lights'],['melton-mowbray-1','norman-lights'],['derby-alvaston-3','raynesway-park-lights'],['west-didsbury-manchester-1','princess-lights-east'],['greenock-1','brougham-lights'],
+    ['exeter-1','hennock-lights'],['belfast-1','boucher-crossing'],['middlesbrough-1','cargo-fleet-lights'],['huddersfield-1','fartown-lights']] as const)it(`is asked with the car in one lane (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    const app=withStops(place,route,path),c=app.challenges.find(c=>c.id===challenge)!,s=placeRoutePoints(app,path).get(c.place[c.stages[0]!.id]!.pause.at)!,p=line.at(s),f=line.dir(s);
+    const [road,at]=place.roads.map(r=>[r,sampleRoad(r,p.x,p.z)] as const).filter(([,k])=>Math.abs(k.direction.x*f.x+k.direction.z*f.z)>.9).sort((a,b)=>a[1].distance-b[1].distance)[0]!;
+    const dir=at.direction.x*f.x+at.direction.z*f.z>0?1:-1,left=-dir*at.lateral,half=roadHalfWidth(road);
+    let over=0;for(let i=1;i<lanesOn(road,dir);i++){const edge=half-i*road.lanes.width;over=Math.max(over,Math.min(left+.875-edge,edge-left+.875))}
+    expect(over).toBeLessThan(.3);
+  },60_000);
+  // Before: two cars parked further back had it 1.3 m over the middle when asked to hold back for the one coming.
+  it('about someone coming the other way is asked on the car\'s own side (Herne Bay 2, King Edward Avenue)',async()=>{
+    const route=ALL_ROUTES.find(r=>r.id==='herne-bay-2')!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id==='kea-meeting')!.place['approach']!.pause.at)!;
+    expect(overMiddle(place,line.at(s),line.dir(s))).toBeLessThan(.1);
+  },60_000);
 });

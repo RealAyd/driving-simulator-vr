@@ -63,7 +63,7 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'whl-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(WHL_CAR)},
     // On the crossing over the A10's southbound side, from the far kerb, late on the lights.
-    {id:'a10-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-375.2,-259.5],[-363.6,-259.9],[-362.8,-257.5],[-362.3,-256]])},
+    {id:'a10-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-375.9,-259.5],[-363.6,-259.9],[-362.8,-257.5],[-362.3,-256]])},
     // Behind the car along The Roundway, out round it at the kerb (2.3 m to the right of the car's lane), and left
     // into Fryatt Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -403,7 +403,7 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Over past the crossing: held green to there.)
       endAt:p(863.3,-86),
       // The junction, the High Road to the right, where the grey car comes from, and to the left.
-      quiet:[{x:862,z:-48,radius:20},{x:870,z:-10,radius:30},{x:864,z:-80,radius:18}],
+      quiet:[{x:862,z:-48,radius:20},{x:870,z:-10,radius:30},{x:866,z:-102,radius:46}],
       place:{
         approach:{pause:{kind:'moving',at:p(829.1,-44.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Brereton Road.'},
         line:{pause:{kind:'stop',at:p(859.3,-49.5)},when:{actor:'high-road-car',at:p(868.7,-25.8)},frame:{yaw:-70,pitch:26},state:'At the end of Brereton Road.'},

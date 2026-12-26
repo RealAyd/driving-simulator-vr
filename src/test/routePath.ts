@@ -2,7 +2,7 @@ import {forwardFromHeading,rightFromHeading,type Vec2} from '../contracts';
 import {aroundMini,miniBetween,roundMinis,type MiniRoundabout} from '../world/miniRoundabout';
 import {arrowLanes,laneMiddle,lanesFor,lanesOn,roundMove,roundPoints,type LinesOf,type Move} from '../world/roadLanes';
 import {ahead as ringAhead,aroundRing,onRing,project,ringLanes} from '../world/roundaboutLanes';
-import {keepLeftOffset,pointAtAlong,roadHalfWidth} from '../world/roadGeometry';
+import {keepLeftOffset,pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
 import type {KerbFootprint} from '../world/townscape';
 import type {RouteLeg} from './route';
 
@@ -25,6 +25,8 @@ const JOINED=4;
 /** Out past a parked car and back in: the most the path moves across per metre along. 1 in 16 turns it by under
  * 0.07 radians, which the bend braking (SteeringAssist.brakeFor) takes for a bend no sharper than 30 mph allows. */
 const EASE=1/16;
+/** Out round roadworks and back in: slowly, so more sharply, and back in its lane before whoever waits past them for their turn. */
+const WORKS_EASE=1/9;
 /** Within TURN_BACK_REACH metres of a turn (more than TURN_BACK_ANGLE radians at the end of a leg), back in after a
  * parked car at up to TURN_BACK across per metre: the car is slowing for the turn, and it waits to turn on its lane,
  * not out towards the crown where traffic coming the other way passes close by (at 1 in 16 it waited 1.1 m out to
@@ -134,7 +136,7 @@ function leaveMini(m:MiniRoundabout,round:Vec2[],to:Vec2|undefined,onRoad?:(x:nu
 }
 
 /** A roundabout shorter than this round its middle (metres; about 11 m radius) is driven in on the left lane. */
-const SMALL_RING=70;
+export const SMALL_RING=70;
 
 /** Turning right by more than this at the end of a leg (radians) takes the right-hand lane of a one-way road. */
 const RIGHT_TURN=.5;
@@ -308,17 +310,22 @@ export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Parti
   onRoad?:(x:number,z:number)=>boolean,lines?:LinesOf,told?:Told):Vec2[]{
   const legs=planned.flatMap(atCorners);
   const plan=planLanes(legs,minis,lines,told);
-  const raw:Array<{x:number;z:number;dx:number;dz:number;lane:number;hi:number;lo:number;leg:number;edge:number;half:number;oneway:boolean}>=[];
+  const raw:Array<{x:number;z:number;dx:number;dz:number;lane:number;hi:number;lo:number;leg:number;edge:number;half:number;oneway:boolean;works:boolean}>=[];
   for(const [legIndex,leg] of legs.entries()){
-    const n=Math.max(1,Math.ceil(Math.abs(leg.to-leg.from)/3));
+    const n=Math.max(1,Math.ceil(Math.abs(leg.to-leg.from)/3)),wide=Math.max(4.5,roadHalfWidth(leg.road));
+    const line=leg.road.centreline,long=line.slice(1).reduce((s,q,i)=>s+Math.hypot(q.x-line[i]!.x,q.z-line[i]!.z),0);
     for(let k=0;k<=n;k++){
       const lane=plan.offset(legIndex,Math.abs(leg.to-leg.from)*k/n);
       const p=pointAtAlong(leg.road,leg.from+(leg.to-leg.from)*k/n),dx=p.direction.x*leg.dir,dz=p.direction.z*leg.dir;
-      let hi=lane,lo=-Infinity;
+      let hi=lane,lo=-Infinity,works=false;
       for(const c of parked){
         const ox=c.x-p.x,oz=c.z-p.z,along=ox*dx+oz*dz,left=ox*dz-oz*dx;
         // (On the centre line, such as a traffic island's bollard: passed on the right, keeping left.)
-        if(Math.abs(along)>12||Math.abs(left)>Math.max(4.5,roadHalfWidth(leg.road)))continue;
+        if(Math.abs(along)>12||Math.abs(left)>wide)continue;
+        // (Beside another part of the road, round a bend from here: from here it can seem to stand on the other side of the way, and
+        // the way went over to it instead of round it. Passed where it is.)
+        const by=sampleRoad(leg.road,c.x,c.z);
+        if(by.distance<wide&&by.along>.1&&by.along<long-.1&&(-by.lateral*leg.dir>=.3)!==(left>=.3))continue;
         // The parked car's extent along the road and across it.
         const hw=c.halfWidth??.9,hl=c.halfLength??2.2;
         const f=c.heading===undefined?{x:dx,z:dz}:forwardFromHeading(c.heading),r=c.heading===undefined?{x:-dz,z:dx}:rightFromHeading(c.heading);
@@ -326,11 +333,11 @@ export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Parti
         const extAcross=hl*Math.abs(f.x*dz-f.z*dx)+hw*Math.abs(r.x*dz-r.z*dx);
         if(Math.abs(along)>extAlong+HALF_LENGTH+ALONGSIDE)continue;
         const room=extAcross+HALF_WIDTH+CLEARANCE;
-        if(left>=.3)hi=Math.min(hi,left-room);else lo=Math.max(lo,left+room);
+        if(left>=.3){if('works' in c&&left-room<hi)works=true;hi=Math.min(hi,left-room)}else lo=Math.max(lo,left+room);
       }
       // (How far left the car can go: to just short of the left kerb.)
       const edge=Math.max(lane,roadHalfWidth(leg.road)-HALF_WIDTH-KERB_ROOM);
-      raw.push({x:p.x,z:p.z,dx,dz,lane,hi,lo,leg:legIndex,edge,half:roadHalfWidth(leg.road),oneway:!!leg.road.oneway});
+      raw.push({x:p.x,z:p.z,dx,dz,lane,hi,lo,leg:legIndex,edge,half:roadHalfWidth(leg.road),oneway:!!leg.road.oneway,works});
     }
   }
   // Out past parked cars and back in again at no more than EASE across per metre along: a sharper swing reads as a
@@ -392,7 +399,7 @@ export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Parti
         hi=Math.min(hi,need[j]!+(along[i]!-along[j]!)*(plan.right[raw[j]!.leg]?EASE:Math.max(EASE,(p.lane-raw[j]!.lane)/room)));
         continue;
       }
-      const rate=offRight?OFF_RIGHT_LANE:Math.max(pinch?Math.max(PINCH_BACK,back):back,lane);
+      const rate=raw[j]!.works?WORKS_EASE:offRight?OFF_RIGHT_LANE:Math.max(pinch?Math.max(PINCH_BACK,back):back,lane);
       hi=Math.min(hi,need[j]!+(along[i]!-along[j]!)*rate);
     }
     for(let j=i;j<raw.length&&along[j]!-along[i]!<EASE_REACH;j++){
@@ -404,7 +411,7 @@ export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Parti
       const sameRoad=p.leg>0&&raw[j]!.leg===p.leg,start=along[legStart[i]!]!;
       // (The part of the way to it within SETTLE of the corner.)
       const settling=sameRoad?Math.max(0,Math.min(along[j]!,start+SETTLE)-along[i]!):0;
-      hi=Math.min(hi,need[j]!+(sameRoad&&along[j]!-start<=TURN_IN?ahead*EASE/3:(ahead-settling)*EASE+settling*SETTLE_EASE));
+      hi=Math.min(hi,need[j]!+(sameRoad&&along[j]!-start<=TURN_IN?ahead*EASE/3:raw[j]!.works?ahead*WORKS_EASE:(ahead-settling)*EASE+settling*SETTLE_EASE));
     }
     return hi;
   });

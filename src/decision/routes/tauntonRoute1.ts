@@ -47,11 +47,11 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(158.7,79),to:p(164.1,106.5),left:.5},{from:p(181.5,216.1),to:p(181.5,216.1),left:-.4}],
   actors:[
     {id:'west-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(WEST_CAR)},
-    {id:'south-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SOUTH_CAR)},
+    {id:'south-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SOUTH_CAR),signals:[{from:p(-174.6,195),to:p(-165.8,251.8),side:'off'}]},
     {id:'priorswood-left-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(PRIORSWOOD_LEFT_PEDESTRIAN)},
     {id:'road-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ROAD_PEDESTRIAN)},
     {id:'ring-car',name:'silver car',colour:'#9ca3af',speed:8,path:pts(RING_CAR)},
-    {id:'oncoming-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(ONCOMING_CAR),signals:[{from:p(306.9,1.2),to:p(257.9,-3),side:'off'}]},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],
   challenges:[
@@ -64,6 +64,7 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(171.9,176.1),
       starts:[{actor:'west-car',at:p(158.1,85.6),delay:0}],
       endAt:p(112.3,11.8),
+      laneClear:true,
       quiet:[{x:147,z:3,radius:22},{x:179,z:-1,radius:16},{x:118,z:11,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(150.9,36.1)},frame:{yaw:0,pitch:22},state:'On Crown Close, Venture Way ahead.'},

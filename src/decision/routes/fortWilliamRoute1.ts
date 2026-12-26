@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'an-aird-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-170.5,9.3)},when:{actor:'an-aird-roundabout-car',at:p(-162.4,36.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'an-aird-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-170.6,5.9)},when:{actor:'an-aird-roundabout-car',at:p(-162.4,36.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'montrose-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(552.0,-399.3)},when:{actor:'montrose-right-car',at:p(564.4,-367.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Wades Road, at the edge of Montrose Avenue.'}},
@@ -70,8 +70,8 @@ export const FORT_WILLIAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:-143,z:21,radius:29},{x:-176,z:-8,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-178.9,-17.4)},frame:{yaw:0,pitch:22},state:'On Carmichael Way, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-170.5,9.3)},when:{actor:'an-aird-roundabout-car',at:p(-162.4,36.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-170.5,9.3)},when:{actor:'an-aird-roundabout-car',at:p(-155.8,-2.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-170.6,5.9)},when:{actor:'an-aird-roundabout-car',at:p(-162.4,36.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-170.6,5.9)},when:{actor:'an-aird-roundabout-car',at:p(-155.8,-2.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

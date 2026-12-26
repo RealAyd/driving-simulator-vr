@@ -94,8 +94,8 @@ export function against(s){
   if(s.arm&&s.arm.far<s.arm.half+1&&s.through>=WIDE_ROAD)out.push('corner');
   if(s.dual&&!s.island)out.push('dual');
   if(s.ring<ROUND_NEAR&&!s.island)out.push('round');
-  // (A lane with the national limit, a car wide, is not driven at it.)
-  if(s.mph>=50&&s.through>5)out.push('fast');
+  // (A lane with the national limit, a car wide, is not driven at it; nor a side road's end by a car turning in.)
+  if(s.mph>=50&&s.through>5&&!s.turn)out.push('fast');
   if(s.wide>WIDE)out.push('wide');
   // (Nearly along it: they cross the road that joins, not this one.)
   if(s.slant>SLANT&&s.slant<75)out.push('slant');

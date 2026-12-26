@@ -194,7 +194,7 @@ export const DONCASTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Wheatley Hall Road at the Clay Lane Roundabout, first exit on to Barnby Dun Road',
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(-25.1,-521.9),
-      starts:[{actor:'clay-lane-car',at:p(-25.1,-521.9),delay:0}],
+      starts:[{actor:'clay-lane-car',at:p(43.1,-490.8),delay:0}],
       endAt:p(-132.6,-507.1),
       quietUntil:p(-158.8,-473.6),
       quiet:[{x:-148,z:-492,radius:26},{x:-117,z:-545,radius:34},{x:-81,z:-536,radius:16}],

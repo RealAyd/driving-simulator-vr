@@ -13,6 +13,7 @@
 // - dual: a dual carriageway, one-way road, island or central reservation said, and there is none.
 // - crossroads: said, and no road goes on across.
 // - road: a road named that is not near.
+// - along: a road user said to come along (or on) a road that their way is not on; or the drivers or the traffic on a road the car is not by.
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {engine,cumOf,at,project,dist} from './draft/lib.mjs';
@@ -24,8 +25,12 @@ const BACK=30,ON=140;
 const NEAR=300;
 /** And lights or a roundabout that traffic is said to come from, this near (metres). */
 const FAR=350;
+/** A road the car is by (metres). */
+const BESIDE=45;
 const KINDS='Road|Street|Lane|Avenue|Way|Drive|Close|Crescent|Terrace|Place|Hill|Grove|Gardens|Parade|Walk|Bank|Brae|Row|Square|Bypass|Boulevard|Embankment|Causeway|Park|View|Court|Rise|Mews|Green|Broadway';
 const NAME=new RegExp(`\\b((?:[A-Z][\\w'’.-]*\\s)+(?:${KINDS}))\\b(?! (?:roundabout|mini-roundabout|lights|Lights|Roundabout|crossing|station|bridge|crossroads))`,'g');
+
+const ALONG=new RegExp(`\\b((?:[a-z]+ (?:car|van|lorry|bus|taxi))|cyclist|drivers|traffic)(?: (?:was|were|is|are|had))?(?: (?:coming|driving|still|already|going|close))* (?:along|on|down|up) ((?:[A-Z][\\w'’.-]*\\s)+(?:${KINDS}))\\b(?! (?:roundabout|mini-roundabout|lights|Lights|Roundabout|crossing|station|bridge|crossroads))`,'g');
 
 /** The texts of a scenario, each with its stage and what it is. */
 export const textsOf=c=>[{stage:null,what:'title',text:c.title},{stage:null,what:'where',text:c.where},{stage:null,what:'heard',text:c.instruction},{stage:null,what:'still',text:c.still},
@@ -62,6 +67,11 @@ export function notThere(text,here){
     for(let i=0;i<words.length-1&&!ok;i++)ok=here.named(words.slice(i).join(' '));
     if(!ok)flag('road',`"${m[1]}": no road of that name near`);
   }
+  // (Stirling 1: "the black car coming along Main Street", from Randolph Terrace; there is a Main Street two streets off.)
+  if(here.wayOn)for(const m of text.replace(/St\. /g,'St ').matchAll(ALONG)){
+    const who=m[1].toLowerCase(),words=m[2].split(/\s/);
+    if(!words.slice(0,-1).some((_,i)=>here.wayOn(who,words.slice(i).join(' '))))flag('along',`"${m[1]} ... ${m[2]}": ${/^(?:drivers|traffic)$/.test(who)?'the car is not by it':'their way is not on it'}`);
+  }
   return out;
 }
 
@@ -87,7 +97,13 @@ async function main(){
       const J=(()=>{for(let v=stand;v<Math.min(cum.at(-1),stand+30);v+=1){const p=at(path,cum,v),hit=roads.find(x=>(project(x.o.centreline,x.cum,p)?.d??99)<2.5&&!under(p,h,0).some(u=>u.o===x.o&&u.along<30));if(hit)return p}return at(path,cum,stand+10)})();
       const arm=deg=>[14,20,26].some(d=>{const a=h+deg/RAD,p={x:J.x+Math.sin(a)*d,z:J.z-Math.cos(a)*d};return under(p,a,2).some(x=>x.along<40)});
       const names=new Map(roads.filter(x=>x.o.name&&spots.some((p,i)=>i%5===0&&(project(x.o.centreline,x.cum,p)?.d??999)<NEAR)).map(x=>[plain(x.o.name),1]));
+      const alike=(k,all)=>all.some(n=>n===k||n.endsWith(` ${k}`)||n.startsWith(`${k} `)||k.endsWith(` ${n}`)||n.replace(/[^a-z ]/g,'')===k.replace(/[^a-z ]/g,''));
+      const by=roads.filter(x=>x.o.name&&spots.some((p,i)=>i%2===0&&(project(x.o.centreline,x.cum,p)?.d??999)<BESIDE)).map(x=>plain(x.o.name));
+      // (The roads each road user of this scenario goes along, by what the words call it.)
+      const ways=new Map();for(const st of c.starts){const a=r.actors.find(q=>q.id===st.actor);if(!a)continue;const w=cumOf(a.path),on=ways.get(a.name)??ways.set(a.name,[]).get(a.name);
+        for(let v=0;v<=w.at(-1);v+=6){const p=at(a.path,w,v),q=at(a.path,w,Math.min(w.at(-1),v+1)),g=v+1>w.at(-1)?p:q;for(const x of under(p,Math.atan2(g.dx??0,-(g.dz??-1)),1.5))if(x.o.name)on.push(plain(x.o.name))}}
       const here={
+        wayOn:(who,name)=>{const all=/^(?:drivers|traffic)$/.test(who)?by:ways.get(who);return !all||!all.length||alike(plain(name),all)},
         lines:lines.filter(l=>l.s>from&&l.s<to).map(l=>({kind:l.line.kind,painted:!(l.line.kind==='crossing'&&unpainted.has(l.line.id.replace(/--?1$/,'')))})),
         lights:place.signals.filter(g=>near(g.position,30)),crossings:place.crossings.filter(x=>{const o=roads.find(y=>y.o.id===x.roadId);return o&&near(at(o.o.centreline,o.cum,x.along),28)}),
         farLights:place.signals.some(g=>near(g.position,FAR)),farRounds:[...rings,...minis].some(g=>near(g.p,FAR)),

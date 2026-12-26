@@ -53,7 +53,7 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   id:'norris-green-liverpool-2',
   title:'Norris Green: the Broadway roundabouts and Lorenzo Drive',
   scene:'norris-green-liverpool-route-2',
-  briefing:'Norris Green, the Broadway roundabouts and Lorenzo Drive: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Norris Green, the Broadway roundabouts and Lorenzo Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // On the test centre's way out, facing Falklands Approach.
   start:{x:-15.5,z:-163.4,headingDeg:139.4},
   // The way out to Falklands Approach, Parthenon Drive north-west and straight across Townsend Avenue, Parthenon Drive
@@ -65,7 +65,8 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   // cyclist to pass).
   // (And wide of the kerb's corner turning out of the test centre, of the island where Strawberry Road joins Townsend
   // Avenue, and of the kerb on the Lorenzo Drive loop's way out.)
-  shifts:[{from:p(-202.5,-345.2),to:p(-195.1,-321.3),left:.5},{from:p(-1.4,-149.2),to:p(13.5,-149.7),left:-1.2},{from:p(-120.4,-128.4),to:p(-107.1,-121.8),left:1.5},{from:p(372.3,237),to:p(371.5,225.1),left:1.2}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-202.5,-345.2),to:p(-195.1,-321.3),left:.5},{from:p(-1.4,-149.2),to:p(13.5,-149.7),left:-1.2},{from:p(372.3,237),to:p(371.5,225.1),left:1.2}],
   actors:[
     {id:'townsend-car',name:'red car',colour:'#dc2626',speed:10,path:pts(TOWNSEND_CAR)},
     {id:'strawberry-emerge-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PARTHENON_PEDESTRIAN)},

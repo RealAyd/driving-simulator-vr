@@ -50,11 +50,11 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
   id:'wolverhampton-2',
   title:'Wolverhampton: Parkfield Road and Birmingham New Road',
   scene:'wolverhampton-route-1',
-  briefing:'Wolverhampton, Parkfield Road and Birmingham New Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Wolverhampton, Parkfield Road and Birmingham New Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-388.41,z:55.54,headingDeg:93.44},
   // Out of the estate and left on to Spring Road, Manor Road north, left at the Parkfield Road lights, Parkfield Road west, left on to Birmingham New Road, south-east past the Walton Road lights, left at the Manor Road lights, Manor Road and Spring Road north and back into the estate.
   through:pts([[-286,0],[-298,-180],[-400,-268],[-900,-318],[-1150,-300],[-1268,-250],[-1268,-200],[-1232,-60],[-1073,230],[-700,750],[-440,912],[-268,1010],[-296,743],[-300,400],[-288,120],[-380,60]]),
-  shifts:[{from:p(-622.3,-302.2),to:p(-642.2,-304.3),left:0.6}],
+  shifts:[{from:p(-622.3,-302.2),to:p(-642.2,-304.3),left:0.6},{from:p(-267.8,1000.3),to:p(-264,996.5),left:-1}],
   actors:[
     {id:'spring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SPRING_CAR)},
     {id:'parkfield-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-310.4,-252.4],[-310.2,-254.4],[-310.0,-256.4],[-309.8,-258.4],[-309.6,-260.4],[-309.3,-262.3],[-309.0,-265.2]])},

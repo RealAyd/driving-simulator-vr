@@ -114,3 +114,20 @@ describe('the start of a test',()=>{
     expect((runner as unknown as {carS():number}).carS()).toBeLessThan(5);
   });
 });
+
+describe('who a question at a roundabout shows',()=>{
+  it('is the car still to come, though its way goes on round where the learner goes later; once it has gone by, where the next would come from (Bury St Edmunds 1)',async()=>{
+    const {route,path}=await routeOf('bury-st-edmunds-1'),n=route.challenges.findIndex(c=>c.id==='kings-roundabout'),c=route.challenges[n]!,place=c.place['approach']!,user=route.actors.find(a=>a.id===place.when!.actor)!;
+    const near=(line:readonly Vec2[],q:Vec2)=>{let best=Infinity,at=0;for(let s=0;s<400;s+=.5){const p=along(line,s),d=Math.hypot(p.x-q.x,p.z-q.z);if(d<best){best=d;at=s}}return at};
+    const from=near(user.path,place.when!.at),{x,z}=place.pause.at,still=()=>{},shown=(travelled:number)=>{
+      const at=along(user.path,travelled),actor={pose:{position:at},started:true,travelled,path:user.path,setTiming:still,reset:still,present:true,speed:user.speed};
+      const scene={car:()=>({x,z,heading:0,speed:0,steerAngle:0}),actor:(id:string)=>id===user.id?actor:undefined,setSignal:still,say:still,freeze:still,paused:still,finished:still,holdLights:still} as unknown as RunnerScene;
+      const runner=new DecisionRunner(route,path,LEARNER_CAR,scene);
+      runner.begin(null,n);runner.assist.placedAt((runner as unknown as {s(p:Vec2):number}).s(place.pause.at));
+      const s=runner.subject()!;
+      return Math.hypot(s.at.x-at.x,s.at.z-at.z);
+    };
+    expect(shown(from)).toBeLessThan(1);
+    expect(shown(from+45)).toBeGreaterThan(20);
+  });
+});

@@ -4,6 +4,7 @@ import {execSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import {sitePlugin} from '../tools/site/plugin.ts';
 
 // The simulator is an isolated preview: its HTML entry lives in sim/ so the
 // legacy production page at the repository root is never replaced by a build.
@@ -13,7 +14,7 @@ const repoRoot=fileURLToPath(new URL('..',import.meta.url));
 const git=(args:string)=>{try{return execSync(`git ${args}`,{stdio:['ignore','pipe','ignore']}).toString().trim()}catch{return ''}};
 const commit=(git('rev-parse --short HEAD')||'unknown')+(git('status --porcelain')?' + local changes':'');
 const ref=git('rev-parse --abbrev-ref HEAD');
-const branch=ref&&ref!=='HEAD'?ref:process.env.PREVIEW_SOURCE_BRANCH??process.env.GITHUB_HEAD_REF??'unknown';
+const branch=ref&&ref!=='HEAD'?ref:process.env.PREVIEW_SOURCE_BRANCH||process.env.GITHUB_HEAD_REF||'unknown';
 
 // Content fingerprints for files the app loads by a fixed name (models, surface textures, music, the lists of recorded sentences, the sea, the built test centres, the scenario sets): added to their
 // addresses (src/assets/versioned.ts) so a changed file is fetched afresh however long a host lets browsers keep it.
@@ -32,6 +33,7 @@ export default defineConfig({
     __BUILD_BRANCH__:JSON.stringify(branch),
     __BUILD_TIME__:JSON.stringify(new Date().toISOString().replace('T',' ').slice(0,16)+' UTC')
   },
+  plugins:[sitePlugin(repoRoot)],
   root:fileURLToPath(new URL('.',import.meta.url)),
   base:'./',
   publicDir:`${repoRoot}public`,

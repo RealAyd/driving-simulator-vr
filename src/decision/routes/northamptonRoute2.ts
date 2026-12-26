@@ -50,7 +50,7 @@ export const NORTHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'northampton-2',
   title:'Northampton: Gladstone Road and Spencer Bridge Road',
   scene:'northampton-route-2',
-  briefing:'Northampton, Gladstone Road and Spencer Bridge Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Northampton, Gladstone Road and Spencer Bridge Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:192.2,z:-416.6,headingDeg:246.4},
   // The test centre's way in, Heathfield Way, Gladstone Road south through the Merthyr Road roundabout to the Spencer
   // Bridge Road lights, Spencer Bridge Road west, Baring Road, Dallington Road, Merthyr Road, the Merthyr Road
@@ -66,9 +66,9 @@ export const NORTHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Into the Merthyr Road roundabout, kept clear of the bollard on the nose of the splitter island (as route 1).
     {from:p(146.3,-282.7),to:p(153,-287.1),left:1.45},
     // (And straight back in to the left, round the kerb on the corner into the roundabout.)
-    {from:p(155.8,-294.2),to:p(155.3,-300.1),left:-.6},
+    
     // Off the roundabout on to Gladstone Road, kept off the kerb on the left.
-    {from:p(156.3,-301.8),to:p(161.3,-314.5),left:-.8}],
+    ],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     // Behind the car along Gladstone Road, past it at the kerb, and on towards St Francis Avenue.

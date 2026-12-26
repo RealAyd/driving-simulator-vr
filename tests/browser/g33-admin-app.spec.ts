@@ -50,7 +50,7 @@ test('G33: an admin starts lessons, mock tests and free drives with no sessions,
   // The simulation's options: a change reloads with it in the address.
   await page.click('#account-chip');
   await page.selectOption('[data-sim-option=cars]','mixed');
-  await expect(page).toHaveURL(/[?&]cars=mixed/);
+  await expect(page).toHaveURL(/[?&]cars=mixed/,{timeout:60_000});
   await page.click('#account-chip',{timeout:60_000});
   await expect(page.locator('[data-sim-option=cars]')).toHaveValue('mixed');
 

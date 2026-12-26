@@ -61,7 +61,8 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   parked:[{x:862.8,z:-849.2,headingDeg:237.4,kind:'van',colour:'#1e4a7a'}],
   // Pulled in to the kerb on Rose Valley; and a little out from the left kerb at the end of King Edward Road, to turn
   // left without the car's middle cutting the corner (the road narrows where it meets Kings Road).
-  shifts:[{from:p(772.2,-635.8),to:p(778.5,-614.8),left:.35},{from:p(581,-459.9),to:p(575.1,-460.5),left:-.6}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(772.2,-635.8),to:p(778.5,-614.8),left:.35}],
   actors:[
     // Along the footway past the test centre's way out, from the left.
     {id:'tc-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts([[514.6,2],[512.2,39.8]])},
@@ -800,7 +801,8 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'King Edward Road, left on to Kings Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(635,-454.8),
-      starts:[{actor:'kings-car',at:p(672.8,-433.5),delay:0}],
+      // (In good time: it comes up to its point slowly. Starting later, it was past it where someone turning in front slowed the learner at the last.)
+      starts:[{actor:'kings-car',at:p(690.7,-423.4),delay:0}],
       // (The station crossing the grey car comes through: no one using it.)
       lights:p(580,-523),lightsAll:true,
       endAt:p(568.3,-444.6),

@@ -49,7 +49,7 @@ export const TOLWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'tolworth-london-2',
   title:'Tolworth: Upper Brighton Road and Red Lion Road',
   scene:'tolworth-route-2',
-  briefing:'Tolworth, Upper Brighton Road and Red Lion Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Tolworth, Upper Brighton Road and Red Lion Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:245.25,z:-185.78,headingDeg:114.79},
   // Sage Yard and Douglas Road, Ewell Road through the Ditton Road lights, Kingsdowne Road, the Upper Brighton Road
   // roundabout, Upper Brighton Road and Hook Road, Thornhill Road, the Red Lion Road mini-roundabout, Red Lion Road,
@@ -57,7 +57,8 @@ export const TOLWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[283,-200],[205,-255],[-105,-405],[-265,-310],[-312,140],[-243,315],[106,444],[457.4,206.9],[425,-159],[283,-200],[255,-180]]),
   // Kept clear of the splitter island leaving the Upper Brighton Road roundabout (the lane path ran over its bollard);
   // pulled in to the kerb on Thornhill Road, past Malvern Road (room for the cyclist to pass).
-  shifts:[{from:p(-278.9,-475.7),to:p(-277.7,-457.6),left:1.3},{from:p(-215.9,320),to:p(-178.9,329.5),left:.5}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-215.9,320),to:p(-178.9,329.5),left:.5}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:7,path:pts(RING_CAR)},

@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import {pick,openSettings} from './home';
+import {driving,pick,openSettings} from './home';
 
 // The driver's hands on the wheel (they follow the steering), and the behind-the-car view.
 test.use({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
@@ -17,7 +17,7 @@ test('G17: the hands follow the steering; the behind-the-car view is practice on
   await openSettings(page);
   await page.click('input[name=steering][value=buttons]');
   await page.click('#start-practice');
-  await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
+  await driving(page);
   expect(await read(page,'steering()')).toBe('buttons');
   expect(await read(page,'hands()')).toBeCloseTo(0,3);
   // Hold Steer right: the car's wheels turn right, and so do the hands on the wheel.
@@ -41,6 +41,9 @@ test('G17: the hands follow the steering; the behind-the-car view is practice on
   await expect.poll(async()=>(await read(page,'behind()')).carModel,{timeout:30_000}).toBe(true);
   // L plates (and the roof box) on the learner's car, seen from behind.
   expect((await read(page,'behind()')).lPlates).toBe(true);
+  // One pair of door mirrors, the car's own: the driver's-seat ones are put away out here.
+  const mirrors=async()=>(await read(page,'mirrors()')).map((m:{shown:boolean})=>m.shown);
+  expect(await mirrors()).toEqual([false,false,false]);
   const out=await read(page,'camera()');
   expect(out.position[1]).toBeGreaterThan(seat.position[1]+1.5);
   await page.screenshot({path:testInfo.outputPath('g17-behind.png')});
@@ -60,6 +63,7 @@ test('G17: the hands follow the steering; the behind-the-car view is practice on
   await page.click('[data-view=forward]');
   expect((await read(page,'behind()')).on).toBe(false);
   await expect(page.locator('#hud-view-label')).toHaveText('View: Forward');
+  await expect.poll(mirrors,{timeout:30_000}).toEqual([true,true,true]);
   await expect.poll(async()=>(await read(page,'camera()')).position[1],{timeout:30_000}).toBeCloseTo(seat.position[1],1);
 
   // The results say the behind view was used and that it is not a driver's view.

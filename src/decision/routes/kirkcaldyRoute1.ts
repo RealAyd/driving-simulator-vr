@@ -47,7 +47,7 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Kirkcaldy, Randolph Road and Rosslyn Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-19.5,z:5.7,headingDeg:224},
   through:pts([[-80,-20],[-170,0],[-300,95],[-418,330],[-470,430],[-490,480],[-600,545],[-680,640],[-520,725],[-440,600],[-390,570],[-200,540],[33,250],[-12,-4]]),
-  shifts:[{from:p(-501.8,437.5),to:p(-507.5,439),left:-.6},{from:p(-115.2,-46.7),to:p(-117.9,-45.9),left:-1.4},{from:p(-479.8,430.6),to:p(-502.6,463.8),left:0.3},{from:p(-212.9,545.8),to:p(-190.3,535.1),left:0.5},{from:p(-95.4,-35.9),to:p(-104.4,-43.8),left:1.02},{from:p(-125.2,-46.2),to:p(-128.4,-43.9),left:-0.5},{from:p(-699.8,589.1),to:p(-708.2,597.2),left:-0.5},{from:p(-428.6,531.6),to:p(-416.0,537.6),left:-0.6}],
+  shifts:[{from:p(-501.8,437.5),to:p(-507.5,439),left:-.6},{from:p(-479.8,430.6),to:p(-502.6,463.8),left:0.3},{from:p(-212.9,545.8),to:p(-190.3,535.1),left:0.5},{from:p(-95.4,-35.9),to:p(-104.4,-43.8),left:1.02},{from:p(-699.8,589.1),to:p(-708.2,597.2),left:-0.5},{from:p(-428.6,531.6),to:p(-416.0,537.6),left:-0.6}],
   actors:[
     {id:'randolph-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(RANDOLPH_CAR)},
     {id:'gallatown-ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(GALLATOWN_RING_CAR)},
@@ -254,7 +254,8 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-543,527.5),
       starts:[{actor:'miller-pedestrian',at:p(-540.9,526.6),delay:0}],
       endAt:p(-654.9,569.6),
-      quiet:[{x:-613,z:553,radius:26}],
+      // Where they cross, and Miller Street beyond: narrow all along, and whoever is in it already comes on through.
+      quiet:[{x:-613,z:553,radius:26},{x:-655,z:570,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-570.2,536.5)},when:{actor:'miller-pedestrian',at:p(-612.1,555.7)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Miller Street.'},

@@ -11,7 +11,7 @@ import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinem
 async function faced(others:(t:number)=>Array<{id:string;why:string;back?:number}>,narrow=false){
   const {place,keepClear}=await loadScene(BRENTWOOD_ROUTE_1),path=decisionPath(place,BRENTWOOD_ROUTE_1,keepClear)!;
   let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},t=0;
-  const retired:Array<{id:string;t:number}>=[],waved=new Set<string>();let kept=NaN;
+  const retired:Array<{id:string;t:number;inView?:boolean|undefined}>=[],waved=new Set<string>();let kept=NaN;
   const actor={pose:{position:{x:1e5,z:1e5}},started:false,travelled:0,path:[{x:1e5,z:1e5},{x:1e5+9,z:1e5}],setTiming:()=>{},reset:()=>{}} as unknown as RunnerActor;
   let at={x:0,z:0,heading:0};
   const runner=new DecisionRunner(BRENTWOOD_ROUTE_1,path,LEARNER_CAR,{
@@ -19,7 +19,7 @@ async function faced(others:(t:number)=>Array<{id:string;why:string;back?:number
     actor:()=>actor,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},
     traffic:()=>others(t).map(({id,why,back=0})=>({id,why,x:at.x-Math.sin(at.heading)*back,z:at.z+Math.cos(at.heading)*back,heading:at.heading,speed:0,halfWidth:.95,halfLength:2.2})),
     ...(narrow?{narrowStop:()=>({at:0,who:others(t)[0]!.id})}:{}),
-    waveOn:id=>{waved.add(id)},retire:id=>{retired.push({id,t})}
+    waveOn:id=>{waved.add(id)},retire:(id,inView)=>{retired.push({id,t,inView})}
   });
   const start=runner.startPose(2);
   car={position:{x:start.x,y:0,z:start.z},heading:start.heading,speed:0,steerAngle:0};
@@ -54,4 +54,13 @@ it('held long at a narrow place, the car has the next ones wait',async()=>{
   expect(kept).toBeGreaterThan(10);
   expect(kept).toBeLessThan(25);
   expect((await faced(one(0))).kept,'not elsewhere').toBeNaN();
+},60_000);
+// (About one a drive went where the learner saw it, most of them after 25 to 33 s: it looked broken.)
+it('nobody goes in the learner\'s sight until the car has stood 40 s, and then in time for 45',async()=>{
+  const {retired}=await faced(()=>[{id:'traffic-1',why:'behind traffic-2'},{id:'traffic-2',why:'',back:7}]);
+  const first=retired.find(r=>r.inView!==false)!;
+  expect(retired.filter(r=>r.t<first.t).length,'asked to make way before').toBeGreaterThan(1);
+  expect(first.t).toBeGreaterThan(40);
+  expect(first.t).toBeLessThan(45);
+  expect(first.id,'the one just ahead').toBe('traffic-1');
 },60_000);

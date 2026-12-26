@@ -232,7 +232,7 @@ export const DUMFRIES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Cornwall Mount at the St Mary\'s Street roundabout, right, on to St Mary\'s Street',
       instruction:'At the roundabout, turn right, please.',
       instructAt:p(-314.7,-235.1),
-      starts:[{actor:'st-marys-ring-car',at:p(-314.7,-235.1),delay:0}],
+      starts:[{actor:'st-marys-ring-car',at:p(-292.3,-187.1),delay:0}],
       endAt:p(-372.6,-312.1),
       quiet:[{x:-390,z:-286,radius:18},{x:-386,z:-306,radius:14}],
       place:{

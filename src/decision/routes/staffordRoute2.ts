@@ -53,7 +53,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'stafford-2',
   title:'Stafford: Chell Road and Doxey Road',
   scene:'stafford-route-2',
-  briefing:'Stafford, Chell Road and Doxey Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Stafford, Chell Road and Doxey Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:34.5,z:-307.54,headingDeg:352.41},
   // The way out and Greyfriars Way, Greyfriars Place down to the Pans Road lights, Pans Road, Foregate Street, the Gaol
   // Square one-way system, Chell Road, the Broad Eye roundabout, Broad Eye Bridge, Doxey Road, Timberfields Road and
@@ -69,7 +69,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {from:p(-19.6,-330.1),to:p(-9.7,-322.2),left:-.8},
     // And 2.5 m left where Foregate Street runs on into Snow Hill: the scene puts a roundabout's chevron board at the end
     // of Foregate Street, on the car's line (the car touched it).
-    {from:p(347.8,3.7),to:p(371.7,2.6),left:2.5}],
+    ],
   actors:[
     {id:'arm-car-1',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ARM_CAR_1)},
     // On the crossing at the mouth of Greyfriars Place, from the pavement on the car's left across to the far one.

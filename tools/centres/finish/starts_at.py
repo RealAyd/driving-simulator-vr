@@ -17,7 +17,9 @@ for r in (json.loads(line) for name in sys.argv[1:] for line in open(name)):
         missed.append(f"{r['route']}@{r['actor']} ({len(hits)})")
         continue
     m = hits[0]
-    files[f] = files[f][:m.start()] + f"{m[1]}{r['at'][0]:g},{r['at'][1]:g}{m[4]}" + files[f][m.end():]
+    # (At once: `at` is worked out for no delay.)
+    rest = re.sub(r'''^(\s*,\s*"?delay"?:\s*)[\d.]+''', r'\g<1>0', files[f][m.end():])
+    files[f] = files[f][:m.start()] + f"{m[1]}{r['at'][0]:g},{r['at'][1]:g}{m[4]}" + rest
     open(f, 'w').write(files[f])
     done += 1
 print('put in', done, 'not found', missed)

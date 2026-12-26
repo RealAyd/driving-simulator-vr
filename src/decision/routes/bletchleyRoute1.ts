@@ -51,7 +51,7 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'bletchley-1',
   title:'Bletchley: Whalley Drive and Sherwood Drive',
   scene:'bletchley-route-1',
-  briefing:'Bletchley, Whalley Drive and Sherwood Drive: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Bletchley, Whalley Drive and Sherwood Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-8.4,z:338.5,headingDeg:196},
   // The test centre's car park and way out, Wilton Avenue, Church Green Road, the mini-roundabout, Rickley Lane,
   // Whalley Drive, Sherwood Drive, the Sherwood Drive roundabout, Buckingham Road west, Cottingham Grove round, then
@@ -80,7 +80,8 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'When you\'re ready, drive out of the test centre and turn left, please.',
       instructAt:p(-8.4,338.5),
       // (Set going as the car moves off, so it comes down Wilton Avenue as the car reaches the line.)
-      starts:[{actor:'leave-car',at:p(-8.4,338.5),delay:0}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'leave-car',at:p(3.5,321.4),delay:0}],
       endAt:p(-40.6,325.5),
       // The way out, Wilton Avenue to the right, where the brown car comes from, and to the left down to Church Green
       // Road, where it goes.

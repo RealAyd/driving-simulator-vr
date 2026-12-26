@@ -58,7 +58,7 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // The end of Queen's Drive: whole in its lane at the give way line.
     {from:p(498.2,-251),to:p(498,-254.3),left:.45},
     // Through the Britannia Road lights, kept off the corner of the island on the right past the second stop line.
-    {from:p(151.2,-236.9),to:p(166,-237.5),left:1.2},
+    
     // Pulled in to the kerb on Longcroft Drive (its cars are parked on the other side: room for the cyclist to pass).
     {from:p(337.9,10.8),to:p(367.7,11.8),left:.4},
     // Wide of the corner coming back off Solar Way into the test centre's way in (a sharp left turn; as route 1).

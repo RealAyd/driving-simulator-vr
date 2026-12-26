@@ -2,6 +2,7 @@ import type {DecisionRoute} from '../route';
 import {centreKey,fromWritten,toTenths,type WrittenSet} from '../sets/build';
 import type {SetStatus} from '../sets/index';
 import {withOwnerRules} from '../ownerRules';
+import {withStillCrossing} from '../stillCrossing';
 import {BRENTWOOD_ROUTE_1} from './brentwoodRoute1';
 import {BRENTWOOD_ROUTE_2} from './brentwoodRoute2';
 import {BRENTWOOD_ROUTE_3} from './brentwoodRoute3';
@@ -413,6 +414,8 @@ import {ULLAPOOL_ROUTE_1} from './ullapoolRoute1';
 import {ABERFELDY_ROUTE_1} from './aberfeldyRoute1';
 import {ISLES_OF_SCILLY_ROUTE_1} from './islesOfScillyRoute1';
 import {BARRA_ROUTE_1} from './barraRoute1';
+import {BARRY_ROUTE_1} from './barryRoute1';
+import {PAISLEY_ROUTE_1} from './paisleyRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -472,6 +475,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   CLACTON_ROUTE_1,CLACTON_ROUTE_2,
   SWINDON_ROUTE_1,SWINDON_ROUTE_2,
   GUILDFORD_ROUTE_1,GOODMAYES_ROUTE_1,
+  PAISLEY_ROUTE_1,
   BALLACHULISH_ROUTE_1,
   LAIRG_ROUTE_1,
   ISLE_OF_SKYE_BROADFORD_ROUTE_1,
@@ -593,7 +597,8 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   ULLAPOOL_ROUTE_1,
   ABERFELDY_ROUTE_1,
   ISLES_OF_SCILLY_ROUTE_1,
-  BARRA_ROUTE_1];
+  BARRA_ROUTE_1,
+  BARRY_ROUTE_1];
 /**
  * Built, but held back until the owner decides: little or nothing recorded says tests there use these roads, or it is
  * not ready. No button, link, centre page or search opens one. To offer one, take it out of here and give it its button
@@ -603,6 +608,7 @@ export const HELD_ROUTES:ReadonlySet<string>=new Set([
   'aberfeldy-1',
   'ashford-london-middlesex-1',
   'ballachulish-1',
+  'barry-1',
   'blyth-1',
   'brodick-isle-of-arran-1',
   'buckie-1',
@@ -643,7 +649,9 @@ export const setStatus=(id:string):SetStatus|undefined=>WRITTEN.find(s=>s.id===i
  * Every route built, the held ones too, as the app has them (positions to 0.1 m). For the tests and the tools: the app
  * reads its routes from public/routes (src/decision/sets), built from these.
  */
-export const ALL_ROUTES:readonly DecisionRoute[]=[...RULED_ROUTES.map(toTenths),...WRITTEN.map(s=>fromWritten(s,id=>RULED.get(id)))];
+export const ALL_ROUTES:readonly DecisionRoute[]=atRed().map(withStillCrossing);
+/** The same with every crossing at red (tools/centres/still_crossing.mjs). */
+export function atRed():DecisionRoute[]{return [...RULED_ROUTES.map(toTenths),...WRITTEN.map(s=>fromWritten(s,id=>RULED.get(id)))]}
 /** Every route before the owner's rules (tools/centres/pull_up_junctions.mjs). */
 export const asAuthored=():DecisionRoute[]=>[...AUTHORED_ROUTES,...WRITTEN.map(s=>fromWritten(s,id=>RULED.get(id),r=>r))];
 /** The decision mock test routes a learner can open. */

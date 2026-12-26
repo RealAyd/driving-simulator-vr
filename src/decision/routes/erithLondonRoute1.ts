@@ -45,7 +45,7 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Erith: Picardy Manorway and Crabtree Manorway North: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:45.8,z:178.4,headingDeg:191},
   through:pts([[0,400],[-85,745],[-200,720],[-600,630],[-200,720],[-48,592],[0,400],[39,205],[46,145]]),
-  shifts:[{from:p(-93.7,755.4),to:p(-88.5,753.3),left:-1.8},{from:p(-117.2,750.7),to:p(-105.8,754.6),left:0.8},{from:p(20.7,287.0),to:p(26.3,262.7),left:1.7}],
+  shifts:[{from:p(-117.2,750.7),to:p(-105.8,754.6),left:0.8},{from:p(20.7,287.0),to:p(26.3,262.7),left:1.7}],
   actors:[
     {id:'crabtree-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CRABTREE_PEDESTRIAN)},
     {id:'anderson-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ANDERSON_ROUNDABOUT_CAR)},
@@ -172,7 +172,7 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       where:'Anderson Way at the Bronze Age Way roundabout, right, the third exit, on to Picardy Manorway',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-277.3,697.7),
-      starts:[{actor:'bronze-age-roundabout-car',at:p(-277.3,697.7),delay:0}],
+      starts:[{actor:'bronze-age-roundabout-car',at:p(-224.9,713.5),delay:0}],
       endAt:p(-375.4,685.5),
       quiet:[{x:-343,z:725,radius:29},{x:-301,z:705,radius:14}],
       place:{

@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {junctionMouths,mouthLane,mouthLineBack,mouthLinePoint} from '../world/junctionControls';
+import {junctionMouths,mouthLane,mouthLineBack,mouthLinePoint,sameLine,type JunctionMouth} from '../world/junctionControls';
 import {roadHalfWidth,sampleRoad,waysIn} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 
@@ -32,8 +32,10 @@ const AT_RING=8;
 
 export function giveWayLines(location:Location):GiveWayLine[]{
   const out:GiveWayLine[]=[],rings=drivingView(location).junctions.filter(j=>j.id.startsWith('ring-')&&j.radius>=12);
+  const seen:JunctionMouth[]=[];
   for(const m of junctionMouths(location)){
-    if(m.edge?.length===0)continue;
+    if(m.edge?.length===0||seen.some(o=>sameLine(o,m)))continue;
+    seen.push(m);
     const [from,to]=mouthLane(m),{x,z,dir}=mouthLinePoint(m,0,(from+to)/2);
     const ring=rings.find(j=>Math.hypot(j.position.x-x,j.position.z-z)<j.radius+AT_RING);
     out.push({id:m.id,kind:ring?'roundabout':'side-road',stop:m.kind==='stop',road:m.road,at:{x,z},dir,
@@ -56,6 +58,14 @@ export function giveWayLines(location:Location):GiveWayLine[]{
       }});
   });
   return out;
+}
+
+const kept=new WeakMap<Location,GiveWayLine[]>();
+/** Whether a car stands at a line where it gives way or stops, its front no more than a few metres short of it. */
+export function standsAtLine(location:Location,car:{x:number;z:number;heading:number}):boolean{
+  let lines=kept.get(location);if(!lines)kept.set(location,lines=giveWayLines(location));
+  const f={x:Math.sin(car.heading),z:-Math.cos(car.heading)},front={x:car.x+f.x*2.1,z:car.z+f.z*2.1};
+  return lines.some(l=>{if(Math.hypot(l.at.x-front.x,l.at.z-front.z)>8||l.dir.x*f.x+l.dir.z*f.z<.7)return false;const past=l.past(front);return past!==null&&past<.5&&past>-3});
 }
 
 /** A vehicle this near in time to the car's way would have to brake for it (seconds); slower than this it is waiting (m/s). */

@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CARN_ROUNDABOUT_CAR,CHARLESTOWN_PEDESTRIAN,CHARLESTOWN_PEDESTRIAN_THREE,CHARLESTOWN_PEDESTRIAN_TWO,CYCLIST,DIVINITY_RIGHT_CAR,DIVINITY_TURN_CAR} from './craigavonRoute1Paths';
+import {CARN_ROUNDABOUT_CAR,CHARLESTOWN_LEFT_PEDESTRIAN,CHARLESTOWN_PEDESTRIAN_THREE,CHARLESTOWN_PEDESTRIAN_TWO,CYCLIST,DIVINITY_RIGHT_CAR,DIVINITY_TURN_CAR} from './craigavonRoute1Paths';
 
 /**
  * Craigavon, Carn Road and Charlestown Road: eight challenges on a loop from the test centre. Chosen from the map and the published evidence (content/packs/craigavon/ROUTES.md). Scene craigavon-route-1
@@ -28,6 +28,8 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
+  'charlestown-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(257.6,-874.8)},when:{actor:'charlestown-left-pedestrian',at:p(242.5,-883.2)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+    state:'Waiting to turn left into Charlestown Road.'}},
   'divinity-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(270.6,-373.2)},when:{actor:'divinity-right-car',at:p(285.1,-404.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Diviny Drive, at the edge of Carn Road.'}},
   'carn-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-257.0,-209.1)},when:{actor:'carn-roundabout-car',at:p(-272.3,-228.0)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -46,7 +48,7 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-168.7,-236.3),to:p(-143.8,-235.1),left:.5}],
   actors:[
     {id:'divinity-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DIVINITY_RIGHT_CAR)},
-    {id:'charlestown-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHARLESTOWN_PEDESTRIAN)},
+    {id:'charlestown-left-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHARLESTOWN_LEFT_PEDESTRIAN)},
     {id:'charlestown-pedestrian-two',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CHARLESTOWN_PEDESTRIAN_TWO)},
     {id:'charlestown-pedestrian-three',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(CHARLESTOWN_PEDESTRIAN_THREE)},
     {id:'carn-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(CARN_ROUNDABOUT_CAR)},
@@ -119,50 +121,65 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'charlestown-pedestrian',
-      title:'Pedestrian stepping out',
-      where:'Charlestown Road, someone stepping out',
-      instruction:'Follow the road ahead, please.',
-      instructAt:p(241.4,-879.6),
-      starts:[{actor:'charlestown-pedestrian',at:p(241.4,-879.6),delay:0}],
-      endAt:p(168.3,-825.3),
-      quiet:[{x:185,z:-856,radius:26}],
+      id:'charlestown-left',
+      turn:'left',
+      title:'Left turn, someone crossing the side road',
+      where:'Charlestown New Road, left into Charlestown Road',
+      instruction:'Take the next road on the left, please.',
+      instructAt:p(291.6,-775.4),
+      starts:[{actor:'charlestown-left-pedestrian',at:p(291.6,-775.4),delay:0}],
+      endAt:p(212.9,-872.1),
+      quiet:[{x:243,z:-882,radius:20},{x:256,z:-884,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(229.7,-876.8)},when:{actor:'charlestown-pedestrian',at:p(186.0,-855.2)},frame:{yaw:0,pitch:28},
-          state:'On Charlestown Road.'},
-        held:{pause:{kind:'stop',at:p(197.7,-865.7)},when:{actor:'charlestown-pedestrian',at:p(181.1,-860.3)},frame:{yaw:0,pitch:26},
-          state:'Stopped short of where the pedestrian crossed.'}
+        approach:{pause:{kind:'moving',at:p(265.6,-851.1)},frame:{yaw:0,pitch:22},state:'On Charlestown New Road, Charlestown Road ahead on the left.'},
+        mouth:{pause:{kind:'stop',at:p(257.6,-874.8)},when:{actor:'charlestown-left-pedestrian',at:p(242.5,-883.2)},frame:{yaw:10,pitch:30},
+          state:'Waiting to turn left into Charlestown Road.'},
+        clear:{pause:{kind:'stop',at:p(257.6,-874.8)},when:{actor:'charlestown-left-pedestrian',at:p(243.9,-877.5)},frame:{yaw:10,pitch:30},
+          state:'Still waiting to turn left.'}
       },
       stages:[
         {
-          id:'approach',safe:'wait',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
-          neutral:['mirror-left'],
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
-              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
-              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left in good time for Charlestown Road.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
-          next:{wait:'held',go:'held'},
-          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          next:{then:'mouth'},
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
-          id:'held',safe:'go',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
-          neutral:['mirror-interior','mirror-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
-              message:'The pedestrian was across: this was the time to go on.'}},
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing the end of Charlestown Road. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['go'],['mirror-interior','go']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Wait: the pedestrian was crossing the end of Charlestown Road, and they have priority.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior','look-right'],
+          rules:[
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Charlestown Road',
+              message:'Before you turn, look into Charlestown Road again: someone else may be about to cross.'}},
+            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
+              message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Charlestown Road was clear: this was the time to turn.'}}
+          ],
+          accepted:[['look-left','mirror-left','go'],['mirror-left','look-left','go'],['look-right','look-left','mirror-left','go']],
           next:{go:'done'},
-          explain:'Go on: the pedestrian was across.'
+          explain:'Look into Charlestown Road again and check the left mirror, then go: the pedestrian was across.'
         }
       ]
     },

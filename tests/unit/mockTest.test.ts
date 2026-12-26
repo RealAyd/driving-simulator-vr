@@ -3,9 +3,9 @@ import {parseLocation,parseScenario} from '../../src/contracts';
 import {RoadNetwork,type RouteLeg} from '../../src/test/route';
 import {Examiner} from '../../src/test/examiner';
 import {MockTestAssessor} from '../../src/assessment/mockTest';
-import {stopPlace} from '../../src/test/pullUp';
+import {judgePullUp,junctionPoints,stopPlace} from '../../src/test/pullUp';
 import {EventLog} from '../../src/app/eventLog';
-import {pointAtAlong,sampleRoad} from '../../src/world/roadGeometry';
+import {pointAtAlong} from '../../src/world/roadGeometry';
 import goodmayesJson from '../../content/locations/goodmayes.json';
 import goodmayesMockTestJson from '../../content/scenarios/goodmayes-mock-test.json';
 
@@ -30,13 +30,18 @@ function drive(options:{signals:boolean;mirrors:boolean;speed:(i:number,toTurn:n
   let finished=false;
   const examiner=new Examiner(net,()=>learner,{target:1500,seed:3,say:()=>{},events,onComplete:()=>{finished=true},listener:assessor});
   examiner.reset();
-  const route=net.plan(net.locate(learner.x,learner.z,learner.heading)!,1500,3);
-  const last=route.steps.at(-1)!,from=sampleRoad(last.to.road,last.at.x,last.at.z).along;
-  const legs:RouteLeg[]=[...route.legs,{road:last.to.road,dir:last.to.dir,from,to:Math.max(0,Math.min(net.length(last.to.road),from+last.to.dir*80))}];
+  // The examiner's own way, to the first good place to pull up from 70 m past its last direction.
+  const route={steps:[...examiner.steps],legs:[...examiner.legs]},legs:RouteLeg[]=[];
+  const onWay=(d:number)=>{for(const l of route.legs){const n=Math.abs(l.to-l.from);if(d<=n){const p=pointAtAlong(l.road,l.from+l.dir*d);return {x:p.x,z:p.z,heading:Math.atan2(p.direction.x*l.dir,-p.direction.z*l.dir)}}d-=n}return null};
+  const junctions=junctionPoints(goodmayes),good=(d:number)=>{const p=onWay(d);if(!p)return false;const gap=stopPlace(goodmayes,p.x,p.z,p.heading)!.kerbGap-.3;
+    return !judgePullUp(goodmayes,junctions,[],p.x-Math.cos(p.heading)*gap,p.z-Math.sin(p.heading)*gap,p.heading).length};
+  let left=route.steps.at(-1)!.distance+70;
+  while(!good(left)&&onWay(left))left++;
+  for(const l of route.legs){const go=Math.min(left,Math.abs(l.to-l.from));if(go>0)legs.push({...l,to:l.from+l.dir*go});left-=go}
   // Look all round before moving off (the left side, the interior mirror, then the right mirror and blind spot).
   if(options.mirrors)for(const target of ['left-shoulder','left-door','interior','right-door','right-shoulder']){time+=.5;events.emit('observation.dwell',{target})}
   time+=options.waitBeforeMovingOff??1;
-  let i=0,checked=-1;
+  let i=0,checked=-1,after=-1;
   for(const l of legs){
     const n=Math.max(1,Math.ceil(Math.abs(l.to-l.from)));
     for(let k=0;k<=n;k++,i++){
@@ -53,7 +58,7 @@ function drive(options:{signals:boolean;mirrors:boolean;speed:(i:number,toTurn:n
         if(options.mirrors&&routine!=='after-signal'){events.emit('observation.dwell',{target:'interior'});time+=.4}
         if(options.mirrors&&routine==='in-order'){events.emit('observation.dwell',{target:`${step!.turn}-door`});time+=.4}
       }
-      if(options.mirrors&&turning&&routine==='after-signal'&&d<40&&d>39)events.emit('observation.dwell',{target:'interior'});
+      if(options.mirrors&&turning&&routine==='after-signal'&&d<40&&after!==examiner.index&&learner.indicator!=='off'){after=examiner.index;events.emit('observation.dwell',{target:'interior'})}
       if(options.signals)learner.indicator=turning&&d<50&&checked===examiner.index?step!.turn as 'left'|'right':'off';
       const dt=1/Math.max(1,learner.speed);
       time+=dt;examiner.fixedUpdate(dt);assessor.fixedUpdate(dt);
@@ -78,7 +83,10 @@ describe('Mock test marking',()=>{
   it('the routine in the wrong order: mirrors only after the signal, or only the interior mirror, is a driving fault',()=>{
     const turns=(r:ReturnType<typeof drive>['route'])=>r.steps.filter(s=>s.turn!=='ahead').length;
     const late=drive({signals:true,mirrors:true,routine:'after-signal',speed:(_,d)=>d<25?5.4:11});
-    expect(late.result.findings.filter(f=>f.ruleId==='mirrors-signalling')).toHaveLength(turns(late.route));
+    // (A turn right after another: the interior mirror looked in for that one counts for this one too, the side's is still missing.)
+    const own=late.route.steps.filter((s,i,all)=>s.turn!=='ahead'&&(i===0||s.distance-all[i-1]!.distance>60));
+    expect(late.result.findings.filter(f=>f.ruleId==='mirrors-signalling')).toHaveLength(own.length);
+    expect(late.result.findings.filter(f=>/^mirrors-/.test(f.ruleId))).toHaveLength(turns(late.route));
     const interior=drive({signals:true,mirrors:true,routine:'interior-only',speed:(_,d)=>d<25?5.4:11});
     const side=interior.result.findings.filter(f=>f.ruleId==='mirrors-change-direction');
     expect(side).toHaveLength(turns(interior.route));

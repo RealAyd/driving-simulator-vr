@@ -16,17 +16,18 @@ Out of Mangham Way, left on to Mangham Road, left at the Car Hill roundabout dow
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Roundabout, turn left (first exit): Mangham Road on to Greasbrough Road | A white car coming round from the right | Mirrors, signal left; look right, give way; look right again, go |
-| 2 | Pedestrian stepping out: Greasbrough Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 3 | Right turn across oncoming traffic: Greasbrough Street into Hope Street | A red car coming along Greasbrough Street | Mirrors, signal right; wait; check in, go |
-| 4 | Emerging left: Hope Street on to Tenter Street | A blue car from the right | Mirrors, signal left; look right, give way; look right and left, go |
-| 5 | Pull up on Greasbrough Street | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 6 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 7 | Roundabout, turn right (third exit): Greasbrough Road on to Mangham Road | A black car coming round from the right | Mirrors, signal right; look right, give way; look right again, go |
-| 8 | Right turn across oncoming traffic: Mangham Road into Mangham Way | A silver car coming along Mangham Road | Mirrors, signal right; wait; check in, go |
+| 2 | Right turn across oncoming traffic: Greasbrough Street into Hope Street | A red car coming along Greasbrough Street | Mirrors, signal right; wait; check in, go |
+| 3 | Emerging left: Hope Street on to Tenter Street | A blue car from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 4 | Pull up on Greasbrough Street | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 6 | Roundabout, turn right (third exit): Greasbrough Road on to Mangham Road | A black car coming round from the right | Mirrors, signal right; look right, give way; look right again, go |
+| 7 | Right turn across oncoming traffic: Mangham Road into Mangham Way | A silver car coming along Mangham Road | Mirrors, signal right; wait; check in, go |
 
-**The mix**: a roundabout twice (1 left, the first exit; 7 right, the third exit), someone stepping out (2), right turns across oncoming traffic (3, 8), emerging left (4), and the pull-up and move-off pair (5, 6). **Not here: lights, a mini-roundabout, a pedestrian crossing and emerging right**: the scene has no mini-roundabout or crossing on the traced roads; the nearest lights are on Centenary Way and at the College Road Roundabout (a signalled gyratory at the scene's southern edge), and Greasbrough Road does not join Centenary Way on the map, so no loop of the usual length reaches them.
+**The mix**: a roundabout twice (1 left, the first exit; 6 right, the third exit), right turns across oncoming traffic (2, 7), emerging left (3), and the pull-up and move-off pair (4, 5). **Not here: lights, a mini-roundabout, a pedestrian crossing and emerging right**: the scene has no mini-roundabout or crossing on the traced roads; the nearest lights are on Centenary Way and at the College Road Roundabout (a signalled gyratory at the scene's southern edge), and Greasbrough Road does not join Centenary Way on the map, so no loop of the usual length reaches them.
 
-**Known junctions** (3 of 8): the Car Hill roundabout, where Mangham Road, Greasbrough Road and Car Hill meet (1 and 7), and Mangham Way's end on Mangham Road, both on all 20 traces (8). *Our reading*: the traces name roads, not junctions.
+**Seven** (`tools/centres/challengeCount.mjs`), since 25 December 2026. An eighth, 300 m from those either side, can only be on 210 m of Greasbrough Road between the roundabout and Hope Street: a dual carriageway there, with no lights, crossing or turn on the way. Someone stepping out over one half of it, with nothing to walk to, was taken out.
+
+**Known junctions** (3 of 7): the Car Hill roundabout, where Mangham Road, Greasbrough Road and Car Hill meet (1 and 6), and Mangham Way's end on Mangham Road, both on all 20 traces (7). *Our reading*: the traces name roads, not junctions.
 
 The route ends on Mangham Way, about 16 m from where it starts.
 

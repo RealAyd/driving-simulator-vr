@@ -15,11 +15,14 @@ export class FixedStepClock{
     if(!(step>0))throw new Error('Clock step must be positive');
   }
 
+  /** How much of a frame's time is caught up (what is not is left out): what moves with the drive goes on by this. */
+  caughtUp(realDelta:Seconds):Seconds{return Math.min(realDelta,this.step*this.maxStepsPerFrame)}
+
   /** Runs `onStep` for each whole step contained in `realDelta`. */
   advance(realDelta:Seconds,onStep:(dt:Seconds,time:Seconds)=>void):number{
     if(this.isPaused||!(realDelta>0))return 0;
     // A long hitch (tab switch, debugger) must not fast-forward the world.
-    this.accumulator+=Math.min(realDelta,this.step*this.maxStepsPerFrame);
+    this.accumulator+=this.caughtUp(realDelta);
     let steps=0;
     // (A step that pauses the clock, as a question does, is the last: nobody moves on under the question.)
     while(!this.isPaused&&this.accumulator>=this.step&&steps<this.maxStepsPerFrame){

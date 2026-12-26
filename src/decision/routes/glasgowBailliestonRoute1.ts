@@ -54,7 +54,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   id:'glasgow-baillieston-1',
   title:'Glasgow (Baillieston): Edinburgh Road and Easterhouse Road',
   scene:'glasgow-baillieston-route-1',
-  briefing:'Glasgow (Baillieston), Edinburgh Road and Easterhouse Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Glasgow (Baillieston), Edinburgh Road and Easterhouse Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:218,z:-345,headingDeg:180},
   // Parkway Court south, Springhill Parkway west to its roundabout and on north-west to Edinburgh Road, Edinburgh Road
   // east to the Easterhouse Road lights, Easterhouse Road north to the Rhindmuir Road loop, Springcroft Road north-west to
@@ -65,10 +65,10 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   shifts:[
     // Out from the bollards on the splitter islands' noses: into and out of the Springhill Parkway roundabout, and into
     // the Rhindmuir Road loop (the car's line ran down the middle); out of the roundabout clear of the corner's kerb first. Wide before the sharp bends, as the car cuts them.
-    {from:p(-124.3,-277.5),to:p(-140.2,-276.9),left:.8},{from:p(-168.4,-267),to:p(-172.6,-272.2),left:-1.1},{from:p(-173.8,-272.3),to:p(-178.8,-272.1),left:1.1},{from:p(-156.7,-264),to:p(-165.7,-265.6),left:-1.4},{from:p(299.7,-268.4),to:p(294,-276.2),left:-.9},{from:p(553.1,60.1),to:p(550.5,55.9),left:-1.4},
-    {from:p(555.8,76.8),to:p(558.8,64.2),left:.3},
+    {from:p(-124.3,-277.5),to:p(-140.2,-276.9),left:.8},{from:p(-168.4,-267),to:p(-172.6,-272.2),left:-1.1},{from:p(-173.8,-272.3),to:p(-178.8,-272.1),left:1.1},{from:p(-156.7,-264),to:p(-165.7,-265.6),left:-1.4},
+    
     {from:p(373,-63),to:p(362.5,-90),left:.5},
-    {from:p(553.5,58),to:p(549.5,52),left:-.9},{from:p(547.5,50.8),to:p(532,49.6),left:.6},{from:p(331.5,-254.2),to:p(318,-266.5),left:.6},{from:p(298.9,-268.9),to:p(291,-281.4),left:-.5},{from:p(286,-282.1),to:p(276,-283.5),left:1}],
+    {from:p(331.5,-254.2),to:p(318,-266.5),left:.6},{from:p(286,-282.1),to:p(276,-283.5),left:1}],
   actors:[
     {id:'parkway-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PARKWAY_CAR)},
     // (Waits for the car: with traffic holding the car up on Springhill Parkway, a car only slowed went on past its point.)

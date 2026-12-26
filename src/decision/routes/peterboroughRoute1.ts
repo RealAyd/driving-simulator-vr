@@ -172,7 +172,7 @@ export const PETERBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       where:'Bishop\'s Road at the Vineyard Road mini-roundabout, right into Vineyard Road',
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(-457.6,53.7),
-      starts:[{actor:'mini-car',at:p(-457.6,53.7),delay:0}],
+      starts:[{actor:'mini-car',at:p(-371.3,17.6),delay:0}],
       endAt:p(-547.3,50.0),
       quiet:[{x:-532,z:83,radius:18},{x:-545,z:59,radius:14}],
       place:{

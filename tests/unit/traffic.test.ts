@@ -19,6 +19,23 @@ function overlap(a:{x:number;z:number;h:number;hw:number;hl:number},b:{x:number;
 const box=(c:{pose:{position:{x:number;z:number};heading:number};halfWidth:number;halfLength:number})=>({x:c.pose.position.x,z:c.pose.position.z,h:c.pose.heading,hw:c.halfWidth,hl:c.halfLength});
 
 describe('Background traffic (generated areas)',()=>{
+  it('a bus the learner\'s car comes up behind on a decision test\'s streets does not pull up at its stops: that car drives itself and does not go round it',()=>{
+    const parked=kerbFootprints(layoutTownscape(goodmayes)!),sp=goodmayes.spawn;
+    /** When a bus first stands at a stop, the learner's car 40 m behind it from `from` on (s). */
+    const stands=(from:number,until:number)=>{
+      const learner={pose:{position:{x:sp.position.x,y:0,z:sp.position.z},heading:sp.headingDeg*Math.PI/180},speed:8};
+      const traffic=new Traffic(goodmayes,{count:12,buses:2,busStops:goodmayes.furniture.map(f=>f.position),parked,learner:()=>learner,seed:7,careful:true,keepClear:()=>[],range:20_000}),bus=traffic.cars[0]!;
+      for(let t=0;t<until;t+=1/30){
+        if(t>=from){const {position:p,heading:h}=bus.pose;learner.pose={position:{x:p.x-Math.sin(h)*40,y:0,z:p.z+Math.cos(h)*40},heading:h}}
+        traffic.fixedUpdate(1/30);
+        if(traffic.atStops().some(s=>s.pose===bus.pose))return t;
+      }
+      return Infinity;
+    };
+    const t=stands(Infinity,120);
+    expect(t).toBeLessThan(120);
+    expect(stands(t-4,t+4)).toBe(Infinity);
+  },30_000);
   it('drives the mapped roads for two minutes: on the carriageway, moving, never through each other or the learner',()=>{
     const layout=layoutTownscape(goodmayes)!;
     const sp=goodmayes.spawn.position;

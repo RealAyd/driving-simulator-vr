@@ -49,7 +49,7 @@ export const AYR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Ayr: Heathfield Road and Prestwick Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:469,z:-73,headingDeg:201},
   through:pts([[446,-17],[223,93],[-67,-62],[-362,-207],[-541,-201],[-668,-165],[-737,-277],[-611,-310],[-363,-208],[-70,-64],[219,91],[519,220],[727,297],[736,310],[522,221],[472,-85]]),
-  shifts:[{from:p(666.6,296.6),to:p(664.5,287.3),left:-0.5},{from:p(-51.0,-54.5),to:p(-29.0,-42.5),left:0.5}],
+  shifts:[{from:p(-51.0,-54.5),to:p(-29.0,-42.5),left:0.5}],
   actors:[
     {id:'boundary-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BOUNDARY_EMERGE_CAR)},
     {id:'heathfield-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HEATHFIELD_CROSSING_PEDESTRIAN)},

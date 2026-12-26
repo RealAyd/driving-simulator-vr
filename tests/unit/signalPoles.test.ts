@@ -3,6 +3,7 @@ import {parseLocation} from '../../src/contracts';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import {oneStopLine} from '../../src/world/signalLines';
 import {planSignalPoles} from '../../src/world/signalLights';
+import {onCrossing} from '../../src/world/zebraBeacons';
 import {pointAtAlong,roadHalfWidth,surfaceAt} from '../../src/world/roadGeometry';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
@@ -19,7 +20,7 @@ describe('traffic light poles',()=>{
       oneStopLine(loc);
       const stops=new TrafficSignals(loc).stops;
       const onRoad=(x:number,z:number)=>surfaceAt(loc,x,z)?.kind==='carriageway';
-      const plan=planSignalPoles(stops,onRoad);
+      const plan=planSignalPoles(stops,onRoad,onCrossing(loc));
       const own=[...plan.primaries.filter(p=>p.pole),...plan.secondaries.filter(s=>!s.on)];
       for(const p of own){checked++;if(onRoad(p.x,p.z))inRoad.push(`${file} ${p.stop.id}`)}
       // (The old rule for a secondary with no opposing pole: 12 m past the line on the far side.)
@@ -39,7 +40,7 @@ describe('traffic light poles',()=>{
       const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${id}.json.gz`)).toString()).location);
       oneStopLine(loc);
       const own=new Set(loc.signals.flatMap(g=>g.crossings)),crossings=loc.crossings.filter(c=>own.has(c.id)).map(c=>({c,...pointAtAlong(loc.roads.find(r=>r.id===c.roadId)!,c.along)}));
-      for(const p of planSignalPoles(new TrafficSignals(loc).stops,(x,z)=>surfaceAt(loc,x,z)?.kind==='carriageway').primaries){
+      for(const p of planSignalPoles(new TrafficSignals(loc).stops,(x,z)=>surfaceAt(loc,x,z)?.kind==='carriageway',onCrossing(loc)).primaries){
         const fx=Math.sin(p.stop.heading),fz=-Math.cos(p.stop.heading);checked++;
         for(const q of crossings){
           const on=(q.x-p.stop.x)*fx+(q.z-p.stop.z)*fz,off=Math.abs((q.x-p.stop.x)*fz-(q.z-p.stop.z)*fx);
@@ -54,7 +55,7 @@ describe('traffic light poles',()=>{
     for(const id of ['boston-route-1','hereford-route-1','upton-route-1','swansea-route-1']){
       const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${id}.json.gz`)).toString()).location);
       oneStopLine(loc);
-      const stops=new TrafficSignals(loc).stops,plan=planSignalPoles(stops,(x,z)=>surfaceAt(loc,x,z)?.kind==='carriageway');
+      const stops=new TrafficSignals(loc).stops,plan=planSignalPoles(stops,(x,z)=>surfaceAt(loc,x,z)?.kind==='carriageway',onCrossing(loc));
       for(const s of stops){
         const fx=Math.sin(s.heading),fz=-Math.cos(s.heading),x=s.lane.x-fx*2.7,z=s.lane.z-fz*2.7;checked++;
         // (Within 50 degrees of straight ahead: seen without turning the head.)

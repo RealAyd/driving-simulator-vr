@@ -58,7 +58,7 @@ export const UXBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Cowley Mill Road, between Mill Avenue and Bridge Road (room for the cyclist to pass).
   shifts:[{from:p(-360.8,283.9),to:p(-338,285.8),left:.5},
     // Into the test centre's little roundabout: kept left of the splitter island's bollard (the route ends before it on the way back).
-    {from:p(-493.6,345),to:p(-512.8,362.9),left:1.6}],
+    ],
   actors:[
     // Behind the car along Cowley Mill Road, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

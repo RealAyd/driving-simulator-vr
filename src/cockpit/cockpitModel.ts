@@ -2,6 +2,7 @@ import {Color3,CreateBox,CreateCapsule,CreateCylinder,CreatePlane,CreateRibbon,C
 import {LEARNER_PAINT} from '../assets/carSpecs';
 import type {Vec3} from '../contracts';
 import type {SeatConfig} from './seat';
+import {BLADES,SPINDLE_V} from './wipers';
 import type {Grip} from './driverBody';
 
 /**
@@ -356,23 +357,23 @@ export function buildCockpit(scene:Scene,vehicleNode:TransformNode,seat:SeatConf
     for(const {upper,fore,wrist} of arms){upper.isVisible=false;fore.isVisible=false;wrist.isVisible=false}
   };
 
-  // Windscreen wipers: two blades parked along the bottom of the windscreen, pointing to the driver's side, that
-  // sweep up across it about their spindles (in the screen's plane: local X along the blade, Y up the glass).
+  // Windscreen wipers, a British car's (wipers.ts): two blades lying along the bottom of the windscreen, pointing to the passenger's side, that
+  // sweep up across it about their spindles towards the driver's pillar (in the screen's plane: local X along the blade, Y up the glass).
   const screenUp=new Vector3(0,C.screenTop.y-C.screenBase.y,C.screenTop.z-C.screenBase.z).normalize();
   const screenFrame=Quaternion.RotationQuaternionFromAxis(new Vector3(1,0,0),screenUp,Vector3.Cross(new Vector3(1,0,0),screenUp).normalize());
-  const wiperArms=[-.66,-.02].map((x,i)=>{
+  const wiperArms=BLADES.map(({u,length},i)=>{
     const spindle=new TransformNode(`wiper-spindle-${i}`,scene);
     spindle.parent=root;
     // On the glass, a few centimetres up from the base, just outside it.
-    spindle.position.set(x,C.screenBase.y+screenUp.y*.05,C.screenBase.z+screenUp.z*.05-.02);
+    spindle.position.set(u,C.screenBase.y+screenUp.y*SPINDLE_V,C.screenBase.z+screenUp.z*SPINDLE_V-.02);
     spindle.rotationQuaternion=screenFrame;
     const arm=new TransformNode(`wiper-arm-${i}`,scene);
     arm.parent=spindle;
-    const blade=CreateBox(`wiper-blade-${i}`,{width:.56,height:.014,depth:.014},scene);
-    blade.position.x=.29;blade.material=glossBlack;blade.parent=arm;blade.isPickable=false;
+    const blade=CreateBox(`wiper-blade-${i}`,{width:length-.01,height:.009,depth:.012},scene);
+    blade.position.x=-(length+.01)/2;blade.material=glossBlack;blade.parent=arm;blade.isPickable=false;
     return arm;
   });
-  const setWipers=(angle:number)=>{for(const arm of wiperArms)arm.rotation.z=angle};
+  const setWipers=(angle:number)=>{for(const arm of wiperArms)arm.rotation.z=-angle};
 
   setWheel(0);
   return {root,wheel,setWheel,get handsTurn(){return handsTurn},setInstruments,grips,hideSimpleArms,setWipers,dispose:()=>root.dispose(false,true)};

@@ -1,6 +1,8 @@
 import {nearRoad,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
 import type {KerbFootprint} from '../world/townscape';
 import type {Road,Vec2} from '../contracts';
+import {worksFootprints,type Works} from '../world/roadworks/works';
+import {stretchOf} from '../world/roadworks/turns';
 
 /**
  * Narrow places: stretches of a two-way road where the way past the cars parked along it leaves room for one. As drivers
@@ -10,6 +12,8 @@ import type {Road,Vec2} from '../contracts';
  *
  * The learner's car on a planned way (a decision test) has narrow places of its own along it, worked out from where that
  * way runs across the road: there the learner goes as soon as those already in it are out, and nobody else comes in.
+ *
+ * Roadworks (world/roadworks) are one too, on any drive: there everyone takes turns, a cyclist and the learner's car with them.
  */
 
 /** Side by side on less than this (metres): one at a time. Two cars, room kept from the parked cars, the kerb and each
@@ -36,6 +40,12 @@ const LEAST=3;
 const LAPSE=3;
 /** Standing in one this long (seconds), a road user is not coming out just now. */
 const STUCK=5;
+/** At roadworks one coming is given way to if it is this near them (seconds). */
+const COMES_FIRST=6;
+/** One is out of roadworks once its back is this far past them (metres): until then those who wait have to pull out where it is. */
+const WORKS_OUT=9;
+/** The learner's way is out over the middle for roadworks from this far before them to as far after (metres). */
+const WORKS_NEAR=52;
 /** Half a car's length, and the room one takes up in a queue (metres). */
 const HALF_LENGTH=2.2,QUEUED=6.9;
 
@@ -46,6 +56,8 @@ interface Place{
   readonly on:Map<string,Entry>;
   /** Who stands waiting to come in, and for how long (seconds). */
   readonly waits:Map<string,{dir:Dir;seen:number;time:number}>;
+  /** At roadworks: who is on the way to them, which way, and how soon they are there (seconds). */
+  readonly coming?:Map<string,{dir:Dir;seen:number;time:number}>;
   /** The learner's own: where it begins and ends on its way (metres). */
   readonly learner?:{from:number;to:number;line:number;
     /** The learner waits before a junction it comes to it by: those coming out cross that too. */
@@ -58,14 +70,18 @@ interface Part{readonly place:Place;from:number;to:number;
   /** Parked cars on the left for those driving along the road, and for those driving back along it. */
   left:boolean;right:boolean;
   /** Where to wait at each end (metres outside it). */
-  before:number;after:number}
-interface Parked{along:number;lat:number;halfLength:number;halfWidth:number}
+  before:number;after:number;
+  /** At roadworks, by turns or by lights. */
+  works?:'turns'|'lights'}
+interface Parked{along:number;lat:number;halfLength:number;halfWidth:number;works:boolean}
 
 /** One stretch of road a road user is to drive: from `at` to `end` (metres along the road), `off` metres from it. */
 export interface Stretch{road:Road;dir:Dir;at:number;end:number;off:number;
   /** Where it would wait to come on to this road (its front, metres from where it is): the end of the road before. */
   mouth?:number}
 export interface Mover{id:string;halfLength:number;speed:number;ways:readonly Stretch[];
+  /** Only roadworks are a matter to it: a cyclist, and everyone on a free drive. */
+  worksOnly?:boolean;
   /** In a junction now, between roads. */
   crossing?:boolean;
   /** The nearest standing or slow one ahead going the same way: how far its back is from this one's middle, and how many
@@ -96,7 +112,10 @@ export class NarrowPlaces{
   private own:Place[]=[];
   private at=0;private speed=0;private still=0;private closed:Place[]=[];
 
-  constructor(private readonly roads:readonly Road[],private readonly parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>){}
+  constructor(private readonly roads:readonly Road[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,private readonly works:readonly Works[]=[]){
+    this.parked=works.length?[...parked,...works.flatMap(worksFootprints)]:parked;
+  }
+  private readonly parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>;
 
   /** The cars parked along a road: where each is, and how far left of its middle. */
   private parkedAlong(road:Road):Parked[]{
@@ -111,7 +130,7 @@ export class NarrowPlaces{
         // (Beyond the road's end it is on another road.)
         if(Math.abs(Math.abs(s.lateral)-s.distance)>.5)continue;
         const across=hw*Math.sqrt(1-turn*turn)+hl*turn,along=hl*Math.sqrt(1-turn*turn)+hw*turn;
-        if(s.distance-across<half-.1)list.push({along:s.along,lat:-s.lateral,halfLength:along,halfWidth:across});
+        if(s.distance-across<half-.1)list.push({along:s.along,lat:-s.lateral,halfLength:along,halfWidth:across,works:'works' in q});
       }
       list.sort((a,b)=>a.along-b.along);
       this.parkedOn.set(road,list);
@@ -128,7 +147,7 @@ export class NarrowPlaces{
   private find(road:Road):Part[]{
     const out:Part[]=[],half=roadHalfWidth(road);
     if(road.oneway||road.lanes.count<2)return out;
-    const parked=this.parkedAlong(road);
+    const parked=this.parkedAlong(road).filter(q=>!q.works);
     const add=(from:number,to:number,left:boolean,right:boolean)=>{
       const last=out.at(-1);
       if(last&&from-last.to<BETWEEN){last.to=Math.max(last.to,to);last.left||=left;last.right||=right}
@@ -154,6 +173,7 @@ export class NarrowPlaces{
       if(near(p.from,false))p.before=LINE_OUT;
       if(near(p.to,true))p.after=LINE_OUT;
     }
+    for(const w of this.works)if(w.road.id===road.id){const {left,lit,...at}=stretchOf(w);out.push({place:{on:new Map(),waits:new Map(),coming:new Map()},...at,way:1,left,right:!left,works:lit?'lights':'turns'})}
     return out;
   }
 
@@ -198,7 +218,7 @@ export class NarrowPlaces{
           if(Math.abs(c.along-q.along)>c.halfLength+HALF_LENGTH)continue;
           if(c.lat*dir<me)edge=Math.max(edge,c.lat*dir+c.halfWidth);
         }
-        all.push({s:next,p,road,along:q.along,dir,tight:me-.9-edge<BESIDE_LEARNER&&Math.abs(q.direction.x*d.x+q.direction.z*d.z)>.93,theirs:edge>-roadHalfWidth(road)});
+        all.push({s:next,p,road,along:q.along,dir,tight:!this.byWorks(road,q.along)&&me-.9-edge<BESIDE_LEARNER&&Math.abs(q.direction.x*d.x+q.direction.z*d.z)>.93,theirs:edge>-roadHalfWidth(road)});
       }
       s+=l;
     }
@@ -241,6 +261,9 @@ export class NarrowPlaces{
       }
     }
   }
+
+  /** Beside roadworks, or on the way out round them or back in: the learner's car takes its turn there as everyone does. */
+  private byWorks(road:Road,along:number):boolean{return this.works.some(w=>{const s=stretchOf(w);return w.road.id===road.id&&along>s.from-WORKS_NEAR&&along<s.to+WORKS_NEAR})}
 
   /** Whether this many roads (three or more) end near a point: a junction, not one road mapped in pieces. */
   private meet(p:Vec2):boolean{
@@ -298,7 +321,8 @@ export class NarrowPlaces{
   turn(m:Mover):Turn{
     const places:Place[]=[];let going=false,out=0,ahead:Array<{part:Part;dir:Dir;line:number;end:number;start:number}>|null=null;
     for(const w of m.ways)for(const part of this.on(w.road)){
-      const start=w.off+(w.dir>0?part.from-w.at:w.at-part.to),end=w.off+(w.dir>0?part.to-w.at:w.at-part.from);
+      if(m.worksOnly&&!part.works)continue;
+      const start=w.off+(w.dir>0?part.from-w.at:w.at-part.to),end=w.off+(w.dir>0?part.to-w.at:w.at-part.from)+(part.works?WORKS_OUT:0);
       if(end<-m.halfLength-1&&!this.stillCrossing(part.place,m.id)||start>90)continue;
       // (Behind where it comes on to this road.)
       if(w.off>0&&end<=w.off)continue;
@@ -324,6 +348,7 @@ export class NarrowPlaces{
         p.on.set(m.id,{dir:a.dir,seen:this.tick,still:m.speed<.3?(mine?.still??0)+this.dt:0});p.waits.delete(m.id);
         going=true;places.push(p);out=Math.max(out,a.end);continue;
       }
+      p.coming?.set(m.id,{dir:a.dir,seen:this.tick,time:a.line/Math.max(m.speed,1)});
       const reach=m.speed*m.speed/(2*SLOW)+LOOK;
       if(held&&a.line<reach+8){
         held.still=m.speed<.6?held.still+this.dt:0;
@@ -362,6 +387,12 @@ export class NarrowPlaces{
       if(p.learner){if(this.closed.includes(p))return 'learner';if(p.learner.line-this.at>COMING)idle.add(p);continue}
       const other=this.first(p,-dir as Dir,m.id);
       if(other)return other;
+      if(part.works==='lights')continue;
+      // (Those whose side is closed give way to whoever is coming, but not for ever.)
+      if(p.coming&&(dir>0?part.left:part.right)&&waited<TURN)for(const [id,c] of p.coming){
+        if(c.seen<this.tick-1){p.coming.delete(id);continue}
+        if(c.dir!==dir&&c.time<COMES_FIRST)return id;
+      }
       for(const [id,w] of p.waits){
         if(w.seen<this.tick-1){p.waits.delete(id);continue}
         // (Each side in turn: those who have waited longer first. The side with nothing parked on it goes first otherwise.)

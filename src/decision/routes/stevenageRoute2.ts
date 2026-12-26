@@ -49,7 +49,7 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'stevenage-2',
   title:'Stevenage: Sish Lane and Haycroft Road',
   scene:'stevenage-route-2',
-  briefing:'Stevenage, Sish Lane and Haycroft Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Stevenage, Sish Lane and Haycroft Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-534.8,z:-151.0,headingDeg:178},
   // The car park's aisle and way out, Primett Road south to the Lytton Way roundabout, Trinity Road and Sish Lane east,
   // Barclay Crescent north, Haycroft Road west to the Letchmore Road mini-roundabout, Letchmore Road south-west through
@@ -82,7 +82,7 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The way out of the test centre car park, right on to Primett Road',
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
       instructAt:p(-534.8,-151.0),
-      starts:[{actor:'primett-cyclist',at:p(-534.8,-151.0),delay:0}],
+      starts:[{actor:'primett-cyclist',at:p(-534.8,-151),delay:0}],
       endAt:p(-513.6,-121.3),
       // The end of the way out, Primett Road to the left, where the cyclist comes from, and to the right, where it goes.
       quiet:[{x:-525,z:-141,radius:14},{x:-512,z:-108,radius:26},{x:-528,z:-168,radius:20}],

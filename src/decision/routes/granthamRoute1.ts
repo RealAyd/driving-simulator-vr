@@ -254,7 +254,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'sandon-lights',
       turn:'right',
       title:'Traffic lights, right turn',
-      where:'Harrowby Road at the Sandon Road, Stonebridge Road and Beacon Lane lights, right into Beacon Lane',
+      where:'Sandon Road at the Stonebridge Road and Beacon Lane lights, right into Beacon Lane',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-1384.8,-324.8),
       // (Set going once the car is in the junction, so it is there whatever traffic held the car up on the way.)

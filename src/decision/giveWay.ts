@@ -15,6 +15,8 @@ const AHEAD=20,PAST=6,OUT=12;
 const AT_LINE=/give way line/;
 /** A road's end on another's centreline (metres): the other goes on past it; and nearer its ends than this, they meet there. */
 const ON=1.5,ENDS=2.5;
+/** And going over a main road split there, at a slant: this near the split. */
+const OVER=2.5;
 /** A road user comes and goes by the arm its way is within this of (as a cosine: about 40 degrees); one coming from straight
  * across from the car (within 35 degrees) gives way itself, or meets it: it is not on the road the car waits to join. */
 const SAME=.77,ACROSS=-.82;
@@ -120,6 +122,36 @@ function shown(location:Location,w:Wait):boolean{
   return Math.min(roadHalfWidth(a),roadHalfWidth(b))>roadHalfWidth(own)+.05||!!a.name&&a.name===b.name&&a.name!==own.name||!!own.ends?.[w.own.atEnd?'end':'start'];
 }
 
+/**
+ * A main road the map splits at a crossroads, on a smaller road it draws as going straight over it: the lines were painted across
+ * the main road, and there were none on the smaller. The two halves have one name, run straight on into each other and are wider
+ * than the road between them: that one is cut there, and each side of it gives way like any side road. (West Wickham, Rose Walk
+ * over Glebe Way.) Not at lights or a roundabout, nor half of a
+ * dual carriageway, one way and narrower than the road across it.
+ */
+export function cutAtMain(location:Location):NonNullable<Location['giveWay']>{
+  const ends=new Map<string,Array<{road:Road;n:Vec2;out:Vec2}>>(),cut:NonNullable<Location['giveWay']>=[];
+  for(const road of location.roads)if(road.name)for(const atEnd of [false,true]){
+    const c=road.centreline,n=atEnd?c.at(-1)!:c[0]!,q=pointAtAlong(road,atEnd?Math.max(0,lengthOf(road)-OUT):Math.min(lengthOf(road),OUT)),d=far(q,n)||1,k=`${road.name}|${road.level}|${Math.round(n.x)}|${Math.round(n.z)}`;
+    ends.set(k,[...(ends.get(k)??[]),{road,n:{x:n.x,z:n.z},out:{x:(q.x-n.x)/d,z:(q.z-n.z)/d}}]);
+  }
+  for(const [a,b,...more] of ends.values()){
+    if(!a||!b||more.length||a.road===b.road||a.out.x*b.out.x+a.out.z*b.out.z>ACROSS)continue;
+    const n=a.n,wide=Math.min(roadHalfWidth(a.road),roadHalfWidth(b.road));
+    const past=location.roads.filter(r=>r!==a.road&&r!==b.road&&r.level===a.road.level&&!r.oneway&&r.name!==a.road.name&&(r.markings.centre==='none'||a.road.markings.centre!=='none')&&roadHalfWidth(r)<wide-.05&&far(r.centreline[0]!,n)>ENDS&&far(r.centreline.at(-1)!,n)>ENDS&&nearRoad(r,n.x,n.z,OVER)&&sampleRoad(r,n.x,n.z).distance<OVER);
+    if(past.length!==1||location.junctions.some(j=>far(j.position,n)<=j.radius+4)||location.signals.some(g=>g.kind==='junction'&&far(g.position,n)<25))continue;
+    const [before,after]=cutAt(location,past[0]!,n),to=[a.road.id,b.road.id];
+    cut.push({road:before.id,atEnd:true,to},{road:after.id,atEnd:false,to});
+  }
+  return cut;
+}
+/** A road cut in two at a point on it, both parts ending just there. */
+function cutAt(location:Location,road:Road,n:Vec2):[Road,Road]{
+  const s=sampleRoad(road,n.x,n.z).along,parts=cutRoad(location,road,[[0,s],[s,lengthOf(road)]]);
+  parts[0]!.centreline=[...parts[0]!.centreline.slice(0,-1),{...n}];parts[1]!.centreline=[{...n},...parts[1]!.centreline.slice(1)];
+  return [parts[0]!,parts[1]!];
+}
+
 /** The roads on to a roundabout that a scenario waits at the give way line of, where none is drawn: the road's last piece is a few
  * metres long, or the map ends it short of a mini-roundabout it does not say it joins. */
 export function unlinedEntries(location:Location,routes:readonly DecisionRoute[],mouths=junctionMouths(location)):Array<{road:string;atEnd:boolean}&({to:string}|{mini:Location['junctions'][number]})>{
@@ -154,6 +186,8 @@ export function unlinedEntries(location:Location,routes:readonly DecisionRoute[]
 export const giveWayWhereWaited=(location:Location,routes:readonly DecisionRoute[]):void=>all(giveWaySteps(location,routes));
 export const giveWaySteps=(location:Location,routes:readonly DecisionRoute[]):Steps=>lookedOverSteps(location,()=>settleLines(location,routes));
 function* settleLines(location:Location,routes:readonly DecisionRoute[]):Steps{
+  const cut=cutAtMain(location);if(cut.length)location.giveWay=[...location.giveWay??[],...cut];
+  yield;
   // (A road that goes past the junction is cut there: its two sides are then ends like the others.)
   // (The lines are worked out again only after a cut: they take a while on a big map.)
   let mouths=yield* mouthSteps(location);
@@ -163,11 +197,11 @@ function* settleLines(location:Location,routes:readonly DecisionRoute[]):Steps{
   for(let n=0;n<20;n++){
     const w=wrong.find(w=>w.missing&&w.own.through&&shown(location,w)),road=w&&location.roads.find(r=>r.id===w.own.road);
     if(!w||!road)break;
-    const s=sampleRoad(road,w.at.x,w.at.z).along,parts=cutRoad(location,road,[[0,s],[s,lengthOf(road)]]);
-    parts[0]!.centreline=[...parts[0]!.centreline.slice(0,-1),{...w.at}];parts[1]!.centreline=[{...w.at},...parts[1]!.centreline.slice(1)];
+    cutAt(location,road,w.at);
     mouths=yield* mouthSteps(location);yield;wrong=wrongLines(location,waitsOf(location,routes),mouths);
   }
   const lines=new Map<string,NonNullable<Location['giveWay']>[number]>(),put=(a:RoadEnd,to:string[])=>{const k=`${a.road}|${a.atEnd}`;if(!lines.has(k))lines.set(k,{road:a.road,atEnd:a.atEnd,to})};
+  for(const {road,atEnd,to} of cut)put({road,atEnd},to);
   for(const w of wrong){
     // (And the road that goes on across: a crossroads. `to` counts only where the map settles nothing, as for the first.)
     if(w.missing&&shown(location,w))for(const e of [w.own,...w.across?[w.across]:[]])put(e,[...new Set(w.main.map(m=>m.road))]);

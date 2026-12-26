@@ -53,7 +53,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   id:'bristol-avonmouth-1',
   title:'Bristol (Avonmouth): Kings Weston Lane and Shirehampton',
   scene:'bristol-avonmouth-route-1',
-  briefing:'Bristol (Avonmouth), Kings Weston Lane and Shirehampton: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Bristol (Avonmouth), Kings Weston Lane and Shirehampton: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-757.5,z:-1563.3,headingDeg:175},
   // The way out of the test centre, Merebank Road south-west, Kings Weston Lane south-east through the Long Cross
   // roundabout to Kings Weston Road, Shirehampton Road and Park Hill west to Shirehampton, the High Street and Lower High
@@ -70,7 +70,8 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   // inside of the ring and met it); coming back in from Long Cross, 1.7 m left past the bollard at that arm's splitter, then
   // 1 m right again into the ring, where its outer kerb comes in tight, and 0.3 m right on the way out on to Kings
   // Weston Lane, where the car cut the corner.
-  shifts:[{from:p(463.2,1325.8),to:p(433.5,1329.6),left:.5},{from:p(-1049.7,-1227.8),to:p(-1051,-1249.4),left:.4},{from:p(123.4,354.3),to:p(107.5,342.2),left:-.8},{from:p(232.3,441.1),to:p(250.3,455.4),left:.8},{from:p(216,464),to:p(222.3,459.5),left:1.7},{from:p(224.3,455.7),to:p(223.5,451.1),left:-1},{from:p(224.6,452),to:p(224.6,448),left:-1.3},{from:p(225.3,443.5),to:p(224.8,441),left:.6}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(463.2,1325.8),to:p(433.5,1329.6),left:.5},{from:p(-1049.7,-1227.8),to:p(-1051,-1249.4),left:.4},{from:p(123.4,354.3),to:p(107.5,342.2),left:-.8},{from:p(216,464),to:p(222.3,459.5),left:1.7}],
   actors:[
     {id:'merebank-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEREBANK_CAR)},
     {id:'kwl-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(KWL_CAR)},

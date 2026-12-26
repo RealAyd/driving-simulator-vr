@@ -26,13 +26,21 @@ test('G22: tutorial tours on the home screen and while driving',async({page},tes
   await expect(page.locator('.tour-tip b')).toHaveText('Mock Tests');
   await page.click('.tour-skip');
   await expect(page.locator('#tour')).toBeHidden();
-  // A tap outside the highlight ends the tour (and does nothing else).
+  // A tap on nothing ends the tour (and does nothing else).
   await openMenu(page);
   await page.click('#tutorial-home');
   await expect(page.locator('#tour')).toBeVisible();
   await page.mouse.click(5,425);
   await expect(page.locator('#tour')).toBeHidden();
   await expect(page.locator('#screen-start')).toBeVisible();
+  // Another button works at the first press, tour or no tour: Mock Tests while Free Drive is the one pointed at.
+  await openMenu(page);
+  await page.click('#tutorial-home');
+  await expect(page.locator('.tour-tip b')).toHaveText('Free Drive');
+  await page.click('[data-drive-mode=test]');
+  await expect(page.locator('#tour')).toBeHidden();
+  await expect(page.locator('#place-title')).toHaveText('Mock Tests');
+  await page.click('#place-back');
   // The highlighted part works: the Free Drive card ends the tour and opens its places, where Tutorial shows theirs.
   await openMenu(page);
   await page.click('#tutorial-home');

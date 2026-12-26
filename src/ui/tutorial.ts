@@ -99,10 +99,13 @@ export class Tutorial{
     // (Capture: before the page's own handlers.) Scrolling moves the highlight with the page.
     document.addEventListener('scroll',()=>{if(!this.root.hidden)this.place()},{capture:true,passive:true});
     const outside=(e:Event)=>!this.root.hidden&&!this.tip.contains(e.target as Node)&&!this.target?.contains(e.target as Node);
-    document.addEventListener('pointerdown',e=>{if(outside(e)){e.preventDefault();e.stopPropagation()}},true);
+    // (In the menus, a press on another button does what it says: someone who passes the tour over and presses Mock Tests was only shown
+    // the tour closing, and had to press again. While driving the press is held back: it would drive the car.)
+    const pressed=(e:Event)=>{const b=(e.target as Element|null)?.closest?.('button,a,input,select,summary');return !!b&&!b.closest('#hud')};
+    document.addEventListener('pointerdown',e=>{if(outside(e)&&!pressed(e)){e.preventDefault();e.stopPropagation()}},true);
     document.addEventListener('click',e=>{
       if(this.root.hidden||this.tip.contains(e.target as Node))return;
-      if(outside(e)){e.preventDefault();e.stopPropagation()}
+      if(outside(e)&&!pressed(e)){e.preventDefault();e.stopPropagation()}
       this.close();
     },true);
   }

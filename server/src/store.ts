@@ -33,6 +33,8 @@ export interface Account{
   starterBought?:boolean;
   /** Unlimited drives (an unlimited pass) until this moment. */
   unlimitedUntil?:Date;
+  /** The ledger entries that have moved this account's balance or pass (the last APPLIED_KEPT): each moves it once. */
+  applied?:string[];
   /** The Stripe subscriptions of renewing passes, with the pack each is for (their renewals extend `unlimitedUntil`). */
   subscriptions?:Array<{id:string;pack:string}>;
   /** The checkout that bought the Starter Pass (a second one is refunded, not granted). */
@@ -70,7 +72,13 @@ export interface LedgerEntry{
   /** Unique: the same payment, drive or reward can never be recorded twice. */
   idempotencyKey:string;
   createdAt:Date;
+  /** false: written, its balance or pass not known to be moved yet (told again, it is finished). Entries without it are done. */
+  moved?:boolean;
 }
+/** How many of its latest entries an account keeps by id (`applied`): far more than can be under way at once. */
+export const APPLIED_KEPT=50;
+/** `pass`: the entry also gives unlimited drives, until what this makes of the end they have now. */
+export interface AppendOptions{requireBalance?:boolean;pass?:(held:Date|undefined)=>Date}
 
 export interface Drive{
   id:string;
@@ -149,6 +157,8 @@ export interface ReferrerCount{referrerId:string;joined:number;paid:number}
 
 export type AccountQuery={id:string}|{email:string}|{emailKey:string}|{googleSub:string}|{appleSub:string}|{referralCode:string}|{subscription:string};
 
+/** (Whether it is moved is the store's to say.) */
+export type NewEntry=Omit<LedgerEntry,'id'|'createdAt'|'moved'>;
 export interface Store{
   /** Support tickets, their messages and screenshots, and the notification outbox. */
   readonly support:SupportStore;
@@ -167,10 +177,10 @@ export interface Store{
   countReferred(referrerId:string):Promise<number>;
   /**
    * Records an entry and moves the balance (or the entry's pot) by its delta. 'duplicate': the idempotency key was
-   * already recorded (nothing changes). With `requireBalance` a debit happens only if what it comes from stays at or
+   * already recorded (nothing changes, unless it was stopped half-way, written but not moved: it is then finished). With `requireBalance` a debit happens only if what it comes from stays at or
    * above zero ('insufficient' if not).
    */
-  appendLedger(e:Omit<LedgerEntry,'id'|'createdAt'>,opts?:{requireBalance?:boolean}):Promise<'ok'|'duplicate'|'insufficient'>;
+  appendLedger(e:NewEntry,opts?:AppendOptions):Promise<'ok'|'duplicate'|'insufficient'>;
   /** Oldest first. `since` inclusive, `until` exclusive. */
   ledger(q:LedgerQuery):Promise<LedgerEntry[]>;
   createDrive(d:Omit<Drive,'id'>):Promise<Drive>;
@@ -256,17 +266,31 @@ export class MemoryStore implements Store{
     a.starterCheckout=checkoutSession;a.starterBought=true;
     return 'won' as const;
   }
-  async appendLedger(e:Omit<LedgerEntry,'id'|'createdAt'>,opts:{requireBalance?:boolean}={}){
-    if(this.entries.some(x=>x.idempotencyKey===e.idempotencyKey))return 'duplicate' as const;
+  async appendLedger(e:NewEntry,opts:AppendOptions={}){
+    const before=this.entries.find(x=>x.idempotencyKey===e.idempotencyKey);
+    if(before){
+      if(before.moved===false){await this.move(before,opts);await this.settle(before.id)}
+      return 'duplicate' as const;
+    }
     const a=this.accounts.get(e.accountId);
     if(!a)throw new Error('no such account');
-    const have=e.pot?a.allowances?.[e.pot]??0:a.balance;
-    if(opts.requireBalance&&have+e.sessionsDelta<0)return 'insufficient' as const;
-    this.entries.push({...e,id:randomUUID(),createdAt:new Date()});
-    if(e.pot)a.allowances={...a.allowances,[e.pot]:have+e.sessionsDelta};
-    else a.balance+=e.sessionsDelta;
+    if(opts.requireBalance&&(e.pot?a.allowances?.[e.pot]??0:a.balance)+e.sessionsDelta<0)return 'insufficient' as const;
+    const entry:LedgerEntry={...e,id:randomUUID(),createdAt:new Date(),...(opts.requireBalance?{}:{moved:false})};
+    this.entries.push(entry);
+    await this.move(entry,opts);
+    if(entry.moved===false)await this.settle(entry.id);
     return 'ok' as const;
   }
+  /** The entry's balance and pass, on the account once. */
+  private move(e:LedgerEntry,opts:AppendOptions):void|Promise<void>{
+    const a=this.accounts.get(e.accountId);
+    if(!a||a.applied?.includes(e.id))return;
+    if(e.pot)a.allowances={...a.allowances,[e.pot]:(a.allowances?.[e.pot]??0)+e.sessionsDelta};
+    else a.balance+=e.sessionsDelta;
+    if(opts.pass)a.unlimitedUntil=opts.pass(a.unlimitedUntil);
+    a.applied=[...(a.applied??[]),e.id].slice(-APPLIED_KEPT);
+  }
+  private settle(id:string):void|Promise<void>{const e=this.entries.find(x=>x.id===id);if(e)e.moved=true}
   async ledger(q:LedgerQuery){
     return this.entries.filter(e=>(!q.accountId||e.accountId===q.accountId)&&(!q.paymentIntent||e.stripe?.paymentIntent===q.paymentIntent)&&(!q.type||e.type===q.type)
       &&(!q.types||q.types.includes(e.type))&&(!q.since||e.createdAt>=q.since)&&(!q.until||e.createdAt<q.until)).map(e=>({...e}));

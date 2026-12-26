@@ -47,7 +47,7 @@ export const FORFAR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Forfar: Glamis Road and Castle Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:299.4,z:113.7,headingDeg:143},
   through:pts([[346.1,179],[316.5,348.3],[21.8,620.6],[-84.2,597.1],[-208,443.5],[-82.4,235.5],[-49.9,21.2],[-71.3,-250],[101.6,-376.2],[345.1,-325],[343.7,-171.7],[596.8,-121.6],[779.7,-226],[839.2,-215.4],[723.6,-83.2],[497.5,108.3],[351.7,186.2]]),
-  shifts:[{from:p(-199.9,480.7),to:p(-198.7,465.3),left:-0.5},{from:p(-72.6,-194.3),to:p(-73.4,-219.3),left:0.5}],
+  shifts:[{from:p(-72.6,-194.3),to:p(-73.4,-219.3),left:0.5}],
   actors:[
     {id:'lentlands-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LENTLANDS_RIGHT_CAR)},
     {id:'glamis-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(GLAMIS_RIGHT_CAR)},

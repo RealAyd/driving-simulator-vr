@@ -56,7 +56,7 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'farnborough-2',
   title:'Farnborough: Pinehurst, Sulzers and Meadowgate',
   scene:'farnborough-route-2',
-  briefing:'Farnborough, Pinehurst, Sulzers and Meadowgate: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Farnborough, Pinehurst, Sulzers and Meadowgate: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the test centre's car park, on its aisle, facing the way out.
   start:{x:-604.5,z:826,headingDeg:180},
   // The car park aisle and the way out to Hercules Way, Hercules Way south to Aerospace Boulevard, Aerospace Boulevard
@@ -72,13 +72,14 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // stops in its lane, as on Leicester's Little Glen Road.)
   // Eased away from the car parked at the left kerb before the Aerospace Boulevard roundabout (back in before the way
   // in), as on route 1.
-  shifts:[{from:p(409.4,767.8),to:p(393.2,809.8),left:1.2},{from:p(-415,903.6),to:p(-401,902.5),left:-.6},
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-415,903.6),to:p(-401,902.5),left:-.6},
     // (Clear of the bollard at the start of the roundabout's splitter island, out and back, as on route 1.)
-    {from:p(-381,900.8),to:p(-378.7,900.1),left:.3},{from:p(-358.9,882.8),to:p(-345,885.5),left:-1.5},
+    {from:p(-381,900.8),to:p(-378.7,900.1),left:.3},
     // (Off the kerb on the right where Elles Road narrows to one lane south-west of Sulzers Roundabout.)
-    {from:p(82,-683),to:p(72,-672),left:.8},{from:p(-673.1,-517.7),to:p(-673.7,-521.8),left:-1.5},{from:p(-373.2,910.7),to:p(-375.3,907.7),left:-1.3},{from:p(-380,903.4),to:p(-390.5,904.5),left:.6},
+    {from:p(82,-683),to:p(72,-672),left:.8},{from:p(-673.1,-517.7),to:p(-673.7,-521.8),left:-1.5},{from:p(-380,903.4),to:p(-390.5,904.5),left:.6},
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
-    {from:p(-376.5,894.5),to:p(-376,892.3),left:-1.2},
+    
     // In to the kerb for the stop: room for the cyclist to go by.
     {from:p(-762,-713.4),to:p(-754.9,-714.5),left:.3}],
   actors:[
@@ -111,6 +112,7 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // through the Boundary Road lights on Farnborough Road: pattern 14, queued beside a car in the other lane, the car
       // stood with its front on the stop line, held by that car, and crept over the line on red when it moved.)
       quietUntil:p(664.2,-419.6),
+      laneClear:true,
       quiet:[{x:-631,z:924,radius:12},{x:-655,z:927,radius:24},{x:-605,z:922,radius:20},{x:-365,z:897,radius:24},{x:-165,z:823,radius:22},
         {x:659,z:-372,radius:22}],
       place:{

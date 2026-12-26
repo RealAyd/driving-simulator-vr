@@ -2,6 +2,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths,mouthLane,mouthLine,mouthPoint,zigzagsOf} from '../world/junctionControls';
 import {dividerOf} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
+import {amberRoom,isAmber} from './amber';
 import {withStepsOff} from './onFootAt';
 import {ringWays} from './plan';
 import {placeRoutePoints} from './routePoints';
@@ -145,7 +146,7 @@ export function linesOn(place:Location,way:Way):LineOnWay[]{
     if(!len)return;
     const cx=Math.floor(a.x/C),cz=Math.floor(a.z/C),reach=1+Math.ceil(len/C);
     for(let x=cx-reach;x<=cx+reach;x++)for(let z=cz-reach;z<=cz+reach;z++)for(const l of cells.get(`${x},${z}`)??[]){
-      if((dx*l.dir.x+dz*l.dir.z)/len<(front?SAME_WAY_FRONT:SAME_WAY)||front&&(l.kind!=='give-way'&&l.kind!=='stop'||out.some(o=>o.line===l)))continue;
+      if((dx*l.dir.x+dz*l.dir.z)/len<(front?SAME_WAY_FRONT:SAME_WAY)||front&&(l.kind!=='give-way'&&l.kind!=='stop'&&l.kind!=='mini'||out.some(o=>o.line===l)))continue;
       const p=short(l,a),q=short(l,b);
       if(p.short<=0||q.short>0)continue;
       const t=p.short/(p.short-q.short),left=p.left+(q.left-p.left)*t;
@@ -156,7 +157,7 @@ export function linesOn(place:Location,way:Way):LineOnWay[]{
   let s=0;
   for(let i=1;i<path.length;i++){crossed(path[i-1]!,path[i]!,s,false);s+=Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z)}
   // (Turning sharp left the car's middle is round before the line at the end of its road, and only its front goes over it, where
-  // the line runs on round the kerb.)
+  // the line runs on round the kerb. Nor over a mini-roundabout's line, where it turns left just at it: Llanelli 1, Heol Goffa.)
   for(let q=0,a=way.front(0)[1]!;q+STRIDE<=way.length;q+=STRIDE){const b=way.front(q+STRIDE)[1]!;crossed(a,b,q+FRONT,true);a=b}
   for(const r of ringWays(place,path))if(!out.some(o=>o.line.kind==='give-way'&&Math.abs(o.s-r.on)<TOGETHER)){
     const p=way.at(r.on);
@@ -215,7 +216,7 @@ const TURN_AHEAD=26,TURN_BEHIND=5;
 /** Either side of the middle of a turn, its two roads run straight (metres); and it turns by this much at least (radians). */
 const ROUND=9,TURNS=.7;
 /** Waiting to turn, the car has turned by no more than this (radians). */
-const STRAIGHT=.2;
+const STRAIGHT=.1;
 /** A road the car turns off goes on at least this far past the side road (metres). */
 const RUNS_ON=6;
 
@@ -342,7 +343,7 @@ const movedBack=(way:Way,l:LineOnWay):number=>{
 /** Room left for the scenario's own road users where they go by the standing car (metres, side to side). */
 const ROOM=.5;
 /** Half as wide and half as long as each is (metres). */
-const SIZE={car:[.9,2.15],cyclist:[.35,.9],pedestrian:[.3,.3]} as const;
+const SIZE={car:[.9,2.15],cyclist:[.35,.9],motorbike:[.5,1.05],pedestrian:[.3,.3],bus:[1.275,5.75]} as const;
 interface Box{x:number;z:number;dir:Vec2;wide:number;long:number}
 function between(a:Box,b:Box):number{
   const points=(c:Box)=>[-1,-.5,0,.5,1].flatMap(i=>[-1,0,1].map(j=>({x:c.x+c.dir.x*i*c.long-c.dir.z*j*c.wide,z:c.z+c.dir.z*i*c.long+c.dir.x*j*c.wide})));
@@ -371,6 +372,15 @@ const MADE_OUT=45;
 /** The car counts as stopped up to 1.2 m short of its place (runner.ts): what it sets going is set going before that (metres). */
 const START_SHORT=1.5;
 
+/** How fast the car goes at its fastest, takes a bend and brakes for one (runner.ts CRUISE, LATERAL, BRAKING), and how far ahead it looks. */
+const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6,BENDS_AHEAD=50;
+/** About how fast the car is going there (m/s), nobody in its way: slower for the bends ahead of it. */
+export function speedAt(way:Way,s:number):number{
+  let v=CRUISE;
+  for(let d=0;d<=BENDS_AHEAD;d+=2){const k=Math.abs(angle(way.dir(s+d),way.dir(s+d+6)))/6;if(k>1e-3)v=Math.min(v,Math.sqrt(LATERAL/k+2*BRAKING*d))}
+  return v;
+}
+
 /** The route with the car standing where it should at each stop, and people stepping off the kerb as it is asked about them. Everything told by the car's place there follows from it. */
 export function withStops(place:Location,written:DecisionRoute,path:readonly Vec2[]|null):DecisionRoute{
   const route=withStepsOff(place,written);
@@ -378,8 +388,11 @@ export function withStops(place:Location,written:DecisionRoute,path:readonly Vec
   const way=new Way(path),lines=linesOn(place,way),points=placeRoutePoints(route,path);
   return {...route,challenges:route.challenges.map((c):ChallengeDef=>{
     const stops=c.stages.filter(st=>c.place[st.id]?.pause.kind==='stop').map(st=>({id:st.id,s:points.get(c.place[st.id]!.pause.at)!}));
-    const users=route.actors.filter(a=>!a.yields&&c.starts.some(q=>q.actor===a.id));
-    const at=stops.map(x=>{const to=standFor(place,way,lines,c,x.id,x.s);return {...to,s:roomToPass(way,x.s,to.s,users)}});
+    const users=route.actors.filter(a=>!a.yields&&a.kind!=='bus'&&c.starts.some(q=>q.actor===a.id));
+    // (Not one on foot it was asked about on the way there: they are over by then, and the car goes up to its line after them. Chelmsford 2,
+    // Primrose Hill: it stood 6 m short of the line it was said to be at.)
+    const over=(id:string)=>{const n=c.stages.findIndex(st=>st.id===id);return new Set(c.stages.slice(0,n).filter(st=>c.place[st.id]?.pause.kind==='moving').map(st=>c.place[st.id]?.when?.actor))};
+    const at=stops.map(x=>{const to=standFor(place,way,lines,c,x.id,x.s),gone=over(x.id);return {...to,s:roomToPass(way,x.s,to.s,users.filter(u=>u.kind!=='pedestrian'||!gone.has(u.id)))}});
     // (The car's own lights are the ones it stops at: of a wide junction's, the point for them may be nearer those inside it.
     // Kingstanding 4, Hawthorn Road: asked past the line the car waits at, the question never came.)
     const stood=c.lights&&at.find(x=>x.line?.line.kind==='lights'&&Math.hypot(way.at(x.line.s).x-c.lights!.x,way.at(x.line.s).z-c.lights!.z)<SAME_SET)?.line;
@@ -396,6 +409,12 @@ export function withStops(place:Location,written:DecisionRoute,path:readonly Vec
       const p=c.place[st.id]!.pause;if(p.kind!=='moving')continue;
       const s=points.get(p.at)!,gap=lights!.s+back-s,need=lights!.s-Math.min(gap,ROOM_TO_STOP);
       if(gap>0&&s>need){const by=Math.max(Math.min(s,points.get(c.instructAt)!+SAID),need);to.set(st.id,way.at(by));stands.set(st.id,by)}
+    }
+    // (Turning amber at the question: where that is, at the speed the car comes at.)
+    if(lights)for(const st of c.stages){
+      const p=c.place[st.id]!;if(p.pause.kind!=='moving'||!isAmber(p.lights))continue;
+      let s=lights.s-FRONT;while(s>0&&lights.s-FRONT-s<amberRoom(p.lights,speedAt(way,s)))s-=.5;
+      to.set(st.id,way.at(s));stands.set(st.id,s);
     }
     // (Said to be red, they are near enough to be made out: from 80 m the lamp was a dot in the picture. Grantham 2, Barrowby Road.)
     if(lights)for(const st of c.stages){

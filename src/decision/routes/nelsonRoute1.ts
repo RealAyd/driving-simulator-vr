@@ -65,6 +65,7 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(98.5,-3.8),
       starts:[{actor:'netherfield-left-car',at:p(98.5,-3.8),delay:0}],
       endAt:p(5.7,-83.6),
+      laneClear:true,
       quiet:[{x:38,z:-96,radius:18},{x:57,z:-118,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(48.5,-82.0)},frame:{yaw:0,pitch:22},state:'On Brunswick Street, Netherfield Road ahead.'},

@@ -16,7 +16,7 @@ Right out of Diviny Drive on to Carn Road, along Charlestown New Road and Charle
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Emerging right: Diviny Drive on to Carn Road | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 2 | Pedestrian stepping out: Charlestown Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 2 | Left turn: Charlestown New Road into Charlestown Road | A pedestrian crossing the end of it | Mirrors, signal left; wait; look in and check the left mirror, turn |
 | 3 | Pedestrian stepping out: Charlestown Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 4 | Pedestrian stepping out: Charlestown Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 5 | Roundabout, right: Carn Road at the Carn Roundabout | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |

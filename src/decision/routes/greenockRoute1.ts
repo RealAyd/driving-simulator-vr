@@ -33,8 +33,8 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   // (Where the car waits to turn: the person walking, not the map, sets when it gets there.)
   'patrick-street-left':{first:'approach',second:'give',place:{pause:{kind:'stop',at:p(-118.2,-43.5)},when:{actor:'patrick-walker',at:p(-108.0,-39.5)},frame:{yaw:-20,pitch:40,shift:-4},
-    state:'On Ardgowan Square, turning left into Patrick Street.'}},
-  'brougham-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(10.1,-158.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+    state:'On Union Street, turning left into Patrick Street.'}},
+  'brougham-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(8.8,-159.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Brougham Street lights on Patrick Street. They are red.'}},
   // (At the line: the tenements on the corner hide Union Street to the right until there.)
   'union-street-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-195.1,-128.9)},when:{actor:'union-car',at:p(-219.8,-147.9)},frame:{yaw:-70,pitch:36,shift:-4},
@@ -63,7 +63,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Houston Street (two-way: West Stewart Street's one lane left no room; room for the cyclist to pass); and kept
   // wide of the kerbs at the tight corners from Jamaica Street, West Blackhall Street and Laird Street. and wide
   // of the kerb at the corner from Jamaica Street into West Blackhall Street.
-  shifts:[{from:p(165.8,120.6),to:p(160.4,122.8),left:.5},{from:p(167.8,-1),to:p(173.9,-5.6),left:.9},{from:p(243.8,102.5),to:p(235.7,106),left:.5},{from:p(21.6,-102.1),to:p(10.3,-111.9),left:.4},{from:p(168.4,-1.3),to:p(170.8,-15.8),left:-.8},{from:p(141.2,-81.4),to:p(137.8,-94.8),left:.6},{from:p(245.5,101.8),to:p(233.6,106.8),left:.45}],
+  shifts:[{from:p(232.1,107.5),to:p(227.5,103),left:-0.3,ease:5},{from:p(165.8,120.6),to:p(160.4,122.8),left:.5},{from:p(167.8,-1),to:p(173.9,-5.6),left:.9},{from:p(243.8,102.5),to:p(235.7,106),left:.5},{from:p(21.6,-102.1),to:p(10.3,-111.9),left:.4},{from:p(168.4,-1.3),to:p(170.8,-15.8),left:-.8},{from:p(141.2,-81.4),to:p(137.8,-94.8),left:.6},{from:p(245.5,101.8),to:p(233.6,106.8),left:.45}],
   actors:[
     // Along the footway on the car's side of Union Street, across the mouth of Patrick Street.
     {id:'patrick-walker',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-103.8,-35.1],[-105.2,-36.6],[-106.6,-38.0],[-108.0,-39.5],[-109.4,-40.9],[-110.8,-42.3],[-112.2,-43.8],[-113.6,-45.2]])},
@@ -150,7 +150,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Brougham Street both ways and Grey Place, and Robertson Street just after (narrow, cars parked: kept clear of traffic coming up it).
       quiet:[{x:33,z:-179,radius:22},{x:16.6,z:-195.3,radius:16},{x:60,z:-200,radius:16},{x:-59,z:-263,radius:18},{x:-88,z:-235,radius:16},{x:-122,z:-200,radius:16},{x:-158,z:-167,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(10.1,-158.5)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Brougham Street lights on Patrick Street.'},
+        approach:{pause:{kind:'moving',at:p(8.8,-159.8)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Brougham Street lights on Patrick Street.'},
         line:{pause:{kind:'stop',at:p(23.5,-172.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(23.5,-172.6)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
@@ -411,7 +411,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
-              message:'Signal left before you pull in, so the cyclist behind knows what you are doing.'}},
+              message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
             {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
               message:'Choose where to stop: on the straight, clear of the side roads.'}},
             {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',

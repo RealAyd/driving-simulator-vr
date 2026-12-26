@@ -38,7 +38,7 @@ async function answerSteps(page:import('@playwright/test').Page,wanted:readonly 
 }
 
 for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahead between challenges':''}: pause, choose step by step, the examiner holds an unsafe go, results and practice`,async({page})=>{
-  test.setTimeout(1_800_000);
+  test.setTimeout(2_700_000);
   if(skip)await page.addInitScript(()=>{(window as any).skips=0;setInterval(()=>{const b=document.getElementById('skip-ahead');if(b&&!b.hidden){(window as any).skips++;b.click()}},700)});
   await page.setViewportSize({width:844,height:390});
   await page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios','dp-tour-scenario-view'])localStorage.setItem(k,'1')}catch{}});
@@ -59,8 +59,7 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
     'leave-test-centre/footway':['mirror-interior','mirror-left','signal-left','give-way'],
     'leave-test-centre/line':['look-right','go'],
     'leave-test-centre/clear':['look-both','go'],
-    'station-crossing/approach':['mirror-interior','give-way'],
-    'station-crossing/clear':['mirror-interior','mirror-left','mirror-right','go'],
+    'station-crossing/green':['mirror-interior','give-way'],
     'queens-road-roundabout/approach':['mirror-interior','mirror-left','signal-left','look-both','give-way'],
     'queens-road-roundabout/clear':['look-both','go'],
     'chatham-mini/approach':['mirror-interior','look-both','give-way'],
@@ -82,6 +81,9 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
     'king-edward-emerge/approach':['mirror-interior','mirror-left','signal-left','look-right','give-way'],
     'king-edward-emerge/clear':['look-both','go']
   };
+  // (Every metre between the questions is driven, in the same steps, with three times as many of them to a picture: drawing
+  // the whole way in software took 20 minutes, and more than 30 on a slower machine.)
+  if(!skip)await page.evaluate(()=>(window as any).__drivingPractice.pace(3));
 
 
   const seen:string[]=[],commits:string[]=[];

@@ -20,8 +20,8 @@ async function start(page:Page){
   await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
 }
 /** Holds Go or Brake to track a target speed until `until`; steering is the exercise's assistance. */
-async function drive(page:Page,speed:(c:Car)=>number,until:(c:Car,p:{state:string})=>boolean,timeout=300_000){
-  const held=new Set<string>();
+async function drive(page:Page,speed:(c:Car)=>number,until:(c:Car,p:{state:string})=>boolean,timeout=300_000,down:string[]=[]){
+  const held=new Set<string>(down);
   const hold=async(k:string,on:boolean)=>{if(on&&!held.has(k)){held.add(k);await page.keyboard.down(k)}if(!on&&held.has(k)){held.delete(k);await page.keyboard.up(k)}};
   const end=Date.now()+timeout;
   try{
@@ -48,12 +48,24 @@ test('G16: Kings Road, careful: passes the bus slowly, checks the mirror, gives 
   await drive(page,c=>toCrossing(c)>80?8:5.5,c=>toCrossing(c)<49);
   await page.screenshot({path:testInfo.outputPath('g16-02-passing-the-bus.png')});
   // Mirror check just before slowing for the crossing (no screenshot in between: on a slow renderer that takes
-  // seconds of simulated time, longer than the look-back the rule allows).
+  // seconds of simulated time, longer than the look-back the rule allows). The look and the brake in the page, in one go, with
+  // the brake held until the car slows: coasting on a slow renderer it can be down to the speed it is to slow to already, and
+  // let go at once it would brake first at the line, long after the look.
   await read(page,"holdView('interior')");
-  await page.waitForFunction(()=>(window as any).__drivingPractice.events().some((e:any)=>e.type==='observation.dwell'&&e.payload.target==='interior'),null,{timeout:60_000});
-  await read(page,"holdView(null)");
-  await drive(page,c=>toCrossing(c)-2.15<GIVE_WAY+2.5?0:3,
-    (c,p)=>c.speed===0&&toCrossing(c)-2.15<GIVE_WAY+6&&(p.state==='preparing'||p.state==='crossing'));
+  await page.evaluate(()=>new Promise<void>(done=>{
+    const D=(window as any).__drivingPractice;
+    const brakes=()=>D.events().filter((e:any)=>e.type==='vehicle.braking').length;
+    const look=()=>{
+      if(!D.events().some((e:any)=>e.type==='observation.dwell'&&e.payload.target==='interior')){requestAnimationFrame(look);return}
+      const before=brakes(),slowing=()=>{if(brakes()>before)done();else requestAnimationFrame(slowing)};
+      D.holdView(null);document.body.dispatchEvent(new KeyboardEvent('keydown',{code:'Space',key:' ',bubbles:true}));slowing();
+    };
+    look();
+  }));
+  // (At 4 m/s, not 3: at 3 the car came to rest just as the passenger reached the far kerb, and with them there first it stood
+  // waiting for a crossing that was over.)
+  await drive(page,c=>toCrossing(c)-2.15<GIVE_WAY+2.5?0:4,
+    (c,p)=>c.speed===0&&toCrossing(c)-2.15<GIVE_WAY+6&&(p.state==='preparing'||p.state==='crossing'),300_000,['Space']);
   await page.screenshot({path:testInfo.outputPath('g16-03-giving-way.png')});
   await page.waitForFunction(()=>(window as any).__drivingPractice.pedestrian().state==='clear',null,{timeout:120_000});
   await drive(page,()=>7,()=>false);

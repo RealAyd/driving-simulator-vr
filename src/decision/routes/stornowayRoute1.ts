@@ -49,7 +49,7 @@ export const STORNOWAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Stornoway: Matheson Road and Perceval Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-572.7,z:626.5,headingDeg:63},
   through:pts([[-400.6,575.8],[-92.2,581.4],[-29.3,339.8],[-115.2,-1.2],[-248.5,-599.7],[-98.7,-653.9],[75.2,-511.6],[-103.3,-499.8],[-245.4,-480],[-248.7,-151],[-409.6,330.3],[-424.3,498.3],[-539.5,619.3]]),
-  shifts:[{from:p(-255.1,-706.6),to:p(-244.6,-698.6),left:-0.5},{from:p(-409.0,298.6),to:p(-407.8,323.5),left:0.5}],
+  shifts:[{from:p(-409.0,298.6),to:p(-407.8,323.5),left:0.5}],
   actors:[
     {id:'beach-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BEACH_CROSSING_PEDESTRIAN)},
     {id:'sandwick-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SANDWICK_MINI_CAR)},

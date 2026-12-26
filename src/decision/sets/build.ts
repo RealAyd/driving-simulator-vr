@@ -86,10 +86,11 @@ function writePlace({pause,when,frame,spots,...rest}:ChallengeDef['place'][strin
 
 /** A route as a set, but for its markings: `marking` says what each challenge has for one. */
 export function writeSet<M extends object>(route:DecisionRoute,marking:(c:ChallengeDef)=>M):SetForm<ChallengeForm&M>{
-  const {start,through,shifts,parked,actors,challenges,...rest}=route;
+  const {start,through,shifts,parked,works,actors,challenges,...rest}=route;
   return compact({...rest,start:[r1(start.x),r1(start.z),start.headingDeg],through:through.map(pt),
     shifts:shifts?.map(s=>[...pt(s.from),...pt(s.to),s.left,...s.ease===undefined?[]:[s.ease]]),
     parked:parked?.map(p=>[r1(p.x),r1(p.z),p.headingDeg,p.kind,...(p.colour===undefined?[]:[p.colour])]),
+    works:works?.map(w=>[r1(w.x),r1(w.z),w.headingDeg,w.length,...(w.lights?['lights']:[])]),
     actors:actors.map(({path,signals,...a})=>compact({...a,path:path.map(pt),signals:signals?.map(s=>[...pt(s.from),...pt(s.to),s.side])})),
     challenges:challenges.map(({stages:_,instructAt,starts,endAt,quietUntil,lights,quiet,place,...c})=>compact({...c,instructAt:pt(instructAt),
       starts:starts.map(s=>[s.actor,...pt(s.at),s.delay]),endAt:pt(endAt),quietUntil:quietUntil&&pt(quietUntil),lights:lights&&pt(lights),

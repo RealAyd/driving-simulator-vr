@@ -4,6 +4,7 @@ import {withPassedTraffic} from '../../src/decision/passing';
 import {withStops} from '../../src/decision/stopLines';
 import {routesWanted} from './routesWanted';
 import {drive,loadScene,misplaced} from './decisionDrive';
+import {asked} from '../../src/decision/plainGreen';
 
 /**
  * Each challenge practised on its own (from the results), as the app starts it: 30 m before its instruction, so a road
@@ -21,7 +22,7 @@ const ROUTES=routesWanted((globalThis as {process?:{env:Record<string,string|und
     // (The first challenge starts where the route does: driven by decisionDrive.centre.test.ts.)
     for(let i=1;i<route.challenges.length;i++){
       const c=route.challenges[i]!,r=await drive({},i,0,undefined,route);
-      if(!r.result||r.pauses.length!==c.stages.length)wrong.push(`${c.id}: ${r.pauses.length} of ${c.stages.length} pauses`);
+      if(!r.result||r.pauses.length!==asked(c).length)wrong.push(`${c.id}: ${r.pauses.length} of ${asked(c).length} pauses`);
       // (Touching anything fixed, the app's car stops there and never moves off.)
       for(const h of r.fixedHits)wrong.push(`${c.id}: touches ${h}`);
       for(const p of r.pauses){

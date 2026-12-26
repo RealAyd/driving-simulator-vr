@@ -18,6 +18,8 @@ async function open(page:Page,path:string){
 const SHOP=['#view-passes','#offer-banner','#pack-list','#practical-box','.other-app','#xr-button','#viewer-details','#ways-home'];
 
 test('G45: inside the app there is no shop, no price, no way to buy on the web and no VR offer',async({page})=>{
+  // (The app is opened twice, each up to a minute without a graphics card.)
+  test.setTimeout(240_000);
   await open(page,'./?app=practical');
   await expect(page.locator('html')).toHaveClass(/in-app/);
   for(const sel of SHOP)await expect(page.locator(sel),sel).toBeHidden();

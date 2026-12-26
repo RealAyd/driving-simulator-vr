@@ -66,7 +66,7 @@ export const PLYMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Leaving the test centre: the end of the test centre\'s road, left on to Ernesettle Lane',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-310.6,-837.4),
-      starts:[{actor:'ernesettle-left-car',at:p(-310.6,-837.4),delay:0}],
+      starts:[{actor:'ernesettle-left-car',at:p(-301.2,-842.4),delay:0}],
       endAt:p(-338.2,-764.0),
       quiet:[{x:-360,z:-810,radius:18},{x:-381,z:-830,radius:14}],
       place:{

@@ -16,6 +16,7 @@ Exception, the owner's decision: the home screen keeps its line ("Learn Faster /
 - `server/`: the accounts, payments and support service (Node 22). See `server/README.md`.
 - `content/sets/`, `tools/routes/`: the scenario sets as data, and the tool that writes `public/routes/` (`tools/routes/README.md`).
 - `public/`: static pages (`admin.html`, `support.html`, `legal/`) and assets.
+- `tools/site/`: the pages search engines and AI assistants read (one for each test centre, `sitemap.xml`, `llms.txt`), made by the build.
 - `tests/unit/` (vitest), `tests/browser/` (Playwright), `server/test/`.
 
 ## Commands

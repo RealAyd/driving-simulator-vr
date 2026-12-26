@@ -1088,14 +1088,6 @@
 "postcode": "IV30 1UE"
 },
 {
-"name": "Enfield (Brancroft Way)",
-"lat": 52.30837,
-"lon": -1.94645,
-"passRate": 42.4,
-"tests": 474,
-"located": "centre"
-},
-{
 "name": "Enfield (Innova Business Park)",
 "lat": 51.67686,
 "lon": -0.02135,

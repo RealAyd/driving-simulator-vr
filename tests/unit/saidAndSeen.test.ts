@@ -5,6 +5,7 @@ import {actorDefs} from '../../src/decision/actors';
 import {onFoot,withStepsOff} from '../../src/decision/onFootAt';
 import {NOT_YET_IN_ROAD,OUT_IN_ROAD} from '../../src/decision/onFoot';
 import {ALL_ROUTES} from '../../src/decision/routes';
+import {surfaceAt} from '../../src/world/roadGeometry';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
@@ -30,6 +31,16 @@ describe('the words and the picture',()=>{
       expect(found.filter(f=>f.is==='still'),`${id}: still in the road as the answer is to go`).toEqual([]);
       expect(found.filter(f=>f.is==='out').map(f=>f.id).sort(),id).toEqual(of(OUT_IN_ROAD));
       expect(found.filter(f=>f.is==='yet').map(f=>f.id).sort(),id).toEqual(of(NOT_YET_IN_ROAD));
+    }
+  },30000);
+
+  it('someone crossing sets off from the pavement or a refuge, not from the road (every route: node tools/centres/crossing_way.mjs all)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    for(const [id,who] of [['brentwood-2','tc-pedestrian'],['maidstone-1','sheals-pedestrian'],['cardigan-1','north-crossing-pedestrian'],['tottenham-2','a10-pedestrian']] as const){
+      const r=ALL_ROUTES.find(x=>x.id===id)!,place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${r.scene}.json.gz`)).toString()).location);
+      prepareRoundabouts(place);
+      const from=withStepsOff(place,r).actors.find(a=>a.id===who)!.path[0]!;
+      expect(['pavement','island'],id).toContain(surfaceAt(place,from.x,from.z)?.kind);
     }
   },30000);
 

@@ -18,7 +18,7 @@ test('G13: the zebra street is dressed from every view with cleared assets; the 
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'zebra');
   await page.click('#start-practice');
-  await expect.poll(()=>read(page,'session()')).toBe('running');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   await read(page,'freezeTime(true)');
   expect(await read(page,'location()')).toBe('representative-residential-straight');
 
