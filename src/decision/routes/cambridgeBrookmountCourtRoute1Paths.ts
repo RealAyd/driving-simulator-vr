@@ -3,6 +3,8 @@
  */
 /** North-west along Kings Hedges Road past the end of Kirkwood Road. */
 export const HEDGES_CAR:readonly (readonly number[])[]=[[-381.8,-10.4],[-385.7,-14.9],[-389.5,-19.5],[-393.5,-24.0],[-397.6,-28.3],[-401.8,-32.5],[-405.9,-36.9],[-409.9,-41.3],[-414.0,-45.6],[-418.1,-49.9],[-422.4,-54.1],[-426.6,-58.4],[-430.6,-62.8],[-434.7,-67.2],[-438.8,-71.5],[-442.9,-75.8],[-447.1,-80.0],[-451.4,-84.2],[-455.7,-88.4],[-459.9,-92.7],[-464.2,-96.8],[-468.4,-101.0],[-471.9,-104.5],[-474.8,-107.2],[-477.7,-109.7],[-481.6,-112.7],[-486.3,-116.3],[-491.0,-119.7],[-495.9,-123.0],[-500.8,-126.4],[-505.7,-129.7],[-510.6,-132.9],[-515.7,-135.8],[-520.8,-138.9],[-525.9,-141.9],[-530.9,-145.1],[-536.0,-148.1],[-541.2,-150.9]];
+/** The bus at the stop on Kings Hedges Road just past Kirkwood Road, its front level with the stop; and the way it goes on. */
+export const STOPPED_BUS:readonly (readonly number[])[]=[[-449.1,-86.1],[-435.2,-71.9],[-421.3,-57.7]];
 /** Over the signal crossing on Kings Hedges Road. */
 export const CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[-242.0,126.4],[-244.5,128.8],[-247.0,131.3],[-249.5,133.8],[-252.0,136.2]];
 /** Along Kings Hedges Road behind the car, out round it at the kerb, and on. */

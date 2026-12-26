@@ -152,12 +152,15 @@ export function* worldSteps(scene:Scene,location:Location,quality:QualityProfile
   const grass=material(scene,'grass',location.ground==='paved'?new Color3(.6,.59,.56):new Color3(.33,.47,.27));
   // (Pushed back in depth: far off, the areas and roads lying on it still show over it.)
   grass.zOffset=GROUND_BEHIND;grass.zOffsetUnits=GROUND_BEHIND*2;
+  // The grass raised to a kerb's height, on islands and reservations: over whatever is mapped under it, so not pushed back. (A works' yard
+  // under a roundabout showed through its island from some way off: Paisley, and 110 more.)
+  const raised=material(scene,'grass-raised',grass.diffuseColor);
   // Textured surfaces (surfaces.ts): the texture carries the colour.
   texture(tarmac,'asphalt');
   texture(pavement,'paving');
   texture(kerb,'kerb');
-  texture(grass,location.ground==='paved'?'paving':'grass');
-  const surfaceOf=new Map<StandardMaterial,SurfaceKind>([[tarmac,'asphalt'],[pavement,'paving'],[kerb,'kerb'],[grass,location.ground==='paved'?'paving':'grass']]);
+  for(const m of [grass,raised])texture(m,location.ground==='paved'?'paving':'grass');
+  const surfaceOf=new Map<StandardMaterial,SurfaceKind>([[tarmac,'asphalt'],[pavement,'paving'],[kerb,'kerb'],[grass,location.ground==='paved'?'paving':'grass'],[raised,location.ground==='paved'?'paving':'grass']]);
   const white=material(scene,'road-white',new Color3(.95,.95,.93));
   white.emissiveColor=new Color3(.25,.25,.25);
   paintOnRoad(white);
@@ -210,7 +213,7 @@ export function* worldSteps(scene:Scene,location:Location,quality:QualityProfile
   });
   // Each road's carriageway, pavements, kerbs and lines (into `add`); in a large area, only what is in one cell.
   // (On real ground, in pieces short enough to follow it.)
-  const roadGround=new RoadGround(location),materialOf:Record<GroundPart,StandardMaterial>={tarmac,pavement,kerb,grass},longest=terrain?ON_TERRAIN:undefined;
+  const roadGround=new RoadGround(location),materialOf:Record<GroundPart,StandardMaterial>={tarmac,pavement,kerb,grass:raised},longest=terrain?ON_TERRAIN:undefined;
   const drawRoad=(road:Road,ground:GroundMeshes,paint:Strokes,inCell:((x:number,z:number)=>boolean)|null=null)=>{
     ground.add(roadGround.of(road,inCell,longest));
     strokes(roadPaint.laneLines(road),white,paint,inCell);
