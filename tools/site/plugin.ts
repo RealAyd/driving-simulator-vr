@@ -10,6 +10,7 @@ export function readSite(root:string):Site{
   return {
     centres:(json('content/centres/test-centres.json') as Centre[]).filter(c=>drivable.has(c.name)),
     offers:json('public/integrations/centre-routes.json').centres as Offer[],
+    shortTests:json('tools/site/short-mock-tests.json') as string[],
     legal:fs.readdirSync(path.join(root,'public/legal')).filter(f=>f.endsWith('.html')).sort()
   };
 }
