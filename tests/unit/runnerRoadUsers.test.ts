@@ -649,6 +649,25 @@ describe('road users a question is about',()=>{
     expect(set({on:15,right:3,heading:0},none)-none,'coming across').toBeGreaterThan(13);
   });
 
+  it('a stream of everyday cars going by in the other lane does not keep one from setting off; one standing in its own lane does (Brentwood 2, London Road: the van close behind was 100 m back)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z}),side=(x:number)=>({x,z:-100});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[side(250),side(-100)];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'van',name:'van',colour:'#15803d',speed:9,kind:'car',path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-90)},when:{actor:'van',at:side(12)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'van',at:at(-40),delay:0}]}]};
+    // Where the car is as it sets off, with an everyday car by the start of its way: so far to its right, heading so.
+    const offAt=(car?:{right:number;heading:number})=>{
+      let z=0,off=NaN;
+      const x={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:()=>{off=z},startFrom:still};
+      drive(route,line(at(0),at(-400),40),{van:x},go.id,30,()=>car?[{id:'traffic-1',x:250,z:-100-car.right,heading:car.heading,speed:9,halfWidth:.9,halfLength:2.2,why:''}]:[],q=>{z=q});
+      return off;
+    };
+    const none=offAt();
+    expect(none).toBeLessThan(-39);
+    expect(offAt({right:3.5,heading:Math.PI/2}),'going by the other way').toBeCloseTo(none,0);
+    expect(offAt({right:0,heading:-Math.PI/2}),'in its own lane').not.toBeCloseTo(none,0);
+    expect(offAt({right:2.05,heading:Math.PI/2}),'going by with no room between them (Nuneaton 1: a bus)').not.toBeCloseTo(none,0);
+  });
+
   it('one whose way begins beside the car sets off once the car has driven on (Upton 2, Ford Road: 7 m from it)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[at(-53),at(-400)];

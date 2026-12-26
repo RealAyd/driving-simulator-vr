@@ -435,5 +435,12 @@ export function atCorner(location:Location,x:number,z:number):{road:Road;kind:'c
   }
   return behind&&{road:behind,kind:'pavement'};
 }
+/** Whether any corner's curve comes into a box. */
+export function curvesIn(location:Location,{x0,x1,z0,z1}:{x0:number;x1:number;z0:number;z1:number}):boolean{
+  const {cells}=of(location);
+  for(let i=Math.floor(x0/CELL);i<=Math.floor(x1/CELL);i++)for(let j=Math.floor(z0/CELL);j<=Math.floor(z1/CELL);j++)
+    if(cells.get(i*65537+j)?.some(c=>c.x0<=x1&&c.x1>=x0&&c.z0<=z1&&c.z1>=z0))return true;
+  return false;
+}
 /** Whether a place is on the road out to a corner's kerb. */
 export const cornerRoad=(location:Location,x:number,z:number):boolean=>atCorner(location,x,z)?.kind==='carriageway';

@@ -100,8 +100,10 @@ export class SteeringAssist{
    */
   ended(x:number,z:number):boolean{
     if(this.over)return true;
-    if(this.length-this.progress(x,z)>=AT_END)return false;
-    this.over=this.since<this.length-AT_END;
+    const at=this.progress(x,z);
+    if(this.length-at>=AT_END)return false;
+    // (Or found beside its end, back from another street, and driven on past it from there.)
+    this.over=this.since<this.length-AT_END||at>this.since+AT_END;
     return true;
   }
 

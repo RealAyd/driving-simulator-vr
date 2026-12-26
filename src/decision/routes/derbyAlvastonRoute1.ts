@@ -60,7 +60,7 @@ export const DERBY_ALVASTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   id:'derby-alvaston-1',
   title:'Derby (Alvaston): Shardlow Road and Boulton Lane',
   scene:'derby-alvaston-route-1',
-  briefing:'Derby (Alvaston), Shardlow Road and Boulton Lane: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Derby (Alvaston), Shardlow Road and Boulton Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-19.77,z:-820.76,headingDeg:59.53},
   // The test centre's way out, Belmore Way, the Raynesway Park roundabout, Raynesway, Raynesway Island, Shardlow Road,
   // Blue Peter Island, Shardlow Road, Nunsfield Drive, Boulton Lane, the Brackens Lane mini-roundabout, Crayford Road,

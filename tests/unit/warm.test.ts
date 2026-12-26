@@ -14,3 +14,9 @@ it('does not wait for ever for one that never is, and lets the page have its tur
   clearInterval(tick);
   expect(performance.now()-t).toBeLessThan(600);expect(turns).toBeGreaterThan(3);
 });
+it('says how many of them it has come to, never more than all',async()=>{
+  const said:number[]=[],slow=(m:ReturnType<typeof mesh>)=>({...m,isReady:()=>{for(const t=performance.now();performance.now()-t<9;);return m.isReady()}});
+  await warmUp([0,0,2,0,0,0].map(after=>slow(mesh(after))),undefined,share=>said.push(share));
+  expect(said.length).toBeGreaterThan(1);expect(said).toEqual([...said].sort((a,b)=>a-b));
+  expect(said[0]).toBeGreaterThan(0);expect(said.at(-1)).toBeLessThanOrEqual(1);
+});
