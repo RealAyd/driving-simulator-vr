@@ -647,6 +647,7 @@ export class DecisionRunner{
       if(s>this.backTo&&!this.blockedBehind(s)&&this.phase==='drive'){this.heldBy='backing to make room';return {throttle:.25,brake:0,steer:this.assist.steerReverse({position:{x:car.x,y:0,z:car.z},heading:car.heading},car.speed),reverse:true}}
       this.backTo=null;
     }
+    this.assist.waitsAt(this.stopAt());
     const steer=this.assist.steer({position:{x:car.x,y:0,z:car.z},heading:car.heading,steerAngle:car.steerAngle},car.speed);
     let v=this.phase==='drive'?CRUISE:0;
     // (What holds the car to its speed now: diagnostics.)
