@@ -1,14 +1,17 @@
-Part 6 of 8, ff872499: 19 routes, 56 sheets, looked at so far.
+Part 6 of 8, ff872499: 25 routes, 71 sheets, looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
 | car at its line | 3 | cardiff-llanishen-4 3, 4 | morrisons-roundabout / approach, clear | Told to be at the give way line, it stands on the roundabout beside the island, at a second line drawn across the circle, in the way of the car it gives way to |
+| words do not fit | 3 | knaresborough-2 9 | chain-lane-mini / approach | Give way to the car on the left, already on the mini-roundabout: it is still in its own road, short of its give way line, 18 m off |
 | wrong signal | 2 | derby-alvaston-2 12 | blue-peter-crossing / approach | First exit, signalling left, but standing in the middle one of three lanes; the first exit goes on ahead |
 | indicator dark | 2 | buxton-1 2 | robertson-right / clear | Signal right is on, the lamp is not lit (only the red tail lamp) |
 | indicator dark | 2 | buxton-1 8 | london-pull-up / stopped | Signal left is on, the lamp is not lit |
 | car at its line | 2 | chelmsford-2 3, 4 | primrose-emerge / line, clear | Told to be at the give way line, it stands a car's length short of it, with the triangle under the car |
 | words do not fit | 2 | chelmsford-2 4 | primrose-emerge / clear | Nothing more was coming along Rainsford Road, with a red double-decker just going by in the far lane |
 | indicator dark | 2 | sheffield-middlewood-road-2 8 | southey-green-roundabout / clear | Signalling right, the right lamp is red with the brakes, no amber |
+| indicator dark | 2 | knaresborough-2 2, 8; watford-1 2 | gcw-emerge, stockwell-right, park-right / clear | Signalling right, seen from behind on the left: the right lamp is red, no amber |
+| indicator dark | 2 | burton-on-trent-2 9 | clays-move-off / clear | Signalling right, seen from the front: no lamp lit (it is lit upright) |
 | car on the line | 1 | derby-alvaston-2 3 | raynesway-island / approach | Told to be in the right-hand lane, left wheels 0.4 m over the line between the lanes |
 | light not to be read | 1 | derby-alvaston-2 3 | raynesway-island / approach | The red is a dot far off |
 | subject too small | 1 | birmingham-cocks-moors-woods-1 14 | alcester-pedestrian / approach | The one stepping off the kerb is some 15 pixels high, about 40 m off |
@@ -28,3 +31,10 @@ Part 6 of 8, ff872499: 19 routes, 56 sheets, looked at so far.
 | overlap | 1 | northampton-2 9 | spencer-bridge-lights / approach | A walker's arm and leg go through a man standing talking, under the panel |
 | empty street | 1 | pontefract-2 3, 4, 10 | colorado and top roundabouts | Nobody but the one asked about |
 | subject too small | 1 | northampton-2 7; colchester-2 13 | zebra / approach | The one crossing is a speck far off |
+| words do not fit | 1 | knaresborough-2 10 | chain-lane-mini / clear | The blue car had gone by: it is just passing in front, still on the mini-roundabout |
+| indicator dark | 1 | worksop-2 12; burton-on-trent-2 11 | kingfisher-emerge, main-street-right / clear | Signalling right, seen from the left side: no lit lamp to be seen |
+| words do not fit | 1 | burton-on-trent-2 13, 14 | park-right | On green, and the light seen nearest is red (it is for the road opposite, and stands rightly) |
+| empty street | 1 | burton-on-trent-2 1 | leave-test-centre | Nobody but the one asked about |
+| empty street | 1 | chadderton-2 4 | broadgate-roundabout | Nobody but the one asked about |
+| empty street | 1 | watford-1 4 | park-roundabout | Nobody but the one asked about |
+| subject too small | 1 | watford-1 10; knaresborough-2 3, 4; burton-on-trent-2 12; chadderton-2 7 | approach | The one crossing is a speck far off, and the red lights are dots |
