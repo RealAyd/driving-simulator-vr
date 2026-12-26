@@ -74,6 +74,11 @@ describe('someone stepping out',()=>{
       expect(kerb.length).toBeGreaterThan(0);
       expect(kerb.filter(k=>{const x=k.x-from.x,z=k.z-from.z,on=x*u.x+z*u.z;return on>far-15&&on<far+12.5&&Math.abs(x*u.z-z*u.x)<2.3}).map(k=>[k.x,k.z])).toEqual([]);
     },60000);
+  it('is not behind a garden hedge of our own: it is cut low, and no other is (Kings Lynn 1, the Tennyson Avenue lights)',async()=>{
+    const {strips}=(await loadScene(ALL_ROUTES.find(r=>r.id==='kings-lynn-1')!)).layout!,at=(s:{a:{x:number;z:number};b:{x:number;z:number}})=>Math.hypot((s.a.x+s.b.x)/2+1027.2,(s.a.z+s.b.z)/2+993.7);
+    expect(strips.filter(s=>at(s)<1).map(s=>[s.kind,s.height])).toEqual([['hedge',.4]]);
+    expect(strips.filter(s=>s.height<.5&&at(s)>1)).toEqual([]);
+  },60000);
   it('the car that hid them is parked along the same kerb instead, as it was, clear of the rest (Blackburn 1, Commercial Road)',async()=>{
     const route=ALL_ROUTES.find(r=>r.id==='blackburn-with-darwen-1')!,cars=async(clear:boolean)=>(await loadScene(route,clear)).layout!,[was,now]=[await cars(false),await cars(true)];
     const it0=was.cars.find(c=>Math.hypot(c.x-32.3,c.z+92.3)<.5)!,moved=now.cars.find(c=>c.id===it0.id)!,block=now.colliders.find(c=>c.id===it0.id)!;
