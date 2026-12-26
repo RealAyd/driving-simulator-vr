@@ -461,6 +461,8 @@ const ON_WAY_SIDE=1.2,ON_WAY_FAR=80;
 const CROSS_FROM=40,CROSS_SOON=5,CROSS_ANGLE=.7;
 /** What an everyday car needs over its own width to go between the learner's and one parked (metres). */
 const BETWEEN=.35;
+/** Behind a parked car for a question's own car due there so soon (seconds). */
+const DUE_BY=3;
 /** Lights at amber that were seen at green no longer ago than this (seconds) have only just changed. */
 const SAW_CHANGE=1;
 /** One leading the learner is no further to the side than this (metres), and this much more for each metre ahead (a bend). */
@@ -3111,6 +3113,12 @@ export class Traffic implements SimModule{
         // (Nor with the learner's car beside it, or just past it, and no room between the two: it went by through the van. Guildford 1, Old Farm Road.)
         if(planned&&!isLearner&&along>qHalfLength+car.halfLength&&Math.cos(learner.pose.heading-car.pose.heading)<-.5&&learnerAlong>0&&Math.abs(learnerAlong-along)<qHalfLength+2.15+car.halfLength
           &&d.lat+left-((q as Partial<KerbFootprint>).halfWidth??.9)-learnerAcross-learnerHalf<2*car.halfWidth+BETWEEN)d.heldBack=true;
+        // (Nor with a question's own car there or coming the other way, until it is by this one: it swung out across it, and stood against it. Telford 1, Hortonwood 30.)
+        if(planned&&!isLearner&&along>qHalfLength+car.halfLength&&this.others.some(o=>{
+          const dx=o.pose.position.x-pos.x,dz=o.pose.position.z-pos.z,on=dx*fwd.x+dz*fwd.z;
+          return Math.cos(o.pose.heading-car.pose.heading)<-.5&&on>-o.halfLength-car.halfLength&&on<along+qHalfLength+o.halfLength+car.halfLength+o.speed*DUE_BY
+            &&left-((q as Partial<KerbFootprint>).halfWidth??.9)-(dx*fwd.z-dz*fwd.x)-(o.halfWidth??.9)<2*car.halfWidth+BETWEEN;
+        }))d.heldBack=true;
         if(d.heldBack){target=Math.min(target,Math.max(0,(along-qHalfLength-car.halfLength-2.5)*.5));car.speed=Math.min(car.speed,target+.5);if(target<.5&&!why)why='held back'}
         else if(!isLearner){
           // Out far enough to clear its side (its own width, not a typical car's) with a little room.
