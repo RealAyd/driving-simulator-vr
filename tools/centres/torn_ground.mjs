@@ -6,7 +6,7 @@
 import fs from 'node:fs';import {gunzipSync} from 'node:zlib';import {createServer} from 'vite';
 const GRID=.25,NEAR=3,SHARP=40*Math.PI/180,args=process.argv.slice(2),opt=k=>args.find(a=>a.startsWith(`--${k}`)),ids=args.filter(a=>!a.startsWith('--'));
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',logLevel:'error'}),L=m=>vite.ssrLoadModule(m);
-const {parseLocation}=await L('/src/contracts/index.ts'),{prepareRoundabouts}=await L('/src/world/roundabouts.ts'),{centralReservations}=await L('/src/world/dualCarriageway.ts'),{RoadGround}=await L('/src/world/roadGround.ts'),{layoutRoundabouts}=await L('/src/world/roundaboutLayout.ts');
+const {parseLocation}=await L('/src/contracts/index.ts'),{prepareRoundabouts}=await L('/src/world/roundabouts.ts'),{centralReservations}=await L('/src/world/dualCarriageway.ts'),{RoadGround}=await L('/src/world/roadGround.ts'),{layoutRoundabouts,carParksOn}=await L('/src/world/roundaboutLayout.ts'),{convexPieces}=await L('/src/world/polygons.ts');
 /** Places from single points: each with how many are in it. */
 function places(points){
   const cells=new Map(),out=[];
@@ -41,6 +41,9 @@ export function torn(l){
     for(let i=(Math.min(...xs)>>5)-1;i<=(Math.max(...xs)>>5)+1&&!by;i++)for(let j=(Math.min(...zs)>>5)-1;j<=(Math.max(...zs)>>5)+1;j++)if(near.has(i*WIDE+j)){by=true;break}
     if(by)each(p.ring,(i,j)=>{const k=i*WIDE+j,c=on.get(k);if(c===undefined)on.set(k,BIT[p.part]);else if(!(c&1)||p.part==='tarmac'||c>>4<<4===high(p.y))on.set(k,c|BIT[p.part])});
   }
+  // (A car park inside a roundabout has its own kerb round it, and is no bare ground.)
+  const parks=layoutRoundabouts(l).islands.flatMap(i=>carParksOn(l,i.outline));
+  for(const park of parks)for(const ring of convexPieces(park))each(ring,(i,j)=>{const k=i*WIDE+j;if(!on.has(k))on.set(k,BIT.tarmac)});
   const bad=[];
   for(const [k,b] of on)if(b&1&&(b&6||!on.has(k+WIDE)||!on.has(k-WIDE)||!on.has(k+1)||!on.has(k-1))){const i=Math.round(k/WIDE);bad.push({x:(i+.5)*GRID,z:(k-i*WIDE+.5)*GRID})}
   // Kerbs by where they end; the road's side of a corner is where both face.
@@ -54,7 +57,7 @@ export function torn(l){
     if(between<.5||between>Math.PI-SHARP)continue;
     if((u.dx+v.dx)*(u.out.x+v.out.x)+(u.dz+v.dz)*(u.out.z+v.out.z)>0&&u.dx*v.out.x+u.dz*v.out.z>0&&v.dx*u.out.x+v.dz*u.out.z>0)corners.push(u.p);
   }
-  return {torn:places(bad).filter(p=>p.n*GRID*GRID>=.5),notch:places(corners)};
+  return {torn:places(bad).filter(p=>p.n*GRID*GRID>=.5),notch:places(corners.filter(c=>!parks.some(k=>k.some(q=>Math.hypot(q.x-c.x,q.z-c.z)<.1))))};
 }
 const [k,n]=(opt('part')?.split('=')[1]??'1/1').split('/').map(Number),all=(ids.length?ids:fs.readdirSync('public/scenes').filter(f=>f.endsWith('.json.gz')).map(f=>f.slice(0,-8))).filter((_,i)=>i%n===k-1);
 const sum={scenes:0,torn:0,metres:0,notch:0,scenesTorn:0,scenesNotch:0},out={};

@@ -26,12 +26,14 @@ describe('pages for search engines and AI assistants',()=>{
     expect(pages.map(([f])=>f).sort()).toEqual(['test-centres.html',...onOffer.map(o=>`test-centres/${o.key}.html`)].sort());
   });
 
-  it('gives a centre whose routes are all retired no page, only its mock test in the list',()=>{
+  it('gives a centre whose routes are all retired no page, only its mock test in the list (or a free drive, where a mock test is too short)',()=>{
     const route=(retired:boolean)=>({route_id:'x-1',main_roads:['High Street','Station Road'],length_km:5,retired});
     const centre=(name:string)=>({name,lat:52,lon:0,postcode:'AB1 2CD',passRate:50,tests:100});
-    const few=sitePages({centres:[centre('Upton'),centre('Barry')],legal:[],offers:[{centre:'Upton',key:'upton',routes:[route(false)]},{centre:'Barry',key:'barry',routes:[route(true)]}]});
+    const few=sitePages({centres:[centre('Upton'),centre('Barry'),centre('Lairg')],legal:[],shortTests:['Lairg'],offers:[{centre:'Upton',key:'upton',routes:[route(false)]},{centre:'Barry',key:'barry',routes:[route(true)]}]});
     expect([...few.keys()].filter(f=>f.includes('/'))).toEqual(['test-centres/upton.html']);
     expect(few.get('test-centres.html')).toContain('href="test/barry"');
+    expect(few.get('test-centres.html')).toContain('href="drive/lairg"');
+    expect([...few.values()].join('')).not.toContain('test/lairg');
     expect(few.get('sitemap.xml')).not.toContain('barry');
     expect(few.get('llms.txt')).not.toContain('Barry');
   });

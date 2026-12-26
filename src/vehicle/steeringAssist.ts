@@ -1,5 +1,5 @@
 import {headingDelta,type Pose,type Vec2} from '../contracts';
-import {steerLimit,type VehicleParams} from './kinematics';
+import {stepVehicle,steerLimit,type VehicleParams,type VehicleState} from './kinematics';
 
 /**
  * Optional steering assistance: pure-pursuit path following along a lane
@@ -20,6 +20,16 @@ const FINE_FROM=2.5;
  * mock test routes of many centres: tests/stress/assist.test.ts). */
 const PREDICT_SECONDS=.7,PREDICT_METRES=3,PREDICT_HEADING=2,PREDICT_WITHIN=.6;
 
+/** Up to where it waits, the car's way is taken as straight on from its last metres before; so far on past it; from so far off (metres). */
+const WAIT_ALONG=1.5,WAIT_ON=24,WAIT_FROM=20;
+/** Tried from this far before it, braking this gently to stand this far short of it (metres, m/s²). */
+const TRY_BEFORE=10,TRY_BRAKING=1.2,TRY_SHORT=.2;
+/** From there it is to keep this near its way (metres) over the next TRY_ON metres; tried for so long at most, in steps of so much (seconds). */
+const WIDE=.3,TURNS_ON=.3,TRY_ON=14,TRY_FOR=20,TRY_STEP=1/20;
+
+/** This near its end (metres), a path has been driven. */
+const AT_END=4;
+
 export class SteeringAssist{
   private lengths:number[]=[];
 
@@ -36,7 +46,10 @@ export class SteeringAssist{
    */
   setPath(path:Vec2[],from?:Pose):void{
     this.path=path;
+    this.wait=null;
     this.last=null;
+    this.since=0;
+    this.over=false;
     this.cutUntil=-Infinity;
     let s=0;
     this.lengths=path.map((p,i)=>{
@@ -46,7 +59,7 @@ export class SteeringAssist{
     if(from){
       // (A way planned from here begins here: out past the car parked in front, its beginning can be further off than a later lap.)
       const begins=this.nearest(from.position.x,from.position.z,-Infinity,20,0,from.heading);
-      this.last=(begins.d<8?begins:this.nearest(from.position.x,from.position.z,-Infinity,Infinity,1.5,from.heading)).at;
+      this.last=this.since=(begins.d<8?begins:this.nearest(from.position.x,from.position.z,-Infinity,Infinity,1.5,from.heading)).at;
     }
   }
 
@@ -58,9 +71,13 @@ export class SteeringAssist{
 
   /** Where the car was last found along the path (a route can pass the same road twice, once each way). */
   private last:number|null=null;
+  /** Where on the path the car was last put, or found by a search of all of it: from there it has come along the path. */
+  private since=0;
+  /** The path has been driven to its end. */
+  private over=false;
 
   /** The car has been put here (path metres): found from here on, not on an earlier part of the path that runs close by. */
-  placedAt(s:number):void{this.last=s}
+  placedAt(s:number):void{this.last=this.since=s;this.over=false}
 
   /**
    * Distance along the path of the point closest to (x, z): searched a little behind and ahead of where the car
@@ -72,9 +89,20 @@ export class SteeringAssist{
     const about=(ahead:number)=>this.last===null?null:this.nearest(x,z,this.last-15,this.last+ahead);
     let near=about(12);
     if(near&&near.d>2)near=about(40);
-    const found=near&&near.d<8?near:this.nearest(x,z,-Infinity,Infinity,1.5);
-    this.last=found.at;
-    return found.at;
+    if(near&&near.d<8)return this.last=near.at;
+    return this.last=this.since=this.nearest(x,z,-Infinity,Infinity,1.5).at;
+  }
+
+  /**
+   * Whether the path has been driven to its end. Once the car has come there along it, that stays so until it is given another:
+   * round a corner from there an earlier part of the path can be the nearest, and the car was steered for it, over the
+   * pavement and into a house. (Being beside the end alone does not count for good: a test can begin where it ends.)
+   */
+  ended(x:number,z:number):boolean{
+    if(this.over)return true;
+    if(this.length-this.progress(x,z)>=AT_END)return false;
+    this.over=this.since<this.length-AT_END;
+    return true;
   }
 
   /** Nearest point between `from` and `to` along the path; with `earliest`, the first part of the path that comes
@@ -242,8 +270,55 @@ export class SteeringAssist{
   /** The last steering asked for was full lock (the bend is tighter than the car can take at this speed). */
   private atLock=false;
 
+  /** Where the car is to stand and wait (path metres), and the way there carried straight on past it. */
+  private wait:{at:number;way:SteeringAssist|null}|null=null;
+  /**
+   * The car is to stop at `at` (path metres; null: nowhere) and wait there: up to there it is steered as if its way went straight on.
+   * Looking past it, it began its turn a metre before it stood, and waited turned towards the oncoming traffic.
+   */
+  waitsAt(at:number|null):void{
+    if(at===null||at<=0||at>=this.length){this.wait=null;return}
+    if(this.wait&&Math.abs(this.wait.at-at)<.01)return;
+    const to=this.pointAt(at),before=this.pointAt(Math.max(0,at-WAIT_ALONG)),l=Math.hypot(to.x-before.x,to.z-before.z)||1,dx=(to.x-before.x)/l,dz=(to.z-before.z)/l;
+    // (Straight on from there, or nearly: held or not, it is the same.)
+    if(Math.abs(this.turnBetween(at,at+TRY_ON))<TURNS_ON){this.wait={at,way:null};return}
+    const way=[...this.path.filter((_,i)=>this.lengths[i]!<at-.3),to];
+    for(let d=2;d<=WAIT_ON;d+=2)way.push({x:to.x+dx*d,z:to.z+dz*d});
+    // (Not where the turn begins right there and is too tight to begin straight: out of a side road to the left it swung a metre wide.
+    // Bristol Avonmouth 1, back into Merebank Road, on to a post.)
+    const held=new SteeringAssist(way,this.params,this.braking);
+    this.wait={at,way:this.turnsFrom(held,at)?held:null};
+  }
+  /** Whether the car, brought up to there held straight and set off again, keeps near its way: tried by driving it. (From where it is
+   * meant to stand alone, nearly all did: it comes to rest a hand's width off, and at full lock that is a metre further on.) */
+  private turnsFrom(held:SteeringAssist,at:number):boolean{
+    const way=new SteeringAssist(this.path,this.params,this.braking),from=Math.max(0,at-TRY_BEFORE),p=this.pointAt(from),q=this.pointAt(from+1);
+    let car:VehicleState={position:{x:p.x,y:0,z:p.z},heading:Math.atan2(q.x-p.x,-(q.z-p.z)),speed:BEND_SLOW,steerAngle:0},s=from,waits=true;
+    held.placedAt(from);
+    for(let t=0;t<TRY_FOR;t+=TRY_STEP){
+      if(waits){
+        const left=at-TRY_SHORT-s,most=Math.sqrt(2*TRY_BRAKING*Math.max(0,left));
+        if(left<.05||car.speed<.05&&left<.5){waits=false;way.placedAt(s);car={...car,speed:0,steerAngle:0};continue}
+        car=stepVehicle(car,{throttle:car.speed<most?.3:0,brake:car.speed>most?.35:0,steer:held.steer(car,car.speed)},this.params,TRY_STEP);
+        s=held.progress(car.position.x,car.position.z);
+      }else{
+        s=way.progress(car.position.x,car.position.z);
+        const on=way.pointAt(s);
+        if(s>at+TRY_ON)break;
+        if(Math.hypot(on.x-car.position.x,on.z-car.position.z)>WIDE)return false;
+        const most=Math.max(BEND_SLOW,Math.sqrt(BEND_LATERAL*BEND_SPAN/Math.max(.1,Math.abs(way.turnBetween(s,s+BEND_SPAN)))));
+        car=stepVehicle(car,{throttle:car.speed<most?.6:0,brake:car.speed>most+.3?.3:0,steer:way.steer(car,car.speed)},this.params,TRY_STEP);
+      }
+    }
+    return true;
+  }
+
   /** Normalised steering input (-1 left … +1 right) for the current pose and speed. */
   steer(pose:Pose&{steerAngle?:number},speed:number):number{
+    if(this.wait?.way&&speed>=0){
+      const at=this.progress(pose.position.x,pose.position.z);
+      if(at<this.wait.at&&at>this.wait.at-WAIT_FROM){this.wait.way.placedAt(at);const input=this.wait.way.steer(pose,speed);this.atLock=Math.abs(input)>.95;return input}
+    }
     // (The front wheels' angle now, radians + right, where the caller knows it: the predictive steering starts from it.)
     this.wheelAngle=pose.steerAngle??0;
     const input=this.steerInput(pose,speed);

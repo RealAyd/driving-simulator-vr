@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the trees on the corner hide Bicester Road to the right until there.)
   'bicester-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-246.7,-405.7)},when:{actor:'bicester-van',at:p(-215.2,-406)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'bicester-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(364.7,-197.2)},lights:'red',when:{actor:'bicester-pedestrian',at:p(396.3,-184.8)},frame:{yaw:0,pitch:52,shift:-6},
+  'bicester-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(371.6,-194.4)},lights:'red',when:{actor:'bicester-pedestrian',at:p(396.3,-184.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Bicester Road, the crossing ahead, at red.'}},
   // (At the line: the planting on the island hides the traffic coming round from Gatehouse Road until there.)
   'haydon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(669.6,-91.7)},when:{actor:'haydon-car',at:p(670.4,-71.1)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -280,7 +280,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and Bicester Road past it.
       quiet:[{x:395,z:-183,radius:18},{x:368,z:-194,radius:18},{x:420,z:-175,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(364.7,-197.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
+        approach:{pause:{kind:'moving',at:p(371.6,-194.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(388.3,-187.5)},lights:'red',when:{actor:'bicester-pedestrian',at:p(396.3,-184.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(388.3,-187.5)},lights:'red',when:{actor:'bicester-pedestrian',at:p(393.8,-176.8)},frame:{yaw:0,pitch:30},

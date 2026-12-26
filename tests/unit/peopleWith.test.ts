@@ -115,6 +115,32 @@ it('somebody of the same name in the next place has their own thing, and what no
   one('same','pram',1);expect(things.drawn().map(d=>d.thing)).toEqual(['pram']);
   one('same','dog',2);expect(things.drawn().map(d=>d.thing)).toEqual(['dog']);
   for(let i=0;i<40;i++)one(`many-${i}`,THINGS[i%4]!,3+i);
-  const kept=scene.meshes.length;for(let i=0;i<40;i++)one(`more-${i}`,THINGS[i%4]!,50+i);
-  expect(scene.meshes.length).toBeLessThanOrEqual(kept+6);
+  const kept=scene.meshes.length,bones=scene.skeletons.length;for(let i=0;i<40;i++)one(`more-${i}`,THINGS[i%4]!,50+i);
+  expect(scene.meshes.length).toBeLessThanOrEqual(kept+6);expect(scene.skeletons.length).toBeLessThanOrEqual(bones+3);
+});
+
+it('a dog is still drawn after the last one like it was let go',()=>{
+  const {at,things}=people;
+  // (More with a cane than what is kept for: every dog so far is let go.)
+  const one=(id:string,thing:Thing,t:number)=>at([{id,height:1.74,pose:poseWith(who(thing,id),t),with:thing,priority:true}],t);
+  for(let i=0;i<20;i++)one(`cane-${i}`,'cane',200+i);
+  for(let i=0;i<9;i++){one(`next-${i}`,'dog',300+i);const {mesh}=things.of(`next-${i}`)!.gear.dog!;expect(mesh.getTotalIndices(),`next-${i}`).toBeGreaterThan(1500);expect(mesh.getTotalVertices()).toBeGreaterThan(1000)}
+});
+
+it('somebody who comes back beside somebody new keeps their own thing (the drawing stopped for good: kettering-1, 26 December 2026)',()=>{
+  const {things,at}=people,f=(id:string,t:number)=>({id,height:1.74,pose:poseWith(who('pram',id),t),with:'pram' as const,priority:true});
+  things.forget();
+  for(let i=0;i<14;i++)at([f(`seen-${i}`,600+i)],600+i);
+  const theirs=things.of('seen-13')!.gear;
+  // Fourteen things are kept and nobody has one now. The first of the two takes up their own again, and the other needs a new one.
+  at([],620);at([f('seen-13',621),f('new',621)],621);
+  expect(things.of('seen-13')!.gear).toBe(theirs);expect(things.of('new')).toBeTruthy();
+  expect(things.drawn()).toHaveLength(2);
+});
+
+it('has everybody\'s bones on the graphics card from the start, and keeps nothing of the last place',()=>{
+  const {scene,things,at}=people;things.forget();
+  const count=()=>[scene.textures.length,scene.skeletons.length,scene.meshes.length].join(),first=count();
+  for(const [i,id] of ['p','q','r','s','t'].entries())at([{id,height:1.74,pose:poseWith(who('pram',id),500+i),with:'pram',priority:true}],500+i);
+  things.forget();expect(count()).toBe(first);expect(things.drawn()).toEqual([]);
 });

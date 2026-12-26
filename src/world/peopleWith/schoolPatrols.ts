@@ -6,6 +6,7 @@ import {appearance} from '../crowd';
 import type {StaticObstacles} from '../obstacles';
 import type {Figure} from '../peopleMesh';
 import {pointAtAlong,roadHalfWidth,sampleRoad} from '../roadGeometry';
+import {schoolFrontages} from '../junctionControls';
 import {Patrol} from './patrol';
 import {SchoolCrossing,patrolPlaces,type Coming} from './schoolCrossing';
 
@@ -20,6 +21,17 @@ interface Around{
 
 /** A patrol is at least this far from any roadworks (metres). */
 const WORKS=45;
+
+/** Whether a drive has them: a free drive by day. (A scenario set's own scenario is called a free drive too: never there.) */
+export const hasPatrols=(drive:{freeDrive:boolean;set:boolean;day:boolean})=>drive.freeDrive&&!drive.set&&drive.day;
+
+/** Longest the loading screen waits for them (ms): on a slow line they come a little later. */
+const WAIT=4000;
+/** Where there is a school, has what the lollipop people are drawn with fetched. */
+export async function patrolsReady(scene:Scene,place:Location):Promise<void>{
+  if(!schoolFrontages(place).length)return;
+  await Promise.race([Patrol.ready(scene),new Promise(done=>setTimeout(done,WAIT))]);
+}
 
 /** The lollipop people of a place, for one free drive: what the app draws, moves, and has traffic wait for. Null where no school has one. */
 export function schoolPatrols(scene:Scene,place:Location,see:Around){

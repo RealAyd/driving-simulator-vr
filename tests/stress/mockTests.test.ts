@@ -2,6 +2,7 @@ import {it} from 'vitest';
 import {writeFileSync,appendFileSync,existsSync,readFileSync} from 'node:fs';
 import {freeDriveCentres,openFreeDrive} from '../unit/freeDrivePlace';
 import {driveMock} from './mockDrive';
+import {centreMap} from '../../src/generator/centreMaps';
 
 /**
  * A mock test at every centre, driven whole by a careful learner (mockDrive.ts). Writes what happened, a line of JSON a test:
@@ -16,7 +17,7 @@ it.skipIf(!env.MOCK)('mock tests, whole',async()=>{
   for(const [i,c] of centres.entries()){
     const seeds=(env.SEEDS??String(1+i*of%6)).split(',').map(Number).filter(s=>!had.has(`${c}|${s}`));
     if(!seeds.length)continue;
-    const fd=await openFreeDrive(c);
+    const fd=await openFreeDrive(c,centreMap(c));
     for(const seed of seeds){
       const from=Date.now();let r:object;
       try{r=driveMock(fd,seed)}catch(e){r={centre:c,seed,outcome:`crashed: ${String((e as Error).stack).slice(0,400)}`}}

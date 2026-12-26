@@ -61,7 +61,7 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // the sharp left where the line turned before the tip of the pavement between the two roads.
   shifts:[{from:p(498.7,-710.6),to:p(482.8,-747.3),left:0.58},{from:p(-167.86,-821.86),to:p(-163.75,-813.7),left:-2.2}],
   actors:[
-    {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEAVE_CAR)},
+    {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEAVE_CAR),signals:[{from:p(-443.1,735.8),to:p(-404.2,769.8),side:'off'}]},
     {id:'lane-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(LANE_CAR)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(MINI_CAR)},
     // Behind the car up Windmill Avenue, past it at the kerb, and on towards Piper's Hill Road.

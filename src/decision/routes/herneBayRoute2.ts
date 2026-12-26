@@ -323,7 +323,7 @@ export const HERNE_BAY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'kea-meeting',
       turn:'right',
       title:'Meeting traffic',
-      where:'King Edward Avenue, cars parked on your side',
+      where:'King Edward Avenue, a car parked on your side',
       instruction:'Follow the road ahead, please.',
       instructAt:p(-38.8,-302.5),
       // (Set going as the car comes along King Edward Avenue, 80 m before the parked cars.)
@@ -335,10 +335,10 @@ export const HERNE_BAY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:20,z:-298,radius:40},{x:-20,z:-301,radius:30},
         {x:83,z:-292,radius:40},{x:135,z:-298,radius:40},{x:190,z:-314,radius:40},{x:242,z:-325,radius:40},{x:294,z:-313,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-18,-300.7)},when:{actor:'meet-car',at:p(41.5,-294.5)},frame:{yaw:0,pitch:30},
-          state:'On King Edward Avenue, cars parked on your side ahead.'},
+        approach:{pause:{kind:'moving',at:p(-17.9,-302.4)},when:{actor:'meet-car',at:p(41.5,-294.5)},frame:{yaw:0,pitch:30},
+          state:'On King Edward Avenue, a car parked on your side ahead.'},
         held:{pause:{kind:'stop',at:p(0,-300.1)},when:{actor:'meet-car',at:p(-8.3,-298.8)},frame:{yaw:0,pitch:26},
-          state:'Waiting short of the parked cars.'}
+          state:'Waiting short of the parked car.'}
       },
       stages:[
         {
@@ -348,16 +348,16 @@ export const HERNE_BAY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
               message:'Check the interior mirror before you slow down to wait.'}},
-            {kind:'unsafe',id:'squeezed-past',action:'go',fault:{level:'dangerous',heading:'Judgement - meeting',title:'Tried to pass the parked cars into the white car',
-              message:'The parked cars are on your side, so the white car coming towards you has priority. There was not room for both of you. The examiner had to stop the car.'}},
+            {kind:'unsafe',id:'squeezed-past',action:'go',fault:{level:'dangerous',heading:'Judgement - meeting',title:'Tried to pass the parked car into the white car',
+              message:'The parked car is on your side, so the white car coming towards you has priority. There was not room for both of you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'minor',heading:'Signals - correctly',title:'Signal not needed',
-              message:'A right signal behind parked cars can look like you are turning right. It is not needed to wait or to pass.'}},
+              message:'A right signal behind a parked car can look like you are turning right. It is not needed to wait or to pass.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the oncoming car',
-              message:'Flashing your headlights means only "I am here". The white car\'s driver could take it as an invitation and come on while you pull out round the parked cars.'}}
+              message:'Flashing your headlights means only "I am here". The white car\'s driver could take it as an invitation and come on while you pull out round the parked car.'}}
           ],
           accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-right','give-way']],
           next:{wait:'held',go:'held'},
-          explain:'Interior mirror, then hold back short of the parked cars: they are on your side, so the white car coming towards you goes first.'
+          explain:'Interior mirror, then hold back short of the parked car: it is on your side, so the white car coming towards you goes first.'
         },
         {
           id:'held',safe:'go',go:'go',wait:'give-way',
@@ -365,13 +365,13 @@ export const HERNE_BAY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior','signal-right'],
           rules:[
             {kind:'required',id:'mirror-before-passing',anyOf:['mirror-right'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No right mirror before pulling out',
-              message:'Check the right mirror before you move out round the parked cars: a cyclist or motorcyclist may be coming past.'}},
+              message:'Check the right mirror before you move out round the parked car: a cyclist or motorcyclist may be coming past.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to pass',
-              message:'The white car had gone by and the road ahead was clear: this was the time to pass the parked cars.'}}
+              message:'The white car had gone by and the road ahead was clear: this was the time to pass the parked car.'}}
           ],
           accepted:[['mirror-right','go'],['mirror-interior','mirror-right','go']],
           next:{go:'done'},
-          explain:'Right mirror, then pass the parked cars, giving them plenty of room: the white car had gone by.'
+          explain:'Right mirror, then pass the parked car, giving it plenty of room: the white car had gone by.'
         }
       ]
     },

@@ -3126,7 +3126,7 @@
       "stats": {
         "triangles": 7183,
         "materials": 3,
-        "bytes": 237512
+        "bytes": 237516
       },
       "build": "node tools/assets/patrol.mjs ."
     }

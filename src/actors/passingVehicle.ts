@@ -32,6 +32,8 @@ const AT_KERB=.3,TO_KERB=.7;
 /** Turning to face the road (radians a second). */
 const TURNS=3;
 
+/** From the middle of a vehicle to each of its axles (metres). */
+const AXLE={car:1.3,cyclist:.5};
 /**
  * Drives a fixed lane path (an overtaking car, a cyclist). If it yields to the
  * learner, it brakes when the learner's car is in its path ahead and follows
@@ -94,7 +96,7 @@ export class PassingVehicle implements SimModule{
    * the scenario says (round a roundabout), as it says.
    */
   private planSignals():Array<'left'|'right'|'off'>{
-    const n=Math.floor(this.length)+1,heading=(s:number)=>this.sample(Math.max(0,Math.min(this.length,s))).heading;
+    const n=Math.floor(this.length)+1,heading=(s:number)=>this.onPath(Math.max(0,Math.min(this.length,s))).heading;
     const wrap=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a));
     // Turning this way now: its heading 3 m on against 3 m back.
     const rate=Array.from({length:n},(_,s)=>{const r=wrap(heading(s+3)-heading(s-3));return Math.abs(r)<TURNING?0:Math.sign(r)});
@@ -209,13 +211,22 @@ export class PassingVehicle implements SimModule{
     this.cruise=speed??this.def.speed;
   }
 
-  private sample(s:number):Pose{
+  private onPath(s:number):Pose{
     let i=0;
     while(i<this.def.path.length-2&&this.lengths[i+1]!<s)i++;
     const a=this.def.path[i]!,b=this.def.path[i+1]!;
     const seg=this.lengths[i+1]!-this.lengths[i]!||1;
     const k=Math.max(0,Math.min(1,(s-this.lengths[i]!)/seg));
     return {position:{x:a.x+(b.x-a.x)*k,y:0,z:a.z+(b.z-a.z)*k},heading:headingFromDirection({x:b.x-a.x,z:b.z-a.z})};
+  }
+
+  /** Where it is, `s` along its path, facing as it goes: a vehicle by its two axles, each on the path. By the piece of path its middle was
+   * on it snapped round at a corner, 46 degrees in a step, its tail into whoever waited there: Brentwood 2, Jasons Close. */
+  private sample(s:number):Pose{
+    const at=this.onPath(s),reach=AXLE[this.def.body as keyof typeof AXLE]??0;
+    if(!reach)return at;
+    const a=this.onPath(Math.max(0,s-reach)).position,b=this.onPath(Math.min(this.length,s+reach)).position,x=b.x-a.x,z=b.z-a.z;
+    return Math.hypot(x,z)<.2?at:{...at,heading:headingFromDirection({x,z})};
   }
 
   /** Where it will be along its path ahead, every `step` m up to `reach` m on: background traffic keeps out of it. */

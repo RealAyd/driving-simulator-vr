@@ -1,11 +1,12 @@
 import {degToRad,type Location,type Pose} from '../../src/contracts';
 import type {TownLayout} from '../../src/world/townscape';
 import type {Block} from '../../src/contracts';
+import type {CentreMap} from '../../src/generator/centreMaps';
 
 /**
  * A test centre's free drive, opened as the app opens it (main.ts openArea, dressStages and start), without drawing:
  * the app's own buildArea reading the files from disk, then its preparation in the same order, its parked cars, signs and
- * fixed things, and its traffic lights with their poles.
+ * fixed things, and its traffic lights with their poles. `map`: on its bigger map, as a mock test there is.
  */
 const node=(m:string)=>import(/* @vite-ignore */ m);
 const root=async()=>(await node('node:process')).cwd() as string;
@@ -26,7 +27,7 @@ export async function freeDriveCentres():Promise<string[]>{
   return (JSON.parse(readFileSync(`${await root()}/public/centres/index.json`,'utf8')) as {centres:string[]}).centres;
 }
 
-export async function openFreeDrive(centre:string){
+export async function openFreeDrive(centre:string,map?:CentreMap){
   await filesKnown();
   const {readFileSync,existsSync}=await node('node:fs'),base=`${await root()}/public/`;
   const [{buildArea},{finishPlace},{layoutClearOfSea,seaColliders},{clearStart},
@@ -39,8 +40,8 @@ export async function openFreeDrive(centre:string){
     const file=base+String(url).split('?')[0]!;
     return existsSync(file)?new Response(new Uint8Array(readFileSync(file))):new Response(null,{status:404});
   }) as unknown as typeof fetch;
-  const {location:place,sea}=await buildArea({label:centre,lat:0,lon:0,testCentre:true,centre},()=>{},fetcher);
-  finishPlace(place,{sea});
+  const {location:place,sea,onMap}=await buildArea({label:centre,lat:0,lon:0,testCentre:true,centre,...(map?{map}:{})},()=>{},fetcher);
+  finishPlace(place,{sea,passing:onMap});
   const mapped={...place.spawn,position:{...place.spawn.position}};
   clearStart(place);
   const layout=layoutStreetscape(place)??layoutTownscape(place);
