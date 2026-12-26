@@ -25,7 +25,9 @@ export function wrong(d){
   for(const o of d.redAt)add(second(o),'the car',spot(o),'through a red light');
   for(const o of d.fixedHits)add(second(o),'the car',spot(o),`hits ${o.split(' at ')[0]}`);
   if(d.traffic){
-    for(const m of d.metWho)add(second(m),m.replace(/ at -?[\d.]+ s .*/,'').replace(/ \(.*?\)+(?= and )/,''),spot(m),`everyday traffic touches (${d.met} steps in all)`);
+    // (The same two in touch step after step: once.)
+    const two=m=>m.replace(/ at -?[\d.]+ s .*/,'').replace(/ heading .*?(?= and )/,''),met=new Set();
+    for(const m of d.metWho)if(!met.has(two(m))&&met.add(two(m)))add(second(m),two(m),spot(m),`everyday traffic touches (${d.met} steps in all)`);
     if(d.closestTraffic!==null&&d.closestTraffic<=.25)add(second(d.closestTrafficWho),d.closestTrafficWho.split(' at ')[0],spot(d.closestTrafficWho),`everyday traffic ${d.closestTraffic} m from the car`);
     if(d.stand>=LONGEST)add(second(d.standAt),'the car',spot(d.standAt),`stands ${d.stand} s: ${d.standAt.split(') ').slice(1).join(') ')}`);
   }

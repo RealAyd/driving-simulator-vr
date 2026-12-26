@@ -14,7 +14,7 @@ export const KINDS={
 export const vitest=file=>`npx vitest run tests/${file}.test.ts --testTimeout=7200000`;
 export const FREE='npx vitest run --config vitest.stress.config.ts tests/stress/freeDriveAll.test.ts';
 /** The line really driven first, then what is measured on it. What is parked is worked out anew: an empty --kept folder. */
-export const line=(ids,k)=>`DRIVEN=${ids} OUT=$TMP/line${k} ${vitest('unit/drivenLine')} > $TMP/line${k}.log 2>&1; `+
+export const line=(ids,k)=>`DRIVEN=${ids} OUT=$TMP/line${k} ${vitest('unit/drivenLine')} > $TMP/line${k}.log 2>&1 || echo "the line was not driven: $(grep -m1 Error $TMP/line${k}.log)"; `+
   `echo "# planned"; node tools/centres/car_line.mjs ${ids} --kept $TMP/kept${k}; echo "# driven"; node tools/centres/car_line.mjs ${ids} --kept $TMP/kept${k} --driven $TMP/line${k}; `+
   `echo "# straight"; node tools/centres/stands_straight.mjs ${ids} --driven $TMP/line${k}`;
 /** `n` parts of three commands: share 1 to 3 n of each. */

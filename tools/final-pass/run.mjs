@@ -18,6 +18,8 @@ if(process.env.QUICKER){
   const file='src/vehicle/steeringAssist.ts',was=readFileSync(file,'utf8'),slow='    let i=0;\n    while(i<this.path.length-2&&this.lengths[i+1]!<Math.min(target,total))i++;\n';
   if(was.includes(slow))writeFileSync(file,was.replace(slow,'    const to=Math.min(target,total);let i=0,hi=this.path.length-2;\n    while(i<hi){const mid=(i+hi)>>1;if(this.lengths[mid+1]!<to)i=mid+1;else hi=mid}\n'));
 }
+// (The workflow's own names, PART above all: several checks read that as the share of the routes they are to look at.)
+for(const k of ['PART','NAME','AT','SOME','WHOLE'])delete process.env[k];
 const TMP=mkdtempSync(join(tmpdir(),'final-')),plain=s=>s.replace(/\u001b\[[0-9;]*m/g,''),lines=[];
 
 let ids=null;
