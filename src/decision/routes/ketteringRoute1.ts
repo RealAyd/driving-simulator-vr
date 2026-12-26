@@ -60,7 +60,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Pytchley Road (no cars parked along it: room for the cyclist to pass).
   shifts:[{from:p(433.9,-223.7),to:p(429.9,-197),left:0.58}],
   actors:[
-    {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
+    {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR),signals:[{from:p(79.1,-9.4),to:p(28.8,12),side:'off'}]},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // On the crossing on Pytchley Road, from the far (east) kerb across the car's lane, on the red.
     {id:'pytchley-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[414.9,-89.8],[405.1,-89.4],[405,-92.6]])},
@@ -413,6 +413,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'emerge-car',at:p(528.1,-430.7),delay:0}],
       endAt:p(468.1,-415.6),
       // The junction, Pytchley Road to the right, where the blue car comes from, and to the left, where it goes.
+      laneClear:true,
       quiet:[{x:476,z:-450,radius:20},{x:484,z:-480,radius:26},{x:466,z:-415,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(505.4,-440.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Patrick Road.'},

@@ -49,7 +49,7 @@ export const FOLKESTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Folkestone, Castle Hill Avenue, Cheriton Road and Shorncliffe Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-52.3,z:8,headingDeg:173},
   through:pts([[-45.1,69.3],[36.2,126.1],[182,116.6],[245.3,19.6],[190.8,-141.6],[273.3,-238.3],[319.2,-297.7],[225.6,-427.2],[198.5,-466.1],[111.5,-481.5],[-36.1,-496.6],[-177.8,-527.5],[-314.2,-575.1],[-444.9,-638.1],[-594.7,-690.6],[-759.9,-739.3],[-839.5,-686],[-834.3,-560.4],[-805.8,-493.7],[-709.3,-384.7],[-538.3,-253.4],[-361,-230.8],[-249.3,-224.1],[-206.4,-223],[-174.2,-124.9],[-112.3,-34.1],[-75,-49],[-58,-15],[-5,21],[40,12]]),
-  shifts:[{from:p(250.1,112.2),to:p(265.4,107.8),left:-0.6},{from:p(-675.0,-347.8),to:p(-658.2,-329.2),left:0.5}],
+  shifts:[{from:p(-206,-224.4),to:p(-191,-223.6),left:-1.1,ease:8},{from:p(250.1,112.2),to:p(265.4,107.8),left:-0.6},{from:p(-675.0,-347.8),to:p(-658.2,-329.2),left:0.5}],
   actors:[
     {id:'bouverie-left-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(BOUVERIE_LEFT_CAR)},
     {id:'castle-hill-south-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(CASTLE_HILL_SOUTH_ROUNDABOUT_CAR)},

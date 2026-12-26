@@ -32,7 +32,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   'holywell-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(486.8,368.2)},when:{actor:'newbold-car',at:p(467.4,379.2)},frame:{yaw:-30,pitch:44,shift:-4},
     state:'At the give way line of the Holywell Cross mini-roundabout.'}},
-  'saltergate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(474.6,570.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(432.7,567.2)},frame:{yaw:0,pitch:52,shift:-6},
+  'saltergate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(482.2,571)},lights:'red',when:{actor:'crossing-pedestrian',at:p(432.7,567.2)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Saltergate. The lights are red.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
   'st-margarets-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-38.7,490.7)},when:{actor:'saltergate-car',at:p(-74.5,477.1)},frame:{yaw:0,pitch:40,shift:-4},
@@ -209,7 +209,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The crossing, and the approach to it.
       quiet:[{x:435,z:568,radius:22},{x:460,z:569,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(474.6,570.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Saltergate.'},
+        approach:{pause:{kind:'moving',at:p(482.2,571)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Saltergate.'},
         line:{pause:{kind:'stop',at:p(442.4,569.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(432.7,566.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(442.4,569.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(432.7,571.6)},frame:{yaw:0,pitch:30},
@@ -508,6 +508,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       starts:[{actor:'approach-pedestrian',at:p(517.8,-138),delay:0}],
       endAt:p(531,-222.7),
       // The mouth of Approach Road, and Sheffield Road at it.
+      laneClear:true,
       quiet:[{x:543,z:-218,radius:18},{x:550,z:-240,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(531.4,-175.6)},frame:{yaw:0,pitch:22},state:'On Sheffield Road.'},

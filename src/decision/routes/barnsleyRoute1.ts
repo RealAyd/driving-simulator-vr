@@ -351,6 +351,7 @@ export const BARNSLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-242.0,-670.1),
       starts:[{actor:'mouth-pedestrian',at:p(-242.0,-670.1),delay:0}],
       endAt:p(-355.6,-669.9),
+      laneClear:true,
       quiet:[{x:-326,z:-693,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-272.5,-674.7)},frame:{yaw:0,pitch:22},state:'On Redbrook Road, Intake Lane ahead on the left.'},

@@ -57,6 +57,8 @@ export class SeatedXr{
     await base.enterXRAsync('immersive-vr','local');
     base.camera.parent=this.seatNode;
     base.camera.position.set(0,0,0);
+    // (It takes the turn of the screen's camera in the world, which has the car's heading in it: with the car's own, twice over.)
+    base.camera.rotationQuaternion.set(0,0,0,1);
     base.sessionManager.onXRSessionEnded.addOnce(()=>{this.wanted=false;this.onAway(false);this.onExit()});
     const session=base.sessionManager.session;
     session.addEventListener('visibilitychange',()=>this.onAway(session.visibilityState!=='visible'));

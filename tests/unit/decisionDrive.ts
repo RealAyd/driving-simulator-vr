@@ -83,6 +83,9 @@ export async function asDriven(route:DecisionRoute):Promise<DecisionRoute>{
  * answers given; with the scene's parked cars, its traffic lights and background traffic (`traffic` road users, two
  * of them buses and two cyclists, as the app has, kept off the junctions in hand).
  */
+/** From a car's middle to its front (metres). */
+const CAR_FRONT=2.2;
+
 /** `skip`: Skip ahead pressed whenever it is offered (as the app does it: the car put there at a standstill, traffic brought in again). */
 export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false){
   const {place,kerb,keepClear,obstacles,works}=await loadScene(written);
@@ -119,7 +122,13 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     if(!w||!x)return null;
     const s=(runner as unknown as {carS():number}).carS(),far=(q:{x:number;z:number})=>Math.hypot(q.x-w.at.x,q.z-w.at.z);
     const at=samples(x.path,0,Infinity).reduce((best,q,i)=>{const d=far(q);return d<best.d?{d,i}:best},{d:Infinity,i:0}).i;
-    return {off:Math.min(far(x.pose.position),Math.abs(at-x.travelled)),left:at-x.travelled,meets:metresToMeet(samples(path,s,s+20),x.path,x.travelled),speed:x.def.speed};
+    // One from the left that the question says is already on the mini-roundabout: how far its front is from the edge (metres; on it: under 0),
+    // and how far the car is from its line.
+    const o=x.pose.position,rx=o.x-car.position.x,rz=o.z-car.position.z,fromLeft=rx*Math.cos(car.heading)+rz*Math.sin(car.heading)<0;
+    const nose=samples(x.path,x.travelled+CAR_FRONT,x.travelled+CAR_FRONT+1)[0]??o,minis=junctions.filter(j=>!j.ring&&Math.hypot(j.x-car.position.x,j.z-car.position.z)<30);
+    const onMini=fromLeft&&minis.length&&/already on the mini-roundabout/.test(p.stage.explain)?Math.min(...minis.map(j=>Math.hypot(j.x-nose.x,j.z-nose.z)-j.radius)):null;
+    return {off:Math.min(far(x.pose.position),Math.abs(at-x.travelled)),left:at-x.travelled,meets:metresToMeet(samples(path,s,s+20),x.path,x.travelled),speed:x.def.speed,onMini,
+      atLine:car.speed<.05&&Math.hypot(p.place.pause.at.x-car.position.x,p.place.pause.at.z-car.position.z)<1.3};
   };
   /** For a question on the move (but one to pull up): the everyday traffic on the car's way between it and what the question is about (its lights, the line the
    * car stops at next, whoever it names), how far on (metres); and one off that way that hides whoever it names (`on` null). */
@@ -135,7 +144,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       return on>=0||hides?[{id:c.id,kind:c.kind,on:on<0?null:on,speed:c.speed,why:background!.reasons().find(x=>x.id===c.id)?.why??''}]:[];
     });
   };
-  const pauses:Array<{front:ReturnType<typeof inFront>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
+  /** `signal`: the learner's, as the question comes. */
+  const pauses:Array<{signal:string;front:ReturnType<typeof inFront>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
     /** Everyone on the move or about then: the route's own that have set off, and the traffic within 130 m. */
     own:Array<{id:string;x:number;z:number;speed:number;travelled:number}>;traffic:Array<{id:string;kind:string;colour:string;x:number;z:number;heading:number;speed:number}>}>=[];
   let driven=0;
@@ -174,7 +184,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         // (Within 45 m: what is in the picture; one far up the road is not.)
         return dx*fx+dz*fz>-3&&Math.hypot(dx,dz)<45&&towards&&p.challenge.quiet.some(q=>Math.hypot(c.pose.position.x-q.x,c.pose.position.z-q.z)<q.radius);
       });
-      pauses.push({own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
+      pauses.push({signal:signals.at(-1)??'off',own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
         traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
         user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started,present:a.present,heading:a.pose.heading,speed:a.started?a.speed:0}])),
         lights:lights.stops.filter(q=>Math.hypot(q.lane.x-car.position.x,q.lane.z-car.position.z)<90).map(q=>({x:q.lane.x,z:q.lane.z,heading:q.heading,state:q.state})),
@@ -284,15 +294,31 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
 /**
  * What is wrong with where a pause's road user is, if anything. It is at its point; or, the car standing at a line, one
  * that had to be waited for is out of the car's way already (it is asked about as soon as it has gone by, not once it is far
- * off), and one to wait for is still coming, with a second at least to judge it.
+ * off), and one to wait for is still coming, with a second at least to judge it. But one from the left at a mini-roundabout goes first only
+ * for being on it already, and it is less than a second across: that one has its front on it, is not yet in the car's way, and the car
+ * stands at its line (the scene stands still while it is judged).
  */
 export function misplaced(p:Awaited<ReturnType<typeof drive>>['pauses'][number]):string|null{
   const w=p.at.place.when,u=p.user;
+  if(w&&u&&u.onMini!==null&&p.at.stage.safe==='wait'&&p.at.place.pause.kind==='stop')return u.onMini<=0&&u.meets!==null&&u.meets>=.5&&u.atLine?null
+    :`${p.at.challenge.id}/${p.at.stage.id}: ${w.actor} from the left, its front ${u.onMini.toFixed(1)} m from the mini-roundabout, ${u.meets?.toFixed(1)??'never'} m short of the car's way, the car ${u.atLine?'':'not '}at its line`;
   if(!w||!u||u.off<2)return null;
   const who=`${p.at.challenge.id}/${p.at.stage.id}: ${w.actor} ${u.off.toFixed(0)} m from its point`;
   if(p.at.place.pause.kind!=='stop'||u.left<0)return who;
   if(p.at.stage.safe==='go')return u.meets===null?null:`${who}, not yet out of the car's way`;
   return u.meets!==null&&u.meets>=u.speed?null:`${who}, already in the car's way or not coming`;
+}
+
+/** What a question's words say its lights show: of the lights, not of a car or a road's name ("on Green Lane"). */
+const COLOUR_SAID=/\b(?:are|is|at|on|to|turned|gone|stay) (red|green|amber)\b(?! [A-Z])/;
+/** What is wrong with the learner's own lights at a pause, if anything: another colour than the question's words say, or, where they name
+ * none, than it is set to be asked at. (Red and amber is neither.) */
+export function miscoloured(p:Awaited<ReturnType<typeof drive>>['pauses'][number]):string|null{
+  const l=p.at.challenge.lights,set=p.at.place.lights,moving=p.at.place.pause.kind==='moving';
+  const said=COLOUR_SAID.exec(p.at.place.state)?.[1]??(set==='late-amber'?'amber':set==='red'&&!moving?undefined:set);
+  if(!l||!said)return null;
+  const own=p.lights.map(q=>({...q,off:Math.hypot(q.x-l.x,q.z-l.z)})).sort((a,b)=>a.off-b.off)[0],shows=own&&own.off<15?own.state:'nothing';
+  return shows===said?null:`${p.at.challenge.id}/${p.at.stage.id}: said to be ${said}, the lights show ${shows}`;
 }
 
 export const segDistance=(a:{x:number;z:number},b:{x:number;z:number},p:{x:number;z:number})=>{

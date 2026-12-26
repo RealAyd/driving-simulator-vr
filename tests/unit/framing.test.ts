@@ -170,11 +170,11 @@ describe('what can stand before a road user',()=>{
     expect(b!.from).toBeGreaterThan(3);
   });
   it('the pitched roof of a building in the town, over its walls; a flat one its outline at the top of them',()=>{
-    const ring=[{x:0,z:0},{x:12,z:0},{x:12,z:8},{x:0,z:8}],of=(roof:string)=>tallThings({blocks:[]} as unknown as Location,{trees:[],town:{buildings:[{ring,roof,height:6,y:0}]}} as unknown as StreetLayout);
+    const ring=[{x:0,z:0},{x:12,z:0},{x:12,z:8},{x:0,z:8}],of=(roof:string)=>tallThings({blocks:[]} as unknown as Location,{trees:[],town:{buildings:[{walls:[],ring,roof,height:6,y:0}]}} as unknown as StreetLayout);
     const [lid]=of('flat');expect(of('flat')).toHaveLength(1);
     // (Seen down on from above it, and through the open side of an L, but not from the pavement.)
     expect(standsBetween({x:6,y:12,z:14},{x:6,y:0,z:-2},[lid!])).toBe(true);expect(standsBetween({x:6,y:1.6,z:14},{x:6,y:1,z:-14},[lid!])).toBe(false);expect(standsBetween({x:6,y:9,z:12},{x:6,y:7,z:-4},[lid!])).toBe(false);
-    const L=[{x:0,z:0},{x:12,z:0},{x:12,z:4},{x:4,z:4},{x:4,z:8},{x:0,z:8}],[bent]=tallThings({blocks:[]} as unknown as Location,{trees:[],town:{buildings:[{ring:L,roof:'flat',height:6,y:0}]}} as unknown as StreetLayout);
+    const L=[{x:0,z:0},{x:12,z:0},{x:12,z:4},{x:4,z:4},{x:4,z:8},{x:0,z:8}],[bent]=tallThings({blocks:[]} as unknown as Location,{trees:[],town:{buildings:[{walls:[],ring:L,roof:'flat',height:6,y:0}]}} as unknown as StreetLayout);
     expect(standsBetween({x:10,y:12,z:7},{x:10,y:0,z:7.1},[bent!])).toBe(false);expect(standsBetween({x:2,y:12,z:7},{x:2,y:0,z:7.1},[bent!])).toBe(true);
     const [r]=of('pitched');
     expect(r).toMatchObject({x:6,z:4,halfWidth:6,halfDepth:4});expect(r!.from).toBeLessThan(6);
@@ -204,5 +204,48 @@ describe('what can stand before a road user',()=>{
     const free:Free={left:2*381/844-1,right:1,bottom:-1,top:1-120/390},sign:Tall={x:-2.6,z:-1,halfWidth:.4,halfDepth:.08,heading:0,height:2.6,from:1.8,small:true,says:{x:0,z:1}},back:Tall={x:-2.6,z:1.5,halfWidth:.4,halfDepth:.08,heading:0,height:3,from:2,small:true};
     const subject={at:{x:20,z:-8},meets:{x:0,z:-6}},of=(t:Tall[])=>shotEye(frameQuestion({yaw:-15,pitch:22},subject,free,lens(844,390),t)!);
     expect(standsBetween(of([sign,back]),{x:-2.6,y:2.2,z:-1},[back])).toBe(false);
+  });
+});
+
+describe('someone on foot, far up the road',()=>{
+  const frame:Frame={yaw:0,pitch:28},pixels=(shot:Shot,at:{x:number;z:number},l:Lens,h:number)=>{const [a,b]=[.1,1.6].map(y=>onScreen(shotEye(shot),shot.look,{...at,y},lensOf(shot,l))!.y);return (b!-a!)*h/2};
+  const ahead={x:-3,z:-45},about=(at:{x:number;z:number},foot:boolean)=>({at,meets:{x:0,z:at.z},way:[{x:0,z:-4},{x:0,z:-8}],...(foot?{foot:true as const}:{})});
+  it.each([[0,390],[2,720]])('is drawn a quarter larger at least, the learner\'s whole car still clear of the panel (screen %i)',(k,h)=>{
+    const [,free,l]=SCREENS[k]!;
+    for(const at of [ahead,{x:4,z:-38},{x:-5,z:-55}]){
+      const usual=frameQuestion(frame,about(at,false),free,l)!,shot=frameQuestion(frame,about(at,true),free,l)!,eye=shotEye(shot);
+      expect(pixels(shot,at,l,h)).toBeGreaterThan(pixels(usual,at,l,h)*1.25);
+      for(const p of [...CAR,{...at,y:.1},{...at,y:1.6}]){
+        const q=onScreen(eye,shot.look,p,lensOf(shot,l))!;
+        expect(q.x).toBeGreaterThan(free.left);expect(q.x).toBeLessThan(free.right);
+        expect(q.y).toBeGreaterThan(free.bottom);expect(q.y).toBeLessThan(free.top);
+      }
+    }
+  });
+  it('never has more of it posts than the picture it would have had, over a twenty-fifth of it',()=>{
+    const [,free,l]=SCREENS[0]!,CELLS=[60,20] as const;
+    const posts=(shot:Shot,all:readonly Tall[])=>{
+      const eye=shotEye(shot),lens=lensOf(shot,l),f={x:shot.look.x-eye.x,y:shot.look.y-eye.y,z:shot.look.z-eye.z},n=Math.hypot(f.x,f.y,f.z),flat=Math.hypot(f.x,f.z);let on=0;
+      for(let i=0;i<CELLS[0];i++)for(let j=0;j<CELLS[1];j++){
+        const X=(free.left+(free.right-free.left)*(i+.5)/CELLS[0])*Math.tan(lens.halfAcross),Y=(free.bottom+(free.top-free.bottom)*(j+.5)/CELLS[1])*Math.tan(lens.halfUp);
+        const d={x:f.x/n-f.z/flat*X-f.x/flat*f.y/n*Y,y:f.y/n+flat/n*Y,z:f.z/n+f.x/flat*X-f.z/flat*f.y/n*Y};
+        if(standsBetween(eye,{x:eye.x+d.x*90,y:eye.y+d.y*90,z:eye.z+d.z*90},all))on++;
+      }
+      return on/(CELLS[0]*CELLS[1]);
+    };
+    let larger=0,seed=7;const rand=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    for(let k=0;k<30;k++){
+      const poles:Tall[]=Array.from({length:4+Math.floor(rand()*6)},()=>({x:(rand()<.5?-1:1)*(4.2+rand()*3),z:8-rand()*50,halfWidth:.15,halfDepth:.15,heading:0,height:3+rand()*4,from:0,thin:true as const}));
+      const usual=frameQuestion(frame,about(ahead,false),free,l,poles)!,shot=frameQuestion(frame,about(ahead,true),free,l,poles)!;
+      expect(posts(shot,poles),`street ${k}`).toBeLessThanOrEqual(Math.max(.045,posts(usual,poles)+.005));
+      if(pixels(shot,ahead,l,390)>pixels(usual,ahead,l,390)*1.05)larger++;
+    }
+    expect(larger).toBeGreaterThan(20);
+  });
+  it('only someone on foot: the runner says who is, and a car or a cyclist is drawn as ever',()=>{
+    const [,free,l]=SCREENS[0]!,seen=fromCar({position:{x:0,y:0,z:0},heading:0},{...about(ahead,true)},[]).subject;
+    expect(seen.foot).toBe(true);expect(fromCar({position:{x:0,y:0,z:0},heading:0},about(ahead,false),[]).subject.foot).toBeUndefined();
+    // (Gone by, there is nobody to be seen larger.)
+    expect(frameQuestion(frame,{...about(ahead,true),gone:true},free,l)).toEqual(frameQuestion(frame,{...about(ahead,false),gone:true},free,l));
   });
 });

@@ -67,7 +67,7 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'leave-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',path:pts([[555.4,-855],[554.9,-828]])},
     {id:'heath-car',name:'green car',colour:'#15803d',speed:9,path:pts(HEATH_CAR)},
     // Behind the car along Fingringhoe Road, to its pull-up, out round it and on.
-    {id:'pass-car',name:'grey car',colour:'#555b63',speed:11,yields:true,path:pts(PASS_CAR)},
+    {id:'pass-car',name:'grey car',colour:'#555b63',speed:11,yields:true,path:pts(PASS_CAR),signals:[{from:p(584.2,174.3),to:p(595.3,211.4),side:'off'}]},
     {id:'weir-car',name:'red car',colour:'#b91c1c',speed:11,path:pts(WEIR_CAR)},
     {id:'black-car',name:'black car',colour:'#1f2328',speed:10,path:pts(BLACK_CAR)},
     // Waiting at the Mersea Road zebra on the left, then across in front of the car.
@@ -448,8 +448,8 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-883.38,208.08),
       starts:[{actor:'zebra-pedestrian',at:p(-883.38,208.08),delay:0}],
       endAt:p(-865.14,132.85),
-      // The crossing, and the Stansted Road mini-roundabout beyond it, with Mersea Road and Stansted Road coming to it.
-      quiet:[{x:-872,z:158,radius:26},{x:-860,z:125,radius:22},{x:-848,z:85,radius:26},{x:-893,z:120,radius:20}],
+      // The crossing, the mini-roundabout beyond it, and Mersea Road; not Stansted Road, where a car waits at its own line.
+      quiet:[{x:-872,z:158,radius:26},{x:-862,z:124,radius:10},{x:-848,z:85,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-879.41,184.61)},frame:{yaw:0,pitch:22},state:'On Mersea Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-875.24,164.1)},when:{actor:'zebra-pedestrian',at:p(-873.2,158.1)},frame:{yaw:0,pitch:30},

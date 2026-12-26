@@ -77,7 +77,12 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'leave-car',at:p(4,-1.7),delay:0}],
       endAt:p(26.8,52.4),
       // The way out, Douglas Road to the right, where the orange car comes from, and to the left, where it goes.
-      quiet:[{x:38,z:12,radius:16},{x:28,z:45,radius:20},{x:48,z:-20,radius:20}],
+      // (And Douglas Road, narrow between its parked cars, until the direction at its end is given: traffic met on it was pushed back all
+      // the way, and stood in the junction as the car came to its line.)
+      quiet:[{x:38,z:12,radius:16},{x:28,z:45,radius:20},{x:48,z:-20,radius:20},
+        {x:-62,z:358,radius:20},{x:-72,z:390,radius:20},{x:-83,z:422,radius:20},{x:-90,z:453,radius:20},{x:-98,z:483,radius:20},{x:-105,z:512,radius:20},
+        {x:-111,z:541,radius:20},{x:-117,z:571,radius:20},{x:-122,z:600,radius:20},{x:-130,z:630,radius:20}],
+      quietUntil:p(-115.3,562.9),
       place:{
         line:{pause:{kind:'stop',at:p(33.3,11.4)},when:{actor:'leave-car',at:p(31,33.6)},frame:{yaw:-60,pitch:32},
           state:'At the end of Sage Yard, at the edge of Douglas Road.'},
@@ -132,7 +137,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'thorn-car',at:p(-115.3,562.9),delay:0}],
       endAt:p(-191.9,618.7),
       // The junction, Thornhill Road to the right, where the red car comes from, and to the left, where it goes.
-      quiet:[{x:-130,z:630,radius:20},{x:-150,z:625,radius:22},{x:-110,z:633,radius:22}],
+      quiet:[{x:-130,z:630,radius:20},{x:-150,z:625,radius:22},{x:-110,z:633,radius:22},{x:-122,z:600,radius:20},{x:-117,z:571,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-122.7,592)},frame:{yaw:0,pitch:22},state:'Approaching the end of Douglas Road.'},
         line:{pause:{kind:'stop',at:p(-128,623.6)},when:{actor:'thorn-car',at:p(-148.1,624.7)},frame:{yaw:-70,pitch:26},state:'At the end of Douglas Road.'},
@@ -255,7 +260,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'ravenswood-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Ravenswood Avenue, between the parked cars',
+      where:'Ravenswood Avenue, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(225.1,881.5),
       starts:[{actor:'cyclist',at:p(225.1,881.5),delay:0}],
@@ -276,7 +281,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
               message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
             {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
-              message:'Choose where to stop before you pull in: on the straight, clear of the junction and the parked cars.'}},
+              message:'Choose where to stop before you pull in: on the straight, clear of the junction.'}},
             {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
               message:'Never stop within 10 metres of a junction: drivers turning in from the side road could not see past you.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
@@ -371,7 +376,9 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'princes-car',at:p(584.9,803.2),delay:0}],
       endAt:p(660.3,777.9),
       // The junction, and one-way Princes Avenue to the left, where the white car comes from, and to the right, where it goes.
-      quiet:[{x:622,z:749,radius:20},{x:636,z:762,radius:22},{x:605,z:735,radius:22}],
+      // (And on to the junction past it, where traffic coming out met the car a hand's width off.)
+      quiet:[{x:622,z:749,radius:20},{x:636,z:762,radius:22},{x:605,z:735,radius:22},{x:662,z:779,radius:20},{x:690,z:798,radius:20},{x:714,z:808,radius:22}],
+      quietUntil:p(727.7,787.3),
       place:{
         approach:{pause:{kind:'moving',at:p(608.1,768.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Cranborne Avenue.'},
         line:{pause:{kind:'stop',at:p(616.7,756.6)},when:{actor:'princes-car',at:p(608.1,736)},frame:{yaw:70,pitch:26},state:'At the end of Cranborne Avenue.'},
@@ -503,7 +510,8 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       lights:p(548.9,191),lightsAll:true,
       endAt:p(498.9,171.3),
       // The junction, and Ewell Road past it.
-      quiet:[{x:527,z:179,radius:30},{x:500,z:170,radius:18}],
+      // (And the road up to them: a queue standing there kept the car from coming up to them on the move.)
+      quiet:[{x:527,z:179,radius:30},{x:500,z:170,radius:18},{x:568,z:197,radius:20},{x:600,z:209,radius:20},{x:630,z:227,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(584,203)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Ewell Road lights.'},
         line:{pause:{kind:'stop',at:p(553.7,192.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
