@@ -76,6 +76,10 @@ function cut(ring:readonly Vec2[],a:Vec2,b:Vec2,inside:boolean):Vec2[]{
   }
   return out;
 }
+/** What two pieces have in common. */
+const common=(ring:Vec2[],of:readonly Vec2[])=>of.reduce<Vec2[]>((r,p,i)=>r.length>2?cut(r,p,of[(i+1)%of.length]!,true):r,ring);
+/** Whether a place is in any of the pieces. */
+const within=(p:Vec2,of:readonly Tarmac[])=>of.some(t=>t.ring.every((a,i)=>cross(a,t.ring[(i+1)%t.ring.length]!,p)>=0));
 /** Whether a piece is no wider than a crack between two others. */
 const hair=(ring:readonly Vec2[])=>area(ring)<TOUCH/4*ring.reduce((n,p,i)=>{const q=ring[(i+1)%ring.length]!;return n+Math.hypot(q.x-p.x,q.z-p.z)},0);
 /** Pieces of ground cut into squares, each with its middle: small enough to follow a hill, and to be drawn by where they are. */
@@ -162,7 +166,8 @@ export class RoadGround{
       for(const ring of rings)this.lay(ring,road);
       this.put(road,{at,tarmac:[],parts:rings.map(ring=>({part:'tarmac' as const,y:road.surfaceHeight,ring})),kerbs:[]});
     }
-    for(const i of trafficIslands(location))this.trafficIsland(i);
+    const ends=crossingEnds(location),paved=ends.filter(e=>e.raised).flatMap(e=>e.rings.map(ring=>({ring,...box(ring),asked:0})));
+    for(const i of trafficIslands(location))this.trafficIsland(i,paved);
     for(const {at,ring,road} of filledSlivers(location)){
       this.lay(ring);
       const j:Joint={at,tarmac:ring,parts:[],kerbs:[]},list=this.joints.get(road);if(list)list.push(j);else this.joints.set(road,[j]);
@@ -196,7 +201,7 @@ export class RoadGround{
       const owner=arms[0]!.road,list=this.joints.get(owner);
       if(list)list.push(...joints);else this.joints.set(owner,joints);
     }
-    for(const e of crossingEnds(location))this.crossingEnd(e);
+    for(const e of ends)this.crossingEnd(e);
   }
 
   /** The paving at a crossing's end, level with the road: what no road takes of it, cut through raised grass, a kerb down both sides. */
@@ -219,9 +224,9 @@ export class RoadGround{
       });
     }
   }
-  /** Whether a central reservation is there: grass a kerb higher than the road. */
+  /** Whether a central reservation is there: grass a kerb higher than the road (not a traffic island, whose paving is as high). */
   private raised(p:Vec2):boolean{
-    return this.location.roads.some(r=>{
+    return !within(p,this.over(p.x-TOUCH*2,p.x+TOUCH*2,p.z-TOUCH*2,p.z+TOUCH*2,this.between))&&this.location.roads.some(r=>{
       if(!r.pavementProfile?.some(q=>q.reservation)||!nearRoad(r,p.x,p.z,20))return false;
       const s=sampleRoad(r,p.x,p.z),off=s.distance-roadHalfWidth(r);
       return s.lateral>0&&off>0&&off<=reservationAt(r,s.along);
@@ -277,11 +282,19 @@ export class RoadGround{
     return {at,tarmac:[],parts:[...tarmac.map(ring=>({part:'tarmac' as const,y,ring})),...pavement.map(ring=>({part:'pavement' as const,y:top,ring}))],kerbs:kerbs.map(k=>face(k.a,k.b,k.from,y,top))};
   }
 
-  /** The top of a traffic island: what the roads round it leave of it. */
-  private trafficIsland({road,pieces,part}:TrafficIsland):void{
+  /** The top of a traffic island: what the roads round it leave of it, `paved` where crossings come on to its grass. */
+  private trafficIsland({road,pieces,part}:TrafficIsland,paved:readonly Tarmac[]):void{
     const top=road.surfaceHeight+road.kerbHeight;
     for(const ring of pieces)this.lay(ring,undefined,this.between,part==='grass');
-    for(const {at,rings} of inSquares(pieces))this.put(road,{at,tarmac:[],parts:rings.map(ring=>({part,y:top,ring})),kerbs:[],island:true});
+    for(const {at,rings} of inSquares(pieces)){
+      const parts=rings.flatMap(ring=>{
+        const here=part==='grass'?paved.filter(p=>!apart(p.ring,ring)&&!apart(ring,p.ring)):[];
+        // (Each paving takes its own of what those before it left.)
+        const slabs=here.flatMap((p,i)=>without(common(ring,p.ring),here.slice(0,i)));
+        return [...without(ring,here).map(ring=>({part,y:top,ring})),...slabs.filter(r=>r.length>2&&area(r)>.002).map(ring=>({part:'pavement' as const,y:top,ring}))];
+      });
+      this.put(road,{at,tarmac:[],parts,kerbs:[],island:true});
+    }
   }
 
   private near(j:Location['junctions'][number],p:Vec2):boolean{return Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius}

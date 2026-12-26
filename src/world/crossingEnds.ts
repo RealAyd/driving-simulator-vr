@@ -1,25 +1,30 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,pointAtAlong,roadHalfWidth,surfaceAt} from './roadGeometry';
+import {trafficIslandAt} from './trafficIslands';
 
 /**
  * The paving at the ends of a crossing that has none: most are in the middle of a dual carriageway, where people went over bare
  * grass from one half to the other. Paved as wide as the crossing and level with the road, through the raised grass of a central
  * reservation, as the Traffic Signs Manual has a refuge (chapter 6, 11.5.3): on to the next road or paving, or a landing where there
  * is only grass. Where the other half's crossing lies further along, the way goes aside to it between the two roads (a staggered
- * refuge), and not straight on to where nobody crosses. Drawn only (roadGround.ts): `surfaceAt`, by which people and cars go,
+ * refuge), and not straight on to where nobody crosses. On a traffic island's grass it is paved the same way, but as high as the
+ * grass, behind the same kerb: people walk there at that height. Drawn only (roadGround.ts): `surfaceAt`, by which people and cars go,
  * knows nothing of it.
  */
 export interface CrossingEnd{id:string;road:Road;side:1|-1;at:Vec2;
   /** The paving, in pieces with no inside corners, the first at the crossing's own end; what a road or an island takes of it is cut
    * off where it is laid. */
   rings:Vec2[][];
+  /** On a traffic island: as high as its grass. */
+  raised:boolean;
   /** The crossing of the other half its way goes aside to. */
   to?:string}
 export interface Crossed{id:string;roadId:string;along:number;width:number}
 
-/** The widest ground paved all the way over; how deep a landing is; looked for this often; and what is under a crossing's end when it
+/** The widest ground paved all the way over; how deep a landing is; the widest traffic island paved right over where no other crossing
+ * faces this one, and how far apart two crossings on to one are joined straight over its grass at most; looked for this often; and what is under a crossing's end when it
  * needs none, looked at this far past the kerb (metres). */
-const WIDEST=12,LANDING=2,EVERY=.25,FOOT=[.3,.6,1] as const;
+const WIDEST=12,LANDING=2,OVER=3,JOINED=20,EVERY=.25,FOOT=[.3,.6,1] as const;
 /** A way aside: to a crossing further along than `from` and no further than `to`; `edge` of the grass and its kerb are left at each side
  * of it (room for a post; `tight` where there is little), it is `wide` at most, and less than `least` is no way; in pieces this long (metres). */
 const ASIDE={from:1.5,to:35,edge:.65,tight:.35,roomy:1.3,wide:3,least:.8,piece:1} as const;
@@ -39,7 +44,7 @@ export const marked=(location:Location):Crossed[]=>[...location.crossings,...loc
 
 type Under='road'|'foot'|'grass'|'other';
 /** A crossing's end on grass: its place out from the kerb (`out`) and along the road (`on`), how deep the paving is, and whether a road is there then. */
-interface End{c:Crossed;road:Road;side:1|-1;d:Vec2;at:(out:number,on?:number)=>Vec2;deep:number;meets:boolean}
+interface End{c:Crossed;road:Road;side:1|-1;d:Vec2;at:(out:number,on?:number)=>Vec2;deep:number;meets:boolean;raised:boolean}
 
 const known=new WeakMap<Location['roads'],{crossings:Location['crossings'];areas:Location['areas'];all:CrossingEnd[]}>();
 export function crossingEnds(location:Location):readonly CrossingEnd[]{
@@ -51,7 +56,7 @@ export function crossingEnds(location:Location):readonly CrossingEnd[]{
     let by:{areas:Location['areas'];built:Vec2[][]}|null=null;
     return (q:Vec2):Under=>{
       const s=surfaceAt(location,q.x,q.z);
-      if(s)return s.kind==='carriageway'?'road':'foot';
+      if(s)return s.kind==='carriageway'?'road':s.kind==='island'&&trafficIslandAt(location,q.x,q.z)?'grass':'foot';
       by??={areas:location.areas.filter(a=>near(a.polygon,p,far)),built:location.buildings.map(b=>b.footprint).filter(f=>near(f,p,far))};
       const on=by.areas.filter(a=>insidePolygon(q,a.polygon));
       return on.some(a=>PAVED.has(a.kind))?'foot':on.some(a=>!OPEN.has(a.kind))||by.built.some(f=>insidePolygon(q,f))?'other':'grass';
@@ -68,13 +73,17 @@ export function crossingEnds(location:Location):readonly CrossingEnd[]{
       // As far as the ground is grass, along its middle and both its sides; and a little on, under the next kerb or to be cut by the next road.
       const reach=(on:number)=>{for(let o=EVERY;o<=WIDEST;o+=EVERY){const u=under(at(o,on));if(u!=='grass')return {o,u}}return null};
       const ways=[-c.width/2,0,c.width/2].map(reach),over=ways[1],deep=over&&over.u!=='other'?Math.max(...ways.map(w=>w&&w.u!=='other'?w.o:0)):Math.min(LANDING,...ways.map(w=>w?.u==='other'?w.o-EVERY:LANDING));
-      if(deep>=EVERY)ends.push({c,road,side,d,at,deep,meets:over?.u==='road'});
+      const o=at(FOOT[0]),raised=!!trafficIslandAt(location,o.x,o.z);
+      if(deep>=EVERY)ends.push({c,road,side,d,at,deep,meets:over?.u==='road'||raised,raised});
     }
   }
   const all=ends.map((e):CrossingEnd=>{
     const box=(deep:number)=>facing([e.at(-.1,-e.c.width/2),e.at(deep,-e.c.width/2),e.at(deep,e.c.width/2),e.at(-.1,e.c.width/2)]);
-    const other=e.meets?opposite(e,ends):null,way=other&&aside(e,other,looker(e.at(0),ASIDE.to+WIDEST));
-    return {id:e.c.id,road:e.road,side:e.side,at:e.at(Math.min(e.deep,way?way.own:e.deep)/2),rings:way?[box(way.own),...way.rings]:[box(e.deep)],...(way?{to:other!.c.id}:{})};
+    const faced=e.meets?opposite(e,ends):null,other=faced&&faced.on>ASIDE.from?faced.end:null,under=looker(e.at(0),ASIDE.to+WIDEST);
+    // (Straight over a traffic island only where it is narrow, or the other half's crossing is there; else a landing, and a way from it.)
+    const deep=e.raised&&e.deep>OVER&&!(faced&&!other)?LANDING:e.deep;
+    const way=other&&aside(e,other,under)||(e.raised&&deep<e.deep?over({...e,deep},ends,under):null);
+    return {id:e.c.id,road:e.road,side:e.side,at:e.at(Math.min(deep,way?way.own:deep)/2),rings:way?[box(way.own),...way.rings]:[box(deep)],raised:e.raised,...(way?{to:way.to.c.id}:{})};
   });
   known.set(location.roads,{crossings:location.crossings,areas:location.areas,all});
   return all;
@@ -88,8 +97,8 @@ export function onCrossingEnd(location:Location,p:Vec2,room:number):boolean{
   }))));
 }
 
-/** The end of the other half's crossing that faces this one over the same grass, where it lies aside: the nearest. */
-function opposite(e:End,ends:readonly End[]):End|null{
+/** The end of the other half's crossing that faces this one over the same grass, and how far aside it lies: the nearest. */
+function opposite(e:End,ends:readonly End[]):{end:End;on:number}|null{
   const from=e.at(0);
   let best:End|null=null,least:number=ASIDE.to;
   for(const o of ends){
@@ -99,12 +108,13 @@ function opposite(e:End,ends:readonly End[]):End|null{
     if(out<.3||out>WIDEST+3||((far.x-p.x)*-e.d.z+(far.z-p.z)*e.d.x)*e.side>=0||on>=least)continue;
     least=on;best=o;
   }
-  return best&&least>ASIDE.from?best:null;
+  return best&&{end:best,on:least};
 }
 
+interface Way{own:number;rings:Vec2[][];to:End}
 /** The way between two ends over the grass between their roads: how deep the first's own paving is then, and the pieces from it to the
  * other's. Null where the grass does not go all the way, or leaves no room for one. */
-function aside(e:End,o:End,under:(q:Vec2)=>Under):{own:number;rings:Vec2[][]}|null{
+function aside(e:End,o:End,under:(q:Vec2)=>Under):Way|null{
   const a=e.at(e.deep/2),b=o.at(o.deep/2),l=Math.hypot(b.x-a.x,b.z-a.z),on=Math.sign((b.x-a.x)*e.d.x+(b.z-a.z)*e.d.z)||1,back=e.c.width/2,past=o.c.width/2;
   const long=Math.abs((b.x-a.x)*e.d.x+(b.z-a.z)*e.d.z),n=Math.max(2,Math.ceil((long+back+past)/ASIDE.piece)),out={x:-e.d.z*e.side,z:e.d.x*e.side};
   if(l<.1)return null;
@@ -127,5 +137,21 @@ function aside(e:End,o:End,under:(q:Vec2)=>Under):{own:number;rings:Vec2[][]}|nu
   }
   const rings:Vec2[][]=[];
   for(let k=0;k<n;k++)rings.push(facing([cuts[k]![0],cuts[k+1]![0],cuts[k+1]![1],cuts[k]![1]]));
-  return own<ASIDE.least?null:{own,rings};
+  return own<ASIDE.least?null:{own,rings,to:o};
+}
+
+/** The way from a landing on a traffic island straight over its grass to the landing of the nearest other crossing that comes on to it. */
+function over(e:End,ends:readonly End[],under:(q:Vec2)=>Under):Way|null{
+  const a=e.at(e.deep*.7);
+  let best:Way|null=null,least=JOINED;
+  for(const o of ends){
+    if(o.road===e.road||!o.raised)continue;
+    const b=o.at(Math.min(LANDING,o.deep)*.7),l=Math.hypot(b.x-a.x,b.z-a.z);
+    if(l>=least||l<.5)continue;
+    const w=Math.min(ASIDE.wide,e.c.width,o.c.width)/2,x=(b.x-a.x)/l,z=(b.z-a.z)/l,at=(t:number,v:number):Vec2=>({x:a.x+x*t-z*v,z:a.z+z*t+x*v}),n=Math.ceil(l/.5);
+    if(!Array.from({length:n+1},(_,k)=>l*k/n).every(t=>[-w,0,w].every(v=>{const u=under(at(t,v));return u==='grass'||u==='road'&&v!==0&&(t<w||t>l-w)})))continue;
+    // (Its corners at the landings may reach over the kerb: what the road takes of it is cut off.)
+    least=l;best={own:e.deep,rings:[facing([at(0,-w),at(l,-w),at(l,w),at(0,w)])],to:o};
+  }
+  return best;
 }
