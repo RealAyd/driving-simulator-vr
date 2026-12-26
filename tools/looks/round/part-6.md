@@ -1,4 +1,4 @@
-Part 6 of 8, ff872499: 31 routes, 89 sheets, looked at so far.
+Part 6 of 8, ff872499: 37 routes, 107 sheets, looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -50,3 +50,10 @@ Part 6 of 8, ff872499: 31 routes, 89 sheets, looked at so far.
 | empty street | 1 | ludlow-1 1, 2, 15 | sheet-right, sheet-roundabout | Nobody but the one asked about |
 | subject too small | 1 | ludlow-1 3, 9, 13; gateshead-1 3, 12; blackpool-1 10 | approach | The one crossing is a speck far off |
 | light not to be read | 1 | blackpool-1 12; burton-on-trent-2 12 | approach | Told they are red: dots among many poles |
+| empty street | 1 | craigavon-1 9, 10 | carn-roundabout | Nobody but the one asked about |
+| empty street | 1 | dorchester-1 1, 2, 10, 11 | peverell and middle-farm roundabouts | Nobody but the one asked about |
+| empty street | 1 | downpatrick-1 15, 16 | flying-horse-turn | Nobody but the one asked about |
+| empty street | 1 | cheetham-hill-manchester-1 3 | cheetham-hill-lights | Town, and nobody about |
+| empty street | 1 | boston-1 6, 7 | market-zebra | Market Place, nobody but the one asked about |
+| subject too small | 1 | chingford-london-1 1, 6, 14; cheetham-hill-manchester-1 1, 11, 13; downpatrick-1 11, 13; dorchester-1 6; boston-1 14; craigavon-1 5, 7 | approach | The one asked about is a speck far off |
+| light not to be read | 1 | cheetham-hill-manchester-1 3; boston-1 5 | approach | Told they are red: dots among many poles |
