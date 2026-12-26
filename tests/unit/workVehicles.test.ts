@@ -15,6 +15,7 @@ import {kerbFootprints} from '../../src/world/townscape';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import centres from '../../content/centres/test-centres.json';
 import {loadScene} from './decisionDrive';
+import {openFreeDrive} from './freeDrivePlace';
 
 const count=(ids:readonly (WorkId|undefined)[],kind:string)=>ids.filter(id=>id&&(kind==='emergency'?/police|ambulance|fire/.test(WORK[id].kind):WORK[id].kind===kind)).length;
 
@@ -138,6 +139,16 @@ describe('how they drive',()=>{
     expect(due.filter(pale).length).toBeGreaterThan(20);
     expect(due.filter(pale).filter(police).map(r=>r.id)).toEqual([]);
     expect(due.filter(r=>!pale(r)&&!police(r)).map(r=>r.id)).toEqual([]);
+  },120_000);
+  it.each([['car'],['van-large']] as const)('at the edge of the area a %s stops short of the hedge across the road, not in it',async what=>{
+    const {place,kerb,obstacles}=await openFreeDrive('Newtown'),road=place.roads.find(r=>r.id.startsWith('stone-street')&&place.blocks.some(b=>/^edge-barrier-\d/.test(b.id)&&Math.hypot(b.position.x-r.centreline.at(-1)!.x,b.position.z-r.centreline.at(-1)!.z)<8))!;
+    const end=road.centreline.at(-1)!,back=road.centreline.at(-2)!,l=Math.hypot(end.x-back.x,end.z-back.z),pose={position:{x:end.x-(end.x-back.x)/l*45,y:0,z:end.z-(end.z-back.z)/l*45},heading:Math.atan2(end.x-back.x,back.z-end.z)};
+    const t=new Traffic(place,{count:1,motorbikes:false,work:what==='car'?[]:[what],parked:kerb,learner:()=>({pose,speed:0}),signals:()=>[],seed:7});
+    const inside=t as unknown as {legOf(r:typeof road,d:1,at:undefined,kind:string):{lengths:number[];lane:number;cruise:number};place(d:unknown):void;drivers:{car:TrafficCar;why?:string}[]},d=inside.drivers[0]!,leg=inside.legOf(road,1,undefined,d.car.kind);
+    Object.assign(d,{leg,s:Math.max(5,leg.lengths.at(-1)!-35),lat:leg.lane,next:null,upcoming:undefined});d.car.visible=true;d.car.speed=4;inside.place(d);
+    for(let k=0;k<900;k++)t.fixedUpdate(1/30);
+    expect([d.car.visible,d.car.parked]).toEqual([true,true]);
+    expect(obstacles.firstCollision(d.car.pose,d.car.halfWidth,d.car.halfLength)).toBeNull();
   },120_000);
   it('a close, a residential street and a narrow one-way street are not wide roads',async()=>{
     const {place}=await streets('aylesbury-1',[],0),of=(name:string)=>place.roads.filter(r=>r.id.startsWith(name));
