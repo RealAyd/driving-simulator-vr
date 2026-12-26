@@ -59,20 +59,21 @@ describe('everyday traffic turning left where one stands coming out',()=>{
   type At={position:{x:number;y:number;z:number};heading:number};
   type Leg={road:{id:string};dir:1|-1;exit?:{road:{id:string}};lane:number;lengths:number[]};
   type Inside={location:{roads:Array<{id:string}>};drivers:Array<Record<string,unknown>&{car:Traffic['cars'][number];leg:Leg;s:number;lat:number}>;legOf(r:unknown,dir:1|-1):Leg;place(d:unknown):void};
-  /** One comes out, standing for 9 s, `over` metres towards the middle of the side road from its lane. Where the one turning in is after 8 s, and at the end. */
-  const turnIn=async(over:number)=>{
+  /** One comes out (or has gone in: `inside` metres into it), standing for 9 s, `over` metres towards the middle of the side road from its lane. Where the one
+   * turning in is after 8 s, and at the end. */
+  const turnIn=async(over:number,within?:number)=>{
     const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='herne-bay-1')!),learner={pose:{position:{x:120,y:0,z:300},heading:0} as Pose,speed:0};
     const traffic=new Traffic(place,{count:2,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,careful:true,oncoming:true,motorbikes:false,range:20_000}),inside=traffic as unknown as Inside;
     traffic.fixedUpdate(1/60);
     const road=(id:string)=>inside.location.roads.find(r=>r.id===id)!,side=road('gorse-lane-4541721'),main=road('hunters-forstal-road-4001251');
     let leg:Leg|undefined;
     for(let k=0;k<400&&!leg;k++){const l=inside.legOf(main,-1);if(l.exit?.road===side)leg=l}
-    const out=inside.legOf(side,-1),[a,b]=inside.drivers as [Inside['drivers'][number],Inside['drivers'][number]],fresh={next:null,upcoming:undefined,via:undefined,bend:undefined,waited:0,atLine:undefined};
+    const out=inside.legOf(side,within===undefined?-1:1),[a,b]=inside.drivers as [Inside['drivers'][number],Inside['drivers'][number]],fresh={next:null,upcoming:undefined,via:undefined,bend:undefined,waited:0,atLine:undefined};
     Object.assign(a,fresh,{leg,s:leg!.lengths.at(-1)!-30,lat:leg!.lane});Object.assign(b,fresh,{leg:out});
     a.car.speed=9;a.car.visible=b.car.visible=true;inside.place(a);
     let then:At|undefined;
     for(let t=0;t<30;t+=1/60){
-      if(t<9){b.s=out.lengths.at(-1)!-7;b.lat=out.lane-over;b.car.speed=0;inside.place(b)}
+      if(t<9){b.s=within??out.lengths.at(-1)!-7;b.lat=out.lane-over;b.car.speed=0;inside.place(b)}
       traffic.fixedUpdate(1/60);
       if(!then&&t>=8)then=structuredClone(a.car.pose) as At;
     }
@@ -83,6 +84,15 @@ describe('everyday traffic turning left where one stands coming out',()=>{
     const r=await turnIn(1.8);
     expect(Math.abs(r.then.heading-HEADING_WEST+(r.then.heading<0?2*Math.PI:0)),'barely turned').toBeLessThan(.35);
     expect(r.end.position.z,'in the side road').toBeGreaterThan(260);
+  },60_000);
+  // Morden 1, Elm Road; Winchester 1, St Cross: it went in behind one that waited just inside, and stopped across the way of whoever that one waited for.
+  it('waits in its own lane while one stands just inside with no room behind it, and then goes in',async()=>{
+    const r=await turnIn(0,12);
+    expect(Math.abs(r.then.heading-HEADING_WEST+(r.then.heading<0?2*Math.PI:0)),'barely turned').toBeLessThan(.35);
+    expect(r.end.position.z,'in the side road').toBeGreaterThan(260);
+  },60_000);
+  it('goes in behind one that stands further on, with room to stand clear',async()=>{
+    expect((await turnIn(0,26)).then.position.z).toBeGreaterThan(256);
   },60_000);
   it('goes straight on in past one that stands in its own lane',async()=>{
     expect((await turnIn(0)).then.position.z).toBeGreaterThan(256);
