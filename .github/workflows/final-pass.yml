@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 concurrency:
   group: final-pass
@@ -20,7 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       commit: ${{steps.read.outputs.commit}}
-      against: ${{steps.read.outputs.against}}
+      before: ${{steps.read.outputs.before}}
+      live: ${{steps.read.outputs.live}}
       machines: ${{steps.read.outputs.machines}}
       parts: ${{steps.read.outputs.parts}}
     steps:
@@ -31,12 +31,11 @@ jobs:
       - id: read
         run: |
           said() { sed -n "s/^$1 //p" .github/final-pass.txt | head -1; }
-          commit=$(said commit); against=$(said against); machines=$(said machines)
-          echo "$commit" | grep -Eq '^[0-9a-f]{40}$' || { echo "final-pass.txt names no commit"; exit 1; }
-          echo "${against:-0}" | grep -Eq '^[0-9]+$' || { echo "against: the number of a run"; exit 1; }
+          commit=$(said commit); before=$(said before); live=$(said live); machines=$(said machines)
+          for c in "$commit" "$before" "$live"; do echo "$c" | grep -Eq '^[0-9a-f]{40}$' || { echo "commit, before and live: 40 characters each"; exit 1; }; done
           echo "${machines:-14}" | grep -Eq '^([1-9]|1[0-9])$' || { echo "machines: 1 to 19"; exit 1; }
           parts=$(node tools/final-pass/parts.mjs "$(said only)")
-          { echo "commit=$commit"; echo "against=$against"; echo "machines=${machines:-14}"; echo "parts=$parts"; } >> "$GITHUB_OUTPUT"
+          { echo "commit=$commit"; echo "before=$before"; echo "live=$live"; echo "machines=${machines:-14}"; echo "parts=$parts"; } >> "$GITHUB_OUTPUT"
 
   part:
     needs: plan
@@ -81,8 +80,79 @@ jobs:
           path: results
           retention-days: 14
 
-  report:
+  # What was found, and only that, asked again of the version before and of the live one.
+  doubt:
     needs: [plan,part]
+    if: always()&&needs.plan.result=='success'
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{steps.ask.outputs.parts}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: now
+          merge-multiple: true
+      - id: ask
+        run: mkdir -p now && echo "parts=$(node tools/final-pass/doubt.mjs now "$BEFORE" "$LIVE")" >> "$GITHUB_OUTPUT"
+        env:
+          BEFORE: ${{needs.plan.outputs.before}}
+          LIVE: ${{needs.plan.outputs.live}}
+
+  again:
+    needs: [plan,doubt]
+    if: always()&&needs.doubt.result=='success'&&needs.doubt.outputs.parts!='[]'
+    name: ${{matrix.part.name}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: ${{fromJSON(needs.plan.outputs.machines)}}
+      matrix:
+        part: ${{fromJSON(needs.doubt.outputs.parts)}}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{matrix.part.commit}}
+      # (How it is shared out is from here: the version checked may be from before it.)
+      - uses: actions/checkout@v4
+        with:
+          path: .final-pass
+          sparse-checkout: |
+            /tools/final-pass/
+            /tests/unit/routesWanted.ts
+          sparse-checkout-cone-mode: false
+      - run: |
+          mv .final-pass/tools/final-pass "$RUNNER_TEMP/final-pass"
+          mv .final-pass/tests/unit/routesWanted.ts tests/unit/routesWanted.ts
+          rm -rf .final-pass
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - if: matrix.part.browser
+        run: npx vite build --config sim/vite.config.ts && npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p "results/$AT" && echo "$PART" > "$RUNNER_TEMP/part.json"
+          node "$RUNNER_TEMP/final-pass/run.mjs" "$RUNNER_TEMP/part.json" "results/$AT/$NAME.txt"
+        env:
+          PART: ${{toJSON(matrix.part)}}
+          NAME: ${{matrix.part.name}}
+          AT: ${{matrix.part.at}}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: again-${{matrix.part.name}}
+          path: results
+          retention-days: 14
+
+  report:
+    needs: [plan,part,doubt,again]
     if: always()&&needs.plan.result=='success'
     runs-on: ubuntu-latest
     steps:
@@ -95,17 +165,14 @@ jobs:
           pattern: part-*
           path: now
           merge-multiple: true
-      - if: needs.plan.outputs.against
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
-          pattern: part-*
-          path: before
+          pattern: again-*
+          path: again
           merge-multiple: true
-          run-id: ${{needs.plan.outputs.against}}
-          github-token: ${{github.token}}
       - run: |
           mkdir -p now; ended=0
-          node tools/final-pass/report.mjs now "$PARTS" $([ -d before ] && echo before) > report.md || ended=1
+          node tools/final-pass/report.mjs now "$PARTS" again/before again/live > report.md || ended=1
           cat report.md; head -c 900000 report.md >> "$GITHUB_STEP_SUMMARY"
           exit $ended
         env:

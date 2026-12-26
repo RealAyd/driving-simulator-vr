@@ -1,13 +1,14 @@
-// One part of the final pass, on the version in this folder: node <where this is>/run.mjs <part> <result file>      (run from its root)
+// One part of the final pass, on the version in this folder (run from its root):
+//   node <where this is>/run.mjs <part, or a file with one as JSON> <result file>
 // The file has a line for each command run (`# tool: how it ended`) and, after it, `tool | what it found`.
 import {spawn} from 'node:child_process';
 import {existsSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {PARTS} from './parts.mjs';
+import {KINDS,PARTS} from './parts.mjs';
 
-const [,,name,to]=process.argv,part=PARTS.find(p=>p.name===name);
+const [,,name,to]=process.argv,part=PARTS.find(p=>p.name===name)??(existsSync(name??'')?JSON.parse(readFileSync(name,'utf8')):null);
 if(!part||!to){console.error('run.mjs <part> <result file>');process.exit(2)}
 const TMP=mkdtempSync(join(tmpdir(),'final-')),plain=s=>s.replace(/\u001b\[[0-9;]*m/g,''),lines=[];
 
@@ -22,7 +23,8 @@ const share=s=>s.replace(/\{ids (\d+)\/(\d+)\}/g,(_,k,n)=>ids.filter((_,i)=>i%n=
 const said=m=>plain(m).split('\n').map(l=>l.trim()).filter(l=>l&&!/^(❯|at |- Expected|\+ Received|[-+]? ?[[\]{}],?$|- (Array )?\[\])/.test(l)).slice(0,6).join(' ').slice(0,600);
 
 let n=0;
-function run(c){
+function run({tool,cmd:written}){
+  const c={tool,cmd:written,...KINDS[tool]};
   const k=++n,out=join(TMP,`out${k}`),report=join(TMP,`report${k}.json`),began=Date.now();
   // (The JSON report beside the usual words.)
   const cmd=share(c.cmd)+(c.vitest?` --reporter=json --outputFile=${report}`:'');
@@ -36,13 +38,19 @@ function run(c){
         const suites=existsSync(report)?JSON.parse(readFileSync(report,'utf8')).testResults:[],tests=suites.flatMap(s=>s.assertionResults);
         ran=`${tests.filter(t=>t.status==='passed').length} passed, ${tests.filter(t=>t.status==='failed').length} failed`;
         found=tests.filter(t=>t.status==='failed').map(t=>`${t.title} => ${said(t.failureMessages?.[0]??'')}`);
-        if(!tests.length)found.push(`NOTHING RAN: ${said(suites[0]?.message??'no report')}`);
+        // (Ended well with no test: an older version, and none of these routes in it yet.)
+        if(!tests.length)found.push(code?`NOTHING RAN: ${said(suites[0]?.message??'no report')}`:'NOTHING RAN: none of these is there');
       }else if(c.browser){
         // (The list at the end: "  1) tests/browser/x.spec.ts:10:3 › title".)
         found=[...new Set(plain(text).split('\n').filter(l=>/^\s+\d+\) /.test(l)).map(l=>l.replace(/^\s+\d+\) (\[[^\]]*\] › )?/,'').replace(/:\d+:\d+ ›/,' ›').replace(/ ─+$/,'').trim()))];
         ran=(plain(text).match(/^\s+\d+ (passed|failed|flaky|skipped|did not run).*$/gm)??[]).map(l=>l.trim()).join(', ');
         if(!ran)found.push(`NOTHING RAN: ${plain(text).trim().split('\n').at(-1)}`);
-      }else found=plain(text).split('\n').map(l=>l.trimEnd()).filter(Boolean);
+      }else{
+        // (Without what it counts up at the end; one that says nothing else but ends with a 1 has found something.)
+        const all=plain(text).split('\n').map(l=>l.trimEnd()).filter(Boolean);
+        found=all.filter(l=>!/^(\d+ |\{"|# )/.test(l));
+        if(code===1&&!found.length)found.push(`ended with 1: ${all.at(-1)??''}`);
+      }
       if((c.out||c.free)&&existsSync(out)){
         let more=readFileSync(out,'utf8').split('\n').filter(Boolean);
         if(c.free)more=more.map(l=>JSON.parse(l)).flatMap(d=>d.error?[`${d.centre}: ERROR ${d.error.split('\n')[0]}`]:d.faults.map(f=>`${d.centre}: ${JSON.stringify(f)}`));
