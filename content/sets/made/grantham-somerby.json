@@ -1,0 +1,32 @@
+{
+ "centre": "grantham-somerby",
+ "scene": "grantham-somerby-route-1",
+ "had": 4,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "grantham-somerby-10",
+   "why": "measured: beacon-pedestrian [picture] approach: 20 pixels high on a phone, under 24; somerby-hill-zebra [picture] approach: 21 pixels high on a phone, under 24"
+  },
+  {
+   "set": "grantham-somerby-5",
+   "why": "measured: beacon-pedestrian [picture] approach: 20 pixels high on a phone, under 24"
+  },
+  {
+   "set": "grantham-somerby-6",
+   "why": "measured: somerby-hill-pedestrian [picture] approach: 20 pixels high on a phone, under 24"
+  },
+  {
+   "set": "grantham-somerby-8",
+   "why": "measured: new-beacon-pedestrian [picture] approach: 20 pixels high on a phone, under 24"
+  },
+  {
+   "set": "grantham-somerby-9",
+   "why": "measured: sandon-zebra [picture] approach: 15 pixels high on a phone, under 24"
+  }
+ ],
+ "minutes": 58,
+ "on": "d3b6ca0f5"
+}
