@@ -42,6 +42,10 @@ async function wearPhone(page:Page,screenAngle:90|270=90){
 const look=(page:Page,yaw:number,pitch:number)=>page.evaluate(([y,p])=>{const h=(window as any).__head;h.yaw=y;h.pitch=p},[yaw,pitch]);
 const pad=(page:Page,index:number,down:boolean)=>page.evaluate(([i,d])=>{const p=(window as any).__pad;p.connected=true;p.buttons[i]={pressed:d,value:d?1:0}},[index,down] as const);
 const unplug=(page:Page,on:boolean)=>page.evaluate(v=>{(window as any).__pad.connected=v},on);
+/** Waits until the headset picture is up: the mode is set as soon as it is asked for, before the drive has been laid out. */
+async function inHeadset(page:Page,mode:string){
+  await expect.poll(async()=>{const v=await read(page,'viewer()');return v.active?v.mode:null},{timeout:60_000}).toBe(mode);
+}
 /** Presses until the app has seen it (buttons are read once per frame), then releases until it has seen that too. */
 async function tap(page:Page,index:number,until:()=>Promise<boolean>){
   await pad(page,index,true);
@@ -64,6 +68,15 @@ async function openExercise(page:Page){
   await page.click('#viewer-details > summary');
 }
 
+/**
+ * Presses Set and waits until the app asks for the press (it reads the controller once per frame): a press made and let go
+ * before that frame is never seen, and what the row and Done said before is still there to be read.
+ */
+async function setControl(page:Page,action:string){
+  await page.click(`[data-remap="${action}"]`);
+  await expect(page.locator('#controller-actions tr').filter({has:page.locator(`[data-remap="${action}"]`)})).toContainText(/(press|move) the .* now…/);
+}
+
 /** The input check: remap each control to this controller's layout, press each once, Done. */
 async function checkController(page:Page){
   await unplug(page,true);
@@ -72,7 +85,7 @@ async function checkController(page:Page){
   for(const [action,index] of Object.entries(LAYOUT)){
     // (Off until every control has been shown to work. The press that sets one shows it too, so before each is set.)
     await expect(page.locator('#controller-done')).toBeDisabled();
-    await page.click(`[data-remap="${action}"]`);
+    await setControl(page,action);
     await pad(page,index,true);
     await expect(page.locator('#controller-actions tr',{hasText:''}).filter({has:page.locator(`[data-remap="${action}"]`)})).toContainText(`button ${index}`);
     await pad(page,index,false);
@@ -93,7 +106,7 @@ test('G10: normal mobile mode is unchanged: one camera, touch controls, no viewe
   await wearPhone(page);
   await openExercise(page);
   await page.click('#start-practice');
-  await expect.poll(()=>read(page,'session()')).toBe('running');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   const v=await read(page,'viewer()');
   expect(v.active).toBe(false);
   expect(v.activeCameras).toEqual([]);
@@ -106,7 +119,7 @@ test('G10: without a checked controller, scored viewer driving is unavailable an
   await expect(page.locator('#viewer-drive')).toBeDisabled();
   await expect(page.locator('#viewer-drive-status')).toContainText('run the controller check first');
   await page.click('#viewer-familiarise');
-  await expect.poll(()=>read(page,'viewer().mode')).toBe('familiarisation');
+  await inHeadset(page,'familiarisation');
   await page.waitForTimeout(3300);
   // Start by looking at it.
   const start=aimAt({x:EYE.x,y:EYE.y-.3,z:EYE.z-1.2});
@@ -146,7 +159,7 @@ test('G10: controller check with a non-standard layout; scored driving: held acc
   await checkController(page);
   await page.screenshot({path:testInfo.outputPath('g10-03-controller-check.png'),fullPage:true});
   await page.click('#viewer-drive');
-  await expect.poll(()=>read(page,'viewer().mode')).toBe('driving');
+  await inHeadset(page,'driving');
   // No gaze items at all while driving.
   await page.waitForTimeout(3300);
   expect(await read(page,'viewer().items')).toEqual([]);
@@ -242,7 +255,7 @@ test('G10: controls set on the controller check are kept: part-way (Cancel) and,
   await unplug(page,true);
   await page.click('#controller-check-open');
   await expect(page.locator('#controller-raw')).toContainText('Test controller (odd layout)');
-  await page.click('[data-remap="brake"]');
+  await setControl(page,'brake');
   await pad(page,5,true);
   const brakeRow=page.locator('#controller-actions tr').filter({has:page.locator('[data-remap="brake"]')});
   await expect(brakeRow).toContainText('button 5');
@@ -261,7 +274,7 @@ test('G10: controls set on the controller check are kept: part-way (Cancel) and,
   await expect(page.locator('#viewer-drive-status')).toContainText('Controller checked: Test controller (odd layout)');
   // Calibrating the viewer in between leaves the controller as it was.
   await page.click('#viewer-calibrate');
-  await expect.poll(()=>read(page,'viewer().mode')).toBe('calibration');
+  await inHeadset(page,'calibration');
   await look(page,0,0);
   await page.waitForTimeout(3500);
   const done=aimAt({x:EYE.x+.35,y:EYE.y+.02-.29-.07,z:EYE.z-1.3+.02});
@@ -294,7 +307,7 @@ test('G10: calibration: eye spacing from 63 mm, adjustments saved per viewer, re
   await openExercise(page);
   await expect(page.locator('#viewer-summary')).toContainText('provisional');
   await page.click('#viewer-calibrate');
-  await expect.poll(()=>read(page,'viewer().mode')).toBe('calibration');
+  await inHeadset(page,'calibration');
   expect((await read(page,'viewer()')).settings.ipdMm).toBe(63);
   // Eye spacing "+" by gaze (first setting, below the title and the instruction line; right-hand button).
   // (The menu panel: viewerHud MENU, 0.9 × 0.58 m at 1.3 m, lines 104 px apart from 100 px on a 990 px texture.)
@@ -339,7 +352,7 @@ test('G10: calibration: eye spacing from 63 mm, adjustments saved per viewer, re
   expect((await read(page,'viewer()')).settings.ipdMm).toBe(63);
   await page.selectOption('#viewer-slot','Viewer 1');
   await page.click('#viewer-calibrate');
-  await expect.poll(()=>read(page,'viewer().mode')).toBe('calibration');
+  await inHeadset(page,'calibration');
   // Look straight ahead while the viewer settles after the reload, then at Reset.
   await look(page,0,0);
   await page.waitForTimeout(1500);
@@ -365,7 +378,7 @@ test('G10: mock test in the headset: the tell me question and its answers are sh
   await page.click('#viewer-details > summary');
   await checkController(page);
   await page.click('#viewer-drive');
-  await expect.poll(()=>read(page,'viewer().mode')).toBe('driving');
+  await inHeadset(page,'driving');
   await look(page,0,0);
   await page.waitForTimeout(3500);
   await tap(page,LAYOUT.brake,async()=>!(await read(page,'viewer().starting')));
@@ -398,11 +411,11 @@ test('G10: steering in the headset: chosen on the controller screen or with Sign
   await expect(page.locator('#controller-saved')).toContainText('✓ Saved on this phone for Test controller (odd layout): Accelerate button 1, Brake button 0');
   await expect(page.locator('#controller-saved')).toContainText('Checked: ready to drive');
   // This controller reports no standard layout: the stick is set like any other control (pushed either way).
-  await page.click('[data-remap="steer"]');
+  await setControl(page,'steer');
   await page.evaluate(()=>{(window as any).__pad.axes[0]=-.95});
   await expect(page.locator('#controller-actions tr').filter({has:page.locator('[data-remap="steer"]')})).toContainText('stick/axis 0 +');
   await page.evaluate(()=>{(window as any).__pad.axes[0]=0});
-  await page.click('[data-remap="view"]');
+  await setControl(page,'view');
   await pad(page,5,true);
   await expect(page.locator('#controller-actions tr').filter({has:page.locator('[data-remap="view"]')})).toContainText('button 5');
   await pad(page,5,false);
@@ -411,7 +424,7 @@ test('G10: steering in the headset: chosen on the controller screen or with Sign
   await page.click('#controller-cancel');
 
   await page.click('#viewer-drive');
-  await expect.poll(()=>read(page,'viewer().mode')).toBe('driving');
+  await inHeadset(page,'driving');
   await look(page,0,0);
   await page.waitForTimeout(3300);
   expect(await read(page,'steering()')).toBe('stick');
@@ -434,14 +447,14 @@ test('G10: steering in the headset: chosen on the controller screen or with Sign
   await expect.poll(async()=>(await read(page,'vehicle()')).speed,{timeout:20_000}).toBeLessThan(.05);
   await pad(page,LAYOUT.brake,false);
   await page.evaluate(()=>{(window as any).__pad.axes[0]=.9});
-  await expect.poll(async()=>(await read(page,'lastControls()')).steer).toBeGreaterThan(.6);
+  await expect.poll(async()=>(await read(page,'lastControls()')).steer,{timeout:30_000}).toBeGreaterThan(.6);
   await page.evaluate(()=>{(window as any).__pad.axes[0]=0});
-  await expect.poll(async()=>(await read(page,'lastControls()')).steer).toBe(0);
+  await expect.poll(async()=>(await read(page,'lastControls()')).steer,{timeout:30_000}).toBe(0);
   // Change view (set to button 5 on this controller): behind the car and back; the stick still steers from there.
   await tap(page,5,async()=>(await read(page,'behind()')).on);
   expect((await read(page,'behind()')).carModel).toBe(true);
   await page.evaluate(()=>{(window as any).__pad.axes[0]=-.9});
-  await expect.poll(async()=>(await read(page,'lastControls()')).steer).toBeLessThan(-.6);
+  await expect.poll(async()=>(await read(page,'lastControls()')).steer,{timeout:30_000}).toBeLessThan(-.6);
   await page.evaluate(()=>{(window as any).__pad.axes[0]=0});
   await page.waitForTimeout(1200);
   expect((await read(page,'behind()')).seconds).toBeGreaterThan(.5);
@@ -462,7 +475,7 @@ test('G10: a controller checked before: Done is ready straight away; on the scre
   await expect(page.locator('#controller-done')).toBeEnabled();
   await expect(page.locator('#controller-done')).toHaveText('Done');
   // Set one control again: that one must be pressed before Done, and Done says so.
-  await page.click('[data-remap="pause"]');
+  await setControl(page,'pause');
   await pad(page,11,true);
   await expect(page.locator('#controller-actions tr').filter({has:page.locator('[data-remap="pause"]')})).toContainText('button 11');
   await pad(page,11,false);

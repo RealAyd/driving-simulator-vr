@@ -1,8 +1,9 @@
 import {describe,expect,it} from 'vitest';
 import type {Location} from '../../src/contracts';
 import {ALL_ROUTES} from '../../src/decision/routes';
-import {polesOf} from '../../src/world/lightView';
-import {pointAtAlong,surfaceAt} from '../../src/world/roadGeometry';
+import {hides,lightViews,polesOf} from '../../src/world/lightView';
+import {oneWayEnds} from '../../src/world/oneWay';
+import {pointAtAlong,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {onAlong} from '../../src/world/roadRun';
 import {limitChangeInto} from '../../src/world/signage';
 import {hiddenFrom} from '../../src/world/signView';
@@ -89,4 +90,48 @@ describe('signs',()=>{
     expect(hiddenFrom(sign,[{x:0,z:2,half:.05,from:0,to:6}])).toBe(0);
     expect(hiddenFrom(sign,[{...board(0,2),to:1.5,from:0}])).toBe(0);
   });
+});
+
+describe('one-way streets',()=>{
+  const one=(id:string,points:[number,number][]):Road=>({...road(id,30,points),oneway:true}) as Road;
+  const place=(...roads:Road[])=>({...at(...roads),junctions:[],crossings:[],signals:[]}) as unknown as Location;
+  const main=road('main',30,[[-100,0],[0,0]]),east=road('main-2',30,[[0,0],[100,0]]),ends=(l:Location)=>oneWayEnds(l).map(e=>`${e.road.id} ${e.out?'out':'in'}`).sort();
+  it('one between two roads: an arrow where it begins, no entry where it ends, over the map\'s cuts',()=>{
+    const far=road('far',30,[[-100,90],[0,90]]),far2=road('far-2',30,[[0,90],[100,90]]);
+    expect(ends(place(main,east,far,far2,one('a',[[0,0],[0,90]])))).toEqual(['a in','a out']);
+    expect(ends(place(main,east,far,far2,one('a',[[0,0],[0,30]]),one('b',[[0,30],[0,90]])))).toEqual(['a in','b out']);
+  });
+  it('none for the two halves of a dual carriageway, nor for a corner cut off in a junction',()=>{
+    expect(ends(place(main,one('out',[[0,0],[10,5],[200,5]]),one('back',[[200,-5],[10,-5],[0,0]]),road('on',30,[[200,5],[200,-5]])))).toEqual([]);
+    expect(ends(place(main,east,road('side',30,[[20,20],[20,100]]),one('slip',[[0,0],[20,20]])))).toEqual([]);
+  });
+  it('stand on both sides of the way out, facing whoever would turn in, and hide no light and no other sign (Southport)',async()=>{
+    const {place,signs}=await scene('southport-liverpool-route-1'),found=oneWayEnds(place),no=signs.panels.filter(p=>p.face.kind==='no-entry'),arrows=signs.panels.filter(p=>p.face.kind==='one-way');
+    expect(found.length).toBeGreaterThan(10);expect(arrows.length).toBeGreaterThan(5);
+    expect(no.length).toBeGreaterThan(1.5*found.filter(e=>e.out).length);
+    for(const p of [...no,...arrows]){
+      const road=place.roads.find(r=>p.id.includes(r.id)&&r.oneway)!,s=sampleRoad(road,p.x,p.z),with_=s.direction.x*p.normal.x+s.direction.z*p.normal.z;
+      expect(p.face.kind==='no-entry'?with_:-with_,p.id).toBeGreaterThan(.7);
+    }
+    const views=lightViews(place);
+    expect([...no,...arrows].filter(p=>views.some(v=>hides(v,{x:p.x,z:p.z,half:p.width/2,from:p.y-p.height/2,to:p.y+p.height/2,normal:p.normal})>0)).map(p=>p.id)).toEqual([]);
+  },LONG);
+});
+
+describe('zig-zags at a crossing with lights',()=>{
+  const marks=async(id:string,crossing:string,side:1|-1)=>{
+    const {place}=await scene(id),{zigzagsAt,junctionMouths}=await import('../../src/world/junctionControls'),c=place.crossings.find(q=>q.id===crossing)!,road=place.roads.find(r=>r.id===c.roadId)!;
+    const by=new Map<number,number[]>();
+    for(const {mark,a,b} of zigzagsAt(place,c,side,junctionMouths(place)).marks)by.set(mark,[...by.get(mark)??[],sampleRoad(road,(a.x+b.x)/2,(a.z+b.z)/2).lateral].sort((x,y)=>x-y));
+    return {by,road};
+  };
+  it('beside a side road only the line at its own kerb stops (White Hart Lane, Tottenham: all three did)',async()=>{
+    const {by}=await marks('tottenham-route-1','signal-38458677',1);
+    expect([...by.values()].map(l=>l.length)).toEqual([3,3,3,2,2,2,2,3]);
+  },LONG);
+  it('between two lanes that go the same way too, where the lane line is bare (Milton Road, Cambridge)',async()=>{
+    const {by,road}=await marks('cambridge-brookmount-court-route-1','signal-513928669',1),{lanesEach}=await import('../../src/world/roadLanes'),{ahead,back}=lanesEach(road);
+    expect(ahead+back).toBe(3);
+    expect(by.get(0)).toHaveLength(4);
+  },LONG);
 });
