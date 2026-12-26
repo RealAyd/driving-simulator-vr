@@ -1,4 +1,4 @@
-Part 7 of 8, ff872499: 45 of 51 routes, 133 sheets, the rest to come.
+Part 7 of 8, ff872499: 51 routes, 175 sheets, all looked at (148 of 50 routes, 19 doubtful, 8 of Cumnock 1, a scenario each).
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -9,9 +9,9 @@ Part 7 of 8, ff872499: 45 of 51 routes, 133 sheets, the rest to come.
 | subject too small | 1 | mill-hill-london-1 13 | bunns-pedestrian / approach | The one stepping off is a dark speck on the bend, one of several walkers |
 | car on the line | 2 | west-didsbury-manchester-1 1 | princess-lights-east / approach | On the line between the two lanes our way (0.52 m over), 20.8 mph, lights ahead |
 | indicator dark | 1 | swindon-1 15 | fenn-close-right / clear | Right signal is on, but the lamp behind is only red on the phone on its side; lit in the upright picture |
-| never asked | 3 | cumnock-1 0 | whole route / first try | The app crashed: "Cannot read properties of undefined (reading 'thing')", turnWheels in src/world/peopleWith/peopleWith.ts. With 14 kept, gearOf() drops the gear of someone drawn in the same step (nodes are enabled only after the loop) |
+| never asked | 3 | cumnock-1 1 | whole route / every try | The app crashes each time (three tries, one with other traffic): "Cannot read properties of undefined (reading 'thing')", turnWheels in src/world/peopleWith/peopleWith.ts. With 14 kept, gearOf() drops the gear of someone drawn in the same step (nodes are enabled only after the loop). Looked at one scenario at a time instead |
 | words do not fit | 3 | hendon-london-1 10 | aerodrome-left / approach | "On green", "even on green", and the light beside the car shows red and amber |
-| subject covered | 2 | hendon-london-1 10 | aerodrome-left / approach | The pedestrian it is about is behind the corner house, not in the picture |
+| subject too small | 1 | hendon-london-1 10 | aerodrome-left / approach | The pedestrian it is about is a few pixels at the corner, by the far light, before brick houses |
 | subject too small | 1 | hendon-london-1 14 | heritage-right / approach | The brown car coming is a dark speck far ahead, by the lamp post |
 | signs and lines | 2 | loughborough-1 16 | forest-roundabout / approach, clear | To give way at a green light: the lights beside the car are green, no give way or stop line is painted; a learner reads green as go (16, 17) |
 | empty street | 1 | loughborough-1 12 | several / approach, clear | Nobody at the roundabouts (12-17) |
@@ -80,3 +80,9 @@ Part 7 of 8, ff872499: 45 of 51 routes, 133 sheets, the rest to come.
 | subject too small | 1 | barrow-in-furness-1 12 | ramsden-zebra / approach | The zebra lies edge-on, a white streak; the one stepping on is a dark speck between two walkers |
 | empty street | 1 | barrow-in-furness-1 4 | several / approach, clear | Nobody at the roundabout and the zebra (4, 13) |
 | subject covered | 1 | leicester-cannock-street-1 13 | wenlock-right / clear | The Cannock Street name plate stands before the learner's car, seen from high up |
+| subject covered | 1 | wick-1 10 | station-mini / approach, clear | A street name plate stands across the learner's car, seen small from high over the harbour (9, 10) |
+| light not to be read | 1 | fraserburgh-1 13 | broad-lights / approach | The red light is a few pixels before a shop front of the same colours |
+| empty street | 1 | forfar-1 4 | glamis-right / approach, clear | Nobody about (4, 5) |
+| car on the line | 1 | inveraray-1 13 | front-right / approach, clear | 0.23 m over the middle of a narrow road at the give way line; no line is painted (13, 14) |
+| empty street | 1 | lochgilphead-1 5 | manse-right / approach, clear | Nobody about (5, 6) |
+| subject covered | 1 | cumnock-1 13 | ayr-mini / clear | A flat roof fills the lower left; the learner's car is small behind a street name plate |
