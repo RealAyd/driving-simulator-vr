@@ -1,0 +1,24 @@
+{
+ "centre": "birmingham-kingstanding",
+ "scene": "birmingham-kingstanding-route-1",
+ "had": 4,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "birmingham-kingstanding-8",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "chingford-right [traffic] clear: traffic-23 (508, 211) in its junction"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 52,
+ "on": "d3b6ca0f5"
+}
