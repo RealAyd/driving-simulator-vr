@@ -1,5 +1,5 @@
-commit 8a5be6f577e4e01958f2122813d4eecb481380df
-routes barrow-in-furness-1:14,basildon-1:14,basildon-1:skip,bedford-2:14,blackpool-1:14,bodmin-1:4,brentwood-1:14,brentwood-1:skip,bridgend-1:14,colchester-2:skip,crieff-1:14,derby-alvaston-1:4,durham-2:14,durham-2:4,enfield-innova-1:14,exeter-1:4,exeter-1:skip,farnborough-2:4,featherstone-1:skip,fraserburgh-1:4,glasgow-baillieston-2:14,grangemouth-1:4,hastings-ore-1:14,irvine-1:4,lanark-1:14,morden-london-2:14,nuneaton-1:14,preston-1:4,redhill-aerodrome-1:skip,rochdale-manchester-1:14,steeton-1:skip,swindon-2:4,telford-1:14,tottenham-1:4,tottenham-1:skip,ullapool-1:skip,uxbridge-london-1:4
+commit 768b491f5dd06557a8172f4ccb43c8862cdea20b
+routes durham-3:4,durham-3:14,durham-3:skip,trowbridge-1:4,trowbridge-1:14,trowbridge-1:skip,enfield-innova-4:4,enfield-innova-4:14,enfield-innova-4:skip,preston-2:4,preston-2:14,preston-2:skip,bredbury-manchester-1:4,bredbury-manchester-1:14,bredbury-manchester-1:skip,elgin-1:4,elgin-1:14,elgin-1:skip,isleworth-fleming-way-2:4,isleworth-fleming-way-2:14,isleworth-fleming-way-2:skip,west-wickham-london-4:4,west-wickham-london-4:14,west-wickham-london-4:skip,uxbridge-london-1:4,uxbridge-london-1:14,uxbridge-london-1:skip,uxbridge-london-2:4,uxbridge-london-2:14,uxbridge-london-2:skip,high-wycombe-1:4,high-wycombe-1:14,high-wycombe-1:skip,sheffield-middlewood-road-2:4,sheffield-middlewood-road-2:14,sheffield-middlewood-road-2:skip,colchester-2:4,colchester-2:14,colchester-2:skip,newton-stewart-1:4,newton-stewart-1:14,newton-stewart-1:skip
 others each
-machines 13
-note the 37 red drives of the first full pass, once more
+machines 14
+note the crossing roads' lights, before the final pass
