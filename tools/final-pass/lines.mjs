@@ -18,6 +18,7 @@ export function wrong(d){
   for(const p of d.pauses){
     if(p.kind==='stop'?p.speed>=.06:p.speed<=1.5)add(p.t,'the car',car(p),`${p.at}: ${p.speed} m/s where it should be ${p.kind==='stop'?'standing':'on the move'}`);
     if(p.misplaced)add(p.t,p.misplaced.split(': ')[1]?.split(' ')[0]??'',car(p),`its own road user out of place: ${p.misplaced}`);
+    if(p.colour)add(p.t,'the lights',car(p),p.colour);
     if(d.traffic)for(const q of p.quiet)add(p.t,q.split(' (')[0],spot(q),`everyday traffic in the junction at the question ${p.at}`);
   }
   if(d.closest<=2.2)add(second(d.closestWho),d.closestWho.split(' (')[0],spot(d.closestWho),`too near the car, ${d.closest} m`);

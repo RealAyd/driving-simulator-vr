@@ -16,7 +16,7 @@ export async function drive(...a){
   const r=await driveItself(...a),touched=globalThis.__touched,fs=await import(/* @vite-ignore */'node:fs');
   const [,only,traffic=0,seed,route,skip]=a,n=v=>+v.toFixed(2),sum=[r.driven,r.car.position.x,r.car.position.z,...r.pauses.flatMap(p=>[p.t,p.car.position.x,p.car.position.z,p.car.speed])].map(n).join();
   if(process.env.DRIVES&&only==null&&route)fs.appendFileSync(process.env.DRIVES,JSON.stringify({id:route.id,traffic,seed,skip:!!skip,passed:r.result?.passed??null,faults:(r.result?.faults??[]).map(f=>f.ruleId??JSON.stringify(f)),
-    pauses:r.pauses.map(p=>({at:p.at.challenge.id+'/'+p.at.stage.id,kind:p.at.place.pause.kind,t:n(p.t),x:n(p.car.position.x),z:n(p.car.position.z),speed:n(p.car.speed),quiet:p.quiet,misplaced:p.at.challenge.passed||typeof misplaced!=='function'?null:misplaced(p)})),
+    pauses:r.pauses.map(p=>({at:p.at.challenge.id+'/'+p.at.stage.id,kind:p.at.place.pause.kind,t:n(p.t),x:n(p.car.position.x),z:n(p.car.position.z),speed:n(p.car.speed),quiet:p.quiet,colour:typeof miscoloured==='function'?miscoloured(p):null,misplaced:p.at.challenge.passed||typeof misplaced!=='function'?null:misplaced(p)})),
     closest:n(r.closest),closestWho:r.closestWho,offAt:r.offAt,redAt:r.redAt,fixedHits:r.fixedHits,metWho:r.metWho,touches:touches(touched),closestTraffic:r.closestTraffic===Infinity?null:+r.closestTraffic.toFixed(4),closestTrafficWho:r.closestTrafficWho,stand:n(r.longestStand),standAt:r.standAt,driven:n(r.driven),sum})+'\\n');
   return r;
 }
