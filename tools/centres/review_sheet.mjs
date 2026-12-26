@@ -82,7 +82,11 @@ export async function sheet({E,samples,metresToMeet,prepareRoundabouts},route,{p
     const text=[said,c.where,c.title,...Object.values(c.place).map(p=>p.state),...c.stages.flatMap(s=>[s.explain,...s.rules.map(r=>r.fault?.message)])].map(short).join(' | ');
     if(/[—–]/.test(text))flags.push('a long dash in the words');
     const named=[...new Set([...text.matchAll(KIND)].map(m=>m[0].replace(/^(?:The|At|In|On|From|Into|Along|Up|Down|Past|Mirrors|Right|Left|Look|Turn|Take|After|Before|When|With|Your|Out|Of|To|And|For)\s+/,'')))];
-    for(const nm of named){if(known.has(nm))continue;const w=nm.split(' ').slice(-2).join(' ');if([...known].some(k=>k===w||k.endsWith(w)&&nm.endsWith(k)))continue;flags.push(`names "${nm}": not a road in this scene`)}
+    // (KIND finds part of some names: "Boulevard" of Boulevard St Brieuc, "Drive" of The Drive, "Spring Gardens" of a name in two languages. Such
+    // a part is right where all of it stands inside a road's whole name, or its name in one of the languages, everywhere the words have it.)
+    const whole=[...known].flatMap(k=>[k,...k.split(' / ')]).map(k=>k.toLowerCase()),low=text.toLowerCase(),places=q=>{const l=[];for(let i=low.indexOf(q);i>=0;i=low.indexOf(q,i+1))if(!/[a-z]/.test(low[i-1]??' ')&&!/[a-z]/.test(low[i+q.length]??' '))l.push([i,i+q.length]);return l};
+    const inWhole=nm=>{const q=nm.toLowerCase(),around=whole.filter(k=>k.includes(q)).flatMap(places),all=places(q);return all.length>0&&all.every(([i,j])=>around.some(([a,b])=>a<=i&&j<=b))};
+    for(const nm of named){if(known.has(nm)||inWhole(nm))continue;const w=nm.split(' ').slice(-2).join(' ');if([...known].some(k=>k===w||k.endsWith(w)&&nm.endsWith(k)))continue;flags.push(`names "${nm}": not a road in this scene`)}
     for(const nm of named.filter(k=>known.has(k))){const d=Math.min(...asMapped.roads.filter(r=>r.name===nm).map(r=>roadDist(r,at(path,cum,sP))));if(d>220&&!short(c.where).includes(nm))flags.push(`names ${nm}, ${r0(d)} m away`)}
     for(const m of text.matchAll(/\b(\d0) ?mph\b/g))if(![limit(own),limit(there),limit(into)].includes(Number(m[1])))flags.push(`says ${m[1]} mph; the map has ${[...new Set([limit(own),limit(there),limit(into)])].join('/')}`);
     // Pulling up or moving off: what is close to the car there.
