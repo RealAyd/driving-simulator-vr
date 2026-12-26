@@ -18,7 +18,8 @@ export const KINDS={
 /**
  * Kinds no set is given for now, and why.
  * The motorbike at roadworks: as the car may go, the camera turns aside after it and shows no roadworks (Brentwood, Mascalls Lane).
- * The other two: where the car still keeps to the middle of its lane, the works are too small in the picture to be told.
+ * The other two (all three are on the Practice Ladder, and wanted back): the works are too small in the picture as the question comes. What is
+ * missing: works at least 40 pixels wide on a phone at that moment, by the question coming nearer or the app's camera drawing them larger.
  */
 export const HELD=new Set(['works-motorbike','works','works-clear']);
 

@@ -66,6 +66,9 @@ export function offers(E,C,W,X){
     return true;
   };
   const add=o=>{
+    // (The road a question says the car is on is the one it is on as it is asked, not the one of the crossing or the van ahead: some change their
+    // names in between. Sunderland, North Hylton Road and Washington Road.)
+    for(const [i,p] of Object.values(o.challenge.place).entries()){const on=/^On (.+?)[,.]/.exec(p.state)?.[1],s=o.stops[i];if(on&&s!==undefined&&on!==the(nameOf(W.road(s))??'')){why(on,`another name (${nameOf(W.road(s))}) where it is asked`);return}}
     // (Earlier on the same lane, on a road driven twice: the app would take the direction to be there.)
     const S0=W.at(o.said);o.twice=passes(W,S0,2.3).filter(s=>s<o.said-8);
     const pts=[W.at(o.said),W.at(o.end),...o.stops.map(W.at)],k=known(pts);
