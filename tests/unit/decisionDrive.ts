@@ -87,7 +87,9 @@ export async function asDriven(route:DecisionRoute):Promise<DecisionRoute>{
 const CAR_FRONT=2.2;
 
 /** `skip`: Skip ahead pressed whenever it is offered (as the app does it: the car put there at a standstill, traffic brought in again). */
-export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false){
+/** What a drive has come to while it is still going: `until` ends it early (the set builder, at the first thing wrong: tools/centres/sets/judge.mjs). */
+export interface SoFar{pauses:ReadonlyArray<{at:PausedAt;car:VehicleState;quiet:string[]}>;closest:number;closestTraffic:number;longestStand:number;wrong:number}
+export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false,until?:(soFar:SoFar)=>boolean){
   const {place,kerb,keepClear,obstacles,works}=await loadScene(written);
   const path=decisionPath(place,written,keepClear)!;
   // (Standing at its lines, as the app has it: nothing more to do where the caller has done it.)
@@ -288,6 +290,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       actors:[...actors.values()].filter(a=>a.started).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,pace:a.pace,travelled:a.travelled,path:a.path,atKerb:a.atKerb})),
       shown:[...actors.values()].filter(a=>a.seen).map(a=>a.id)});
     runner.update();
+    if(until?.({pauses,closest,closestTraffic,longestStand,wrong:offAt.length+redRun+fixedHits.length+metWho.length}))break;
   }
   // (Where each road user ended up, and what held the car last: diagnostics for a drive that did not finish.)
   const final=Object.fromEntries([...actors].map(([id,a])=>[id,`(${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) ${a.started?'started':'waiting'} ${a.speed.toFixed(1)} m/s, pace ${a.pace===null?'-':a.pace.toFixed(2)}, travelled ${a.travelled.toFixed(1)}`]));
