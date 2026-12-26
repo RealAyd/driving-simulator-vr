@@ -12,7 +12,7 @@ import {setEngine,ready,survey,clearWays} from './engine.mjs';
 import {loops} from './loops.mjs';
 import {choose,family,spots,TWO} from './choose.mjs';
 import {writeSet,titleOf,pretty} from './write.mjs';
-import {judgeKit,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
+import {judgeKit,knownShare,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
 import {num} from './centre.mjs';
 import {cornerOf,alongShift} from './ways.mjs';
 import {memory,ofCode} from './givenUp.mjs';
@@ -21,6 +21,7 @@ const TRAFFIC=process.argv.includes('--traffic'),args=process.argv.slice(2).filt
 const TO=+opt('to',10),ONLY=opt('only',null)?.split(',').map(Number),WAYS=+opt('ways',90),SEED=+opt('seed',1),OUT=opt('out','content/sets'),BAN=opt('ban',null),key=args[0];
 const t0=Date.now(),mins=()=>((Date.now()-t0)/60000).toFixed(1),say=(...a)=>console.log(`[${mins()}]`,...a);
 const E=await setEngine(),K=await judgeKit(E);let C=await ready(E,key);
+if(C.ev)K.known=new Set(C.knownRoads.keys());
 fs.mkdirSync(OUT,{recursive:true});
 
 // What the centre's sets have already: neither the same scenarios, nor the same mix again.
@@ -45,7 +46,7 @@ const batches=waysOf(C);
 function look(){
   const L=batches.shift()??[];let made=0;
   for(const round of L){
-    const v=survey(E,C,round,{carFrom:surveys.length});if(!v)continue;made++;if(v.W.moves.some(m=>corners_.has(cornerOf(m)))||C.rough.some(p=>{const n=v.W.near(p);return n.d<2.5&&Math.cos((v.W.head(n.s)-p.heading)*Math.PI/180)>.7}))continue;
+    const v=survey(E,C,round,{carFrom:surveys.length});if(!v||K.known&&knownShare(C.place,v.W.path,K.known)<50)continue;made++;if(v.W.moves.some(m=>corners_.has(cornerOf(m)))||C.rough.some(p=>{const n=v.W.near(p);return n.d<2.5&&Math.cos((v.W.head(n.s)-p.heading)*Math.PI/180)>.7}))continue;
     v.offers=v.offers.filter(o=>!isThere(v.W,o));v.round=round;v.no=surveys.length;surveys.push(v);for(const o of v.offers)every.set(o.key,o);
   }
   say(`${made} ways round looked at, ${surveys.length} in all; ${every.size} different scenarios, ${[...every.values()].filter(o=>o.known).length} at known junctions`);

@@ -38,7 +38,7 @@ describe('the sets written as data',()=>{
     const files=new Set(examinerClips.files);void examinerPhrases;
     for(const r of ALL_ROUTES.filter(r=>ids.includes(r.id)))for(const c of r.challenges)for(const s of sentences(c.instruction))expect(files.has(phraseFile(s)),`${r.id} ${c.id}: ${s}`).toBe(true);
   });
-  it('each has its number of scenarios, pulling up and moving off among them, and a varied mix',()=>{
+  it('each has its number of scenarios, and a varied mix',()=>{
     for(const r of ALL_ROUTES.filter(r=>ids.includes(r.id))){
       expect(r.challenges.length,r.id).toBe(challengesFor(r.id));
       expect(new Set(r.challenges.map(kindOf)).size,r.id).toBeGreaterThanOrEqual(6);

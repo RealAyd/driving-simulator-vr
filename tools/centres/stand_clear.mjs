@@ -1,0 +1,80 @@
+// Where a scenario has the learner's car, a parked van or somebody crossing as no examiner would have it: the car's side near the middle line
+// where it is not turning right (begun to go out round something it is to wait behind); stopped at the kerb on or by a school's KEEP CLEAR
+// or a crossing's zigzags; and someone on a crossing that is not drawn there, or that ends on no pavement.
+//
+//   node tools/centres/stand_clear.mjs <route ids, or files of sets: content/sets/unchecked/*.json> [--list]
+//
+// A line a place, and at the end the sets with one (--list: only these, one a line). Nothing else printed: well.
+import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {cumOf,at,r1} from './draft/lib.mjs';
+import {overKit} from './over_at_line.mjs';
+
+/** Half the learner's car across and along; its side is to be this far from the middle line (metres), or, in a lane too narrow for that,
+ * within NEARLY of where the middle of the lane has it. */
+const HALF=.875,LONG=2.15,FROM_MIDDLE=.4,NEARLY=.05;
+/** A car at the kerb is this far from the ends of such markings (metres), and this far to the side of them. */
+const ROOM=5,ASIDE=.5;
+/** Someone crossing is on the marks of a crossing drawn within this (metres). */
+const DRAWN=3;
+/** Half a parked vehicle across and along (metres). */
+const PARKED={van:[1,2.7],car:[.9,2.2]};
+
+export async function clearKit(E,over){return {over:over??await overKit(E),surfaceAt:E.surfaceAt,RoadPaint:(await E.L('/src/world/roadPaint.ts')).RoadPaint,paint:new WeakMap()}}
+
+/** `path`: the car's planned way (decisionPath). */
+export function standClear(K,r,{place},path){
+  const {withStops,Way,placeRoutePoints,G,L}=K.over,out=[],cum=cumOf(path),way=new Way(path),app=withStops(place,r,path),points=placeRoutePoints(app,path),seen=new Set();
+  for(const c of app.challenges){
+    // (Turning right it waits just left of the middle; the one that has moved off is on its way out.)
+    const right=/\bright\b|moving off/i.test(c.title);
+    for(const st of c.stages){
+      const q=c.place[st.id];if(right)continue;
+      const s=points.get(q.pause.at),key=`${c.id} ${s.toFixed(1)}`;if(seen.has(key))continue;seen.add(key);
+      const m=at(path,cum,s),f=way.dir(s);let on=null;
+      for(const road of G.roadsNear(place.roads,m.x,m.z)){const k=G.sampleRoad(road,m.x,m.z),same=k.direction.x*f.x+k.direction.z*f.z;if(k.distance<=G.roadHalfWidth(road)&&Math.abs(same)>=.9&&(!on||k.distance<on.k.distance))on={road,k,same}}
+      if(!on||on.road.oneway||on.road.lanes.count!==2)continue;
+      const dir=on.same>0?1:-1,middle=L.dividerOf(on.road)*dir,left=-(dir*on.k.lateral+HALF+middle),lane=(G.roadHalfWidth(on.road)-middle)/2-HALF;
+      if(left<Math.min(FROM_MIDDLE,lane-NEARLY))out.push({challenge:c.id,check:'near the middle',text:`${st.id}: ${q.pause.kind==='stop'?'stands':'is'} ${Math.max(0,left).toFixed(2)} m from the middle line p(${r1(m.x)},${r1(m.z)})`});
+    }
+  }
+  if(!K.paint.has(place))K.paint.set(place,new K.RoadPaint(place).markings.filter(m=>['school','zigzag','crossing','zebra'].includes(m.kind)));
+  const all=K.paint.get(place),marks=all.filter(m=>m.kind==='school'||m.kind==='zigzag'),on=(x,z,h,half,long)=>marks.find(m=>m.strokes.some(({a,b})=>{
+    const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.3)),fx=Math.sin(h),fz=-Math.cos(h);
+    for(let i=0;i<=n;i++){const dx=a.x+(b.x-a.x)*i/n-x,dz=a.z+(b.z-a.z)*i/n-z;if(Math.abs(dx*fx+dz*fz)<long+ROOM&&Math.abs(dx*fz-dz*fx)<half+ASIDE)return true}
+    return false;
+  })),NAME={school:"a school's KEEP CLEAR",zigzag:"a crossing's zigzags"};
+  for(const c of app.challenges)if(/pull(ing)? up/i.test(c.title)&&c.place.stopped){
+    const s=points.get(c.place.stopped.pause.at),m=at(path,cum,s),f=way.dir(s),k=on(m.x,m.z,Math.atan2(f.x,-f.z),HALF,LONG);
+    if(k)out.push({challenge:c.id,check:'pull-up',text:`stops on, or within ${ROOM} m of, ${NAME[k.kind]} p(${r1(m.x)},${r1(m.z)})`});
+  }
+  for(const p of r.parked??[]){
+    const [half,long]=PARKED[p.kind==='van'?'van':'car'],k=on(p.x,p.z,(p.headingDeg??0)*Math.PI/180,half,long);if(!k)continue;
+    const near=app.challenges.map(c=>({c,d:Math.min(...Object.values(c.place).map(v=>Math.hypot(v.pause.at.x-p.x,v.pause.at.z-p.z)))})).sort((a,b)=>a.d-b.d)[0];
+    out.push({challenge:near?.c.id??null,check:'parked',text:`a parked ${p.kind??'car'} on, or within ${ROOM} m of, ${NAME[k.kind]} p(${r1(p.x)},${r1(p.z)})`});
+  }
+  // (Someone the words have on a crossing: at lights, a zebra, a signal crossing.)
+  for(const c of app.challenges){
+    if(!/crossing|lights/i.test(c.title)||/side road/i.test(c.title))continue;
+    const a=r.actors.find(a=>a.kind==='pedestrian'&&c.starts.some(s=>s.actor===a.id));if(!a)continue;
+    const near=p=>all.some(m=>(m.kind==='crossing'||m.kind==='zebra')&&m.strokes.some(({a:u,b:v})=>Math.min(Math.hypot(u.x-p.x,u.z-p.z),Math.hypot(v.x-p.x,v.z-p.z),Math.hypot((u.x+v.x)/2-p.x,(u.z+v.z)/2-p.z))<DRAWN)),mid=a.path[a.path.length>>1];
+    if(!near(mid))out.push({challenge:c.id,check:'crossing',text:`nobody is to cross here: no crossing is drawn p(${r1(mid.x)},${r1(mid.z)})`});
+    for(const e of [a.path[0],a.path.at(-1)])if(K.surfaceAt(place,e.x,e.z)?.kind!=='pavement')out.push({challenge:c.id,check:'crossing',text:`the crossing has no pavement at one end p(${r1(e.x)},${r1(e.z)})`});
+  }
+  return out;
+}
+
+/** (Not waited for here: judge.mjs reads this file too.) */
+async function main(){
+  const LIST=process.argv.includes('--list'),args=process.argv.slice(2).filter(a=>!a.startsWith('--'));
+  if(!args.length){console.log('node tools/centres/stand_clear.mjs <route ids or set files> [--list]');process.exit(1)}
+  const {setEngine}=await import('./sets/engine.mjs'),{judgeKit}=await import('./sets/judge.mjs'),E=await setEngine(),J=await judgeKit(E),K=J.clearKit,{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),bad=[];
+  for(const a of args){
+    const r=a.endsWith('.json')?J.route(JSON.parse(fs.readFileSync(a,'utf8'))):ALL_ROUTES.find(q=>q.id===a);if(!r){console.log(`${a}: no such route`);process.exitCode=1;continue}
+    const scene=await E.loadScene(r),path=E.decisionPath(scene.place,r,scene.keepClear),l=path?standClear(K,r,scene,path):[{challenge:null,check:'plan',text:'no way'}];
+    if(l.length)bad.push(r.id);if(!LIST)for(const f of l)console.log(`${r.id}/${f.challenge} [${f.check}] ${f.text}`);
+  }
+  if(LIST)console.log(bad.join('\n'));else console.log(`${args.length} sets, ${bad.length} with a fault: ${bad.join(' ')}`);
+  process.exit();
+}
+if(import.meta.url===pathToFileURL(process.argv[1]).href)main();

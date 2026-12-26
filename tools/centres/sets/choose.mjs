@@ -24,8 +24,13 @@ export const spots=o=>[o.key.slice(o.key.indexOf('|')+1),`${family(o)}|${o.stree
  * `atKnown`: how many must be at known junctions (the owner's bar: two).
  * Null when none fits.
  */
-export function choose(W,offers,{count=8,used=new Set(),had={},banned=new Set(),knownEach=9,width=700,exclude=new Set(),rare={each:9,families:new Set()},sets=0,most:many=MOST,seen=new Map(),atKnown=2}={}){
-  const list=offers.filter(o=>!HELD.has(o.kind)&&!used.has(o.key)&&!banned.has(o.key)&&!exclude.has(o.key)).sort((a,b)=>a.said-b.said),slots=count-1;
+export function choose(W,offers,how={}){
+  // (Pulling up is in every set but where half the centre's have it already and there are eight others: they are not to feel alike.)
+  const {had={},sets=0}=how;
+  return sets>1&&(had.pull??0)/sets>=.5&&best(W,offers,{...how,pull:false})||best(W,offers,how);
+}
+function best(W,offers,{pull=true,count=8,used=new Set(),had={},banned=new Set(),knownEach=9,width=700,exclude=new Set(),rare={each:9,families:new Set()},sets=0,most:many=MOST,seen=new Map(),atKnown=2}={}){
+  const list=offers.filter(o=>!HELD.has(o.kind)&&!used.has(o.key)&&!banned.has(o.key)&&!exclude.has(o.key)&&(pull||family(o)!=='pull')).sort((a,b)=>a.said-b.said),slots=pull?count-1:count;
   const most=Math.max(1,...Object.values(had)),// (In more than half the centre's sets already, there being places for it on any street: the others' turn.)
     often=f=>f!=='pull'&&sets>1&&(had[f]??0)/sets>.5,want=o=>{const f=family(o),h=had[f]??0;return KINDS[o.kind].worth*(1+.55*(1-h/most))*(often(f)?.35:1)};
   // (Somewhere else than the centre's other sets, where there is somewhere else.)
@@ -52,6 +57,6 @@ export function choose(W,offers,{count=8,used=new Set(),had={},banned=new Set(),
     layer=[0,1,2].flatMap(q=>layer.filter(b=>Math.min(2,b.known)===q).slice(0,width/3));
     if(!layer.length)return null;
   }
-  const whole=layer.filter(b=>b.n.pull&&b.known>=atKnown&&(b.gap||W.length-b.end>SKIP+20)).sort((a,b)=>b.sc-a.sc)[0];
+  const whole=layer.filter(b=>(b.n.pull||!pull)&&b.known>=atKnown&&(b.gap||W.length-b.end>SKIP+20)).sort((a,b)=>b.sc-a.sc)[0];
   return whole??null;
 }
