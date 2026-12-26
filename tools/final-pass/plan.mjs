@@ -31,10 +31,15 @@ if(process.argv[5]==='try'){
 if(process.argv[5]==='browser'){
   console.log(JSON.stringify(process.argv[3].split(',').map(f=>({name:`browser-${f}`,browser:true,run:[{tool:'browser',cmd:`npx playwright test ${f}`}]}))));process.exit(0);
 }
-// (`final` for the others: every set once in pattern 14 and once in pattern 4, the named sets' own drives, and the browser suite.)
+// (`each` for the others: these drives alone, one command each, the routes as set:14, set:4 or set:skip.)
+if(process.argv[5]==='each'){
+  const runs=process.argv[3].split(',').map(d=>d.split(':')).map(([id,p])=>({tool:'drives',cmd:`ROUTES=${id} npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=7200000 -t '${p==='skip'?'with Skip ahead':`pattern ${p}\\)`}'`})),n=Math.ceil(runs.length/3);
+  console.log(JSON.stringify(Array.from({length:n},(_,k)=>({name:`each-${k+1}`,browser:false,run:runs.filter((_,i)=>i%n===k)}))));process.exit(0);
+}
+// (`final` for the others: every set once in pattern 14 and once in pattern 4, the named sets' own drives, the browser suite, and then Skip ahead.)
 if(process.argv[5]==='final'){
-  const drives=PARTS.filter(p=>/^drives-\d/.test(p.name)).map(p=>({name:`patterns-${p.name.slice(7)}`,browser:false,run:p.run.map(r=>({...r,cmd:`${r.cmd} -t 'background traffic'`}))}));
-  console.log(JSON.stringify([...drives,...PARTS.filter(p=>/^(drives-named|browser)/.test(p.name)).map(p=>({name:p.name,browser:!!p.browser}))]));process.exit(0);
+  const drives=(name,which)=>PARTS.filter(p=>/^drives-\d/.test(p.name)).map(p=>({name:`${name}-${p.name.slice(7)}`,browser:false,run:p.run.map(r=>({...r,cmd:`${r.cmd} -t '${which}'`}))}));
+  console.log(JSON.stringify([...drives('patterns','background traffic'),...PARTS.filter(p=>/^(drives-named|browser)/.test(p.name)).map(p=>({name:p.name,browser:!!p.browser})),...drives('skip','with Skip ahead')]));process.exit(0);
 }
 // (`p14`, or `p4skip`, for the others: every drive of those patterns alone, the first of a pass where a mend may still come.)
 if(/^p(14|4skip)$/.test(process.argv[5]??'')){

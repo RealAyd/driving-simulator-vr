@@ -1,5 +1,5 @@
-commit 261f2393592a62682abc2763cd390376c13c519f
-live 27f8a562cd598f5e890e67a9d9913a0fafa237f2
-only ^browser|^drives-named
-machines 7
-note the browser suite and the named sets' own drives on claude/realism-next-3
+commit 8a5be6f577e4e01958f2122813d4eecb481380df
+routes barrow-in-furness-1:14,basildon-1:14,basildon-1:skip,bedford-2:14,blackpool-1:14,bodmin-1:4,brentwood-1:14,brentwood-1:skip,bridgend-1:14,colchester-2:skip,crieff-1:14,derby-alvaston-1:4,durham-2:14,durham-2:4,enfield-innova-1:14,exeter-1:4,exeter-1:skip,farnborough-2:4,featherstone-1:skip,fraserburgh-1:4,glasgow-baillieston-2:14,grangemouth-1:4,hastings-ore-1:14,irvine-1:4,lanark-1:14,morden-london-2:14,nuneaton-1:14,preston-1:4,redhill-aerodrome-1:skip,rochdale-manchester-1:14,steeton-1:skip,swindon-2:4,telford-1:14,tottenham-1:4,tottenham-1:skip,ullapool-1:skip,uxbridge-london-1:4
+others each
+machines 13
+note the 37 red drives of the first full pass, once more
