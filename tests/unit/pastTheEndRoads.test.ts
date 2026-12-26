@@ -50,6 +50,11 @@ describe('driven on past the end of a mock test',()=>{
     expect(r.bad).toEqual([]);
     expect(r.metres).toBeGreaterThan(205);
   },60_000);
+  it('goes on by the way joined there in another lane than the car is in, not by one from beside it (Elgin, Alexandra Road)',async()=>{
+    const r=await driveOn('Elgin',2,'left',11.2,150);
+    expect(r.bad).toEqual([]);
+    expect(r.metres).toBeGreaterThan(145);
+  },60_000);
   it('rounds a corner the route ends at, and goes on (Stevenage, High Street; Mallusk)',async()=>{
     for(const [centre,seed] of [['Stevenage',4],['Mallusk',1]] as const){
       const r=await driveOn(centre,seed,'off',7,210);
