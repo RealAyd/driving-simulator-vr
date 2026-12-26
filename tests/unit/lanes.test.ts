@@ -181,6 +181,14 @@ describe('the way at a line and past what is parked',()=>{
     expect(least,'from the middle of what is parked').toBeGreaterThan(2.3);
     expect(turn,'the sharpest it turns on the way out').toBeLessThan(.3);
   },60_000);
+  // Before: still coming back in, .10 and .04 m from the middle of the road where it stopped, 15 to 19 m past a parked car.
+  for(const [id,challenge,stage] of [['chelmsford-2','primrose-emerge','line'],['isle-of-skye-portree-1','home-farm-pedestrian','held']] as const)it(`is back in its lane at a stop past what is parked (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id===challenge)!.place[stage]!.pause.at)!;
+    expect(-overMiddle(place,line.at(s),line.dir(s),-9),'from the middle line').toBeGreaterThan(.5);
+    let turn=0;for(let u=s-14;u<=s;u+=.25)turn=Math.max(turn,line.turn(u));
+    expect(turn,'the sharpest it turns coming in (.85: as tight as it goes)').toBeLessThan(.5);
+  },60_000);
 });
 
 describe('a question on the move',()=>{
