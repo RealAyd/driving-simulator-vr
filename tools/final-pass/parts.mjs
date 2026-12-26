@@ -67,7 +67,7 @@ export function others(ids,how){
   if(how==='full')return [...parts,...PARTS.filter(p=>!/^drives/.test(p.name))];
   if(how==='code')return [...parts,...PARTS.filter(p=>/^(first-in-line|free-drives|browser)/.test(p.name)),
     {name:'reds',run:[...tool('reds_seen','all',3),...tool('light_lines','--list'),...tool('on_foot','--check'),...tool('done_words','--check')]},
-    // (Lights are drawn by code, whatever the set's own data.)
-    {name:'lights',run:tool('lights_seen','all --list',3)}];
+    // (Lights, signs, lines and the ground are laid out by code too, whatever the set's own data.)
+    {name:'lights',run:[...tool('lights_seen','all --list',3),...[0,1,2].map(k=>({tool:'give_way',cmd:`node tools/centres/give_way.mjs --part ${k}/3`}))]},PARTS.find(p=>p.name==='tools-3')];
   return parts;
 }
