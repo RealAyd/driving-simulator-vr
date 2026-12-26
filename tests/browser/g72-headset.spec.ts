@@ -164,3 +164,23 @@ test('G72: in the headset the driver looks along the car whichever way it faces:
     await looks(faces,'going in again');
   }
 });
+
+test('G72: in a headset each mirror is drawn when the head turns to it',async({page})=>{
+  await page.route(/babylonjs\.com/,r=>r.abort());
+  await enter(page,'./?tiles=0');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
+  const drawn=(id:string)=>page.evaluate(id=>(window as any).__drivingPractice.mirrors().find((m:any)=>m.id===id).active,id);
+  // Degrees to the left of straight ahead.
+  const look=(yaw:number)=>page.evaluate(a=>(window as any).headset.quaternion.set(0,Math.sin(a/2),0,Math.cos(a/2)),yaw*Math.PI/180);
+  await look(35);
+  await expect.poll(()=>drawn('left-door'),{timeout:30_000}).toBe(true);
+  // (Its own picture: the street behind, where a glass never drawn is one colour all over.)
+  await expect.poll(()=>page.evaluate(async()=>{
+    const {scene}=(window as any).__drivingPractice.stillScene(),glass=scene.getMeshByName('mirror-glass-left-door').material.emissiveTexture,px=await glass.readPixels();
+    const colours=new Set<number>();for(let i=0;i<px.length;i+=4)colours.add(px[i]>>4<<8|px[i+1]>>4<<4|px[i+2]>>4);
+    return colours.size;
+  }),{timeout:30_000}).toBeGreaterThan(20);
+  await look(-80);
+  await expect.poll(()=>drawn('left-door'),{timeout:30_000}).toBe(false);
+  expect(await drawn('right-door')).toBe(true);
+});
