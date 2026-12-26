@@ -45,6 +45,11 @@ describe('lights the map has where a road is split in two',()=>{
     addMappedLights(place);
     expect(place.signals.map(g=>[g.kind,g.stops.length])).toEqual([['crossing',1],['crossing',1]]);
   });
+  it('keeps one apart from the next junction\'s where a question holds those red: the car would never get past it (Trowbridge 1)',async()=>{
+    const place=parseLocation(await raw('trowbridge-route-1')),own=lit(place,-58.5,139).find(s=>s.road==='longfield-road-1500300484')!.set;
+    expect(own.stops.map(s=>s.roadId)).toEqual(['longfield-road-1500300484']);
+    expect(lit(place,-68.4,101.7).some(s=>s.set===own)).toBe(false);
+  });
   it('leaves alone a road that does not go on there',async()=>{
     const place=await raw('preston-route-2');place.roads=place.roads.filter(r=>!r.id.endsWith('-1308675998'));
     for(const g of place.signals)g.stops=g.stops.filter(s=>place.roads.some(r=>r.id===s.roadId));

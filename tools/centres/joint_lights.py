@@ -7,7 +7,7 @@ The scenes were made without a light that faces one way and stands at the very e
 public/scenes that has a light on the map, and no stop within 16 m for the traffic that comes to it: content/lights.json
 (read by src/contracts/mappedLights.ts), by the map's way that arrives there: the map's point, which way along the road
 (1 as it is drawn, -1 against), and the ways it goes on into; `back`: the map does not say which way it faces, or another
-road runs in there, and the line is that far before it (metres), as the area builder has it. The scene files are not touched. What the map has answered is
+road runs in there, and the line is that far before it (metres), as the area builder has it; `own`: see OWN. The scene files are not touched. What the map has answered is
 kept in the folder and not asked for again. Map data (c) OpenStreetMap contributors, ODbL.
 """
 import collections, glob, gzip, json, math, os, re, subprocess, sys, time
@@ -18,6 +18,11 @@ if len(sys.argv) < 2:
 kept = sys.argv[1]
 os.makedirs(kept, exist_ok=True)
 NEAR, BESIDE = 16, 2.5
+# Lights with a set of their own, though those of another junction are near, further on along the same way: held red with those for a
+# question asked only once the car is past the first, they kept it there for good.
+OWN = {
+    1633882941,  # Trowbridge, Longfield Road, where it comes together with its other half, before the Bythesea Road lights
+}
 
 
 def ask(kind, ids, store):
@@ -120,7 +125,7 @@ for n, ((x, z), at, roads, stops) in points:
         # (A piece too short for that, in the middle of a junction, has no line, as in the builder.)
         if back and len(to) > 1 and sum(math.hypot(q['x'] - p['x'], q['z'] - p['z']) for p, q in zip(line, line[1:])) <= 11:
             continue
-        said = out[way(road)].setdefault(end, {'node': int(n), 'dir': end, 'to': to, **({'back': 10} if back else {})})
+        said = out[way(road)].setdefault(end, {'node': int(n), 'dir': end, 'to': to, **({'back': 10} if back else {}), **({'own': True} if int(n) in OWN else {})})
         said['to'] = sorted({*said['to'], *to})
 lines = [f'"{w}":{json.dumps(list(out[w].values()), separators=(",", ":"))}' for w in sorted(out, key=int)]
 open('content/lights.json', 'w').write('{\n' + ',\n'.join(lines) + '\n}\n')

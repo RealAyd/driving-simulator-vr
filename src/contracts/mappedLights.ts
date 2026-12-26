@@ -6,9 +6,9 @@ import mapped from '../../content/lights.json';
  * lights, and one that faces one way was lost there. By the number of the map's way that arrives at it (the end of a road's id):
  * `node` the map's point, `dir` which way along the road (1 as it is drawn), `to` the ways it goes on into, so that a road cut short
  * by the edge of a place is left alone; `back`: how far before it the line is, where the map does not say which way it faces or another
- * road runs in there: it stands in the middle of the junction (metres). Written by tools/centres/joint_lights.py; never one that is not on the map.
+ * road runs in there: it stands in the middle of the junction (metres); `own`: a set of its own, whatever is near. Written by tools/centres/joint_lights.py; never one that is not on the map.
  */
-interface Mapped{node:number;dir:number;to:readonly number[];back?:number}
+interface Mapped{node:number;dir:number;to:readonly number[];back?:number;own?:boolean}
 const MAPPED:Readonly<Record<string,readonly Mapped[]|undefined>>=mapped;
 /** The stop is this far inside the end of its road (metres): the line itself is put in its place later (signalLines.ts). */
 const INSIDE=.6;
@@ -65,7 +65,7 @@ export function addMappedLights(location:Location):Location{
     const far=(s:Lit)=>Math.min(...s.at.map(p=>apart(p,here))),stop={roadId:road.id,along,dir,line:true} as const;
     const ahead=(meet??=meetings(location)).filter(p=>faces(here,p)),together=(s:Lit)=>ahead.some(p=>s.at.some(o=>faces(o,p)));
     const own=(s:Lit)=>s.group.kind==='crossing'&&s.group.crossings.length>0&&s.at.some(p=>across(p,here)>ACROSS)&&far(s)>=CLOSE&&!together(s);
-    const near=sets.filter(s=>far(s)<SET&&!own(s)).sort((a,b)=>far(a)-far(b))[0];
+    const near=light.own?undefined:sets.filter(s=>far(s)<SET&&!own(s)).sort((a,b)=>far(a)-far(b))[0];
     if(near){
       near.group.stops.push(stop);near.at.push(here);
       // (Two sets for one junction, only for want of this one, would each let their own traffic go: they are one.)
