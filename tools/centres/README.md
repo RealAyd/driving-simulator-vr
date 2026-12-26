@@ -66,6 +66,9 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    marking is written once, in `sets.md`. Someone other than the builder reads them. `node tools/centres/word_checks.mjs
    <ids|all>` looks for what reviewers kept finding by hand (its header lists the kinds): settle every line, or say why it is right.
    `node tools/centres/done_words.mjs` writes what a question shows once part of its direction is done (`src/decision/doneWords.ts`).
+   `node tools/centres/traffic_all.mjs all --out <file> --part 1/4` drives 30 vehicles for 5 minutes at every scene and counts
+   turns on the spot, jumps, long stands, overlaps, wrong way and wheels off the road; `--sum <files> --than <older files>`: the
+   worst places, before and after.
    `node tools/centres/said_late.mjs <ids|all> --out <dir>` drives a route and lists directions that end under 5 s before their
    question; `node tools/centres/said_earlier.mjs <dir>`, once all are driven, writes how much sooner each is said
    (`src/decision/sayEarlier.ts`). `node tools/centres/passed_names.mjs <ids|all>` lists words that name what is behind the car.
