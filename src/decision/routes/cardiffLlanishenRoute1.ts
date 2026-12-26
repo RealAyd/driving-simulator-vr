@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(89.9,-813.8)},lights:'red',frame:{yaw:0,pitch:40,shift:-3},
     state:'Approaching the Tŷ Glas Avenue lights on red.'}},
   // (At the line: Morrisons and the trees on the corner hide Thornhill Road until there.)
-  'morrisons-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-447.3,-693.5)},when:{actor:'ring-car',at:p(-460,-702.9)},frame:{yaw:-55,pitch:40,shift:-4},
+  'morrisons-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-446.5,-691.9)},when:{actor:'ring-car',at:p(-460,-702.9)},frame:{yaw:-55,pitch:40,shift:-4},
     state:'At the give way line of the Morrisons roundabout.'}},
   'birchgrove-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-263.2,812.8)},when:{actor:'birchgrove-pedestrian',at:p(-261,838.6)},frame:{yaw:0,pitch:44,shift:-3},
     state:'Approaching the Birchgrove lights on green.'}},
@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'st-isan-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(148,354.3)},when:{actor:'heathway-car',at:p(143.4,334.5)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of St Isan Road.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'caerphilly-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-362.5,-20.7)},when:{actor:'tywern-car',at:p(-393.8,-19.1)},frame:{yaw:0,pitch:32,shift:-4},
+  'caerphilly-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-362.7,-22.2)},when:{actor:'tywern-car',at:p(-393.8,-19.1)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction to turn right on to Caerphilly Road.'}}
 };
 
@@ -64,7 +64,7 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   // turned before its tip, over the pavement). And clear of the bollards on the Morrisons roundabout's splitter islands,
   // coming in from Tŷ Glas Road and from Caerphilly Road (the line cut the noses).
   shifts:[{from:p(38,670.1),to:p(72.1,649.1),left:.35},{from:p(-261.1,849),to:p(-256,853),left:-1},
-    {from:p(-447.8,-693.2),to:p(-452.5,-690.3),left:-1.5},{from:p(-469.6,-684.6),to:p(-470.8,-691.1),left:-1.4}],
+    {from:p(-469.6,-684.6),to:p(-470.8,-691.1),left:-1.4}],
   actors:[
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // On the crossing over Caerphilly Road at the Birchgrove lights, from the left-hand kerb across the car's lane, late on the lights.
@@ -154,8 +154,8 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
         {x:-508,z:-666,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-421.5,-710.1)},frame:{yaw:0,pitch:22},state:'Approaching the Morrisons roundabout.'},
-        line:{pause:{kind:'stop',at:p(-447.3,-693.5)},when:{actor:'ring-car',at:p(-460,-702.9)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-447.3,-693.5)},when:{actor:'ring-car',at:p(-475.6,-683.2)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-446.5,-691.9)},when:{actor:'ring-car',at:p(-460,-702.9)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-446.5,-691.9)},when:{actor:'ring-car',at:p(-475.6,-683.2)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -539,9 +539,9 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-370,z:-21,radius:28},{x:-410,z:-14,radius:30},{x:-335,z:-25,radius:20},{x:-374,z:-58,radius:22},{x:-364,z:12,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-334.8,-24.1)},frame:{yaw:0,pitch:20},state:'Approaching the Caerphilly Road lights on green.'},
-        centre:{pause:{kind:'stop',at:p(-362.5,-20.7)},when:{actor:'tywern-car',at:p(-393.8,-19.1)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-362.7,-22.2)},when:{actor:'tywern-car',at:p(-393.8,-19.1)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right.'},
-        clear:{pause:{kind:'stop',at:p(-362.5,-20.7)},when:{actor:'tywern-car',at:p(-336.3,-27.1)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-362.7,-22.2)},when:{actor:'tywern-car',at:p(-336.3,-27.1)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction. The lights are green.'}
       },
       stages:[

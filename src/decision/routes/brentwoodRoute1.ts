@@ -61,7 +61,8 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   parked:[{x:862.8,z:-849.2,headingDeg:237.4,kind:'van',colour:'#1e4a7a'}],
   // Pulled in to the kerb on Rose Valley; and a little out from the left kerb at the end of King Edward Road, to turn
   // left without the car's middle cutting the corner (the road narrows where it meets Kings Road).
-  shifts:[{from:p(772.2,-635.8),to:p(778.5,-614.8),left:.35},{from:p(581,-459.9),to:p(575.1,-460.5),left:-.6}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(772.2,-635.8),to:p(778.5,-614.8),left:.35}],
   actors:[
     // Along the footway past the test centre's way out, from the left.
     {id:'tc-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts([[514.6,2],[512.2,39.8]])},

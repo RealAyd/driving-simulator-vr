@@ -47,7 +47,7 @@ export const CHELTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Cheltenham: Prestbury Road and Hewlett Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-40.6,z:40,headingDeg:358},
   through:pts([[-80.0,-48.0],[-110.0,-240.0],[100.0,-370.0],[400.0,-432.0],[560.0,-250.0],[420.0,235.0],[100.0,300.0],[-100.0,250.0],[-45.0,50.0]]),
-  shifts:[{from:p(562.9,-308.4),to:p(565.9,-283.6),left:0.5},{from:p(-186.9,-170.6),to:p(-182.4,-172.0),left:0.35}],
+  shifts:[{from:p(562.9,-308.4),to:p(565.9,-283.6),left:0.5}],
   actors:[
     {id:'mini-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(MINI_CAR)},
     {id:'prestbury-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(PRESTBURY_CROSSING_PEDESTRIAN)},

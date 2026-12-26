@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  'bullsmoor-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-509,413.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'bullsmoor-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-507.7,410.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Bullsmoor Lane lights. They are red.'}},
   // (At the line: the roundabout is small and tucked behind the corner, and the car coming round is in view only there.)
   'monarchs-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-488.7,4.5)},when:{actor:'ring-car',at:p(-474.52,-1.89)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -57,11 +57,8 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {from:p(374.2,620.1),to:p(370.4,621.2),left:1.3},
     // The end of Queen's Drive: whole in its lane at the give way line.
     {from:p(498.2,-251),to:p(498,-254.3),left:.45},
-    // Through the Bullsmoor Lane lights on to Hertford Road north, kept off the kerb on the right where the two halves join.
-    {from:p(-553.4,370.5),to:p(-548.9,354.7),left:1},
     // Through the Britannia Road lights, kept off the corner of the island on the right past the second stop line.
-    // (Past it the eastbound carriageway is one lane, its middle 2 m north of the planned line: kept to that lane.)
-    {from:p(151.2,-236.9),to:p(166,-237.5),left:1.2},{from:p(178,-239),to:p(190,-238),left:2.8},
+    
     // Pulled in to the kerb on Longcroft Drive (its cars are parked on the other side: room for the cyclist to pass).
     {from:p(337.9,10.8),to:p(367.7,11.8),left:.4},
     // Wide of the corner coming back off Solar Way into the test centre's way in (a sharp left turn; as route 1).
@@ -148,8 +145,8 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-545,z:390,radius:30},{x:-546,z:350,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-495.3,419.6)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Bullsmoor Lane lights.'},
-        line:{pause:{kind:'stop',at:p(-528.5,403.4)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-528.5,403.4)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-528.4,402.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-528.4,402.1)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -278,9 +275,9 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:126,z:-237,radius:22},{x:150,z:-237,radius:22},{x:95,z:-239,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(80.3,-240.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
-        line:{pause:{kind:'stop',at:p(114.5,-239.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(126.5,-236)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(114.5,-240.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(126.5,-236)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(114.5,-239.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(126.5,-242.2)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(114.5,-240.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(126.5,-242.2)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

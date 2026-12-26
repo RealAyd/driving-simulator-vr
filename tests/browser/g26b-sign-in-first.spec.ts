@@ -20,7 +20,7 @@ test('G26b: sign-in first: no free try signed out; Start opens sign-in; signed i
   await expect(page.locator('[data-try]')).toHaveCount(3);
   for(const tag of await page.locator('[data-try]').all())await expect(tag).toBeHidden();
   await pick(page,'moving-off');
-  await expect(page.locator('#session-note')).toHaveText('Sign in to start');
+  await expect(page.locator('#session-note')).toHaveText('Sign in to start',{timeout:60_000});
   await page.click('#start-practice');
   await expect(page.locator('#screen-account')).toBeVisible();
   await expect(page.locator('#account-title')).toHaveText('Sign in');

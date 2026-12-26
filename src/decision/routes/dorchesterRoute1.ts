@@ -67,7 +67,7 @@ export const DORCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Peverell Avenue West at the Bridport Road roundabout, left on to Bridport Road',
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(11.2,18.7),
-      starts:[{actor:'peverell-roundabout-car',at:p(11.2,18.7),delay:0}],
+      starts:[{actor:'peverell-roundabout-car',at:p(14.5,8.6),delay:0}],
       endAt:p(57.3,103.6),
       quiet:[{x:-5,z:100,radius:14}],
       place:{
@@ -315,7 +315,8 @@ export const DORCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The end of Wessex Road, left on to Whitfield Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(1128.8,-17.6),
-      starts:[{actor:'whitfield-left-car',at:p(1128.8,-17.6),delay:0}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'whitfield-left-car',at:p(1078,-4.7),delay:0}],
       endAt:p(1035.3,24.3),
       quiet:[{x:1033,z:-1,radius:20},{x:1027,z:-39,radius:14}],
       place:{

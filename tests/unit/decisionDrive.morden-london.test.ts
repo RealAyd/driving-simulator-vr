@@ -1,3 +1,4 @@
+import {everyButtonPasses} from './everyButton';
 import {describe,expect,it} from 'vitest';
 import {assessStage} from '../../src/decision/assess';
 import {decisionPath} from '../../src/decision/plan';
@@ -14,7 +15,7 @@ const ROUTES:DecisionRoute[]=[MORDEN_ROUTE_1,MORDEN_ROUTE_2];
 
 /** Every pause of each route driven right, in order. */
 const PAUSES:Record<string,string[]>={
-  'morden-london-1':['leave-test-centre/approach','leave-test-centre/green','leave-test-centre/clear',
+  'morden-london-1':['leave-test-centre/approach','leave-test-centre/green',
     'forest-road-mini/approach','forest-road-mini/clear',
     'forest-pull-up/approach','forest-pull-up/stopped',
     'forest-move-off/check','forest-move-off/clear',
@@ -37,7 +38,6 @@ const END:Record<string,{x:number;z:number}>={'morden-london-1':{x:-770.4,z:151.
 /** Challenges that go ahead (no turn to signal). */
 const AHEAD=new Set(['leave-test-centre','sutton-zebra','tudor-zebra','beverley-roundabout','churston-mini']);
 
-const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 
 describe('Morden routes as authored',()=>{
   for(const route of ROUTES){
@@ -61,7 +61,7 @@ describe('Morden routes as authored',()=>{
           history.set(st.id,st.accepted[0]!);
         }
         // Pressing every button never passes.
-        expect(c.stages.flatMap(st=>levels(assessStage(c,st.id,st.buttons))).some(l=>l==='serious'||l==='dangerous'),c.id).toBe(true);
+        expect(everyButtonPasses(c),c.id).toBe(false);
       }
     });
     it(`${route.id}: plans a way through the route on the scene's roads, clear of the cars parked at the kerbs`,async()=>{

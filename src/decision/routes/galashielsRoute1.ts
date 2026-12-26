@@ -20,8 +20,8 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
   start:{x:-132.52,z:98.36,headingDeg:132.3},
   through:[p(20,305),p(-46,281),p(-245,-10),p(-232,-300),p(150,-170),p(349,49),p(300,140),p(100,70),p(-111,-83),p(-245,-10),p(-202,130),p(-160,75)],
   shifts:[
-    {from:p(-247.2,-19.8),to:p(-239.6,-39.3),left:1.5},
-    {from:p(-227.4,-70),to:p(-225.9,-72.6),left:1.2},
+    
+    
     {from:p(-147.1,-143.9),to:p(-147.1,-143.9),left:0.9},
     {from:p(151.3,89),to:p(137.5,86.6),left:-1.2},
     {from:p(159.7,-168.9),to:p(181.2,-156.1),left:0.5}
@@ -208,12 +208,12 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
       quiet:[{x:-242,z:-49,radius:16},{x:-245,z:-24,radius:14},{x:-218,z:-49,radius:14}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(-242.7,-38.5)},
+          pause:{kind:'stop',at:p(-243.6,-38.8)},
           when:{actor:'paton-roundabout-car',at:p(-217.8,-49)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the give way line of the Paton Street Roundabout.'
         },
-        clear:{pause:{kind:'stop',at:p(-242.7,-38.5)},when:{actor:'paton-roundabout-car',at:p(-257.3,-63.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-243.6,-38.8)},when:{actor:'paton-roundabout-car',at:p(-257.3,-63.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -5,7 +5,8 @@ import {pick} from './home';
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
 const TOURS=['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-scenarios','dp-tour-decision','dp-tour-scenario-view'];
 const open=async(page:Page,url='./?tiles=0',tours=[...TOURS,'dp-tour-drive'])=>{
-  test.setTimeout(300_000);
+  // (A set is driven as far as its question, or to its end: over four minutes on one core without a graphics card.)
+  test.setTimeout(600_000);
   await page.addInitScript(keys=>{for(const k of keys)localStorage.setItem(k,'1')},tours);
   await page.goto(url);
   await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
@@ -26,7 +27,7 @@ const answer=(page:Page,until:string)=>page.waitForFunction(until=>{
   else if(d.step)press(`#decision-buttons [data-action="${d.step.target}"]`);
   else press('#skip-ahead:not([hidden])');
   return false;
-},until,{timeout:200_000,polling:100});
+},until,{timeout:400_000,polling:100});
 
 test.describe('on a phone',()=>{
   test.use({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
@@ -50,6 +51,8 @@ test('G71: a question stays still, and stays in the picture, through the tour, a
   await read(page,"openDecision('brentwood-2')");
   await start(page);
   await answer(page,'d?.step');
+  // (Nothing to say: no status line behind the question's buttons.)
+  await expect(page.locator('#hud-status')).toBeHidden();
   await page.click('#hud-tutorial');
   await page.click('.tour-skip');
   expect.soft(await moves(page)).toBe(false);

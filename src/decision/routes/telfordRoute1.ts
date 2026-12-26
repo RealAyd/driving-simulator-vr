@@ -49,7 +49,7 @@ export const TELFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Telford, Hortonwood 30 and Queensway: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:57.28,z:-209.4,headingDeg:269.89},
   through:pts([[21.0,-102.0],[355.0,-172.0],[591.0,-41.0],[295.0,416.0],[-122.0,729.0],[-399.0,379.0],[-405.0,52.0],[-155.0,15.0],[21.0,-71.0],[100.0,-211.0]]),
-  shifts:[{from:p(592.2,-37.8),to:p(598.1,-13.5),left:.3}],
+  shifts:[{from:p(592.2,-37.8),to:p(598.1,-13.5),left:.3},{from:p(549.3,-210),to:p(550.3,-204),left:.25}],
   actors:[
     {id:'hortonwood-30-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HORTONWOOD_30_CAR)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},

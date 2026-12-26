@@ -56,7 +56,7 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   scene:'st-helens-liverpool-routes',
   briefing:'St Helens, the town centre and Peasley Cross: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the test centre's car park, on its aisle, facing the way out.
-  start:{x:365,z:-406,headingDeg:68},
+  start:{x:366.4,z:-408.8,headingDeg:117},
   // The car park aisle and the way out to Navigation Road, Navigation Road to Pocket Nook Street, west through the
   // Standish Street lights, Standish Street, Central Street, Garswood Street and College Street to The Landings, round
   // The Landings and back along College Street to its mini-roundabout, Corporation Street, Birchley, Cansfield, Brynn and
@@ -65,7 +65,7 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[394,-384],[341,-341],[-75,-458],[-525,-405],[-620,-262],[-520,-210],[40,-45],[651,-174],[525,-270],[390,-377],[378,-399]]),
   // Pulled in to the kerb on Brynn Street (no side road on the left along this stretch, and room for the cyclist to pass).
   // (And out from the chevron boards' posts going round The Landings in the right-hand lane: they stand in it.)
-  shifts:[{from:p(-361.6,-249.8),to:p(-371,-223.4),left:.5},{from:p(-649.0,-232.4),to:p(-649.6,-241.7),left:.6}],
+  shifts:[{from:p(-361.6,-249.8),to:p(-371,-223.4),left:.5}],
   actors:[
     {id:'pocket-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(POCKET_CAR)},
     {id:'mini-car',name:'red car',colour:'#dc2626',speed:7,path:pts(MINI_CAR)},

@@ -16,7 +16,7 @@ const env=(globalThis as {process?:{env:Record<string,string|undefined>}}).proce
 const wanted=env['SOLID']?.split(',').map(s=>s.trim()),[part,of]=(env['PART']??'0/1').split('/').map(Number) as [number,number];
 const routes=wanted?ALL_ROUTES.filter(r=>wanted.includes('all')||wanted.includes(r.id)).filter((_,i)=>i%of===part):ALL_ROUTES.filter(r=>r.id==='lanark-1');
 /** From the middle of each to its side (the learner's with a little to spare; metres). */
-const HALF={learner:1,car:.9,cyclist:.35,pedestrian:.25};
+const HALF={learner:1,car:.9,cyclist:.35,motorbike:.5,pedestrian:.25,bus:1.275};
 /** The things are looked up by squares this big, along the way every STEP (metres). */
 const SQUARE=12,STEP=.8;
 

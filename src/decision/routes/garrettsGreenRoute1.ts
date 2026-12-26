@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'meadway-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-429,-662.4)},when:{actor:'ring-car',at:p(-431.9,-683.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Meadway roundabout.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
-  'mackadown-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(118.2,-886.9)},when:{actor:'oncoming-car',at:p(158.3,-904.3)},frame:{yaw:0,pitch:40,shift:-4},
+  'mackadown-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(118.7,-885.4)},when:{actor:'oncoming-car',at:p(158.3,-904.3)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Mackadown Lane. The lights are green.'}},
   'radleys-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(258.5,619.9)},lights:'red',when:{actor:'radleys-pedestrian',at:p(229.5,643.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On The Radleys. The crossing\'s lights are red.'}},
@@ -68,7 +68,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   shifts:[{from:p(-416.2,-649.9),to:p(-429,-662.4),left:.8},{from:p(516.4,-10.9),to:p(517.1,19),left:.5},
     {from:p(-47.2,877.6),to:p(-59.2,886.5),left:.8},{from:p(206.1,-11.5),to:p(212.4,-12.1),left:-.8},
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
-    {from:p(-94,896),to:p(-91.9,890.8),left:-.7}],
+    ],
   actors:[
     {id:'granby-e-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(GRANBY_E_CAR)},
     {id:'granby-w-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(GRANBY_W_CAR)},
@@ -245,9 +245,9 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:127,z:-889,radius:26},{x:170,z:-908,radius:22},{x:152,z:-874,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(60.5,-865)},frame:{yaw:0,pitch:20},state:'Approaching the Mackadown Lane lights on green.'},
-        centre:{pause:{kind:'stop',at:p(118.2,-886.9)},when:{actor:'oncoming-car',at:p(158.3,-904.3)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(118.7,-885.4)},when:{actor:'oncoming-car',at:p(158.3,-904.3)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right. The lights are green.'},
-        clear:{pause:{kind:'stop',at:p(118.2,-886.9)},when:{actor:'oncoming-car',at:p(96.1,-875.4)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(118.7,-885.4)},when:{actor:'oncoming-car',at:p(96.1,-875.4)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction.'}
       },
       stages:[

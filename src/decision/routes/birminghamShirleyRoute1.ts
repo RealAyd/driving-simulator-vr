@@ -34,9 +34,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-3.4,-72)},when:{actor:'stratford-car',at:p(-15.9,-88.5)},frame:{yaw:-60,pitch:40,shift:-4},state:'At the end of the service road, at the edge of the Stratford Road.'}},
-  'stratford-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(9.7,160.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(16.4,183.1)},frame:{yaw:0,pitch:48,shift:-4},state:'On the Stratford Road, the signal crossing ahead. It is red.'}},
+  'stratford-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(13.2,159.6)},lights:'red',when:{actor:'crossing-pedestrian',at:p(16.4,183.1)},frame:{yaw:0,pitch:48,shift:-4},state:'On the Stratford Road, the signal crossing ahead. It is red.'}},
   'stratford-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(222.4,607.6)},when:{actor:'ring-car',at:p(216.0,634.0)},frame:{yaw:-55,pitch:40,shift:-4},state:'At the give way line of the Stratford Road roundabout.'}},
-  'foxcote-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(394.1,411.8)},when:{actor:'foxcote-car',at:p(420.5,405.0)},frame:{yaw:-55,pitch:40,shift:-4},state:'At the give way line of the Foxcote Drive roundabout.'}},
+  'foxcote-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(396.4,412.7)},when:{actor:'foxcote-car',at:p(420.5,405.0)},frame:{yaw:-55,pitch:40,shift:-4},state:'At the give way line of the Foxcote Drive roundabout.'}},
   'longmore-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(775.8,33.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the Longmore Road lights on Marshall Lake Road. They are red.'}},
   'union-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(570.8,-157.7)},when:{actor:'union-car',at:p(549.8,-176.8)},frame:{yaw:-55,pitch:40,shift:-4},state:'At the give way line of the Union Road roundabout.'}}
 };
@@ -46,7 +46,7 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
   title:'Birmingham (Shirley): Stratford Road and Marshall Lake Road',
   scene:'birmingham-shirley-route-1',
   briefing:'Birmingham (Shirley), Stratford Road and Marshall Lake Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:-46,z:-226,headingDeg:158},
+  start:{x:-45.4,z:-226.2,headingDeg:160},
   through:pts([[-29,-185],[-12,-130],[48,265],[57,350],[100,480],[200,595],[290,575],[350,480],[480,315],[530,232],[650,140],[790,10],[700,-80],[600,-140],[100,-245],[-60,-261]]),
   shifts:[{from:p(283.3,-204.9),to:p(259.1,-211.0),left:0.5},{from:p(499.0,257.0),to:p(499.9,238.4),left:1.0},
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
@@ -135,9 +135,9 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       endAt:p(22.7,213.7),
       quiet:[{x:16,z:182,radius:10},{x:10,z:160,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(9.7,160.3)},lights:'red',frame:{yaw:0,pitch:24},state:'On the Stratford Road, the signal crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(13.9,178.8)},lights:'red',when:{actor:'crossing-pedestrian',at:p(16.4,183.1)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(13.9,178.8)},when:{actor:'crossing-pedestrian',at:p(22.1,181.7)},frame:{yaw:0,pitch:30},state:'Still at the crossing. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(13.2,159.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On the Stratford Road, the signal crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(17.4,177.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(16.4,183.1)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(17.4,177.9)},when:{actor:'crossing-pedestrian',at:p(22.1,181.7)},frame:{yaw:0,pitch:30},state:'Still at the crossing. The lights have turned green.'}
       },
       stages:[
         {
@@ -263,8 +263,8 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:405,z:392,radius:20},{x:430,z:412,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(389.2,429.0)},frame:{yaw:0,pitch:22},state:'On Marshall Lake Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(394.1,411.8)},when:{actor:'foxcote-car',at:p(420.5,405.0)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(394.1,411.8)},when:{actor:'foxcote-car',at:p(410.7,380.9)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(396.4,412.7)},when:{actor:'foxcote-car',at:p(420.5,405.0)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(396.4,412.7)},when:{actor:'foxcote-car',at:p(410.7,380.9)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -328,8 +328,8 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:812,z:0,radius:24},{x:802,z:-24,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(775.8,33.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Longmore Road lights on Marshall Lake Road.'},
-        line:{pause:{kind:'stop',at:p(800.2,14.7)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(800.2,14.7)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(798.7,12.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(798.7,12.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

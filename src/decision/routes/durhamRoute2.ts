@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'cock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(703.7,-103.4)},when:{actor:'cock-car',at:p(726.8,-116)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Cock o\' the North roundabout.'}},
   // (On the move, at the stop line on green: the crossing in Lowes Barn Bank is in view to the left.)
-  'lowes-barn-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(612.2,-1664.2)},when:{actor:'lowes-pedestrian',at:p(596.6,-1677.5)},frame:{yaw:30,pitch:44,shift:4},
+  'lowes-barn-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(608.6,-1663.9)},when:{actor:'lowes-pedestrian',at:p(596.6,-1677.5)},frame:{yaw:30,pitch:44,shift:4},
     state:'At the Lowes Barn Bank lights on green, turning left. Someone is on the crossing in Lowes Barn Bank.'}},
   'stone-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(119.6,-1717.2)},when:{actor:'stone-car',at:p(101.3,-1713.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Stone Bridge roundabout.'}},
@@ -57,8 +57,8 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // kept left of the bollards on the Stone Bridge roundabout's splitter islands, on the way on to it from Lowes Barn
   // Bank and the way off down the A690 (each came within reach of the car's side on the planned line).
   // Wide on the ring before that sharp way off, as the car cuts its corner.
-  shifts:[{from:p(-86.9,-1470.5),to:p(-107.8,-1455),left:.6},
-    {from:p(121.9,-1718.8),to:p(116.2,-1713.6),left:.6},{from:p(113.2,-1694.8),to:p(106.7,-1692.2),left:-1.3},{from:p(103.5,-1691.7),to:p(101,-1686.5),left:.35}],
+  shifts:[{from:p(-86.9,-1470.5),to:p(-107.8,-1455),left:.6}
+    ],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'browney-car',name:'black car',colour:'#1f2328',speed:6.5,path:pts(BROWNEY_CAR)},

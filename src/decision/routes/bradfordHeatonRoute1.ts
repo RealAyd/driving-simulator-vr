@@ -39,7 +39,7 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   briefing:'Bradford (Heaton): Toller Lane and Heaton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:25,z:-12,headingDeg:331},
   through:pts([[-200,-95],[-478,-20],[-330,210],[-20,278],[300,160],[400,-50],[100,-200],[0,-60]]),
-  shifts:[{from:p(-133.6,282.2),to:p(-126.5,284.1),left:-0.4},{from:p(274.8,163.7),to:p(297.6,149.3),left:.5}],
+  shifts:[{from:p(274.8,163.7),to:p(297.6,149.3),left:.5}],
   actors:[
     {id:'scotchman-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SCOTCHMAN_CAR)},
     {id:'toller-car',name:'grey car',colour:'#555b63',speed:8,path:pts(TOLLER_CAR)},
@@ -190,7 +190,7 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       place:{
         approach:{pause:{kind:'moving',at:p(-382.9,194.6)},when:{actor:'toller-lane-pedestrian',at:p(-330.8,216.8)},frame:{yaw:0,pitch:28},
           state:'On Toller Lane.'},
-        held:{pause:{kind:'stop',at:p(-346.6,213.2)},when:{actor:'toller-lane-pedestrian',at:p(-333.4,223.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-346.2,211.9)},when:{actor:'toller-lane-pedestrian',at:p(-333.4,223.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

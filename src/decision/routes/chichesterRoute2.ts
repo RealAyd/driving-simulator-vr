@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of City Fields Way, at the edge of Meadow Way.'}},
   'longacres-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-900.9,595.6)},lights:'red',when:{actor:'longacres-pedestrian',at:p(-912.3,562)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Longacres Way, the crossing just ahead, at red.'}},
-  'portfield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1141.5,395.0)},when:{actor:'portfield-car',at:p(-1149.6,375.9)},frame:{yaw:-45,pitch:40,shift:-4},
+  'portfield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1138.5,397.4)},when:{actor:'portfield-car',at:p(-1149.6,375.9)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Portfield Roundabout.'}},
   'st-james-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1788.0,493.2)},when:{actor:'james-car',at:p(-1814.3,506.2)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the St James\' Road mini-roundabout.'}},
@@ -215,8 +215,8 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1143,z:398,radius:14},{x:-1152,z:377,radius:18},{x:-1185,z:357,radius:22},{x:-1228,z:370,radius:20},{x:-1152,z:425,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1111.1,374.7)},frame:{yaw:0,pitch:22},state:'On the A27, the Portfield Roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-1141.5,395.0)},when:{actor:'portfield-car',at:p(-1149.6,375.9)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-1141.5,395.0)},when:{actor:'portfield-car',at:p(-1148.7,418.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-1138.5,397.4)},when:{actor:'portfield-car',at:p(-1149.6,375.9)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-1138.5,397.4)},when:{actor:'portfield-car',at:p(-1148.7,418.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -531,7 +531,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Take the next road on the left, please. Turn right into the test centre, please.',
       instructAt:p(1835.3,-955.4),
       // (Set going as the car turns into City Fields Way, so it is there whatever held the car up.)
-      starts:[{actor:'fields-car',at:p(1840.5,-876.8),delay:0}],
+      starts:[{actor:'fields-car',at:p(1835.7,-901.1),delay:0}],
       endAt:p(1881.1,-841.2),
       quiet:[{x:1871,z:-869,radius:18},{x:1915,z:-873,radius:26},{x:1841,z:-877,radius:16}],
       place:{

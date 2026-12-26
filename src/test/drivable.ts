@@ -1,4 +1,5 @@
 import {forwardFromHeading,rightFromHeading,type Location,type Vec2} from '../contracts';
+import {dividerOf} from '../world/roadLanes';
 import {roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {layoutRoundabouts} from '../world/roundaboutLayout';
@@ -49,9 +50,11 @@ export class Line{
    * MOST is where that is PINCH. */
   turn(s:number):number{return Math.max(between(this.dir(s-SPAN/2),this.dir(s+SPAN/2)),between(this.dir(s-1),this.dir(s+1))*MOST/PINCH)}
 }
-const between=(a:Vec2,b:Vec2)=>Math.abs(Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z));
+export const between=(a:Vec2,b:Vec2)=>Math.abs(Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z));
 
-type Standing=ReadonlyArray<Vec2&Partial<KerbFootprint>>;
+export type Standing=ReadonlyArray<Vec2&Partial<KerbFootprint>>;
+/** What is parked or put up, and the bollards of the islands. */
+export const withBollards=(place:Location,standing:Standing):Standing=>[...standing,...layoutRoundabouts(place).bollards.map(b=>({...b.at,halfWidth:BOLLARD,halfLength:BOLLARD}))];
 /** The way with a curve the car can drive in place of each corner too sharp for it; the same way where it has none. `standing`: what
  * is parked or put up on the road and beside it. */
 export function drivable(place:Location,path:Vec2[],standing:Standing=[]):Vec2[]{
@@ -60,7 +63,7 @@ export function drivable(place:Location,path:Vec2[],standing:Standing=[]):Vec2[]
     if(line.turn(s)<=MOST)continue;
     // (The sharpest of it.)
     let at=s;for(let k=s;k<=s+SPAN&&k<line.length-SPAN;k+=.5)if(line.turn(k)>line.turn(at))at=k;
-    clear??=[...standing,...layoutRoundabouts(place).bollards.map(b=>({...b.at,halfWidth:BOLLARD,halfLength:BOLLARD}))];
+    clear??=withBollards(place,standing);
     const eased=ease(place,line,at,clear);
     if(eased){
       const before:Vec2[]=[],after:Vec2[]=[];
@@ -72,24 +75,30 @@ export function drivable(place:Location,path:Vec2[],standing:Standing=[]):Vec2[]
   return way;
 }
 
-/** How far (metres) a car going along a road, its middle at `p` and heading along `f`, is over the road's middle line or the hatched
+/** How far (metres) a car going along a road, its middle at `p` and heading along `f`, is over the line between the two ways or the hatched
  * island there; nothing where it goes across, or where no line is. */
 function overMiddle(place:Location,p:Vec2,f:Vec2):number{
   let most=0;
   for(const road of roadsNear(place.roads,p.x,p.z)){
-    if(road.oneway||road.lanes.count%2)continue;
+    if(road.oneway||road.lanes.count<2)continue;
     const s=sampleRoad(road,p.x,p.z),same=s.direction.x*f.x+s.direction.z*f.z;
     if(s.distance>roadHalfWidth(road)||Math.abs(same)<ALONG)continue;
     const island=layoutRoundabouts(place).splitters.find(q=>q.road===road&&(s.along-q.noseAlong)*(s.along-q.tailAlong)<=0);
-    most=Math.max(most,Math.sign(same)*s.lateral+HALF+(island?island.width/2*(1-(s.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0));
+    most=Math.max(most,Math.sign(same)*(s.lateral+dividerOf(road))+HALF+(island?island.width/2*(1-(s.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0));
   }
   return most;
 }
 
+/** The curve from `p`, going along `u`, to `q`, going along `v`: `full` times as full as the arc of a circle through the same turn. */
+export function bend(p:Vec2,u:Vec2,q:Vec2,v:Vec2,full=1):Vec2[]{
+  const d=Math.hypot(q.x-p.x,q.z-p.z),angle=Math.max(.2,Math.min(2.9,between(u,v)));
+  const h=d*full*2/3*Math.tan(angle/4)/Math.sin(angle/2),n=Math.max(4,Math.ceil(d/EVERY)),c1={x:p.x+u.x*h,z:p.z+u.z*h},c2={x:q.x-v.x*h,z:q.z-v.z*h};
+  return Array.from({length:n+1},(_,k)=>{const t=k/n,w=1-t,A=w*w*w,B=3*w*w*t,C=3*w*t*t,D=t*t*t;return {x:A*p.x+B*c1.x+C*c2.x+D*q.x,z:A*p.z+B*c1.z+C*c2.z+D*q.z}});
+}
+
 interface Curve{from:number;to:number;curve:Vec2[];turn:number;long:number}
-/** A curve for the corner at `at`: the shortest that turns no more than the car goes round and fits the road, with as much room as
- * there is; or where none does, the gentlest that stays on the road, if gentler than the corner by a good deal. */
-function ease(place:Location,line:Line,at:number,clear:Standing):Curve|null{
+/** What tells the room a curve near `at` has beside it, of ROOM; -1: it does not fit the road. */
+export function fitting(place:Location,line:Line,at:number,clear:Standing):(curve:readonly Vec2[])=>number{
   const onRoad=(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway';
   const m=line.at(at),near=clear.filter(c=>Math.hypot(c.x-m.x,c.z-m.z)<16),discs=drivingView(place).junctions.filter(r=>r.discDiameter>0&&Math.hypot(r.position.x-m.x,r.position.z-m.z)<r.radius+14).map(r=>{
     let least=Infinity;for(let s=at-14;s<=at+14;s+=1){const p=line.at(s);least=Math.min(least,Math.hypot(p.x-r.position.x,p.z-r.position.z))}
@@ -99,8 +108,7 @@ function ease(place:Location,line:Line,at:number,clear:Standing):Curve|null{
   let yard=false;for(let s=at-6;s<=at+6;s+=2){const p=line.at(s);yard||=!onRoad(p.x,p.z)}
   // (The way itself may be over the middle line hereabouts, out round something parked.)
   let was=0;for(let s=at-12;s<=at+12;s+=1)was=Math.max(was,overMiddle(place,line.at(s),line.dir(s)));
-  /** The room a curve has beside it, of ROOM; -1: it does not fit. */
-  const room=(curve:readonly Vec2[]):number=>{
+  return (curve:readonly Vec2[]):number=>{
     let k=0;
     for(let i=0;i<curve.length;i++){
       const p=curve[i]!,a=curve[Math.max(0,i-1)]!,b=curve[Math.min(curve.length-1,i+1)]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1,f={x:(b.x-a.x)/l,z:(b.z-a.z)/l},r={x:-f.z,z:f.x};
@@ -116,15 +124,19 @@ function ease(place:Location,line:Line,at:number,clear:Standing):Curve|null{
     }
     return ROOM[k]!;
   };
+}
+
+/** A curve for the corner at `at`: the shortest that turns no more than the car goes round and fits the road, with as much room as
+ * there is; or where none does, the gentlest that stays on the road, if gentler than the corner by a good deal. */
+function ease(place:Location,line:Line,at:number,clear:Standing):Curve|null{
+  const room=fitting(place,line,at,clear);
   let best:Curve|null=null,most=-1;const tighter:Curve[]=[];
   for(const [a,b] of WINDOWS){
     const from=at-a,to=at+b;
     if(from<.5||to>line.length-.5)continue;
-    const p=line.at(from),q=line.at(to),u=line.dir(from),v=line.dir(to),d=Math.hypot(q.x-p.x,q.z-p.z),angle=Math.max(.2,Math.min(2.9,between(u,v)));
+    const p=line.at(from),q=line.at(to),u=line.dir(from),v=line.dir(to);
     for(const full of FULL){
-      // (As full as the arc of a circle through the same turn.)
-      const h=d*full*2/3*Math.tan(angle/4)/Math.sin(angle/2),n=Math.max(4,Math.ceil(d/EVERY)),c1={x:p.x+u.x*h,z:p.z+u.z*h},c2={x:q.x-v.x*h,z:q.z-v.z*h};
-      const curve=Array.from({length:n+1},(_,k)=>{const t=k/n,w=1-t,A=w*w*w,B=3*w*w*t,C=3*w*t*t,D=t*t*t;return {x:A*p.x+B*c1.x+C*c2.x+D*q.x,z:A*p.z+B*c1.z+C*c2.z+D*q.z}});
+      const curve=bend(p,u,q,v,full);
       // (With the way before it and after it, whose own turning counts too.)
       const all=new Line([...[-6,-5,-4,-3,-2,-1].map(k=>line.at(from+k)),...curve,...[1,2,3,4,5,6].map(k=>line.at(to+k))]);
       let turn=0;for(let s=4;s<=all.length-4;s+=.5)turn=Math.max(turn,all.turn(s));

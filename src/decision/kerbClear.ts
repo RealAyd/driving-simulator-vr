@@ -16,11 +16,18 @@ import data from './kerbClear.json';
  * kirkcaldy-route-1 (-600.6, 550.9) and (-605.8, 552.8), which hid the pedestrian stepping out in Miller Street.
  * Where a parked car a few metres off had the car standing out over the middle at a line, at a pull-up or for someone crossing
  * (25 December 2026): huddersfield-route-1 (79.2, -272.8); birmingham-kingstanding-route-3 (-792.1, -766.5);
- * cambridge-brookmount-court-route-1 (-558.9, -215.4); chesterfield-route-2 (141.7, 142), (139.4, 147);
+ * cambridge-brookmount-court-route-1 (-558.9, -215.4), (-551.8, -228.3); chesterfield-route-2 (141.7, 142), (139.4, 147);
  * norwich-peachman-way-route-1 (161.9, 907.6), (116.2, 940.3); stevenage-route-2 (433, -225.6), (422.2, -228.2), (-492.8, -192.3);
  * heckmondwike-route-1 (321.3, 9.6), (299.8, 13.3); larne-route-1 (-90, -231.4), (-85.1, -241.6); ludlow-route-1 (-412, 90.4);
  * abergavenny-route-1 (146.4, 467.1); ullapool-route-1 (-283.1, 369.7), (-289.4, 349.3), (-293.2, 337.8);
  * newton-abbot-route-1 (17.2, 288.1), (-14.6, -275.7); huntly-route-1 (134.1, -73.2), (129.7, -64.3), (-140.2, -96.4).
+ * Near a pull-up, where the car stood with its front or back out from the kerb because of them (pullUpKerb.test.ts):
+ * birmingham-kings-heath-route-1 (220.5, 60.4); tunbridge-wells-route-1 (170.6, 152.2);
+ * dunfermline-vine-route-1 (-716.2, 241.4); chelmsford-route-2 (-721.6, -1028.2); telford-route-1 (605.8, 20.8);
+ * stevenage-route-2 (412.2, -230.4); birmingham-garretts-green-route-2 (-400.2, 354.7);
+ * birmingham-garretts-green-route-4 (-599.7, -325.2); blackburn-with-darwen-route-1 (-137.9, -231.2);
+ * erith-london-route-1 (27.9, 247.8); boston-route-1 (309.6, -82.3); goodmayes-london-route-1 (-294.9, 258.7);
+ * taunton-route-1 (170, 138.9); irvine-route-1 (-337.5, -11.3), (-339, -6.7), (-340.9, -1.7); larne-route-1 (281.4, -113.6).
  */
 const SCENES=data as unknown as Record<string,[number,number][]>;
 export const kerbClear=(scene:string):Vec2[]=>(SCENES[scene]??[]).map(([x,z])=>({x,z}));

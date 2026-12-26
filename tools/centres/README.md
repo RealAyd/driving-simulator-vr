@@ -31,8 +31,12 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
 
 6. **Ways.** Each prints what is wrong; `PART=1/4` splits it, `OUT=<file>` writes it down, `all` takes every route:
    `node tools/centres/car_line.mjs <ids>` (the learner's whole car in its lane; the planner sees to it, `src/decision/inLane.ts`),
+   `node tools/centres/lanes.mjs <ids>` (the lane it is in at each line, of two or more: `src/world/roadLanes.ts`; the map's lanes and arrows
+   are in `content/roadLanes.json`: run `lane_tags.py` after making a scene),
    the same as it is really driven: `DRIVEN=<ids> OUT=<folder> … drivenLine.test.ts`, then `car_line.mjs <ids> --driven <folder>`
    (the car cuts inside a corner planned too tight for it: `src/test/drivable.ts`),
+   `node tools/centres/reds_seen.mjs <ids|all>` (lights it would go through at red: none),
+   `node tools/centres/needless_shifts.mjs <ids|all>` (a route's `shifts` its lane has made needless; `--mend` takes them out),
    `node tools/centres/over_at_line.mjs <ids|all>` (where it waits over the middle, or astride two lanes),
    `WAYS=<ids> npx vitest run tests/unit/vehicleWays.test.ts` (no wheel off the road), `KERB=<ids> … kerbClear.test.ts`
    (parked cars clear of everyone), `SOLID=<ids> … solidWays.test.ts` (no wall, tree or post in anyone's way),
@@ -47,6 +51,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    road it waits to turn right into. `STOPS=all PART=1/4 … stopLines.test.ts` checks every route.
    `node tools/centres/buses.mjs [ids] [--places 54] [--seconds 600] [--part 1/3] [--where]`: how long the traffic's buses are
    over a kerb, or in something solid, at a question of each route.
+   `node tools/centres/step_out.mjs [ids] [--patterns 4,14] [--every 10] [--part 1/3] [--where]`: whether people look before
+   they step into the road: what was coming that could not stop for them, lights not red, and standing about in the road.
    `node tools/centres/standing.mjs <scenes|all> --list`: odd things standing about (garden fence on paving, water up to a
    pavement or a wall, paths over paving, thin towers of flats).
 

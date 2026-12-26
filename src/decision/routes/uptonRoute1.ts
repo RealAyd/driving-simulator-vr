@@ -60,7 +60,8 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Wide of the car parked at the kerb on Houghton Road just short of the Leeswood Road roundabout, and pulled in to
   // the kerb on Leeswood Road (room for the cyclist to pass). Wide of the inside kerb leaving the Leeswood Road
   // roundabout west (its exit swings north then sharply west: the car cut the corner on to the pavement).
-  shifts:[{from:p(239.2,241.9),to:p(186.4,245.5),left:.5},{from:p(347.1,243),to:p(344.4,239.4),left:-1.4},{from:p(354.4,182.6),to:p(355.6,199.6),left:-.65},{from:p(356.5,210.5),to:p(356.6,214.5),left:.8},{from:p(348,243.7),to:p(343.6,237.2),left:-1.6},{from:p(340.4,234),to:p(339,234.2),left:1.4},{from:p(332.4,235.5),to:p(329.1,235.4),left:-.8}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(239.2,241.9),to:p(186.4,245.5),left:.5},{from:p(347.1,243),to:p(344.4,239.4),left:-1.4},{from:p(354.4,182.6),to:p(355.6,199.6),left:-.65},{from:p(348,243.7),to:p(343.6,237.2),left:-1.6},{from:p(340.4,234),to:p(339,234.2),left:1.4},{from:p(332.4,235.5),to:p(329.1,235.4),left:-.8}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-g-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_G_CAR)},
@@ -81,7 +82,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'When you\'re ready, drive out of the test centre and turn left, please.',
       instructAt:p(-158.7,263.3),
       // (Set going as the car comes to the line, so it is there as the car stops.)
-      starts:[{actor:'leave-car',at:p(-145.9,265.4),delay:0}],
+      starts:[{actor:'leave-car',at:p(-159.7,264.6),delay:0}],
       endAt:p(-124.7,246.3),
       // The way out, Arrowe Park Road to the right, where the orange car comes from, and to the left.
       quiet:[{x:-121,z:263,radius:22},{x:-113,z:295,radius:30},{x:-127,z:236,radius:22}],
@@ -136,7 +137,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, turn right, the fourth exit, please.',
       instructAt:p(-529,-106.6),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'ring-g-car',at:p(-565.1,-172),delay:0}],
+      starts:[{actor:'ring-g-car',at:p(-530.1,-108.4),delay:0}],
       endAt:p(-578.9,-254.3),
       // The roundabout's ring, Old Greasby Road, where the black car comes from and where the car leaves, and Greasby
       // Road west, where the black car goes.
@@ -271,7 +272,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(-157.1,-42.1),
       // (Set going as the car comes to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'ring-s-car',at:p(-157.2,37.9),delay:0}],
+      starts:[{actor:'ring-s-car',at:p(-157.8,-59.2),delay:0}],
       endAt:p(-110.7,82.3),
       // The roundabout's north side and its Upton Road exit, the Upton Bypass entry, where the brown car comes from, and
       // Arrowe Park Road south, where it leaves.

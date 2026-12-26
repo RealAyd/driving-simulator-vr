@@ -47,7 +47,7 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Featherstone, Cat and Kittens Lane and Legs Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-161.9,z:-789.6,headingDeg:165},
   through:pts([[-60.0,-400.0],[209.8,265.8],[236.0,520.0],[101.5,504.3],[-150.2,459.6],[-301.0,-77.0],[60.0,-83.6],[34.1,-216.4],[-156.1,-748.5]]),
-  shifts:[{from:p(63.4,-176.8),to:p(73.2,-161.8),left:0.5},{from:p(-226.5,451.2),to:p(-234.0,442.7),left:-.95},{from:p(-777.5,417.4),to:p(-783.6,414.3),left:-.35}],
+  shifts:[{from:p(63.4,-176.8),to:p(73.2,-161.8),left:0.5},{from:p(-777.5,417.4),to:p(-783.6,414.3),left:-.35}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
@@ -344,7 +344,8 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       where:'Milldale Road, right into Mill Green',
       instruction:'At the end of the road, turn left, then take the next road on the right, please.',
       instructAt:p(-786.7,414.7),
-      starts:[{actor:'milldale-car',at:p(-763.1,437.0),delay:0}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'milldale-car',at:p(-794,415),delay:0}],
       endAt:p(-808.8,362.7),
       quiet:[{x:-825,z:403,radius:22},{x:-800,z:414,radius:14}],
       place:{
@@ -486,7 +487,7 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers coming along Northycote Lane know where you are going.'}},
+              message:'Signal left as you come to the end, so the drivers on Cat and Kittens Lane know where you are going.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -499,15 +500,15 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Northycote Lane from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the silver car',
-              message:'The silver car coming along Northycote Lane from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The silver car coming from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the silver car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the silver car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the silver car coming along Northycote Lane from the right was close.'
+          explain:'Give way: the silver car coming from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

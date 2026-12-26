@@ -1918,7 +1918,7 @@
   "share": 0.54,
   "known": 1,
   "challenges": [
-   "leave-test-centre"
+   "hedges-bus"
   ]
  },
  "cheetham-hill-manchester-1": {
@@ -3689,6 +3689,14 @@
    "malton-lights",
    "malton-roundabout",
    "monks-cross-crossing"
+  ]
+ },
+ "paisley-1": {
+  "share": 0.09,
+  "known": 2,
+  "challenges": [
+   "linwood-burnbrae-roundabout",
+   "burnbrae-saturn-roundabout"
   ]
  }
 }

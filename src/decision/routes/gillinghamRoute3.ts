@@ -47,7 +47,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Pine Grove.'}},
   'hoath-roundabout-back':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(40.2,-117.2)},when:{actor:'ring-car-2',at:p(46.6,-92.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'Past the first roundabout, at the give way line of the second.'}},
-  'bowaters-back':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(120,-1060.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(115,-1101.5)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
+  'bowaters-back':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(118.8,-1060.8)},lights:'red',when:{actor:'crossing-pedestrian',at:p(115,-1101.5)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
     state:'On Hoath Way, the Bowaters roundabout\'s lights ahead. They are red.'}}
 };
 
@@ -64,8 +64,9 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[126,-853],[164,-967],[128,-1062],[86,-600],[6,250],[-150,421],[-480,680],[-283,826],[-215,974],[-191,747],[-150,421],[6,250],[86,-600],[128,-1062],[150,-1010]]),
   // Pulled in to the kerb on Hempstead Valley Drive (no cars parked along it here: room for the cyclist to pass).
   // And in at the Hempstead Road mini-roundabout: left past the bollard on its splitter, then wide, off the kerb of the bend.
-  shifts:[{from:p(-464.7,736.4),to:p(-460.5,739.6),left:-1.8},{from:p(-195.2,725.6),to:p(-202.9,696.6),left:.5},
-    {from:p(-467.1,731.4),to:p(-467.1,731.4),left:1.5},{from:p(-463.1,738.6),to:p(-459.6,740.2),left:-.65}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-195.2,725.6),to:p(-202.9,696.6),left:.5},
+    {from:p(-467.1,731.4),to:p(-467.1,731.4),left:1.5}],
   actors:[
     // On the crossing over Courteney Road at the Bowaters roundabout's lights, from the kerb on the car's left, on the red.
     {id:'bowaters-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[186.3,-1105.8],[191.7,-1111.8]])},
@@ -77,7 +78,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car-2',name:'red car',colour:'#b91c1c',speed:9,path:pts(HOATH_RING_CAR_2)},
     // On the crossing over Hoath Way at the Bowaters roundabout's lights, from the kerb on the car's left, on the red.
-    {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[113.6,-1101.3],[125,-1102.9]])}
+    {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[112.7,-1101.2],[125,-1102.9]])}
   ],
   challenges:[
     {
@@ -160,7 +161,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Hoath Way at the Hoath Way roundabout, right (third exit) towards Hempstead Road',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(84.3,-199.7),
-      starts:[{actor:'ring-car',at:p(84.3,-199.7),delay:0}],
+      starts:[{actor:'ring-car',at:p(89.4,-274.1),delay:0}],
       endAt:p(38.8,-97.2),
       // The entry, the roundabout to the right, where the black car comes round from Hempstead Road, and the way out.
       quiet:[{x:88,z:-134,radius:12},{x:62,z:-126,radius:14},{x:40,z:-112,radius:14},{x:5,z:-136,radius:14}],
@@ -542,7 +543,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Hoath Way at the stop line, the crossing and the ring beyond it.
       quiet:[{x:118,z:-1096,radius:14},{x:118,z:-1110,radius:12},{x:105,z:-1140,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(120,-1060.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Hoath Way, the Bowaters roundabout\'s lights ahead.'},
+        approach:{pause:{kind:'moving',at:p(118.8,-1060.8)},lights:'red',frame:{yaw:0,pitch:24},state:'On Hoath Way, the Bowaters roundabout\'s lights ahead.'},
         line:{pause:{kind:'stop',at:p(123.4,-1092.6)},lights:'red',when:{actor:'crossing-pedestrian',at:p(115,-1101.5)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(123.4,-1092.6)},when:{actor:'crossing-pedestrian',at:p(124.5,-1102.9)},frame:{yaw:0,pitch:30},

@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-166.4,-335.4)},when:{actor:'leave-car',at:p(-146.6,-367.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting at the crossroads to turn right on to Glebe Way.'}},
   // (At the line: the island and the trees on the roundabout's west side hide the car coming round until there.)
-  'glebe-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(449.2,77.8)},when:{actor:'ring-car',at:p(446.7,95.8)},frame:{yaw:60,pitch:40,shift:4},
+  'glebe-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(449.1,78.4)},when:{actor:'ring-car',at:p(446.7,95.8)},frame:{yaw:60,pitch:40,shift:4},
     state:'At the give way line of the Glebe Way roundabout.'}},
   'addington-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(227.9,340.6)},lights:'red',when:{actor:'addington-pedestrian',at:p(200.5,369.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Addington Road. The crossing\'s lights are red.'}},
@@ -65,10 +65,11 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   // roundabout into Addington Road (wide of the inside kerb first, then left of the bollard), entering the Corkscrew
   // Hill roundabout from Addington Road, and leaving it up Corkscrew Hill (out wide on the ring, then left past the
   // bollard, where the exit's kerb juts out just short of it).
-  shifts:[{from:p(136.8,404.8),to:p(139.3,401),left:.6},{from:p(458.2,115.4),to:p(452.6,113.6),left:-.6},{from:p(103.9,-161.5),to:p(133.1,-142.2),left:.6},
-    {from:p(455.7,114.8),to:p(455.7,114.8),left:-1},{from:p(447.9,116.9),to:p(445.1,120.5),left:1.4},
-    {from:p(165.8,399),to:p(159.4,405.6),left:1.5},
-    {from:p(135.5,407.7),to:p(137,404.5),left:-1.7},{from:p(138.9,396.6),to:p(135.4,391.7),left:1.5}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(136.8,404.8),to:p(139.3,401),left:.6},{from:p(103.9,-161.5),to:p(133.1,-142.2),left:.6},
+    {from:p(447.9,116.9),to:p(445.1,120.5),left:1.4},
+    
+    {from:p(138.9,396.6),to:p(135.4,391.7),left:1.5}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     // Behind the car along Glebe Way, out round it at the kerb, and on.
@@ -274,8 +275,8 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
         {x:198,z:367,radius:22},{x:182,z:360,radius:14},{x:178,z:390,radius:18},{x:162,z:404,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(423.3,61)},frame:{yaw:0,pitch:22},state:'Approaching the Glebe Way roundabout.'},
-        line:{pause:{kind:'stop',at:p(449.2,77.8)},when:{actor:'ring-car',at:p(446.7,95.8)},frame:{yaw:60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(449.2,77.8)},when:{actor:'ring-car',at:p(477.4,76.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(449.1,78.4)},when:{actor:'ring-car',at:p(446.7,95.8)},frame:{yaw:60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(449.1,78.4)},when:{actor:'ring-car',at:p(477.4,76.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

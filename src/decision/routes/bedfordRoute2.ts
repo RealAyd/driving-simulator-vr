@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Driving out of the test centre, the Manton Lane lights ahead on red.'}},
   'a600-roundabout':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(9.2,164.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Manton Lane roundabout. The lights are red.'}},
-  'manton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(73.8,114.5)},lights:'red',when:{actor:'manton-pedestrian',at:p(98.8,87.1)},frame:{yaw:0,pitch:52,shift:-6},
+  'manton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(74.2,115)},lights:'red',when:{actor:'manton-pedestrian',at:p(98.8,87.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Manton Lane. The lights are red.'}},
   'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(338,-128.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'On Manton Lane, the Brickhill Drive lights ahead. They are red.'}},
@@ -464,10 +464,10 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and Manton Lane past it.
       quiet:[{x:100,z:88,radius:16},{x:80,z:108,radius:18},{x:118,z:74,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(73.8,114.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
-        line:{pause:{kind:'stop',at:p(90.4,95)},lights:'red',when:{actor:'manton-pedestrian',at:p(98.8,87.1)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(74.2,115)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
+        line:{pause:{kind:'stop',at:p(92.8,97.3)},lights:'red',when:{actor:'manton-pedestrian',at:p(98.8,87.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(90.4,95)},lights:'red',when:{actor:'manton-pedestrian',at:p(103.2,92.1)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(92.8,97.3)},lights:'red',when:{actor:'manton-pedestrian',at:p(103.2,92.1)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
