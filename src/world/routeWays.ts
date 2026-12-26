@@ -58,3 +58,13 @@ export function takenAway(location:Pick<Location,'gather'|'kerbClear'>):(p:Vec2)
   const inWay=inTheWay(location);
   return p=>inWay(p,.35,1.15)||!!location.kerbClear?.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<CLEARED);
 }
+
+/** Whether a place is ahead at one of a busy set's questions, near enough to be seen well: within `far` metres of where the car is then, to that side of it. */
+export function aheadAtQuestions({gather}:Pick<Location,'gather'>,far:number):(p:Vec2)=>boolean{
+  const looks=gather?.busy?gather.seen??[]:[];
+  return p=>looks.some(([car,at])=>{
+    const dx=p.x-car.x,dz=p.z-car.z,d=Math.hypot(dx,dz);if(d>far||d<1)return false;
+    const ax=at.x-car.x,az=at.z-car.z,l=Math.hypot(ax,az);
+    return l<1||(dx*ax+dz*az)/d/l>.35;
+  });
+}

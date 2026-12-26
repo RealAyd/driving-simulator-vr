@@ -101,7 +101,9 @@ export const CrossingSchema=z.object({
    */
   zigzagMarks:z.number().int().min(0).max(18).default(0),
   /** false: no stop lines of its own; the lights it belongs to have theirs (world/signalLines.ts). */
-  line:z.boolean().optional()
+  line:z.boolean().optional(),
+  /** On the way out of a junction with lights: no stop is made up for it there (mappedCrossings.ts). */
+  out:z.literal(true).optional()
 }).strict();
 
 /**
@@ -342,7 +344,9 @@ export const LocationSchema=z.object({
   /** Where a route's scenarios are (`at`): people gather round them, clear of the ways its own people walk (crowd.ts);
    * and nothing solid stands on those, nor where its cars go (`driven`: routeWays.ts). `seen`: what is to be seen at its questions,
    * as lines from the learner's car (townscape.ts). */
-  gather:z.object({at:z.array(point),clear:z.array(z.array(point)),driven:z.array(z.array(point)),seen:z.array(z.tuple([point,point])).optional()}).optional(),
+  gather:z.object({at:z.array(point),clear:z.array(z.array(point)),driven:z.array(z.array(point)),seen:z.array(z.tuple([point,point])).optional(),
+    /** More people on the pavements ahead at its questions (crowd.ts). */
+    busy:z.boolean().optional()}).optional(),
   /** Road ends whose give way line a route's scenarios settle where the map does not (decision/giveWay.ts): the roads it gives
    * way to (`to`; none: it is the main road, and has no line). */
   giveWay:z.array(z.object({road:z.string(),atEnd:z.boolean(),to:z.array(z.string())})).optional(),

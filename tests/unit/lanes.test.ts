@@ -129,27 +129,32 @@ describe('the lanes each way',()=>{
 describe('the other cars',()=>{
   it('stand and drive in the lane for where they go next',async()=>{
     // (Swindon: roundabouts with two and three lanes in. The learner stands at Tewkesbury Cross's line.)
-    const {place}=await roadsOf('swindon-1'),lights=new TrafficSignals(place);
-    const at={x:-82.8,y:0,z:881.1},traffic=new Traffic(place,{count:24,buses:0,cycles:0,parked:[],learner:()=>({pose:{position:at,heading:128*Math.PI/180},speed:0}),signals:()=>lights.stops,range:180,seed:3} as ConstructorParameters<typeof Traffic>[1]);
-    traffic.reset();
+    const {place}=await roadsOf('swindon-1');
+    // (Twenty patterns of traffic, 40 minutes: about nine in a hundred are between two lanes, changing over, and in one pattern alone it is from 2 to
+    // 17: whatever changes how the traffic falls took a single one over the limit.)
+    const at={x:-82.8,y:0,z:881.1},seen={middle:0,between:0},lanes=new Set<number>();
     type Driven={car:{visible:boolean;pose:{position:{x:number;z:number}}};s:number;lat:number;leg:{road:Location['roads'][number]|null;dir:1|-1;lengths:number[];lane:number;laneFor?:unknown};upcoming?:unknown};
-    const drivers=()=>(traffic as unknown as {drivers:Driven[]}).drivers,seen={middle:0,between:0},lanes=new Set<number>();
-    for(let t=0;t<120;t+=1/30){
-      lights.fixedUpdate(1/30);traffic.fixedUpdate(1/30);
-      if(Math.round(t*30)%15)continue;
-      for(const d of drivers()){
-        const {road,dir}=d.leg,left=d.leg.lengths.at(-1)!-d.s;
-        // (Not one going round the learner, which stands there the whole time.)
-        if(!d.car.visible||!road||lanesOn(road,dir)<2||left>9||left<2||Math.hypot(d.car.pose.position.x-at.x,d.car.pose.position.z-at.z)<15)continue;
-        const off=Array.from({length:lanesOn(road,dir)},(_,i)=>Math.abs(d.lat-laneMiddle(road,dir,i+1))),near=Math.min(...off);
-        if(near<.6)seen.middle++;else seen.between++;
-        lanes.add(off.indexOf(near)+1);
+    for(let seed=1;seed<=20;seed++){
+      const lights=new TrafficSignals(place),traffic=new Traffic(place,{count:24,buses:0,cycles:0,parked:[],learner:()=>({pose:{position:at,heading:128*Math.PI/180},speed:0}),signals:()=>lights.stops,range:180,seed} as ConstructorParameters<typeof Traffic>[1]);
+      traffic.reset();
+      const drivers=()=>(traffic as unknown as {drivers:Driven[]}).drivers;
+      for(let t=0;t<120;t+=1/30){
+        lights.fixedUpdate(1/30);traffic.fixedUpdate(1/30);
+        if(Math.round(t*30)%15)continue;
+        for(const d of drivers()){
+          const {road,dir}=d.leg,left=d.leg.lengths.at(-1)!-d.s;
+          // (Not one going round the learner, which stands there the whole time.)
+          if(!d.car.visible||!road||lanesOn(road,dir)<2||left>9||left<2||Math.hypot(d.car.pose.position.x-at.x,d.car.pose.position.z-at.z)<15)continue;
+          const off=Array.from({length:lanesOn(road,dir)},(_,i)=>Math.abs(d.lat-laneMiddle(road,dir,i+1))),near=Math.min(...off);
+          if(near<.6)seen.middle++;else seen.between++;
+          lanes.add(off.indexOf(near)+1);
+        }
       }
     }
-    expect(seen.middle).toBeGreaterThan(20);
+    expect(seen.middle).toBeGreaterThan(1000);
     expect(seen.between/(seen.middle+seen.between)).toBeLessThan(.1);
     expect(lanes.size).toBeGreaterThan(1);
-  },120000);
+  },900_000);
 });
 
 describe('the way at a line and past what is parked',()=>{
@@ -180,6 +185,27 @@ describe('the way at a line and past what is parked',()=>{
     let least=Infinity,turn=0;for(let u=s;u<s+45;u+=.25){const q=line.at(u);least=Math.min(least,Math.hypot(q.x-x,q.z-z));turn=Math.max(turn,line.turn(u))}
     expect(least,'from the middle of what is parked').toBeGreaterThan(2.3);
     expect(turn,'the sharpest it turns on the way out').toBeLessThan(.3);
+  },60_000);
+  // Before: out of the right turn over the end of the side road's middle line, 1.2 m for 4 m (Alness 1), .5 m for 4 m (Hull 1).
+  for(const [id,x,z] of [['alness-1',811.4,-631.9],['hull-1',-534.7,586.5]] as const)it(`turns right into a side road on its own half (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),line=new Line(decisionPath(place,route,keepClear)!);
+    let near=0,most=0;for(let s=1;s<line.length-1;s+=.25){const p=line.at(s);if(Math.hypot(p.x-x,p.z-z)<1.5){near++;most=Math.max(most,overMiddle(place,p,line.dir(s)))}}
+    expect(near).toBeGreaterThan(0);expect(most).toBeLessThan(.3);
+  },60_000);
+  // Before: about .4 m further in, where the two halves of Kingsway join: a car coming the other way was passed .21 m off.
+  it('keeps to its side where two halves of a road join (rochdale-manchester-1)',async()=>{
+    const route=ALL_ROUTES.find(r=>r.id==='rochdale-manchester-1')!,{place,keepClear}=await loadScene(route),line=new Line(decisionPath(place,route,keepClear)!);
+    // (Kingsway's halves meet here: how far to the left of that point the middle of the car goes by.)
+    let near=Infinity;for(let s=0;s<line.length;s+=.25){const p=line.at(s);near=Math.min(near,Math.hypot(p.x-104.2,p.z-326.9))}
+    expect(near,'from where the halves meet').toBeGreaterThan(1.1);
+  },60_000);
+  // Before: over to the middle line, .1 m from it, 10 to 20 m before the road parts into two halves.
+  for(const [id,challenge] of [['birmingham-kingstanding-1','dyas-crossing'],['tunbridge-wells-1','meadow-lights'],['norwich-peachman-way-1','peachman-north-pedestrian'],['sheffield-handsworth-1','furnace-lane-lights'],['arbroath-1','westway-crossing'],['stranraer-1','lewis-mini'],['barry-1','mileniwm-lights'],['salisbury-2','castle-roundabout'],['bedford-2','manton-crossing']] as const)it(`keeps to its lane up to where the road parts (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    const c=route.challenges.find(c=>c.id===challenge)!,points=placeRoutePoints(route,path);
+    // (The nearest it is at any of its questions.)
+    const near=Math.min(...c.stages.map(st=>{const s=points.get(c.place[st.id]!.pause.at)!;return -overMiddle(place,line.at(s),line.dir(s),-9)}));
+    expect(near,'from the middle line').toBeGreaterThan(.25);
   },60_000);
   // Before: still coming back in, .10 and .04 m from the middle of the road where it stopped, 15 to 19 m past a parked car.
   for(const [id,challenge,stage] of [['chelmsford-2','primrose-emerge','line'],['isle-of-skye-portree-1','home-farm-pedestrian','held']] as const)it(`is back in its lane at a stop past what is parked (${id})`,async()=>{

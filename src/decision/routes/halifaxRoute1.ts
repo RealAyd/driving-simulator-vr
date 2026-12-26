@@ -348,6 +348,8 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-543.9,-35.7),
       starts:[{actor:'mini-car',at:p(-543.9,-35.7),delay:0}],
       endAt:p(-534.5,52.9),
+      // (One after another comes round from the right, and "go" was asked with one 22 m off.)
+      laneClear:true,
       quiet:[{x:-571,z:26,radius:16},{x:-559,z:1,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-554.7,-9.9)},frame:{yaw:0,pitch:22},state:'On Ryecroft Lane, the mini-roundabout ahead.'},
@@ -476,7 +478,7 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-44.4,83.8)},when:{actor:'stretchgate-pedestrian',at:p(12.7,65.2)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Stretchgate Lane.'},
-        held:{pause:{kind:'stop',at:p(-5.9,73.1)},when:{actor:'stretchgate-pedestrian',at:p(15.1,74.0)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-6.3,71.7)},when:{actor:'stretchgate-pedestrian',at:p(15.1,74.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
