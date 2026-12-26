@@ -1,0 +1,39 @@
+import {it} from 'vitest';
+import {decisionPath} from '../../src/decision/plan';
+import {JAM_AFTER} from '../../src/decision/runner';
+import {asked} from '../../src/decision/plainGreen';
+import {routesWanted} from './routesWanted';
+import {asDriven,drive,loadScene,misplaced} from './zzDrive';
+// Throwaway: ROUTE, SEEDS (4,14,skip), OUT (folder), PATCH (a module changing the authored route).
+const env=(globalThis as any).process.env;
+it('touch',async()=>{
+  const fs=await import('node:fs' as string);
+  let authored=routesWanted(env.ROUTE,undefined)[0]!;
+  if(env.PATCH)authored=(await import(/* @vite-ignore */ env.PATCH)).default(authored);
+  const route=await asDriven(authored);
+  const {place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!;
+  let left=12,end=path[0]!;for(let i=path.length-1;i>0;i--){const a=path[i-1]!,b=path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);if(l>=left){const t=left/l;end={x:b.x+(a.x-b.x)*t,z:b.z+(a.z-b.z)*t} as any;break}left-=l}
+  for(const seedName of env.SEEDS.split(',')){
+    const skip=seedName==='skip',seed=skip?4:+seedName,hist:any[]=[];let n=0;
+    (globalThis as any).__driveTrace=(x:any)=>{if(n++%15)return;hist.push({t:+x.t.toFixed(2),car:[+x.car.position.x.toFixed(1),+x.car.position.z.toFixed(1),+x.car.speed.toFixed(1),Math.round(x.car.heading*180/Math.PI)],held:x.heldBy,
+      tr:x.everywhere().map((c:any)=>[c.id,+c.pose.position.x.toFixed(1),+c.pose.position.z.toFixed(1),Math.round(c.pose.heading*180/Math.PI),+c.speed.toFixed(1),+c.halfLength.toFixed(1),+c.halfWidth.toFixed(2),c.kind]),why:Object.fromEntries(x.traffic.map((c:any)=>[c.id,c.why])),
+      ac:x.actors.map((a:any)=>[a.id,+a.x.toFixed(1),+a.z.toFixed(1),+a.speed.toFixed(1)])})};
+    const t0=Date.now(),bad:string[]=[];
+    (globalThis as any).__until=+(env.UNTIL||0);
+    const r=await drive({},null,seedName==='none'?0:30,seedName==='none'?4:seed,route,skip),part=!r.result;
+    if(part){fs.writeFileSync(`${env.OUT}/${route.id}-${seedName}.trace.json`,JSON.stringify(hist));fs.appendFileSync(`${env.OUT}/${route.id}.jsonl`,JSON.stringify({route:route.id,seed:seedName,until:+env.UNTIL,met:r.metWho,quiet:r.pauses.flatMap(p=>p.quiet),mis:r.pauses.map(p=>misplaced(p)).filter(Boolean),stand:r.longestStand.toFixed(0)+' '+r.standAt,touch:+r.closestTraffic.toFixed(2),pauses:r.pauses.slice(-4).map(p=>`${p.at.challenge.id}/${p.at.stage.id}@${p.t.toFixed(0)}`),secs:Math.round((Date.now()-t0)/1000)})+'\n');continue}
+    if(!r.result?.passed||r.result.faults.length)bad.push('result');
+    const want=route.challenges.flatMap(c=>asked(c).map(s=>`${c.id}/${s.id}`)).join(),got=r.pauses.map(p=>`${p.at.challenge.id}/${p.at.stage.id}`).join();if(want!==got)bad.push('pauses');
+    for(const p of r.pauses){const k=`${p.at.challenge.id}/${p.at.stage.id}`,w=p.at.place.when;
+      if(p.at.place.pause.kind==='stop'?p.car.speed>=.06:p.car.speed<=1.5)bad.push('speed '+k);
+      if(w&&p.at.challenge.passed){if(!p.actors[w.actor]!.started)bad.push('unstarted '+k)}else if(misplaced(p))bad.push(misplaced(p)!);
+      if(p.quiet.length)bad.push(`quiet ${k} ${p.quiet.join('; ')}`)}
+    if(!(r.closest>2.2))bad.push('closest '+r.closest.toFixed(2)+' '+r.closestWho);if(r.offRoad)bad.push('off');if(r.redRun)bad.push('red');if(r.fixedHits.length)bad.push('fixed '+r.fixedHits[0]);
+    if(Math.hypot(r.car.position.x-end.x,r.car.position.z-end.z)>=8)bad.push('end');
+    if(r.metWho.length)bad.push(...r.metWho.map((m:string)=>'TOUCH '+m));if(!(r.closestTraffic>.25))bad.push('traffic '+r.closestTraffic.toFixed(2)+' '+r.closestTrafficWho);if(!(r.longestStand<JAM_AFTER+2))bad.push('stand '+r.longestStand.toFixed(0)+' '+r.standAt);
+    if(skip&&!r.skips)bad.push('no skips');
+    const line={route:route.id,seed:seedName,ok:!bad.length,bad,driven:+r.driven.toFixed(0),near:+r.nearby.toFixed(2),stand:+r.longestStand.toFixed(1),touch:+r.closestTraffic.toFixed(2),pauses:r.pauses.map(p=>`${p.at.challenge.id}/${p.at.stage.id}@${p.t.toFixed(0)}`),secs:Math.round((Date.now()-t0)/1000)};
+    fs.appendFileSync(`${env.OUT}/${route.id}.jsonl`,JSON.stringify(line)+'\n');
+    fs.writeFileSync(`${env.OUT}/${route.id}-${seedName}.trace.json`,JSON.stringify(hist));
+  }
+},36_000_000);
