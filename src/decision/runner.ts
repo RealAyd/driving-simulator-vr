@@ -190,6 +190,8 @@ const SEEN_FROM=200;
 const SETTING_OFF=2.5;
 /** On the car's way: within this of it (metres, middle to middle); and gone by, this far on from there (metres). */
 const GONE_NEAR=2.4,GONE_PAST=8;
+/** A mini-roundabout is no larger than this (radius, metres), and the line it is waited at no further from its edge. */
+const MINI=9,MINI_NEAR=8;
 /** One that comes on towards the car after crossing its way has gone by once it is this far past it (metres, middle to middle). */
 const GONE_BY=4;
 /** Gap kept behind a road user ahead on the path (metres, front to its middle). */
@@ -823,7 +825,7 @@ export class DecisionRunner{
     if(!place?.when)return;
     const x=this.scene.actor(place.when.actor),def=this.route.actors.find(a=>a.id===place.when!.actor);
     if(!x?.started||!def||!('pace' in x))return;
-    const left=this.mark(place)-x.travelled,d=Math.max(0,this.s(place.pause.at)-s);
+    const mark=this.mark(place),left=(this.pacedTo.get(place)??mark)-x.travelled,d=Math.max(0,this.s(place.pause.at)-s);
     if(def.kind!=='pedestrian'&&this.letsBy(c,place,s,def.id)){x.pace=0;return}
     // (Past its point, or the car already waiting at its line: the moment has come, so the road user comes on at its
     // own speed, released from any hold set while the car was still coming. Paced to the time left, it would ease ever
@@ -1682,12 +1684,25 @@ export class DecisionRunner{
         v=Math.min(v,k);
       }
       // (Coming up behind on the car's own road it is in it from the start of its way: nothing to go by.)
-      if(safe==='wait'&&first>who.speed*TIME_TO_JUDGE)v=Math.min(v,first-who.speed*TIME_TO_JUDGE);
+      if(safe==='wait'&&first>who.speed*TIME_TO_JUDGE){
+        const early=Math.min(v,first-who.speed*TIME_TO_JUDGE);
+        // (From the left at a mini-roundabout only once its front is on it: it goes first for being there already, and the learner's
+        // car would else. Knaresborough 2, Chain Lane; Bredbury 2, Essex Road: 5 to 7 m short of it.)
+        const line=place.pause.at,at=way[Math.min(way.length-1,Math.max(0,Math.round(early)))]!,on=samples(this.path,Math.max(0,s-4),s+1),b=on[0]!,e=on.at(-1)!;
+        const left=(e.x-b.x)*(at.z-line.z)-(e.z-b.z)*(at.x-line.x)<0,mini=left?this.scene.junctions?.().find(j=>!j.ring&&j.radius<MINI&&Math.hypot(j.x-line.x,j.z-line.z)<j.radius+MINI_NEAR):undefined;
+        const onIt=mini?way.findIndex((p,i)=>i>=early&&Math.hypot(p.x-mini.x,p.z-mini.z)<mini.radius+HALF_LENGTH-.5):-1;
+        v=onIt>=0?Math.min(v,Math.max(early,Math.min(onIt,first-1))):early;
+        if(v>early)this.pacedTo.set(place,early);
+      }
     }
     this.marks.set(place,v);
     return v;
   }
   private readonly marks=new Map<StagePlace,number>();
+  /** Where a road user asked about a little later than TIME_TO_JUDGE has it is paced to all the same (metres along its way): only the
+   * question comes later, not the car sooner. There a second early, it met everyday traffic still turning in to where it came from,
+   * in 5 of 11 patterns (Bredbury 2, Essex Road). */
+  private readonly pacedTo=new Map<StagePlace,number>();
 
   /** Where background traffic keeps out now: the quiet circles of each challenge in hand (from a little before its
    * direction is given until the car is past it). */
