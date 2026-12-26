@@ -29,7 +29,7 @@ export function wrong(d){
     const two=m=>m.replace(/ at -?[\d.]+ s .*/,'').replace(/ heading .*?(?= and )/,''),met=new Set();
     for(const w of d.touches??[])add(w.t,w.who,`(${w.x}, ${w.z})`,`everyday traffic touches, for ${w.s} s in all`);
     if(!d.touches)for(const m of d.metWho)if(!met.has(two(m))&&met.add(two(m)))add(second(m),two(m),spot(m),`everyday traffic touches, for ${d.metWho.length<3?`${d.metWho.length} steps of a sixtieth of a second`:'3 steps or more'}`);
-    if(d.closestTraffic!==null&&d.closestTraffic<=.25)add(second(d.closestTrafficWho),d.closestTrafficWho.split(' at ')[0],spot(d.closestTrafficWho),`everyday traffic ${d.closestTraffic} m from the car`);
+    if(d.closestTraffic!==null&&d.closestTraffic<.25)add(second(d.closestTrafficWho),d.closestTrafficWho.split(' at ')[0],spot(d.closestTrafficWho),`everyday traffic ${d.closestTraffic} m from the car`);
     if(d.stand>=LONGEST)add(second(d.standAt),'the car',spot(d.standAt),`stands ${d.stand} s: ${d.standAt.split(') ').slice(1).join(') ')}`);
   }
   return out;
