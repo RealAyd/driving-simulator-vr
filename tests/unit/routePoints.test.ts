@@ -45,4 +45,11 @@ describe('placeRoutePoints',()=>{
     const c=challenge({x:20,z:0},{x:101,z:0},{x:100,z:1.7});
     expect(placeRoutePoints({challenges:[c]} as never,path).get(c.endAt)).toBeCloseTo(100,0);
   });
+  // (Kettering 1, Pytchley Road; Pontefract 1, Colorado Way: the car stood at the crossing for good. The person setting off from the far
+  // side was put on the way back, and any traffic between here and there kept them at the kerb.)
+  it('puts someone on foot on the pass their question is asked on, though they are nearer the way back',()=>{
+    const c=challenge({x:20,z:0},{x:100,z:0},{x:150,z:0}),at={x:104,z:5};
+    const route=(kind?:string)=>({actors:[{id:'walker',...(kind?{kind}:{})}],challenges:[{...c,place:{s1:{...c.place.s1,when:{actor:'walker',at}}}}]}) as never;
+    expect(placeRoutePoints(route('pedestrian'),path).get(at)).toBeCloseTo(104,0);
+  });
 });
