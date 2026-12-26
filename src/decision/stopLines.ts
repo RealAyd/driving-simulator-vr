@@ -1,7 +1,8 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths,mouthLane,mouthLine,mouthPoint,zigzagsOf} from '../world/junctionControls';
 import {dividerOf} from '../world/roadLanes';
-import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
+import {nearRoad,pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
+import {roadLength} from '../world/roadParts';
 import {withStepsOff} from './onFootAt';
 import {ringWays} from './plan';
 import {placeRoutePoints} from './routePoints';
@@ -165,8 +166,29 @@ export function linesOn(place:Location,way:Way):LineOnWay[]{
   return out.sort((a,b)=>a.s-b.s);
 }
 
-/** Where a way goes over give way and STOP lines (path metres). */
-export const giveWaysOn=(place:Location,path:readonly Vec2[]):number[]=>linesOn(place,new Way(path)).filter(l=>l.line.kind==='give-way'||l.line.kind==='stop').map(l=>l.s);
+/** The near half of a dual carriageway is this far before the line at the far half at most (metres). */
+const NEAR_HALF=35;
+/** Where a way is to give way (path metres): the give way and STOP lines it goes over, and the edge of the near half of a dual carriageway it
+ * goes across to a line at the far half (none is painted there: Norris Green 2, Strawberry Road, out in front of a car at 12 m/s). */
+export function giveWaysOn(place:Location,path:readonly Vec2[]):number[]{
+  const way=new Way(path),all=linesOn(place,way),out:number[]=[];
+  for(const l of all){
+    if(l.line.kind!=='give-way'&&l.line.kind!=='stop')continue;
+    for(let s=Math.max(0,l.s-NEAR_HALF);s<l.s-4;s++){
+      const p=way.at(s),dir=way.dir(s);
+      const over=place.roads.find(r=>r.oneway&&nearRoad(r,p.x,p.z,1)&&(()=>{
+        const at=sampleRoad(r,p.x,p.z);if(at.distance>.6||at.along<6||at.along>roadLength(r)-6)return false;
+        const d=pointAtAlong(r,at.along).direction;return Math.abs(d.x*dir.z-d.z*dir.x)>.6;
+      })());
+      if(!over)continue;
+      const edge=s-roadHalfWidth(over)-1;
+      if(edge>0&&!all.some(q=>Math.abs(q.s-edge)<8))out.push(edge);
+      break;
+    }
+    out.push(l.s);
+  }
+  return out;
+}
 
 /** Whether the car standing at `s` is on people's way across at any of the lines, or on its zig-zags. */
 export function onWalk(way:Way,lines:readonly LineOnWay[],s:number,zigzags:boolean):LineOnWay|null{

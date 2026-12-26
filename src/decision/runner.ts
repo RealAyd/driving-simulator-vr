@@ -261,6 +261,8 @@ const CAR_HALF=2.3;
 const STREAM_CLEAR=10;
 /** And on the way, held as long (seconds) at a narrow place: Goodmayes 1, 106 s there. */
 const STREAM_LONG=15;
+/** Stood so long (s) at a narrow place, the car goes in if nobody within this far ahead, and this far to the side (m), comes on. */
+const NARROW_LONG=10,COMES_ON=60,COMES_BESIDE=5;
 /** One standing short of a junction kept clear goes through it at about this speed (m/s), if this many seconds are left then. */
 const GOES_THROUGH=5,SPARE_THROUGH=3;
 /** A give way line is a question's where it stops the car this far before it, or this far past it (path metres). */
@@ -492,6 +494,14 @@ export class DecisionRunner{
       ...r.left===undefined?[]:[{from:r.left,to:r.off+LEAVE_OFF,side:'left' as const}]]);
   }
 
+  /** Whether any everyday traffic comes on towards the car, near and ahead of it. */
+  private comesOn():boolean{
+    const car=this.scene.car(),fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
+    return (this.scene.traffic?.()??[]).some(q=>{
+      const dx=q.x-car.x,dz=q.z-car.z,on=dx*fx+dz*fz;
+      return on>0&&on<COMES_ON&&Math.abs(dx*fz-dz*fx)<COMES_BESIDE&&Math.cos(q.heading-car.heading)<-.5&&q.speed>.5&&!q.why?.startsWith('backing for');
+    });
+  }
   /** The give way and STOP lines on the way that no question is about (path metres). */
   private readonly lines:readonly number[];
   /** How long the car has stood at the next of them (seconds). */
@@ -705,7 +715,9 @@ export class DecisionRunner{
     }
     // A narrow place ahead with someone coming through: waited for short of it, where they can come by.
     const narrow=this.scene.narrowStop?.();
-    if(narrow)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,narrow.at-s-HALF_LENGTH-.2)),`narrow (${narrow.who})`);
+    // (Not once it has stood there a while and none of them comes on: they back out for the car, one after another, and it waited for each
+    // to be out as the next came in, 92 s: Norris Green 2, pattern 5.)
+    if(narrow&&!(this.standFor>NARROW_LONG&&!this.comesOn()))v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,narrow.at-s-HALF_LENGTH-.2)),`narrow (${narrow.who})`);
     const cycleSpeeds=new Map<string,number>(),narrowRoom=!!this.scene.narrowStop;
     for(const q of this.scene.traffic?.()??[]){
       // (A cyclist, by its size: its speed now, to tell next step whether it is slowing.)
