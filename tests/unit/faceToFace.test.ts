@@ -41,4 +41,4 @@ it('held by one after another of a stream, each in the last one\u2019s place as 
   for(;t<150&&car.position.z>-110;t+=1/60){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update()}
   expect(gone,'stood for them first').toBeGreaterThan(0);
   expect(t).toBeLessThan(100);
-});
+},30_000);

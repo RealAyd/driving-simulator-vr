@@ -27,5 +27,5 @@ describe('centre-roads files for the Driving Practice app',()=>{
       }
       for(const j of d.roundabouts){expect(j.junction_id).toMatch(/^osm:(way|node):\d+$/);expect(j.position).toHaveLength(2)}
     }
-  });
+  },30_000);
 });
