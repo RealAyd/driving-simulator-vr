@@ -261,6 +261,8 @@ const CAR_HALF=2.3;
 const STREAM_CLEAR=10;
 /** And on the way, held as long (seconds) at a narrow place: Goodmayes 1, 106 s there. */
 const STREAM_LONG=15;
+/** One standing short of a junction kept clear goes through it at about this speed (m/s), if this many seconds are left then. */
+const GOES_THROUGH=5,SPARE_THROUGH=3;
 /** A give way line is a question's where it stops the car this far before it, or this far past it (path metres). */
 const LINE_ASKED=14,LINE_ASKED_PAST=8;
 /** Over a give way line at this speed (m/s); looked from this near it (m), its front this short of it; the way on over the road looked at
@@ -1050,6 +1052,12 @@ export class DecisionRunner{
         // (One already asked, in the learner's sight, drove on and has stopped again with its nose in the way: taken off out of it.)
         const nose=x.started&&!seen&&this.noseIn(q,def.id,samples(x.path,from,Math.min(to,x.travelled+NOSE_AHEAD)));
         if(!nose&&(this.sentOff.has(q.id)||!samples(x.path,from,to).some(p=>Math.hypot(p.x-q.x,p.z-q.z)<WAY_BESIDE)))continue;
+        // (Short of a circle kept clear, with the question's own still a way off: on through it and gone by then. It stood right in front of
+        // that one otherwise, a cyclist behind it, and the car waited 50 s at the kerb: Chippenham 1, Bristol Road.)
+        if(q.why==='junction kept clear'&&x.started){
+          const past=Math.max(0,...zones.map(z=>{const l=Math.hypot(q.x-z.x,q.z-z.z)-z.radius;return l>0&&l<KEPT_SHORT?l+2*z.radius:0}));
+          if(past>0&&(this.mark(place)-x.travelled)/def.speed-past/GOES_THROUGH>SPARE_THROUGH){this.scene.waveOn?.(q.id);continue}
+        }
         // (In a mirror, a little way behind the car: later, once it is not. Nobody sees one go.)
         if(this.inMirror(q))continue;
         // (Nor one in sight coming to a circle kept clear: waved on, it went in, and was there at the question. Chertsey 2, the Knoll
