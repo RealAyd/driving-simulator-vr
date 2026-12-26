@@ -10,7 +10,20 @@
    -561.4
   ]
  ],
- "left": [],
+ "left": [
+  {
+   "set": "birmingham-kingstanding-8",
+   "why": "paused: six sets for now"
+  },
+  {
+   "set": "birmingham-kingstanding-9",
+   "why": "paused: six sets for now"
+  },
+  {
+   "set": "birmingham-kingstanding-10",
+   "why": "paused: six sets for now"
+  }
+ ],
  "again": [],
  "minutes": 111,
  "on": "b2d70f8ef"
