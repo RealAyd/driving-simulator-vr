@@ -2170,6 +2170,7 @@ export class DecisionRunner{
     if(!place.spots)for(const id of new Set([place.when?.actor,decides?this.judged()?.id:undefined])){
       const a=id===undefined?undefined:this.scene.actor(id),def=this.route.actors.find(x=>x.id===id);
       if(!a||!def)continue;
+      const foot=def.kind==='pedestrian'?{foot:true as const}:{};
       const on=(m:number)=>samples(a.path,m,m)[0]??a.path.at(-1)!,to=metresToMeet(ahead,a.path,a.travelled);
       // (On the car's way and going on along it: past the car, or off ahead of it. It has gone by.)
       const at=on(a.travelled),next=on(a.travelled+3),near=ahead.findIndex(p=>Math.hypot(p.x-at.x,p.z-at.z)<3),k=to===0||near>0&&Math.hypot(ahead[near]!.x-ahead[0]!.x,ahead[near]!.z-ahead[0]!.z)>OFF_AHEAD?near:-1,p=ahead[k],q=ahead[Math.min(ahead.length-1,k+3)];
@@ -2177,9 +2178,9 @@ export class DecisionRunner{
       // (Only once past where the car first comes to its way: going round a roundabout, one still to come from the right is on
       // the car's way too, a long way on, and the picture showed the empty road behind it: Bury St Edmunds 1.)
       const first=leading?ahead.find(q=>metresToMeet([q],a.path,0)!==null):undefined,still=first?metresToMeet([first],a.path,a.travelled):null;
-      if(to!==null&&a.present!==false&&(!leading||still!==null))return {at,meets:on(a.travelled+(still??to)),...seen};
+      if(to!==null&&a.present!==false&&(!leading||still!==null))return {at,meets:on(a.travelled+(still??to)),...foot,...seen};
       // (Still to come by, its way clear of the car's, so that there is no reason to wait for it: the answer speaks of it, so it is shown.)
-      if(to===null&&id===place.when?.actor&&a.present!==false&&!c.passed&&this.firstAsked(c,id)&&ahead.length>0&&this.isAhead(at,next,ahead[0]!))return {at,...seen};
+      if(to===null&&id===place.when?.actor&&a.present!==false&&!c.passed&&this.firstAsked(c,id)&&ahead.length>0&&this.isAhead(at,next,ahead[0]!))return {at,...foot,...seen};
       const met=metresToMeet(ahead.slice(0,GONE_REACH),a.path,0)??metresToMeet(ahead,a.path,0);
       if(met===null)continue;
       return {at:on(Math.max(0,met-(def.kind==='pedestrian'?2:COMES_FROM))),meets:on(met),...seen,gone:true};
