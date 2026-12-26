@@ -7,15 +7,16 @@
 // The folder: ways.json and nodes.json as joint_lights.py keeps them ({number: {t: tags, n: points of a way, p: [lat, lon] of a point}}).
 // --count: only say how many there are of each kind. Left for later, as they change when the lights are green (and so where all the traffic of a
 // place is): the first crossing of a junction's lights, and one that traffic comes to with no light. Left out: one within 6 m of
-// another. Map data (c) OpenStreetMap contributors, ODbL.
+// another, and one where the place is cut off. Map data (c) OpenStreetMap contributors, ODbL.
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {engine,cumOf,at,project} from './draft/lib.mjs';
 const [folder]=process.argv.slice(2),COUNT=process.argv.includes('--count');
 if(!folder){console.log('node tools/centres/rest_crossings.mjs <folder with the map\'s answers> [--count]');process.exit(1)}
-/** To be looked at one by one: with these a stop line goes, moves more than 10 m or lies on the crossing, or the lights take another time. */
+/** To be looked at one by one: with these a stop line goes, moves more than 10 m or lies on the crossing, or the lights take another time, or a light's post
+ * stands where people walk on. */
 const LOOK=new Set(`346316383 346316387 20943930 11729626766 3191021807 6661647108 14269525056 2130915430 12304619272 12304619273 4604611830 4604611831
-  10052038405 14367889809 7274257358 411498609 71824742 33249327 9210796656 3920894528 3920894518 11300417101 972616947 31014888 1813517744 1813517747 11300417105 2037495672`.split(/\s+/));
+  10052038405 14367889809 7274257358 411498609 71824742 33249327 9210796656 3920894528 3920894518 11300417101 972616947 31014888 1813517744 1813517747 11300417105 2037495672 2578163247 411498612 12304293388`.split(/\s+/));
 /** With an end that runs on to a road where there is no crossing (often the other half is one of those left for later): not yet. */
 const HALF=new Set(`
   30190134 31472871 60705921 265055271 292623067 322850256 381948199 410163693 1056724863 1224191791 1369449560 1439299034
@@ -23,6 +24,8 @@ const HALF=new Set(`
   2829820765 3135472543 3190339024 3255342150 3720140284 3720140285 3908061278 3920894546 4601942306 4862088642 5002169912
   5347040656 5456595609 6250793176 6318233685 6333353225 6370618258 8062793979 8418804474 8418804477 8645280294 9573656303
   9726088767 10111813335 10758973110 11640806967 12062178767 12114342453 12116404449 12289868239 12342305485 14493453705`.split(/\s+/));
+/** So near the end of a road that goes no further, where the place is cut off (metres). */
+const EDGE=8;
 const LIGHTS=45,NEAR=6,END=1.6,OUT=10,FILE='content/crossings.json';
 const read=f=>JSON.parse(fs.readFileSync(f)),W=read(`${folder}/ways.json`),N=read(`${folder}/nodes.json`);
 const signal=t=>t.crossing==='traffic_signals'||['pelican','puffin','toucan','pegasus'].includes(t.crossing_ref);
@@ -46,6 +49,7 @@ for(const f of fs.readdirSync('public/scenes').filter(f=>f.endsWith('.json.gz'))
   for(const [n,{r,s,long,x,z}] of [...found].sort((a,b)=>b[1].foot-a[1].foot)){
     const u=spot(r.id,s),say=k=>{kinds[k]=(kinds[k]??0)+1};
     if(LOOK.has(n)){say('later: to be looked at');continue}
+    if([[s,r.centreline[0]],[long-s,r.centreline.at(-1)]].some(([to,e])=>to<EDGE&&!place.roads.some(o=>o!==r&&o.centreline.some(p=>Math.hypot(p.x-e.x,p.z-e.z)<1)))){say('at the edge of the place');continue}
     if(HALF.has(n)){say('later: an end is on no pavement');continue}
     if(crossings.some(c=>Math.hypot(c.x-x,c.z-z)<NEAR&&Math.abs(c.dx*u.dx+c.dz*u.dz)>.8)){say('another is there');continue}
     const set=place.signals.map(g=>({g,far:Math.hypot(g.position.x-x,g.position.z-z)})).filter(q=>q.far<LIGHTS).sort((a,b)=>a.far-b.far)[0]?.g;
