@@ -1,0 +1,17 @@
+diff --git a/src/decision/runner.ts b/src/decision/runner.ts
+index 9feba814..09e48719 100644
+--- a/src/decision/runner.ts
++++ b/src/decision/runner.ts
+@@ -1313,8 +1313,10 @@ export class DecisionRunner{
+         // (The car goes slower for them from now on: it was at its line as they came to their place.)
+         if(moment&&!atLine&&this.oneBetween(s,moment.place)){if(moment.place.pause.kind==='moving')this.footHeld=moment.place;continue}
+         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
+-        const from=this.route.actors.find(a=>a.id===st.actor)?.path[0];
+-        const onStart=from&&!this.route.actors.find(a=>a.id===st.actor)?.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)):[];
++        // (One going by the other way in its own lane is not on it: with a stream of those the van that is to be close behind set off 100 m
++        // back. Brentwood 2, London Road.)
++        const who=this.route.actors.find(a=>a.id===st.actor),from=who?.path[0];
++        const onStart=who&&from&&!who.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)&&!(who.kind!=='pedestrian'&&this.passesBy(q,who.path,0))):[];
+         if(onStart.length){
+           // (Traffic standing there a while, parked or queued, so it would never set off: that traffic turns off.)
+           const t=(this.startBlocked.get(key)??0)+1/60;this.startBlocked.set(key,t);

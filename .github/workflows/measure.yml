@@ -1,0 +1,40 @@
+name: Arrivals measure
+
+on:
+  push:
+    branches: [claude/realism-arrivals]
+    paths: ['tools/measure/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arrivals-measure
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        part: [1,2,3,4,5,6,7,8,9,10,11,12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: tools/measure/run.sh "$PART" 12
+        env:
+          PART: ${{matrix.part}}
+          OUT: /tmp/measure
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measure-${{matrix.part}}
+          path: /tmp/measure
+          retention-days: 7
