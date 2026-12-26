@@ -451,13 +451,14 @@ export function mouthLinePoint(m:JunctionMouth,row:number,left:number):Vec2&{dir
 
 /** Whether two mouths' lines are one line to a driver: the map brings two pieces of road to the same place, one over the other. Painted
  * once, and marked once. (Traffic keeps both: each is the end of its own piece.) */
-export function sameLine(a:JunctionMouth,b:JunctionMouth):boolean{
+export function sameLine(a:JunctionMouth,b:JunctionMouth,ends=lineEnds):boolean{
   if(a.road.level!==b.road.level)return false;
-  // (From kerb to kerb: one that only begins at the same place is a line of its own.)
-  const ends=(m:JunctionMouth)=>mouthLane(m).map(left=>mouthLinePoint(m,0,left)),p=ends(a),q=ends(b);
+  const p=ends(a),q=ends(b);
   return p.every((e,i)=>Math.hypot(e.x-q[i]!.x,e.z-q[i]!.z)<ONE_LINE&&e.dir.x*q[i]!.dir.x+e.dir.z*q[i]!.dir.z>.9);
 }
 const ONE_LINE=1.5;
+/** The two ends of a mouth's line. (From kerb to kerb: one that only begins at the same place is a line of its own.) */
+export const lineEnds=(m:JunctionMouth)=>mouthLane(m).map(left=>mouthLinePoint(m,0,left));
 /** The main road's edge across a mouth turns no more than this from one place to the next (30 degrees, as a cosine). */
 const SPIKE=Math.cos(Math.PI/6);
 
