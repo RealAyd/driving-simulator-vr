@@ -8,7 +8,7 @@ import type {FigurePose} from '../crowd';
 import type {AnimatedPeople} from '../animatedPeople';
 import {Body} from './body';
 import {DogGait} from './dogGait';
-import {lighter,wear} from './lighter';
+import {kept,lighter,wear} from './lighter';
 import {CLOTHS,Shape,caneShape,chairShape,pramShape,WIDE,wheelShape} from './shapes';
 import {CANE,CHAIR,DOG,PRAM,dogSide,hash,type Thing,type V3} from './things';
 
@@ -32,7 +32,7 @@ export interface WithFigure{id:string;height:number;pose:FigurePose;with:Thing;p
 /** What one of them has: a node that stands where it stands, and how its wheels have turned. */
 interface Gear{thing:Thing;node:TransformNode;forms:Mesh[];
   wheels:{big:number[];small:number[];yaw:number[]};height:number|null;lead:Mesh|null;dog:Dog|null;tip:V3}
-interface Dog{node:TransformNode;gait:DogGait;mesh:Mesh;forms:Geometry[];kind:number;height:number|null}
+interface Dog{node:TransformNode;bones:Array<{dispose():void}>;gait:DogGait;mesh:Mesh;forms:Geometry[];kind:number;height:number|null}
 
 export class PeopleWith{
   private readonly ones:One[]=[];
@@ -81,6 +81,8 @@ export class PeopleWith{
     for(const g of copy.animationGroups)g.stop();
     const clip=(n:string)=>copy.animationGroups.find(g=>clean(g.name)===n)!;
     const body=new Body(inner,{walk:clip('Walk'),idle:clip('Idle')},m.walk,n=>clean(n.name));
+    // (Where the graphics card keeps their bones: made now, not as each is first seen.)
+    for(const s of copy.skeletons)s.prepare(true);
     node.setEnabled(false);
     this.ones.push({url,height:m.height,pace:m.walk,node,inner,body,meshes,forms,owner:null});
   }
@@ -111,13 +113,15 @@ export class PeopleWith{
     }
     this.gear.set(f.id,g);return g;
   }
-  private drop(id:string,g:Gear):void{for(const n of [g.node,g.dog?.node])n?.dispose(false,false);this.gear.delete(id)}
+  /** Another place: what those of the last one had is let go. */
+  forget():void{for(const [id,g] of this.gear)this.drop(id,g);for(const o of this.ones){o.owner=null;o.node.setEnabled(false)}}
+  private drop(id:string,g:Gear):void{for(const n of [g.node,g.dog?.node])n?.dispose(false,false);for(const s of g.dog?.bones??[])s.dispose();this.gear.delete(id)}
   private dogOf(kind:number):Dog|null{
     const form=this.dogForms[kind===1?1:0];if(!form)return null;
     const name=`people-dog-${this.dogs++}`,node=new TransformNode(name,this.scene),inner=new TransformNode(`${name}-model`,this.scene);inner.parent=node;inner.rotation.y=Math.PI;
     const copy=form.container.instantiateModelsToScene(n=>`${name}-${n}`,false,{doNotInstantiate:true});for(const r of copy.rootNodes)r.parent=inner;
     const mesh=inner.getChildMeshes().find(m=>m.getTotalIndices()>0) as Mesh;mesh.isPickable=false;inViewTogether([mesh],node,1);
-    const dog:Dog={node,gait:new DogGait(inner,n=>n.name.slice(name.length+1),kind===2),mesh,forms:form.forms,kind,height:null};
+    const dog:Dog={node,bones:copy.skeletons,gait:new DogGait(inner,n=>n.name.slice(name.length+1),kind===2),mesh,forms:form.forms,kind,height:null};
     if(kind===2)dog.forms=this.gold??=form.forms.map(golden);
     wear(mesh,dog.forms[0]!);
     return dog;
@@ -253,5 +257,5 @@ function golden(g:Geometry):Geometry{
     if(l<.17)continue;// (Its nose and eyes.)
     const w=Math.min(1,Math.max(0,(l-.2)/.4));c[i]=.6+.2*w;c[i+1]=.44+.22*w;c[i+2]=.26+.22*w;
   }
-  out.setVerticesData('color',c,false,4);return out;
+  out.setVerticesData('color',c,false,4);return kept(out);
 }
