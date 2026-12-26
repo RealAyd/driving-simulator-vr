@@ -290,7 +290,9 @@ function* gather(location:Location,{at:places,clear}:NonNullable<Location['gathe
       const run=to-s>=STRETCH.least?shortOfRoads(location,p,s,to,STRETCH.least,side):null;
       if(run){
         const a=p(run[0]),b=p(run[1]),l=dist(a,b),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
-        let ok=true;for(let d=0;d<=l&&ok;d+=.75)ok=open({x:a.x+u.x*d,z:a.z+u.z*d});
+        // (Only one whose middle is by a scenario is ever walked: see `near`.)
+        const mid={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
+        let ok=places.some(w=>dist(mid,w)<GATHER);for(let d=0;d<=l&&ok;d+=.75)ok=open({x:a.x+u.x*d,z:a.z+u.z*d});
         if(ok)stretches.push({a,b,y:road.surfaceHeight+road.kerbHeight,key,from:run[0],to:run[1],length:l,out:{x:-u.z*side,z:u.x*side},wide:wide&&lane===0,taken:false});
       }
       s=to+2;
