@@ -53,7 +53,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   id:'west-wickham-london-1',
   title:'West Wickham: Glebe Way and Corkscrew Hill',
   scene:'west-wickham-london-route-1',
-  briefing:'West Wickham, Glebe Way and Corkscrew Hill: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'West Wickham, Glebe Way and Corkscrew Hill: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-204.43,z:-267.03,headingDeg:30.56},
   // Rose Walk, Glebe Way east, the Glebe Way roundabout, Addington Road, Corkscrew Hill, Wood Lodge Lane, Stambourne
   // Way, Wickham Court Road, the Glebe Way lights, Glebe Way and the parade's service road to the test centre. (The

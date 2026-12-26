@@ -53,7 +53,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
   id:'bristol-avonmouth-2',
   title:'Bristol (Avonmouth): Saint Andrews Road and the Avonmouth roundabouts',
   scene:'bristol-avonmouth-route-2',
-  briefing:'Bristol (Avonmouth), Saint Andrews Road and the Avonmouth roundabouts: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Bristol (Avonmouth), Saint Andrews Road and the Avonmouth roundabouts: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:524.4,z:-1006.7,headingDeg:175},
   // The way out of the test centre, Merebank Road north-east, round the Cabot Park roundabout and back, Merebank Road
   // south-west, Kings Weston Lane west, Saint Andrews Road south through the St Andrews roundabout and McLaren Road,

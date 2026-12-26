@@ -50,7 +50,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'aylesbury-1',
   title:'Aylesbury: Rabans Lane and Bicester Road',
   scene:'aylesbury-route-1',
-  briefing:'Aylesbury, Rabans Lane and Bicester Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Aylesbury, Rabans Lane and Bicester Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-513.1,z:1.9,headingDeg:40},
   // The business park's service way, Smeaton Close to its arm, the arm to Brunel Road, Brunel Road north-west to the
   // mini-roundabout, Rabans Lane north-east to Bicester Road, Bicester Road (the A41) east through the Meadowcroft and
