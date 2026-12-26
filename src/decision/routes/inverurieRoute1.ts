@@ -431,7 +431,9 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'north-mini-car',at:p(381.2,1004.6),delay:0}],
       endAt:p(454.0,938.6),
       quietUntil:p(84.9,126.3),
-      quiet:[{x:474,z:974,radius:16},{x:443,z:984,radius:14},{x:-84,z:323,radius:30},{x:102,z:144,radius:30}],
+      quiet:[{x:474,z:974,radius:16},{x:443,z:984,radius:14},{x:-84,z:323,radius:30},{x:102,z:144,radius:30},
+        // (Victoria Street, where its car comes from: nobody turns up it from the mini-roundabout, to meet it beside the car parked there.)
+        {x:489,z:1059,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(433.2,986.8)},frame:{yaw:0,pitch:22},state:'On Blackhall Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(459.6,977.6)},when:{actor:'north-mini-car',at:p(478.1,996.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
