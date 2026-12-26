@@ -307,6 +307,8 @@ function lined(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road
       // (Lights in mid-road mapped a long way back from their crossing: the line is at it, not a car or two before. Wood Green, High Road.)
       if(group.kind==='crossing'&&!beyond.length&&near.length&&near.every(({by})=>by<-EARLY&&by>-BEYOND)){near[0]!.s.at=line;near[0]!.s.line=true}
       if(beyond.length||near.some(({by})=>by<=.01&&by>-BEYOND))continue;
+      // (The map's data says it is on the way out: no stop is made up for it.)
+      if(c.out)continue;
       // (No stop for it that way. Coming from the junction, none is wanted: its lights have let that traffic go. Going to it, or at a
       // crossing on its own, the traffic has to stop.)
       const p=place(middle),off=(q:Vec2)=>Math.hypot(q.x-p.at.x,q.z-p.at.z);
