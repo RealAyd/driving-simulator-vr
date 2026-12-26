@@ -348,13 +348,14 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
   busStops();if(E.works)roadworks();
   return out;
 
+  // (Asked nearer than there: from 42 m before the cones the car coming was 90 m off and a speck in the picture.)
   // ---- roadworks that close the car's side, the other side free, a car coming or a motorbike moving out ahead (src/world/roadworks/README.md has the distances)
   function roadworks(){
     const {placeOnStretch,standingOn,worksPoint,goingRoundWorks}=E.works,standing={...standingOn(C.layout??null),parked:[]},LONG=38;let n=0;
     for(let s=130;s<W.length-LONG-110;s+=36){
       const road=W.road(s),A=nameOf(road);if(!A||centre(A)||road.oneway||road.lanes.count!==2||[s-88,s+LONG+34].some(q=>W.road(q)?.name!==A)||!straightOn(s-96,s+LONG+60)||W.sides.some(q=>q.s>s-60&&q.s<s+LONG+62))continue;
       const P=W.at(s),{works,written}=placeOnStretch(place,{x:P.x,z:P.z,headingDeg:W.head(s),length:LONG},standing,8);if(!works)continue;
-      const first=W.near(worksPoint(works,0,1.6),s-20,s+20).s,at=(d,lat)=>{const p=worksPoint(works,d,lat);return {x:p.x,z:p.z}},ask=first-42,stop=first-26,sets=first-85,end=first+LONG+30,said=follow(ask,sets-4);
+      const first=W.near(worksPoint(works,0,1.6),s-20,s+20).s,at=(d,lat)=>{const p=worksPoint(works,d,lat);return {x:p.x,z:p.z}},ask=first-28,stop=first-20,sets=first-85,end=first+LONG+30,said=follow(ask,sets-4);
       if(said<2||C.F.cross.some(q=>{const o=W.near(q,said,end+20);return o&&o.d<8}))continue;
       const form=n++%3,free=form===2,bike=form===1,[who,colour]=bike?['motorbike','#b91c1c']:nextCar(),id=`${slug(A)}-roadworks`,actor=`${id}-${bike?'motorbike':'car'}`,path=[];
       // (The motorbike waits before the first cone, goes round and pulls back in.)
@@ -365,7 +366,7 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
       add({id,kind:free?'works-clear':bike?'works-motorbike':'works',key:`works|${Math.round(P.x/70)},${Math.round(P.z/70)}|${Math.round(W.head(s)/90)}`,said,stops:free?[ask]:[ask,stop],end,works:[[r1(written.x),r1(written.z),r1(written.headingDeg),written.length]],
         challenge:{id,title:'Going round roadworks',where:`${cap(the(A))}, roadworks on your side`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),starts:free?[]:[[actor,...pt(W.at(bike?first-52:sets)),0]],endAt:pt(W.at(end)),
           quiet:[-10,10,30,50].map(d=>{const q=at(d,0);return [Math.round(q.x),Math.round(q.z),18]}),
-          place:free?{clear:{pause:['moving',...pt(W.at(ask))],...clear}}:{coming:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(bike?at(-8,.6):at(48,-1.6))],frame:[0,20],state:`On ${the(A)}, roadworks ahead.`},clear:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(bike?at(48,.4):at(-38,-1.6))],...clear}},
+          place:free?{clear:{pause:['moving',...pt(W.at(ask))],...clear}}:{coming:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(bike?at(-8,.6):at(6,-1.6))],frame:[0,20],state:`On ${the(A)}, roadworks ahead.`},clear:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(bike?at(48,.4):at(-34,-1.6))],...clear}},
           stages:goingRoundWorks(free?null:bike?{ahead:who}:{coming:who})},
         actors:free?[]:[{id:actor,name:who,colour,...(bike?{kind:'motorbike',speed:6,waits:true}:{speed:8}),path:path.map(pt)}]});
     }
