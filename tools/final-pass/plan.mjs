@@ -25,6 +25,10 @@ if(process.argv[5]==='try'){
   const runs=[...sets.map(([s,c])=>({tool:'near',cmd:near(s,c)})),...sets.map(([s])=>({tool:'drives',cmd:`ROUTES=${s} npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=7200000`})),...sets.map(([s,c])=>({tool:'near',cmd:near(s,c,true)}))];
   console.log(JSON.stringify([0,1,2,3].map(k=>({name:`try-${k+1}`,browser:false,run:runs.filter((_,i)=>i%4===k)}))));process.exit(0);
 }
+// (`browser` for the others: only these files of the browser suite, a machine each; the routes as their names' beginnings.)
+if(process.argv[5]==='browser'){
+  console.log(JSON.stringify(process.argv[3].split(',').map(f=>({name:`browser-${f}`,browser:true,run:[{tool:'browser',cmd:`npx playwright test ${f}`}]}))));process.exit(0);
+}
 const routes=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(',').filter(Boolean):null,data=process.argv[6]?dataOf(process.argv[6].split(',').filter(Boolean)):[],from=routes?[...partsOf(routes,process.argv[4]),...data,...process.argv[5]?others(routes,process.argv[5]):[]]:process.argv[3]==='all'?PARTS.filter(p=>/^drives/.test(p.name)):PARTS;
 const only=process.argv[2]?new RegExp(process.argv[2]):/./,some=from.filter(p=>only.test(p.name));
 if(!some.length){console.error(`no part is called ${process.argv[2]}`);process.exit(1)}
