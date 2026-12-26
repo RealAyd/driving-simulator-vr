@@ -89,6 +89,30 @@ describe('how they drive',()=>{
     expect([...narrow]).toEqual([]);
     expect(over/seen).toBeLessThan(.005);
   },240_000);
+  it.each(['aylesbury-1','bletchley-1'])('a lorry is never sent to where its wide road ends in narrow ones; put there, it brakes for the end (%s)',async id=>{
+    type Way={road:Parameters<typeof bigRoad>[0];dir:1|-1};
+    type Inside={location:{roads:Way['road'][]};legOf(r:Way['road'],d:1|-1,at:undefined,kind:'lorry'):{road:Way['road'];lengths:number[];lane:number;cruise:number};waysOn(leg:unknown,kind:'lorry'):Way[];bigWays(leg:unknown,on:Way[]):Way[];
+      clearAt(d:null,r:Way['road'],dir:1|-1,p:{x:number;z:number},kind:'lorry',off:boolean,follow:number):boolean;drivers:{car:TrafficCar;leg:unknown;s:number;lat:number;next:unknown;upcoming?:unknown}[];place(d:unknown):void};
+    const learner={x:1e5,z:1e5},{traffic,run}=await streets(id,['lorry-box'],1,{learner:()=>({pose:{position:{x:learner.x,y:0,z:learner.z},heading:0},speed:0})}),t=traffic as unknown as Inside;
+    const legs=t.location.roads.filter(r=>bigRoad(r)&&roadLength(r)>30).flatMap(r=>(r.oneway?[1] as const:[1,-1] as const).map(d=>({road:r,dir:d as 1|-1,leg:t.legOf(r,d,undefined,'lorry')})));
+    const ends=legs.filter(l=>{const on=t.waysOn(l.leg,'lorry');return on.length>0&&!t.bigWays(l.leg,on).length});
+    expect(ends.length).toBeGreaterThan(0);
+    // From wherever one may come in, by every way it may take: none of those.
+    const key=(l:Way)=>`${l.road.id}/${l.dir}`,shut=new Set(ends.map(key)),from=legs.filter(l=>t.clearAt(null,l.road,l.dir,{x:-1e5,z:-1e5},'lorry',false,40)),been=new Set(from.map(key)),todo=[...from] as Way[];
+    expect(from.length).toBeGreaterThan(5);
+    while(todo.length){const l=todo.pop()!,leg=t.legOf(l.road,l.dir,undefined,'lorry');for(const o of t.bigWays(leg,t.waysOn(leg,'lorry')))if(!been.has(key(o))){been.add(key(o));todo.push(o)}}
+    expect([...been].filter(k=>shut.has(k))).toEqual([]);
+    // Set down on the way to one all the same, the learner looking on: no quicker to a stand than brakes make it.
+    const {road,dir,leg}=ends.find(l=>l.leg.lengths.at(-1)!>45)!,end=dir>0?road.centreline.at(-1)!:road.centreline[0]!,d=t.drivers[0]!;
+    const back=dir>0?road.centreline.at(-2)!:road.centreline[1]!,far=Math.hypot(end.x-back.x,end.z-back.z);
+    learner.x=end.x+(end.x-back.x)/far*30;learner.z=end.z+(end.z-back.z)/far*30;
+    Object.assign(d,{leg,s:Math.max(5,leg.lengths.at(-1)!-120),lat:leg.lane,next:null,upcoming:undefined});d.car.visible=true;d.car.speed=leg.cruise*.8;t.place(d);
+    let drop=0,v=d.car.speed;
+    // (Out of the learner's sight before it gets there, it turns off.)
+    for(let k=0;k<1200;k++){run(1/30);if(!d.car.visible||(d.leg as typeof leg).road!==road)break;drop=Math.max(drop,v-d.car.speed);v=d.car.speed}
+    expect(v).toBeLessThan(leg.cruise*.8);
+    expect(drop).toBeLessThan(.5);
+  },240_000);
   it('lorries keep off a road half closed by roadworks, one they use otherwise',async()=>{
     const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='aylesbury-1')!),used=async(works:Works[])=>{
       const {traffic,run}=await streets('aylesbury-1',LORRIES,6,{works}),on=new Map<string,number>();
