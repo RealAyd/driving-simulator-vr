@@ -62,10 +62,11 @@ export function partsOf(ids,checks=''){
  * version already checked (lines.mjs); `full`, a whole final pass with those named first; `code`, that too, but of the checks only those
  * that go through the code of the drive, for a mend there: what reads the data alone is asked of the routes in `data` only. */
 export function others(ids,how){
-  const [n,at,t]={yes:[6,2," -t 'pattern 4\\)'"],all:[16,2," -t 'pattern|Skip ahead'"],full:[18,1,''],code:[18,1,'']}[how];
+  const [n,at,t]={yes:[6,2," -t 'pattern 4\\)'"],all:[16,2," -t 'pattern|Skip ahead'"],full:[18,1,''],code:[18,1,''],rest:[0,1,'']}[how];
   const parts=Array.from({length:n},(_,i)=>({name:`others-${i+1}`,not:ids,run:Array.from({length:3*at},(_,j)=>({tool:'drives',cmd:`ROUTES={others ${i*3*at+j+1}/${n*3*at}} ${vitest('unit/decisionDrive.centre')}${t}`}))}));
   if(how==='full')return [...parts,...PARTS.filter(p=>!/^drives/.test(p.name))];
-  if(how==='code')return [...parts,...PARTS.filter(p=>/^(first-in-line|free-drives|browser)/.test(p.name)),
+  // (`rest`: that without the drives, the first in line and the free drives, for a mend they don't go through.)
+  if(how==='code'||how==='rest')return [...how==='rest'?PARTS.filter(p=>p.browser):[...parts,...PARTS.filter(p=>/^(first-in-line|free-drives|browser)/.test(p.name))],
     {name:'reds',run:[...tool('reds_seen','all',3),...tool('light_lines','--list'),...tool('on_foot','--check'),...tool('done_words','--check')]},
     // (Lights, signs, lines and the ground are laid out by code too, whatever the set's own data.)
     {name:'lights',run:[...tool('lights_seen','all --list',3),...[0,1,2].map(k=>({tool:'give_way',cmd:`node tools/centres/give_way.mjs --part ${k}/3`}))]},PARTS.find(p=>p.name==='tools-3')];

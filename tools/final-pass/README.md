@@ -17,7 +17,7 @@ only <a part's name, or some of it; | between several>
 machines <how many at once; 14 without it>
 routes <after a mend: only these sets, commas between; `all`: every drive, and nothing else>
 checks <with routes: only these checks of them, commas between, as `drives`>
-others <with routes: `yes`, every other set driven once, in pattern 4, to compare with a version already checked; `all`: in 14 and with Skip ahead too; `full`: the whole pass, these sets first; `code`: that, but of the checks only those that go through the drive's code>
+others <with routes: `yes`, every other set driven once, in pattern 4, to compare with a version already checked; `all`: in 14 and with Skip ahead too; `full`: the whole pass, these sets first; `code`: that, but of the checks only those that go through the drive's code; `rest`: those without any drive>
 data <with `others`: the sets to ask the checks that read data only about>
 ```
 

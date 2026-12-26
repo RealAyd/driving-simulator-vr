@@ -1,6 +1,6 @@
 // The parts of a pass, as the workflow's matrix:
 //   node tools/final-pass/plan.mjs [<part of a name>] [<routes, commas between; all: every drive; nothing: every part>] [<checks, commas between>]
-//     [<yes, all, full or code: the others too>] [<routes whose data is checked>]
+//     [<yes, all, full, code or rest: the others too>] [<routes whose data is checked>]
 import {readFileSync} from 'node:fs';
 import {ASK} from './doubt.mjs';
 import {PARTS,others,partsOf} from './parts.mjs';
