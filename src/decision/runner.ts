@@ -271,6 +271,9 @@ const PAST_OWN_LIGHTS=15;
 const OVER_LINE=3;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
 const WAIT_GIVE_UP=8;
+/** The learner's car slower than this (m/s) short of its line is held up there. One waiting for it at a roundabout's line stands this far
+ * short of the circle (metres). */
+const HELD_UP=.5,SHORT_OF_RING=1;
 /** One this far on in a single step (metres) was taken off and has come back. */
 const CAME_BACK=5;
 /** Everyday traffic this near the way of the road user a question waits for (metres) is on it, up to this far past its point
@@ -296,6 +299,8 @@ const BACK_CLEAR=30;
 /** A route's road user sets off only with no background car this near the start of its way (metres; further for a
  * longer vehicle, as a bus, its middle a good way from its ends). */
 const ACTOR_START_CLEAR=8;
+/** And with this much room (metres) to one that only goes by, in the other lane. */
+const START_ROOM=.3;
 /** A car's half-length (metres), the measure ACTOR_START_CLEAR is for. */
 const CAR_HALF=2.3;
 /** Driving back to the centre, stood this long (seconds) held by background traffic, one road user after another (a
@@ -308,6 +313,10 @@ const STREAM_LONG=15;
 const STREAM_RADIUS=24;
 /** Still held this long (seconds), the car backs up this far (metres) to make room; again after as long, this often. */
 const BACK_AFTER=12,BACK_DISTANCE=3.5,BACKS=2,BACK_FACED=4;
+/** One backing to make room for the car is waited for from this near (metres, middle to middle), until it has stood this long (seconds). */
+const MAKES_ROOM=25,NO_FURTHER=2;
+/** And, once it stands tucked in, gone by at this speed (m/s). */
+const WALKING_BY=1.5;
 /** The way back is laid this much further than the car backs (metres): it steers by a point behind it. */
 const BACK_BEYOND=8.5;
 /** On the way back, the junctions within this far ahead (metres) are kept clear. */
@@ -593,7 +602,7 @@ export class DecisionRunner{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
     this.stoodAt=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
-    this.standing.clear();this.standAt.clear();this.actorStand.clear();this.stoodBehind.clear();this.actorFrom.clear();
+    this.standing.clear();this.standAt.clear();this.actorStand.clear();this.stoodBehind.clear();this.atRing.clear();this.actorFrom.clear();
   }
 
   /** Where the car starts: the route's start, or a little before the challenge practised. */
@@ -645,7 +654,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.nearing=0;this.firstWait=0;this.keptGreen=0;this.greenWaited=0;this.footHeld=null;this.stoodFor=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.nearing=0;this.firstWait=0;this.keptGreen=0;this.greenWaited=0;this.footHeld=null;this.stoodFor=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.atRing.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
@@ -767,8 +776,12 @@ export class DecisionRunner{
       // pattern 14: passing one braking for a side road's mouth, the car stopped beside it a hand's width off).
       const qa=(q.x-car.x)*Math.sin(car.heading)-(q.z-car.z)*Math.cos(car.heading),qs=Math.abs((q.x-car.x)*Math.cos(car.heading)+(q.z-car.z)*Math.sin(car.heading));
       const cycleStopping=cycle&&qa>0&&qa<20&&qs<3&&(q.speed<.3||(q.speed<4&&was!==undefined&&q.speed<was-1e-3));
+      // One met face to face, on its way back to make room: waited for. Followed back close behind, it never had the room in front
+      // of it to tuck in, gave up and came forward again, one after another, for minutes (Plymouth 1, Belvedere 2).
+      if(this.makesRoom(q,car))v=lim(v,0,`traffic ${q.id}`);
       // (Where it is, and where it will be in a second.)
       const other={x:q.x,z:q.z,heading:q.heading,halfWidth:q.halfWidth??.9,halfLength:q.halfLength??2.2};
+      const letsBy=q.why==='letting learner by'&&q.speed<.1&&other.halfWidth>.6;
       const soon={...other,x:q.x+Math.sin(q.heading)*q.speed,z:q.z-Math.cos(q.heading)*q.speed};
       for(let d=0;d<=45;d+=1.5){
         const p=ahead(d),r=ahead(d+1);
@@ -779,7 +792,10 @@ export class DecisionRunner{
         const off=Math.abs(Math.atan2(Math.sin(q.heading-me.heading),Math.cos(q.heading-me.heading))),across=q.speed>.3&&off>TURNING_ACROSS&&off<Math.PI-TURNING_ACROSS;
         // (One coming the other way slowly or standing, waiting for the car on a narrow road: passed with more room, or
         // waited for, as the car eases out round parked cars.)
-        const oncoming=off>Math.PI-TURNING_ACROSS&&q.speed<1.5&&!(narrowRoom&&q.why==='waiting for learner');
+        // (Tucked in and standing to let the car by: with the room of any other, at a walking pace. Stood off from, it backed again, down
+        // the whole street: Cambridge 1.)
+        const slow=off>Math.PI-TURNING_ACROSS&&q.speed<1.5&&!(narrowRoom&&q.why==='waiting for learner'),lets=slow&&letsBy,oncoming=slow&&!lets;
+        if(lets&&nearer(me,other,TRAFFIC_MARGIN+ONCOMING_ROOM))v=lim(v,Math.sqrt(WALKING_BY*WALKING_BY+2*BRAKING*d),`traffic ${q.id}`);
         const margin=TRAFFIC_MARGIN+(across?ACROSS_ROOM:0)+(oncoming?ONCOMING_ROOM:0)+(cycleStopping?CYCLE_STOPPING_ROOM:0);
         if(nearer(me,other,margin)||nearer(me,soon,margin)){
           // (Stopped a car's length short of where it would touch; at once, where it already nearly does.)
@@ -929,9 +945,34 @@ export class DecisionRunner{
     // least would slide past its point, and the moment would be lost.)
     // (On the move, there as the car is: the car does not wait.)
     x.pace=Math.max(Math.min(def.speed*least,PACE_HOLDABLE),Math.min(def.speed,left/(eta+(place.pause.kind==='moving'?0:PACE_MARGIN)+1e-3)));
+    // (Held up short of its line, how long is unknown: one still to come round a roundabout stands at its own line meanwhile, as drivers do.
+    // Held where it meets the car it stood on the circle, everyday traffic piled up behind it. Brentwood 3, the Queen's Road roundabout.)
+    // (So it is behind an everyday car still to go in: that would not go near the one standing on the circle for the learner, and each waited
+    // for the other, 130 s. Newry 1, the Crieve roundabout; Barrow 1, Schneider Square.)
+    if(def.kind!=='pedestrian'&&place.pause.kind==='stop'){
+      const room=this.ringLine(place,x.path,mark)-x.travelled,held=d>AT_LINE&&(speed<HELD_UP||this.heldBy.startsWith('traffic ')&&(this.atRing.has(place)||this.oneBetween(s,place)));
+      if(room>-.3&&held&&(this.atRing.get(place)??0)<LET_BY){
+        const most=Math.sqrt(2*EASE*Math.max(0,room));
+        this.atRing.set(place,(this.atRing.get(place)??0)+(most<.6?1/60:0));
+        x.pace=most<.3?0:Math.min(x.pace,most);return;
+      }
+    }
     // (The car stood just short of its line, for traffic already on the roundabout: how long is unknown, so the road user slows to stand
     // where it is held. Timed as if the car were rolling up, it came on at full speed and was past its point: Hendon 2, Grantham Somerby 1.)
     if(hold===HOLD_SHORT&&place.pause.kind==='stop'&&speed<.5){const most=Math.sqrt(2*EASE*Math.max(0,left-hold));x.pace=most<.3?0:Math.min(x.pace,most)}
+  }
+
+  /** Seconds the road user of a moment has stood at the line of a roundabout for the learner's car, held up. */
+  private readonly atRing=new Map<StagePlace,number>();
+  private readonly ringLines=new Map<StagePlace,number>();
+  /** How far along its way (metres) the road user of a moment stands with its nose at the line of the roundabout its point is on; none: -Infinity. */
+  private ringLine(place:StagePlace,path:readonly Vec2[],mark:number):number{
+    const known=this.ringLines.get(place);if(known!==undefined)return known;
+    const at=pointAt(path,mark),ring=(this.scene.junctions?.()??[]).find(j=>j.ring&&onRing(j.ring,at,1))?.ring;
+    let on=mark;while(ring&&on>0&&onRing(ring,pointAt(path,on),.5))on-=.5;
+    const line=ring&&on>0?on-HALF_LENGTH-SHORT_OF_RING:-Infinity;
+    this.ringLines.set(place,line);
+    return line;
   }
 
   /**
@@ -1043,6 +1084,15 @@ export class DecisionRunner{
   private backs=0;
   /** How long of the stand was in a queue at red lights (seconds). */
   private atRed=0;
+  /** The one backing for the car: where it was last seen to move, and for how long it has stood there since (seconds). */
+  private backer={id:'',x:0,z:0,stood:0};
+  /** Whether this one, met face to face, is on its way back to make room. (Standing a while, it can get no further: then no longer.) */
+  private makesRoom(q:{id:string;x:number;z:number;heading:number;why?:string},car:{x:number;z:number;heading:number}):boolean{
+    const ahead=(q.x-car.x)*Math.sin(car.heading)-(q.z-car.z)*Math.cos(car.heading),b=this.backer;
+    if(q.why!=='backing for learner'||ahead<0||ahead>MAKES_ROOM||Math.cos(q.heading-car.heading)>-.5)return false;
+    if(b.id!==q.id||Math.hypot(q.x-b.x,q.z-b.z)>.3)this.backer={id:q.id,x:q.x,z:q.z,stood:0};else b.stood+=1/60;
+    return this.backer.stood<NO_FURTHER;
+  }
   /** Seconds held by one standing for the car, whichever, just now. */
   private faceToFace=0;
   private wavedOn=new Set<string>();
@@ -1083,7 +1133,7 @@ export class DecisionRunner{
     // car. Each waited for the other, 25 s: Gillingham 2, Twydall Lane.)
     if((forCar||why==='junction kept clear')&&this.jam.stood>WAVE_AFTER&&!this.wavedOn.has(held)){this.scene.waveOn?.(held);this.wavedOn.add(held)}
     // Still face to face a while later (it cannot get by either): the car backs up a little to make room.
-    this.faceToFace=forCar&&this.heldBy.startsWith('traffic ')?this.faceToFace+1/60:0;
+    this.faceToFace=forCar&&!(this.backer.id===held&&why==='backing for learner'&&this.backer.stood<NO_FURTHER)&&this.heldBy.startsWith('traffic ')?this.faceToFace+1/60:0;
     if(this.faceToFace>BACK_FACED&&this.jam.stood>BACK_AFTER*(this.backs+1)&&this.backs<BACKS){
       this.scene.waveOn?.(held);this.backs++;this.backTo=this.carS()-BACK_DISTANCE;
       this.assist.setReversePath(Array.from({length:BACK_DISTANCE+BACK_BEYOND+1},(_,d)=>this.assist.pointAt(s-d)));
@@ -1287,9 +1337,9 @@ export class DecisionRunner{
         if(moment&&!atLine&&this.oneBetween(s,moment.place)){if(moment.place.pause.kind==='moving')this.footHeld=moment.place;continue}
         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
         // (One going by the other way in its own lane is not on it: with a stream of those the van that is to be close behind set off 100 m
-        // back. Brentwood 2, London Road.)
+        // back. Brentwood 2, London Road. Right beside it, it is let by first: a bus and the car were in each other. Nuneaton 1.)
         const who=this.route.actors.find(a=>a.id===st.actor),from=who?.path[0];
-        const onStart=who&&from&&!who.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)&&!(who.kind!=='pedestrian'&&this.passesBy(q,who.path,0))):[];
+        const onStart=who&&from&&!who.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)&&!(who.kind!=='pedestrian'&&this.passesBy(q,who.path,0)&&!this.besideStart(q,who.path))):[];
         if(onStart.length){
           // (Traffic standing there a while, parked or queued, so it would never set off: that traffic turns off.)
           const t=(this.startBlocked.get(key)??0)+1/60;this.startBlocked.set(key,t);
@@ -1605,6 +1655,11 @@ export class DecisionRunner{
     const a=pointAt(path,Math.max(0,on-1)),b=pointAt(path,on+1),l=Math.hypot(b.x-a.x,b.z-a.z);
     return near>=OWN_LANE&&l>0&&((b.x-a.x)*Math.sin(o.heading)-(b.z-a.z)*Math.cos(o.heading))/l<-.8;
   }
+  /** Whether an everyday car is so near where a road user's way begins that the two would touch (START_ROOM metres). */
+  private besideStart(o:{x:number;z:number;heading:number;halfWidth?:number;halfLength?:number},path:readonly Vec2[]):boolean{
+    const a=pointAt(path,0),b=pointAt(path,1);
+    return nearer({x:a.x,z:a.z,heading:Math.atan2(b.x-a.x,-(b.z-a.z)),halfWidth:HALF_WIDTH,halfLength:CAR_HALF},{x:o.x,z:o.z,heading:o.heading,halfWidth:o.halfWidth??HALF_WIDTH,halfLength:o.halfLength??CAR_HALF},START_ROOM);
+  }
   /** Whether the car is to stand for the question it is at where it stands for the one a road user of the next challenge is about. */
   private sameStand(c:ChallengeDef,next:ChallengeDef,id:string):boolean{
     const here=c.place[this.stage]?.pause,then=this.momentOf(next,id)?.place.pause;
@@ -1744,13 +1799,13 @@ export class DecisionRunner{
    * kept clear is never near these, or past well before, drives on (Traffic.ways): the streets stay as busy as streets
    * are, with nothing coming that the decision is not about.
    */
-  waysAhead():ReadonlyArray<{x:number;z:number;t:number}>{
+  waysAhead():ReadonlyArray<{x:number;z:number;t:number;h?:number}>{
     if(this.phase==='finished')return [];
     // (By the steps gone by, not by how often it is asked for: with nobody near to ask, the next was told of the way as it had been
     // long before, and let into the junction on it. Glasgow Anniesland 1, Ryvra Road.)
     if(this.steps-this.waysAt<WAYS_EVERY)return this.ways;
     this.waysAt=this.steps;
-    const s=this.carS(),out:Array<{x:number;z:number;t:number}>=[];
+    const s=this.carS(),out:Array<{x:number;z:number;t:number;h?:number}>=[];
     const c=this.ending||this.released?undefined:this.route.challenges[this.challenge],place=c?.place[this.stage];
     // (When the next decision comes: the car there, and the road user it waits for at its point.)
     const at=place?this.s(place.pause.at):null;
@@ -1809,7 +1864,7 @@ export class DecisionRunner{
     return out;
   }
   private readonly ringsBefore=new Map<number,Vec2[]>();
-  private ways:ReadonlyArray<{x:number;z:number;t:number}>=[];
+  private ways:ReadonlyArray<{x:number;z:number;t:number;h?:number}>=[];
   /** Steps so far, and the one the ways were last worked out at. */
   private steps=0;
   private waysAt=-Infinity;

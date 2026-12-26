@@ -138,7 +138,7 @@ export async function driveLesson(place:Place,id:string,o:{seed?:number;mistakes
   // The assisted steering, and the lines on its way.
   let path:Vec2[]=[],way=new Way([{x:0,z:0},{x:1,z:0}]),lines:LineOnWay[]=[],assist=new SteeringAssist([{x:0,z:0},{x:1,z:0}],LEARNER_CAR),reverse:Vec2[]|null=null,own=false;
   const follow=(p:Vec2[],route:boolean)=>{if(p.length<2)return;path=p;if(onAfter)assist=new SteeringAssist(p,LEARNER_CAR);else assist.setPath(p);const e=p.at(-1)!,b=p.at(-2)!,l=Math.hypot(e.x-b.x,e.z-b.z)||1;way=new Way([...p,{x:e.x+(e.x-b.x)/l*60,z:e.z+(e.z-b.z)/l*60}]);lines=route?linesOn(location,way):[];own=!route;onAfter=false};
-  const after=new FreeDriveAssist(net,parked,LEARNER_CAR);let onAfter=false;
+  const after=new FreeDriveAssist(net,parked,LEARNER_CAR);let onAfter=false,routeWay=assist,afterLength=0;
   const routePath=()=>follow(ownWay(location,routeLanePath(examiner.legs,[...parked,...furniture],minis,onRoad),[...parked,...furniture]),true);
   let over=false,routeS:number|null=null;
   const looks=()=>events.events.filter(e=>e.type==='observation.dwell').slice(-40).reverse().map(e=>({time:e.time,target:String(e.payload['target'])}));
@@ -177,10 +177,12 @@ export async function driveLesson(place:Place,id:string,o:{seed?:number;mistakes
   const limit=o.limit??900;
   for(;time<limit&&!over;){
     const x=car.position.x,z=car.position.z;
-    // (The route driven to its end: on as in free driving, main.ts afterRoute.)
-    if(!own&&(onAfter||assist.ended(x,z))){
-      after.update(pose(),indicator,car.speed);
-      if(!onAfter||way.length<assist.progress(x,z)+70){const p:Vec2[]=[];for(let k=0;k<=after.assist.length;k+=3)p.push(after.assist.pointAt(k));if(p.length>1){way=new Way(p);lines=linesOn(location,way)}}
+    // (The route driven to its end, or nearly: on as in free driving, main.ts afterRoute.)
+    if(!onAfter)routeWay=assist;
+    const legs=examiner.manoeuvre?null:examiner.legs;
+    if(!own&&(onAfter||after.follows(assist,legs,pose()))){
+      after.updateAfter(routeWay,legs,pose(),indicator,car.speed);
+      if(!onAfter||way.length<assist.progress(x,z)+70||after.assist.length!==afterLength){afterLength=after.assist.length;const p:Vec2[]=[];for(let k=0;k<=after.assist.length;k+=3)p.push(after.assist.pointAt(k));if(p.length>1){way=new Way(p);lines=linesOn(location,way)}}
       onAfter=true;assist=after.assist;
     }
     const s=own?0:assist.progress(x,z),m=examiner.manoeuvre as Manoeuvre|null,step=examiner.steps[examiner.index],current=metNow();

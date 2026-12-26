@@ -40,6 +40,25 @@ describe('"go" is not asked with one of the everyday traffic coming near',()=>{
     expect(comingNear(car,on(left),[across(12,-107.5)])).toBeNull();
     expect(comingNear(car,on(left),[across(-2,-118)])).toBeNull();
   });
+  it('and not in the other lane of the road it turns off, though that lies "before" the lane it joins (Craigavon 1, Charlestown Road: every oncoming car counted)',()=>{
+    // (On a road going north, about to turn left into one at z = -104; one comes the other way, at x = 3.5.)
+    const oncoming=one(3.5,-135,Math.PI,8,line({x:3.5,z:-135},{x:3.5,z:-90},22));
+    expect(comingNear(car,on(left),[oncoming])).toBeNull();
+    expect(comingNear(car,on(left),[from(35,8)]),'one going along it still does').not.toBeNull();
+  });
+  it('nor in the other lane of the road it joins, going the other way (Girvan 1, Old Street; Sidcup 1, Maidstone Road)',()=>{
+    // (Its way known as far as the junction, and taken to go on as the road bends: within a few metres of the lane joined.)
+    expect(comingNear(car,on(left),[one(-45,-107.5,EAST,10,line({x:-45,z:-107.5},{x:-15,z:-107.5},15))])).toBeNull();
+  });
+  it('but one from there that turns right across that lane, into the road the car comes from: it goes first (Tolworth 4, Red Lion Road)',()=>{
+    const bend=Array.from({length:6},(_,i)=>{const a=(i+1)*Math.PI/12;return {x:-2.5+6*Math.sin(a),z:-101.5-6*Math.cos(a)}});
+    expect(comingNear(car,on(left),[one(-30,-107.5,EAST,8,[...line({x:-30,z:-107.5},{x:-2.5,z:-107.5},14),...bend,...line({x:3.5,z:-100},{x:3.5,z:-60},20)])])).not.toBeNull();
+  });
+  it('nor one queued behind a car that stands, as for the learner to go (Chippenham 1, Woodlands Road)',()=>{
+    const queued={...from(30,6),id:'traffic-2',why:'behind traffic-1'},first=(speed:number)=>({...from(8,speed),way:[]});
+    expect(comingNear(car,on(left),[first(0),queued])).toBeNull();
+    expect(comingNear(car,on(left),[queued,first(3)]),'behind one on the move').toMatchObject({id:'traffic-2'});
+  });
   it('and nobody waits for one behind the car, or driving on ahead of it',()=>{
     expect(comingNear(car,on(left),[one(0,-80,0,3,left.filter(p=>p.z<-80))])).toBeNull();
     expect(comingNear(car,on(straight),[one(0,-110,0,8,line({x:0,z:-110},{x:0,z:-160},25))])).toBeNull();

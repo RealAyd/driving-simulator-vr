@@ -60,7 +60,7 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // the way off (as route 1 there).
     {from:p(-301.5,44.0),to:p(-312.0,40.0),left:-.7},
     // Pulled in to the kerb on Haycroft Road.
-    {from:p(458.5,-221.1),to:p(444.0,-224.3),left:.4}
+    {from:p(458.5,-221.1),to:p(443.8,-223.3),left:.4}
   ],
   actors:[
     {id:'primett-cyclist',name:'cyclist',colour:'#15803d',speed:5,kind:'cyclist',path:pts(PRIMETT_CYCLIST)},
@@ -279,11 +279,11 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(504.1,-210.9),
       starts:[],
       selfCancel:false,
-      endAt:p(444.0,-224.3),
+      endAt:p(443.8,-223.3),
       quiet:[{x:444,z:-224,radius:40},{x:480,z:-217,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(479.1,-215.9)},frame:{yaw:-15,pitch:28},state:'On Haycroft Road.'},
-        stopped:{pause:{kind:'stop',at:p(444.0,-224.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        stopped:{pause:{kind:'stop',at:p(443.8,-223.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -332,14 +332,14 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Haycroft Road, from the side of the road',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(444.0,-224.3),
-      starts:[{actor:'pass-car',at:p(444.0,-224.3),delay:0}],
+      instructAt:p(443.8,-223.3),
+      starts:[{actor:'pass-car',at:p(443.8,-223.3),delay:0}],
       endAt:p(420.9,-231.0),
       quiet:[{x:444,z:-224,radius:40},{x:480,z:-217,radius:30},{x:405,z:-233,radius:24}],
       place:{
-        check:{pause:{kind:'stop',at:p(444.0,-224.3)},when:{actor:'pass-car',at:p(461.6,-221.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(443.8,-223.3)},when:{actor:'pass-car',at:p(461.6,-221.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb.'},
-        clear:{pause:{kind:'stop',at:p(444.0,-224.3)},when:{actor:'pass-car',at:p(420.9,-231.0)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(443.8,-223.3)},when:{actor:'pass-car',at:p(420.9,-231.0)},frame:{yaw:-170,pitch:26},
           state:'Still stopped at the side of the road.'}
       },
       stages:[
