@@ -1,6 +1,6 @@
 import {it} from 'vitest';
 import {ALL_ROUTES} from '../../src/decision/routes';
-import {drive} from './decisionDrive';
+import {asDriven,drive} from './decisionDrive';
 
 /**
  * Who of the everyday traffic is between the car and what each question on the move is about, or hides whoever it names;
@@ -15,8 +15,10 @@ it.runIf(!!env.FIRST)('first in line at every question, and whoever it names in 
   for(const [i,id] of ids.entries()){
     const route=ALL_ROUTES.find(r=>r.id===id);
     if(i%n!==k-1||!route)continue;
+    // (As the app has it: whoever is waited for is closer in than written.)
+    const driven=await asDriven(route);
     for(const seed of (env.SEEDS??'4').split(',').map(Number)){
-      const r=await drive({},null,30,seed,route),moving=r.pauses.filter(p=>p.at.place.pause.kind==='moving');
+      const r=await drive({},null,30,seed,driven),moving=r.pauses.filter(p=>p.at.place.pause.kind==='moving');
       const lines=moving.filter(p=>p.front.length).map(p=>`${id} ${seed} ${p.at.challenge.id}/${p.at.stage.id} ${p.at.stage.safe} v=${p.car.speed.toFixed(1)}: ${p.front.map(f=>`${f.kind} ${f.id} ${f.on===null?'hides who it is about':`${f.on} m on`}, ${f.speed.toFixed(1)} m/s (${f.why})`).join(' | ')}`);
       const pc=(v:number)=>`${Math.round(v*100)}%`,named=r.pauses.filter(p=>p.hid),over=(k:'seat'|'behind')=>named.filter(p=>p.hid![k]>.5).length;
       lines.push(...named.filter(p=>p.hid!.by.length).map(p=>`${id} ${seed} ${p.at.challenge.id}/${p.at.stage.id} ${p.at.stage.safe} at a stop, ${p.at.place.when!.actor} hidden: seat ${pc(p.hid!.seat)} behind ${pc(p.hid!.behind)}: ${p.hid!.by.map(b=>`${b.kind} ${b.id} (${pc(b.seat)} ${pc(b.behind)}), ${b.speed.toFixed(1)} m/s (${b.why})`).join(' | ')}`));
