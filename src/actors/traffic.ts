@@ -289,6 +289,8 @@ const laneOn=(leg:Leg,s:number)=>leg.road?laneAt(leg,s):leg.lane;
 const BIG_AHEAD=3;
 /** A hedge closing a road at the edge of the area is no further than this from the road's end (metres). */
 const HEDGE_NEAR=8;
+/** From the bollard on a roundabout's island back to where the road is clear of the island, and room to pull in again (metres). */
+const ISLAND_LONG=20;
 /** Backing towards roadworks, one stops with its back this far from the first of their cones (metres). */
 const WORKS_ROOM=1;
 /** How far into a turn `s` along one of its legs is (metres; below 0 before it). */
@@ -2671,7 +2673,10 @@ export class Traffic implements SimModule{
       // (Queued itself behind another, only for those going its way: one facing it is not behind it.)
       const atKerb=!!d.leg.road&&learnerAcross>=roadHalfWidth(d.leg.road)-AT_KERB;
       const queuedBehind=this.learnerQueued&&!facingIdle&&!(this.learnerParks&&atKerb)||!!planned&&!!d.leg.road&&!atKerb;
-      const canGoRound=(spare:number)=>!queuedBehind&&d.leg.road!==null&&learnerAcross>.05&&roundRight().room>=2*car.halfWidth+spare;
+      // (Nor waiting at a roundabout, or on the way up to it beside the island between the two ways: round it was through the island and its
+      // bollard, on the wrong side. Nottingham Chilwell, Brailsford Way.)
+      const byIsland=!facingIdle&&!!d.leg.road&&!d.leg.road.oneway&&this.bollards.some(b=>b.road===d.leg.road&&Math.hypot(b.at.x-learner.pose.position.x,b.at.z-learner.pose.position.z)<ISLAND_LONG);
+      const canGoRound=(spare:number)=>!queuedBehind&&!byIsland&&d.leg.road!==null&&learnerAcross>.05&&roundRight().room>=2*car.halfWidth+spare;
       // Room kept between this car's side and the learner's going by it (metres). Careful: no less than the 0.7 m the
       // careful check (above) keeps round a learner standing, which stopped one going by with less beside the learner,
       // its nose at the learner's back; backing or pulling in from there, it ran into it (the owner's reports: traffic
