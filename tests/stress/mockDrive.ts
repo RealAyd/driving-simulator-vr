@@ -133,7 +133,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
     for(let i=looks.length-1;i>=0;i--)if(looks[i]!.at<=time){const t=looks.splice(i,1)[0]!.target;if(t.startsWith('control:'))events.emit('vehicle.control',{control:t.slice(8)});else{events.emit('observation.dwell',{target:t});if(t==='interior')lastMirror=time}}
     
     let along=assist.progress(x,z),a:SteeringAssist=assist;
-    if(!m&&assist.length-along<4){after.update(car as Pose,indicator,v);a=after.assist;along=a.progress(x,z)}
+    if(!m&&after.follows(assist,examiner.legs,car as Pose)){after.updateAfter(assist,examiner.legs,car as Pose,indicator,v);a=after.assist;along=a.progress(x,z)}
     // ---- The next junction: mirrors, then the signal, once it has been asked for ----
     const s=examiner.steps[examiner.index],told=examiner.phase==='driving'&&!!s&&events.events.some(e=>e.type==='examiner.direction'&&e.payload['step']===examiner.index&&e.time>=phaseFrom-60);
     const ring=s?.kind==='roundabout'?rings.find(j=>Math.hypot(j.position.x-s.at.x,j.position.z-s.at.z)<2):undefined,toStep=s?Math.hypot(x-s.at.x,z-s.at.z):Infinity,toEdge=Math.max(0,toStep-(ring?.radius??0));

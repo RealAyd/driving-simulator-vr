@@ -1,13 +1,13 @@
 import {beforeAll,describe,expect,it} from 'vitest';
 import {Traffic,type TrafficCar} from '../../src/actors/traffic';
-import {VAN_LOOKS,WORK,WORK_IDS,bigRoad,isBig,isTall,vanLook,workMix,type WorkId} from '../../src/actors/vehicleKinds';
+import {VAN_LOOKS,WORK,WORK_IDS,bigRoad,isBig,isTall,setWork,vanLook,workMix,type WorkId} from '../../src/actors/vehicleKinds';
 import {TOWN_BUSES,LONDON_RED,busColours} from '../../src/assets/busColours';
 import {CAR_MODELS,parkedSize} from '../../src/assets/carSpecs';
 import {looksOf,policeMarks,workShape,type Geometry} from '../../src/assets/workShapes';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {routeParking,startRoads} from '../../src/decision/plan';
 import {boxesOverlap,overlapDepth} from '../../src/world/obstacles';
-import {parkVans} from '../../src/world/parkedVans';
+import {SEEN,parkVans,vanToLine} from '../../src/world/parkedVans';
 import {pointAtAlong,surfaceAt} from '../../src/world/roadGeometry';
 import {roadLength} from '../../src/world/roadParts';
 import type {Works} from '../../src/world/roadworks/works';
@@ -15,6 +15,7 @@ import {kerbFootprints} from '../../src/world/townscape';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import centres from '../../content/centres/test-centres.json';
 import {loadScene} from './decisionDrive';
+import {openFreeDrive} from './freeDrivePlace';
 
 const count=(ids:readonly (WorkId|undefined)[],kind:string)=>ids.filter(id=>id&&(kind==='emergency'?/police|ambulance|fire/.test(WORK[id].kind):WORK[id].kind===kind)).length;
 
@@ -55,6 +56,8 @@ const box=(c:TrafficCar)=>({id:c.id,cx:c.pose.position.x,cz:c.pose.position.z,he
 const LORRIES:WorkId[]=['lorry-rigid','lorry-box','lorry-refuse','lorry-tipper','fire-engine','ambulance'];
 
 describe('how they drive',()=>{
+  let drivenPlace:Awaited<ReturnType<typeof loadScene>>;
+  beforeAll(async()=>{drivenPlace=await loadScene(ALL_ROUTES.find(r=>r.id==='islay-island-1')!)},60_000);
   it('the same seed and name give the same traffic',async()=>{
     const [a,b]=[await streets('aylesbury-1','aylesbury-1',18),await streets('aylesbury-1','aylesbury-1',18)];
     a.run(25);b.run(25);
@@ -89,6 +92,30 @@ describe('how they drive',()=>{
     expect([...narrow]).toEqual([]);
     expect(over/seen).toBeLessThan(.005);
   },240_000);
+  it.each(['aylesbury-1','bletchley-1'])('a lorry is never sent to where its wide road ends in narrow ones; put there, it brakes for the end (%s)',async id=>{
+    type Way={road:Parameters<typeof bigRoad>[0];dir:1|-1};
+    type Inside={location:{roads:Way['road'][]};legOf(r:Way['road'],d:1|-1,at:undefined,kind:'lorry'):{road:Way['road'];lengths:number[];lane:number;cruise:number};waysOn(leg:unknown,kind:'lorry'):Way[];bigWays(leg:unknown,on:Way[]):Way[];
+      clearAt(d:null,r:Way['road'],dir:1|-1,p:{x:number;z:number},kind:'lorry',off:boolean,follow:number):boolean;drivers:{car:TrafficCar;leg:unknown;s:number;lat:number;next:unknown;upcoming?:unknown}[];place(d:unknown):void};
+    const learner={x:1e5,z:1e5},{traffic,run}=await streets(id,['lorry-box'],1,{learner:()=>({pose:{position:{x:learner.x,y:0,z:learner.z},heading:0},speed:0})}),t=traffic as unknown as Inside;
+    const legs=t.location.roads.filter(r=>bigRoad(r)&&roadLength(r)>30).flatMap(r=>(r.oneway?[1] as const:[1,-1] as const).map(d=>({road:r,dir:d as 1|-1,leg:t.legOf(r,d,undefined,'lorry')})));
+    const ends=legs.filter(l=>{const on=t.waysOn(l.leg,'lorry');return on.length>0&&!t.bigWays(l.leg,on).length});
+    expect(ends.length).toBeGreaterThan(0);
+    // From wherever one may come in, by every way it may take: none of those.
+    const key=(l:Way)=>`${l.road.id}/${l.dir}`,shut=new Set(ends.map(key)),from=legs.filter(l=>t.clearAt(null,l.road,l.dir,{x:-1e5,z:-1e5},'lorry',false,40)),been=new Set(from.map(key)),todo=[...from] as Way[];
+    expect(from.length).toBeGreaterThan(5);
+    while(todo.length){const l=todo.pop()!,leg=t.legOf(l.road,l.dir,undefined,'lorry');for(const o of t.bigWays(leg,t.waysOn(leg,'lorry')))if(!been.has(key(o))){been.add(key(o));todo.push(o)}}
+    expect([...been].filter(k=>shut.has(k))).toEqual([]);
+    // Set down on the way to one all the same, the learner looking on: no quicker to a stand than brakes make it.
+    const {road,dir,leg}=ends.find(l=>l.leg.lengths.at(-1)!>45)!,end=dir>0?road.centreline.at(-1)!:road.centreline[0]!,d=t.drivers[0]!;
+    const back=dir>0?road.centreline.at(-2)!:road.centreline[1]!,far=Math.hypot(end.x-back.x,end.z-back.z);
+    learner.x=end.x+(end.x-back.x)/far*30;learner.z=end.z+(end.z-back.z)/far*30;
+    Object.assign(d,{leg,s:Math.max(5,leg.lengths.at(-1)!-120),lat:leg.lane,next:null,upcoming:undefined});d.car.visible=true;d.car.speed=leg.cruise*.8;t.place(d);
+    let drop=0,v=d.car.speed;
+    // (Out of the learner's sight before it gets there, it turns off.)
+    for(let k=0;k<1200;k++){run(1/30);if(!d.car.visible||(d.leg as typeof leg).road!==road)break;drop=Math.max(drop,v-d.car.speed);v=d.car.speed}
+    expect(v).toBeLessThan(leg.cruise*.8);
+    expect(drop).toBeLessThan(.5);
+  },240_000);
   it('lorries keep off a road half closed by roadworks, one they use otherwise',async()=>{
     const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='aylesbury-1')!),used=async(works:Works[])=>{
       const {traffic,run}=await streets('aylesbury-1',LORRIES,6,{works}),on=new Map<string,number>();
@@ -106,6 +133,23 @@ describe('how they drive',()=>{
     expect(a.traffic.cars.flatMap(c=>c.as??[])).toEqual(['van-small','van-small','van-small','police-car']);
     for(let k=0;k<6;k++){a.run(15);b.run(15);expect(at(a.traffic)).toEqual(at(b.traffic))}
   },240_000);
+  it('no police car, white as it is, in a set that calls somebody by white or silver; in others there is, now and then',()=>{
+    const {place}=drivenPlace,police=(r:(typeof ALL_ROUTES)[number])=>new Traffic(place,{count:18,buses:2,cycles:2,motorbikes:false,...setWork(r),parked:[],learner:()=>({pose:{position:{x:1e5,y:0,z:1e5},heading:0},speed:0}),signals:()=>[],range:180}).cars.some(c=>c.as==='police-car');
+    const pale=(r:(typeof ALL_ROUTES)[number])=>r.actors.some(a=>/\b(white|silver)\b/i.test(a.name)),due=ALL_ROUTES.filter(r=>workMix(r.id,14).includes('police-car'));
+    expect(due.filter(pale).length).toBeGreaterThan(20);
+    expect(due.filter(pale).filter(police).map(r=>r.id)).toEqual([]);
+    expect(due.filter(r=>!pale(r)&&!police(r)).map(r=>r.id)).toEqual([]);
+  },120_000);
+  it.each([['car'],['van-large']] as const)('at the edge of the area a %s stops short of the hedge across the road, not in it',async what=>{
+    const {place,kerb,obstacles}=await openFreeDrive('Newtown'),road=place.roads.find(r=>r.id.startsWith('stone-street')&&place.blocks.some(b=>/^edge-barrier-\d/.test(b.id)&&Math.hypot(b.position.x-r.centreline.at(-1)!.x,b.position.z-r.centreline.at(-1)!.z)<8))!;
+    const end=road.centreline.at(-1)!,back=road.centreline.at(-2)!,l=Math.hypot(end.x-back.x,end.z-back.z),pose={position:{x:end.x-(end.x-back.x)/l*45,y:0,z:end.z-(end.z-back.z)/l*45},heading:Math.atan2(end.x-back.x,back.z-end.z)};
+    const t=new Traffic(place,{count:1,motorbikes:false,work:what==='car'?[]:[what],parked:kerb,learner:()=>({pose,speed:0}),signals:()=>[],seed:7});
+    const inside=t as unknown as {legOf(r:typeof road,d:1,at:undefined,kind:string):{lengths:number[];lane:number;cruise:number};place(d:unknown):void;drivers:{car:TrafficCar;why?:string}[]},d=inside.drivers[0]!,leg=inside.legOf(road,1,undefined,d.car.kind);
+    Object.assign(d,{leg,s:Math.max(5,leg.lengths.at(-1)!-35),lat:leg.lane,next:null,upcoming:undefined});d.car.visible=true;d.car.speed=4;inside.place(d);
+    for(let k=0;k<900;k++)t.fixedUpdate(1/30);
+    expect([d.car.visible,d.car.parked]).toEqual([true,true]);
+    expect(obstacles.firstCollision(d.car.pose,d.car.halfWidth,d.car.halfLength)).toBeNull();
+  },120_000);
   it('a close, a residential street and a narrow one-way street are not wide roads',async()=>{
     const {place}=await streets('aylesbury-1',[],0),of=(name:string)=>place.roads.filter(r=>r.id.startsWith(name));
     for(const name of ['fletcher-close','egypt-way','residential'])for(const r of of(name))expect(bigRoad(r),r.id).toBe(false);
@@ -165,6 +209,18 @@ describe('vans at the kerb',()=>{
     expect(faces.length).toBeGreaterThan(10);
     for(const c of vans)for(const p of faces)expect(Math.hypot(p.x-c.x,p.z-c.z),p.id).toBeGreaterThan(19);
   });
+});
+
+describe('vans at the kerb and the questions',()=>{
+  // (Nuneaton 1, a van stood right across the line to the one about to cross; Newtownards 1, a metre from it.)
+  it.each(['nuneaton-1','newtownards-1'])('none between the car and what a question is about, nor close by that line (%s)',async id=>{
+    const {place,layout,signs}=await loadScene(ALL_ROUTES.find(r=>r.id===id)!);
+    parkVans(place,layout!,signs);
+    const vans=layout!.cars.filter(c=>c.van),seen=place.gather!.seen!;
+    expect(vans.length).toBeGreaterThan(5);
+    expect(seen.length).toBeGreaterThan(10);
+    expect(vans.filter(c=>seen.some(([a,b])=>vanToLine(c,c.van!.as,a,b)<SEEN)).map(c=>c.id)).toEqual([]);
+  },120_000);
 });
 
 describe('their shapes',()=>{

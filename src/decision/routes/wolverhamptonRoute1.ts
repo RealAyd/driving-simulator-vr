@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Manor Road, the Birmingham New Road lights just ahead, at red.'}},
   'coseley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(923.0,243.8)},when:{actor:'coseley-car',at:p(935.8,246.0)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of Coseley Road Island.'}},
-  'bilston-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(905.9,70.0)},when:{actor:'high-car',at:p(916.9,73.4)},frame:{yaw:-45,pitch:40,shift:-4},
+  'bilston-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(905,69.6)},when:{actor:'high-car',at:p(916.9,73.4)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Bilston roundabout.'}},
   'millfields-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(192.2,-85.5)},lights:'red',when:{actor:'millfields-pedestrian',at:p(169.0,-91.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Millfields Road, the crossing just ahead, at red.'}},
@@ -385,8 +385,8 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:924,z:49,radius:34},{x:936,z:67,radius:18},{x:860,z:55,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(903.2,95.7)},frame:{yaw:0,pitch:22},state:'On Coseley Road, the Bilston roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(905.9,70.0)},when:{actor:'high-car',at:p(916.9,73.4)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(905.9,70.0)},when:{actor:'high-car',at:p(891.9,62.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(905,69.6)},when:{actor:'high-car',at:p(916.9,73.4)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(905,69.6)},when:{actor:'high-car',at:p(891.9,62.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

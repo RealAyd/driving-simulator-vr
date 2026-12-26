@@ -846,8 +846,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": 171.4,
-       "z": 141.3
+       "x": 173.1,
+       "z": 141.7
       }
      },
      "frame": {
