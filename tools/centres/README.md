@@ -37,7 +37,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    (the car cuts inside a corner planned too tight for it: `src/test/drivable.ts`),
    `node tools/centres/reds_seen.mjs <ids|all>` (lights it would go through at red: none),
    `node tools/centres/needless_shifts.mjs <ids|all>` (a route's `shifts` its lane has made needless; `--mend` takes them out),
-   `node tools/centres/over_at_line.mjs <ids|all>` (where it waits over the middle, or astride two lanes),
+   `node tools/centres/over_at_line.mjs <ids|all> [--corners]` (where it waits over the middle, or astride two lanes),
+   `node tools/centres/right_waits.mjs <ids|all>` (right turns waited for well short of the side road, and what stands in the way),
    `node tools/centres/on_lane_line.mjs <ids|all> [--driven <folder>]` (a question asked on the line between two lanes, on the move too),
    `WAYS=<ids> npx vitest run tests/unit/vehicleWays.test.ts` (no wheel off the road), `KERB=<ids> … kerbClear.test.ts`
    (parked cars clear of everyone), `SOLID=<ids> … solidWays.test.ts` (no wall, tree or post in anyone's way),
@@ -48,11 +49,13 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    `node tools/centres/bollard_signs.mjs`: keep-left bollards at the nose, further back or none (one moved back has to be driven past:
    name it in `src/decision/kerbClear.json` if the car touches it), and `node tools/centres/paved_gaps.mjs`: wedges of grass in paving;
    `node tools/centres/torn_ground.mjs [scene ids] --list`: torn ground on traffic islands and steps in the kerb, seen from above.
+   `node tools/centres/crossing_ends.mjs [scene ids] --list`: the ends of crossings with no pavement under them, and which of those are paved as drawn.
    `node tools/centres/stops.mjs <ids>`: where the car stands for each question, and how far behind its line. A route only says
    roughly where: `src/decision/stopLines.ts` puts the front of the car half a metre behind the line, or level with the side
    road it waits to turn right into. `STOPS=all PART=1/4 … stopLines.test.ts` checks every route.
    `node tools/centres/buses.mjs [ids] [--places 54] [--seconds 600] [--part 1/3] [--where]`: how long the traffic's buses are
-   over a kerb, or in something solid, at a question of each route.
+   over a kerb, in something solid, or standing across a junction, at a question of each route. With `--lorries`: the same for lorries, an ambulance and a
+   fire engine, and how long they are on a road too narrow for them.
    `node tools/centres/step_out.mjs [ids] [--patterns 4,14] [--every 10] [--part 1/3] [--where]`: whether people look before
    they step into the road: what was coming that could not stop for them, lights not red, and standing about in the road.
    `node tools/centres/standing.mjs <scenes|all> --list`: odd things standing about (garden fence on paving, water up to a

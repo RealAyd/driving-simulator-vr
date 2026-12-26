@@ -51,7 +51,7 @@ export const CLACTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'clacton-on-sea-1',
   title:'Clacton: Holland Road and the seafront',
   scene:'clacton-on-sea-routes',
-  briefing:'Clacton, Holland Road and the seafront: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Clacton, Holland Road and the seafront: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // On Wellesley Road behind the test centre, facing south, away from the roundabout.
   start:{x:-50,z:-273,headingDeg:195},
   // Wellesley Road south to the Pier Avenue mini-roundabout, Pier Avenue, Rosemary Road east through its lights to

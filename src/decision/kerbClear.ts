@@ -40,6 +40,18 @@ import data from './kerbClear.json';
  * birmingham-garretts-green-route-4 (-599.7, -325.2); blackburn-with-darwen-route-1 (-137.9, -231.2);
  * erith-london-route-1 (27.9, 247.8); boston-route-1 (309.6, -82.3); goodmayes-london-route-1 (-294.9, 258.7);
  * taunton-route-1 (170, 138.9); irvine-route-1 (-337.5, -11.3), (-339, -6.7), (-340.9, -1.7); larne-route-1 (281.4, -113.6).
+ * Parked along the kerb instead, at the second (x, z) of the four, by hand (26 December 2026; tools/looks/questions.cjs --people):
+ * between the learner and someone stepping out, blackburn-with-darwen-route-1; a dark car right behind them, scarborough-, ipswich-,
+ * newton-abbot-, newport-gwent-, ullapool-, kirkcaldy-, burgess-hill- and newtownards-route-1. Taken away, as at none of four places
+ * further along did the traffic get by the learner in every drive: halifax-route-1 (10.5, 66.5), which hid them.
+ * A garden hedge or wall of the app's own there is cut low: kings-lynn-route-1 (-1027.2, -993.7), before someone at the Tennyson Avenue lights.
+ * Where oncoming traffic going out round it met a question's own car, or the learner's: dumbarton-route-1 (-179.1, -548.5);
+ * nottingham-colwick-route-1, all eleven, along Private Road No. 3 (with some of them gone the jam was at the next);
+ * crewe-route-1 (-127.8, 271.9), (-127.3, 281.9); enfield-innova-route-1 (579.1, -284.5); larne-route-1 (143.6, -491.5);
+ * telford-route-1 (-11.5, 14.4), (63.4, 7.3), (75.2, 3.7), (80.4, 2.4), (85.4, 0.7), and (529.5, -273.8), where a queue stood
+ * short of it in a question's own car's way. Where it and the learner stood nose to nose, 40 s and more: guildford-route-1
+ * (107.1, -245.8), and (-144.2, 147.5), (-151.2, 155.2), (-154.5, 159.1), (-170.6, 176.1), with the cyclist between two queues;
+ * nuneaton-route-1 (164.9, 106.2), (142.5, 89.6), and (549.9, -158.8), (191.6, 102.8), just inside roads the learner meets others at.
  */
-const SCENES=data as unknown as Record<string,[number,number][]>;
-export const kerbClear=(scene:string):Vec2[]=>(SCENES[scene]??[]).map(([x,z])=>({x,z}));
+const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
+export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));

@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'crowley-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-624.3,530.6)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-677.1,519.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Crowley Way, the crossing before the St Andrews roundabout just ahead, at red.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'kwl-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-453.9,-858.9)},frame:{yaw:0,pitch:32,shift:-4},
+  'kwl-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-454.1,-858.9)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction to turn right into Kings Weston Lane. The lights are green.'}}
 };
 
@@ -53,7 +53,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
   id:'bristol-avonmouth-2',
   title:'Bristol (Avonmouth): Saint Andrews Road and the Avonmouth roundabouts',
   scene:'bristol-avonmouth-route-2',
-  briefing:'Bristol (Avonmouth), Saint Andrews Road and the Avonmouth roundabouts: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Bristol (Avonmouth), Saint Andrews Road and the Avonmouth roundabouts: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:524.4,z:-1006.7,headingDeg:175},
   // The way out of the test centre, Merebank Road north-east, round the Cabot Park roundabout and back, Merebank Road
   // south-west, Kings Weston Lane west, Saint Andrews Road south through the St Andrews roundabout and McLaren Road,
@@ -474,9 +474,9 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-675,z:516,radius:16},{x:-640,z:524,radius:18},{x:-740,z:510,radius:24},{x:-770,z:480,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-624.3,530.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
-        line:{pause:{kind:'stop',at:p(-669.2,520.2)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-677.1,519.5)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-669.5,521.2)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-677.1,519.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-669.2,520.2)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-675.9,513.4)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-669.5,521.2)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-675.9,513.4)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
@@ -547,9 +547,9 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-460,z:-832,radius:22},{x:-452,z:-875,radius:30},{x:-472,z:-790,radius:26},{x:-425,z:-828,radius:20},{x:222,z:-679,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-475.3,-781.1)},frame:{yaw:0,pitch:20},state:'Approaching the Kings Weston Lane lights on green.'},
-        centre:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-453.9,-858.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-454.1,-858.9)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right.'},
-        clear:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-467.1,-800.7)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-465.5,-800.4)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction. The lights are green.'}
       },
       stages:[

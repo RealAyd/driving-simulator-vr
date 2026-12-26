@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  'dyas-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-161.6,-31.2)},lights:'red',when:{actor:'dyas-pedestrian',at:p(-135.2,-27)},frame:{yaw:0,pitch:52,shift:-6},
+  'dyas-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-161.1,-32.3)},lights:'red',when:{actor:'dyas-pedestrian',at:p(-135.2,-27)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the lights on Dyas Road. They are red.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
   'plumstead-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(442.7,99.3)},when:{actor:'oncoming-car',at:p(455.7,100.3)},frame:{yaw:0,pitch:40,shift:-4},
@@ -55,7 +55,8 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
   // the inside of the exit). Then pulled in to the kerb on Chingford Road (no cars parked either side there: room for
   // the cyclist to pass).
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
-  shifts:[{from:p(292.7,260.8),to:p(274.6,243.5),left:.5},
+  // (In its lane up to where the road parts into two halves ahead: it went over to the middle line before it.)
+  shifts:[{from:p(-164,-32.9),to:p(-159.3,-31.2),left:1},{from:p(292.7,260.8),to:p(274.6,243.5),left:.5},
     // The sharp right out of Warren Farm Road at the lights, a one-lane way: kept 0.6 m left round it (the car's body
     // crossed the pavement's edge on the inside of the turn).
     {from:p(-63.7,18),to:p(-67.8,27.6),left:.6},
@@ -146,7 +147,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       // Warren Farm Road.
       quiet:[{x:-135,z:-25,radius:22},{x:-162,z:-31,radius:16},{x:-100,z:-4,radius:18},{x:-62,z:9,radius:18},{x:-40,z:-14,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-161.6,-31.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
+        approach:{pause:{kind:'moving',at:p(-161.1,-32.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(-140.5,-25.9)},lights:'red',when:{actor:'dyas-pedestrian',at:p(-135.2,-27)},frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(-140.5,-25.9)},lights:'red',when:{actor:'dyas-pedestrian',at:p(-134.6,-21.2)},frame:{yaw:0,pitch:30},
