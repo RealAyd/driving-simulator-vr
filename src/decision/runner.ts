@@ -387,6 +387,8 @@ const ACROSS_FROM=2,ACROSS_TO=16,ACROSS_SECONDS=4,ACROSS_NEAR=2.2,ACROSS_ANGLE=M
 const OUT_TO=24,OUT_ROOM=1.2;
 /** Traffic going away from the car and this far from it (metres) has driven off. */
 const DRIVEN_OFF=14;
+/** Traffic further off than this is not in the picture a question is about (metres; as the drives' own check has it). */
+const IN_PICTURE=45;
 /** Why everyday traffic stands at a line of its own (Traffic.reasons). */
 const OWN_LINE=/^(lights|giving way|junction busy)$/;
 /** Words that say nobody is there, not only that nobody is coming. */
@@ -1339,7 +1341,9 @@ export class DecisionRunner{
     const car=this.scene.car(),fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
     const forActor=(why:string|undefined)=>{const who=why?.match(/^(?:behind|crossing|blocked by|facing|waiting for) (\S+)/)?.[1];return !!who&&this.route.actors.some(a=>a.id===who)};
     // (Nor, with the road user it names gone by, one driving off and past the car's way: a street away by the time it had left the circle.)
-    const off=(q:Vec2&{heading:number})=>this.drivingOff(q);
+    // (Nor one still far off: someone 45 m and more down the road kept "go" 6 s, and the one gone by was 41 m past its point. Crawley 1, the
+    // Bellevue roundabout; Pembroke Dock 1, Dimond Street.)
+    const off=(q:Vec2&{heading:number})=>this.drivingOff(q)||Math.hypot(q.x-car.x,q.z-car.z)>IN_PICTURE;
     return (this.scene.traffic?.()??[]).some(q=>!q.goingBy&&!(moving&&(q.speed<CLEARING_SPEED||off(q)))&&(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&!this.atOwnLine(q.id)&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
   }
   private drivingOff(q:Vec2&{heading:number}):boolean{

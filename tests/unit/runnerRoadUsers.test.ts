@@ -55,6 +55,9 @@ describe('road users a question is about',()=>{
       expect(one.t-none.t).toBeGreaterThan(5);
       expect(one.t-none.t).toBeLessThan(7);
     });
+    it('at once with one coming that is still far off (Crawley 1, the Bellevue roundabout: 6 s for it, and the grey car was 41 m past its point)',()=>{
+      expect(asked(()=>[car(3,-149,Math.PI,8)]).t).toBeLessThan(none.t+.1);
+    });
     it('at once with a bus going by off the car\'s way, and not with one across it, tail and all (Chesterfield 1, Kingstanding 3: "go" 4 s late for a bus on the far lane)',()=>{
       const bus=(x:number,z:number,heading:number)=>({...car(x,z,heading,6),halfWidth:1.27,halfLength:5.5,goingBy:true});
       expect(asked(()=>[bus(5,-118,Math.PI)]).t).toBeLessThan(none.t+.1);
