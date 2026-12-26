@@ -234,6 +234,8 @@ const FIRST_WAIT=30;
 const FIRST_STANDS=3;
 /** Someone on foot waiting for one in front sets off once it will be through this long (s) before they are at their point. */
 const FIRST_SPARE=1;
+/** Someone on foot walks behind a car standing at its line where its tail is this far past where they cross (metres). */
+const BEHIND_IT=1;
 /** A road user held short of its point while the car stands short of its line slows no harder than this for it (m/s²). */
 const EASE=1.2;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
@@ -402,6 +404,8 @@ export function nearer(a:Box,b:Box,than:number):boolean{
 }
 /** Longest wait at a line for background traffic ahead to clear the junction before the scene stops (seconds). */
 const CLEARING=6;
+/** One coming the other way is let by first where it is past this long (s) before the one the next question here is about is at its point. */
+const NEXT_SOON=3;
 /** And for a bus going round there, when the answer is to go: it is that much longer about it (longer than this from its middle, metres). */
 const CLEARING_LONG=12,LONG_VEHICLE=4;
 /** Slower than this (m/s), traffic in the junction is waiting, not crossing. */
@@ -1316,7 +1320,8 @@ export class DecisionRunner{
     const go=c.stages.find(x=>x.id===this.stage)?.safe==='go';
     // (Nor as the one the next question here is about comes up: pulled up at the kerb with a car ahead, it was asked once the cyclist it was
     // then to give way to had gone by. Enfield Innova 2, Longcroft Drive; Stafford 2, Mahogany Drive; Morden 2, Churston Drive.)
-    const next=pause.kind==='stop'&&!place.when&&this.nextComing(c);
+    const left=pause.kind==='stop'&&!place.when?this.nextComing(c):null,next=left!==null;
+    if(left!==null&&this.clearing<CLEARING&&this.byFirst(c,left)){this.clearing+=1/60;return}
     if(pause.kind==='stop'&&!next&&(go&&this.clearing<ACROSS_WAIT&&this.comesAcross()||(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when))){this.clearing+=1/60;return}
     // (Not once whoever it is about has gone by: they were 15 to 54 m on by the time a bus only passing was off the junction. Brentwood 1
     // and Chesterfield 1, leaving the test centre. One across the car's way is waited for above, tail and all.)
@@ -1393,6 +1398,7 @@ export class DecisionRunner{
     if(to===null)return [];
     const end=to+FIRST_PAST-s,near=end>0?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-car.x,q.z-car.z)<end+(q.halfLength??CAR_HALF)):[];
     if(!near.length)return [];
+    const onFoot=this.route.actors.find(a=>a.id===place.when?.actor)?.kind==='pedestrian';
     const way:Array<Vec2&{d:number}>=[];for(let d=HALF_LENGTH+.5;d<=end;d+=1.5){const p=this.assist.pointAt(s+d);way.push({x:p.x,z:p.z,d})}
     return near.flatMap(q=>{
       const half=q.halfLength??CAR_HALF,body=[-1,-.5,0,.5,1].map(k=>({x:q.x+Math.sin(q.heading)*half*k,z:q.z-Math.cos(q.heading)*half*k}));
@@ -1401,6 +1407,12 @@ export class DecisionRunner{
       // (Not one coming the other way: it is not going to be through, and hanging back for it is no help.)
       const on=way[k]!,a=way[Math.max(0,k-1)]!,b=way[Math.min(way.length-1,k+1)]!;
       if(a!==b&&Math.cos(q.heading-Math.atan2(b.x-a.x,-(b.z-a.z)))<-.5)return [];
+      // (Nor one standing at its give way line, all of it past where someone on foot crosses: they walk behind it. Waited for, the car came up
+      // behind it, and was asked about them once it stood at the line itself. Chelmsford 2, Primrose Hill.)
+      if(onFoot&&q.speed<.3&&q.why==='giving way'){
+        const tail=body[0]!,past=way.reduce((m,w)=>Math.hypot(w.x-tail.x,w.z-tail.z)<Math.hypot(m.x-tail.x,m.z-tail.z)?w:m);
+        if(past.d+s>=this.metAt(place)+BEHIND_IT)return [];
+      }
       return [{id:q.id,clear:(end-on.d)/Math.max(FIRST_GOES,q.speed)+.5,stands:q.speed<FIRST_GOES}];
     });
   }
@@ -1551,11 +1563,22 @@ export class DecisionRunner{
     const here=c.place[this.stage]?.pause,then=this.momentOf(next,id)?.place.pause;
     return here?.kind==='stop'&&then?.kind==='stop'&&Math.abs(this.s(here.at)-this.s(then.at))<AT_LINE;
   }
-  /** Whether one that a later question asked where the car stands now is about is coming up to its point already. */
-  private nextComing(c:ChallengeDef):boolean{
+  /** Whether one of the everyday traffic coming the other way will be past the car well before (NEXT_SOON) the one the next question here
+   * is about is at its point, in so many seconds: it is let by first. (Sheffield Middlewood Road 2, Wordsworth Avenue: "you have pulled up"
+   * was asked with a car coming by, the cyclist 5 s behind.) */
+  private byFirst(c:ChallengeDef,left:number):boolean{
+    const car=this.scene.car(),fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
+    return (this.scene.traffic?.()??[]).some(q=>{
+      const ahead=(q.x-car.x)*fx+(q.z-car.z)*fz;
+      return !q.goingBy&&ahead>0&&q.speed>=CLEARING_SPEED&&Math.cos(q.heading-car.heading)<-.5&&ahead/q.speed<left-NEXT_SOON&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius);
+    });
+  }
+  /** How long (s) the first that a later question asked where the car stands now is about still needs to its point, on its way already; null: none is. */
+  private nextComing(c:ChallengeDef):number|null{
     const here=this.s(c.place[this.stage]!.pause.at),next=this.only===null?this.route.challenges[this.challenge+1]:undefined;
     const later=[...c.stages.slice(c.stages.findIndex(q=>q.id===this.stage)+1).map(q=>c.place[q.id]),...next?.stages.map(q=>next.place[q.id])??[]];
-    return later.some(p=>p?.when&&p.pause.kind==='stop'&&Math.abs(this.s(p.pause.at)-here)<AT_LINE&&(this.scene.actor(p.when.actor)?.speed??0)>.5);
+    const coming=later.filter(p=>p?.when&&p.pause.kind==='stop'&&Math.abs(this.s(p.pause.at)-here)<AT_LINE&&(this.scene.actor(p.when.actor)?.speed??0)>.5);
+    return coming.length?Math.min(...coming.map(p=>this.wheelsLeft(p!))):null;
   }
   /** The moment a road user is set going for: the first that waits for it, in the challenge that starts it or the next. */
   private momentOf(c:ChallengeDef,id:string):{place:StagePlace;next:boolean}|null{
