@@ -214,6 +214,7 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes down Warley Hill to the crossroads.)
       starts:[{actor:'eagle-pedestrian',at:p(-145,365.9),delay:0}],
       endAt:p(-160.9,464.5),
+      laneClear:true,
       // The mouth of Eagle Way, and Warley Hill at it.
       quiet:[{x:-196,z:450,radius:18},{x:-185,z:425,radius:20}],
       place:{
