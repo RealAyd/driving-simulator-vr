@@ -27,3 +27,20 @@ it.each(['centres/lanark','centres/newton-abbot'])('what a point is on is the sa
   }
   expect(Math.min(...Object.values(seen))).toBeGreaterThan(50);
 },60_000);
+
+// It passes over the pieces of a road that are further than the nearest so far: the answer, to the last digit, is as if each were measured.
+it('the nearest point of a road is the same as by measuring every piece of it',async()=>{
+  const l=await place('centres/newton-abbot');
+  for(let k=0;k<4000;k++){
+    const r=l.roads[k*37%l.roads.length]!,from=l.roads[(k*37+k%5)%l.roads.length]!.centreline[0]!,x=from.x+(k*7.3%90)-45,z=from.z+(k*3.1%90)-45;
+    let along=0,best:{along:number;distance:number;lateral:number}|null=null;
+    r.centreline.slice(1).forEach((b,i)=>{
+      const a=r.centreline[i]!,dx=b.x-a.x,dz=b.z-a.z,long=Math.hypot(dx,dz);if(!long)return;
+      const ux=dx/long,uz=dz/long,t=Math.max(0,Math.min(long,(x-a.x)*ux+(z-a.z)*uz)),px=a.x+ux*t,pz=a.z+uz*t,distance=Math.hypot(x-px,z-pz);
+      if(!best||distance<best.distance)best={along:along+t,distance,lateral:(x-px)*-uz+(z-pz)*ux};
+      along+=long;
+    });
+    const {along:s,distance,lateral}=sampleRoad(r,x,z);
+    expect({along:s,distance,lateral},`${r.id} ${x},${z}`).toEqual(best);
+  }
+},60_000);
