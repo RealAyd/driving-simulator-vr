@@ -31,6 +31,16 @@ ONE_CAR = {
     203678471,  # Chadderton, Grimshaw Lane, under the bridge: 68 m, drawn 2 lanes of 3.3 m
     239330648,  # Pitlochry, Ferry Road: 29 m, one lane on the map
     275958533,  # Lichfield, Chesterfield Road: 44 m, one way at a time on the map
+    191629511,  # Aberfeldy, Poplar Avenue on to the Tay Bridge: one lane on the map
+    860055724,  # Durham, Saddler Street: 73 m, one way at a time
+    388298194,  # Grantham, Springfield Road under the railway, its two ends: 101 m, one way at a time
+    388298192,
+    1180352565,  # Stevenage, Chequers Bridge Road: one lane
+    1391731324,  # Enfield, Forty Hill and Bulls Cross, its two ends: one way at a time
+    158602024,
+    1077530229,  # Folkestone, Guildhall Street North and Broadmead Road, its two ends: 84 m, one way at a time
+    1077530230,
+    4907650,  # Haddington, Poldrate: the 33 m bridge 14 m on has one lane, its other end's light is in the scene
 }
 
 
@@ -130,11 +140,20 @@ for n, ((x, z), at, roads, stops) in points:
         to = sorted({int(way(i)) for i, _ in at if i != road})
         if ONE_CAR & set(to):
             continue
+        # (One way of the map, cut in two where it turns sharply: the light is at the way's own end, not at the cut.)
+        if to == [int(way(road))]:
+            continue
         # (Where another road runs in at the same point, a car at the point itself would wait in its way.)
         meets = len(to) > 1 and any(i != road and (e > 0 or not roads[i].get('oneway')) for i, e in at)
+        # (Nor where nothing goes on from there: both come out on to a road that runs through.)
+        meets = meets or all(e > 0 and roads[i].get('oneway') for i, e in at)
         back = not faces or meets
         # (A piece too short for that, in the middle of a junction, has no line, as in the builder.)
-        if back and len(to) > 1 and sum(math.hypot(q['x'] - p['x'], q['z'] - p['z']) for p, q in zip(line, line[1:])) <= 11:
+        short = back and sum(math.hypot(q['x'] - p['x'], q['z'] - p['z']) for p, q in zip(line, line[1:])) <= 11
+        if short and len(to) > 1:
+            continue
+        # (Nor one lit at both its ends: a third and a fourth line in the middle, no car's length from those either side.)
+        if short and all((nodes.get(w[k]) or {'t': {}})['t'].get('highway') == 'traffic_signals' for k in (0, -1)):
             continue
         said = out[way(road)].setdefault(end, {'node': int(n), 'dir': end, 'to': to, **({'back': 10} if back else {}), **({'own': True} if int(n) in OWN else {})})
         said['to'] = sorted({*said['to'], *to})
