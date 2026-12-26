@@ -20,16 +20,17 @@ const ROOT=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'})
 /** How many sets a centre has: by the last number of those the app comes with. */
 const has_=new Map(JSON.parse(fs.readFileSync(path.join(ROOT,'src/decision/sets/index.json'),'utf8')).centres.map(c=>[c.key,Math.max(...c.sets.map(([n])=>n))]));
 /** Minutes: to look at a centre's streets, and a set made, checked and driven (one of three side by side, on 4 processors). */
-const LOOK=6,A_SET=27;
+const LOOK=8,A_SET=33;
 /** What one builder may take (MB): three fit in 15 GB, with the checks. */
 const MEMORY=3300;
 /** A set that fails its checks is made again, without the scenario that failed, this often. */
 const AGAIN=2;
 const work=k=>LOOK+room[k].room*A_SET;
-/** The centres in `n` lists (but those made apart, first) of about equal work: the longest first, each to the list with least. */
+/** The centres in `n` lists (but those made apart, first) of about equal work, those learners ask for most first in each: in the order of content/centres/BUILD_ALL.md (`order`; 0: built
+ * before that list, for having been asked for), each to the list with least. */
 export function lists(n){
   const out=Array.from({length:n},()=>({centres:[],minutes:0}));
-  for(const k of Object.keys(room).filter(k=>!room[k].apart&&room[k].have<10).sort((a,b)=>work(b)-work(a)||(a<b?-1:1))){const l=out.reduce((a,b)=>b.minutes<a.minutes?b:a);l.centres.push(k);l.minutes+=work(k)}
+  for(const k of Object.keys(room).filter(k=>!room[k].apart&&room[k].have<10).sort((a,b)=>room[a].order-room[b].order||work(b)-work(a)||(a<b?-1:1))){const l=out.reduce((a,b)=>b.minutes<a.minutes?b:a);l.centres.push(k);l.minutes+=work(k)}
   return out;
 }
 if(has('lists')){

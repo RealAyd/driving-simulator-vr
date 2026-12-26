@@ -62,6 +62,6 @@ One message to the session that started you, when the list is done:
 
 ## For the session that starts them
 
-- `node tools/centres/sets/run.mjs --lists 20` prints the lists and how long each takes. They come from `room.json` and do not change as centres are done. No centre is in two lists, and no two lists write the same file.
-- All twenty start from the same commit.
+- `node tools/centres/sets/run.mjs --lists 20` prints the lists and how long each takes. They come from `room.json` and do not change as centres are done; any number of lists will do (`--lists 40`, `--list 3/40`). Each starts with the centres learners ask for most, and a finished centre is a commit of its own on its branch: take them as they come. No centre is in two lists, and no two lists write the same file.
+- All start from the same commit.
 - After merging the branches, once: `node tools/centres/sets/gather.mjs`, then the unit tests, then commit what it wrote.
