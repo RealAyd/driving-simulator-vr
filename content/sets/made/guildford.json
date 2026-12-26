@@ -1,0 +1,27 @@
+{
+ "centre": "guildford",
+ "scene": "guildford-route-1",
+ "had": 1,
+ "made": 4,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "guildford-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 315,
+    "out": 0,
+    "as_is": 18,
+    "none_known": 18,
+    "any_distance": 28,
+    "repeats": 158,
+    "two_shared": 80,
+    "faulty": 18
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 88,
+ "on": "0a70a62b9"
+}
