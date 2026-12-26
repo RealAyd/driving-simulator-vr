@@ -432,8 +432,11 @@ const ACROSS_REACH=42,OVER_WAY=2.5,ACROSS_LEAST=10,STRAIGHT_ON=46,ACROSS_OUT=20;
 /** One line on the crossing road comes before another where that is ahead of it, further than this (metres), and no more to the side than its lane and
  * this much of the way there. */
 const FIRST_LINE=4,FIRST_BENDS=.12;
-/** Lights are the car's own side's, or the side's opposite, where their headings are this near the car's or its opposite (cosine: 45°, 60°). */
-const SAME_SIDE=.7,OTHER_SIDE=.5;
+/** Lights are the car's own side's, or the side's opposite, where their headings are this near the car's or its opposite (cosine: 45°). */
+const SAME_SIDE=.7,OTHER_SIDE=.7;
+/** A scenario's lights are the car's own where it goes over their line no further than this before its first question (metres), and before its end:
+ * others are only those a road user it names comes through. */
+const OWN_BEFORE=250;
 /** Longest wait at a line for background traffic ahead to clear the junction before the scene stops (seconds). */
 const CLEARING=6;
 /** And for a bus going round there, when the answer is to go: it is that much longer about it (longer than this from its middle, metres). */
@@ -1972,6 +1975,7 @@ export class DecisionRunner{
     const known=this.across.get(c);
     if(known)return known;
     const all=this.scene.signals?.()??[],own=this.ownLight(c),from=this.s(c.lights!),to=Math.max(from+ACROSS_LEAST,this.s(c.endAt)),facing=this.poseAt(from-3).heading;
+    if(from>this.s(c.endAt)||from<Math.min(...Object.values(c.place).map(p=>this.s(p.pause.at)))-OWN_BEFORE){this.across.set(c,[]);return []}
     const way=Array.from({length:Math.ceil(to-from)+ACROSS_OUT+1},(_,i)=>({...this.poseAt(from+i),s:from+i}));
     // (Its way as it turns, and straight on over the junction: who comes out crosses the one or the other.)
     const crossed:Vec2[]=[...way.filter(p=>p.s<=to),...Array.from({length:STRAIGHT_ON},(_,d)=>({x:c.lights!.x+Math.sin(facing)*d,z:c.lights!.z-Math.cos(facing)*d}))];
