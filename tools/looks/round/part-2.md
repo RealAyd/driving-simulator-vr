@@ -1,6 +1,6 @@
 Part 2 of 8, ff872499: 52 routes, 754 questions, 154 sheets, all looked at. brentwood-2 and greenock-1 are from 52263600 (greenock-1 stopped on ff872499).
 
-`indicator dark`: a count of the amber in the pictures found them, then each was looked at. The upright picture of the same question has the lamp lit wherever it was looked at, so the tool may have caught the dark half of the flash: worth one look at how `questions.cjs` waits. `empty street`: routes with three questions or more, by the numbers.
+17 dark lamps were taken off this list: in the running app the lamp flashes at every such question, and all 17 are lit in pictures taken again with the mended tool. `empty street`: routes with three questions or more, by the numbers.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -15,23 +15,6 @@ Part 2 of 8, ff872499: 52 routes, 754 questions, 154 sheets, all looked at. bren
 | car on the line | 2 | sevenoaks-1 13 | london-road-lights / approach | Heads along the line between the two lanes on the way to the lights to turn right: the dashes begin under its nose |
 | car on the line | 2 | melton-mowbray-1 1 | norman-lights / approach | On the line between two lanes on the way to the lights to turn left: a dash comes out from under the back of the car |
 | car on the line | 2 | kendal-oxenholme-road-1 1 | burton-lights / approach | Astride two lanes on the way to the lights, going ahead: 0.7 m over the line between them |
-| indicator dark | 2 | barnet-london-1 13 | raydean-right / clear | Signal right is on and its lamp is dark, on its side |
-| indicator dark | 2 | barnsley-1 11 | intake-left / clear | Signal left is on and its lamp is dark, on its side |
-| indicator dark | 2 | bletchley-2 9 | findlay-pull-up / stopped | Signal left is on and its lamp is dark, on its side |
-| indicator dark | 2 | bodmin-2 12 | castle-canyke-pull-up / stopped | Signal left is on and its lamp is dark, on its side |
-| indicator dark | 2 | bridgend-1 15 | angel-lights / clear | Signal right is on and its lamp is dark, on its side |
-| indicator dark | 2 | burgess-hill-1 2 | charles-right / clear | Signal right is on and its lamp is dark, on its side |
-| indicator dark | 2 | durham-3 2 | leave-test-centre / clear | Signal right is on and its lamp is dark, on its side |
-| indicator dark | 2 | durham-3 7 | quarry-heads-pull-up / stopped | Signal left is on and its lamp is dark, on its side |
-| indicator dark | 2 | galashiels-1 8 | melrose-pull-up / stopped | Signal left is on and its lamp is dark, on its side |
-| indicator dark | 2 | galashiels-1 12 | glenfield-right / clear | Signal right is on and its lamp is dark, on its side |
-| indicator dark | 2 | goodmayes-london-1 9 | felbrigge-move-off / clear | Signal right is on and its lamp is dark, on its side |
-| indicator dark | 2 | inverurie-1 2 | bainzie-right / clear | Signal right is on and its lamp is dark, on its side |
-| indicator dark | 2 | peebles-1 13 | young-right / clear | Signal right is on and its lamp is dark, on its side |
-| indicator dark | 2 | salisbury-2 6 | kelsey-move-off / clear | Signal right is on and its lamp is dark, on its side |
-| indicator dark | 2 | tilbury-2 6 | marshfoot-pull-up / stopped | Signal left is on and its lamp is dark, on its side |
-| indicator dark | 2 | brentwood-2 4 | kavanaghs-emerge / clear | Signal left is on and its lamp is dark, on its side |
-| indicator dark | 2 | brentwood-2 12 | eagle-way-crossroads / clear | Signal left is on and its lamp is dark, on its side |
 | empty street | 2 | farnborough-2 3 to 8 | several | Nobody on foot and nothing in traffic but who is asked about |
 | empty street | 2 | durham-3 5, 10, 11, 14, 15 | several | Nobody on foot and nothing in traffic but who is asked about |
 | car on the line | 1 | basingstoke-1 3 | sullivan-pedestrian / approach | 0.2 m over the middle (none painted) with nothing to pass |
