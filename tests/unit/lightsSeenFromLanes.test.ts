@@ -17,6 +17,12 @@ it.each([
 ] as [string,number,number,[number,number][]][])('no sign before a light for those who come to it round a bend: %s',async(route,x,z,eyes)=>{
   expect((await between(route,x,z,eyes)).hidden).toEqual([]);
 },60_000);
+it.each([
+  ['portsmouth-1',-647.29,-453.1,[[-624.32,-443.56],[-620.62,-440.2],[-616.92,-436.84]]],
+  ['livingston-1',-913.82,95.24,[[-933.82,111.29],[-938.21,113.68],[-942.6,115.98]]],
+] as [string,number,number,[number,number][]][])('no lamp post stands before a light: %s',async(route,x,z,eyes)=>{
+  expect((await between(route,x,z,eyes)).hidden).toEqual([]);
+},60_000);
 it('a bus stop\'s flag hangs over the pavement where over the kerb it would hide a light: tottenham-1',async()=>{
   const {signs,layout,hidden}=await between('tottenham-1',-192.35,-537.14,[[-168.44,-537.23],[-163.48,-536.54],[-158.53,-535.85]]);
   expect(hidden).toEqual([]);
