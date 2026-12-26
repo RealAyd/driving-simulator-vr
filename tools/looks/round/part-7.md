@@ -1,4 +1,4 @@
-Part 7 of 8, ff872499: 22 of 51 routes, 64 sheets, the rest to come.
+Part 7 of 8, ff872499: 30 of 51 routes, 88 sheets, the rest to come.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -35,3 +35,21 @@ Part 7 of 8, ff872499: 22 of 51 routes, 64 sheets, the rest to come.
 | empty street | 1 | bristol-avonmouth-1 1 | several / approach, clear | Nobody at the test centre's way out, the Long Cross roundabout and the Kings Weston Avenue lights (1, 2, 6, 13, 14) |
 | torn or floating | 1 | bristol-avonmouth-1 3 | merebank-emerge / approach, clear | Bright blue pools of water lie in the paved yard opposite, cut off square (3, 4) |
 | empty street | 1 | stevenage-1 3 | several / approach, clear | Nobody at the mini-roundabout and the Lytton Way roundabout (3-6) |
+| indicator dark | 1 | stevenage-1 8 | bridge-road-emerge / clear | Right signal is on, the lamp is only red on the phone on its side; lit upright |
+| subject covered | 1 | norris-green-liverpool-1 3 | east-lancs-lights / approach | The one crossing the slip road stands behind the Townsend Avenue name plate |
+| car on the line | 1 | norris-green-liverpool-1 4 | walton-hall-crossing / approach | 0.43 m over the line between two lanes, moving left to the slip road |
+| subject too small | 1 | norris-green-liverpool-1 11 | utting-lights / approach | The one crossing is a few pixels, left of the junction over a lawn |
+| torn or floating | 1 | kings-lynn-1 2 | leave-test-centre / clear | The back of the test centre's name plate fills the lower right corner, close before the camera |
+| subject covered | 2 | lanark-1 10 | woodstock-zebra / approach | The one stepping on to the zebra stands among others at its end, behind a parked car on the road before it; cannot be told apart |
+| subject too small | 1 | lanark-1 9 | high-street-crossing / approach | The red light and the one crossing are a few pixels beside a cyclist and the signs |
+| empty street | 1 | lanark-1 1 | several / approach, clear | Nobody at the four roundabouts (1, 2, 7, 8, 12, 14, 15) |
+| subject covered | 1 | islay-island-1 9 | flora-left / approach | Seen from high over the roofs: a house fills the foreground, the learner's car small at the lower edge (1, 2 and 10 are like it) |
+| subject too small | 1 | islay-island-1 11 | school-pedestrian / approach | The one stepping off is a speck before parked cars far up the street |
+| empty street | 1 | gosforth-1 9 | several / approach | Nobody at the Sandy Lane lights and the pull up (9, 10) |
+| light not to be read | 1 | york-1 11 | malton-lights / approach | The red light is a few pixels against a brick house, far off at 25 mph |
+| subject covered | 1 | york-1 6 | new-lane-mini / clear | A roof fills the left third; the learner's car is small, half behind the grey car passing it |
+| indicator dark | 1 | stoke-on-trent-newcastle-under-lyme-1 13 | clayton-lane-pull-up / stopped | Left signal is on, the lamps are only red on the phone on its side |
+| car on the line | 2 | stoke-on-trent-newcastle-under-lyme-1 10 | clayton-lane-zebra / approach | Along the right-hand kerb of a narrow road, 1.19 m over the middle, the parked car already behind |
+| subject too small | 1 | stoke-on-trent-newcastle-under-lyme-1 10 | clayton-lane-zebra / approach | The zebra and the one stepping on are specks at the left edge |
+| empty street | 1 | stoke-on-trent-newcastle-under-lyme-1 7 | clayton-roundabout / approach, clear | Nobody about (7, 8) |
+| empty street | 1 | york-1 12 | malton-roundabout / approach, clear | Nobody about (12, 13) |
