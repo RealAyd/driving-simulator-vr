@@ -448,8 +448,8 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-883.38,208.08),
       starts:[{actor:'zebra-pedestrian',at:p(-883.38,208.08),delay:0}],
       endAt:p(-865.14,132.85),
-      // The crossing, and the Stansted Road mini-roundabout beyond it, with Mersea Road and Stansted Road coming to it.
-      quiet:[{x:-872,z:158,radius:26},{x:-860,z:125,radius:22},{x:-848,z:85,radius:26},{x:-893,z:120,radius:20}],
+      // The crossing, the mini-roundabout beyond it, and Mersea Road; not Stansted Road, where a car waits at its own line.
+      quiet:[{x:-872,z:158,radius:26},{x:-862,z:124,radius:10},{x:-848,z:85,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-879.41,184.61)},frame:{yaw:0,pitch:22},state:'On Mersea Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-875.24,164.1)},when:{actor:'zebra-pedestrian',at:p(-873.2,158.1)},frame:{yaw:0,pitch:30},
