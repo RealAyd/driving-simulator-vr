@@ -16,7 +16,7 @@ import {layoutSignage} from '../../src/world/signage';
 import {StaticObstacles} from '../../src/world/obstacles';
 import {DecisionRunner,type DecisionRunResult,type PausedAt} from '../../src/decision/runner';
 import {ALL_ROUTES} from '../../src/decision/routes';
-import {giveWaysOn,withStops} from '../../src/decision/stopLines';
+import {withStops} from '../../src/decision/stopLines';
 import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import type {DecisionRoute} from '../../src/decision/route';
 import {actorDefs} from '../../src/decision/actors';
@@ -181,7 +181,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         quiet:[...inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`),...inFront(p).filter(f=>f.on!==null).map(f=>`${f.kind} ${f.id} in front, ${f.on!.toFixed(0)} m on`)],front:inFront(p)});
     },
     finished:r=>{result=r}
-  },ringWays(place,path),giveWaysOn(place,path));
+  },ringWays(place,path));
   const start=runner.startPose(only);
   car={position:{x:start.x,y:0,z:start.z},heading:start.heading,speed:0,steerAngle:0};
   for(const a of actors.values())a.reset();
@@ -189,6 +189,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   background?.reset();
   let closest=Infinity,offRoad=0,closestWho='',redRun=0,stood=0,longestStand=0,met=0,standAt='',nearSum=0,nearSteps=0,aheadSum=0;
   let closestTraffic=Infinity,closestTrafficWho='';const fixedHits:string[]=[];const offAt:string[]=[];const retired:string[]=[];const redAt:string[]=[];const metWho:string[]=[];
+  /** Everyday traffic caught out by a light: over its line at red, and the hardest any braked for one (m/s²). */
+  const caughtAtRed:string[]=[],lineBy=new Map<string,number>(),speedBy=new Map<string,number>();let hardestForLights=0,hardestAt='';
   let skips=0;const heldFor=new Map<string,number>();
   // Steering corrections: the wheel turned back the other way by more than a tenth of a full turn (a weave).
   let reversals=0,lastSteer=0,steerDir=0;
@@ -241,6 +243,21 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       const side=Math.abs((st.lane.x-car.position.x)*fz-(st.lane.z-car.position.z)*fx);
       if(side<2.5&&ahead(before)>0&&ahead(car)<=0){redRun++;redAt.push(`${t.toFixed(1)} s at (${st.lane.x.toFixed(1)}, ${st.lane.z.toFixed(1)})`)}
     }
+    if(background){
+      const why=new Map(background.reasons().map(x=>[x.id,x.why]));
+      for(const c of others()){
+        const was=speedBy.get(c.id),drop=((was??c.speed)-c.speed)/DT;speedBy.set(c.id,c.speed);
+        if(why.get(c.id)==='lights'&&drop>hardestForLights&&drop<20){hardestForLights=drop;hardestAt=`${c.kind} ${c.id} at ${t.toFixed(1)} s (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) ${c.speed.toFixed(1)} m/s`}
+        for(const st of lights.stops){
+          const dx=c.pose.position.x-st.lane.x,dz=c.pose.position.z-st.lane.z;
+          if(Math.abs(dx)>20||Math.abs(dz)>20||Math.cos(st.heading-c.pose.heading)<.9)continue;
+          const hx=Math.sin(st.heading),hz=-Math.cos(st.heading),key=`${c.id}/${st.id}`,front=dx*hx+dz*hz+c.halfLength,before=lineBy.get(key);
+          if(Math.abs(dx*hz-dz*hx)>1.8){lineBy.delete(key);continue}
+          if(before!==undefined&&before<0&&front>=0&&front-before<1&&st.state==='red')caughtAtRed.push(`${c.kind} ${c.id} at ${t.toFixed(1)} s, ${st.id}, ${c.speed.toFixed(1)} m/s`);
+          lineBy.set(key,front);
+        }
+      }
+    }
     // How much traffic is about: background road users within 100 m (averaged over the drive).
     nearSum+=others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<100).length;nearSteps++;
     {const fx=Math.sin(car.heading),fz=-Math.cos(car.heading);aheadSum+=others().filter(c=>{const dx=c.pose.position.x-car.position.x,dz=c.pose.position.z-car.position.z,d=Math.hypot(dx,dz);return d<100&&(dx*fx+dz*fz)/d>.5}).length}
@@ -261,7 +278,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   // (Where each road user ended up, and what held the car last: diagnostics for a drive that did not finish.)
   const final=Object.fromEntries([...actors].map(([id,a])=>[id,`(${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) ${a.started?'started':'waiting'} ${a.speed.toFixed(1)} m/s, pace ${a.pace===null?'-':a.pace.toFixed(2)}, travelled ${a.travelled.toFixed(1)}`]));
   const near=others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<60).map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)}) ${c.speed.toFixed(1)} ${background!.reasons().find(x=>x.id===c.id)?.why}`);
-  return {wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,saidAt,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
+  return {caughtAtRed,hardestForLights,hardestAt,wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,saidAt,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
 }
 
 /**

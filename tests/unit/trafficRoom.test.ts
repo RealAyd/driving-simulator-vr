@@ -153,4 +153,27 @@ describe('An everyday car on the learner\'s own route',()=>{
     expect(inside.onItsWay(back,{path,s})).toBe(false);
     expect(inside.onItsWay(aside,{path,s})).toBe(false);
   },120_000);
+  // Salisbury 1, Kelsey Road over Wessex Road, no lines for either: neither looked for the other, and they met at 9 and 11 m/s.
+  it('waits short of an unmarked crossing for the learner\'s car coming through it, and goes on once it is by',async()=>{
+    const {place,parked,path,on}=await scene('salisbury-1');
+    // (The second time the way comes by there.)
+    const meets=path.reduce((best,p,i)=>i>path.length/2&&Math.hypot(p.x+71,p.z-718.7)<Math.hypot(path[best]!.x+71,path[best]!.z-718.7)?i:best,path.length-1);
+    let s=path.slice(1,meets+1).reduce((l,p,i)=>l+Math.hypot(p.x-path[i]!.x,p.z-path[i]!.z),0)-67;
+    const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked,learner:()=>({pose:on(s),speed:11.2}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as Inside;
+    traffic.fixedUpdate(1/60);
+    const d=inside.drivers[0]!,road=inside.location.roads.find(r=>r.id==='wessex-road-98673127')!;
+    let leg:Leg&{points?:Array<{x:number;z:number}>}|undefined;
+    for(let k=0;k<200&&!leg;k++){const l=inside.legOf(road,1,undefined,'car');if(l.lengths.at(-1)!>200)leg=l}
+    const put=(at:number)=>{Object.assign(d,{leg,next:null,upcoming:undefined,s:at,lat:leg!.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d)};
+    let start=0;for(let at=0;at<leg!.lengths.at(-1)!;at++){put(at);if(Math.abs(d.car.pose.position.z-(718+52))<1)start=at}
+    put(start);d.car.visible=true;d.car.speed=8.9;
+    let gap=Infinity;
+    for(let k=0;k<14*60;k++){
+      s+=11.2/60;traffic.fixedUpdate(1/60);
+      const me=on(s),{pose,halfWidth,halfLength}=d.car;
+      gap=Math.min(gap,gapBetween({x:me.position.x,z:me.position.z,heading:me.heading,halfWidth:.9,halfLength:2.15},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}));
+    }
+    expect(gap).toBeGreaterThan(1);
+    expect(d.car.pose.position.z,'on past it').toBeLessThan(712);
+  },120_000);
 });
