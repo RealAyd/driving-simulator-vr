@@ -24,10 +24,10 @@ export function writeSet(C,W,chosen,{id,title}){
   const parts=numbered(chosen);
   // (In to the kerb to pull up; and at a corner the car leaves the road at without it, the one the centre's published route
   // has there. Otherwise the planner keeps the car in its lane by itself.)
-  const shifts=[...(W.lent??[]).map(h=>[r1(h.from.x),r1(h.from.z),r1(h.to.x),r1(h.to.z),h.left]),...chosen.flatMap(o=>o.shifts??[])],parked=chosen.flatMap(o=>o.parked??[]);
+  const shifts=[...(W.lent??[]).map(h=>[r1(h.from.x),r1(h.from.z),r1(h.to.x),r1(h.to.z),h.left]),...chosen.flatMap(o=>o.shifts??[])],parked=chosen.flatMap(o=>o.parked??[]),works=chosen.flatMap(o=>o.works??[]);
   return {id,title,scene:C.scene,...(parts.reduce((n,p)=>n+p.c.length,0)===7?{seven:true}:{}),
     briefing:`${title}: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app's assessment, not a DVSA result.`,
-    start:[C.start.x,C.start.z,C.start.headingDeg],through:W.through.map(p=>[r1(p.x),r1(p.z)]),...(shifts.length?{shifts}:{}),...(parked.length?{parked}:{}),
+    start:[C.start.x,C.start.z,C.start.headingDeg],through:W.through.map(p=>[r1(p.x),r1(p.z)]),...(shifts.length?{shifts}:{}),...(parked.length?{parked}:{}),...(works.length?{works}:{}),
     actors:parts.flatMap(p=>p.a),challenges:parts.flatMap(p=>p.c)};
 }
 /** As a file: a line for each road user, a few for each scenario. */

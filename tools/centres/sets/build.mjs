@@ -23,7 +23,7 @@ const E=await setEngine(),K=await judgeKit(E);let C=await ready(E,key);
 fs.mkdirSync(OUT,{recursive:true});
 
 // What the centre's sets have already: neither the same scenarios, nor the same mix again.
-const FAMILY=[[/pulling up/i,'pull'],[/moving off/i,null],[/mini-roundabout/i,'mini'],[/roundabout/i,'ring'],[/lights/i,'lights'],[/zebra/i,'zebra'],[/pedestrian crossing/i,'crossing'],[/stepping/i,'walker'],[/meeting/i,'meeting'],[/stopped bus/i,'bus'],[/crossing the side|into a side road/i,'side-walker'],[/right turn|turning right|turn right|right into/i,'right'],[/left/i,'emerge-left']];
+const FAMILY=[[/pulling up/i,'pull'],[/moving off/i,null],[/mini-roundabout/i,'mini'],[/roundabout/i,'ring'],[/lights/i,'lights'],[/zebra/i,'zebra'],[/pedestrian crossing/i,'crossing'],[/stepping/i,'walker'],[/meeting/i,'meeting'],[/stopped bus/i,'bus'],[/roadworks/i,'works'],[/crossing the side|into a side road/i,'side-walker'],[/right turn|turning right|turn right|right into/i,'right'],[/left/i,'emerge-left']];
 const familyOf=c=>/emerging|leaving/i.test(c.title)?`emerge-${c.turn}`:FAMILY.find(([re])=>re.test(c.title))?.[1]??null;
 const had={},there=[],taken=new Set(C.sets.map(r=>r.title));
 const count=(f,n=1)=>{if(f)had[f]=(had[f]??0)+n};
@@ -33,7 +33,7 @@ const isThere=(W,o)=>there.some(t=>t.f===family(o)&&(f=>f)(dist(W.at(o.stops.at(
 // Along a straight there is no junction to tell two places apart by: another set's of the same kind is kept this far from (metres);
 // CLOSER only for a set that cannot be made otherwise (a centre whose few known junctions are all near one another);
 // looked for more widely then too, whatever kinds it takes.
-const STRAIGHT=60,CLOSER=30,STRAIGHTS=new Set(['pull','walker','meeting']),stood=there.filter(t=>STRAIGHTS.has(t.f));
+const STRAIGHT=60,CLOSER=30,STRAIGHTS=new Set(['pull','walker','meeting','works']),stood=there.filter(t=>STRAIGHTS.has(t.f));
 let apartBy=STRAIGHT;
 const near=(W,o)=>STRAIGHTS.has(family(o))&&stood.some(t=>t.f===family(o)&&dist(W.at(o.stops.at(-1)),t.at)<apartBy);
 const corners_=new Set(),surveys=[],every=new Map();

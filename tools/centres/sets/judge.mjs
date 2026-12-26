@@ -110,8 +110,8 @@ async function unseen(K,route,run){
 
 /** What a set asks, whatever its number: its drives stand for it as long as this is the same. */
 export const mark=set=>createHash('sha256').update(JSON.stringify({...set,id:''})).digest('hex').slice(0,16);
-/** The three drives with everyday traffic (tests/unit/decisionDrive.centre.test.ts has the same three, and the same rules). */
-export const TRAFFIC=['14','skip','4'];
+/** The three drives with everyday traffic (tests/unit/decisionDrive.centre.test.ts has the same three, and the same rules): the short one first. */
+export const TRAFFIC=['skip','14','4'];
 
 /** The set driven: `how`: plain, 4 or 14 (traffic patterns), skip, or alone (each scenario by itself). */
 export async function driven(K,route,how){

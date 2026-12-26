@@ -344,8 +344,28 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
         actors:[{id:actor,name:who,colour,speed:8,path:path.map(pt)}]});
     }
   }
-  busStops();
+  busStops();if(E.works)roadworks();
   return out;
+
+  // ---- roadworks that close the car's side, the other side free or a car coming (src/world/roadworks/README.md has the distances)
+  function roadworks(){
+    const {placeOnStretch,standingOn,worksPoint,goingRoundWorks}=E.works,standing={...standingOn(C.layout??null),parked:[]},LONG=38;let n=0;
+    for(let s=130;s<W.length-LONG-110;s+=36){
+      const road=W.road(s),A=nameOf(road);if(!A||centre(A)||road.oneway||road.lanes.count!==2||[s-88,s+LONG+34].some(q=>W.road(q)?.name!==A)||!straightOn(s-96,s+LONG+60)||W.sides.some(q=>q.s>s-60&&q.s<s+LONG+62))continue;
+      const P=W.at(s),{works,written}=placeOnStretch(place,{x:P.x,z:P.z,headingDeg:W.head(s),length:LONG},standing,8);if(!works)continue;
+      const first=W.near(worksPoint(works,0,1.6),s-20,s+20).s,at=(d,lat)=>{const p=worksPoint(works,d,lat);return {x:p.x,z:p.z}},ask=first-42,stop=first-26,sets=first-85,end=first+LONG+30,said=follow(ask,sets-4);
+      if(said<2||C.F.cross.some(q=>{const o=W.near(q,said,end+20);return o&&o.d<8}))continue;
+      const free=n++%3===2,[who,colour]=nextCar(),id=`${slug(A)}-roadworks`,actor=`${id}-car`,path=[];for(let d=150;d>=-100;d-=5)path.push(at(d,-1.6));
+      if(!free&&W.kerb.some(k=>path.some(q=>dist(q,k)<k.halfWidth+1.3)))continue;
+      const clear={frame:[0,20],state:`Before the roadworks on ${the(A)}.`};
+      add({id,kind:free?'works-clear':'works',key:`works|${Math.round(P.x/70)},${Math.round(P.z/70)}|${Math.round(W.head(s)/90)}`,said,stops:free?[ask]:[ask,stop],end,works:[[r1(written.x),r1(written.z),r1(written.headingDeg),written.length]],
+        challenge:{id,title:'Going round roadworks',where:`${cap(the(A))}, roadworks on your side`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),starts:free?[]:[[actor,...pt(W.at(sets)),0]],endAt:pt(W.at(end)),
+          quiet:[-10,10,30,50].map(d=>{const q=at(d,0);return [Math.round(q.x),Math.round(q.z),18]}),
+          place:free?{clear:{pause:['moving',...pt(W.at(ask))],...clear}}:{coming:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(at(48,-1.6))],frame:[0,20],state:`On ${the(A)}, roadworks ahead.`},clear:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(at(-38,-1.6))],...clear}},
+          stages:goingRoundWorks(free?null:{coming:who})},
+        actors:free?[]:[{id:actor,name:who,colour,speed:8,path:path.map(pt)}]});
+    }
+  }
 
   // ---- a bus at its stop in the car's lane, and a car coming: where tools/centres/bus_stops.mjs would have one
   function busStops(){

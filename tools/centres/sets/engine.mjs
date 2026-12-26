@@ -1,13 +1,17 @@
 // The app's own modules the set builder works with, and a centre made ready for it.
+import fs from 'node:fs';
 import {engine,sceneFeatures} from '../draft/lib.mjs';
 import {mouthsOf} from '../word_checks.mjs';
 import {loadCentre} from './centre.mjs';
 import {graphOf} from './loops.mjs';
 import {wayOf,measured} from './ways.mjs';
 import {offers,sidesOf} from './offers.mjs';
+import {HELD} from './kinds.mjs';
 
 export async function setEngine(){
   const E=await engine(),plan=await E.L('/src/decision/plan.ts');
+  // (Roadworks, where the app has them.)
+  if(fs.existsSync('src/world/roadworks/place.ts'))E.works={...await E.L('/src/world/roadworks/place.ts'),...await E.L('/src/world/roadworks/works.ts'),...await E.L('/src/decision/passingWorks.ts')};
   return Object.assign(E,{gap:await E.L('/src/decision/gap.ts'),approachLanes:plan.approachLanes,ringWays:plan.ringWays,laneOnRoad:(await E.L('/src/world/roundaboutLanes.ts')).laneOnRoad,
     sampleRoad:(await E.L('/src/world/roadGeometry.ts')).sampleRoad,surfaceAt:(await E.L('/src/world/roadGeometry.ts')).surfaceAt,routeLanePath:(await E.L('/src/test/routePath.ts')).routeLanePath});
 }
@@ -37,9 +41,12 @@ export async function clearWays(E,key,C,waysOf,say=()=>{}){
   }
   C.cleared=cleared;return C;
 }
+/** Of those that count as one place (the same key) along a straight, three are enough, the first, the middle and the last: there were seven, one
+ * every 9 m, most of all there is on a way, and with some hundred ways kept they filled the memory. */
+const few=list=>{const by=new Map();for(const o of list)(by.get(o.key)??by.set(o.key,[]).get(o.key)).push(o);const keep=new Set([...by.values()].flatMap(l=>l.length>3?[l[0],l[l.length>>1],l.at(-1)]:l));return list.filter(o=>keep.has(o))};
 /** A way round with its scenarios. Null when the planner cannot do it. */
 export function survey(E,C,round,X={carFrom:0}){
   const W=wayOf(E,C,round);if(!W)return null;
   W.sides=sidesOf(C,W);W.rings=E.ringWays(C.place,W.path);
-  return {W,offers:offers(E,C,W,X)};
+  return {W,offers:few(offers(E,C,W,X).filter(o=>!HELD.has(o.kind)))};
 }

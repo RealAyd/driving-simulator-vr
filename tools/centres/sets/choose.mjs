@@ -4,7 +4,7 @@ import {HELD,KINDS} from './kinds.mjs';
 
 /** From one scenario's direction to the next one's, at least (metres): check_route.mjs asks for 300. */
 const APART=304;
-const MOST={pull:1,meeting:1,walker:1,zebra:1,crossing:1,bus:1,ring:3,mini:2,lights:2,'side-walker':2};
+const MOST={pull:1,meeting:1,walker:1,zebra:1,crossing:1,bus:1,works:1,ring:3,mini:2,lights:2,'side-walker':2};
 /** The same, where the streets have too little else: two people stepping out. */
 export const TWO={...MOST,walker:2};
 /** What a scenario loses right after one of its own kind: near what the best is worth, so only where the streets have little else. */

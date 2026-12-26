@@ -32,8 +32,9 @@ export const sayLine=f=>f.text??`${SAY[f.kind]??SAY[f.kind.replace('stands: ',''
  * [x, z, heading] every so often): one find a stretch. */
 export function carLine({placeRoutePoints,withStops,routeParking,layoutRoundabouts,splitterOutline,G,Line},r,place,clear,path,ALL=false,driven=null){
   const finds=[];
-  // (And the bus at its stop that a scenario has it pass: roundBus.ts.)
-  const beside=[...clear,...routeParking(r),...r.challenges.flatMap(c=>r.actors.filter(a=>a.id===c.passes).map(a=>({...a.path[0],halfLength:5.75})))];
+  // (And the bus at its stop that a scenario has it pass, roundBus.ts; and roadworks on its side.)
+  const beside=[...clear,...routeParking(r),...r.challenges.flatMap(c=>r.actors.filter(a=>a.id===c.passes).map(a=>({...a.path[0],halfLength:5.75}))),
+    ...(r.works??[]).flatMap(w=>{const h=w.headingDeg*Math.PI/180;return Array.from({length:Math.ceil(w.length/8)+1},(_,i)=>({x:w.x+Math.sin(h)*i*8-Math.cos(h)*1.6,z:w.z-Math.cos(h)*i*8-Math.sin(h)*1.6,halfLength:2}))})];
   if(!path)return [{route:r.id,challenge:'',kind:'no way',text:'no way planned'}];
   const cum=cumOf(path),L=cum.at(-1),lay=layoutRoundabouts(place),islands=lay.splitters.map(s=>({o:splitterOutline(s),c:splitterOutline(s)[0]}));
   const roads=new Map(place.roads.map(q=>[q.id,q])),long=new Map();

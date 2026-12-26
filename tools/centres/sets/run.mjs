@@ -21,6 +21,8 @@ const ROOT=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'})
 const has_=new Map(JSON.parse(fs.readFileSync(path.join(ROOT,'src/decision/sets/index.json'),'utf8')).centres.map(c=>[c.key,Math.max(...c.sets.map(([n])=>n))]));
 /** Minutes: to look at a centre's streets, and a set made, checked and driven (one of three side by side, on 4 processors). */
 const LOOK=6,A_SET=27;
+/** What one builder may take (MB): three fit in 15 GB, with the checks. */
+const MEMORY=3300;
 /** A set that fails its checks is made again, without the scenario that failed, this often. */
 const AGAIN=2;
 const work=k=>LOOK+room[k].room*A_SET;
@@ -67,7 +69,10 @@ async function centre(k,w){
   for(;;){
     clean();
     if(!st.built){
-      const b=await run(w,log,'tools/centres/sets/build.mjs',k,'--traffic','--out',dir,'--ban',BAN,...(st.round?['--only',st.again.join(',')]:['--to','10']));
+      const before=sets().length;
+      const b=await run(w,log,`--max-old-space-size=${MEMORY}`,'tools/centres/sets/build.mjs',k,'--traffic','--out',dir,'--ban',BAN,...(st.round?['--only',st.again.join(',')]:['--to','10']));
+      // (Stopped part way, for want of memory say: on from the sets it had made.)
+      if((!b.ok||!/\] done/.test(b.text))&&sets().length>before&&!stopping){keep();continue}
       if(!b.ok||!/\] done/.test(b.text))return `${k}: the builder stopped: ${b.text.trim().split('\n').slice(-3).join(' | ').slice(0,400)}`;
       for(const s of read(path.join(dir,`${k}.log.json`)).sets)if(!s.made)st.left.push({set:s.id,why:'nothing the streets have left makes another set',room:s.why,tries:s.tries.length});
       st.built=true;keep();
@@ -111,11 +116,11 @@ async function centre(k,w){
 }
 
 if(git('diff','--cached','--name-only'))throw new Error('there are staged changes here: commit them first');
-const queue=centres.filter(k=>{if(!room[k])throw new Error(`no centre ${k}`);return !fs.existsSync(made(k))}),stuck=[];
+const queue=centres.filter(k=>{if(!room[k])throw new Error(`no centre ${k}`);return !fs.existsSync(made(k))}),stuck=[],tried=new Set();
 say(`${centres.length} centres, ${centres.length-queue.length} done already; on ${commit().slice(0,9)}`);
 await Promise.all(Array.from({length:Math.min(SIDE,queue.length)},async(_,i)=>{
   const w=copy(i+1);
-  while(queue.length&&!stopping){const k=queue.shift();let bad;try{bad=await centre(k,w)}catch(e){bad=`${k}: ${String(e.stack).slice(0,500)}`}if(bad&&!stopping){stuck.push(k);say(bad)}}
+  while(queue.length&&!stopping){const k=queue.shift(),again=tried.has(k);tried.add(k);let bad;try{bad=await centre(k,w)}catch(e){bad=`${k}: ${String(e.stack).slice(0,500)}`}if(bad&&!stopping){say(bad);(again?stuck:queue).push(k)}}
 }));
 say(stuck.length?`NOT done: ${stuck.join(' ')}. The same command tries them again.`:'All done.');
 process.exit(stuck.length?1:0);
