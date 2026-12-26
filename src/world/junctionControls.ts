@@ -289,7 +289,9 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       // (On the last piece, where it is long enough for the line; otherwise on the one before.)
       const short=own<12&&back<own-1;
       if(back>len-(short||told?1:6)||whole&&!short&&whole.on.oneway!==piece.oneway)continue;
-      const onRing=!!ring&&ring.roads.has(main),{edge,span}=piece.oneway&&!onRing&&goesRound(piece,location)?{edge:[],span:mouthLane({road,dir:piece.oneway?1:atEnd?1:-1})}
+      // (Where a roundabout's own ring closes, however small it is, nobody on it gives way: a line was drawn across the circle beside the island,
+      // and the car stood at it. Cardiff, the Morrisons roundabout.)
+      const onRing=!!ring&&ring.roads.has(main),{edge,span}=piece.oneway&&!onRing&&(!mapped&&rings.some(g=>g.roads.has(piece))||goesRound(piece,location))?{edge:[],span:mouthLane({road,dir:piece.oneway?1:atEnd?1:-1})}
         :edgeOf(location,road,atEnd,len,back,skew,onRing?[...ring.roads]:[main,...main2?[main2]:[]].filter(m=>m!==piece&&m!==whole?.on),onRing?.3:.5,onRing?ring.line:null);
       const on=whole&&!short?whole:null,end2=on?on.onEnd:atEnd;
       // (`road` runs the way of the last piece, that piece at its junction end; the one before may run the other way.)
