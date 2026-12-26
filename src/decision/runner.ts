@@ -128,6 +128,10 @@ const AFTER_FIRST=5;
  * car, more than START_FAR metres off, taken to come at about its cruising speed; no background traffic within
  * NEARER_CLEAR metres of where it is set down. */
 const START_SLACK=1,START_LEAD_S=2.5,START_LEAD_M=30,START_FAR=30,NEARER_CLEAR=30;
+/** One coming the other way in its own lane, at least OWN_LANE metres to the side of the road user's way, only goes by: it need be no
+ * further off than this (metres). At 30, as for any other, a road user was put up to 90 m further back for every car passing it
+ * (Isleworth 2, 10 s at the line in place of 2; Bodmin 4, 12 s). */
+const PASSING_CLEAR=10,OWN_LANE=2;
 /** Nor nearer the learner's car than this (metres): one coming up behind appeared in the mirror a car's length or two off, or
  * on top of the car (Llantrisant 1, Ashford Middlesex 1). */
 const NEARER_CAR=40,DRIVING_ON=1;
@@ -1436,11 +1440,19 @@ export class DecisionRunner{
       if(Math.hypot(car.x-q.x,car.z-q.z)<=NEARER_CAR)continue;
       if(Number.isNaN(free))free=at;
       if(hold&&held<HELD_S&&free-at>def.speed*HELD_BACK){this.held.set(key,held+1/60);return null}
-      if(traffic.every(o=>Math.hypot(o.x-q.x,o.z-q.z)>NEARER_CLEAR))return at;
+      if(traffic.every(o=>{const d=Math.hypot(o.x-q.x,o.z-q.z);return d>NEARER_CLEAR||d>PASSING_CLEAR&&this.passesBy(o,x.path,at)}))return at;
     }
     return def.kind!=='pedestrian'&&car.speed>DRIVING_ON&&Math.hypot(car.x-from.x,car.z-from.z)<NEARER_CAR?null:0;
   }
 
+  /** Whether an everyday car near a spot along a road user's way (metres) is coming the other way in its own lane. By the way beside the
+   * car, not at the spot: round a bend it lay straight ahead of there. */
+  private passesBy(o:{x:number;z:number;heading:number},path:readonly Vec2[],at:number):boolean{
+    let near=Infinity,on=at;
+    for(let d=Math.max(0,at-NEARER_CLEAR*1.5);d<=at+NEARER_CLEAR*1.5;d++){const p=pointAt(path,d),off=Math.hypot(p.x-o.x,p.z-o.z);if(off<near){near=off;on=d}}
+    const a=pointAt(path,Math.max(0,on-1)),b=pointAt(path,on+1),l=Math.hypot(b.x-a.x,b.z-a.z);
+    return near>=OWN_LANE&&l>0&&((b.x-a.x)*Math.sin(o.heading)-(b.z-a.z)*Math.cos(o.heading))/l<-.8;
+  }
   /** Whether the car is to stand for the question it is at where it stands for the one a road user of the next challenge is about. */
   private sameStand(c:ChallengeDef,next:ChallengeDef,id:string):boolean{
     const here=c.place[this.stage]?.pause,then=this.momentOf(next,id)?.place.pause;
