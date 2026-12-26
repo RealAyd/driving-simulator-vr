@@ -5,6 +5,7 @@ import {BUSY_SETS} from '../../src/decision/busySets';
 import {gatherRound} from '../../src/decision/gather';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {aheadAtQuestions} from '../../src/world/routeWays';
+import {turnFor} from '../../src/world/peopleMesh';
 import {drive} from './decisionDrive';
 
 const lens={halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*390/844)};
@@ -30,6 +31,11 @@ describe('everyday traffic brought into the picture at a question (a trial on th
     const ahead=aheadAtQuestions({gather:{...gather,busy:true}},30);
     expect([ahead({x:4,z:-20}),ahead({x:4,z:20}),ahead({x:4,z:-40})]).toEqual([true,false,false]);
     expect(aheadAtQuestions({gather},30)({x:4,z:-20})).toBe(false);
+  });
+  it('of the people added, one close to the camera is drawn in full before somebody far off, and nobody else is',()=>{
+    const near=turnFor('more-1',true,8);
+    expect(near).toBeLessThan(turnFor('walker-1',false,50));expect(near).toBeGreaterThan(turnFor('actor-1',false,60));
+    expect(turnFor('more-1',true,20)).toBeGreaterThan(turnFor('walker-1',false,60));
   });
   it('at the questions of a set there is traffic ahead at most of them, none of it in the way, and the drive passes',async()=>{
     const r=await drive({},null,30,4,route('paisley-1')),ahead=r.pauses.map(p=>p.traffic.filter(t=>{const x=t.x-p.car.position.x,z=t.z-p.car.position.z,d=Math.hypot(x,z);return d>8&&d<80&&(x*Math.sin(p.car.heading)-z*Math.cos(p.car.heading))/d>.55}).length);
