@@ -217,7 +217,8 @@ export const PAISLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Hillhead Drive, on the straight past Rootes Place',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(8.0,260.5),
+      // (Past the road on the left before it, or it seemed to mean that one.)
+      instructAt:p(-17.8,266.0),
       starts:[{actor:'cyclist',at:p(8.0,260.5),delay:0}],
       selfCancel:false,
       endAt:p(-68.2,330.0),
@@ -392,7 +393,7 @@ export const PAISLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn left (first exit)',
       where:'Saturn Avenue at the Griffin Avenue roundabout, the first exit, on to Griffin Avenue',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(125.3,-146.8),
+      instructAt:p(96.3,-112.5),
       // (Set going as the direction is given, so it comes round whatever traffic held the car up on the way.)
       starts:[{actor:'griffin-car',at:p(125.3,-146.8),delay:0}],
       endAt:p(125.7,-207.0),
