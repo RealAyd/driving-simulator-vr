@@ -53,7 +53,7 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
   id:'knaresborough-2',
   title:'Knaresborough: the town centre and Chain Lane',
   scene:'knaresborough-route-2',
-  briefing:'Knaresborough, the town centre and Chain Lane: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Knaresborough, the town centre and Chain Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the test centre's car park, on its way out, facing Grimbald Crag Close.
   start:{x:837.3,z:573.2,headingDeg:303.4},
   // The car park's way out, Grimbald Crag Close to Grimbald Crag Way, Wetherby Road north over Grimbald Bridge to the York

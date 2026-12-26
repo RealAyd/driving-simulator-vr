@@ -28,3 +28,8 @@ it('gives no speed the car may not be doing, and does not call a car at the left
     expect(p.state,id).not.toMatch(/in position/i);
   }
 });
+
+it('starts every set in the same words: scenarios, not decisions or challenges',()=>{
+  for(const r of ALL_ROUTES)expect(r.briefing,r.id).toMatch(/^.+: scenarios\n\nThe car drives itself\. At each scenario the scene stops: /);
+  expect(ALL_ROUTES.length).toBeGreaterThan(400);
+});

@@ -53,7 +53,7 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   id:'leicester-wigston-1',
   title:'Leicester (Wigston): Little Glen Road and the Blaby Bypass',
   scene:'leicester-wigston-route-1',
-  briefing:'Leicester (Wigston), Little Glen Road and the Blaby Bypass: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Leicester (Wigston), Little Glen Road and the Blaby Bypass: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:641.66,z:67.82,headingDeg:80.35},
   // The car park aisle, the way out, Tigers Road east to the mini-roundabout, Saffron Road south to the St Thomas Road
   // lights, St Thomas Road and Little Glen Road west through the Bayswater Drive and Westminster Drive mini-roundabouts to
