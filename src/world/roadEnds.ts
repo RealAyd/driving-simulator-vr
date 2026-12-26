@@ -132,7 +132,7 @@ export function* closeSteps(location:Location,ways:ReadonlyArray<readonly Vec2[]
       // (Nor one that faces another road's pavement, or lies side by side with one: they pinched each other.)
       if([-1,-.5,0,.5,1].map(t=>at(t,half+pave)).some(p=>roadsNear(location.roads,p.x,p.z).some(o=>o!==road&&sampleRoad(o,p.x,p.z).distance<roadHalfWidth(o)+o.pavementWidth)))continue;
       const ground=fan(half*.5,half,half+pave*.5,half+pave),round=beside(end);
-      const stands=(p:Vec2)=>round.some(b=>insidePolygon(p,b.footprint))||location.blocks.some(b=>onBlock(b,p,.2))||[...location.items,...location.trees].some(i=>Math.hypot(i.x-p.x,i.z-p.z)<.7);
+      const stands=(p:Vec2)=>round.some(b=>insidePolygon(p,b.footprint))||location.blocks.some(b=>onBlock(b,p,.2))||[location.items,location.trees].some(l=>l.some(i=>Math.abs(i.x-p.x)<.7&&Math.hypot(i.x-p.x,i.z-p.z)<.7));
       const on=(p:Vec2)=>areas.some(a=>(GOES_ON.has(a.kind)||a.kind==='paved')&&p.x>=a.x0&&p.x<=a.x1&&p.z>=a.z0&&p.z<=a.z1&&insidePolygon(p,a.polygon));
       const walked=(p:Vec2)=>boxes.some(b=>p.x>b.x0-1&&p.x<b.x1+1&&p.z>b.z0-1&&p.z<b.z1+1&&toWay(p,b.way)<.6);
       if(!ground.some(p=>!land(p)||on(p)||walked(p)||stands(p)))stubs.push({road,end,back});
@@ -143,7 +143,8 @@ export function* closeSteps(location:Location,ways:ReadonlyArray<readonly Vec2[]
     const beyond=[-.6,0,.6].map(t=>at(t,reach+1.2)),on=beyond.map(p=>areas.filter(a=>p.x>=a.x0&&p.x<=a.x1&&p.z>=a.z0&&p.z<=a.z1&&insidePolygon(p,a.polygon)).map(a=>a.kind as string));
     if(on.filter(k=>k.some(v=>GOES_ON.has(v))).length>=2){open.push({road,end,back});continue}
     ends.push({road,end,back});
-    const round=beside(end),within=(p:Vec2,m:number)=>round.some(b=>insidePolygon(p,b.footprint)||distanceToOutline(p,b.footprint)<m);
+    const round=beside(end),boxed=round.map(({footprint})=>{const xs=footprint.map(p=>p.x),zs=footprint.map(p=>p.z);return {footprint,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)}}),
+      within=(p:Vec2,m:number)=>boxed.some(b=>p.x>b.x0-m&&p.x<b.x1+m&&p.z>b.z0-m&&p.z<b.z1+m&&(insidePolygon(p,b.footprint)||distanceToOutline(p,b.footprint)<m));
     if(on.filter(k=>k.includes('paved')).length>=2||location.ground==='paved'){
       for(const t of [-1,-.5,0,.5,1]){const p=at(t*1.1,half+.4);if(!within(p,.4)&&land(p))location.items.push({kind:'bollard',x:r2(p.x),z:r2(p.z),facingDeg:0})}
       continue;
