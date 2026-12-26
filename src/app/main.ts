@@ -146,7 +146,7 @@ import {placeWorks,worksFootprints,type Works} from '../world/roadworks/works';
 import {lookFirst} from '../actors/stepOut';
 import {takesUp} from '../world/peopleWith/takesUp';
 import {PeopleWith} from '../world/peopleWith/peopleWith';
-import {schoolPatrols,type SchoolPatrols} from '../world/peopleWith/schoolPatrols';
+import {hasPatrols,patrolsReady,schoolPatrols,type SchoolPatrols} from '../world/peopleWith/schoolPatrols';
 import {buildSignalLights,type LightPole} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
 import {loneTrees,plantTrees,woodFloors,type Woodland} from '../world/trees';
@@ -330,9 +330,11 @@ export async function boot():Promise<void>{
   /** Builds a place with the loading screen's percent going from `from` to `to`. */
   let streetKitLoading:Promise<void>|null=null;
   let warmed:unknown=null;
-  const loadLocation=async(id:string,rep:Report,from=0,to=100)=>{
+  const loadLocation=async(id:string,rep:Report,from=0,to=100,set=false)=>{
     await streetKitLoading;
     await paced(locationStages(id),(p,step)=>rep(from+(to-from)*p/100,step));
+    // (Whoever sees children over the road here is there from the start, not some seconds into the drive.)
+    if(!set&&conditions.time==='day')await patrolsReady(scene,place);
     // (The place's own only, and once: the car models' templates are never drawn as they stand.)
     if(warmed===world)return;
     laying++;
@@ -697,7 +699,7 @@ export async function boot():Promise<void>{
     // Background people on the pavements (scenery: no colliders, never in the road, never assessed).
     crowd=yield* crowdSteps(place,layout,signPlan);
     people=new PeopleRenderer(scene,world.root);
-    people.animated=animatedPeople;people.things=peopleWith;
+    people.animated=animatedPeople;peopleWith?.forget();people.things=peopleWith;
     for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),...(isWith(p)?{with:p.with}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
       visible:()=>!leftOut.has(personId(p.id))&&(p.kind!=='stander'||(boarding?.visible(p.id)??true))});
     yield;
@@ -1177,8 +1179,8 @@ export async function boot():Promise<void>{
     const decisionStreets=onDecisionPlace(scenario);
     const level=decisionStreets?{...DIFFICULTIES[difficulty],traffic:DECISION_TRAFFIC}:DIFFICULTIES[difficulty];
     const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
-    // (A lollipop person outside a school, by day: in a free drive only.)
-    const patrols:SchoolPatrols|null=driveKind(scenario.id)==='free drive'&&conditions.time==='day'?schoolPatrols(scene,place,{obstacles:staticObstacles,works:works.flatMap(w=>w.things),learner:learnerFootprint,traffic:()=>traffic,groundAt:(x,z)=>surfaceAt(place,x,z)?.height??0}):null;
+    // (A lollipop person outside a school, by day: in a free drive only, never in a set.)
+    const patrols:SchoolPatrols|null=hasPatrols({freeDrive:driveKind(scenario.id)==='free drive',set:decisionStreets,day:conditions.time==='day'})?schoolPatrols(scene,place,{obstacles:staticObstacles,works:works.flatMap(w=>w.things),learner:learnerFootprint,traffic:()=>traffic,groundAt:(x,z)=>surfaceAt(place,x,z)?.height??0}):null;
     dynamicFootprints.push(...patrols?.footprints??[]);
     const traffic:Traffic|null=place.streetParking>0?new Traffic(place,{count:level.traffic.cars+level.traffic.buses+level.traffic.cycles,buses:level.traffic.buses,cycles:level.traffic.cycles,busStops,
       parked:kerbCars.filter(c=>!('works' in c)),works,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],
@@ -3103,7 +3105,7 @@ export async function boot():Promise<void>{
         scenarios.set(lessonScenario.id,lessonScenario);
         // (A staged scene, a decision test's: its own exercise whichever card it was opened from.)
         EXERCISES[l.id]=request.stage?{scenario:sc.id}:{scenario:sc.id,test:mockTest.id,lesson:lessonScenario.id};
-        await loadLocation(l.id,rep,50,100);
+        await loadLocation(l.id,rep,50,100,!!request.set);
         // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
         const begin=(await request.stage)?.start?.position;
         // (A prebuilt scene gives its origin in its description.)
@@ -3191,7 +3193,7 @@ export async function boot():Promise<void>{
     const sc=scenarios.get(id);
     if(placeLoading){const waiting=placeLoading;await waiting;return startShowing(id)}
     if(sc&&(locations.get(sc.locationId)?.streetParking??0)>0)await withLoading('Starting…',async rep=>{
-      await loadLocation(sc.locationId,rep,0,40);
+      await loadLocation(sc.locationId,rep,0,40,onDecisionPlace(sc));
       await rep(45,'Traffic, people, lights and your route');
       await startSettled(id);
     });
