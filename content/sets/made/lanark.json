@@ -1,0 +1,25 @@
+{
+ "centre": "lanark",
+ "scene": "lanark-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "lanark-5",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "hyndford-meeting [pause] approach: at 0.00 m/s",
+      "hyndford-meeting [traffic] approach: car traffic-6 in front, 21 m on in its junction"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 115,
+ "on": "ec607aad2"
+}
