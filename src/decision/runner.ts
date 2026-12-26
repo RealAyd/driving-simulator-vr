@@ -1540,7 +1540,13 @@ export class DecisionRunner{
     if(place.pause.kind==='stop'&&who&&who.kind!=='pedestrian'&&(gone||safe==='wait')){
       const s=this.s(place.pause.at),ahead=samples(this.path,s,s+GONE_AHEAD),way=samples(this.scene.actor(w.actor)?.path??[],0,Infinity);
       const inWay=way.map(p=>ahead.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<GONE_NEAR)),first=inWay.indexOf(true),last=inWay.lastIndexOf(true);
-      if(gone&&last>=0)v=Math.min(v,last+GONE_PAST);
+      if(gone&&last>=0){
+        const past=Math.min(v,last+GONE_PAST);
+        // (Nor sooner than its way is off the car's by the gap shown too: round a roundabout beside the car's own way it still counted
+        // as coming, and was asked about as gone. Bishopbriggs 1, Crosshill Road.)
+        let k=past;while(k<v&&metresToMeet(ahead,way,k)!==null)k++;
+        v=Math.min(v,k);
+      }
       // (Coming up behind on the car's own road it is in it from the start of its way: nothing to go by.)
       if(safe==='wait'&&first>who.speed*TIME_TO_JUDGE)v=Math.min(v,first-who.speed*TIME_TO_JUDGE);
     }
