@@ -862,7 +862,7 @@ export async function boot():Promise<void>{
     // straight on over the next corner (the route's last point carried on in a straight line: into a building).
     let assistNow=runtime?.assist??null;
     // (Not parking in a bay: the path ends in the bay, where the car stops, not on along the aisle.)
-    if(mode==='assist'&&runtime?.afterRoute&&!runtime.examiner?.manoeuvre?.bay&&assistNow&&assistNow.length-assistNow.progress(vehicle.state.position.x,vehicle.state.position.z)<4){
+    if(mode==='assist'&&runtime?.afterRoute&&!runtime.examiner?.manoeuvre?.bay&&assistNow?.ended(vehicle.state.position.x,vehicle.state.position.z)){
       if(c.steer===0)runtime.afterRoute.update(vehicle.pose,vehicle.indicators.state,vehicle.state.speed);
       assistNow=runtime.afterRoute.assist;
     }
@@ -894,7 +894,7 @@ export async function boot():Promise<void>{
     if(!runtime)return null;
     if(runtime.freeAssist)return driveKind(runtime.scenario.id)==='free drive'?runtime.freeAssist:null;
     const after=runtime.afterRoute,route=runtime.assist;
-    return after&&route&&!runtime.examiner?.manoeuvre?.bay&&route.length-route.progress(vehicle.state.position.x,vehicle.state.position.z)<4?after:null;
+    return after&&route&&!runtime.examiner?.manoeuvre?.bay&&route.ended(vehicle.state.position.x,vehicle.state.position.z)?after:null;
   };
   /** Watch: the model bay park being driven (null: the learner drives), its pedals this frame, and Watch asked for
    * on the briefing (the next start is watched). */
@@ -2603,11 +2603,11 @@ export async function boot():Promise<void>{
     for(const id of ['drive-pane','learn-pane','chapter-pane'])byId(id).hidden=true;markTab(b.dataset['driveMode']==='lesson'?'learn':'drive')});
   byId('place-back').addEventListener('click',()=>markTab('home'));
   for(const item of menu.querySelectorAll<HTMLElement>(':scope>button'))if(item.id==='tutorial-home')item.addEventListener('click',()=>showTab('home'),{capture:true});
-  /** Briefing text: paragraphs split on blank lines; a short first line is its heading. */
+  /** Briefing text: paragraphs split on blank lines; a first line that is no sentence is its heading (the longest title of a set has 91 letters). */
   const renderBriefing=(target:HTMLElement,text:string)=>{
     const parts=text.split(/\n\n+/);
     target.replaceChildren(...parts.map((part,i)=>{
-      const heading=i===0&&parts.length>1&&part.length<60&&!/[.:]$/.test(part);
+      const heading=i===0&&parts.length>1&&part.length<120&&!/[.:]$/.test(part);
       const el=document.createElement(heading?'h2':'p');
       el.textContent=part;
       return el;

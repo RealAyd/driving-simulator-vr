@@ -456,7 +456,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           neutral:['look-left','mirror-right'],
           rules:[
             {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Stambourne Way',
-              message:'Before you turn, look into Stambourne Way (on your right) for anyone crossing its mouth or a car coming out between the parked cars.'}},
+              message:'Before you turn, look into Stambourne Way (on your right) for anyone crossing its mouth or a car coming out.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The blue car had gone by and nothing more was coming along Wood Lodge Lane: this was the time to turn.'}}
           ],

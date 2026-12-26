@@ -223,13 +223,13 @@ export class RoadGround{
     return {patches,kerbs};
   }
 
-  /** The pavement round a mini-roundabout, from one road's to the next. */
+  /** The pavement round a mini-roundabout, from one road's to the next: not over a traffic island that comes up to it. */
   round(junction:Location['junctions'][number]):GroundPieces{
     const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],around=roundMini(this.location,junction),y=0;
     if(!around)return {patches,kerbs};
     const c=junction.position,at=(k:number,r:number)=>({x:c.x+Math.cos(k*Math.PI/24)*r,z:c.z+Math.sin(k*Math.PI/24)*r}),top=around.height,wide=around.width;
     for(let k=0;k<48;k++){
-      for(const ring of this.clear([at(k,junction.radius),at(k,junction.radius+wide),at(k+1,junction.radius+wide),at(k+1,junction.radius)]))patches.push({part:'pavement',ring,y:top});
+      for(const ring of this.clear([at(k,junction.radius),at(k,junction.radius+wide),at(k+1,junction.radius+wide),at(k+1,junction.radius)],{between:true}))patches.push({part:'pavement',ring,y:top});
       const f=face(at(k,junction.radius),at(k+1,junction.radius),c,y,top);
       for(const [a,b] of this.kerb(f.a,f.b,f.out))kerbs.push({...f,a,b});
     }

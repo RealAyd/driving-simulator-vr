@@ -202,7 +202,9 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'red-car',at:p(-79.8,730.2),delay:0}],
       endAt:p(5.8,735),
       // The junction, Red Lion Road to the right, where the blue car comes from, and to the left, where it goes.
-      quiet:[{x:-28,z:767,radius:20},{x:-50,z:785,radius:22},{x:0,z:740,radius:22}],
+      quiet:[{x:-28,z:767,radius:20},{x:-50,z:785,radius:22},{x:0,z:740,radius:22},
+        // (And back along Fullers Avenue: nobody turns off Red Lion Road into it, to stand in front of the car at the line as "go" is asked.)
+        {x:-62,z:732,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-51.1,739.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Fullers Avenue.'},
         line:{pause:{kind:'stop',at:p(-31.3,761.7)},when:{actor:'red-car',at:p(-42.6,777.7)},frame:{yaw:-70,pitch:26},state:'At the end of Fullers Avenue.'},
@@ -260,7 +262,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'ravenswood-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Ravenswood Avenue, between the parked cars',
+      where:'Ravenswood Avenue, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(225.1,881.5),
       starts:[{actor:'cyclist',at:p(225.1,881.5),delay:0}],
@@ -281,7 +283,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
               message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
             {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
-              message:'Choose where to stop before you pull in: on the straight, clear of the junction and the parked cars.'}},
+              message:'Choose where to stop before you pull in: on the straight, clear of the junction.'}},
             {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
               message:'Never stop within 10 metres of a junction: drivers turning in from the side road could not see past you.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
