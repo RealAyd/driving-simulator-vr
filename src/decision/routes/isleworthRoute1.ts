@@ -230,9 +230,10 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       lights:p(572.1,250.1),lightsAll:true,
       endAt:p(533.1,282.1),
       // (And Briar Close, just along Mogden Lane, kept quiet until the car is past it.)
-      quietUntil:p(474.5,295),
+      // (And the end of Summerwood Road, on until the car is past it: an everyday car turning right there stopped with its nose in the car's way.)
+      quietUntil:p(234,339),
       // The junction, the crossing on Mogden Lane, and Briar Close just along it.
-      quiet:[{x:572,z:268,radius:26},{x:559,z:279,radius:16},{x:503,z:284,radius:14}],
+      quiet:[{x:572,z:268,radius:26},{x:559,z:279,radius:16},{x:503,z:284,radius:14},{x:248,z:335,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(558.4,168.9)},frame:{yaw:0,pitch:20},state:'Approaching the Mogden Lane lights on green.'},
         turn:{pause:{kind:'stop',at:p(567.6,277.1)},when:{actor:'mogden-pedestrian',at:p(559.35,279.8)},frame:{yaw:0,pitch:32},
