@@ -13,6 +13,7 @@ import {passingRoads} from '../world/passingRoads';
 import {roadHalfWidth} from '../world/roadGeometry';
 import type {ColourName} from './colourNames';
 import {FREE,NarrowPlaces,type Stretch,type Turn} from './narrowPlaces';
+import {pieceAt,routeSums} from './routeSums';
 import {Jam,STOOD_BY,headOf,lastSeconds} from './jam';
 import {insideWorks,nearWorks,roundWorks} from '../world/roadworks/turns';
 import {sOf,type Works} from '../world/roadworks/works';
@@ -955,10 +956,10 @@ export class Traffic implements SimModule{
   /** On the way the learner's car will go, just ahead of it, and going along it, round a bend or a turn too: it leads the learner. (It stopped half way
    * round the turn, for the junction kept clear for the learner behind it. Knaresborough 1, York Road.) */
   private onItsWay(pose:Pose,planned:{path:readonly Vec2[];s:number}):boolean{
-    const p=pose.position;let run=0;
-    for(let i=1;i<planned.path.length&&run<planned.s+ON_WAY_FAR;i++){
-      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);run+=l;
-      if(run<=planned.s||Math.hypot(b.x-p.x,b.z-p.z)>ON_WAY_SIDE+l)continue;
+    const p=pose.position,sums=routeSums(planned.path);
+    for(let i=pieceAt(sums,planned.s);i<planned.path.length&&sums[i-1]!<planned.s+ON_WAY_FAR;i++){
+      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
+      if(sums[i]!<=planned.s||Math.hypot(b.x-p.x,b.z-p.z)>ON_WAY_SIDE+l)continue;
       const dx=(b.x-a.x)/(l||1),dz=(b.z-a.z)/(l||1);
       if(Math.abs((p.x-a.x)*dz-(p.z-a.z)*dx)<ON_WAY_SIDE&&dx*Math.sin(pose.heading)-dz*Math.cos(pose.heading)>.7)return true;
     }
@@ -1094,11 +1095,10 @@ export class Traffic implements SimModule{
     // (On the road it is on: the next one's lane is drawn from the very point they meet at.)
     const end=d.leg.lengths.at(-1)!,mine:Array<Vec2&{dir:Vec2;lat:number}>=[],theirs:Array<{id:string;cx:number;cz:number;heading:number;halfW:number;halfD:number}>=[];
     for(let s=d.s;s<d.s+PASSING_FROM;s=s<end&&s+1.5>end?end:s+1.5){if(s>end)break;const p=this.wayAt(d,s);mine.push({x:p.x,z:p.z,dir:p.dir,lat:laneAt(d.leg,s)})}
-    let run=0,next=planned.s;
-    for(let i=1;i<planned.path.length&&run<planned.s+PASSING_FROM;i++){
-      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
+    const sums=routeSums(planned.path);let next=planned.s;
+    for(let i=pieceAt(sums,planned.s);i<planned.path.length&&sums[i-1]!<planned.s+PASSING_FROM;i++){
+      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z),run=sums[i-1]!;
       for(;next<run+l&&next<planned.s+PASSING_FROM;next+=1.5){const k=(next-run)/l;theirs.push({id:'learner',cx:a.x+(b.x-a.x)*k,cz:a.z+(b.z-a.z)*k,heading:Math.atan2(b.x-a.x,a.z-b.z),halfW:.9,halfD:2.15})}
-      run+=l;
     }
     const {halfWidth,halfLength}=d.car,clear=(over:number)=>mine.every(p=>{
       const me={id:d.car.id,cx:p.x+p.dir.z*(p.lat+over),cz:p.z-p.dir.x*(p.lat+over),heading:headingFromDirection(p.dir),halfW:halfWidth+ROOM_EACH,halfD:halfLength};
@@ -1318,10 +1318,10 @@ export class Traffic implements SimModule{
    * coming until too late to stop (Isleworth 1, Dawes Avenue; Hastings 1, Pine Avenue). */
   private meetsLearner(d:Driver,learner:{speed:number},planned:{path:readonly Vec2[];s:number},within=MEETS):boolean{
     if(learner.speed<1)return false;
-    const point=d.leg.points.at(-1)!,way=endDir(d.leg);
-    for(let i=1,run=0;i<planned.path.length&&run<planned.s+within;i++){
-      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);run+=l;
-      if(run>=planned.s&&Math.hypot(b.x-point.x,b.z-point.z)<BY_TURN&&(b.x-a.x)*way.x+(b.z-a.z)*way.z<-.5*l)return true;
+    const point=d.leg.points.at(-1)!,way=endDir(d.leg),sums=routeSums(planned.path);
+    for(let i=pieceAt(sums,planned.s);i<planned.path.length&&sums[i-1]!<planned.s+within;i++){
+      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
+      if(Math.hypot(b.x-point.x,b.z-point.z)<BY_TURN&&(b.x-a.x)*way.x+(b.z-a.z)*way.z<-.5*l)return true;
     }
     return false;
   }
@@ -4095,12 +4095,9 @@ export class Traffic implements SimModule{
 
   /** How far on it can go, up to `most`, with its body out of the way the learner's car will take (Infinity where it does not come into that way; null: in it already). */
   private shortOf(d:Driver,planned:{path:readonly Vec2[];s:number},most:number):number|null{
-    const {halfWidth,halfLength}=d.car,p=d.car.pose.position,theirs:Box[]=[];
-    let run=0;
-    for(let i=1;i<planned.path.length;i++){
-      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);run+=l;
-      if(run<planned.s)continue;
-      if(run>planned.s+TURN_SEES)break;
+    const {halfWidth,halfLength}=d.car,p=d.car.pose.position,theirs:Box[]=[],sums=routeSums(planned.path);
+    for(let i=pieceAt(sums,planned.s);i<planned.path.length&&sums[i]!<=planned.s+TURN_SEES;i++){
+      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
       if(Math.hypot(b.x-p.x,b.z-p.z)<most+halfLength+6)theirs.push({id:'learner',cx:(a.x+b.x)/2,cz:(a.z+b.z)/2,heading:Math.atan2(b.x-a.x,a.z-b.z),halfW:.9+TURN_CLEAR,halfD:l/2});
     }
     const inWay=(k:number)=>{const q=this.bodyAt(d,d.s+k,d.lat);return theirs.some(o=>boxesOverlap({id:d.car.id,cx:q.x,cz:q.z,heading:headingFromDirection(q.dir),halfW:halfWidth,halfD:halfLength},o))};
@@ -4113,12 +4110,10 @@ export class Traffic implements SimModule{
   /** How far on it can go before its body is in the learner's way where the two roads cross unmarked, somewhere along this one, with the learner's car
    * due there within CROSS_SOON and not yet by. Null: nothing to wait for, or it is there already, or too near to stop. */
   private crossing(d:Driver,planned:{path:readonly Vec2[];s:number},speed:number,remaining:number):number|null{
-    const road=d.leg.road!,p=d.car.pose.position,far=Math.min(remaining,CROSS_FROM);
-    let run=0;
-    for(let i=1;i<planned.path.length;i++){
-      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);run+=l;
-      if(run<planned.s-2.15-d.car.halfWidth)continue;
-      if(run>planned.s+speed*CROSS_SOON)return null;
+    const road=d.leg.road!,p=d.car.pose.position,far=Math.min(remaining,CROSS_FROM),sums=routeSums(planned.path);
+    for(let i=pieceAt(sums,planned.s-2.15-d.car.halfWidth);i<planned.path.length;i++){
+      if(sums[i]!>planned.s+speed*CROSS_SOON)return null;
+      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
       if(Math.hypot(b.x-p.x,b.z-p.z)>far+l)continue;
       const at=sampleRoad(road,b.x,b.z);
       if(at.distance>l)continue;
