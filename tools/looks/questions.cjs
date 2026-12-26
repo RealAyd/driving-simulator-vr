@@ -1,7 +1,7 @@
 // A picture of every question of a Scenarios route at the moment it is asked, on sheets to be looked at, and what the app
 // knew at that moment as a line of JSON each. How to run it and what to look for: README.md.
 //   NODE_PATH=$(npm root -g) node tools/looks/questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario,scenario]
-//     [--phone=side|both] [--keep] [--plain] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0] [--longest=150] [--conditions=night]
+//     [--phone=side|both] [--keep] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0] [--longest=150] [--conditions=night]
 const {chromium}=require('playwright');const {spawn}=require('child_process');
 const {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync,readdirSync}=require('fs');const {join,resolve}=require('path');
 const o={},ids=[];
@@ -65,8 +65,17 @@ async function shoot(browser,id,place,folder){
   const loaded=Date.now()-t0,rows=[];let drawn=0;
   const about=place.def.challenges.map(c=>c.id).filter(c=>!o.only||String(o.only).split(',').includes(c));
   const cdp=await page.context().newCDPSession(page);
-  /** The question on the screen now: the camera come to rest on it, then drawn and photographed. */
-  const settle=()=>run(async()=>{const c=window.__clock;for(let i=0;i<14;i++)await c.step(100);c.drawing=true;await c.step(16);await c.step(16);c.drawing=false});
+  /** The question on the screen now: the camera come to rest on it, then drawn and photographed. The app draws a street held still for a
+   * question every 100 ms, no more (stillPicture.ts): each step drawn is longer than that. */
+  const STILL=110;
+  const settle=()=>run(async STILL=>{
+    const c=window.__clock;for(let i=0;i<14;i++)await c.step(100);
+    c.drawing=true;await c.step(STILL);c.drawing=false;
+    // (Indicators flash: on to where the learner's and everyone else's (3 half flashes a second, actorVisuals.ts) are both lit, and still are one step on.)
+    const side=window.__drivingPractice.vehicle().indicator,lamp=side==='off'?null:document.querySelector(`#hud-ind-${side}`);
+    for(let i=0,lit=0;i<400;i++){lit=!lamp?1:lamp.classList.contains('lit')?lit+1:0;if(lit>0&&lit<11&&performance.now()/1000*3%2<.6)break;await c.step(16)}
+    c.drawing=true;await c.step(STILL);c.drawing=false;
+  },STILL);
   /** The screen turned: not gone on from until the app has heard of it (its canvas is cleared then: a picture drawn before would be blank). */
   const turn=async(width,height)=>{const n=await run(()=>window.__resized);await page.setViewportSize({width,height});await until('the screen to turn',([n,w])=>window.__resized>n&&innerWidth===w,[n,width],20)};
   const picture=async()=>{
@@ -75,11 +84,11 @@ async function shoot(browser,id,place,folder){
     const n=String(rows.length+1).padStart(2,'0'),take=async(file,w,h)=>{
       let b;
       // (The browser may show the canvas cleared, not drawn, just after a turn: drawn again until there is something on it.)
-      for(let i=0;i<8;i++){
-        if(i)await run(async()=>{const c=window.__clock;c.drawing=true;await c.step(1);await c.step(1);c.drawing=false});
+      for(let i=0;i<4;i++){
+        if(i)await settle();
         b=Buffer.from((await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:92,clip:{x:0,y:0,width:w,height:h,scale:SCALE}})).data,'base64');
         if(b.length>BLANK)break;
-        if(i===7)say(id,`${file} is blank`);
+        if(i===3)say(id,`${file} is blank`);
       }
       writeFileSync(join(folder,file),b);return file};
     const row=place.line({...await run(instant),screen:LYING?'side':'upright',file:await take(`${id}-${n}.jpg`,W,H)});
@@ -95,9 +104,7 @@ async function shoot(browser,id,place,folder){
     drawn+=Date.now()-t;
   };
   const stuck=[];
-  // (Lights alone: not taken until the owner has settled them. --plain takes them.)
-  const resting=new Set(o.plain?[]:place.waiting);
-  for(const [c,again] of (function*(){for(const c of about){if(resting.has(c)){rows.push({route:id,scenario:c,question:'waits for the owner',waits:true,marks:[]});continue}yield [c,false];if(stuck.at(-1)===c)yield [c,true]}})()){
+  for(const [c,again] of (function*(){for(const c of about){yield [c,false];if(stuck.at(-1)===c)yield [c,true]}})()){
     const from=rows.length;
     await run(c=>{window.__pilot.on=false;window.__drivingPractice.decisionPractise(c)},c);
     let stages=0,time=0,by='';const want=place.asked[c];
@@ -151,7 +158,7 @@ async function pairs(browser,rows,each,name,title,wide){
   const page=await (await browser.newContext({viewport:{width:cell*across,height:900},deviceScaleFactor:1})).newPage(),data=(r,f)=>readFileSync(join(out,r.route,f)).toString('base64');
   const rings=(r,q,w,h,cut)=>(q.subject??[]).filter(s=>s.at&&!s.gone).map(s=>`<i style="left:${s.at[0]/w*100}%;top:${s.at[1]/h/cut*100}%"></i>`).join('');
   for(let i=0;i*each<rows.length;i++){
-    const one=r=>`<div class=c><p><b>${text(r.route)} ${r.n}. ${text(r.scenario)}</b> / ${text(r.stage??r.question)}${r.car?` <span>${r.car.mph} mph, signal ${text(r.car.signal)}</span>`:''}</p>
+    const one=r=>`<div class=c><p><b>${text(r.route)} ${r.n}. ${text(r.scenario)}</b> / ${text(r.stage??r.question)}${r.car?` <span>${r.car.mph} mph, signal ${text(r.car.signal)}${r.street?`; ${r.street.people} people, ${r.street.traffic} in traffic, ${r.street.parked} parked`:''}</span>`:''}</p>
       ${r.file?`<div class=f><div class=p style="width:${wide}px"><img src="data:image/jpeg;base64,${data(r,r.file)}"><b style="left:${r.panel[0]/W*100}%;width:${(r.panel[1]-r.panel[0])/W*100}%"></b>${rings(r,r,W,H,1)}</div>
       <div class=p style="width:${upWide}px">${r.up?`<img src="data:image/jpeg;base64,${data(r,r.up.file)}">${rings(r,r.up,UP.w,UP.h,UP.cut)}`:''}</div></div>
       <p class=s>“${text(r.said)}” ${text(r.state)}</p><p class=a>${text(r.answer)}</p>`:''}${doubts(r).map(d=>`<p class=m>${text(d)}</p>`).join('')}</div>`;
@@ -161,18 +168,18 @@ async function pairs(browser,rows,each,name,title,wide){
   await page.context().close();return files;
 }
 /** How doubtful each kind of mark makes a question; those not here count one. (`faces-road`: the commonest, and one cause.) */
-const WEIGH={'never-asked':9,'light-colour':8,'traffic-between':7,'light-unseen':5,'subject-missing':8,'subject-hidden':6,'subject-out':6,'subject-under-panel':6,'learner-under-panel':6,'learner-off-road':6,'in-building':5,'still-crossing':5,'learner-past-line':4,'learner-middle':4,'learner-kerb':4,'learner-hatching':4,
-  overlap:4,'vehicle-off-road':4,'subject-small':3,'learner-short':3,'crosses-anywhere':3,'on-road':3,'vehicle-kerb':2,'stood-still':2,'faces-road':.3};
+const WEIGH={'never-asked':9,'light-colour':8,'traffic-between':7,'light-unseen':5,'subject-missing':8,'subject-hidden':6,'subject-out':6,'subject-under-panel':6,'learner-under-panel':6,'learner-off-road':6,'in-building':5,'still-crossing':5,'learner-past-line':4,'learner-middle':6,'learner-astride':6,'learner-signal':5,'learner-kerb':4,'learner-hatching':4,
+  overlap:4,'vehicle-off-road':4,'subject-small':3,'learner-short':3,'crosses-anywhere':3,'on-road':6,'vehicle-kerb':2,'stood-still':2,'faces-road':.3,'walks-to-road':3,'empty-street':.5};
 /** What the numbers find doubtful in a question, in words. (What only the shape of the picture costs is left to the eye: the road turned into, the car a little small.) */
 const QUIET=/road turned into|under a tenth of the width|sky line|post over 4%|cut open|under 12 px/;
 const faults=r=>[...new Set([...(r.numbers?.faults??[]),...(r.up?.numbers?.faults??[]).filter(f=>!(r.numbers?.faults??[]).includes(f)).map(f=>`upright: ${f}`)])];
 const doubts=r=>[...r.marks.map(m=>m.text),...faults(r).filter(f=>!QUIET.test(f))];
-const doubt=r=>r.marks.reduce((n,m)=>n+(m.kind==='crosses-anywhere'&&r.users?.some(u=>u.id===m.who&&u.about)?.5:WEIGH[m.kind]??1)*(m.text.startsWith('upright')?.4:1)*(/passing a parked car/.test(m.text)?.3:1),0)+2*(r.numbers?.bad??0)+.6*(r.up?.numbers?.bad??0);
+const doubt=r=>r.marks.reduce((n,m)=>n+(m.kind==='crosses-anywhere'&&r.users?.some(u=>u.id===m.who&&u.about)?.5:WEIGH[m.kind]??1)*(m.text.startsWith('upright')?.4:1)*(/\(passing /.test(m.text)?.3:1),0)+2*(r.numbers?.bad??0)+.6*(r.up?.numbers?.bad??0);
 const taken=()=>readdirSync(out).filter(f=>f.endsWith('.jsonl')).sort().flatMap(f=>readFileSync(join(out,f),'utf8').trim().split('\n').filter(Boolean).map((l,i)=>({...JSON.parse(l),n:i+1})));
 /** The most doubtful questions of the folder: a table, and (`browser`) their pictures large, three to a sheet. */
 async function doubtful(browser){
-  const every=taken(),resting=every.filter(r=>r.waits),all=every.filter(r=>!r.waits).map(r=>({...r,score:doubt(r)})),list=all.filter(r=>r.score>=1).sort((a,b)=>b.score-a.score);
-  writeFileSync(join(out,'doubtful.md'),`# Doubtful by the Numbers, Worst First\n\n${list.length} of ${all.length} questions, ${new Set(all.map(r=>r.route)).size} routes. The first ${Math.min(list.length,LARGE)} are large on \`doubtful-sheet-1.jpg\` and on.\n\n| | Route, question | Scenario / stage | Why | Picture |\n| ---: | --- | --- | --- | --- |\n${list.map(r=>`| ${r.score.toFixed(1)} | ${r.route} ${r.n} | ${r.scenario} / ${r.stage??r.question} | ${(doubts(r).join('; ')||faults(r).join('; ')||`the picture's shape: ${r.numbers.bad}`).replace(/\|/g,'/')} | ${r.file?`${r.route}/${r.file}`:''} |`).join('\n')}\n${resting.length?`\n## Waits for the Owner\n\nLights alone, red and then green, nobody about: not taken, nothing to look at (\`--plain\` takes them). ${resting.length}: ${resting.map(r=>`${r.route} ${r.scenario}`).join(', ')}.\n`:''}`);
+  const all=taken().map(r=>({...r,score:doubt(r)})),list=all.filter(r=>r.score>=1).sort((a,b)=>b.score-a.score);
+  writeFileSync(join(out,'doubtful.md'),`# Doubtful by the Numbers, Worst First\n\n${list.length} of ${all.length} questions, ${new Set(all.map(r=>r.route)).size} routes. The first ${Math.min(list.length,LARGE)} are large on \`doubtful-sheet-1.jpg\` and on.\n\n| | Route, question | Scenario / stage | Why | Picture |\n| ---: | --- | --- | --- | --- |\n${list.map(r=>`| ${r.score.toFixed(1)} | ${r.route} ${r.n} | ${r.scenario} / ${r.stage??r.question} | ${(doubts(r).join('; ')||faults(r).join('; ')||`the picture's shape: ${r.numbers.bad}`).replace(/\|/g,'/')} | ${r.file?`${r.route}/${r.file}`:''} |`).join('\n')}\n`);
   if(!browser)return;
   for(const f of readdirSync(out))if(/^doubtful-sheet-\d+\.jpg$/.test(f))rmSync(join(out,f));
   await pairs(browser,list.slice(0,LARGE).filter(r=>r.file),3,k=>`doubtful-sheet-${k}.jpg`,k=>`Doubtful, worst first: sheet ${k}`,1100);
@@ -195,15 +202,17 @@ let base=o.base??'http://localhost:4173';
     server=spawn('npx',['vite','preview','--config','sim/vite.config.ts','--port','4173','--strictPort'],{stdio:'ignore',detached:true});
     for(let i=0;i<60&&!await fetch(base).then(r=>r.ok,()=>false);i++)await sleep(500);
   }
-  const {marker,waitsForOwner}=await import('./marks.mjs'),M=await marker(),waiting=ids.filter(id=>!(o.keep&&existsSync(join(out,`${id}.jsonl`))));let bad=0;
+  const {marker}=await import('./marks.mjs'),M=await marker(),waiting=ids.filter(id=>!(o.keep&&existsSync(join(out,`${id}.jsonl`))));let bad=0;
   for(const id of ids)if(!M.route(id)){console.log(`no route ${id}: ${M.ids.filter(x=>x.startsWith(id.split('-')[0])).join(' ')||'see src/decision/routes'}`);bad=1;if(waiting.includes(id))waiting.splice(waiting.indexOf(id),1)}
+  // (What is new in this version first: roadworks, a bus to go round, lights that change as they are asked about; those of --last at the end.)
+  const last=String(o.last??'').split(','),fresh=id=>{const r=M.route(id);return last.includes(id)?2:r.works||r.challenges.some(c=>c.passes||Object.values(c.place).some(p=>/amber|green/.test(p.lights??'')))?0:1};waiting.sort((a,b)=>fresh(a)-fresh(b));
   const open=()=>chromium.launch({executablePath:process.env.PW_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--hide-scrollbars','--mute-audio']});
   const one=async id=>{
     const began=Date.now(),folder=join(out,id);rmSync(folder,{recursive:true,force:true});mkdirSync(folder,{recursive:true});
     // (A browser each: a place's memory is all given back.)
     const browser=await open();
     try{
-      const rows=await shoot(browser,id,{def:M.route(id),line:await M.place(id),asked:Object.fromEntries(M.route(id).challenges.map(c=>[c.id,M.asked(c).length])),waiting:M.route(id).challenges.filter(waitsForOwner).map(c=>c.id)},folder),made=await sheets(browser,id,rows,folder);
+      const rows=await shoot(browser,id,{def:M.route(id),line:await M.place(id),asked:Object.fromEntries(M.route(id).challenges.map(c=>[c.id,M.asked(c).length]))},folder),made=await sheets(browser,id,rows,folder);
       // (Last: a route with its line file is done, --keep.)
       writeFileSync(join(out,`${id}.jsonl`),rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
       list();if(BOTH)await doubtful(null);

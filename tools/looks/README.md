@@ -1,37 +1,80 @@
 # A Round: Every Question of Every Route, Shared Out
 
+Eight helpers, a part each: all the parts are given out by number alone, and together they are every route, the held ones too.
+
 ```sh
-npm ci
-node tools/looks/round.cjs --part 3/8 --out <folder> > <folder>.log 2>&1 &
+git fetch origin claude/looks-framing <branch of the commit> && git checkout --detach origin/claude/looks-framing && npm ci
+node tools/looks/round.cjs --commit <commit> --part 3/8 --out <folder> > <folder>.log 2>&1 &
 ```
 
-One command for a helper's share (part 3 of 8 of all the routes, the held ones too). It copies the last commit into `<folder>/app`, builds it there once, takes every question on the phone on its side and upright, three routes side by side, and writes the sheets. Stopped, or a route failed: the same command again carries on; what is taken stays. It keeps to that first commit, whatever is merged here meanwhile. Measured on 12 routes, 4 processors and 15 GB: 47 to 50 seconds a route with three side by side, so 41 to 45 minutes for a share of 52, and about 160 sheets to look at; the first are there after two or three minutes. `--routes id,id` instead of `--part` for some routes, `--side=2` on a smaller machine (about 3 GB of memory each), `--conditions=night`, `--seed=2` for other traffic. Done with: `git worktree remove --force <folder>/app`.
+| Part | Routes | First, last |
+| ---: | ---: | --- |
+| 1 | 52 | brentwood-1, ullapool-1 |
+| 2 | 52 | brentwood-2, aberfeldy-1 |
+| 3 | 52 | brentwood-3, isles-of-scilly-1 |
+| 4 | 52 | brentwood-4, barra-1 |
+| 5 | 52 | chelmsford-1, barry-1 |
+| 6 | 51 | chelmsford-2, golspie-1 |
+| 7 | 51 | chelmsford-3, inveraray-1 |
+| 8 | 51 | chelmsford-4, mallaig-1 |
+
+(Every eighth route of `src/decision/sets/index.json`, 413 of them at `ff872499`, 26 December 2026, some 6,050 questions: about 755 a part. Routes added since shift the names, not the parts: the command's log says how many yours has.)
+
+It copies that commit into `<folder>/app`, builds it there once, takes every question on the phone on its side and upright, three routes side by side, and writes the sheets. The routes with something new come first: roadworks, a bus to go round, lights that change as they are asked about. Stopped, or a route failed: the same command again carries on; what is taken stays. Measured with 4 processors and 15 GB: 38 to 48 seconds a route with three side by side, so 35 to 45 minutes a part, and about 170 sheets to look at; the first are there after two or three minutes. `--last id,id`: those at the end (a mend is still to come for them). `--routes id,id` instead of `--part` for some routes (mended since: with the new `--commit`, in another folder), `--side=2` on a smaller machine (about 3 GB of memory each), `--conditions=night`, `--seed=2` for other traffic. Without `--commit`, the last commit here. Done with: `git worktree remove --force <folder>/app`.
 
 | In the folder | |
 | --- | --- |
 | `doubtful.md` | Every question the numbers doubt, worst first, and why. Written again after each route |
 | `doubtful-sheet-1.jpg` ... | The first 60 of them, large, three a sheet. Written at the end |
-| `<route>-sheet-1.jpg` ... | Every question in order, six a sheet: on its side (dark: under the question's panel) and upright, what is asked, where the car is, the right answer (green), what the numbers doubt (red). The one asked about is ringed |
+| `<route>-sheet-1.jpg` ... | Every question in order, six a sheet: on its side (dark: under the question's panel) and upright, what is asked, the car's speed and signal, how many people, vehicles in traffic and cars parked at the kerb are in the picture, the right answer (green), what the numbers doubt (red). The one asked about is ringed |
 | `<route>/<route>-04.jpg`, `-04-up.jpg` | The whole pictures of question 4 |
 | `<route>.jsonl`, `marks.txt` | As below |
 
 A phone held upright only asks to be turned: learners on a phone see the picture on its side. The upright one is a tall window without touch. A fault in the first matters more.
 
-**Not taken**: scenarios that are lights alone, red and then green, with nobody about (277 of them). They wait for the owner, are listed at the end of `doubtful.md`, and are a line without a picture on the sheets. Spend no time on them; `--plain` takes them.
+Look at sheets as they come, at **every** one: most faults have no red line, and a red line is often as it should be. The doubtful sheets at the end. Open the whole picture before writing a fault down.
 
-Look at the doubtful sheets first, then at **every** sheet of every route: most faults have no red line, and a red line is often as it should be. Open the whole picture before writing a fault down.
+## Judge Each Picture, in This Order
 
-## Check in Each Picture
+The owner's three remarks:
 
-1. **The one asked about** is there and plain to see: not behind anything, not a speck, not one of several alike.
-2. **The words and the answer** fit what is seen: the colour, the kind, which side it comes from, what it is doing; "clear" and nobody comes.
-3. **The learner's car** is on the road and in its lane, up to its line and not over it, and signals when it should (the signal is written over the picture; at an `approach` it is off until the answer gives it).
-4. **Nobody and nothing** stands where nobody would: in the road, facing a wall, in a hedge, two in one another, a car across a mouth.
-5. **Lines, signs and lights** are those of a British road: a give way line has its triangle, signs face those they are for, arrows and hatching make sense, nothing is painted over anything else.
-6. **The street looks lived in**: some cars, some people, no row of the same.
-7. **Nothing is torn, floating, cut open, doubled or blank**: holes in the ground, a wall without windows, half a post at the edge.
+1. **Nobody heads for a crossing that is not there**: on foot, walking at the road, or in it, with no zebra, lights or island. (One the question is about may cross: "stepping off the kerb ahead".)
+2. **No odd walkers**: facing a wall or a road, in a hedge or a wall, two in one another, off the pavement, all alike.
+3. **The learner's car is not on the divider line**, nor on a line between two lanes. (Right only round something: a parked car, a bus, roadworks.)
 
-Write down the route, the question's number, scenario/stage, the number above that fails and what is wrong, by cause; for a cause that is there again, only the list of places.
+Then:
+
+4. **Indicators that are on are lit**: the learner's (its signal is written over the picture), and whoever turns or pulls out. Pictures are taken in the lit half of the flash: one that is dark is a fault. At an `approach` the learner's is off until the answer gives it.
+5. **The street is busy**: some people, some traffic. A town street with nobody is a fault; a country lane is not.
+6. **Nothing covers what the question is about**: a post, sign, tree, vehicle, person, the car itself or the panel; nor is it a speck, or one of several alike.
+7. **The words and the answer** fit what is seen: the colour, the kind, which side, what it is doing; "clear" and nobody comes; the lights the colour said.
+8. **The car** is up to its line and not over it. **Lines, signs and lights** are those of a British road.
+9. **Nothing is torn, floating, cut open, doubled or blank.**
+
+New in this version, as an examiner would see it:
+
+- **Roadworks**: cones, barriers and signs on the side that is closed, the sign the right way round; whoever comes through or moves out can be seen, not only the cones; at temporary lights the red or green can be read; the car goes back to its own side after.
+- **Lights at amber**: amber in the picture, near enough to see; with room to stop where the answer is to stop, almost at the line where it is to go on.
+- **Green with someone still crossing**: the green and the person both in the picture, the person on the crossing before the car.
+- **A stopped bus**: at a stop, the one coming seen beside it.
+
+## Where the Findings Go
+
+One file, `tools/looks/round/part-3.md`, on your own branch, pushed as you go, a line a finding; its commit and the number of sheets looked at to whoever gave you the part. Mend nothing: another helper may have the same cause.
+
+```md
+Part 3 of 8, <commit>: 52 routes, 148 sheets, all looked at.
+
+| Cause | How bad | Route, question | Scenario / stage | What is wrong |
+| --- | ---: | --- | --- | --- |
+| walks at the road | 2 | hull-2 7 | reservoir-left / approach | Two walk off the pavement on the left, no crossing |
+```
+
+How bad: 3, a learner is taught something wrong or cannot answer; 2, plainly looks wrong; 1, small. For the cause use these words where one fits, so that the eight join: `walks at the road`, `odd walker`, `car on the line`, `indicator dark`, `wrong signal`, `empty street`, `subject covered`, `subject too small`, `words do not fit`, `light not to be read`, `car at its line`, `roadworks`, `bus`, `overlap`, `signs and lines`, `torn or floating`, `never asked`. One place more of the same cause is one line more, with few words.
+
+```sh
+node tools/looks/round.cjs --join part-1.md ... part-8.md > all.md   # one list, by cause, the worst first
+```
 
 # Looking at Every Question
 
@@ -108,7 +151,10 @@ The wide lens leans people and houses outwards at the edges, and makes a car's n
 | `traffic-between` | An everyday car, bus or cyclist on the car's way before the crossing, line or meeting place asked about. Always wrong on the move: the learner cannot judge what is behind it (Cambridge 1) |
 | `light-colour` | The lights are not the colour the words, or else the answer, say. Always wrong |
 | `light-unseen` | They say a colour, and no lamp for the car's way can be read in the picture: out of it, too small, or something before it |
-| `faces-road` | Someone in the crowd facing a road less than 6 m ahead with no crossing. The commonest, one cause: list the places, no more |
+| `walks-to-road`, `faces-road` | Someone in the crowd walking at, or standing facing, a road less than 6 m ahead with no crossing |
+| `learner-astride` | Over the line between two lanes going the same way |
+| `learner-signal` | The signal given at the question before is not on, or one is on that does not fit the way it goes |
+| `empty-street` | Nobody on foot and nothing in traffic in the picture but who is asked about |
 | `on-road`, `crosses-anywhere` | On foot on a road over 6 m from a crossing: in the crowd (always wrong), or the route's own (a pedestrian question, or someone crossing a side road's end, may mean it) |
 | `vehicle-middle`, `vehicle-kerb`, `vehicle-off-road`, `overlap`, `in-building` | Traffic passing parked cars is over the middle as it should be |
 | `stood-still`, `never-asked` | The car never got to the question: what held it is said |
