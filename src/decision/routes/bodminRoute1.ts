@@ -51,7 +51,7 @@ export const BODMIN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'bodmin-1',
   title:'Bodmin: Castle Canyke, Priory Road and Carminow Cross',
   scene:'bodmin-route-1',
-  briefing:'Bodmin: Castle Canyke, Priory Road and Carminow Cross: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Bodmin: Castle Canyke, Priory Road and Carminow Cross: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:10.89,z:447.15,headingDeg:138.56},
   // The test centre's way out, Beatrice Road south-west, Normandy Way north-west, Omaha Road north, Castle Canyke Road
   // north-west to its end, St Nicholas Street north, Turf Street's mini-roundabout, Priory Road east over the signal

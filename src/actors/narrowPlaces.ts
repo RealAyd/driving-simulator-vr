@@ -36,6 +36,8 @@ const COMING=150;
 const BACK_CLEAR=5;
 /** Shorter than this along the learner's way (metres) is not a narrow place. */
 const LEAST=3;
+/** Put on the road nearer than this to a narrow place (metres), one is too near to stop short of it. */
+const TOO_NEAR=40;
 /** Let in, but standing short of it this long (seconds) for something else: the turn passes. */
 const LAPSE=3;
 /** Standing in one this long (seconds), a road user is not coming out just now. */
@@ -307,6 +309,15 @@ export class NarrowPlaces{
   /** Whether the learner waits, or is about to, for this one to come out. */
   learnerWaitsFor(id:string):boolean{
     return this.closed.some(p=>{const e=p.on.get(id);return !!e&&e.dir<0&&e.seen>=this.tick-1&&this.at+HALF_LENGTH<=p.learner!.line+1});
+  }
+
+  /** Whether one put on a road here, going this way, would be in a narrow place the learner waits at or is coming to, or too near to stop short of it. */
+  closedAt(road:Road,dir:Dir,p:Vec2):boolean{
+    if(!this.closed.length)return false;
+    const own=this.on(road).filter(q=>this.closed.includes(q.place)&&dir!==q.way);
+    if(!own.length)return false;
+    const {along}=sampleRoad(road,p.x,p.z);
+    return own.some(q=>dir>0?along<q.to&&along>q.from-TOO_NEAR:along>q.from&&along<q.to+TOO_NEAR);
   }
 
   private first(p:Place,dir:Dir,but='',still=Infinity):string|null{
