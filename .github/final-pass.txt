@@ -1,5 +1,5 @@
-commit 768b491f5dd06557a8172f4ccb43c8862cdea20b
-routes durham-3:4,durham-3:14,durham-3:skip,trowbridge-1:4,trowbridge-1:14,trowbridge-1:skip,enfield-innova-4:4,enfield-innova-4:14,enfield-innova-4:skip,preston-2:4,preston-2:14,preston-2:skip,bredbury-manchester-1:4,bredbury-manchester-1:14,bredbury-manchester-1:skip,elgin-1:4,elgin-1:14,elgin-1:skip,isleworth-fleming-way-2:4,isleworth-fleming-way-2:14,isleworth-fleming-way-2:skip,west-wickham-london-4:4,west-wickham-london-4:14,west-wickham-london-4:skip,uxbridge-london-1:4,uxbridge-london-1:14,uxbridge-london-1:skip,uxbridge-london-2:4,uxbridge-london-2:14,uxbridge-london-2:skip,high-wycombe-1:4,high-wycombe-1:14,high-wycombe-1:skip,sheffield-middlewood-road-2:4,sheffield-middlewood-road-2:14,sheffield-middlewood-road-2:skip,colchester-2:4,colchester-2:14,colchester-2:skip,newton-stewart-1:4,newton-stewart-1:14,newton-stewart-1:skip
-others each
-machines 14
-note the crossing roads' lights, before the final pass
+commit aafb9af15d983e26287021c01ce3328fa77c018b
+live 27f8a562cd598f5e890e67a9d9913a0fafa237f2
+others final
+machines 19
+note the final pass before the release
