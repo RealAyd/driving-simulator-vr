@@ -3,14 +3,16 @@
 // src/decision/stillCrossingAt.ts, which src/decision/stillCrossing.ts asks the one question by; run again after adding a crossing or
 // moving one. The rest stay at red, one question, to stop.
 //
-//   node tools/centres/still_crossing.mjs [--check] [--why]      --why: each that will not do, and why
+//   node tools/centres/still_crossing.mjs [new set ids] [--check] [--why]      --why: each that will not do, and why
+//
+// Those chosen already stay chosen, as long as they will do; of the sets named (new ones), every second one from the near side is taken too.
 import fs from 'node:fs';
 import {engine} from './draft/lib.mjs';
-const flag=n=>process.argv.includes(n);
+const flag=n=>process.argv.includes(n),fresh=new Set(process.argv.slice(2).filter(a=>!a.startsWith('--')));
 /** Metres: at the car's own line, at most this far past it; walked in the road by the time they are in front of the car, at least; and this
  * far short of the middle of its way there; and no further from a marked crossing. */
 const AT_LINE=14,WALKED=3.2,SHORT=.4,CROSSING=8;
-const E=await engine(),{atRed}=await E.L('/src/decision/routes/index.ts'),{Way}=await E.L('/src/decision/stopLines.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{samples}=await E.L('/src/decision/gap.ts'),{surfaceAt,sampleRoad,roadHalfWidth}=await E.L('/src/world/roadGeometry.ts');
+const E=await engine(),{atRed}=await E.L('/src/decision/routes/index.ts'),{Way}=await E.L('/src/decision/stopLines.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{samples}=await E.L('/src/decision/gap.ts'),{STILL_CROSSING}=await E.L('/src/decision/stillCrossingAt.ts'),{surfaceAt,sampleRoad,roadHalfWidth}=await E.L('/src/world/roadGeometry.ts');
 const out=[],no=new Map();let all=0,near=0;
 for(const r of atRed()){
   const could=r.challenges.filter(c=>c.lights&&!c.turn&&(c.stages.length===2&&c.stages[0].safe==='wait'&&c.place[c.stages[0].id].lights==='red'&&r.actors.find(a=>a.id===c.place[c.stages[0].id].when?.actor)?.kind==='pedestrian'));
@@ -39,7 +41,7 @@ for(const r of atRed()){
     }
     const kerb=walk.findIndex(q=>surfaceAt(place,q.x,q.z)?.kind==='carriageway');
     if(kerb<0||cross.k-kerb<WALKED){skip('too short a way in the road before they are in front of the car');continue}
-    if(turned&&near++%2){skip('stays at red: every second one from the near side');continue}
+    if(!STILL_CROSSING.has(id)&&(!fresh.has(r.id)||turned&&near++%2)){skip('stays at red');continue}
     // (Told of a turn or an exit to come, the car may signal for it already, and the question says it goes straight on.)
     if(!/follow the road ahead/i.test(c.still??c.instruction)){skip('told of a turn just after it');continue}
     const a=walk[cross.k-1],b=walk[cross.k],m={x:b.x+(a.x-b.x)*SHORT,z:b.z+(a.z-b.z)*SHORT};

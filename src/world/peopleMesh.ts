@@ -3,6 +3,8 @@ import {Color3,StandardMaterial,type Mesh,type Scene,type TransformNode} from '.
 import {Geometry,type RGB,type V3} from './streetscapeMesh';
 import type {Appearance,FigurePose} from './crowd';
 import type {AnimatedPeople} from './animatedPeople';
+import type {PeopleWith} from './peopleWith/peopleWith';
+import type {Thing} from './peopleWith/things';
 
 /** People within this distance of the car or the camera are drawn as animated models when there is a free copy. */
 const ANIMATED_RANGE=70;
@@ -26,7 +28,9 @@ export const needOf=(p:{x:number;z:number},eye:Eye)=>{
   return dx*eye.fx+dz*eye.fz<d*.3-1.5?d*BEHIND:d;
 };
 
-export interface Figure{id:string;look:Appearance;pose:(t:number)=>FigurePose;visible?:()=>boolean;child?:boolean}
+export interface Figure{id:string;look:Appearance;pose:(t:number)=>FigurePose;visible?:()=>boolean;child?:boolean;
+  /** What they have with them (peopleWith/): a pram, a dog, a wheelchair, a cane. */
+  with?:Thing}
 
 /** 6-sided prism, radius 0.5, hanging from its top (y 0 down to -1); the lowest tenth darker (shoes, cuffs). */
 function prismShape():Geometry{
@@ -116,6 +120,8 @@ export class PeopleRenderer{
 
   /** Rigged, animated models for exercise figures and the people nearest the car (set once they have loaded). */
   animated:AnimatedPeople|null=null;
+  /** Those with a pram, a dog or a wheelchair (set once they have loaded). */
+  things:PeopleWith|null=null;
   /** Ids drawn by the animated models in the last update. */
   animatedIds=new Set<string>();
 
@@ -131,11 +137,14 @@ export class PeopleRenderer{
     if(this.animated&&near){
       // Exercise figures always, then those nearest the camera, of the people within ANIMATED_RANGE.
       const far=(p:FigurePose)=>Math.hypot(p.x-near.x,p.z-near.z),d=(p:FigurePose)=>eye?needOf(p,eye):far(p);
+      const own=this.things?.update(list.filter(({f})=>f.with).sort((a,b)=>d(a.pose)-d(b.pose)).map(({f,pose})=>({id:f.id,height:f.look.height,pose,with:f.with!,priority:f.id.startsWith('actor-')})),t,near,eye??near);
+      if(own?.size)list=list.filter(({f})=>!own.has(f.id));
       const wanted=list.filter(({f,pose})=>f.id.startsWith('actor-')||Math.min(d(pose),far(pose))<ANIMATED_RANGE)
         .sort((a,b)=>Number(b.f.id.startsWith('actor-'))-Number(a.f.id.startsWith('actor-'))||d(a.pose)-d(b.pose))
         .map(({f,pose})=>({id:f.id,height:f.look.height,pose,priority:f.id.startsWith('actor-'),child:!!f.child}));
-      this.animatedIds=this.animated.update(wanted,t);
+      this.animatedIds=this.animated.update(wanted,t,own?.size??0);
       list=list.filter(({f})=>!this.animatedIds.has(f.id));
+      for(const id of own??[])this.animatedIds.add(id);
     }
     const key=list.map(x=>x.f.id).join();
     if(key!==this.drawnKey){this.drawnKey=key;this.dirtyColours=true}

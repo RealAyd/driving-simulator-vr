@@ -3,6 +3,7 @@ import {applyPose,rotationYFromHeading} from '../engine/babylonAdapter';
 import {Color3,CreateBox,Mesh,StandardMaterial,TransformNode,VertexData,type Scene} from '../engine/babylon';
 import type {Appearance} from '../world/crowd';
 import type {Figure} from '../world/peopleMesh';
+import type {Thing} from '../world/peopleWith/things';
 import type {CarModel} from '../assets/models';
 import {release,type RoadUserModel} from '../assets/roadUserModels';
 import type {FollowingVehicle} from './followingVehicle';
@@ -28,10 +29,10 @@ const waitingLook=(t:number):{look?:'left'|'right'}=>{const c=t%7;return c<1.6?{
 
 /** A road user on foot that walks a fixed path (a decision test's pedestrian): standing until it sets off, walking
  * along its path and on along the pavement, drawn while it is seen. */
-export function walkerFigure(p:{id:string;pose:import('../contracts').Pose;speed:number;started:boolean;seen:boolean;walkingOn:boolean;walked:number;atKerb?:boolean},look:Appearance,
+export function walkerFigure(p:{id:string;def?:{with?:Thing|undefined};pose:import('../contracts').Pose;speed:number;started:boolean;seen:boolean;walkingOn:boolean;walked:number;atKerb?:boolean},look:Appearance,
   groundAt:(x:number,z:number)=>number):Figure{
   return {
-    id:`actor-${p.id}`,look,visible:()=>p.seen,
+    id:`actor-${p.id}`,look,visible:()=>p.seen,...(p.def?.with?{with:p.def.with}:{}),
     pose:t=>({x:p.pose.position.x,y:groundAt(p.pose.position.x,p.pose.position.z),z:p.pose.position.z,heading:p.pose.heading,stride:p.walked,
       walking:p.started&&(p.speed>.05||p.walkingOn),
       // (Waiting to cross, they look along the road both ways.)

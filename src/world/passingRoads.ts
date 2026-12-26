@@ -60,7 +60,7 @@ export function cutPassingRoads(location:Location,rings:readonly Ring[]):void{
   // The roads that pass each roundabout at another level, with the pieces that carry them on across its island.
   // (A road that joins a roundabout is one of its ways in and out, whatever its shape; one that crosses it on the same
   // level is a way through the middle.)
-  const passing=new Map<Road,Area[]>(),walls:Array<Cross&{area:Area;half:number}>=[];
+  const passing=new Map<Road,Area[]>(),walls:Array<Cross&{area:Area;half:number;road:Road}>=[];
   for(const area of areas){
     const {position:c,reach}=area.ring;
     const inside=free.filter(r=>toLine(c,r.centreline,false)<reach&&!ends(r).some(e=>joins(area,e))
@@ -72,7 +72,7 @@ export function cutPassingRoads(location:Location,rings:readonly Ring[]):void{
     }
     for(const r of over){
       passing.set(r,[...(passing.get(r)??[]),area]);
-      for(const x of cross.get(r)!)walls.push({...x,area,half:roadHalfWidth(r)});
+      for(const x of cross.get(r)!)walls.push({...x,area,half:roadHalfWidth(r),road:r});
     }
   }
   const below=free.filter(r=>r.level<0),tunnels=new Set(below.filter(r=>{
@@ -80,6 +80,8 @@ export function cutPassingRoads(location:Location,rings:readonly Ring[]):void{
     for(const a of all)for(const b of below)if(ends(a).some(e=>ends(b).some(f=>gap(e,f)<MEET)))all.add(b);
     return [...all].reduce((n,a)=>n+roadLength(a),0)>=TUNNEL;
   }));
+  // (A tunnel under a roundabout is out of sight past it too: all of it, not only where it crosses. The Green Man, Wanstead.)
+  for(const r of tunnels)passing.delete(r);
   if(!passing.size&&!tunnels.size&&!location.roads.some(r=>r.passes))return;
 
   /** Where a main road now ends: at a bridge (of which roundabout), or a tunnel's mouth. */
@@ -141,7 +143,7 @@ export function cutPassingRoads(location:Location,rings:readonly Ring[]):void{
   const wall=(c:Vec2,dir:Vec2,size:{width:number;depth:number})=>blocks.push({id:`bridge-parapet-${blocks.length}`,kind:'wall',
     position:{x:Math.round(c.x*100)/100,z:Math.round(c.z*100)/100},headingDeg:(headingFromDirection(dir)*180/Math.PI+360)%360,
     size:{...size,height:PARAPET.high},occludes:false,shape:'box',colour:CONCRETE});
-  for(const p of [...walls.map(({area,at,dir,half})=>({line:area.line,ring:true,half:area.half,pavement:area.roads[0]!.pavementWidth,at,dir,width:half})),...parapets.map(p=>({...p,ring:false}))])for(const side of [1,-1] as const){
+  for(const p of [...walls.filter(w=>!tunnels.has(w.road)).map(({area,at,dir,half})=>({line:area.line,ring:true,half:area.half,pavement:area.roads[0]!.pavementWidth,at,dir,width:half})),...parapets.map(p=>({...p,ring:false}))])for(const side of [1,-1] as const){
     const mid=nearestOn(p.line,p.at),across=Math.abs(p.dir.x*mid.dir.z-p.dir.z*mid.dir.x),span=Math.min(30,(p.width+PARAPET.past)/Math.max(.3,across));
     // (Behind the pavement: a roundabout has one on the outside only.)
     const off=p.half+(side>0||!p.ring?Math.max(PARAPET.gap,p.pavement+.2):PARAPET.gap);

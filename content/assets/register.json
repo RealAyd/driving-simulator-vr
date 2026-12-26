@@ -471,6 +471,22 @@
       ],
       "storage": "public",
       "notes": "The menus' music, the owner's choice of three. Credited on the credits page in the words the author asks for, with what was changed."
+    },
+    {
+      "id": "quaternius-ultimate-animated-animals",
+      "title": "Ultimate Animated Animals (Husky, Shiba Inu)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/ultimateanimatedanimals.html; the two files taken from the npm package @netforge/asset-library-files 0.2.0 (library/lowpoly/husky.glb, shiba.glb), which redistributes them unaltered in shape, as the author's own download was over its quota on 2026-12-25",
+      "licence": "CC0 1.0 Universal (public domain dedication), as stated on the author's page and in the package's NOTICE",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "redistributionAllowed": true,
+      "attributionRequired": false,
+      "contents": [
+        "Husky",
+        "ShibaInu"
+      ],
+      "storage": "public",
+      "notes": "The dogs people walk (src/world/peopleWith). Their own walk is an amble of about 0.45 m/s: the app moves their legs itself, by the distance they go."
     }
   ],
   "models": [
@@ -3062,6 +3078,57 @@
         "bytes": 202048
       },
       "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "dog-husky",
+      "file": "public/assets/models/dogs/dog-husky.glb",
+      "storage": "public",
+      "pack": "quaternius-ultimate-animated-animals",
+      "sourceFile": "library/lowpoly/husky.glb",
+      "use": "Dogs on a lead beside people on the pavements, and in scenarios that ask for one; also drawn in a golden coat with hanging ears",
+      "modifications": [
+        "tools/assets/dogs.mjs: scaled to a real dog's height, smooth normals, its materials' colours put on its corners with a little variation, the bones made upright and the paws hung from the legs, all clips dropped; quantised and meshopt-compressed"
+      ],
+      "stats": {
+        "triangles": 1920,
+        "materials": 1,
+        "bytes": 27176
+      },
+      "build": "node tools/assets/dogs.mjs <folder with husky.glb and shiba.glb> ."
+    },
+    {
+      "id": "dog-shiba",
+      "file": "public/assets/models/dogs/dog-shiba.glb",
+      "storage": "public",
+      "pack": "quaternius-ultimate-animated-animals",
+      "sourceFile": "library/lowpoly/shiba.glb",
+      "use": "Dogs on a lead beside people on the pavements, and in scenarios that ask for one",
+      "modifications": [
+        "tools/assets/dogs.mjs: scaled to a real dog's height, smooth normals, its materials' colours put on its corners with a little variation, the bones made upright and the paws hung from the legs, all clips dropped; quantised and meshopt-compressed"
+      ],
+      "stats": {
+        "triangles": 1950,
+        "materials": 1,
+        "bytes": 27280
+      },
+      "build": "node tools/assets/dogs.mjs <folder with husky.glb and shiba.glb> ."
+    },
+    {
+      "id": "patrol",
+      "file": "public/assets/models/people/patrol.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "public/assets/models/people/rb-man-work.glb",
+      "use": "The school crossing patrol, outside schools in free drives by day; loaded only there",
+      "modifications": [
+        "tools/assets/patrol.mjs: a long bright coat with silver bands made over his shirt, on the same bones; what it hides taken out; the Walk and Idle clips kept"
+      ],
+      "stats": {
+        "triangles": 7183,
+        "materials": 3,
+        "bytes": 237516
+      },
+      "build": "node tools/assets/patrol.mjs ."
     }
   ],
   "music": [

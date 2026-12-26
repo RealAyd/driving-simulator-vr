@@ -13,7 +13,7 @@
  * Anything pressed that no rule, neutral list or accepted sequence names is an unnecessary action (feedback only).
  */
 
-import {levelOf,MINORS_FAIL,missedBy,missedMirrors} from './marks';
+import {levelOf,MINORS_FAIL,MINORS_MOST,missedBy,missedMirrors} from './marks';
 import {asked} from './plainGreen';
 
 /** A fault level on this app's scale (minor, serious, dangerous), or feedback with no fault. */
@@ -176,7 +176,8 @@ export function assessStage(challenge:ChallengeLogic,stageId:string,sequence:rea
 const WORST:Record<FaultLevel,number>={feedback:0,minor:1,serious:2,dangerous:3};
 
 export interface DecisionResult{
-  /** The app's assessment (not a DVSA result): every scenario passed, with no serious or dangerous fault and fewer than MINORS_FAIL minor ones. */
+  /** The app's assessment (not a DVSA result): every scenario passed, with no serious or dangerous fault and fewer than
+   * MINORS_FAIL minor ones, and no more than MINORS_MOST in all. */
   passed:boolean;
   minor:number;serious:number;dangerous:number;
   interventions:number;
@@ -195,7 +196,7 @@ export function summarise(order:readonly string[],verdicts:readonly {challengeId
     return {id,worst,passed:worst!=='serious'&&worst!=='dangerous'&&levels.filter(l=>l==='minor').length<MINORS_FAIL};
   });
   return {
-    passed:challenges.every(c=>c.passed)&&serious===0&&dangerous===0,minor,serious,dangerous,
+    passed:challenges.every(c=>c.passed)&&serious===0&&dangerous===0&&minor<=MINORS_MOST,minor,serious,dangerous,
     interventions:verdicts.filter(v=>v.verdict.intervened).length,
     faults,
     challenges
