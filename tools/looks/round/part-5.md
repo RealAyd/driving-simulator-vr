@@ -1,4 +1,4 @@
-Part 5 of 8, ff872499: 52 routes, 173 sheets, all looked at (chelmsford-1 at 52263600, taken again after its mend; birmingham-garretts-green-3 at both). "Lit in the upright picture": the same question, taken a moment apart.
+Part 5 of 8, ff872499: 52 routes, 173 sheets, all looked at (chelmsford-1 at 52263600, taken again after its mend; birmingham-garretts-green-3 at both).
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -13,34 +13,25 @@ Part 5 of 8, ff872499: 52 routes, 173 sheets, all looked at (chelmsford-1 at 522
 | empty street | 1 | cambridge-brookmount-court-1 10 | park-pedestrian / held | Nobody about but the one who crossed |
 | light not to be read | 1 | cambridge-brookmount-court-1 8 | science-park-lights / amber | The one amber lamp is a few pixels, half behind a lamp post: near enough to see only if looked for |
 | car on the line | 1 | cambridge-brookmount-court-1 11, 12 | park-left | Waits to turn left 0.2 m over the middle of a road without lines, a metre and more from its kerb |
-| indicator dark | 2 | sheffield-handsworth-1 14 | orgreave-right / clear | Signal right, the lamp shows only its red tail light (the upright picture has it lit) |
 | empty street | 1 | sheffield-handsworth-1 7 | beaver-move-off / check | Nobody about |
 | empty street | 1 | letchworth-1 5, 6 | pixmore-way-roundabout | Nobody about |
-| indicator dark | 2 | kelso-1 10 | square-right / clear | Signal right, only the red tail light shows (the upright picture has it lit) |
 | empty street | 2 | kelso-1 1, 2, 6 | yetholm-right, river-pull-up | Nobody about, bare fields to one side |
 | empty street | 1 | barry-1 2, 9 | mileniwm-crossing, ceiniog-roundabout | Nobody about |
 | light not to be read | 1 | gillingham-3 1 | bowaters-out / approach | The red lights are turned half away and tiny among six heads |
 | never asked | 3 | birmingham-garretts-green-3 1, 2 | lea-village-roundabout | Neither question ever comes, in either of two traffic patterns: the car stands before traffic-9, which waits for the learner. The same at 52263600 |
-| indicator dark | 2 | gillingham-3 11 | hvd-move-off / clear | Signal right, only the red tail light shows |
-| indicator dark | 2 | birmingham-garretts-green-3 10 | mackadown-pull-up / stopped | "Cancel the signal", and the left lamp is dark: only the red tail light (lit in the upright picture) |
-| indicator dark | 2 | birmingham-south-yardley-1 5 | clay-pull-up / stopped | The same |
 | car on the line | 2 | gillingham-3 14 | bowaters-back / approach | 0.3 m over the line between two lanes, between lane 2 and the one that opens |
 | car on the line | 1 | birmingham-garretts-green-3 5, 6 | cooks-lights | Waits to turn right near the middle of its half, not up to the middle of the junction, 0.4 m over the lane line |
 | empty street | 1 | gillingham-3 12 | hoath-roundabout-back | Nobody about |
 | empty street | 1 | birmingham-garretts-green-3 13 | meadway-roundabout | Nobody about |
 | empty street | 1 | birmingham-south-yardley-1 14, 15 | vineries-mini | Nobody about in a street of houses |
 | empty street | 1 | derby-alvaston-1 3, 4 | raynesway-roundabout | Nobody about |
-| indicator dark | 2 | worksop-1 6 | claylands-pull-up / stopped | The same |
 | subject covered | 2 | worksop-1 12 | sandy-lane-emerge / approach | The pedestrian's head is behind the Sandy Lane name plate |
 | empty street | 1 | worksop-1 5, 9 | claylands-pull-up, babbage-crossing | Nobody about |
 | car on the line | 2 | chadderton-1 13 | greengate-crossing / approach | Its left wheels run along the line between the two lanes; "second exit", ahead |
-| indicator dark | 2 | burton-on-trent-1 2 | leave-test-centre / clear | Signal right, only the red tail light shows |
 | empty street | 2 | burton-on-trent-1 6-13 | Parkway, two roundabouts | Eight questions running with nobody on foot and no traffic, factories and car parks round about |
 | empty street | 1 | chadderton-1 6, 9, 10 | broadgate-move-off, mainway-roundabout | Nobody about |
 | empty street | 1 | bedford-1 1 | leave-test-centre | Nobody about |
 | words do not fit | 1 | burton-on-trent-1 12, 13 | wellington-roundabout | "The silver car" is mid grey, and nearly black in the second picture |
-| indicator dark | 2 | bedford-1 11 | gainsborough-left / clear | Signal left, only the red tail light shows (lit in the upright picture) |
-| indicator dark | 2 | chichester-1 14 | shopwhyke-pull-up / stopped | "Cancel the signal", and the left lamp shows only red |
 | subject covered | 2 | knaresborough-1 7 | york-road-lights / approach | The one crossing Wetherby Road stands right behind the traffic light's post, 16 pixels high |
 | odd walker | 1 | knaresborough-1 13 | car-park-right / approach | Two walk 0.2 m in one another at the left edge |
 | odd walker | 1 | sheffield-handsworth-1 9 | market-street-left / approach | One walks through someone waiting, 0.3 m in one another, far right |
@@ -54,15 +45,10 @@ Part 5 of 8, ff872499: 52 routes, 173 sheets, all looked at (chelmsford-1 at 522
 | empty street | 1 | clacton-on-sea-1 13, 14 | carnarvon-roundabout | Nobody about at a zebra, houses round about |
 | empty street | 1 | lairg-1 12, 14-16 | laundry-right, main-right | Nobody about; a village |
 | empty street | 1 | leeds-colton-mill-1 4 | skyliner-roundabout | Nobody about |
-| indicator dark | 2 | southport-liverpool-1 6 | portland-right / clear | Signal right, only red (lit in the upright picture) |
-| indicator dark | 2 | southport-liverpool-1 8 | portland-pull-up / stopped | "Cancel the signal", only red |
-| indicator dark | 2 | southport-liverpool-1 14 | part-right / clear | Signal right, only red |
-| indicator dark | 2 | leighton-buzzard-stanbridge-road-1 10 | lywood-right / clear | Signal right, only red |
 | subject covered | 1 | leighton-buzzard-stanbridge-road-1 10 | lywood-right / clear | The Weston Avenue name plate stands across the learner's car |
 | wrong signal | 2 | leighton-buzzard-stanbridge-road-1 11 | stanbridge-pedestrian / approach | Signals left with the turn before behind it, told to follow the road ahead |
 | words do not fit | 1 | southport-liverpool-1 13, 14 | part-right | "The grey car" is nearly black |
 | empty street | 1 | southport-liverpool-1 6 | portland-right / clear | Nobody about |
-| indicator dark | 2 | leighton-buzzard-stanbridge-road-1 14 | leighton-road-pull-up / stopped | "Cancel the signal", only red |
 | car on the line | 1 | maidstone-1 13 | armstrong-zebra / approach | 0.7 m over the middle of a road without a line; the parked car it passed is behind it, the way ahead free |
 | car on the line | 2 | maidstone-1 9 | sheals-pedestrian / held | Stands with its right wheels on the middle line, nothing to go round |
 | walks at the road | 1 | yeading-london-1 5, 15 | willow-tree-move-off, cygnet-mini | One each, crossing the pavement slantwise towards the kerb, no crossing |
@@ -76,20 +62,15 @@ Part 5 of 8, ff872499: 52 routes, 173 sheets, all looked at (chelmsford-1 at 522
 | subject covered | 1 | blackburn-with-darwen-1 9 | hector-right / clear | Seen from the car's left side: its right signal cannot be seen |
 | empty street | 1 | exeter-1 4, 5 | hennock-roundabout | Nobody about |
 | empty street | 1 | bromley-london-1 1, 3 | burnt-ash pull-up, move-off | Nobody about in a London street of houses |
-| empty street | 1 | blackburn-with-darwen-1 2 | commercial-pedestrian / held | Nobody on foot |
-| indicator dark | 2 | southall-london-1 4 | allenby-move-off / clear | Signal right, seen from the front: the lamp is dark (lit in the upright picture) |
-| indicator dark | 2 | southall-london-1 13 | fermoy-right / clear | Signal right, only red |
+| empty street | 1 | blackburn-with-darwen-1 2, 14 | commercial-pedestrian, commercial-return-pedestrian | Nobody on foot |
 | subject covered | 2 | blackburn-with-darwen-1 14 | commercial-return-pedestrian / approach | The one stepping out is seen only from the waist up behind a parked orange car, 18 pixels high |
 | subject covered | 1 | inverness-longman-drive-1 12 | longman-return-right / clear | The Lotland Street name plate stands across the learner's car |
-| empty street | 1 | blackburn-with-darwen-1 14 | commercial-return-pedestrian | Nobody counted near |
 | empty street | 1 | southall-london-1 9 | ruislip-pedestrian / held | Nobody but the one who crossed, in London |
 | empty street | 1 | inverness-longman-drive-1 3, 4, 9 | longman-right, lotland-right | Nobody about |
-| empty street | 1 | borehamwood-london-1 4 | balmoral-roundabout | Nobody about |
-| indicator dark | 2 | aberdeen-south-cove-1 14 | charleston-drive-emerge / clear | Signal right, only red |
+| empty street | 1 | borehamwood-london-1 4, 9, 11, 12 | three roundabouts | Nobody about |
 | words do not fit | 1 | aberdeen-south-cove-1 15, 16 | wellington-emerge | A STOP sign, line and word on the road; the text and the answer never say stop |
 | wrong signal | 1 | hinckley-1 2 | rugby-crossing / approach | Signals left well before the crossing, for the roundabout beyond it; the question is only about the crossing |
 | subject covered | 1 | hinckley-1 8 | pyeharps-emerge / clear | Seen from the car's left side: its right signal cannot be seen |
-| empty street | 1 | borehamwood-london-1 9, 11, 12 | furzehill-roundabout, stirling-corner | Nobody about |
 | empty street | 1 | aberdeen-south-cove-1 1, 2, 11 | wellington-roundabout, charleston-drive-turn | Nobody about |
 | empty street | 1 | hinckley-1 1, 7, 8 | brookside-lights, pyeharps-emerge | Nobody about among houses |
 | subject covered | 1 | newtown-1 2 | park-emerge / clear | Seen from the car's left side: its right signal cannot be seen |
@@ -107,11 +88,6 @@ Part 5 of 8, ff872499: 52 routes, 173 sheets, all looked at (chelmsford-1 at 522
 | subject covered | 1 | campbeltown-1 11, 12 | millknowe-left | A sign's post stands across the learner's car, before its rear wheel |
 | subject too small | 1 | blackburn-with-darwen-1 1 | commercial-pedestrian / approach | The one stepping out is pale on a pale road, far off: hardly to be seen without the ring |
 | empty street | 1 | campbeltown-1 14 | millknowe-pedestrian / held | Nobody but the one who crossed |
-| indicator dark | 2 | exeter-1 13 | homburg-roundabout / clear | Signal left, only red (lit in the upright picture) |
-| indicator dark | 2 | burton-on-trent-1 13 | wellington-roundabout / clear | Signal left, no lamp lit on the car's left side (lit in the upright picture) |
-| indicator dark | 2 | cardiff-llanishen-3 4 | avenue-emerge / clear | Signal left, no lamp lit on the car's left side |
-| indicator dark | 2 | leeds-colton-mill-1 15 | stile-hill-right / clear | Signal right, only red (lit in the upright picture) |
-| indicator dark | 2 | birmingham-garretts-green-3 12 | mackadown-move-off / clear | At 52263600: signal right, only red, on its side and upright |
-| indicator dark | 2 | chelmsford-1 11 | hamlet-move-off / clear | At 52263600: signal right, seen from the front: dark (lit in the upright picture) |
 | subject covered | 1 | colchester-1 12, sheffield-middlewood-road-1 3 | port-lane-emerge, leave-test-centre / clear | Seen from the car's left side: its right signal cannot be seen |
 | empty street | 1 | chelmsford-1 4, 5 | britvic-roundabout | At 52263600: nobody about |
+| indicator dark | 1 | sheffield-handsworth-1 14, kelso-1 10, gillingham-3 11, birmingham-garretts-green-3 10, birmingham-south-yardley-1 5, worksop-1 6, burton-on-trent-1 2, bedford-1 11, chichester-1 14, southport-liverpool-1 6, southport-liverpool-1 8, southport-liverpool-1 14, leighton-buzzard-stanbridge-road-1 10, leighton-buzzard-stanbridge-road-1 14, southall-london-1 4, southall-london-1 13, aberdeen-south-cove-1 14, exeter-1 13, burton-on-trent-1 13, cardiff-llanishen-3 4, leeds-colton-mill-1 15, birmingham-garretts-green-3 12, chelmsford-1 11 | clear, or stopped at the kerb | 23 of 272 pictures with a signal on show it dark. Not the app, as far as tried: at southport-liverpool-1 8 and 14 ten pictures 0.11 s apart show it flash, 0.33 s on, 0.33 s off. The round's own picture misses the lit half (questions.cjs, settle) |
