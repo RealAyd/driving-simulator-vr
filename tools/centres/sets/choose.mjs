@@ -9,6 +9,8 @@ const MOST={pull:1,meeting:1,walker:1,zebra:1,crossing:1,bus:1,works:1,ring:3,mi
 export const TWO={...MOST,walker:2};
 /** What a scenario loses right after one of its own kind: near what the best is worth, so only where the streets have little else. */
 const ALIKE=4;
+/** And on the same road as that one: more than any set is worth, so only where no way round makes a set without. */
+const TWICE=60;
 /** Skip ahead needs one stretch this long between scenarios, or after the last (metres). */
 const SKIP=200;
 
@@ -53,7 +55,7 @@ function best(W,offers,{pull=true,shares=()=>[],shared=SHARED,count=8,used=new S
       // (Room for those still to come.)
       if(o.said+(slots-k-1)*APART+60>W.length)break;
       const with_=shares(o),sh=with_.length?{...b.sh}:b.sh;if(with_.some(i=>(sh[i]=(sh[i]??0)+1)>shared))continue;
-      const known=b.known+(o.known?1:0),worth=want(o)*[1,.42,.12][n]+(o.known?known<=2?4.5:knownEach<3?-3:0:0)-(rare.families.has(f)&&b.few>=rare.each?4:0)-(b.last===f?ALIKE:0)-1.1*b.at.filter(q=>q===o.street).length-again.get(o);
+      const known=b.known+(o.known?1:0),worth=want(o)*[1,.42,.12][n]+(o.known?known<=2?4.5:knownEach<3?-3:0:0)-(rare.families.has(f)&&b.few>=rare.each?4:0)-(b.last===f?b.at.at(-1)===o.street?TWICE:ALIKE:0)-1.1*b.at.filter(q=>q===o.street).length-again.get(o);
       const e={sh,l:[...b.l,o],sc:b.sc+worth,n:{...b.n,[f]:n+1},known,few:b.few+(rare.families.has(f)?1:0),at:[...b.at,o.street],last:f,from:o.moveSaid??o.said,end:o.end,gap:b.gap||(b.l.length>0&&o.said-b.end>SKIP)};
       // (The kind it ends on goes with its key: the next one is weighed against it.)
       const key=`${o.key}|${Object.entries(e.n).sort().map(q=>q.join('')).join()}|${Math.min(2,known)}|${e.gap}|${Math.min(e.few,3)}|${Object.entries(sh).filter(q=>q[1]>=shared).map(q=>q[0]).join()}`,was=next.get(key);
