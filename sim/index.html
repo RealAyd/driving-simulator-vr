@@ -39,7 +39,21 @@ fetch('/api/visits',{method:'POST',credentials:'same-origin',keepalive:true,head
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Driving Practice">
-<title>Driving Practice Simulator (preview)</title>
+<title>UK Driving Test Simulator | Driving Practice</title>
+<!-- (tools/site/plugin.ts fills in the number of test centres.) -->
+<meta name="description" content="Mock tests and free drives on the roads round %TEST_CENTRES% UK test centres, with practice routes and guided lessons, in a 3D simulator on your phone or computer.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Driving Practice"><meta property="og:url" content="https://vr.drivingpractice.live/">
+<meta property="og:title" content="UK Driving Test Simulator | Driving Practice">
+<meta property="og:description" content="Mock tests and free drives on the roads round %TEST_CENTRES% UK test centres, with practice routes and guided lessons, in a 3D simulator on your phone or computer.">
+<meta property="og:image" content="https://vr.drivingpractice.live/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://vr.drivingpractice.live/#website","url":"https://vr.drivingpractice.live/","name":"Driving Practice","inLanguage":"en-GB","publisher":{"@id":"https://drivingpractice.live/#organisation"}},
+{"@type":"WebApplication","@id":"https://vr.drivingpractice.live/#app","url":"https://vr.drivingpractice.live/","name":"Driving Practice Simulator","applicationCategory":"EducationalApplication","inLanguage":"en-GB","image":"https://vr.drivingpractice.live/share.jpg",
+"featureList":["Test Route Scenarios","Mock test","Guided Practice","Free Drive"],"publisher":{"@type":"Organization","@id":"https://drivingpractice.live/#organisation","name":"Driving Practice","url":"https://drivingpractice.live/"}}
+]}
+</script>
 <link rel="canonical" href="https://vr.drivingpractice.live/">
 <script>
 /* The app's own code did not arrive (a connection lost, or a page from before an update), or this browser is too old to
@@ -1356,7 +1370,7 @@ start();
     <p class="unit">Test centre names, addresses and pass rates: Driver and Vehicle Standards Agency, contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>.</p>
     <p class="unit"><a href="legal/credits.html" target="_blank" rel="noopener">Credits</a></p>
     <p class="unit">Headset photo: <a href="https://www.flickr.com/photos/196388265@N05/52328573038" target="_blank" rel="noopener">“Meta Quest 2” by abx.justin</a>, cropped, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>.</p>
-    <p class="unit legal-links"><a href="legal/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="legal/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="legal/refunds.html" target="_blank" rel="noopener">Refunds</a> · <a href="legal/cookies.html" target="_blank" rel="noopener">Cookies</a> · <a href="support.html">Help and support</a> (or email <a href="mailto:support.drivingpractice@gmail.com">support.drivingpractice@gmail.com</a>)</p>
+    <p class="unit legal-links"><a href="test-centres.html" target="_blank" rel="noopener">Test centres</a> · <a href="legal/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="legal/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="legal/refunds.html" target="_blank" rel="noopener">Refunds</a> · <a href="legal/cookies.html" target="_blank" rel="noopener">Cookies</a> · <a href="support.html">Help and support</a> (or email <a href="mailto:support.drivingpractice@gmail.com">support.drivingpractice@gmail.com</a>)</p>
     <p class="unit">Business names and brand signs are shown where the map names them. Trademarks belong to their owners; no affiliation with or endorsement by any business is claimed.</p>
     <button id="about-close" class="primary" type="button">Close</button>
   </div>
