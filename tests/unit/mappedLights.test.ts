@@ -50,6 +50,11 @@ describe('lights the map has where a road is split in two',()=>{
     expect(own.stops.map(s=>s.roadId)).toEqual(['longfield-road-1500300484']);
     expect(lit(place,-68.4,101.7).some(s=>s.set===own)).toBe(false);
   });
+  it('none on side roads that end on a road the light is for, in the middle of it (Maidstone 1, Hayle Road)',async()=>{
+    const l=parseLocation(await raw('maidstone-route-1'));
+    expect(l.signals.flatMap(g=>g.stops).filter(s=>/-(28354975|305618656)$/.test(s.roadId))).toEqual([]);
+    expect(lit(l,-143.7,-344.4).map(s=>s.road)).toEqual(['hayle-road-28354960']);
+  });
   it('leaves alone a road that does not go on there',async()=>{
     const place=await raw('preston-route-2');place.roads=place.roads.filter(r=>!r.id.endsWith('-1308675998'));
     for(const g of place.signals)g.stops=g.stops.filter(s=>place.roads.some(r=>r.id===s.roadId));

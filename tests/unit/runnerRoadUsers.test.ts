@@ -472,6 +472,34 @@ describe('road users a question is about',()=>{
     expect(near(right,ways([{x:0,z:-130,radius:22,ring}],early))).toBe(true);
   });
 
+  it('one still to come round the roundabout stands at its own line while the learner is held up short of theirs, not out on the circle (Brentwood 3, Queen\'s Road)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,on=(deg:number)=>({x:20*Math.sin(deg*Math.PI/180),z:-130-20*Math.cos(deg*Math.PI/180)});
+    const ring=makeRingLanes([{centreline:Array.from({length:37},(_,i)=>on(i*10)),lanes:{count:1,width:4}}],[]);
+    // In from the right, and round towards where the learner's car is to go in.
+    const path=[...line({x:90,z:-130},{x:22,z:-130},34),...Array.from({length:15},(_,i)=>on(90+i*5))],mark=on(150);
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'ring-car',name:'black car',colour:'#1f2328',speed:8,kind:'car',path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-104)},when:{actor:'ring-car',at:mark}}},instructAt:at(-20),endAt:at(-200),quiet:[],starts:[{actor:'ring-car',at:at(-20),delay:0}]}]};
+    const spot=(d:number)=>{for(let i=1;i<path.length;i++){const a=path[i-1]!,b=path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);if(d<=l)return {x:a.x+(b.x-a.x)*d/l,z:a.z+(b.z-a.z)*d/l};d-=l}return path.at(-1)!};
+    let z=-97,speed=8,rolls=0,ahead=false;
+    const x={started:true,present:true,travelled:20,speed,pace:null as number|null,path,pose:{position:{x:0,y:0,z:0},heading:-Math.PI/2},setTiming:still,reset:still};
+    const scene={car:()=>({x:0,z,heading:0,speed:rolls,steerAngle:0}),actor:()=>x,traffic:()=>ahead?[{id:'traffic-1',x:0,z:z-5.5,heading:0,speed:1,halfWidth:.9,halfLength:2.2,why:''}]:[],junctions:()=>[{x:0,z:-130,radius:22,ring}],setSignal:still,say:still,freeze:still,finished:still,paused:still} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,line(at(0),at(-400),40),LEARNER_CAR,scene);
+    runner.begin(null);
+    const run=(seconds:number)=>{for(let t=0;t<seconds;t+=1/60){z-=rolls/60;if(rolls)runner.controls();runner.update();speed+=Math.max(-3/60,Math.min(2/60,(x.pace??8)-speed));x.travelled+=speed/60;x.speed=speed;Object.assign(x.pose.position,spot(x.travelled))}};
+    run(9);
+    expect(speed,'standing').toBeLessThan(.1);
+    expect(x.pose.position.x-2.15,'its nose, short of the circle').toBeGreaterThan(22);
+    expect(x.pose.position.x,'at its line, not far back').toBeLessThan(29);
+    // The learner's car at its line: it comes.
+    z=-104;run(8);
+    expect(x.pose.position.x,'on its way round').toBeLessThan(mark.x);
+    // Rolling up behind an everyday car still to go in: it stands there too (Newry 1, Barrow 1).
+    const far=(front:boolean)=>{z=-91;rolls=1;ahead=front;speed=8;x.travelled=30;x.speed=8;x.pace=null;runner.begin(null);run(9);return x.pose.position.x};
+    expect(far(true)-2.15,'behind one').toBeGreaterThan(22);
+    expect(far(false)-2.15,'nobody in front').toBeLessThan(22);
+  });
+
   it('the road user of the next question does not set off while one at the same place is still to be asked (Stafford 2, Mahogany Drive: the cyclist 16 m past)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z}),path=[{x:3,z:0},{x:3,z:-200}];
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,stand={...place,pause:{kind:'stop' as const,at:at(-100)}},check={...go,id:'check'};
@@ -665,6 +693,7 @@ describe('road users a question is about',()=>{
     expect(none).toBeLessThan(-39);
     expect(offAt({right:3.5,heading:Math.PI/2}),'going by the other way').toBeCloseTo(none,0);
     expect(offAt({right:0,heading:-Math.PI/2}),'in its own lane').not.toBeCloseTo(none,0);
+    expect(offAt({right:2.05,heading:Math.PI/2}),'going by with no room between them (Nuneaton 1: a bus)').not.toBeCloseTo(none,0);
   });
 
   it('one whose way begins beside the car sets off once the car has driven on (Upton 2, Ford Road: 7 m from it)',()=>{
