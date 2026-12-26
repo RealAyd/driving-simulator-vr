@@ -37,6 +37,28 @@ describe('road users a question is about',()=>{
     expect(drive(route,line(at(0),at(-400),40),{'island-pedestrian':walker},clear.id)).toMatchObject({asked:true});
   });
 
+  describe('everyday traffic standing on the way of one of the route\'s own, the learner behind that one, is asked to make way',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const stage=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[stage.id]!;
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{...from.actors[0]!,id:'own-car',kind:'car',path:[at(-20),at(-300)]}],challenges:[{...first,stages:[stage],place:{[stage.id]:{...place,pause:{kind:'stop',at:at(-200)}}},instructAt:at(-150),endAt:at(-250),quiet:[],starts:[]}]};
+    /** Who is asked, and when: one standing `d` metres in front of the route's own car, `x` to the side. */
+    const asked=(d:number,x=0)=>{
+      const own={started:true,present:true,speed:0,travelled:40,path:route.actors[0]!.path,pose:{position:{x:0,y:0,z:-60},heading:0},setTiming:still,reset:still};
+      let now=0;const by:Array<{id:string;t:number}>=[];
+      drive(route,line(at(0),at(-400),40),{'own-car':own},stage.id,60,t=>{now=t;return [{id:'traffic-1',x,z:-60-d,heading:Math.PI,speed:0,halfWidth:.9,halfLength:2.2,why:'letting learner by'}]},undefined,id=>{by.push({id,t:now})});
+      return by[0];
+    };
+    it('also a hand\'s width further off than it is looked for at first (Cardiff Llanishen 4, Parc Tŷ Glas: 12.06 m, and the learner\'s car stood there for good)',()=>{
+      expect(asked(11.9)!.t).toBeLessThan(9);
+      expect(asked(12.06)).toMatchObject({id:'traffic-1'});
+      expect(asked(12.06)!.t).toBeLessThan(11);
+    });
+    it('and further off still after longer, but nobody off its way',()=>{
+      expect(asked(25)!.t).toBeLessThan(25);
+      expect(asked(25,8)).toBeUndefined();
+    });
+  });
+
   describe('the answer to go, with the road user it names gone by, comes',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,quiet=[{x:0,z:-120,radius:30}];
