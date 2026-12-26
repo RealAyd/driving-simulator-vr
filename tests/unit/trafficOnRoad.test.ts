@@ -110,6 +110,30 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     expect(placed).toBeGreaterThan(500);
   },60_000);
 
+  // Before: a car came back out of a turning head a few metres long on to the close it had come up, round a curve over the grass
+  // (off the road for a second or more at 50 of the 350 places). One 15 m long or more is driven round, on the road.
+  it('no car comes round in a turning head too short for it: loops, and the arms of a T',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    type Way={road:{id:string};dir:1|-1;make():object};
+    for(const [file,close,head,comesRound] of [
+      ['centres/swindon','lomond-close-11101929','lomond-close-142657238',false],['centres/atherton-manchester','knights-close-731532786','residential-796919969',false],
+      ['centres/haddington','gourlaybank-4891215','gourlaybank-1190212578',false],['centres/berwick-on-tweed','osborne-crescent-79683279','osborne-crescent-1225853447',true],
+    ] as const){
+      const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/${file}.json.gz`)).toString()).location);
+      prepareRoundabouts(loc);
+      const traffic=new Traffic(loc,{count:0,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {
+        location:{roads:object[]};legOf(road:object,dir:1|-1):{exit?:unknown};waysOn(leg:object,kind:string):Way[]};
+      const road=traffic.location.roads.find(r=>(r as {id:string}).id===close)!;
+      let into=0,back=0;
+      for(const dir of [1,-1] as const){
+        let leg=traffic.legOf(road,dir);for(let i=0;leg.exit&&i<20;i++)leg=traffic.legOf(road,dir);
+        for(const way of traffic.waysOn(leg,'car').filter(w=>w.road.id===head)){into++;if(traffic.waysOn(way.make(),'car').some(w=>w.road.id===close))back++}
+      }
+      if(comesRound)expect(into,close).toBeGreaterThan(0);
+      expect(back>0,close).toBe(comesRound);
+    }
+  },60_000);
+
   // Before: a car turned off into the 4 m of Ingles Mews on the map and parked there, its back across Christchurch Road, with
   // the learner behind it for the rest of the drive.
   it('no car turns off into a dead end too short to stand in (Folkestone, Ingles Mews)',async()=>{

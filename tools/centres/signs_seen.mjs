@@ -11,8 +11,8 @@ import fs from 'node:fs';
 import {engine,cumOf,at,dist} from './draft/lib.mjs';
 const args=process.argv.slice(2),ids=args.filter(a=>!a.startsWith('--')),[k,n]=(args.find(a=>a.startsWith('--part='))?.slice(7)??'1/1').split('/').map(Number),LIST=args.includes('--list'),JSONF=args.find(a=>a.startsWith('--json='))?.slice(7);
 const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),F=await E.L('/src/decision/framing.ts'),{surfaceAt,sampleRoad,pointAtAlong,roadHalfWidth,insidePolygon}=await E.L('/src/world/roadGeometry.ts');
-const {segDistance}=await E.L('/tests/unit/decisionDrive.ts'),{zebraBeacons}=await E.L('/src/world/zebraBeacons.ts'),{junctionMouths}=await E.L('/src/world/junctionControls.ts'),{limitChangeInto}=await E.L('/src/world/signage.ts'),{polesOf}=await E.L('/src/world/lightView.ts'),{CAR_MODELS,parkedSize}=await E.L('/src/assets/carSpecs.ts');
-const EYE=1.2,NEAR=10,FAR=40,STEP=2.5,ACROSS=Math.cos(45*Math.PI/180),GRID=[-.8,-.4,0,.4,.8].flatMap(u=>[-.6,0,.6].map(v=>[u,v])),NEEDED=new Set(['give-way','stop','speed-limit','roundabout-ahead','keep-left','mini-roundabout','school','beacon']);
+const {segDistance}=await E.L('/tests/unit/decisionDrive.ts'),{oneWayEnds}=await E.L('/src/world/oneWay.ts'),{zebraBeacons}=await E.L('/src/world/zebraBeacons.ts'),{junctionMouths}=await E.L('/src/world/junctionControls.ts'),{limitChangeInto}=await E.L('/src/world/signage.ts'),{polesOf}=await E.L('/src/world/lightView.ts'),{CAR_MODELS,parkedSize}=await E.L('/src/assets/carSpecs.ts');
+const EYE=1.2,NEAR=10,FAR=40,STEP=2.5,ACROSS=Math.cos(45*Math.PI/180),GRID=[-.8,-.4,0,.4,.8].flatMap(u=>[-.6,0,.6].map(v=>[u,v])),NEEDED=new Set(['give-way','stop','speed-limit','roundabout-ahead','keep-left','mini-roundabout','school','beacon','one-way']);
 const rows=[],sum={scenes:0,passed:{},whole:{},short:{},causes:{},posts:{},missing:{}},add=(o,key)=>{o[key]=(o[key]??0)+1};
 const note=(scene,what,kind,p,more='')=>{rows.push({scene,what,kind,x:+p.x.toFixed(1),z:+p.z.toFixed(1),more});if(LIST)console.log(scene,what,kind,`${p.x.toFixed(1)},${p.z.toFixed(1)}`,more)};
 for(const id of (ids.length?ids:[...new Set(ALL_ROUTES.map(r=>r.scene))]).filter((_,i)=>i%n===k-1)){
@@ -104,6 +104,15 @@ for(const id of (ids.length?ids:[...new Set(ALL_ROUTES.map(r=>r.scene))]).filter
     said.add(p.id.slice(0,-2)+q.id.slice(0,-2));
     const what=p.face.mph===q.face.mph?'the same limit twice within 50 m':'two limits within 50 m',way=onWay(p);add(sum.missing,what+(way?' on the way':''));note(id,'odds',what,p,`${p.face.mph} ${p.id}, ${q.face.mph} ${q.id} ${along.toFixed(0)} m${way?' on the way':''}`);
   }));
+  // (One-way streets: their ends, those with a sign, and a no entry the learner is sent past.)
+  for(const {road,out} of oneWayEnds(place)){
+    const n=out?['l','r'].filter(s=>have.has(`no-entry-${road.id}-${s}`)).length:+have.has(`one-way-${road.id}`);
+    add(sum.oneWay??={},out?`way out, ${n} no entry signs`:`way in, ${n} one-way signs`);
+    if(out&&n)for(const {r,w,c} of ways){
+      const q=pointAtAlong(road,cumOf(road.centreline).at(-1)-3),d=q.direction;let i=0;w.forEach((v,j)=>{if(dist(v,q)<dist(w[i],q))i=j});
+      const g=at(w,c,c[i]);if(dist(w[i],q)<roadHalfWidth(road)&&g.dx*d.x+g.dz*d.z<-.7){add(sum.missing,'a no entry the learner is sent past');note(id,'odds','sent past a no entry',q,`${r.id} ${road.id}`)}
+    }
+  }
   const nearest=p=>place.roads.reduce((m,q)=>{if(!q.centreline.some(v=>Math.hypot(v.x-p.x,v.z-p.z)<250))return m;const d=sampleRoad(q,p.x,p.z).distance;return d<m.d?{q,d}:m},{q:null,d:12}).q;
   for(const {r,w,c} of ways){
     let against=0;

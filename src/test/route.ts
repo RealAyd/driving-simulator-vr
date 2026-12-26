@@ -1,6 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {leftLane} from '../world/roadLanes';
-import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad} from '../world/roadGeometry';
+import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {joinsJunction} from '../world/miniRoundabout';
 import {ahead as roundFrom,project,ringLanes,type RingLanes} from '../world/roundaboutLanes';
@@ -91,13 +91,17 @@ const UNNAMED_MIN=40;
  * again; a long test in a small area has to go back over some streets). */
 const TURNS_INTO_PER_3KM=2;
 
+/** How far the way has turned over the last junctions, each straight after the one before (radians), and the leg to the last. */
+export interface Behind{swing:number;leg?:RouteLeg}
 /** A way taken at a junction: the road, the way along it and where it is joined. */
 export const wayKey=(o:{road:Road;dir:1|-1;from:number})=>`${o.road.id}|${o.dir}|${Math.round(o.from)}`;
 const NONE:ReadonlySet<string>=new Set();
 
 interface Option{road:Road;dir:1|-1;from:number;angle:number;
   /** The turn measured further along the new road (20 m): a road that bends straight back is a U-turn in effect. */
-  overall:number}
+  overall:number;
+  /** The two roads only come close here, with a kerb between them: no way for a car, however the map lies. */
+  kerb?:true}
 interface Decision{road:Road;dir:1|-1;along:number;at:Vec2;kind:'side'|'end';options:Option[];roundabout:boolean;straight:Option|null;crossroads:boolean}
 
 /** A road's end this near another road joins it (metres). */
@@ -189,6 +193,7 @@ export class RoadNetwork{
     for(const e of [...(this.sideRoads.get(road)??[])].sort((p,q)=>dir*(p.along-q.along))){
       const p=pointAtAlong(road,e.along);
       const o=optionFrom(e,e.along);
+      if(this.kerbBetween(pointAtAlong(e.road,o.from),p,e.road,road))o.kerb=true;
       // Not a side road that doubles back (joining at a sharp angle): almost a U-turn, not a test manoeuvre.
       if(!this.fit(o))continue;
       // A road joining opposite, within a few metres: a crossroads.
@@ -206,8 +211,9 @@ export class RoadNetwork{
       if(other===road||other.level!==road.level||!nearRoad(other,end.x,end.z,7))continue;
       const at=sampleRoad(other,end.x,end.z);
       if(at.distance>7||at.along<3||at.along>len(other)-3)continue;
-      options.push(optionFrom({road:other,dir:1},endAlong,at.along));
-      if(!other.oneway)options.push(optionFrom({road:other,dir:-1},endAlong,at.along));
+      const kerb=this.kerbBetween(end,pointAtAlong(other,at.along),road,other)?{kerb:true as const}:{};
+      options.push({...optionFrom({road:other,dir:1},endAlong,at.along),...kerb});
+      if(!other.oneway)options.push({...optionFrom({road:other,dir:-1},endAlong,at.along),...kerb});
     }
     const n=this.nodes[node]!;
     // At a mini-roundabout every exit counts (they are numbered); elsewhere no doubling back.
@@ -216,6 +222,15 @@ export class RoadNetwork{
     const crossroads=!!straight&&options.some(o=>o.angle<-.6)&&options.some(o=>o.angle>.6);
     out.push({road,dir,along:endAlong,at:n.junction?{x:n.x,z:n.z}:{x:end.x,z:end.z},kind:'end',options,roundabout:n.junction,straight,crossroads});
     return out;
+  }
+
+  /** From the end of one road to the middle of another it comes close to: pavement or an island on the way. */
+  private kerbBetween(a:Vec2,b:Vec2,from:Road,to:Road):boolean{
+    const d=Math.hypot(b.x-a.x,b.z-a.z);
+    // (On to its carriageway already.)
+    if(d<roadHalfWidth(to)+.3)return false;
+    for(let s=0;s<d;s+=.5){const k=surfaceAt(this.location,a.x+(b.x-a.x)*s/d,a.z+(b.z-a.z)*s/d);if(k&&k.kind!=='carriageway')return true}
+    return false;
   }
 
   /**
@@ -228,7 +243,7 @@ export class RoadNetwork{
     let best:Route={steps:[],legs:[],length:0};
     for(let attempt=0;attempt<60;attempt++){
       const steps:RouteStep[]=[],legs:RouteLeg[]=[];
-      let pos=start,distance=0,ok=true,lastSay='',stuck=false;
+      let pos=start,distance=0,ok=true,lastSay='',stuck=false,behind:Behind={swing:0};
       // Roads already driven: a route should not go round the same block twice.
       const key=(r:Road)=>r.name??r.id;
       const driven=new Map<string,number>([[key(start.road),1]]);
@@ -239,21 +254,13 @@ export class RoadNetwork{
       const lately=(r:Road)=>entered.slice(-RECENT).includes(key(r))||uses(r)>=most;
       const forced=[...(options.forced??[])];
       const want=(d:Decision,o:Option)=>options.prefer?.(this.choice(d,o))??0;
-      /** How far the way has turned over the last junctions, each straight after the one before (radians). */
-      let swing=0;
       while(distance<target&&steps.length<80){
         // (Not where it cannot get round: a sharp turn between narrow kerbs, or two turnings one after another that bring it back the way
         // it came, round the island of a split mouth. Bletchley, Rickley Lane.)
-        const from=pos,soon=(d:Decision)=>Math.abs(d.along-from.along)<ONE_AFTER,swung=(d:Decision,o:Option)=>(soon(d)?swing:0)+o.angle;
-        const round=(d:Decision,o:Option)=>{
-          if(Math.abs(swung(d,o))<=HAIRPIN&&Math.abs(o.angle)<=SHARP)return true;
-          const before=soon(d)?legs.at(-1):undefined,here={road:from.road,dir:from.dir,from:from.along,to:d.along};
-          return options.canTurn!([...before?[before]:[],here,{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]);
-        };
+        const from=pos,back=behind,gets=options.canTurn;
         const ds=this.decisions(pos).map(d=>{
-          if(!options.canTurn)return d;
-          // (Nor off a roundabout by a way out right beside the way in, on its left: the car went on round the ring and off it over the grass, again and again.)
-          const left=d.options.filter(o=>d.roundabout?!this.hardBy(d.at,from,o):round(d,o));
+          if(!gets)return d;
+          const left=d.options.filter(o=>this.canGo(back,from,d,o,gets));
           return left.length===d.options.length?d:{...d,options:left,straight:d.straight&&left.includes(d.straight)?d.straight:null};
         }).filter(d=>d.kind==='end'||d.options.length>0);
         // A road that ends in a dead end (the edge of the area): the last side road off it is the way on.
@@ -327,8 +334,8 @@ export class RoadNetwork{
         }
         if(!ok||!taken||stuck)break;
         const {d,o}=taken;
+        behind=this.past(behind,pos,d,o);
         distance+=Math.abs(d.along-pos.along);
-        swing=d.roundabout?0:swung(d,o);
         let turn:Turn=Math.abs(o.angle)<.6?'ahead':o.angle>0?'right':'left';
         let say:string;
         let exit:number|undefined,exits:number|undefined;
@@ -462,30 +469,45 @@ export class RoadNetwork{
     return {kind,turn:Math.abs(o.angle)<.6?'ahead':o.angle>0?'right':'left',crossroads:d.crossroads,at:d.at};
   }
 
+  /** What is behind the car once it has gone from `pos` through `d` by `o`. */
+  private past(b:Behind,pos:RoadPos,d:Decision,o:Option):Behind{
+    return {swing:d.roundabout?0:(Math.abs(d.along-pos.along)<ONE_AFTER?b.swing:0)+o.angle,leg:{road:pos.road,dir:pos.dir,from:pos.along,to:d.along}};
+  }
+  /** Whether the car can go that way: not over a kerb; not off a roundabout right beside the way on to it, on its left (the car went
+   * on round the ring and off it over the grass, again and again); and where it is sharp, or brings it back the way it came, only if
+   * there is room to get round. */
+  private canGo(b:Behind,pos:RoadPos,d:Decision,o:Option,canTurn:(legs:readonly RouteLeg[])=>boolean):boolean{
+    if(o.kerb)return false;
+    if(d.roundabout)return !this.hardBy(d.at,pos,o);
+    const soon=Math.abs(d.along-pos.along)<ONE_AFTER;
+    if(Math.abs((soon?b.swing:0)+o.angle)<=HAIRPIN&&Math.abs(o.angle)<=SHARP)return true;
+    return canTurn([...soon&&b.leg?[b.leg]:[],{road:pos.road,dir:pos.dir,from:pos.along,to:d.along},{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]);
+  }
+
   /**
    * The roads to take from `start` to the nearest junction a lesson needs (`goal`), through it, by the shortest
    * way (within `reach` metres); null when there is none.
    */
-  wayTo(start:RoadPos,goal:(j:JunctionChoice)=>boolean,seed=1,reach=1600):{way:Array<{road:Road;dir:1|-1}>;at:Vec2;end:RoadPos}|null{
+  wayTo(start:RoadPos,goal:(j:JunctionChoice)=>boolean,seed=1,reach=1600,canTurn:(legs:readonly RouteLeg[])=>boolean=()=>true,behind:Behind={swing:0}):{way:Array<{road:Road;dir:1|-1}>;at:Vec2;end:RoadPos;behind:Behind}|null{
     const key=(p:RoadPos)=>`${p.road.id}|${p.dir}|${Math.round(p.along)}`;
     const dist=new Map<string,number>([[key(start),0]]);
     const prev=new Map<string,{from:string;road:Road;dir:1|-1}>();
-    const open:Array<[number,RoadPos]>=[[0,start]];
-    let best:{cost:number;from:string;through:Option;at:Vec2}|null=null;
+    const open:Array<[number,RoadPos]>=[[0,start]],came=new Map<string,Behind>([[key(start),behind]]);
+    let best:{cost:number;from:string;through:Option;at:Vec2;behind:Behind}|null=null;
     while(open.length){
       open.sort((a,b)=>a[0]-b[0]);
       const [cost,pos]=open.shift()!,k=key(pos);
       if(cost>(dist.get(k)??Infinity)||cost>reach||(best&&cost>=best.cost))continue;
       for(const d of this.decisions(pos)){
-        const c=cost+Math.abs(d.along-pos.along);
+        const c=cost+Math.abs(d.along-pos.along),back=came.get(k)??{swing:0},options=d.options.filter(o=>this.canGo(back,pos,d,o,canTurn));
         // (In a small area where nothing leads on far, as the planner does: what leaves room to drive on.)
-        let viable=d.options.filter(o=>this.leadsOn(o));
-        if(viable.length===0)viable=d.options.filter(o=>this.reach(o)>=MIN_ONWARD);
+        let viable=options.filter(o=>this.leadsOn(o));
+        if(viable.length===0)viable=options.filter(o=>this.reach(o)>=MIN_ONWARD);
         const through=viable.filter(o=>goal(this.choice(d,o)));
-        if(through.length&&(!best||c<best.cost))best={cost:c,from:k,through:through[Math.abs(seed)%through.length]!,at:d.at};
+        if(through.length&&(!best||c<best.cost)){const o=through[Math.abs(seed)%through.length]!;best={cost:c,from:k,through:o,at:d.at,behind:this.past(back,pos,d,o)}}
         for(const o of viable){
           const np:RoadPos={road:o.road,dir:o.dir,along:o.from},nk=key(np);
-          if(c<(dist.get(nk)??Infinity)){dist.set(nk,c);prev.set(nk,{from:k,road:o.road,dir:o.dir});open.push([c,np])}
+          if(c<(dist.get(nk)??Infinity)){dist.set(nk,c);came.set(nk,this.past(back,pos,d,o));prev.set(nk,{from:k,road:o.road,dir:o.dir});open.push([c,np])}
         }
       }
     }
@@ -493,7 +515,7 @@ export class RoadNetwork{
     const way:Array<{road:Road;dir:1|-1}>=[];
     for(let k=best.from;prev.has(k);k=prev.get(k)!.from)way.unshift({road:prev.get(k)!.road,dir:prev.get(k)!.dir});
     way.push({road:best.through.road,dir:best.through.dir});
-    return {way,at:best.at,end:{road:best.through.road,dir:best.through.dir,along:best.through.from}};
+    return {way,at:best.at,end:{road:best.through.road,dir:best.through.dir,along:best.through.from},behind:best.behind};
   }
 
   /**

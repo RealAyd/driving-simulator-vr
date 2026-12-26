@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'cressex-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-532.4,-308.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Cressex Link. They are red.'}},
-  'cressex-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-313.9,-331.0)},panel:'right',when:{actor:'cressex-zebra-pedestrian',at:p(-271.3,-332.7)},frame:{yaw:0,pitch:44,shift:4},
+  'cressex-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-313.8,-332.9)},panel:'right',when:{actor:'cressex-zebra-pedestrian',at:p(-271.3,-332.7)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Cressex Road, the crossing just ahead.'}},
   'marlow-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(151.3,-252.4)},when:{actor:'marlow-mini-car',at:p(156.5,-223.4)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
@@ -249,9 +249,9 @@ export const HIGH_WYCOMBE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(-238.0,-325.6),
       quiet:[{x:-272,z:-329,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-313.9,-331.0)},frame:{yaw:0,pitch:24},state:'On Cressex Road, the crossing ahead.'},
-        zebra:{pause:{kind:'stop',at:p(-280.9,-331.1)},when:{actor:'cressex-zebra-pedestrian',at:p(-271.5,-330.5)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-280.9,-331.1)},when:{actor:'cressex-zebra-pedestrian',at:p(-271.9,-326.1)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        approach:{pause:{kind:'moving',at:p(-313.8,-332.9)},frame:{yaw:0,pitch:24},state:'On Cressex Road, the crossing ahead.'},
+        zebra:{pause:{kind:'stop',at:p(-280.9,-331.5)},when:{actor:'cressex-zebra-pedestrian',at:p(-271.5,-330.5)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-280.9,-331.5)},when:{actor:'cressex-zebra-pedestrian',at:p(-271.9,-326.1)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {

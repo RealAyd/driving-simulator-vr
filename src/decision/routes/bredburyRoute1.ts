@@ -60,7 +60,8 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-232.2,-445.3],[-185.7,-55.7],[-165.8,334.0],[-33.2,356.2],[199.0,311.7],[611.4,141.4],[881.4,74.5],[1107.7,259.2],[1212.2,648.4],[1035.4,1009.5],[878.0,927.5],[822.1,749.2],[520,491],[-99.5,378.5],[-186,40],[-119.4,-334.0],[-265.3,-434.1],[-396.0,-562.2]]),
   // Pulled in 0.5 m on Stockport Road East (no side roads along this stretch, and room for the cyclist to pass), and eased
   // 0.6 m right at the left turn off Lingard Lane into the service road: the line cut the corner's kerb.
-  shifts:[{from:p(696.3,117.1),to:p(725.3,109.4),left:.5},{from:p(-119.8,-450),to:p(-126.6,-456),left:-.6},
+  // (Well to its own side where Stockport Road West's two halves join: whoever waits there coming the other way was touched.)
+  shifts:[{from:p(116.5,322.4),to:p(125.2,319.7),left:.7,ease:7},{from:p(696.3,117.1),to:p(725.3,109.4),left:.5},{from:p(-119.8,-450),to:p(-126.6,-456),left:-.6},
     // (Wide into the sharp right turn at the Ashton Road lights: from the middle of its lane the car ran on over the far kerb.)
     {from:p(-157.7,415.3),to:p(-160.6,415.9),left:.7}],
   actors:[

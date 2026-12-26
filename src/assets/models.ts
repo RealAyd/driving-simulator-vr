@@ -382,7 +382,9 @@ export interface ParkedCar{model:CarModelId;colour:string;x:number;y:number;z:nu
  * baked into the vertices): a single draw call however many cars there are.
  * A car whose model is missing is drawn as a plain box of the same size.
  */
-export function bakeParkedCars(scene:Scene,parent:TransformNode,cars:ParkedCar[],models:Map<CarModelId,CarModel|null>,stream:StreamRange|null=null):CellStream{
+export function bakeParkedCars(scene:Scene,parent:TransformNode,cars:ParkedCar[],models:Map<CarModelId,CarModel|null>,stream:StreamRange|null=null):CellStream&{
+  /** Those not standing there for now (roadworks), until told otherwise: the meshes built again for it. */
+  without(away:(car:ParkedCar)=>boolean):Mesh[]}{
   const material=new StandardMaterial('parked-cars',scene);
   material.specularColor=new Color3(.22,.22,.22);
   material.backFaceCulling=false;
@@ -395,11 +397,16 @@ export function bakeParkedCars(scene:Scene,parent:TransformNode,cars:ParkedCar[]
     const key=`${Math.floor(car.x/100)},${Math.floor(car.z/100)}`;
     (sections.get(key)??sections.set(key,[]).get(key)!).push(car);
   }
-  return new CellStream(100,sections.keys(),function*(key){
-    const mesh=yield* bakeSection(scene,parent,`parked-cars-${key}`,sections.get(key)!,models,material);
+  let gone=new Set<ParkedCar>();
+  const cells=new CellStream(100,sections.keys(),function*(key){
+    const mesh=yield* bakeSection(scene,parent,`parked-cars-${key}`,sections.get(key)!.filter(c=>!gone.has(c)),models,material);
     mesh.addLODLevel(160,null);
     return [mesh];
   },stream);
+  return Object.assign(cells,{without(away:(car:ParkedCar)=>boolean){
+    const next=new Set(cars.filter(away)),keys=new Set([...gone,...next].filter(c=>gone.has(c)!==next.has(c)).map(c=>`${Math.floor(c.x/100)},${Math.floor(c.z/100)}`));
+    gone=next;return cells.again(keys);
+  }});
 }
 
 /** A shape of our own among them (a van), at its place. */

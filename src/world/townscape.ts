@@ -1,3 +1,5 @@
+import {inWayOf} from './roadworks/place';
+import {placeWorks} from './roadworks/works';
 import {headingFromDirection,type Block,type Building,type Location,type Vec2} from '../contracts';
 import type {Palette,StreetLayout,Tree} from './streetscape';
 import {WORK} from '../actors/vehicleKinds';
@@ -489,6 +491,12 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   const clear=location.kerbClear;
   if(clear?.length){
     const inWay=(p:Vec2)=>clear.some(c=>Math.hypot(c.x-p.x,c.z-p.z)<.5);
+    out.cars=out.cars.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c)));
+    out.colliders=out.colliders.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c.position)));
+  }
+  // (Nor where the place has roadworks.)
+  if(location.works?.length){
+    const inWay=inWayOf(placeWorks(location));
     out.cars=out.cars.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c)));
     out.colliders=out.colliders.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c.position)));
   }

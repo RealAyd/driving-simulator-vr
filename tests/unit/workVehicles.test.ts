@@ -9,6 +9,8 @@ import {routeParking,startRoads} from '../../src/decision/plan';
 import {boxesOverlap,overlapDepth} from '../../src/world/obstacles';
 import {parkVans} from '../../src/world/parkedVans';
 import {pointAtAlong,surfaceAt} from '../../src/world/roadGeometry';
+import {roadLength} from '../../src/world/roadParts';
+import type {Works} from '../../src/world/roadworks/works';
 import {kerbFootprints} from '../../src/world/townscape';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import centres from '../../content/centres/test-centres.json';
@@ -86,6 +88,17 @@ describe('how they drive',()=>{
     expect(seen).toBeGreaterThan(200);
     expect([...narrow]).toEqual([]);
     expect(over/seen).toBeLessThan(.005);
+  },240_000);
+  it('lorries keep off a road half closed by roadworks, one they use otherwise',async()=>{
+    const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='aylesbury-1')!),used=async(works:Works[])=>{
+      const {traffic,run}=await streets('aylesbury-1',LORRIES,6,{works}),on=new Map<string,number>();
+      run(120,()=>{for(const c of traffic.cars)if(c.visible&&isBig(c.kind)){const id=legOf(traffic,c).road?.id;if(id)on.set(id,(on.get(id)??0)+1)}});
+      return on;
+    };
+    const free=await used([]),[id]=[...free].filter(([id])=>!place.roads.find(r=>r.id===id)!.oneway).sort((a,b)=>b[1]-a[1])[0]!,road=place.roads.find(r=>r.id===id)!;
+    const shut=await used([{id:'works',road,from:roadLength(road)/2,dir:1,length:20,lights:false,things:[]}]);
+    expect(shut.size).toBeGreaterThan(0);
+    expect(shut.get(id)??0).toBe(0);
   },240_000);
   it('a close, a residential street and a narrow one-way street are not wide roads',async()=>{
     const {place}=await streets('aylesbury-1',[],0),of=(name:string)=>place.roads.filter(r=>r.id.startsWith(name));
