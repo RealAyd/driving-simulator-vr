@@ -46,7 +46,8 @@ export const ROCHDALE_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   briefing:'Rochdale (Manchester), Kingsway and Milnrow Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-15.0,z:371.5,headingDeg:128},
   through:pts([[-3,381],[45,408],[95,360],[131,205],[251,-45],[331,-204],[393,-355],[434,-440],[485,-549],[495,-564],[422,-570],[238,-532],[-50,-413],[-340,-260],[-365,-200],[-334,-31],[-289,88],[-236,74],[-236,74],[-223,150],[-150,213],[-77,210],[-73,256],[-55,321]]),
-  shifts:[{from:p(-103.8,-366.5),to:p(-123.2,-350.8),left:0.5}],
+  // (On its own side where the two halves of Kingsway join: it went in towards the middle there, .2 m from a car coming the other way.)
+  shifts:[{from:p(102.5,330.5),to:p(104.2,321.9),left:.6,ease:8},{from:p(-103.8,-366.5),to:p(-123.2,-350.8),left:0.5}],
   actors:[
     {id:'kingsway-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',path:pts(KINGSWAY_PEDESTRIAN)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CROSSING_PEDESTRIAN)},

@@ -118,6 +118,11 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
   const out:Marking[]=[],roads=new Map(location.roads.map(r=>[r.id,r]));
   const lay=(m:Marking)=>{if(m.strokes.length||m.words){out.push(m);laid.add(m)}};
   const lines:Marking[]=[];
+  /** The ground of every crossing with lights, and whether a stud of one is off all the others': where the two halves of a road lie a little
+   * over each other, their crossings are one, with no stud in the middle of it. */
+  const grounds=[...location.crossings.filter(c=>c.kind==='signal').map(c=>({id:c.id,c})),...location.signals.flatMap(g=>(g.studs??[]).map((c,i)=>({id:`${g.id}-studs-${i}`,c})))].map(({id,c})=>{
+    const road=roads.get(c.roadId)!,p=pointAtAlong(road,c.along);return {id,level:road.level,ground:box(p,p.direction,c.width/2,roadHalfWidth(road))}});
+  const offOthers=(p:Vec2,id:string,level:number)=>!grounds.some(g=>g.id!==id&&g.level===level&&insidePolygon(p,g.ground));
   for(const c of location.crossings){
     yield;
     const road=roads.get(c.roadId)!,half=roadHalfWidth(road),p=pointAtAlong(road,c.along),d=p.direction,y=road.surfaceHeight+.008,level=road.level;
@@ -127,7 +132,7 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     const ground=box(p,d,c.width/2,half),strokes:Stroke[]=[],edge=c.width/2+c.giveWayOffset;
     if(c.kind==='signal'){
       // Studs along both edges and a stop line on each approach (traffic comes to it on its left).
-      for(const e of [-1,1])for(const l of studRow(half))strokes.push(across(l-STUD.size/2,l+STUD.size/2,e*c.width/2,STUD.size));
+      for(const e of [-1,1])for(const l of studRow(half))if(offOthers(at(l,e*c.width/2),c.id,level))strokes.push(across(l-STUD.size/2,l+STUD.size/2,e*c.width/2,STUD.size));
       lay({id:c.id,kind:'crossing',level,y,strokes:laid.clear(strokes,level,.03,.1),ground});
       if(c.line!==false)lines.push({id:`${c.id}-lines`,kind:'lights',level,y,strokes:[-1,1].map(side=>across(side<0?-half+.1:.1-dividerOf(road),side<0?-dividerOf(road)-.1:half-.1,side*edge,.3))});
       continue;
@@ -141,7 +146,7 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
   // Lights in mid-road where the map has no crossing: its studs.
   for(const g of location.signals)for(const [i,c] of (g.studs??[]).entries()){
     const road=roads.get(c.roadId)!,half=roadHalfWidth(road),p=pointAtAlong(road,c.along),d=p.direction,strokes:Stroke[]=[],id=`${g.id}-studs-${i}`;
-    for(const e of [-1,1])for(const l of studRow(half)){const at=(v:number)=>({x:p.x-d.z*v+d.x*e*c.width/2,z:p.z+d.x*v+d.z*e*c.width/2});strokes.push({a:at(l-STUD.size/2),b:at(l+STUD.size/2),width:STUD.size})}
+    for(const e of [-1,1])for(const l of studRow(half)){const at=(v:number)=>({x:p.x-d.z*v+d.x*e*c.width/2,z:p.z+d.x*v+d.z*e*c.width/2});if(offOthers(at(l),id,road.level))strokes.push({a:at(l-STUD.size/2),b:at(l+STUD.size/2),width:STUD.size})}
     lay({id,kind:'crossing',level:road.level,y:road.surfaceHeight+.008,strokes:laid.clear(strokes,road.level,.03,.1),ground:box(p,d,c.width/2,half)});
   }
   for(const g of location.signals)for(const [i,s] of g.stops.entries()){
@@ -187,7 +192,11 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
   };
   // Where two roads come out side by side and their lines meet, one line: no end of either across the other's way to its own.
   const alone=(m:JunctionMouth,own:Stroke[]):Stroke[]=>{
-    const at=begins.get(m)!;let left=own;
+    const at=begins.get(m)!;
+    // (On round its corner, but not across the mouth of a side road of its own just there: Abergavenny, Holywell Road at Fosterville Crescent.)
+    const sides=mouths.filter(o=>o.main===m.road&&o.road.level===m.road.level&&within(begins.get(o)!,at,LINES_NEAR)),off=(r:Road,p:Vec2)=>sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r);
+    if(sides.length){const kept=own.filter(s=>off(m.road,middleOf(s))<.2||!sides.some(o=>off(o.road,middleOf(s))<0));if(kept.length*3>own.length)own=kept}
+    let left=own;
     for(const o of mouths){
       if(o===m||o.road===m.road||o.kind==='stop'||o.edge?.length===0||o.road.level!==m.road.level)continue;
       const by=begins.get(o)!;

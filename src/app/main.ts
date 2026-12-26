@@ -26,7 +26,7 @@ import {ROAD_USER_MODELS,RoadUserModel} from '../assets/roadUserModels';
 import {preloadPhotos} from '../world/photoTextures';
 import {VehicleLights,findLamps,type LampLayout,stillLamps} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE,BUS_TALL} from '../actors/bus';
-import {TALL,WORK,WORK_IDS,isBig,type WorkId} from '../actors/vehicleKinds';
+import {setWork,TALL,WORK,WORK_IDS,isBig,type WorkId} from '../actors/vehicleKinds';
 import {looksOf} from '../assets/workShapes';
 import {workVisual} from '../actors/workVisual';
 import {WorkVehicles} from '../assets/workVehicles';
@@ -100,7 +100,7 @@ import {RouteSummary} from '../assessment/routeSummary';
 import {ViewPracticeSummary} from '../assessment/viewPractice';
 import {STEERING_RATIO,buildCockpit} from '../cockpit/cockpitModel';
 import {ALL_MIRRORS,Mirror} from '../cockpit/mirror';
-import {lookDone,sweepFor,sweepPlan,type SweepUser} from '../cockpit/lookAround';
+import {lookDone,sweepFor,sweepKind,sweepPlan,type SweepUser} from '../cockpit/lookAround';
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
 import {DriverHead,SHOULDER_POINTS} from '../cockpit/seat';
 import {warmUp} from '../engine/warm';
@@ -889,9 +889,11 @@ export async function boot():Promise<void>{
     // straight on over the next corner (the route's last point carried on in a straight line: into a building).
     let assistNow=runtime?.assist??null;
     // (Not parking in a bay: the path ends in the bay, where the car stops, not on along the aisle.)
-    if(mode==='assist'&&runtime?.afterRoute&&!runtime.examiner?.manoeuvre?.bay&&assistNow?.ended(vehicle.state.position.x,vehicle.state.position.z)){
-      if(c.steer===0)runtime.afterRoute.update(vehicle.pose,vehicle.indicators.state,vehicle.state.speed);
-      assistNow=runtime.afterRoute.assist;
+    // (Its last metres too, on the way there: what comes right after the end is slowed for in time.)
+    const after=mode==='assist'?pastRoute():null;
+    if(after&&assistNow){
+      if(c.steer===0)after.updateAfter(assistNow,legsNow(),vehicle.pose,vehicle.indicators.state,vehicle.state.speed);
+      assistNow=after.assist;
     }
     // (Reversing in a manoeuvre: the assistance follows its reverse path where it has one.)
     const steer=c.steer!==0?c.steer:mode==='tilt'?tiltSteer:mode==='assist'&&assistNow&&vehicle.state.speed>=0&&!keys.reverse?assistNow.steer({...vehicle.pose,steerAngle:vehicle.state.steerAngle},vehicle.state.speed)
@@ -920,8 +922,14 @@ export async function boot():Promise<void>{
   const endWatch=():FreeDriveAssist|null=>{
     if(!runtime)return null;
     if(runtime.freeAssist)return driveKind(runtime.scenario.id)==='free drive'?runtime.freeAssist:null;
-    const after=runtime.afterRoute,route=runtime.assist;
-    return after&&route&&!runtime.examiner?.manoeuvre?.bay&&route.ended(vehicle.state.position.x,vehicle.state.position.z)?after:null;
+    return pastRoute();
+  };
+  /** The legs of the route being driven (none in a manoeuvre, whose way is its own). */
+  const legsNow=()=>runtime?.examiner&&!runtime.examiner.manoeuvre?runtime.examiner.legs:null;
+  /** The assistance that goes on from the end of a test's or lesson's route, once it is what steers. */
+  const pastRoute=():FreeDriveAssist|null=>{
+    const after=runtime?.afterRoute,route=runtime?.assist;
+    return after&&route&&!runtime?.examiner?.manoeuvre?.bay&&after.follows(route,legsNow(),vehicle.pose)?after:null;
   };
   /** Watch: the model bay park being driven (null: the learner drives), its pedals this frame, and Watch asked for
    * on the briefing (the next start is watched). */
@@ -1132,7 +1140,7 @@ export async function boot():Promise<void>{
     return [
       ...r.passers.filter(p=>p.present).map(p=>({id:p.id,name:p.def.name??p.id,kind:p.def.body,pose:p.pose,speed:p.speed})),
       ...(r.follower?[{id:r.follower.id,name:'car',kind:'car' as const,pose:r.follower.pose,speed:0}]:[]),
-      ...(r.traffic?.cars.filter(c=>c.visible).map(c=>({id:c.id,name:'car',kind:'car' as const,pose:c.pose,speed:c.speed}))??[])
+      ...(r.traffic?.cars.filter(c=>c.visible).map(c=>({id:c.id,name:c.as??c.kind,kind:sweepKind(c),pose:c.pose,speed:c.speed}))??[])
     ];
   };
   const lookAround=()=>{
@@ -1243,9 +1251,9 @@ export async function boot():Promise<void>{
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
       ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
-      oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,asCars:decisionStreets,
+      oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,
       // (A set has the same vans and lorries every time; a free drive, its own.)
-      work:decisionStreets?decisionAsked!.id:navigator.webdriver?place.id:`${place.id} ${Math.random()}`,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
+      work:navigator.webdriver?place.id:`${place.id} ${Math.random()}`,...(decisionStreets?{...setWork(decisionAsked!),range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>[...patrols?.others()??[],...passers.filter(p=>p.present).map(p=>({id:p.id,speed:p.started?p.speed:0,...takesUp(p,true),
       wants:p.wants?{step:p.wants,for:p.wanting}:null,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)

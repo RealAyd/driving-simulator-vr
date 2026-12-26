@@ -252,12 +252,13 @@ export class PassingVehicle implements SimModule{
     return this.learner?this.gapTo(this.learner(),lookahead):Infinity;
   }
 
-  /** Free distance ahead along the path before a road user, or Infinity. */
-  private gapTo(l:LearnerFootprint,lookahead=45):number{
-    const {halfWidth,halfLength}=this.size;
+  /** Free distance ahead along the path before a road user, or Infinity. `past`: looked for so far beyond the path's end too (metres). */
+  private gapTo(l:LearnerFootprint,lookahead=45,past=0):number{
+    const {halfWidth,halfLength}=this.size,end=past?this.sample(this.length):null;
     if(Math.hypot(l.pose.position.x-this.pose.position.x,l.pose.position.z-this.pose.position.z)>lookahead+halfLength+l.halfLength+2)return Infinity;
     for(let d=0;d<=lookahead;d+=.5){
-      const p=this.sample(this.s+halfLength+d).position;
+      const over=this.s+halfLength+d-this.length;let p=this.sample(this.s+halfLength+d).position;
+      if(end&&over>0){if(over>past)break;p={x:end.position.x+Math.sin(end.heading)*over,y:0,z:end.position.z-Math.cos(end.heading)*over}}
       if(pointToBox(p.x,p.z,l.pose,l.halfWidth,l.halfLength)<halfWidth+.25)return d;
     }
     return Infinity;
@@ -313,8 +314,9 @@ export class PassingVehicle implements SimModule{
       }
     }
     // Background traffic ahead on its path: followed with a gap, as the learner is.
+    // (Beyond its path's end as well, as far as its front comes: one standing there was not seen, and it drove into it. Brentwood 2, Mascalls Gardens.)
     for(const o of this.traffic?.()??[]){
-      const gap=this.gapTo(o);
+      const gap=this.gapTo(o,45,this.def.repeat||this.def.body==='pedestrian'?0:this.size.halfLength);
       if(gap===Infinity)continue;
       // (Its speed along this one's way only: one crossing the path, however fast, is no lead to follow at speed.)
       const lead=Math.max(0,(o.speed??0)*Math.cos(o.pose.heading-this.pose.heading)),want=Math.max(0,Math.min(this.cruise,lead+.6*(gap-STOP_GAP-1.2*lead)));
