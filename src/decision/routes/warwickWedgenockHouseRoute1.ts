@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Rothwell Road, at the edge of Wedgnock Lane.'}},
   'saltisford-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(298.3,434.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Saltisford. They are red.'}},
-  'wedgnock-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-245.9,101.4)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'wedgnock-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-251.4,100.7)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Birmingham Road. They are red.'}},
   'rothwell-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-147.2,-476.6)},when:{actor:'oncoming-car',at:p(-151.7,-516.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Rothwell Road.'}}
@@ -347,7 +347,7 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       endAt:p(-292.4,75.2),
       quiet:[{x:-294,z:90,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-245.9,101.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Birmingham Road.'},
+        approach:{pause:{kind:'moving',at:p(-251.4,100.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Birmingham Road.'},
         line:{pause:{kind:'stop',at:p(-266.2,99.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-266.2,99.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

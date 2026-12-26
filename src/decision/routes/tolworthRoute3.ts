@@ -84,9 +84,9 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of Douglas Road, Ewell Road to the right, where the orange car comes from, and to the left, where it goes,
       // and the end of Broomfield Road opposite.
       // (And the turn from Ewell Road into Hollyfield Road, kept quiet until the car is in it: in traffic, a car waiting
-      // there was squeezed past.)
+      // there was squeezed past. And the lights before it on Ewell Road: closed beyond them alone, traffic filled the junction and the car stood in it.)
       quiet:[{x:51.1,z:-34.2,radius:16},{x:81.1,z:-20.2,radius:22},{x:123.1,z:-1.2,radius:26},{x:13.1,z:-52.2,radius:24},{x:49.1,z:-46.2,radius:10},
-        {x:-155,z:-172,radius:22}],
+        {x:-155,z:-172,radius:22},{x:-140,z:-134,radius:22},{x:-110,z:-110,radius:22}],
       quietUntil:p(-104.2,-209),
       place:{
         approach:{pause:{kind:'moving',at:p(41.8,-4.5)},frame:{yaw:0,pitch:22},state:'Driving up Douglas Road from the test centre.'},
