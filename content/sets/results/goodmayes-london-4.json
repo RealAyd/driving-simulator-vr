@@ -1,9 +1,9 @@
 {
- "id": "lanark-4",
+ "id": "goodmayes-london-4",
  "ready": true,
  "check_route": "pass",
- "km": 8.6,
- "known_roads": 53,
+ "km": 4.4,
+ "known_roads": 89,
  "known_junctions": 2,
  "scenarios": 8,
  "word_checks": "pass",
@@ -32,6 +32,6 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 26.4,
+ "minutes": 1.4,
  "code": "3ac13b6a1b63eee34b95b81612ccfc82ac743b90"
 }

@@ -1,10 +1,10 @@
 {
- "id": "lanark-6",
+ "id": "goodmayes-london-6",
  "ready": true,
  "check_route": "pass",
- "km": 8.9,
- "known_roads": 65,
- "known_junctions": 2,
+ "km": 5.9,
+ "known_roads": 66,
+ "known_junctions": 3,
  "scenarios": 8,
  "word_checks": "pass",
  "exits": "pass",
@@ -32,6 +32,6 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 10.6,
+ "minutes": 1.9,
  "code": "3ac13b6a1b63eee34b95b81612ccfc82ac743b90"
 }
