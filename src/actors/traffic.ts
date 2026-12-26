@@ -350,6 +350,10 @@ const QUIET_LOOKAHEAD=50;
 const LED_FROM=300,LED_TO=110;
 /** A road ending this close to a junction kept clear (metres beyond its circle) leads into it. */
 const QUIET_NEAR=40;
+/** A way within this of a road's end only goes by it there (metres). */
+const END_CROSSED=12;
+/** The learner's way is looked at this far on for the roads it comes along (metres). */
+const COMES_ALONG=250;
 /** Tries at placing traffic on a road into a circle kept clear, going by, before any other road. */
 const INTO_TRIES=30;
 /** Up to a junction and round its corner (m/s). */
@@ -755,6 +759,16 @@ export class Traffic implements SimModule{
       base+=leg.lengths.at(-1)!;
     }
     return Infinity;
+  }
+  /** Whether the learner, or whoever a question is about, comes along a road: not only across the end of it. */
+  private onAWay(road:Road,dir:1|-1):boolean{
+    const end=dir>0?road.centreline.at(-1)!:road.centreline[0]!;
+    const along=(w:Vec2)=>Math.hypot(w.x-end.x,w.z-end.z)>END_CROSSED&&sampleRoad(road,w.x,w.z).distance<roadHalfWidth(road);
+    // (Nobody's way known: it may be anyone's.)
+    if(!this.ways.length)return true;
+    const mine=this.options.learnerWay?.();
+    let run=0;
+    return this.ways.some(along)||!!mine&&mine.path.some((p,i,path)=>{if(i)run+=Math.hypot(p.x-path[i-1]!.x,p.z-path[i-1]!.z);return run>mine.s&&run<mine.s+COMES_ALONG&&along(p)});
   }
   /** Whether a road driven one way runs into a circle kept clear (it ends in one, or passes through one): not one
    * coming out of one. */
@@ -1572,9 +1586,10 @@ export class Traffic implements SimModule{
       // (Its way along the road worked out only now, for a spot that will do.)
       const leg=this.legOf(road,dir,undefined,kind),length=leg.lengths.at(-1)!,s=length-dir*(leg.endAlong!-along);
       if(s<10||s>length-10)continue;
-      // (Nor on one that ends just short of a circle: it only comes to stand there, in the way of whoever the question is about. Chertsey 2,
-      // The Knoll: one after another in the same place.)
-      if(!this.intoQuiet(road,dir)){if(!leg.exit&&this.closedTo(road,dir))continue;return {leg,s}}
+      // (Nor on one that ends just short of a circle, where the learner or whoever the question is about comes along it: it only comes to
+      // stand there, in the way. Chertsey 2, The Knoll: one after another in the same place. Not on any such road: with them all shut, there
+      // was a tenth less traffic round the learner.)
+      if(!this.intoQuiet(road,dir)){if(!leg.exit&&this.closedTo(road,dir)&&this.onAWay(road,dir))continue;return {leg,s}}
       // On a road into a junction kept clear: only where its way through is clear of everyone's.
       if(!to)continue;
       const on=this.choose(leg,kind,learner,{position:{x:p.x,y:0,z:p.z},heading:headingFromDirection({x:p.direction.x*dir,z:p.direction.z*dir})});
