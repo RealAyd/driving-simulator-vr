@@ -166,7 +166,7 @@ export function offers(E,C,W,X){
       const c=away(C,{road:m.to.road,dir:m.to.dir,from:m.e.o.from},40),w=half(m.to.road),deep=half(m.from.road)+3.2,q=c.find(p=>dist(p,m.at)>=deep)??c.at(-1);
       const u={x:-q.dz,z:q.dx},span=[w+1.5,w*.5,0,-w*.5,-w-1.5],from=(X.carFrom+n)%2?1:-1,walk=span.map(k=>({x:q.x+u.x*k*from,z:q.z+u.z*k*from}));
       const cross=W.near(q,stop,m.s+20),kind=`${dir}-walker`;
-      if(c.far>25&&cross&&w<4.5&&!place.roads.some(r=>r.id!==m.to.road.id&&[walk[0],walk.at(-1)].some(p=>onRoad(r,p,.2)))){
+      if(c.far>25&&cross&&w<4.5&&[walk[0],walk.at(-1)].every(p=>E.surfaceAt(place,p.x,p.z)?.kind==='pavement')&&!place.roads.some(r=>r.id!==m.to.road.id&&[walk[0],walk.at(-1)].some(p=>onRoad(r,p,.2)))){
         const wc=cumOf(walk),spot=s=>{const p=at(walk,wc,s);return {x:p.x,z:p.z}},mine=project(walk,wc,W.at(cross.s)).s;
         // (Asked as they come up to the car's side of the road, and again when they are well past it.)
         const t={wait:spot(Math.max(1.9,mine-2.4)),gone:spot(Math.min(wc.at(-1)-.4,mine+2.9))};
@@ -208,7 +208,9 @@ export function offers(E,C,W,X){
       if(a.road===b.road)continue;const path=drive(E,C,a,b,95,95);if(!path)continue;
       // (It must cross in front of the car, coming from its right.)
       const t=timed(path,who==='cyclist'?5.8:8,stop,AWAY.ring,{reach:Math.min(18,(mini?off:ring.off)-stop),clear:who==='cyclist'?4:6});if(!t)continue;
-      const rel=wrap(hdg(t.wait.x-W.at(stop).x,t.wait.z-W.at(stop).z)-W.head(stop));if(rel>125||rel<(mini?-20:12))continue;return {path,t,ahead:rel<32};
+      const rel=wrap(hdg(t.wait.x-W.at(stop).x,t.wait.z-W.at(stop).z)-W.head(stop));if(rel>125||rel<(mini?-20:12))continue;
+      // (From ahead by the road they come out of, too: out of the road on the right of a T-shaped one they wait at much the same bearing.)
+      return {path,t,ahead:rel<32&&Math.abs(a.at-180)<35};
     }return null};
     if(!R.length||!outs.length){why(tag,'nobody can come from the right');return}
     const what=mini?'mini-roundabout':'roundabout',other=nameOf(R[0].road)??nameOf(outs[0]?.road),name=other&&other!==A?`the ${other} ${what}`:`the ${what}`;

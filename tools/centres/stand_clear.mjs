@@ -53,13 +53,21 @@ export function standClear(K,r,{place},path){
     const near=app.challenges.map(c=>({c,d:Math.min(...Object.values(c.place).map(v=>Math.hypot(v.pause.at.x-p.x,v.pause.at.z-p.z)))})).sort((a,b)=>a.d-b.d)[0];
     out.push({challenge:near?.c.id??null,check:'parked',text:`a parked ${p.kind??'car'} on, or within ${ROOM} m of, ${NAME[k.kind]} p(${r1(p.x)},${r1(p.z)})`});
   }
-  // (Someone the words have on a crossing: at lights, a zebra, a signal crossing.)
+  // (Someone at a roundabout "coming towards you": out of a road that is ahead, not from the right.)
   for(const c of app.challenges){
-    if(!/crossing|lights/i.test(c.title)||/side road/i.test(c.title))continue;
+    const st=c.stages.find(s=>/coming towards you was turning right/.test(s.explain));if(!st||!/roundabout/i.test(c.title))continue;
+    const q=c.place[st.id],a=r.actors.find(a=>a.id===q.when?.actor);if(!a)continue;
+    const w=q.when.at,ac=cumOf(a.path);let i=0;a.path.forEach((p,k)=>{if(Math.hypot(p.x-w.x,p.z-w.z)<Math.hypot(a.path[i].x-w.x,a.path[i].z-w.z))i=k});
+    const p=at(a.path,ac,Math.max(1,ac[i]-14)),f=way.dir(points.get(q.pause.at)),off=Math.acos(Math.max(-1,Math.min(1,-(p.dx*f.x+p.dz*f.z))))*180/Math.PI;
+    if(off>40)out.push({challenge:c.id,check:'words',text:`${st.id}: "coming towards you", out of a road ${Math.round(off)} degrees off straight ahead`});
+  }
+  // (Someone the words have on a crossing: at lights, a zebra, a signal crossing; and over the end of a side road.)
+  for(const c of app.challenges){
+    const side=/side road/i.test(c.title);if(!side&&!/crossing|lights/i.test(c.title))continue;
     const a=r.actors.find(a=>a.kind==='pedestrian'&&c.starts.some(s=>s.actor===a.id));if(!a)continue;
     const near=p=>all.some(m=>(m.kind==='crossing'||m.kind==='zebra')&&m.strokes.some(({a:u,b:v})=>Math.min(Math.hypot(u.x-p.x,u.z-p.z),Math.hypot(v.x-p.x,v.z-p.z),Math.hypot((u.x+v.x)/2-p.x,(u.z+v.z)/2-p.z))<DRAWN)),mid=a.path[a.path.length>>1];
-    if(!near(mid))out.push({challenge:c.id,check:'crossing',text:`nobody is to cross here: no crossing is drawn p(${r1(mid.x)},${r1(mid.z)})`});
-    for(const e of [a.path[0],a.path.at(-1)])if(K.surfaceAt(place,e.x,e.z)?.kind!=='pavement')out.push({challenge:c.id,check:'crossing',text:`the crossing has no pavement at one end p(${r1(e.x)},${r1(e.z)})`});
+    if(!side&&!near(mid))out.push({challenge:c.id,check:'crossing',text:`nobody is to cross here: no crossing is drawn p(${r1(mid.x)},${r1(mid.z)})`});
+    for(const e of [a.path[0],a.path.at(-1)])if(K.surfaceAt(place,e.x,e.z)?.kind!=='pavement')out.push({challenge:c.id,check:'crossing',text:`${side?'they cross where there is':'the crossing has'} no pavement at one end p(${r1(e.x)},${r1(e.z)})`});
   }
   return out;
 }

@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import {dist} from '../draft/lib.mjs';
 import {setEngine,ready,survey,clearWays} from './engine.mjs';
 import {loops} from './loops.mjs';
-import {choose,family,spots,TWO} from './choose.mjs';
+import {atTurn,choose,family,spots,TWO} from './choose.mjs';
 import {writeSet,titleOf,pretty} from './write.mjs';
 import {judgeKit,knownShare,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
 import {num} from './centre.mjs';
@@ -28,8 +28,14 @@ fs.mkdirSync(OUT,{recursive:true});
 const FAMILY=[[/pulling up/i,'pull'],[/moving off/i,null],[/mini-roundabout/i,'mini'],[/roundabout/i,'ring'],[/lights/i,'lights'],[/zebra/i,'zebra'],[/pedestrian crossing/i,'crossing'],[/stepping/i,'walker'],[/meeting/i,'meeting'],[/stopped bus/i,'bus'],[/roadworks/i,'works'],[/crossing the side|into a side road/i,'side-walker'],[/right turn|turning right|turn right|right into/i,'right'],[/left/i,'emerge-left']];
 const familyOf=c=>/emerging|leaving/i.test(c.title)?`emerge-${c.turn}`:FAMILY.find(([re])=>re.test(c.title))?.[1]??null;
 const had={},there=[],taken=new Set(C.sets.map(r=>r.title));
+// (Every turn the centre's sets have, its own and those made now: the sets that share one with an offer.)
+const turns=[],SAME=12,sharesOn=W=>o=>{
+  if(!atTurn(family(o)))return [];
+  if(o.sharesOf!==turns.length){const p=W.at(o.stops.at(-1));o.sharing=[...new Set(turns.filter(t=>t.turn===o.challenge.turn&&dist(t.at,p)<SAME).map(t=>t.set))];o.sharesOf=turns.length}
+  return o.sharing;
+};
 const count=(f,n=1)=>{if(f)had[f]=(had[f]??0)+n};
-for(const r of C.sets)for(const c of r.challenges){const f=familyOf(c);count(f);const last=c.stages.at(-1).id;if(f)there.push({f,at:c.place[last].pause.at,turn:c.turn})}
+for(const r of C.sets)for(const c of r.challenges){const f=familyOf(c);count(f);const last=c.stages.at(-1).id;if(f)there.push({f,at:c.place[last].pause.at,turn:c.turn});if(atTurn(f))turns.push({set:r.id,at:c.place[last].pause.at,turn:c.turn})}
 const isThere=(W,o)=>there.some(t=>t.f===family(o)&&(f=>f)(dist(W.at(o.stops.at(-1)),t.at)<26)&&(!t.turn||!o.goes||t.turn===o.goes));
 
 // Along a straight there is no junction to tell two places apart by: another set's of the same kind is kept this far from (metres);
@@ -64,7 +70,7 @@ function roadsOf(r){
 /** Whom a question is about, lower than this in the picture on a phone (pixels), is named in the log: to be looked at. */
 const LOW=16;
 const seen=new Map(),see=list=>list.forEach(q=>seen.set(q,(seen.get(q)??0)+1));
-const standsOf=set=>set.challenges.forEach(c=>{const f=familyOf(c),q=Object.values(c.place).at(-1).pause;if(STRAIGHTS.has(f))stood.push({f,at:{x:q[1],z:q[2]}})});
+const standsOf=set=>set.challenges.forEach(c=>{const f=familyOf(c),q=Object.values(c.place).at(-1).pause;if(STRAIGHTS.has(f))stood.push({f,at:{x:q[1],z:q[2]}});if(atTurn(f))turns.push({set:set.id,at:{x:q[1],z:q[2]},turn:c.turn})});
 const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')):[]),failed=new Map(),loopsDone=C.sets.map(roadsOf),log={centre:key,sets:[],ways:0};
 const done=new Set(C.sets.map(r=>num(r.id)));
 // A set without its notes (made on another machine): worked out again, from where its scenarios are. Not that it was driven: check.mjs does that anew.
@@ -96,8 +102,8 @@ const wanted=(ONLY??Array.from({length:TO},(_,i)=>i+1)).filter(n=>!done.has(n));
 
 /** What stops another set: how many of the ways left would have room for one as the rules are, and with each rule in turn left out. */
 function limits(apart){
-  const ways=surveys.filter(v=>v.offers.length),far=v=>v.offers.filter(o=>near(v.W,o)).map(o=>o.key),fits=how=>ways.filter(v=>[8,7].some(count=>choose(v.W,v.offers,{count,most:TWO,used,banned,exclude:new Set([...apart.get(v.no)??[],...far(v)]),width:180,...how(v)}))).length;
-  return {ways:ways.length,out:surveys.length-ways.length,as_is:fits(()=>({})),one_known:fits(()=>({atKnown:1})),none_known:fits(()=>({atKnown:0})),any_distance:fits(v=>({exclude:apart.get(v.no)??new Set()})),repeats:fits(()=>({used:new Set()})),faulty:fits(()=>({banned:new Set()}))};
+  const ways=surveys.filter(v=>v.offers.length),far=v=>v.offers.filter(o=>near(v.W,o)).map(o=>o.key),fits=how=>ways.filter(v=>[8,7].some(count=>choose(v.W,v.offers,{shares:sharesOn(v.W),count,most:TWO,used,banned,exclude:new Set([...apart.get(v.no)??[],...far(v)]),width:180,...how(v)}))).length;
+  return {ways:ways.length,out:surveys.length-ways.length,as_is:fits(()=>({})),one_known:fits(()=>({atKnown:1})),none_known:fits(()=>({atKnown:0})),any_distance:fits(v=>({exclude:apart.get(v.no)??new Set()})),repeats:fits(()=>({used:new Set(),shares:()=>[]})),two_shared:fits(()=>({shared:2})),faulty:fits(()=>({banned:new Set()}))};
 }
 for(const n of wanted){
   const id=`${key}-${n}`,start=Date.now(),tries=[],apart=new Map();let good=null,sinceNew=0;apartBy=STRAIGHT;
@@ -113,7 +119,7 @@ for(const n of wanted){
         // (Worked out again only where something about it has changed.)
         // (By where each is on this way: its key stands for a longer stretch of the road, free elsewhere on another way.)
         const out=new Set([...apart.get(v.no)??[],...v.offers.filter(o=>near(v.W,o)).map(o=>o.key)]),stamp=`${n}|${apartBy}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
-        v.best??={};const slot=size+(many?'+':'');if(v.best[slot]?.stamp!==stamp)v.best[slot]={stamp,b:choose(v.W,v.offers,{count:size,most:many,used,banned,had,knownEach:knownLeft/left,exclude:out,sets:loopsDone.length,...(apartBy===CLOSER?{width:600}:{rare,seen,width:180})})};
+        v.best??={};const slot=size+(many?'+':'');if(v.best[slot]?.stamp!==stamp)v.best[slot]={stamp,b:choose(v.W,v.offers,{shares:sharesOn(v.W),count:size,most:many,used,banned,had,knownEach:knownLeft/left,exclude:out,sets:loopsDone.length,...(apartBy===CLOSER?{width:600}:{rare,seen,width:180})})};
         const b=v.best[slot].b;if(!b)continue;
         // (Its own streets, where there are others; and no longer than it need be.)
         // (A way much like another set's loses to one that is not, however good its scenarios.)
