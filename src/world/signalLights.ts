@@ -87,7 +87,9 @@ export interface LightPole{id:string;x:number;z:number;faces:ReadonlyArray<{x:nu
  */
 export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean,crossed?:(x:number,z:number)=>boolean):{update():void;poles:LightPole[];
   /** Not drawn until told otherwise: those poles with all on them (`lightId`). */
-  leaveOut(out:LeftOut):void;dispose():void}{
+  leaveOut(out:LeftOut):void;
+  /** The lamps lit now, near (x, z): where and what colour. */
+  lit(x:number,z:number,range:number):Array<{x:number;y:number;z:number;colour:readonly number[]}>;dispose():void}{
   const root=new TransformNode('signal-lights',scene);
   const mat=(name:string,c:Color3,lit:boolean)=>{
     const m=new StandardMaterial(name,scene);
@@ -211,7 +213,14 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     }
     away=out;update();
   };
-  return {update,poles,leaveOut,dispose(){root.dispose(false,true);for(const m of [housing,white,glowing,dark])m.dispose()}};
+  const lit=(x:number,z:number,range:number)=>heads.flatMap(h=>{
+    const at=h.lamps[0]!.m;
+    if(!h.shown||h.shown==='away'||Math.hypot(at[12]!-x,at[14]!-z)>range)return [];
+    // (Its face, away from the lamp's back: seen from in front only.)
+    if((x-at[12]!)*-at[8]!+(z-at[14]!)*-at[10]!<0)return [];
+    return LIT[h.shown].map(l=>{const m=h.lamps[ASPECTS.indexOf(l)]!.m;return {x:m[12]!,y:m[13]!,z:m[14]!,colour:COLOURS[l][0]}});
+  });
+  return {update,poles,leaveOut,lit,dispose(){root.dispose(false,true);for(const m of [housing,white,glowing,dark])m.dispose()}};
 }
 type Lamp='red'|'amber'|'green';
 const ASPECTS:readonly Lamp[]=['red','amber','green'];

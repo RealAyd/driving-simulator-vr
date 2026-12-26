@@ -4,6 +4,7 @@ import {layIslands,offRing,ringIslands} from './roundaboutIslands';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
 import {takenAway} from './routeWays';
 import {dividerOf} from './roadLanes';
+import {convexPieces,sharedArea} from './polygons';
 
 /**
  * How a roundabout bigger than a mini is built (pure data; buildWorld.ts and signage.ts draw it): a raised central
@@ -121,6 +122,16 @@ export function layoutRoundabouts(location:Location):RoundaboutLayout{
   });
   cache.set(location.roads,out);
   return out;
+}
+
+/** A car park this big on a roundabout's island (square metres) is there: it is no grass, and cars stand on it. (A smaller overlap is a car
+ * park mapped over the road and its island.) */
+const PARK_ON_ISLAND=1000;
+/** The car parks inside a roundabout (Farnborough 2, Hendon 1, Lichfield). */
+export function carParksOn(location:Location,outline:readonly Vec2[]):readonly Vec2[][]{
+  const xs=outline.map(p=>p.x),zs=outline.map(p=>p.z),x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs),island=convexPieces(outline);
+  return location.areas.filter(a=>a.kind==='parking'&&a.polygon.some(p=>p.x>x0)&&a.polygon.some(p=>p.x<x1)&&a.polygon.some(p=>p.z>z0)&&a.polygon.some(p=>p.z<z1)
+    &&sharedArea(convexPieces(a.polygon),island)>=PARK_ON_ISLAND).map(a=>a.polygon);
 }
 
 /** The splitter's outline (a long, thin triangle on the road's centre line: wide at the nose, nothing at the tail). */
