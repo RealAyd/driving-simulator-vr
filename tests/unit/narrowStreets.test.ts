@@ -55,6 +55,17 @@ describe('Taking turns past parked cars (Lynn Road, Oban)',()=>{
     expect(places.turn(on('b',-1,18)).going).toBe(true);
   });
 
+  it('one waiting its turn gets it, though the learner comes back by the same parked car later on (Plymouth 1: one after another came through for 60 s)',()=>{
+    const road={id:'r',kind:'residential',lanes:{count:2,width:3},pavementWidth:1.8,oneway:false,centreline:Array.from({length:41},(_,i)=>({x:0,z:-5*i}))} as unknown as Road;
+    const path=[...Array.from({length:201},(_,i)=>({x:-1.5,z:-i})),...Array.from({length:201},(_,i)=>({x:1.5,z:-200+i}))];
+    const street=new NarrowPlaces([road],[{x:-2.1,z:-100,heading:0,halfWidth:.9,halfLength:2.2}]),step=()=>street.step({path,s:-60,speed:0},.1);
+    const by=(id:string,dir:1|-1,at:number,speed=0):Mover=>({id,halfLength:2.2,speed,ways:[{road,dir,at,end:dir>0?200:0,off:0}]});
+    // One in it, coming; the one that waits for it, up at its line; and after a while another that would follow the first through.
+    let next='';
+    for(let k=0;k<100;k++){step();street.turn(by('a',-1,100,1));street.turn(by('b',1,86));if(k>90)next=street.turn(by('c',-1,115,1)).who}
+    expect(next).toBe('b');
+  });
+
   it('nobody goes in to stand beside the parked car: not with red lights, or a queue, just beyond it',()=>{
     reset();places.step(null,1/60);
     expect(places.turn(on('a',-1,16,0,{stopAt:()=>16+5})).who).toBe('queue');
