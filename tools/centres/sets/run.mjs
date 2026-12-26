@@ -5,7 +5,7 @@
 //   node tools/centres/sets/run.mjs --centres lanark,worksop --out <folder> [--push]
 //   node tools/centres/sets/run.mjs --lists 20                                            what is in each list, and how long it takes
 //
-// Each centre done is one commit here (--push: pushed too): its sets (content/sets/<id>.json), their results (content/sets/results) and
+// Each centre done is one commit here (--push: pushed too; [skip ci]: what joins them all is tested whole): its sets (content/sets/<id>.json), their results (content/sets/results) and
 // content/sets/made/<centre>.json: what was left out and why, the parked cars taken out of the way, and the time it took. The files every
 // centre shares (public/routes, the index, the lists in src/decision) are not written: tools/centres/sets/gather.mjs makes those once,
 // after all the lists are merged. It works in copies of the last commit (<folder>/w1 ...), made when it first runs: nothing merged here
@@ -110,7 +110,7 @@ async function centre(k,w){
   });
   keep();
   write(made(k),{centre:k,scene:st.scene??null,had:has_.get(k),made:good.length,sevens:good.filter(id=>read(path.join(dir,`${id}.json`)).seven).length,cars:st.cars??[],left:st.left.filter(l=>!l.again),again:st.left.filter(l=>l.again),minutes:Math.round(st.minutes),on:commit().slice(0,9)});
-  git('add','--',...files,`content/sets/made/${k}.json`);git('commit','-q','-m',`${k}: ${good.length} more scenario sets, ${has_.get(k)+good.length} in all\n\n${process.env.SETS_TRAILER??''}`.trim(),'--',...files,`content/sets/made/${k}.json`);
+  git('add','--',...files,`content/sets/made/${k}.json`);git('commit','-q','-m',`${k}: ${good.length} more scenario sets, ${has_.get(k)+good.length} in all\n\n[skip ci]\n\n${process.env.SETS_TRAILER??''}`.trim(),'--',...files,`content/sets/made/${k}.json`);
   if(has('push'))try{git('push','-q','-u','origin','HEAD')}catch(e){say(`${k}: not pushed (${String(e.message).slice(0,160)}): the next one tries again`)}
   const line=`${k}: ${good.length} made, ${has_.get(k)+good.length} in all; ${st.left.filter(l=>!l.again).length} left out; ${Math.round(st.minutes)} minutes`;
   fs.appendFileSync(path.join(OUT,'done.txt'),`${line}\n`);say(line);return null;

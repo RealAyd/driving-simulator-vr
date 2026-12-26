@@ -31,13 +31,17 @@ Every six centres or so, with the run going on:
 node tools/looks/round.cjs --routes <the new ids, with commas> --out <scratch>/look1 --side=1 > <scratch>/look1.log 2>&1 &
 ```
 
-A new folder each time: a folder keeps to the commit it began with. Look at **every** sheet, not only the doubtful ones, as a learner who has never been there and then as an examiner. `tools/looks/README.md`, "Check in Each Picture", says what for. In these sets, look above all for:
+A new folder each time: a folder keeps to the commit it began with. Look at **every** sheet, not only the doubtful ones, as a learner who has never been there and then as an examiner. `tools/looks/README.md`, "Check in Each Picture", says what for. In these sets, look above all for (the first three are the owner's own remarks):
 
-1. The one the question is about hidden behind something, or too small to see.
-2. A stopped bus that is not at a stop, or is half off the road; the car coming the other way not in sight.
-3. "The lights have turned green" with the person crossing not in front of the car.
-4. Words that do not fit the picture: which side, which exit, which road.
-5. Two scenarios of a set that feel the same.
+1. Someone walking to, or over, a crossing that is not there.
+2. An odd walker: aslant, through something, turning back, or crossing where nobody would.
+3. The learner's car on the line down the middle, or astride two lanes.
+4. The one the question is about hidden behind something, or too small to see.
+5. A stopped bus that is not at a stop, or is half off the road; the car coming the other way not in sight.
+6. "The lights have turned green" with the person crossing not in front of the car.
+7. Roadworks: the car's way through them clear, no cone or barrier in it, and room beside whoever comes.
+8. Words that do not fit the picture: which side, which exit, which road.
+9. Two scenarios of a set that feel the same.
 
 A set with a fault of its own: delete its two files (`content/sets/<id>.json`, `content/sets/results/<id>.json`), and add it to `left` in `content/sets/made/<centre>.json` as `{"set":"<id>","why":"looked at: <what is wrong>"}`. The numbers of the others stay as they are. The same fault in three sets or more is the builder's or the app's: write it down with the places and tell the session that started you at once.
 

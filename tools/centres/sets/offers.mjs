@@ -246,8 +246,9 @@ export function offers(E,C,W,X){
       }
       const on=!m;if(on&&C.place.roads.every(r=>!r.name||r.name===A||!r.centreline.some(p=>dist(p,G)<26)))continue;
       // On green, for someone still on their way across in front of the car: over its own road, from the far side, so that they
-      // are off the road as the car goes. (Green with nobody there asks nothing: src/decision/plainGreen.ts.)
-      const own=W.road(s-3),cx=C.F.cross.flatMap(q=>passes(W,q,q.half+1)).filter(q=>q>s-2&&q<s+9)[0]??s+2,X0=W.at(cx),cl=own.centreline,q0=project(cl,cumOf(cl),X0),k=at(cl,cumOf(cl),q0.s),wide=half(own)+1.5;
+      // are off the road as the car goes; and on a crossing the map has, for nobody walks to one that is not there. (Green with nobody there asks nothing: src/decision/plainGreen.ts.)
+      const own=W.road(s-3),cx=C.F.cross.flatMap(q=>passes(W,q,q.half+1)).filter(q=>q>s-2&&q<s+9)[0],drawn=cx!==undefined;if(!drawn){why(tag,'no crossing at its lights');continue}
+      const X0=W.at(cx),cl=own.centreline,q0=project(cl,cumOf(cl),X0),k=at(cl,cumOf(cl),q0.s),wide=half(own)+1.5;
       const N=Math.abs(k.dx*X0.dx+k.dz*X0.dz)>.94?{x:-X0.dz,z:X0.dx}:null;if(!N||q0.d>half(own)){why(tag,'its own road does not go on to the crossing');continue}
       const walk=[1,.5,0,-.5,-1].map(q=>({x:k.x+N.x*q*wide,z:k.z+N.z*q*wide})),wc=cumOf(walk),mine=project(walk,wc,X0).s;
       if(mine<2.4||wc.at(-1)-mine<2.6||place.roads.some(r=>r!==own&&[walk[0],walk.at(-1)].some(p=>onRoad(r,p,.2)))){why(tag,'nowhere to cross');continue}
