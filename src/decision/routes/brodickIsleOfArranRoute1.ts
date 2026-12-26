@@ -131,6 +131,7 @@ export const BRODICK_ISLE_OF_ARRAN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       instructAt:p(-416.7,-113.0),
       starts:[{actor:'glencloy-left-pedestrian',at:p(-416.7,-113.0),delay:0}],
       endAt:p(-478.8,-163.1),
+      laneClear:true,
       quiet:[{x:-456,z:-188,radius:20},{x:-448,z:-195,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-435.7,-164.6)},frame:{yaw:0,pitch:22},state:'On Shore Road, Glencloy Road ahead on the left.'},

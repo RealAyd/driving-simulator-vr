@@ -198,6 +198,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
       instructAt:p(-120.9,338.9),
       starts:[{actor:'nantwich-left-car',at:p(-120.9,338.9),delay:0}],
       endAt:p(-60,386.2),
+      laneClear:true,
       quiet:[{x:-112,z:409,radius:20},{x:-141,z:422,radius:16}],
       place:{
         approach:{

@@ -533,6 +533,7 @@ export const SOUTH_YARDLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(86.16,-287.01),
       // The junction, Barn Lane to the right, where the orange car comes from (with the end of Wagon Lane), and to the
       // left, where it goes.
+      laneClear:true,
       quiet:[{x:125,z:-290,radius:18},{x:175,z:-292,radius:30},{x:85,z:-287,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(130.43,-249.23)},frame:{yaw:0,pitch:22},state:'Approaching the end of Richmond Road.'},

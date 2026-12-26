@@ -484,6 +484,7 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(114.7,4.6),
       starts:[{actor:'balmoral-turn-car',at:p(114.7,4.6),delay:0}],
       endAt:p(186.8,-31.6),
+      laneClear:true,
       quiet:[{x:158,z:-43,radius:14},{x:186,z:-71,radius:22},{x:115,z:5,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(132.0,-14.1)},frame:{yaw:0,pitch:20},state:'On Boucher Road.'},

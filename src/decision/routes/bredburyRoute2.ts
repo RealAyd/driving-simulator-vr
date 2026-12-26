@@ -532,6 +532,7 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // standing at the corner for them.)
       starts:[{actor:'home-pedestrian',at:p(280.6,-244.1),delay:0}],
       endAt:p(371.4,-287.3),
+      laneClear:true,
       quiet:[{x:380,z:-266,radius:16},{x:362,z:-257,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(342.2,-253.7)},frame:{yaw:0,pitch:22},state:'Coming along Lingard Lane, the test centre\'s road ahead on the left.'},
