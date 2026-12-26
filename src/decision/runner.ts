@@ -394,7 +394,7 @@ const HALF_WIDTH=.9;
 /** Stopped this far short of where the car would touch background traffic ahead (metres, along its way). */
 const TRAFFIC_GAP=3.5;
 /** And kept at least this far from it sideways (metres, beyond a quarter-metre allowance on the car's width). */
-const TRAFFIC_MARGIN=.3;
+const TRAFFIC_MARGIN=.3,/** (On top of the quarter metre asked of all: a hand's width past one already gone by.) */MET_BY=-.15;
 /** Traffic moving more than this off the car's way (radians), either way, is turning across it (not following it round
  * a bend), and kept ACROSS_ROOM further from. */
 const TURNING_ACROSS=.9,ACROSS_ROOM=1.2;
@@ -782,7 +782,10 @@ export class DecisionRunner{
         // (One coming the other way slowly or standing, waiting for the car on a narrow road: passed with more room, or
         // waited for, as the car eases out round parked cars.)
         const oncoming=off>Math.PI-TURNING_ACROSS&&q.speed<1.5&&!(narrowRoom&&q.why==='waiting for learner');
-        const margin=TRAFFIC_MARGIN+(across?ACROSS_ROOM:0)+(oncoming?ONCOMING_ROOM:0)+(cycleStopping?CYCLE_STOPPING_ROOM:0);
+        // (One met and already behind its middle: on is out of its way, so only not to touch. A bus turning off stood with its tail
+        // beside the car, and each waited for the other: Hinckley 1, Rugby Road.)
+        const by=qa<0&&off>Math.PI-TURNING_ACROSS;
+        const margin=by?MET_BY:TRAFFIC_MARGIN+(across?ACROSS_ROOM:0)+(oncoming?ONCOMING_ROOM:0)+(cycleStopping?CYCLE_STOPPING_ROOM:0);
         if(nearer(me,other,margin)||nearer(me,soon,margin)){
           // (Stopped a car's length short of where it would touch; at once, where it already nearly does.)
           v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-TRAFFIC_GAP)),`traffic ${q.id}`);
