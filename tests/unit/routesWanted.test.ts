@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {HELD_ROUTES} from '../../src/decision/routes';
+import {DECISION_ROUTES,HELD_ROUTES} from '../../src/decision/routes';
 import {routesWanted} from './routesWanted';
 
 describe('the routes a drive is asked for',()=>{
@@ -15,5 +15,11 @@ describe('the routes a drive is asked for',()=>{
   it('by centre are those on offer',()=>{
     expect(routesWanted(undefined,'morden-london').length).toBeGreaterThan(1);
     expect(routesWanted(undefined,'blyth')).toEqual([]);
+  });
+  it('in parts are all those on offer, each once',()=>{
+    const all=Array.from({length:120},(_,i)=>routesWanted(`part:${i+1}/120`)).flat().map(r=>r.id);
+    expect(all.length).toBe(DECISION_ROUTES.length);
+    expect(new Set(all)).toEqual(new Set(DECISION_ROUTES.map(r=>r.id)));
+    expect(()=>routesWanted('part:121/120')).toThrow('part:121/120');
   });
 });
