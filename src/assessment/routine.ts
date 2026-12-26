@@ -21,6 +21,10 @@ export const MOVE_OFF_ALL_ROUND=20;
 /** Mirror checks this long before the signal still count as part of the routine (seconds). */
 export const MIRRORS_BEFORE_SIGNAL=12;
 
+/** Less time than this between a junction becoming the next one and the turn (seconds): two turns so close together that
+ * the mirrors and the signal cannot come any sooner, so the signal is not late. */
+export const NO_TIME=5;
+
 export interface TurnJudgement{
   /** The interior mirror was checked before signalling (or before turning, with no signal). */
   interior:boolean;
@@ -36,9 +40,10 @@ export interface TurnJudgement{
 
 /**
  * Judges a turn. `signalAt`: when the signal for this turn went on (null: none). `turnAt`: when the car began to turn
- * (reached the junction). `from`: the earliest a look counts (the direction given, or a little before).
+ * (reached the junction). `from`: the earliest a look counts (the direction given, or a little before). `nextAt`: when this
+ * junction became the next one (the direction given, or the turn before it made).
  */
-export function judgeTurn(turn:'left'|'right',looks:readonly Look[],from:number,signalAt:number|null,turnAt:number):TurnJudgement{
+export function judgeTurn(turn:'left'|'right',looks:readonly Look[],from:number,signalAt:number|null,turnAt:number,nextAt=-Infinity):TurnJudgement{
   const before=signalAt??turnAt;
   const start=Math.max(from,before-MIRRORS_BEFORE_SIGNAL);
   const sideMirror=turn==='left'?'left-door':'right-door';
@@ -49,7 +54,7 @@ export function judgeTurn(turn:'left'|'right',looks:readonly Look[],from:number,
   const interior=firstInterior!==undefined,side=firstSide!==undefined;
   const mirrorsAfterSignal=signalAt!==null&&!interior&&!side&&
     looks.some(l=>(l.target==='interior'||l.target===sideMirror)&&l.time>signalAt&&l.time<=turnAt);
-  return {interior,side,inOrder:interior&&side&&firstInterior!<=lastSide!,mirrorsAfterSignal,signalLate:signalAt!==null&&signalAt>turnAt-1};
+  return {interior,side,inOrder:interior&&side&&firstInterior!<=lastSide!,mirrorsAfterSignal,signalLate:signalAt!==null&&signalAt>turnAt-1&&turnAt-nextAt>NO_TIME};
 }
 
 export interface MoveOffJudgement{
