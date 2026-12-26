@@ -50,7 +50,7 @@ export const NORTHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'northampton-2',
   title:'Northampton: Gladstone Road and Spencer Bridge Road',
   scene:'northampton-route-2',
-  briefing:'Northampton, Gladstone Road and Spencer Bridge Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Northampton, Gladstone Road and Spencer Bridge Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:192.2,z:-416.6,headingDeg:246.4},
   // The test centre's way in, Heathfield Way, Gladstone Road south through the Merthyr Road roundabout to the Spencer
   // Bridge Road lights, Spencer Bridge Road west, Baring Road, Dallington Road, Merthyr Road, the Merthyr Road

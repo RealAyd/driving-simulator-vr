@@ -52,7 +52,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'swindon-2',
   title:'Swindon: Sparcells and Purton Road',
   scene:'swindon-route-2',
-  briefing:'Swindon, Sparcells and Purton Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Swindon, Sparcells and Purton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:80.5,z:464.5,headingDeg:0},
   // The test centre's car park, Fenn Close, Peatmoor Way east to the Wild Duck Mead roundabout, Mead Way north to the
   // Pepperbox roundabout, Pepperbox Hill to the mini-roundabout, Tower Road and Horcott Road north, Ratcoombe Road,

@@ -48,7 +48,7 @@ export const TILBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'tilbury-2',
   title:'Tilbury: Dock Approach Road and St Chad\'s Road',
   scene:'tilbury-route-1',
-  briefing:'Tilbury, Dock Approach Road and St Chad\'s Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Tilbury, Dock Approach Road and St Chad\'s Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-382.1,z:830.1,headingDeg:311.9},
   // Moving off on Dock Road across from the test centre, north-west through the Russell Road mini-roundabout, the Thurrock Park Way Roundabout, Dock Approach Road (the A1089) north, the Marshfoot Road interchange, Marshfoot Road east, the Chadwell Hill roundabout, St Chad's Road south, right at the Calcutta Road lights, the Calcutta Road mini-roundabout and Dock Road back towards the test centre.
   through:pts([[-505,700],[-533,450],[-615,-300],[-541,-826],[-475,-922],[-264,-1019],[-200,-900],[169,-691],[596,-614],[651,-300],[665,-14],[517,369],[455,700],[452,1000],[100,1075],[-250,925],[-380,832]]),

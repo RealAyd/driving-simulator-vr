@@ -55,7 +55,7 @@ export const FARNBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'farnborough-1',
   title:'Farnborough: Farnborough Road and Alexandra Road',
   scene:'farnborough-route-1',
-  briefing:'Farnborough, Farnborough Road and Alexandra Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Farnborough, Farnborough Road and Alexandra Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the test centre's car park, on its aisle, facing the way out.
   start:{x:-729.5,z:551,headingDeg:180},
   // The car park aisle and the way out to Hercules Way, Hercules Way south to Aerospace Boulevard, Aerospace Boulevard

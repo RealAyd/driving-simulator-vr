@@ -53,7 +53,7 @@ export const LEICESTER_WIGSTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
   id:'leicester-wigston-2',
   title:'Leicester (Wigston): Dorset Avenue and Stonesby Avenue',
   scene:'leicester-wigston-route-2',
-  briefing:'Leicester (Wigston), Dorset Avenue and Stonesby Avenue: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Leicester (Wigston), Dorset Avenue and Stonesby Avenue: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-447.25,z:632.77,headingDeg:80.35},
   // The car park aisle, the way out, Tigers Road east to the mini-roundabout, Saffron Road north to the Gloucester
   // Crescent mini-roundabout, Gloucester Crescent east, Cumberland Road north, Dorset Avenue east to Gloucester Crescent,

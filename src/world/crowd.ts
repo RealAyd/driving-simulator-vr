@@ -6,8 +6,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import type {StreetLayout} from './streetscape';
 import type {SignPlan} from './signage';
 import {nearBuildings} from './townscape';
-import {aheadAtQuestions} from './routeWays';
-import {onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,surfaceAt} from './roadGeometry';
+import {onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,onRoad,surfaceAt} from './roadGeometry';
 
 /**
  * Background people: a modest number walking along pavements or waiting at
@@ -97,7 +96,7 @@ const ROOM_TO_TURN=3;
  * a road ahead, or beside where they turn round; null when less than `least` is left. */
 function shortOfRoads(location:Location,at:(s:number)=>Vec2,from:number,to:number,least:number,side:number):[number,number]|null{
   const a=at(from),b=at(to),l=Math.hypot(b.x-a.x,b.z-a.z)||1,ux=(b.x-a.x)/l,uz=(b.z-a.z)/l;
-  const within=(p:Vec2,dx:number,dz:number,far:number)=>{for(let d=1;d<=far;d++)if(surfaceAt(location,p.x+dx*d,p.z+dz*d)?.kind==='carriageway')return true;return false};
+  const within=(p:Vec2,dx:number,dz:number,far:number)=>{for(let d=1;d<=far;d++)if(onRoad(location,p.x+dx*d,p.z+dz*d))return true;return false};
   const road=(p:Vec2,way:1|-1)=>within(p,ux*way,uz*way,SHORT_OF_ROAD)||within(p,-uz*side,ux*side,ROOM_TO_TURN);
   while(to-from>=least&&road(at(to),1))to--;
   while(to-from>=least&&road(at(from),-1))from++;
@@ -159,10 +158,11 @@ export function* crowdSteps(location:Location,layout:StreetLayout|null,signs:Sig
     if(options.clearNearsideBehindStart&&lateralLeft>0&&ahead>-70&&ahead<15&&lateralLeft<12)return true;
     return false;
   };
+  const joins=new Boxes(location.junctions.map(({position:{x,z},radius})=>({x,z,r:radius+3,x0:x-radius-3,x1:x+radius+3,z0:z-radius-3,z1:z+radius+3})));
   const onPavement=(p:Vec2,edge=.8)=>{
     const s=surfaceAt(location,p.x,p.z);
     if(s?.kind!=='pavement')return false;
-    if(location.junctions.some(j=>Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius+3))return false;
+    if(joins.at(p).some(j=>Math.hypot(p.x-j.x,p.z-j.z)<j.r))return false;
     return !onOtherCarriageway(location,p.x,p.z,s.roadId,edge);
   };
   const clear=(p:Vec2,margin=.55)=>onPavement(p)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.45)&&!excluded(p);
@@ -232,8 +232,9 @@ export function* crowdSteps(location:Location,layout:StreetLayout|null,signs:Sig
       const {x,z}=b.position,far=Math.hypot(b.size.width,b.size.depth)/2+1;
       return {pose:{position:{x,y:0,z},heading:b.headingDeg*Math.PI/180},w:b.size.width/2,d:b.size.depth/2,far,x0:x-far,x1:x+far,z0:z-far,z1:z+far};
     }),10);
-  giveThings(people,(p,r)=>onPavement(p)&&paved(p.x+r,p.z)&&paved(p.x-r,p.z)&&paved(p.x,p.z+r)&&paved(p.x,p.z-r)&&!blocked(p,r+.02)&&!inShelter(p,r)&&!nearBuilding(p,r+.05)
-    &&!solid.at(p).some(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<b.far&&pointToBox(p.x,p.z,b.pose,b.w,b.d)<r));
+  // (What stands there first: the ground takes the longest to look at.)
+  giveThings(people,(p,r)=>!blocked(p,r+.02)&&!solid.at(p).some(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<b.far&&pointToBox(p.x,p.z,b.pose,b.w,b.d)<r)&&!nearBuilding(p,r+.05)&&!inShelter(p,r)
+    &&onPavement(p)&&paved(p.x+r,p.z)&&paved(p.x-r,p.z)&&paved(p.x,p.z+r)&&paved(p.x,p.z-r));
   return people;
 }
 
@@ -251,14 +252,12 @@ const STRETCH={least:12,most:45,shops:20} as const;
 const CLEAR={crossing:8,way:8} as const;
 /** Two people side by side: how far apart. */
 const ABREAST=.62;
-/** At the questions of a busy set: people on every free stretch this near ahead (metres), and this many more round each. */
-const AHEAD=30,MORE=8;
 
 /**
  * People round each of a route's scenarios, so its streets are as busy as streets are: on their own, in twos, with a
  * child, or stopped to talk. As the rest: scenery on the pavements, never in the road, never assessed.
  */
-function* gather(location:Location,{at:places,clear,busy}:NonNullable<Location['gather']>,people:Person[],free:(p:Vec2,margin?:number)=>boolean):Steps{
+function* gather(location:Location,{at:places,clear}:NonNullable<Location['gather']>,people:Person[],free:(p:Vec2,margin?:number)=>boolean):Steps{
   const rand=random(77),dist=(p:Vec2,q:Vec2)=>Math.hypot(p.x-q.x,p.z-q.z);
   const crossings=location.crossings.map(c=>pointAtAlong(location.roads.find(r=>r.id===c.roadId)!,c.along));
   const crossed=new Spots(CLEAR.crossing,crossings),ways=new Boxes(clear.flatMap(way=>way.map((b,i)=>{const a=way[i-1]??b;return {a,b,x0:Math.min(a.x,b.x)-CLEAR.way,x1:Math.max(a.x,b.x)+CLEAR.way,z0:Math.min(a.z,b.z)-CLEAR.way,z1:Math.max(a.z,b.z)+CLEAR.way}})),25);
@@ -291,7 +290,9 @@ function* gather(location:Location,{at:places,clear,busy}:NonNullable<Location['
       const run=to-s>=STRETCH.least?shortOfRoads(location,p,s,to,STRETCH.least,side):null;
       if(run){
         const a=p(run[0]),b=p(run[1]),l=dist(a,b),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
-        let ok=true;for(let d=0;d<=l&&ok;d+=.75)ok=open({x:a.x+u.x*d,z:a.z+u.z*d});
+        // (Only one whose middle is by a scenario is ever walked: see `near`.)
+        const mid={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
+        let ok=places.some(w=>dist(mid,w)<GATHER);for(let d=0;d<=l&&ok;d+=.75)ok=open({x:a.x+u.x*d,z:a.z+u.z*d});
         if(ok)stretches.push({a,b,y:road.surfaceHeight+road.kerbHeight,key,from:run[0],to:run[1],length:l,out:{x:-u.z*side,z:u.x*side},wide:wide&&lane===0,taken:false});
       }
       s=to+2;
@@ -311,14 +312,11 @@ function* gather(location:Location,{at:places,clear,busy}:NonNullable<Location['
   }
   const middle=(s:Stretch)=>({x:(s.a.x+s.b.x)/2,z:(s.a.z+s.b.z)/2});
   const here=(p:Person)=>p.kind==='stander'?p:{x:(p.a.x+p.b.x)/2,z:(p.a.z+p.b.z)/2};
-  const add=(one:Person)=>people.push(one),ahead=aheadAtQuestions(location,AHEAD);
+  const add=(one:Person)=>people.push(one);
   for(const {at:place,want} of wanted){
     yield;
-    let left=want+(busy?MORE:0)-people.filter(p=>dist(here(p),place)<GATHER).length;
-    // (Of a busy set, those ahead at a question first, each of them.)
-    const first=(s:Stretch)=>[s.a,middle(s),s.b].some(ahead);
-    if(busy)left=Math.max(left,stretches.filter(s=>!s.taken&&dist(middle(s),place)<GATHER&&first(s)).length);
-    const near=stretches.filter(s=>!s.taken&&dist(middle(s),place)<GATHER).map(s=>({s,k:rand()-(first(s)?1:0)})).sort((p,q)=>p.k-q.k).map(x=>x.s);
+    let left=want-people.filter(p=>dist(here(p),place)<GATHER).length;
+    const near=stretches.filter(s=>!s.taken&&dist(middle(s),place)<GATHER).map(s=>({s,k:rand()})).sort((p,q)=>p.k-q.k).map(x=>x.s);
     for(const s of near){
       if(left<=0)break;
       if(s.taken)continue;

@@ -3,7 +3,7 @@ import {lanesOn,leftLane} from './roadLanes';
 import {RoadNetwork,type RoadPos} from '../test/route';
 import {FreeDriveAssist} from '../test/freeDriveAssist';
 import {LEARNER_CAR} from '../vehicle/kinematics';
-import {insidePolygon,nearRoad,pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from './roadGeometry';
+import {insidePolygon,nearRoad,pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,onRoad} from './roadGeometry';
 import {roundaboutRings} from './roundabouts';
 import {layoutRoundabouts,splitterOutline} from './roundaboutLayout';
 import {all,type Steps} from './steps';
@@ -55,7 +55,7 @@ export function standsClear(l:Location,road:Road,pose:Pose):boolean{
   const {x,z}=pose.position,half=roadHalfWidth(road),{along,lateral,direction}=sampleRoad(road,x,z),dir=direction.x*Math.sin(pose.heading)-direction.z*Math.cos(pose.heading)<0?-1:1;
   // (More lanes than one its way: in the left-hand one, not in the next or on the line between them.)
   if((road.oneway||lanesOn(road,dir)>1)&&Math.abs(-lateral*dir-leftLane(road,dir))>IN_LANE)return false;
-  if(!outline(pose,HALF_WIDTH+(half>=WIDE?ROOM:0),HALF_LENGTH).every(p=>surfaceAt(l,p.x,p.z)?.kind==='carriageway'))return false;
+  if(!outline(pose,HALF_WIDTH+(half>=WIDE?ROOM:0),HALF_LENGTH).every(p=>onRoad(l,p.x,p.z)))return false;
   const round=outline(pose,HALF_WIDTH,HALF_LENGTH+JUNCTION);
   for(const other of roadsNear(l.roads,x,z)){
     if(other===road||other.level!==road.level||!nearRoad(other,x,z,roadHalfWidth(other)+HALF_LENGTH+JUNCTION+1))continue;

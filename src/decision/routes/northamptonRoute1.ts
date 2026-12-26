@@ -50,7 +50,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'northampton-1',
   title:'Northampton: Mill Lane and Harlestone Road',
   scene:'northampton-route-1',
-  briefing:'Northampton, Mill Lane and Harlestone Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Northampton, Mill Lane and Harlestone Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:450.5,z:-212.8,headingDeg:246},
   // The test centre's way in, Heathfield Way, Gladstone Road north, the Mill Lane roundabout, Mill Lane south-west, the
   // Harlestone Road roundabout, Harlestone Road, Warren Road, Dallington Road, Merthyr Road, the Merthyr Road
