@@ -70,7 +70,11 @@ jobs:
           cache: npm
       - run: npm ci
       - if: matrix.part.browser
-        run: npx vite build --config sim/vite.config.ts && npx playwright install --with-deps chromium
+        # (The drawings of the sets' ways are made after the build, in a version that has them.)
+        run: |
+          npx vite build --config sim/vite.config.ts
+          if [ -f tools/routes/shapes.mjs ]; then node tools/routes/shapes.mjs; fi
+          npx playwright install --with-deps chromium
         env:
           # (A commit is checked out, not a branch: About shows this.)
           PREVIEW_SOURCE_BRANCH: final-pass
@@ -147,7 +151,11 @@ jobs:
           cache: npm
       - run: npm ci
       - if: matrix.part.browser
-        run: npx vite build --config sim/vite.config.ts && npx playwright install --with-deps chromium
+        # (The drawings of the sets' ways are made after the build, in a version that has them.)
+        run: |
+          npx vite build --config sim/vite.config.ts
+          if [ -f tools/routes/shapes.mjs ]; then node tools/routes/shapes.mjs; fi
+          npx playwright install --with-deps chromium
         env:
           # (A commit is checked out, not a branch: About shows this.)
           PREVIEW_SOURCE_BRANCH: final-pass
