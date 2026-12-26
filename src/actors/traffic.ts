@@ -527,6 +527,8 @@ export interface TrafficOptions{
   /** Only small vans and police cars of those, each with a car's body and driven as one: the traffic moves as it does without
    * them. For a decision test's streets, whose challenges are checked against their traffic as it is (as `motorbikes`). */
   asCars?:boolean;
+  /** With `asCars`, false: no police car among them. */
+  police?:boolean;
   /** How far from the learner (metres) traffic is kept: a car further away comes back nearer, out of sight (320 m
    * by default; a decision test keeps its streets busier round the car). */
   range?:number;
@@ -1616,7 +1618,7 @@ export class Traffic implements SimModule{
     const {work}=this.options;
     if(work===undefined||i<first)return undefined;
     const id=(this.mix??=typeof work==='string'?workMix(work,this.options.count-first):work)[i-first];
-    return this.options.asCars?carSized(id):id;
+    return this.options.asCars?carSized(id,this.options.police):id;
   }
   private mix:readonly (WorkId|undefined)[]|null=null;
 

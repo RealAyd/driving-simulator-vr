@@ -1,6 +1,6 @@
 import {beforeAll,describe,expect,it} from 'vitest';
 import {Traffic,type TrafficCar} from '../../src/actors/traffic';
-import {VAN_LOOKS,WORK,WORK_IDS,bigRoad,isBig,isTall,vanLook,workMix,type WorkId} from '../../src/actors/vehicleKinds';
+import {VAN_LOOKS,WORK,WORK_IDS,bigRoad,isBig,isTall,setWork,vanLook,workMix,type WorkId} from '../../src/actors/vehicleKinds';
 import {TOWN_BUSES,LONDON_RED,busColours} from '../../src/assets/busColours';
 import {CAR_MODELS,parkedSize} from '../../src/assets/carSpecs';
 import {looksOf,policeMarks,workShape,type Geometry} from '../../src/assets/workShapes';
@@ -55,6 +55,8 @@ const box=(c:TrafficCar)=>({id:c.id,cx:c.pose.position.x,cz:c.pose.position.z,he
 const LORRIES:WorkId[]=['lorry-rigid','lorry-box','lorry-refuse','lorry-tipper','fire-engine','ambulance'];
 
 describe('how they drive',()=>{
+  let drivenPlace:Awaited<ReturnType<typeof loadScene>>;
+  beforeAll(async()=>{drivenPlace=await loadScene(ALL_ROUTES.find(r=>r.id==='islay-island-1')!)},60_000);
   it('the same seed and name give the same traffic',async()=>{
     const [a,b]=[await streets('aylesbury-1','aylesbury-1',18),await streets('aylesbury-1','aylesbury-1',18)];
     a.run(25);b.run(25);
@@ -106,6 +108,13 @@ describe('how they drive',()=>{
     expect(a.traffic.cars.flatMap(c=>c.as??[])).toEqual(['van-small','van-small','van-small','police-car']);
     for(let k=0;k<6;k++){a.run(15);b.run(15);expect(at(a.traffic)).toEqual(at(b.traffic))}
   },240_000);
+  it('no police car, white as it is, in a set that calls somebody by white or silver; in others there is, now and then',()=>{
+    const {place}=drivenPlace,police=(r:(typeof ALL_ROUTES)[number])=>new Traffic(place,{count:18,buses:2,cycles:2,motorbikes:false,...setWork(r),parked:[],learner:()=>({pose:{position:{x:1e5,y:0,z:1e5},heading:0},speed:0}),signals:()=>[],range:180}).cars.some(c=>c.as==='police-car');
+    const pale=(r:(typeof ALL_ROUTES)[number])=>r.actors.some(a=>/\b(white|silver)\b/i.test(a.name)),due=ALL_ROUTES.filter(r=>workMix(r.id,14).includes('police-car'));
+    expect(due.filter(pale).length).toBeGreaterThan(20);
+    expect(due.filter(pale).filter(police).map(r=>r.id)).toEqual([]);
+    expect(due.filter(r=>!pale(r)&&!police(r)).map(r=>r.id)).toEqual([]);
+  },120_000);
   it('a close, a residential street and a narrow one-way street are not wide roads',async()=>{
     const {place}=await streets('aylesbury-1',[],0),of=(name:string)=>place.roads.filter(r=>r.id.startsWith(name));
     for(const name of ['fletcher-close','egypt-way','residential'])for(const r of of(name))expect(bigRoad(r),r.id).toBe(false);
