@@ -1,0 +1,35 @@
+name: Live final 4
+
+# Every live set on the last form of the repair (three drives each, more where its two last mends act): one line a drive
+# ("FAIR new {...}"), nothing asserted. On this scratch branch only; it is deleted afterwards.
+on:
+  push:
+    branches: [claude/live-final-4]
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]
+    name: live ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: how, sparse-checkout: fair}
+      - uses: actions/checkout@v4
+        with: {path: new, ref: 4bbf77f15c176f6bfea3df59fd1031c5477fbf34}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: new/package-lock.json
+      - run: cd new && npm ci
+      - name: Drive
+        run: |
+          cp how/fair/fair.test.ts new/tests/unit/zz-fair.test.ts
+          sed -n '${{ matrix.part }}p' how/fair/live.txt | tr ';' '\n' | xargs -P 4 -I{} bash how/fair/one.sh {}
