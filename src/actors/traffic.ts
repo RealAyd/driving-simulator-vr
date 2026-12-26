@@ -16,7 +16,7 @@ import {FREE,NarrowPlaces,type Stretch,type Turn} from './narrowPlaces';
 import {insideWorks,nearWorks,roundWorks} from '../world/roadworks/turns';
 import type {Works} from '../world/roadworks/works';
 import {zebraLines,type ZebraLine} from './zebras';
-import {KEEP_AHEAD,VAN_LOOKS,WORK,bigRoad,isBig,isLong,isTall,vanLook,wayFrom,workMix,type WorkId,type WorkKind} from './vehicleKinds';
+import {KEEP_AHEAD,VAN_LOOKS,WORK,bigRoad,carSized,isBig,isLong,isTall,vanLook,wayFrom,workMix,type WorkId,type WorkKind} from './vehicleKinds';
 import {SHORT_OF_WAY,wayMeets,type StepOut} from './stepOut';
 import {headingFromDirection,type Location,type Pose,type Road,type Seconds,type SimModule,type Vec2} from '../contracts';
 /** A slip road (or a way across the middle of a junction), by its class: the road it joins goes first. */
@@ -341,7 +341,7 @@ const startOf=(leg:Leg)=>({road:leg.road!,dir:leg.dir,at:sampleRoad(leg.road!,le
 /** How far its wheels are from the middle of a road user: ahead and behind, and to each side (metres). */
 const wheelsOf=(kind:TrafficCar['kind']):readonly [number,number]=>isLong(kind)?[2.8,1.1]:kind==='car'||kind==='police'?[1.3,.75]:kind==='van'?[1.7,.85]:[.6,.1];
 /** How hard one pulls away (m/s²). */
-const pull=(car:{as?:WorkId|undefined})=>car.as?WORK[car.as].pull:ACCEL;
+const pull=(car:{kind?:TrafficCar['kind'];as?:WorkId|undefined})=>car.as&&car.kind!=='car'?WORK[car.as].pull:ACCEL;
 /** The size of a kind, where only that is known: the biggest of it. */
 const sizeOf=(kind:TrafficCar['kind'])=>isLong(kind)?BUS:kind==='cycle'?CYCLE:kind==='motorbike'?MOTORBIKE:kind==='van'?WORK['van-large']:{halfLength:HALF_LENGTH,halfWidth:HALF_WIDTH};
 /** Where the way on turns less than this (radians), it is a road carrying on: from one lane to the next over this far each
@@ -524,6 +524,9 @@ export interface TrafficOptions{
   /** Vans, lorries and now and then an emergency vehicle among the cars (vehicleKinds.ts): which are which goes by this name
    * (a set's, a drive's), the same every time for it. Or given one by one. None: cars only. */
   work?:string|readonly (WorkId|undefined)[];
+  /** Only small vans and police cars of those, each with a car's body and driven as one: the traffic moves as it does without
+   * them. For a decision test's streets, whose challenges are checked against their traffic as it is (as `motorbikes`). */
+  asCars?:boolean;
   /** How far from the learner (metres) traffic is kept: a car further away comes back nearer, out of sight (320 m
    * by default; a decision test keeps its streets busier round the car). */
   range?:number;
@@ -878,7 +881,7 @@ export class Traffic implements SimModule{
     return [0,.15,.3,.45].find(clear)??TUCK;
   }
   /** Whether a way ever comes near the learner's or a scenario road user's, for a car this size, now going this fast. */
-  private meeting(way:readonly WayPoint[],car:{halfWidth:number;halfLength:number;as?:WorkId|undefined},now:number,cruise:number):'never'|'before'|'meets'{
+  private meeting(way:readonly WayPoint[],car:{halfWidth:number;halfLength:number;kind?:TrafficCar['kind'];as?:WorkId|undefined},now:number,cruise:number):'never'|'before'|'meets'{
     const apart=WAY_APART-HALF_WIDTH+car.halfWidth,others=this.ways,zones=this.zonesDue(others);
     // (`late`: still in a circle when somebody comes into it. Past the learner's way in good time, one was still going
     // round the roundabout in the picture when the question came: Stafford 2, Broad Eye.)
@@ -1605,20 +1608,22 @@ export class Traffic implements SimModule{
   /** Buses first, then cyclists, then cars (now and then a motorbike among them). */
   private kindOf(i:number):TrafficCar['kind']{
     const buses=this.options.buses??0,cycles=this.options.cycles??0;
-    return i<buses?'bus':i<buses+cycles?'cycle':this.options.motorbikes!==false&&(i-buses-cycles)%MOTORBIKE_EVERY===MOTORBIKE_AT?'motorbike':this.workOf(i)?WORK[this.workOf(i)!].kind:'car';
+    return i<buses?'bus':i<buses+cycles?'cycle':this.options.motorbikes!==false&&(i-buses-cycles)%MOTORBIKE_EVERY===MOTORBIKE_AT?'motorbike':this.workOf(i)&&!this.options.asCars?WORK[this.workOf(i)!].kind:'car';
   }
   /** Which van, lorry or emergency vehicle the `i`th is, if any. */
   private workOf(i:number):WorkId|undefined{
     const first=(this.options.buses??0)+(this.options.cycles??0);
     const {work}=this.options;
-    return work===undefined?undefined:(this.mix??=typeof work==='string'?workMix(work,this.options.count-first):work)[i-first];
+    if(work===undefined||i<first)return undefined;
+    const id=(this.mix??=typeof work==='string'?workMix(work,this.options.count-first):work)[i-first];
+    return this.options.asCars?carSized(id):id;
   }
   private mix:readonly (WorkId|undefined)[]|null=null;
 
   private newCar(i:number):TrafficCar{
-    const kind=this.kindOf(i),as=isLong(kind)||kind==='van'||kind==='police'?this.workOf(i):undefined,size=as?{halfLength:WORK[as].halfLength,halfWidth:WORK[as].halfWidth}:sizeOf(kind);
+    const kind=this.kindOf(i),as=kind==='motorbike'?undefined:this.workOf(i),size=as&&kind!=='car'?{halfLength:WORK[as].halfLength,halfWidth:WORK[as].halfWidth}:sizeOf(kind);
     return {id:`traffic-${i}`,kind,pose:{position:{x:0,y:0,z:0},heading:0},speed:0,
-      colour:kind==='bus'?'#c8102e':kind==='cycle'?JERSEYS[i%JERSEYS.length]!:COLOURS[i%COLOURS.length]!,model:i,visible:false,...size,...(as?{as,look:kind==='van'?vanLook(i):i}:{})};
+      colour:kind==='bus'?'#c8102e':kind==='cycle'?JERSEYS[i%JERSEYS.length]!:COLOURS[i%COLOURS.length]!,model:i,visible:false,...size,...(as?{as,look:WORK[as].kind==='van'?vanLook(i):i}:{})};
   }
 
   /** The road the learner is on now (twice a second). */
@@ -1655,8 +1660,8 @@ export class Traffic implements SimModule{
     const named=this.options.named?.()??[];
     if(!named.length)return;
     for(const [i,{car}] of this.drivers.entries()){
-      if(car.kind!=='car'&&car.kind!=='van'||car.visible&&this.seen(car.pose.position,learner))continue;
-      if(car.kind==='van'){if(VAN_LOOKS[car.look!]!.says.some(n=>named.includes(n)))car.look=vanLook(i,named);continue}
+      if(car.kind!=='car'&&car.kind!=='van'||car.as==='police-car'||car.visible&&this.seen(car.pose.position,learner))continue;
+      if(car.as){if(VAN_LOOKS[car.look!]!.says.some(n=>named.includes(n)))car.look=vanLook(i,named);continue}
       if(!TAKEN_FOR[car.colour as typeof COLOURS[number]]?.some(n=>named.includes(n)))continue;
       const free=COLOURS.filter(c=>!TAKEN_FOR[c].some(n=>named.includes(n)));
       if(free.length)car.colour=free[i%free.length]!;

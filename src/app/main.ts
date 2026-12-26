@@ -1231,7 +1231,7 @@ export async function boot():Promise<void>{
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
       ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
-      oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,
+      oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,asCars:decisionStreets,
       // (A set has the same vans and lorries every time; a free drive, its own.)
       work:decisionStreets?decisionAsked!.id:navigator.webdriver?place.id:`${place.id} ${Math.random()}`,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>[...patrols?.others()??[],...passers.filter(p=>p.present).map(p=>({id:p.id,speed:p.started?p.speed:0,...takesUp(p,true),

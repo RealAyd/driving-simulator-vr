@@ -100,6 +100,12 @@ describe('how they drive',()=>{
     expect(shut.size).toBeGreaterThan(0);
     expect(shut.get(id)??0).toBe(0);
   },240_000);
+  it.each(['aylesbury-1','salisbury-2'])('in a set, small vans and police cars only, and everybody moves as without them (%s)',async id=>{
+    const work=['van-large','van-medium','van-small','police-car',...LORRIES] as WorkId[],n=16,options={buses:2,cycles:2};
+    const [a,b]=[await streets(id,work,n,{...options,asCars:true}),await streets(id,[],n,options)],at=(t:Traffic)=>t.cars.map(c=>[c.id,c.kind,c.visible,c.speed,c.pose.position.x,c.pose.position.z,c.pose.heading,c.halfLength,c.halfWidth]);
+    expect(a.traffic.cars.flatMap(c=>c.as??[])).toEqual(['van-small','van-small','van-small','police-car']);
+    for(let k=0;k<6;k++){a.run(15);b.run(15);expect(at(a.traffic)).toEqual(at(b.traffic))}
+  },240_000);
   it('a close, a residential street and a narrow one-way street are not wide roads',async()=>{
     const {place}=await streets('aylesbury-1',[],0),of=(name:string)=>place.roads.filter(r=>r.id.startsWith(name));
     for(const name of ['fletcher-close','egypt-way','residential'])for(const r of of(name))expect(bigRoad(r),r.id).toBe(false);

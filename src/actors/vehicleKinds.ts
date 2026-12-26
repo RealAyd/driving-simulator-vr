@@ -44,6 +44,9 @@ export const isBig=(kind:string)=>kind==='lorry'||kind==='ambulance'||kind==='fi
 export const TALL=2.2;
 export const isTall=(as:WorkId|undefined)=>!!as&&WORK[as].height>TALL;
 
+/** The one of about a car's size that goes in its place on a decision test's streets: a small van for any van, a police car. */
+export const carSized=(as:WorkId|undefined):WorkId|undefined=>as&&(WORK[as].kind==='van'?'van-small':as==='police-car'?as:undefined);
+
 const hash=(s:string)=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);h^=h>>>15;h=Math.imul(h,2246822507);return (h^h>>>13)>>>0};
 /**
  * What each of `count` everyday vehicles is (undefined: a car), the same every time for a `key`. Spread evenly, not thrown
