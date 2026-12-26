@@ -2,7 +2,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import {roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {laneMiddle,lanesOn} from '../world/roadLanes';
 import type {KerbFootprint} from '../world/townscape';
-import {Line} from '../test/drivable';
+import {Line,overMiddle,withBollards} from '../test/drivable';
 import {linesOn,Way,type LineOnWay} from './stopLines';
 
 /**
@@ -28,8 +28,9 @@ export function standsAtLine(place:Location,way:Way,l:LineOnWay):Standing|null{
 /** Off its lane's middle by more than this it is put right, up to so much (metres); over how much of the way before the line and after it, the gentlest that fits. */
 const OFF=.3,MOST=2.4,EASES=[[20,20],[15,15],[20,9],[15,9],[11,9],[11,5],[8,5]] as const;
 /** A lane's line is this near where the car comes to it (metres); a turn within 4 m no tighter than this can be driven (radians, drivable.ts);
- * and this is kept from something parked (metres). */
-const NEAR=20,TIGHT=.8,PARKED=.45;
+ * this is kept from something parked, and from a bollard (metres); and it goes over the middle line, or the hatching of an island, no more than
+ * this beyond what it did. */
+const NEAR=20,TIGHT=.8,PARKED=.45,POST=.32,OVER=.03;
 /** The way moved `by` metres to the left from `a` to `b` along it, eased in before and out after. */
 function moved(way:Way,a:number,b:number,by:number,before:number,after:number):Vec2[]{
   const smooth=(t:number)=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)},out:Vec2[]=[];let s=0;
@@ -45,7 +46,7 @@ function moved(way:Way,a:number,b:number,by:number,before:number,after:number):V
   return out;
 }
 export function inLaneAtLines(place:Location,path:Vec2[],gates:ReadonlyArray<{x:number;z:number;road:Road;dir:1|-1;lane:number;lanes:number}>,parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>):Vec2[]{
-  let now=path;
+  let now=path;const standing=withBollards(place,parked);
   const lines=linesOn(place,new Way(path)).filter(l=>l.line.kind==='lights'||l.line.kind==='give-way'||l.line.kind==='stop');
   for(const l0 of lines){
     const way=new Way(now),l=linesOn(place,way).filter(q=>q.line===l0.line||q.line.id===l0.line.id).sort((a,b)=>Math.abs(a.s-l0.s)-Math.abs(b.s-l0.s))[0];
@@ -64,7 +65,14 @@ export function inLaneAtLines(place:Location,path:Vec2[],gates:ReadonlyArray<{x:
           const q=way.at(s),g=way.dir(s);
           if(surfaceAt(place,q.x+g.x*LONG*u+g.z*(HALF+.1)*v,q.z+g.z*LONG*u-g.x*(HALF+.1)*v)?.kind==='carriageway')return false;
         }
-        for(const c of parked){const dx=c.x-p.x,dz=c.z-p.z;if(Math.abs(dx*f.x+dz*f.z)<LONG+(c.halfLength??2.2)&&Math.abs(dx*f.z-dz*f.x)<HALF+(c.halfWidth??.9)+PARKED)return false}
+        if(overMiddle(place,p,f)>Math.max(0,overMiddle(place,way.at(s),way.dir(s)))+OVER)return false;
+        for(const c of standing){
+          const dx=c.x-p.x,dz=c.z-p.z,long=c.halfLength??2.2,beside=Math.abs(dx*f.z-dz*f.x)-HALF-(c.halfWidth??.9);
+          if(Math.abs(dx*f.x+dz*f.z)>=LONG+long)continue;
+          if(long>=1.2){if(beside<PARKED)return false}
+          // (A post the way already went by nearer than that: no nearer.)
+          else if(beside<POST){const q=way.at(s),g=way.dir(s),x=c.x-q.x,z=c.z-q.z;if(beside<Math.abs(x*g.z-z*g.x)-HALF-(c.halfWidth??.9)-.01)return false}
+        }
       }
       return true;
     };
