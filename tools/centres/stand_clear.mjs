@@ -21,7 +21,7 @@ const DRAWN=3;
 /** Half a parked vehicle across and along (metres). */
 const PARKED={van:[1,2.7],car:[.9,2.2]};
 
-export async function clearKit(E,over){return {over:over??await overKit(E),surfaceAt:E.surfaceAt,RoadPaint:(await E.L('/src/world/roadPaint.ts')).RoadPaint,paint:new WeakMap()}}
+export async function clearKit(E,over){return {over:over??await overKit(E),surfaceAt:E.surfaceAt,RoadPaint:(await E.L('/src/world/roadPaint.ts')).RoadPaint,controls:await E.L('/src/world/junctionControls.ts'),mouths:new WeakMap(),paint:new WeakMap()}}
 
 /** `path`: the car's planned way (decisionPath). */
 export function standClear(K,r,{place},path){
@@ -44,7 +44,15 @@ export function standClear(K,r,{place},path){
   for(const c of app.challenges){
     const from=/^The end of (.+?), (?:left|right)\b/.exec(c.where)?.[1]??/^(.+?), (?:left|right) into /.exec(c.where)?.[1],st=c.stages.at(-1),q=c.place[st.id];if(!from||q.pause.kind!=='stop')continue;
     const m=at(path,cum,points.get(q.pause.at)),on=G.roadsNear(place.roads,m.x,m.z).filter(r=>r.name&&G.sampleRoad(r,m.x,m.z).distance<=G.roadHalfWidth(r)+.5);
-    if(on.length&&!on.some(r=>plain(r.name)===plain(from)))out.push({challenge:c.id,check:'the road before',text:`"${c.where}", but it stands on ${on[0].name} p(${r1(m.x)},${r1(m.z)})`});
+    if(on.length&&!on.some(r=>plain(r.name)===plain(from))){out.push({challenge:c.id,check:'the road before',text:`"${c.where}", but it stands on ${on[0].name} p(${r1(m.x)},${r1(m.z)})`});continue}
+    // (Nor with another road on that side still between it and its own: that one is the next. One it stands level with counts as passed.)
+    const [,side,to]=/^.+?, (left|right) into (.+)$/.exec(c.where)??[];if(!side)continue;
+    if(!K.mouths.has(place))K.mouths.set(place,K.controls.junctionMouths(place).map(q=>({at:K.controls.mouthPoint(q,0,q.road.oneway?0:q.road.lanes.width/2),road:q.road})));
+    const s0=points.get(q.pause.at),h=way.dir(s0);let turn=s0;while(turn<s0+45&&turn<cum.at(-1)-1){const f=way.dir(turn);if(f.x*h.x+f.z*h.z<.87)break;turn+=.5}
+    for(const o of K.mouths.get(place)){
+      if(!o.road.name||plain(o.road.name)===plain(to)||plain(o.road.name)===plain(from))continue;
+      for(let u=s0+3;u<turn-4;u+=.5){const p=at(path,cum,u),f=way.dir(u),dx=o.at.x-p.x,dz=o.at.z-p.z,right=-dx*f.z+dz*f.x;if(Math.abs(dx*f.x+dz*f.z)<.5&&right*(side==='right'?1:-1)>.5&&Math.abs(right)<12){out.push({challenge:c.id,check:'the road before',text:`"${c.where}", but ${o.road.name} is the next on the ${side} from where it stands p(${r1(m.x)},${r1(m.z)})`});break}}
+    }
   }
   if(!K.paint.has(place))K.paint.set(place,new K.RoadPaint(place).markings.filter(m=>['school','zigzag','crossing','zebra'].includes(m.kind)));
   const all=K.paint.get(place),marks=all.filter(m=>m.kind==='school'||m.kind==='zigzag'),on=(x,z,h,half,long,room=ROOM)=>marks.find(m=>m.strokes.some(({a,b})=>{
