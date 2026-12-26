@@ -53,7 +53,7 @@ export const BELVEDERE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'belvedere-london-1',
   title:'Belvedere: Knee Hill and Abbey Road',
   scene:'belvedere-london-route-1',
-  briefing:'Belvedere, Knee Hill and Abbey Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Belvedere, Knee Hill and Abbey Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:504.95,z:279.39,headingDeg:275.2},
   // The service road and Woolwich Road west, the zebra, the Knee Hill lights, Knee Hill and its roundabout, Abbey Wood
   // Road and Abbey Road, Gilbert Road, St Augustine's Road, Heron Hill, Upper Abbey Road, Abbey Crescent, Picardy Road,

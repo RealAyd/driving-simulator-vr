@@ -53,7 +53,7 @@ export const STEVENAGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'stevenage-1',
   title:'Stevenage: the Old Town and Fairview Road',
   scene:'stevenage-route-1',
-  briefing:'Stevenage, the Old Town and Fairview Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Stevenage, the Old Town and Fairview Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:105.2,z:104,headingDeg:178},
   // The car park aisle (its east side) and its way out, Primett Road north, Drapers Way, High Street south, Letchmore Road to the Pound
   // Avenue mini-roundabout and south, Trinity Road west to the Lytton Way roundabout, Lytton Way north, Bridge Road,

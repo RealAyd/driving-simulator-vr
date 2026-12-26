@@ -27,6 +27,12 @@ import data from './kerbClear.json';
  * (-26, -303.6), before the parked cars its question is about; stoke-on-trent-newcastle-under-lyme-route-1 (-129.5, 667.6);
  * greenock-route-1 (-2.6, -149.8), (5.9, -157.9); irvine-route-1 (-240.9, 291.1), (-224.6, 300.5), (-219.7, 302.8);
  * maidstone-route-1 (209.7, 292.9).
+ * Everyday cars that led the learner went over the middle to pass them, as the question's own car came the other way, and they
+ * touched: southall-london-route-1 (114.6, 364), (91.2, 386.3); speke-liverpool-route-1 (372.9, -80.2), (384, -90.2);
+ * hinckley-route-1 (193.7, 390.9), (167.1, 401.7), (217.5, 381.5); northampton-route-1 (164.4, 380); bishops-stortford-route-1 (446.9, -485.8);
+ * chippenham-route-1 (796.3, 575.5); gateshead-route-1 (256.4, 803.3); enfield-innova-route-3 (1361.3, -1133.1), (1362.3, -1142.8),
+ * (1362.9, -1148.7). (tools/centres/narrow_roads.mjs finds such places.) And one that crept by the
+ * waiting learner's car, a hand's width off, to pass it: speke-liverpool-route-1 (-454.9, 55.4).
  * Near a pull-up, where the car stood with its front or back out from the kerb because of them (pullUpKerb.test.ts):
  * birmingham-kings-heath-route-1 (220.5, 60.4); tunbridge-wells-route-1 (170.6, 152.2);
  * dunfermline-vine-route-1 (-716.2, 241.4); chelmsford-route-2 (-721.6, -1028.2); telford-route-1 (605.8, 20.8);
@@ -34,6 +40,12 @@ import data from './kerbClear.json';
  * birmingham-garretts-green-route-4 (-599.7, -325.2); blackburn-with-darwen-route-1 (-137.9, -231.2);
  * erith-london-route-1 (27.9, 247.8); boston-route-1 (309.6, -82.3); goodmayes-london-route-1 (-294.9, 258.7);
  * taunton-route-1 (170, 138.9); irvine-route-1 (-337.5, -11.3), (-339, -6.7), (-340.9, -1.7); larne-route-1 (281.4, -113.6).
+ * Parked along the kerb instead, at the second (x, z) of the four, by hand (26 December 2026; tools/looks/questions.cjs --people):
+ * between the learner and someone stepping out, blackburn-with-darwen-route-1; a dark car right behind them, scarborough-, ipswich-,
+ * newton-abbot-, newport-gwent-, ullapool-, kirkcaldy-, burgess-hill- and newtownards-route-1. Taken away, as at none of four places
+ * further along did the traffic get by the learner in every drive: halifax-route-1 (10.5, 66.5), which hid them.
+ * A garden hedge or wall of the app's own there is cut low: kings-lynn-route-1 (-1027.2, -993.7), before someone at the Tennyson Avenue lights.
+ * Where oncoming traffic going out round it met a question's own car, or the learner's: dumbarton-route-1 (-179.1, -548.5).
  */
-const SCENES=data as unknown as Record<string,[number,number][]>;
-export const kerbClear=(scene:string):Vec2[]=>(SCENES[scene]??[]).map(([x,z])=>({x,z}));
+const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
+export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));

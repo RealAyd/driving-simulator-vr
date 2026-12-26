@@ -55,7 +55,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   id:'norris-green-liverpool-1',
   title:'Norris Green: East Lancashire Road and Parthenon Drive',
   scene:'norris-green-liverpool-route-1',
-  briefing:'Norris Green, East Lancashire Road and Parthenon Drive: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Norris Green, East Lancashire Road and Parthenon Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // On the test centre's way out, facing Falklands Approach.
   start:{x:83.9,z:359.8,headingDeg:139.4},
   // The way out to Falklands Approach, Parthenon Drive north-west to Townsend Avenue, right on to its north-going

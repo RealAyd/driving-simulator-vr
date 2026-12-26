@@ -17,8 +17,9 @@ export interface RingIsland{ring:Ring;
   x0:number;x1:number;z0:number;z1:number}
 
 /** The island's edge this often at most (metres along the ring's centreline); the smallest island there is (metres across,
- * from its middle); a road this far in over its edge goes through it. */
-const EDGE_STEP=2,SMALLEST=1.5,THROUGH=1;
+ * from its middle); a road this far in over its edge goes through it; the edge of
+ * a long ring's island is at most so many half widths from its line, and this far off the road. */
+const EDGE_STEP=2,SMALLEST=1.5,THROUGH=1,WIDEST=3,ROOM=.002;
 
 /** How far `p` is from the ring's carriageway (metres; less than nothing on it), as wide as it is there. */
 export function offRing(ring:Ring,p:Vec2):number{
@@ -36,19 +37,42 @@ export function offRing(ring:Ring,p:Vec2):number{
  */
 function islandEdge(ring:Ring,half:number):Vec2[]{
   const {line,position:c}=ring,long=Math.max(...line.map(p=>Math.abs(Math.hypot(p.x-c.x,p.z-c.z)-ring.radius)))>ring.radius*.35;
+  /** From `o` on its centreline along `u`: as far again as is still wanting to be clear of it all, `room` short of it. */
+  const inward=(o:Vec2,u:Vec2,most:number,room:number,start=half):Vec2=>{
+    let s=start;
+    for(let m=0;m<12&&s<most;m++){const off=offRing(ring,{x:o.x+u.x*s,z:o.z+u.z*s})-room;if(Math.abs(off)<.01||off>0&&!room)break;s-=off}
+    return {x:o.x+u.x*Math.min(s,most),z:o.z+u.z*Math.min(s,most)};
+  };
+  /** Straight in from the piece of its line that starts at the `i`th point. */
+  const across=(i:number):Vec2=>{const p=line[i%line.length]!,q=line[(i+1)%line.length]!,l=Math.hypot(q.x-p.x,q.z-p.z)||1;return {x:-(q.z-p.z)/l,z:(q.x-p.x)/l}};
   const out=line.flatMap((p,i)=>{
     const q=line[(i+1)%line.length]!,l=Math.hypot(q.x-p.x,q.z-p.z)||1,n=Math.max(1,Math.ceil(l/EDGE_STEP));
-    return Array.from({length:n},(_,k)=>{
+    const some=Array.from({length:n},(_,k)=>{
       const t=(k+(long?.5:0))/n,o={x:p.x+(q.x-p.x)*t,z:p.z+(q.z-p.z)*t},d=Math.hypot(o.x-c.x,o.z-c.z)||1;
-      const u=long?{x:-(q.z-p.z)/l,z:(q.x-p.x)/l}:{x:(c.x-o.x)/d,z:(c.z-o.z)/d};
-      if(long){const s=-offRing(ring,o)+.02;return {x:o.x+u.x*s,z:o.z+u.z*s}}
-      // (Walking in: as far again as is still wanting to be clear of it all.)
-      let s=half;
-      for(let m=0;m<12&&s<d;m++){const off=offRing(ring,{x:o.x+u.x*s,z:o.z+u.z*s});if(off>-.01)break;s-=off}
-      return {x:o.x+u.x*Math.min(s,d),z:o.z+u.z*Math.min(s,d)};
+      if(!long)return inward(o,{x:(c.x-o.x)/d,z:(c.z-o.z)/d},d,0);
+      const u=across(i),s=-offRing(ring,o)+ROOM;return {x:o.x+u.x*s,z:o.z+u.z*s};
     });
+    if(!long)return some;
+    // (And at its own corners, between the two: without one the edge ran straight across them, up to a metre off the road.)
+    const u=across(i),v=across(i+1),m=Math.hypot(u.x+v.x,u.z+v.z);
+    return m<.5?some:[...some,inward(q,{x:(u.x+v.x)/m,z:(u.z+v.z)/m},half*WIDEST,ROOM)];
   });
-  return long?out.filter(p=>insidePolygon(p,line)&&offRing(ring,p)>-.01):out;
+  if(!long)return out;
+  const clear=(p:Vec2)=>insidePolygon(p,line)&&offRing(ring,p)>-.01,kept=out.map(clear);
+  // (Where a wider piece reaches past the end of a narrower one: further in, clear of it, as long as that still goes on round.)
+  const edge=out.flatMap((p,i)=>{
+    if(kept[i])return [p];
+    const last=out[kept.lastIndexOf(true,i)],next=out[kept.indexOf(true,i)],from=last&&next&&Math.hypot(next.x-last.x,next.z-last.z);
+    if(!last||!next||!from||from<EDGE_STEP)return [];
+    const u={x:(next.x-last.x)/from,z:(next.z-last.z)/from},q=inward(p,{x:-u.z,z:u.x},half,ROOM,0),on=(q.x-last.x)*u.x+(q.z-last.z)*u.z;
+    return clear(q)&&on>.1&&on<from-.1?[q]:[];
+  });
+  // (No step back beside a corner: only a tip as sharp as that, with both its sides longer, turns so far.)
+  for(let i=0;i<edge.length&&edge.length>3;){
+    const n=edge.length,p=edge[(i+n-1)%n]!,q=edge[i]!,r=edge[(i+1)%n]!,a=Math.hypot(q.x-p.x,q.z-p.z),b=Math.hypot(r.x-q.x,r.z-q.z);
+    if(Math.min(a,b)<EDGE_STEP/2&&(q.x-p.x)*(r.x-q.x)+(q.z-p.z)*(r.z-q.z)<=0){edge.splice(i,1);i=Math.max(0,i-1)}else i++;
+  }
+  return edge;
 }
 
 const laid=new WeakMap<Location,readonly RingIsland[]>();

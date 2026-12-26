@@ -47,7 +47,7 @@ export const CHELMSFORD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'chelmsford-3',
   title:'Chelmsford: Victoria Road and the Odeon Roundabout',
   scene:'chelmsford-route-3',
-  briefing:'Chelmsford, Victoria Road and the Odeon Roundabout: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chelmsford, Victoria Road and the Odeon Roundabout: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-648.39,z:411.89,headingDeg:14.54},
   // Cromar Way, Waterhouse Lane and Rainsford Lane north, Rainsford Road, Coval Lane, Parkway east to the Market
   // Roundabout, Victoria Road South, Duke Street, Victoria Road east, Springfield Road, the Kings Meadow roundabout, High

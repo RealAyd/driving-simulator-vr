@@ -76,9 +76,9 @@ export function drivable(place:Location,path:Vec2[],standing:Standing=[]):Vec2[]
 }
 
 /** How far (metres) a car going along a road, its middle at `p` and heading along `f`, is over the line between the two ways or the hatched
- * island there; nothing where it goes across, or where no line is. */
-export function overMiddle(place:Location,p:Vec2,f:Vec2):number{
-  let most=0;
+ * island there; nothing where it goes across, or where no line is. With `least` below 0, less than nothing is how far it is from it. */
+export function overMiddle(place:Location,p:Vec2,f:Vec2,least=0):number{
+  let most=least;
   for(const road of roadsNear(place.roads,p.x,p.z)){
     if(road.oneway||road.lanes.count<2)continue;
     const s=sampleRoad(road,p.x,p.z),same=s.direction.x*f.x+s.direction.z*f.z;

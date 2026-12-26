@@ -5,6 +5,7 @@ import {UNDER} from './pavedGaps';
 import type {InTheWay} from './routeWays';
 import type {Pad,StreetLayout} from './streetscape';
 import type {TownBuilding} from './townscape';
+import {Boxes} from './spots';
 import type {Steps} from './steps';
 
 /**
@@ -28,6 +29,8 @@ const STACK={yard:5000,every:30,most:6,back:30,clear:5,long:6.06,wide:2.44,gap:.
 const hash=(s:string)=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0};
 interface Shape{ring:readonly Vec2[];x0:number;x1:number;z0:number;z1:number}
 const shaped=(ring:readonly Vec2[]):Shape=>({ring,x0:Math.min(...ring.map(p=>p.x)),x1:Math.max(...ring.map(p=>p.x)),z0:Math.min(...ring.map(p=>p.z)),z1:Math.max(...ring.map(p=>p.z))});
+/** The same of a whole town's, by where they are. */
+const inAny=(list:readonly Shape[]):((p:Vec2)=>boolean)=>{const by=new Boxes(list,25);return p=>within(p,by.at(p))};
 const within=(p:Vec2,list:readonly Shape[])=>list.some(s=>p.x>s.x0&&p.x<s.x1&&p.z>s.z0&&p.z<s.z1&&insidePolygon(p,s.ring));
 
 /** Adds it to the layout; `doorsOf`: the roller doors along a wall. Returns whether a point is on the grass (no space for a car). */
@@ -75,7 +78,7 @@ export function* yardSteps(location:Location,out:StreetLayout,inBuilding:(p:Vec2
       };
       for(let s=YARD.step;s<length-YARD.step;s+=YARD.step){
         const gap=(s+phase)%YARD.every<YARD.open,a=at(s,-.02),b=at(s,YARD.verge),m=at(s,YARD.verge/2),c=at(s,.4);
-        if(gap||![c,m,b].every(p=>!inBuilding(p,.6)&&!inWay(p,.6,1.6))||!bare(c)||!bare(b)){end();continue}
+        if(gap||!bare(c)||!bare(b)||![c,m,b].every(p=>!inBuilding(p,.6)&&!inWay(p,.6,1.6))){end();continue}
         // (Round a sharp bend a strip would fold over itself, or over the road: a new one begins there.)
         const i0=inner.at(-1),o0=outer.at(-1),a0=inner[0],b0=outer[0];
         if(i0&&o0&&a0&&b0){
@@ -102,7 +105,7 @@ export function* yardSteps(location:Location,out:StreetLayout,inBuilding:(p:Vec2
     if(open.every(Boolean)){lay(0,1);continue}
     for(let k=0;k<CORNER;k++)if(open[k]){let e=k;while(open[e+1])e++;lay(k/CORNER,(e+1)/CORNER);k=e}
   }
-  const far=(p:Vec2)=>!roads.some(({road,box:b})=>p.x>b.x0-APRON.back&&p.x<b.x1+APRON.back&&p.z>b.z0-APRON.back&&p.z<b.z1+APRON.back&&sampleRoad(road,p.x,p.z).distance<=APRON.back),bare=bareOf(yards,known);
+  const far=(p:Vec2)=>!roads.some(({road,box:b})=>p.x>b.x0-APRON.back&&p.x<b.x1+APRON.back&&p.z>b.z0-APRON.back&&p.z<b.z1+APRON.back&&sampleRoad(road,p.x,p.z).distance<=APRON.back),onYard=inAny(yards),onKnown=inAny(known),bare=(p:Vec2)=>onYard(p)&&!onKnown(p)&&!surfaceAt(location,p.x,p.z);
   for(const t of out.town?.buildings??[]){
     if(t.use!=='utility'||!t.palette.startsWith('sheet'))continue;
     yield;
@@ -151,7 +154,7 @@ export function* yardSteps(location:Location,out:StreetLayout,inBuilding:(p:Vec2
       const n=2+(h>>>4)%3,step=STACK.wide+STACK.gap,half=n*step/2,m={x:x+(h>>>8)%9-4,z:z+(h>>>12)%9-4},at=(i:number,j:number):Vec2=>({x:m.x+u.x*i+v.x*j,z:m.z+u.z*i+v.z*j});
       const corners=[at(0,0),at(-half,-STACK.long/2),at(half,-STACK.long/2),at(half,STACK.long/2),at(-half,STACK.long/2)];
       if(!corners.every(p=>bare(p)&&!inBuilding(p,STACK.clear)&&!inWay(p,3,4))||by.some(r=>corners.some(p=>sampleRoad(r,p.x,p.z).distance<STACK.back)))continue;
-      if([...out.trees,...cars,...location.items].some(t=>Math.hypot(t.x-m.x,t.z-m.z)<half+6))continue;
+      if([out.trees,cars,location.items].some(l=>l.some(t=>Math.hypot(t.x-m.x,t.z-m.z)<half+6)))continue;
       put++;
       for(let i=0;i<n;i++){
         const p=at((i+.5)*step-half,((h>>>(16+i))%3-1)*.25);
