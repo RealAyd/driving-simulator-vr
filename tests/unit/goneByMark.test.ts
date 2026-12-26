@@ -31,6 +31,15 @@ for(const [id,challenge,where] of [['pembroke-dock-3','military-right','Pembroke
     expect(off(mark-1),'and it was nearer just before').toBeLessThan(off(mark));
   },60_000);
 
+it('one beside the learner\'s car already is not waited for any longer (Colchester 2, Weir Lane)',async()=>{
+  const authored=ALL_ROUTES.find(r=>r.id==='colchester-2')!,{place,keepClear}=await loadScene(authored),path=decisionPath(place,authored,keepClear)!,route=withStops(place,authored,path);
+  const clear=route.challenges.find(q=>q.id==='weir-right')!.place['clear']!,a=route.actors.find(q=>q.id===clear.when!.actor)!,way=ownWays(place,[{body:'car',path:a.path.map(p=>({x:p.x,z:p.z}))}])[0]!.path;
+  const scene={actor:()=>({path:way}),car:()=>({x:path[0]!.x,z:path[0]!.z,heading:0,speed:0,steerAngle:0}),setSignal(){},say(){},freeze(){}} as unknown as RunnerScene;
+  const runner=new DecisionRunner(route,path,LEARNER_CAR,scene) as unknown as {mark(p:StagePlace):number};
+  const at=samples(way,0,Infinity)[Math.round(runner.mark(clear))]!;
+  expect(Math.hypot(at.x-clear.pause.at.x,at.z-clear.pause.at.z),'metres off, middle to middle').toBeLessThan(4.5);
+},60_000);
+
 for(const [id,challenge,where] of [['knaresborough-2','chain-lane-mini','Knaresborough 2, Chain Lane: 5 m short of it'],['bredbury-manchester-2','essex-mini','Bredbury 2, Essex Road: 7 m short']] as const)
   it(`a car from the left that goes first for being on the mini-roundabout already is on it when the question comes, and not yet in the learner's way (${where})`,async()=>{
     const authored=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(authored),path=decisionPath(place,authored,keepClear)!,route=withPassedTraffic(withStops(place,authored,path),()=>1,path);
