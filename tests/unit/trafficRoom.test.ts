@@ -116,6 +116,7 @@ it('waits to turn right with its nose out of the way the learner\'s car will go'
   expect(d.leg===leg).toBe(false);
 },120_000);
 
+// Hastings 1, Elphinstone Road: from 20 m out at 11 m/s it was over where it waits to turn right, its nose in the learner's way.
 // Knaresborough 1, York Road: one that led the learner into the lights stopped half way round the turn, for the junction kept clear for the learner.
 describe('An everyday car on the learner\'s own route',()=>{
   const scene=async(id:string)=>{
@@ -125,6 +126,24 @@ describe('An everyday car on the learner\'s own route',()=>{
     const on=(s:number)=>{const i=Math.max(1,along.findIndex(l=>l>=s)),a=path[i-1]!,b=path[i]!,k=(s-along[i-1]!)/(along[i]!-along[i-1]!);return {position:{x:a.x+(b.x-a.x)*k,y:0,z:a.z+(b.z-a.z)*k},heading:Math.atan2(b.x-a.x,a.z-b.z)}};
     return {route,place,parked:[...kerb,...routeParking(route)],path,nearest,on};
   };
+  it('slows for a right turn in time to wait clear of the learner\'s way',async()=>{
+    const {place,parked,path,nearest,on}=await scene('hastings-ore-1');
+    let s=nearest({x:-606,z:111})-48;
+    const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked,learner:()=>({pose:on(s),speed:11.2}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),oncoming:true,careful:true,motorbikes:false,range:180}),inside=traffic as unknown as Inside;
+    traffic.fixedUpdate(1/60);
+    const d=inside.drivers[0]!,road=inside.location.roads.find(r=>r.id==='elphinstone-road-26802955')!;
+    let leg:Leg&{rightTurn?:boolean;exit?:{road:Road}}|undefined;
+    for(let k=0;k<400&&!leg;k++)leg=([1,-1] as const).map(dir=>inside.legOf(road,dir,undefined,'car') as NonNullable<typeof leg>).find(l=>l.rightTurn&&l.exit?.road.id==='beynon-way-222233956');
+    expect(leg).toBeDefined();
+    Object.assign(d,{leg,next:null,upcoming:undefined,s:leg!.lengths.at(-1)!-35,lat:leg!.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d);d.car.visible=true;d.car.speed=9.4;
+    let gap=Infinity;
+    for(let k=0;k<8*60;k++){
+      s+=11.2/60;traffic.fixedUpdate(1/60);
+      const me=on(s),{pose,halfWidth,halfLength}=d.car;
+      gap=Math.min(gap,gapBetween({x:me.position.x,z:me.position.z,heading:me.heading,halfWidth:.9,halfLength:2.15},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}));
+    }
+    expect(gap).toBeGreaterThan(.25);
+  },120_000);
   it('leads it on round a turn, not stopping there for the junction kept clear',async()=>{
     const {route,place,path,nearest,on}=await scene('knaresborough-1'),quiet=route.challenges.find(c=>c.id==='york-road-lights')!.quiet,s=nearest({x:-706,z:-306.3}),turn=nearest({x:-758.4,z:-302.7});
     const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>({pose:on(s),speed:4.5}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),keepClear:()=>quiet,oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as {onItsWay(pose:unknown,planned:unknown):boolean};
