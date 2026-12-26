@@ -115,7 +115,7 @@ export function partsOf(a:Vec2,b:Vec2,ok:(p:Vec2)=>boolean):Array<[Vec2,Vec2]>{
 /** The parts of a wall that stand clear of the carriageways, `half` its thickness. */
 export function offRoad(location:Location,a:Vec2,b:Vec2,half:number):Array<[Vec2,Vec2]>{
   const l=Math.hypot(b.x-a.x,b.z-a.z),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
-  return partsOf(a,b,p=>[-half,half].every(d=>surfaceAt(location,p.x-u.z*d,p.z+u.x*d)?.kind!=='carriageway'));
+  return partsOf(a,b,p=>[-half,half].every(d=>!onRoad(location,p.x-u.z*d,p.z+u.x*d)));
 }
 /** The parts of a wall that do not cut across a pavement (one along it, at its edge, is let be). */
 export function offFootway(location:Location,a:Vec2,b:Vec2):Array<[Vec2,Vec2]>{
@@ -196,9 +196,9 @@ function roadsAt(roads:readonly Road[],x:number,z:number):readonly Road[]{
 /** A road that may be in reach of a square, and the pieces of it any point there can be nearest to (which, and how far along each starts). */
 interface Close{road:Road;pieces:number[];starts:number[]}
 /** The same by small squares, worked out for a square when it is first asked about: behind the houses there is mostly none. */
-interface Square{roads:readonly Close[];/** The mini-roundabouts it is on or by. */junctions:Location['junctions']}
+interface Square{roads:readonly Close[];/** Those of them whose carriageway comes into it. */on:readonly Close[];/** The mini-roundabouts it is on or by. */junctions:Location['junctions']}
 const squares=new WeakMap<readonly Road[],{count:number;junctions:Location['junctions'];cells:Map<number,Square>}>();
-const FINE=6.25,BESIDE_MINI=3,EMPTY:Square={roads:[],junctions:[]};
+const FINE=6.25,BESIDE_MINI=3,EMPTY:Square={roads:[],on:[],junctions:[]};
 function closeTo({roads,junctions}:Location,x:number,z:number):Square{
   let g=squares.get(roads);
   if(!g||g.count!==roads.length||g.junctions!==junctions)squares.set(roads,g={count:roads.length,junctions,cells:new Map()});
@@ -206,7 +206,7 @@ function closeTo({roads,junctions}:Location,x:number,z:number):Square{
   let square=g.cells.get(k);
   if(!square){
     // (Half the square's diagonal, and a hair for rounding.)
-    const cx=(i+.5)*FINE,cz=(j+.5)*FINE,corner=FINE*Math.SQRT1_2+1e-6,found:Close[]=[];
+    const cx=(i+.5)*FINE,cz=(j+.5)*FINE,corner=FINE*Math.SQRT1_2+1e-6,found:Close[]=[],on:Close[]=[];
     for(const road of roadsAt(roads,cx,cz)){
       const c=road.centreline,away:number[]=[],at:number[]=[];
       let nearest=Infinity,along=0;
@@ -220,10 +220,11 @@ function closeTo({roads,junctions}:Location,x:number,z:number):Square{
       }
       if(nearest>boundsOf(road).reach+2+corner)continue;
       const pieces=away.flatMap((d,n)=>d<=nearest+corner*2?[n]:[]);
-      found.push({road,pieces,starts:pieces.map(n=>at[n]!)});
+      const close={road,pieces,starts:pieces.map(n=>at[n]!)};
+      found.push(close);if(nearest<=roadHalfWidth(road)+corner)on.push(close);
     }
     const minis=junctions.filter(({position:p,radius})=>Math.hypot(cx-p.x,cz-p.z)<=radius+BESIDE_MINI+corner);
-    g.cells.set(k,square=found.length||minis.length?{roads:found,junctions:minis}:EMPTY);
+    g.cells.set(k,square=found.length||minis.length?{roads:found,on,junctions:minis}:EMPTY);
   }
   return square;
 }
@@ -302,9 +303,19 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
   return result;
 }
 
+/** Whether a place is on a carriageway: `surfaceAt` there is one, asked without all it finds out about the pavements. */
+export function onRoad(location:Location,x:number,z:number):boolean{
+  const by=closeTo(location,x,z);
+  for(const junction of by.junctions)if(within(junction,x,z,0))return true;
+  const island=islandAt(location,x,z);
+  if(island)return [...island.through].some(r=>nearRoad(r,x,z,roadHalfWidth(r))&&sampleRoad(r,x,z).distance<=roadHalfWidth(r));
+  for(const near of by.on)if(sampleClose(near,x,z).distance<=roadHalfWidth(near.road))return true;
+  return atCorner(location,x,z)?.kind==='carriageway';
+}
+
 /** Whether there is no carriageway within `room` metres (looked for all round, corners' curves too). */
-export const clearOfRoad=(location:Location,p:Vec2,room:number)=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'
-  &&Array.from({length:16},(_,k)=>k*Math.PI/8).every(a=>surfaceAt(location,p.x+Math.cos(a)*room,p.z+Math.sin(a)*room)?.kind!=='carriageway');
+export const clearOfRoad=(location:Location,p:Vec2,room:number)=>!onRoad(location,p.x,p.z)
+  &&Array.from({length:16},(_,k)=>k*Math.PI/8).every(a=>!onRoad(location,p.x+Math.cos(a)*room,p.z+Math.sin(a)*room));
 
 /** Where something mapped on a pavement stands: as mapped, or the nearest place within a metre on it that is `room` metres clear of the
  * road, where the kerb comes nearer than that (round a corner's curve). */

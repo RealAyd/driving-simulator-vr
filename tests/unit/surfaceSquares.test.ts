@@ -1,7 +1,7 @@
 import {expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
 import {finishPlace} from '../../src/decision/finishPlace';
-import {onOtherCarriageway,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {onOtherCarriageway,onRoad,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
 async function place(at:string):Promise<Location>{
@@ -19,6 +19,7 @@ it.each(['centres/lanark','centres/newton-abbot'])('what a point is on is the sa
     const r=l.roads[k*31%l.roads.length]!,p=r.centreline[k%r.centreline.length]!,a=k*2.399,d=roadHalfWidth(r)*(k%7)/3,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;
     for(const margin of [.4,2,6])expect(onOtherCarriageway(l,x,z,r.id,margin),`${x},${z} ${margin}`).toBe(other(l,x,z,r.id,margin));
     const on=surfaceAt(l,x,z),first=l.junctions.some(j=>Math.hypot(x-j.position.x,z-j.position.z)<=j.radius)?undefined:l.roads.find(o=>sampleRoad(o,x,z).distance<=roadHalfWidth(o));
+    expect(onRoad(l,x,z),`${x},${z}`).toBe(on?.kind==='carriageway');
     if(on?.kind==='carriageway'&&first)expect(on.roadId).toBe(first.id);
     if(first)expect(on?.kind).not.toBe('pavement');
     if(!on)expect(l.roads.some(o=>{const s=sampleRoad(o,x,z);return s.distance<=roadHalfWidth(o)+Math.min(o.pavementWidth,pavementWidthAt(o,s.along,Math.sign(s.lateral)||1))})).toBe(false);

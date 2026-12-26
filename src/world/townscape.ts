@@ -8,7 +8,7 @@ import {boxesMeet,standsOn} from './parkedCars';
 import {polesOf} from './lightView';
 import {KERB_ROOM,roadWithin,zebraBeacons} from './zebraBeacons';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
-import {backFromKerb,areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {backFromKerb,areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,onRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
 import {inTheMiddle} from './dualCarriageway';
 import {carParksOn,layoutRoundabouts} from './roundaboutLayout';
@@ -209,7 +209,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   // a wall in the lane would stop the car, and traffic, where nothing should.
   const intoRoad=(ring:readonly Vec2[])=>ring.some((a,i)=>{
     const c=ring[(i+1)%ring.length]!,L=Math.hypot(c.x-a.x,c.z-a.z);
-    const on=(t:number)=>surfaceAt(location,a.x+(c.x-a.x)*t/L,a.z+(c.z-a.z)*t/L)?.kind==='carriageway';
+    const on=(t:number)=>onRoad(location,a.x+(c.x-a.x)*t/L,a.z+(c.z-a.z)*t/L);
     for(let t=.5;t<L;t+=1)if(on(t))return true;
     // (A short wall's middle falls between those.)
     return L>.05&&on(L/2);
@@ -417,8 +417,8 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     // place off it.)
     const settled=(p:Vec2,aside:boolean):Vec2=>{
       const q=aside?{x:p.x-traffic.x*STOP_BACK,z:p.z-traffic.z*STOP_BACK}:p;
-      if(surfaceAt(location,q.x,q.z)?.kind!=='carriageway')return q;
-      return [...Array(160).keys()].map(k=>{const r=(Math.floor(k/16)+1)*.8,t=k%16*Math.PI/8;return {x:q.x+Math.cos(t)*r,z:q.z+Math.sin(t)*r}}).find(o=>surfaceAt(location,o.x,o.z)?.kind!=='carriageway'&&!cleared(o,CLEARED)&&!inBuilding(o,.3))??q;
+      if(!onRoad(location,q.x,q.z))return q;
+      return [...Array(160).keys()].map(k=>{const r=(Math.floor(k/16)+1)*.8,t=k%16*Math.PI/8;return {x:q.x+Math.cos(t)*r,z:q.z+Math.sin(t)*r}}).find(o=>!onRoad(location,o.x,o.z)&&!cleared(o,CLEARED)&&!inBuilding(o,.3))??q;
     };
     const mapped=at,first=settled(mapped,cleared(mapped,CLEARED));
     // (Mapped behind the pavement, in someone's drive or garden: at the kerb, as the rest are. One in four stood there.)
@@ -460,7 +460,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
       if(nearJunction(p,4))return null;
       if(onOtherCarriageway(location,p.x,p.z,road.id,.4)||onOtherCarriageway(location,outer.x,outer.z,road.id,.2))return null;
       // (Nor in any road's surface as the car meets it: a junction's mouth or a turning circle.)
-      if(surfaceAt(location,p.x,p.z)?.kind==='carriageway')return null;
+      if(onRoad(location,p.x,p.z))return null;
       // (Nor right at the kerb where it curves round a corner: a car turning there sweeps close by it.)
       if([0,1,2,3,4,5,6,7].some(k=>cornerRoad(location,p.x+Math.cos(k*Math.PI/4)*.7,p.z+Math.sin(k*Math.PI/4)*.7)))return null;
       if(crossingsOn(road.id).some(c=>Math.abs(c.along-along)<c.width/2+5))return null;
@@ -544,7 +544,7 @@ function onIsland(location:Location,roads:RoadBoxes,yards:ReadonlyArray<{ring:re
   if(length<=GUARD_RAIL.short&&yards.some(a=>inRing(m,a)))return true;
   for(let k=0,open=0;k<12;k++){
     const t=k*Math.PI/6;let met=false;
-    for(let d=1;d<=GUARD_RAIL.round&&!met;d++)met=surfaceAt(location,m.x+Math.cos(t)*d,m.z+Math.sin(t)*d)?.kind==='carriageway';
+    for(let d=1;d<=GUARD_RAIL.round&&!met;d++)met=onRoad(location,m.x+Math.cos(t)*d,m.z+Math.sin(t)*d);
     if(!met&&++open>12-GUARD_RAIL.sides)return false;
   }
   return true;
@@ -676,7 +676,7 @@ const SQUARE=100,CARS_A_SQUARE=22,SEEN=60,TAKEN={parking:55,yard:34},EDGE=3.4,LA
 /** Whether any of a container there (its middle, and the way it lies) is on a carriageway: all over it, not its middle line only. */
 const onCarriageway=(location:Location,c:Vec2,u:Vec2):boolean=>[-1,-.5,0,.5,1].some(a=>[-1,0,1].some(b=>{
   const along=a*CONTAINER.length/2,across=b*CONTAINER.width/2;
-  return surfaceAt(location,c.x+u.x*along-u.z*across,c.z+u.z*along+u.x*across)?.kind==='carriageway';
+  return onRoad(location,c.x+u.x*along-u.z*across,c.z+u.z*along+u.x*across);
 }));
 function* fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,kept:(p:Vec2)=>boolean):Steps{
   const roads=location.roads.map(road=>{
