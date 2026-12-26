@@ -53,7 +53,7 @@ export const WORKSOP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'worksop-1',
   title:'Worksop: Claylands Avenue and Sandy Lane',
   scene:'worksop-route-1',
-  briefing:'Worksop, Claylands Avenue and Sandy Lane: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Worksop, Claylands Avenue and Sandy Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-780.85,z:-618.71,headingDeg:298.8},
   // The way out and Coach Road, Shireoaks Common and the A57 roundabout, Claylands Avenue, Gateford Road through the
   // Turner Road and Babbage Way lights, the mini-roundabout, Sandy Lane, Babbage Way's end, Sandy Lane west and its

@@ -106,9 +106,22 @@ it.each(THINGS.map(t=>[t]))('nobody with a %s jumps: not their body, a hand or a
   }
 },60_000);
 
-it('nobody and what they have take more than 6,000 triangles',()=>{
-  for(const thing of THINGS){run(who(thing,'n'),.1,()=>{});for(const d of people.things.drawn())expect(d.triangles,`${thing} ${d.model}`).toBeLessThanOrEqual(6000)}
-});
+/** Everybody who may be drawn with something; seated, only those in trousers. */
+const PUSHERS=['man-1','man-2','man-3','man-4','man-5','man-6','man-suit','woman-1','woman-2','woman-3','woman-4','woman-5','woman-6','woman-7'],SIT=PUSHERS.filter(m=>!['man-suit','woman-5','woman-6','woman-7'].includes(m));
+it('nobody and what they have take more than 6,000 triangles: everybody with everything',async()=>{
+  const most=new Map<string,number>();
+  for(const names of [PUSHERS.slice(0,7),PUSHERS.slice(7)]){
+    const {things,at}=await peopleScene(names.map(n=>`rb-${n}`));
+    // (Not somebody a question is about, who is kept out of beige. Enough of them for every look, pram, dog and coat.)
+    for(const thing of THINGS)for(let i=0;i<120;i++){
+      const id=`${thing}-${i}`;at([{id,height:1.74,pose:poseWith(who(thing,id),i),with:thing,priority:false}],i);
+      for(const d of things.drawn()){const pair=`${thing} ${d.model.slice(3,-4)}`;most.set(pair,Math.max(most.get(pair)??0,d.triangles))}
+    }
+  }
+  const pairs=THINGS.flatMap(t=>(t==='wheelchair'?SIT:PUSHERS).map(m=>`${t} ${m}`));
+  expect(pairs.filter(p=>!most.has(p)),'never drawn').toEqual([]);
+  expect([...most].filter(([,n])=>n>6000)).toEqual([]);
+},60_000);
 
 it('somebody of the same name in the next place has their own thing, and what nobody has is let go',()=>{
   const {things,at,scene}=people,one=(id:string,thing:Thing,t:number)=>at([{id,height:1.74,pose:poseWith(who(thing,id),t),with:thing,priority:true}],t);
