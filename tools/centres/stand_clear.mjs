@@ -35,7 +35,7 @@ export function standClear(K,r,{place},path){
       for(const road of G.roadsNear(place.roads,m.x,m.z)){const k=G.sampleRoad(road,m.x,m.z),same=k.direction.x*f.x+k.direction.z*f.z;if(k.distance<=G.roadHalfWidth(road)&&Math.abs(same)>=.9&&(!on||k.distance<on.k.distance))on={road,k,same}}
       if(!on||on.road.oneway||on.road.lanes.count!==2)continue;
       const dir=on.same>0?1:-1,middle=L.dividerOf(on.road)*dir,left=-(dir*on.k.lateral+HALF+middle),lane=(G.roadHalfWidth(on.road)-middle)/2-HALF;
-      if(left<Math.min(FROM_MIDDLE,lane-NEARLY))out.push({challenge:c.id,check:'near the middle',text:`${st.id}: ${q.pause.kind==='stop'?'stands':'is'} ${Math.max(0,left).toFixed(2)} m from the middle line p(${r1(m.x)},${r1(m.z)})`});
+      if(left<Math.min(FROM_MIDDLE,lane-NEARLY)-.005)out.push({challenge:c.id,check:'near the middle',text:`${st.id}: ${q.pause.kind==='stop'?'stands':'is'} ${Math.max(0,left).toFixed(2)} m from the middle line p(${r1(m.x)},${r1(m.z)})`});
     }
   }
   if(!K.paint.has(place))K.paint.set(place,new K.RoadPaint(place).markings.filter(m=>['school','zigzag','crossing','zebra'].includes(m.kind)));

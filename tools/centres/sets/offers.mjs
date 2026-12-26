@@ -110,6 +110,8 @@ export function offers(E,C,W,X){
       if(Math.abs(m.goes)<50||mouth.q.kind==='stop')continue;
       const stop=mouth.o.s-LINE,end=ends(m,46),fromCentre=centre(A);if((!A&&!fromCentre)||stop<3||end===null||!enough(end)||!stands(stop,tag))continue;
       if(!laneRight(stop,dir)){why(tag,'in the wrong lane');continue}
+      // (Turning right out of a one-way street an examiner wants the car on its right; ours keeps to its middle.)
+      if(dir==='right'&&W.road(stop).oneway){why(tag,'right out of a one-way street');continue}
       const said=starting?2:say(stop);if(said===null){why(tag,'no room to say it');continue}
       const R=side(35,150,a=>a.canIn),L=side(-150,-35,a=>a.canIn),Ro=side(35,150,a=>a.canOut),Lo=side(-150,-35,a=>a.canOut);
       const opposite=ahead&&!ahead.road.oneway?ahead:null;

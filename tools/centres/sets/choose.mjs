@@ -33,8 +33,8 @@ function best(W,offers,{pull=true,count=8,used=new Set(),had={},banned=new Set()
   const list=offers.filter(o=>!HELD.has(o.kind)&&!used.has(o.key)&&!banned.has(o.key)&&!exclude.has(o.key)&&(pull||family(o)!=='pull')).sort((a,b)=>a.said-b.said),slots=pull?count-1:count;
   const most=Math.max(1,...Object.values(had)),// (In more than half the centre's sets already, there being places for it on any street: the others' turn.)
     often=f=>f!=='pull'&&sets>1&&(had[f]??0)/sets>.5,want=o=>{const f=family(o),h=had[f]??0;return KINDS[o.kind].worth*(1+.55*(1-h/most))*(often(f)?.35:1)};
-  // (Somewhere else than the centre's other sets, where there is somewhere else.)
-  const again=new Map(list.map(o=>{const [place,street]=spots(o);return [o,1.5*Math.min(2,seen.get(place)??0)+.5*Math.min(4,seen.get(street)??0)]}));
+  // (Somewhere else than the centre's other sets, where there is somewhere else: the same turn with another road user is, to a learner, the same place again.)
+  const again=new Map(list.map(o=>{const [place,street]=spots(o);return [o,6*Math.min(2,seen.get(place)??0)+.5*Math.min(4,seen.get(street)??0)]}));
   let layer=[{l:[],sc:0,n:{},known:0,few:0,at:[],from:-Infinity,end:0,gap:false}];
   for(let k=0;k<slots;k++){
     const next=new Map();
