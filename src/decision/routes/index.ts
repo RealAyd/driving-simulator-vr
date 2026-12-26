@@ -414,6 +414,7 @@ import {ABERFELDY_ROUTE_1} from './aberfeldyRoute1';
 import {ISLES_OF_SCILLY_ROUTE_1} from './islesOfScillyRoute1';
 import {BARRA_ROUTE_1} from './barraRoute1';
 import {BARRY_ROUTE_1} from './barryRoute1';
+import {PAISLEY_ROUTE_1} from './paisleyRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -473,6 +474,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   CLACTON_ROUTE_1,CLACTON_ROUTE_2,
   SWINDON_ROUTE_1,SWINDON_ROUTE_2,
   GUILDFORD_ROUTE_1,GOODMAYES_ROUTE_1,
+  PAISLEY_ROUTE_1,
   BALLACHULISH_ROUTE_1,
   LAIRG_ROUTE_1,
   ISLE_OF_SKYE_BROADFORD_ROUTE_1,
