@@ -127,6 +127,8 @@ const START_BESIDE=4;
 const START_NEAR=60;
 /** And no nearer than this to where one of the route's own road users stands or sets off (metres). */
 const START_CLEAR_OF=8;
+/** Any but the first starts no further back than this for it (metres). */
+const BACK_MOST=140;
 /** Cruising speed between challenges (m/s, 25 mph), sideways acceleration round bends and braking (m/s²). */
 const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
 /** The fastest it goes with the wheel right over (m/s). */
@@ -635,12 +637,12 @@ export class DecisionRunner{
   /** Path metres where practising challenge `only` starts. */
   private startS(only:number):number{
     // (Moving off starts from the kerb: 30 m before, the car would first pull in there, with no signal.)
-    const c=this.route.challenges[only]!;
+    const c=this.route.challenges[only]!,off=/^moving off/i.test(c.title),at=Math.max(0,this.s(c.instructAt)-(off?0:30));
     // (The first one from the drive's start, where that is near. Not from any further: up to 3 km off, it was minutes before its question
     // came, through all the streets' traffic. Haddington 1, Chelmsford 4.)
-    const at=Math.max(0,this.s(c.instructAt)-(/^moving off/i.test(c.title)?0:30));
-    if(only===0)return at<START_NEAR?0:this.standAtS(this.clearOf(at));
-    return this.standAtS(at);
+    if(only===0&&at<START_NEAR)return 0;
+    const clear=off?at:this.clearOf(at);
+    return this.standAtS(only>0&&at-clear>BACK_MOST?at:clear);
   }
 
   /** From the start (the whole test), or practising one challenge, or (staging, for the admins) the whole test from
