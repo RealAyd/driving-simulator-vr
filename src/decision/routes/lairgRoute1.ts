@@ -46,7 +46,7 @@ export const LAIRG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-90.9,-241.8),to:p(-38.5,-231.3),left:0.4},{from:p(195.2,-289.6),to:p(201.9,-293.0),left:0.4},{from:p(509.9,-190.7),to:p(513.5,-184.9),left:0.4},{from:p(454.5,-37.4),to:p(452.2,-28.7),left:0.4},{from:p(325.6,164.1),to:p(305.9,177.1),left:0.4},{from:p(247.9,193.2),to:p(234.4,195.2),left:0.4},{from:p(76.0,320.7),to:p(51.1,319.0),left:0.9},{from:p(-201.4,-24.4),to:p(-207.1,-37.7),left:1.2},{from:p(513.5,-189),to:p(513.9,-184.5),left:-.25}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'manse-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MANSE_RIGHT_CAR)},
+    {id:'manse-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MANSE_RIGHT_CAR),signals:[{from:p(-234.4,-56.6),to:p(-197.6,-14.5),side:'off'}]},
     {id:'savel-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SAVEL_PEDESTRIAN)},
     {id:'saval-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(SAVAL_PEDESTRIAN)},
     {id:'laundry-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(LAUNDRY_RIGHT_CAR)},
