@@ -39,6 +39,12 @@ describe('one stop line for each way in at lights',()=>{
     // (The crossing is west of the junction: going west over it is going away.)
     expect(lines(l).sort((a,b)=>a.x-b.x)).toEqual([{x:76.5,east:1},{x:110,east:-1}]);
   });
+  it('none made up at a crossing the data says is on the way out; a line the map has beyond it is still moved back',()=>{
+    const l=street([[110,-1]],80);l.crossings[0]!.out=true;oneStopLine(l);
+    expect(lines(l)).toEqual([{x:110,east:-1}]);
+    const mapped=street([[96,1]],80);mapped.crossings[0]!.out=true;oneStopLine(mapped);
+    expect(lines(mapped)).toEqual([{x:76.5,east:1}]);
+  });
   it('at a crossing on its own, one each way',()=>{
     const l=street([[80,1],[80,-1]],80,'crossing');oneStopLine(l);
     expect(lines(l)).toEqual([{x:76.5,east:1},{x:83.5,east:-1}]);
