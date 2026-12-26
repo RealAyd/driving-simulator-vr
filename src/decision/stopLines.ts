@@ -367,7 +367,7 @@ const movedBack=(way:Way,l:LineOnWay):number=>{
 /** Room left for the scenario's own road users where they go by the standing car (metres, side to side). */
 const ROOM=.5;
 /** Half as wide and half as long as each is (metres). */
-const SIZE={car:[.9,2.15],cyclist:[.35,.9],pedestrian:[.3,.3]} as const;
+const SIZE={car:[.9,2.15],cyclist:[.35,.9],motorbike:[.5,1.05],pedestrian:[.3,.3]} as const;
 interface Box{x:number;z:number;dir:Vec2;wide:number;long:number}
 function between(a:Box,b:Box):number{
   const points=(c:Box)=>[-1,-.5,0,.5,1].flatMap(i=>[-1,0,1].map(j=>({x:c.x+c.dir.x*i*c.long-c.dir.z*j*c.wide,z:c.z+c.dir.z*i*c.long+c.dir.x*j*c.wide})));
