@@ -9,7 +9,8 @@ import {polesOf} from './lightView';
 import {KERB_ROOM,roadWithin,zebraBeacons} from './zebraBeacons';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
 import {backFromKerb,areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,onRoad,surfaceAt} from './roadGeometry';
-import {cornerRoad} from './kerbCorners';
+import {cornerRoad,curvesIn} from './kerbCorners';
+import {ringIslands} from './roundaboutIslands';
 import {inTheMiddle} from './dualCarriageway';
 import {carParksOn,layoutRoundabouts} from './roundaboutLayout';
 import {THICKNESS,gardenSteps,type HomeFront} from './frontGardens';
@@ -224,6 +225,12 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     // (A short wall's middle falls between those.)
     return L>.05&&on(L/2);
   });
+  // (All of it further from the middle of every road than that is wide, and no corner or roundabout there: on none, without a look at each place on its walls.)
+  const offRoads=(own:Box):boolean=>{
+    const c={x:(own.x0+own.x1)/2,z:(own.z0+own.z1)/2},r=Math.hypot(own.x1-own.x0,own.z1-own.z0)/2+.01;
+    return ![...new Set(roadPieces.over(own).map(p=>p.of.road))].some(road=>sampleRoad(road,c.x,c.z).distance<=roadHalfWidth(road)+r)
+      &&!location.junctions.some(({position:p,radius})=>Math.hypot(p.x-c.x,p.z-c.z)<=radius+r)&&!ringIslands(location).some(i=>i.x0<=own.x1&&i.x1>=own.x0&&i.z0<=own.z1&&i.z1>=own.z0)&&!curvesIn(location,own);
+  };
   // (Those with no piece of a road near are on none: most of a town. A corner's kerb curves out past its roads' own.)
   const CORNER=6,pieces=new Boxes([...location.roads.flatMap(r=>r.centreline.slice(1).map((q,i)=>{
     const p=r.centreline[i]!,m=roadHalfWidth(r)+CORNER;
@@ -249,7 +256,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     let ring=[...b.footprint];
     const first=ring[0]!,last=ring.at(-1)!;
     if(first.x===last.x&&first.z===last.z)ring.pop();
-    if(beside){
+    if(beside&&!offRoads(boxAround(ring))){
       const over=intoRoad(b.footprint),clear=over?offTheRoad(location,ring):cornerOff(location,ring);
       // (One the map has well over the kerb is no surer than that: it does not hide what a question is about, nor stand in anyone's way.)
       if(!clear||over&&(hides(clear)||blocks(clear)))continue;
@@ -360,10 +367,10 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   }
   // Hedges, garden walls and fences.
   const stone=town.buildings.filter(t=>t.structure==='masonry'),churches=town.buildings.filter(t=>t.church).map(t=>{const b=boxAround(t.ring);return {ring:t.ring,x0:b.x0-BY_CHURCH,x1:b.x1+BY_CHURCH,z0:b.z0-BY_CHURCH,z1:b.z1+BY_CHURCH}});
-  const laid=(kind:'paved'|'yard')=>location.areas.filter(a=>a.kind===kind).map(a=>({ring:a.polygon,...boxAround(a.polygon)})),paved=laid('paved'),yards=laid('yard'),fences=fenceAt(location.areas,town.buildings);
+  const laid=(kind:'paved'|'yard')=>location.areas.filter(a=>a.kind===kind).map(a=>({ring:a.polygon,...boxAround(a.polygon)})),paved=new Boxes(laid('paved')),yards=new Boxes(laid('yard')),fences=fenceAt(location.areas,town.buildings);
   for(const [i,b] of location.boundaries.entries()){
     yield;
-    const island=b.kind==='fence'&&onIsland(location,roadBoxes,yards,b.line);b.line.slice(1).forEach((end,k)=>{
+    const island=b.kind==='fence'&&onIsland(location,roadsBy,yards,b.line);b.line.slice(1).forEach((end,k)=>{
     const start=b.line[k]!,thickness=THICKNESS[b.kind];
     if(Math.hypot(end.x-start.x,end.z-start.z)<.3)return;
     // (A castle's wall is mapped as a garden's too: the castle stands there.)
@@ -372,7 +379,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     // (Nor does one stand across the pavement; a guard rail runs along it. On an island or a reservation it is as mapped.)
     const across=(p:Vec2,q:Vec2):Array<[Vec2,Vec2]>=>island||middle({x:(p.x+q.x)/2,z:(p.z+q.z)/2})?[[p,q]]:offFootway(location,p,q);
     offRoad(location,start,end,thickness/2).flatMap(([p,q])=>across(p,q)).flatMap(([p,q])=>withGateways(p,q,inWay)).forEach(([p,q],n)=>{
-      const m={x:(p.x+q.x)/2,z:(p.z+q.z)/2},guard=island||b.kind==='fence'&&(middle(m)||churches.some(t=>m.x>t.x0&&m.x<t.x1&&m.z>t.z0&&m.z<t.z1&&distanceToOutline(m,t.ring)<BY_CHURCH)||onPaving(location,roadBoxes,paved,m)),own=guard||b.kind!=='fence'?null:fences(p,q),rail=guard?'guard' as const:own,height=guard?GUARD_RAIL.height:own==='steel'?Math.max(b.height,FENCE.tall):own?Math.min(b.height,FENCE.low):b.height;
+      const m={x:(p.x+q.x)/2,z:(p.z+q.z)/2},guard=island||b.kind==='fence'&&(middle(m)||churches.some(t=>m.x>t.x0&&m.x<t.x1&&m.z>t.z0&&m.z<t.z1&&distanceToOutline(m,t.ring)<BY_CHURCH)||onPaving(location,roadsBy,paved,m)),own=guard||b.kind!=='fence'?null:fences(p,q),rail=guard?'guard' as const:own,height=guard?GUARD_RAIL.height:own==='steel'?Math.max(b.height,FENCE.tall):own?Math.min(b.height,FENCE.low):b.height;
       out.strips.push({kind:b.kind,a:p,b:q,height,thickness,y:-.02,...(rail?{rail}:{})});
       out.colliders.push({id:`boundary-${i}-${k}${n?`-${n}`:''}`,kind:'hedge',position:{x:(p.x+q.x)/2,z:(p.z+q.z)/2},headingDeg:headingFromDirection({x:q.x-p.x,z:q.z-p.z})*180/Math.PI,
         size:{width:thickness,depth:Math.hypot(q.x-p.x,q.z-p.z),height},occludes:false,shape:'box'});
@@ -546,16 +553,16 @@ function fenceAt(areas:Location['areas'],buildings:readonly TownBuilding[]):(a:V
  * line no longer than `longest` with a carriageway round it in this many of twelve directions, as far as `round` (metres), or a
  * `short` one that near a road on a yard or a square: nobody fences in so little of one. */
 const GUARD_RAIL={longest:60,kerb:1.9,round:16,sides:10,height:1.05,short:30};
-type RoadBoxes=ReadonlyArray<{road:Location['roads'][number]}&Box>;
-const fromKerb=(roads:RoadBoxes,m:Vec2)=>roads.reduce((d,{road,x0,x1,z0,z1})=>m.x>x0&&m.x<x1&&m.z>z0&&m.z<z1?Math.min(d,sampleRoad(road,m.x,m.z).distance-roadHalfWidth(road)):d,Infinity);
-const onPaving=(location:Location,roads:RoadBoxes,paved:ReadonlyArray<{ring:readonly Vec2[]}&Box>,m:Vec2)=>
-  paved.some(a=>inRing(m,a))||surfaceAt(location,m.x,m.z)?.kind==='pavement'||fromKerb(roads,m)<GUARD_RAIL.kerb;
-function onIsland(location:Location,roads:RoadBoxes,yards:ReadonlyArray<{ring:readonly Vec2[]}&Box>,line:readonly Vec2[]):boolean{
+type RoadBoxes=Boxes<{road:Location['roads'][number]}&Box>;type RingBoxes=Boxes<{ring:readonly Vec2[]}&Box>;
+const fromKerb=(roads:RoadBoxes,m:Vec2)=>roads.at(m).reduce((d,{road,x0,x1,z0,z1})=>m.x>x0&&m.x<x1&&m.z>z0&&m.z<z1?Math.min(d,sampleRoad(road,m.x,m.z).distance-roadHalfWidth(road)):d,Infinity);
+const onPaving=(location:Location,roads:RoadBoxes,paved:RingBoxes,m:Vec2)=>
+  paved.at(m).some(a=>inRing(m,a))||surfaceAt(location,m.x,m.z)?.kind==='pavement'||fromKerb(roads,m)<GUARD_RAIL.kerb;
+function onIsland(location:Location,roads:RoadBoxes,yards:RingBoxes,line:readonly Vec2[]):boolean{
   const length=line.slice(1).reduce((s,q,k)=>s+Math.hypot(q.x-line[k]!.x,q.z-line[k]!.z),0);
   if(length>GUARD_RAIL.longest)return false;
   const n=Math.floor(line.length/2),p=line[n]!,q=line[Math.max(0,n-1)]!,m={x:(p.x+q.x)/2,z:(p.z+q.z)/2};
   if(fromKerb(roads,m)>GUARD_RAIL.round)return false;
-  if(length<=GUARD_RAIL.short&&yards.some(a=>inRing(m,a)))return true;
+  if(length<=GUARD_RAIL.short&&yards.at(m).some(a=>inRing(m,a)))return true;
   for(let k=0,open=0;k<12;k++){
     const t=k*Math.PI/6;let met=false;
     for(let d=1;d<=GUARD_RAIL.round&&!met;d++)met=onRoad(location,m.x+Math.cos(t)*d,m.z+Math.sin(t)*d);
