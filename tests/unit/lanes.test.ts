@@ -172,7 +172,7 @@ describe('the way at a line and past what is parked',()=>{
 
   // Before: moving over from 35 m before it, .04 m from the middle line where it stopped for the one coming (Brentwood 1), .5 m out of its lane
   // for someone stepping out (Ullapool 1).
-  for(const [id,challenge,x,z,lane] of [['brentwood-1','queens-road-meeting',862.8,-849.2,1.55],['ullapool-1','terrace-pedestrian',-297.8,322.7,1.4]] as const)it(`stops in its lane behind what is parked, and goes out round it from there (${id})`,async()=>{
+  for(const [id,challenge,x,z,lane] of [['brentwood-1','queens-road-meeting',862.8,-849.2,1.55],['ullapool-1','terrace-pedestrian',-299.7,317.4,1.4]] as const)it(`stops in its lane behind what is parked, and goes out round it from there (${id})`,async()=>{
     const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
     const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id===challenge)!.place['held']!.pause.at)!,p=line.at(s),f=line.dir(s);
     const at=place.roads.map(r=>sampleRoad(r,p.x,p.z)).filter(k=>Math.abs(k.direction.x*f.x+k.direction.z*f.z)>.9).sort((a,b)=>a.distance-b.distance)[0]!;
