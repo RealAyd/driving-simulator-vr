@@ -474,9 +474,9 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-675,z:516,radius:16},{x:-640,z:524,radius:18},{x:-740,z:510,radius:24},{x:-770,z:480,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-624.3,530.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
-        line:{pause:{kind:'stop',at:p(-669.2,520.2)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-677.1,519.5)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-669.5,521.2)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-677.1,519.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-669.2,520.2)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-675.9,513.4)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-669.5,521.2)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-675.9,513.4)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

@@ -93,12 +93,13 @@ for f in sorted(glob.glob('public/scenes/*.json.gz')):
             ends[round(p['x'], 1), round(p['z'], 1)].append((r['id'], end))
     stops = [(*(a := along(roads[s['roadId']]['centreline'], s['along']))[:2], a[2] * s['dir'], a[3] * s['dir'])
              for g in place.get('signals', []) for s in g['stops'] if s['roadId'] in roads]
+    through = {(round(q['x'], 1), round(q['z'], 1)) for r in place['roads'] for q in r['centreline'][1:-1]}
     for p, at in ends.items():
         ids = {i for i, _ in at}
         if len(ids) == 2 or len(ids) > 2 and all(roads[i].get('oneway') for i in ids):
             if all(way(i) for i in ids):
-                joints.append((p, at, roads, stops))
-ways = answers('way', {way(i) for _, at, _, _ in joints for i, _ in at})
+                joints.append((p, at, roads, stops, p in through))
+ways = answers('way', {way(i) for _, at, *_ in joints for i, _ in at})
 points = []
 for joint in joints:
     of = [ways[way(i)] for i, _ in joint[1]]
@@ -109,11 +110,14 @@ for joint in joints:
 nodes = answers('node', {n for n, _ in points})
 
 out = collections.defaultdict(dict)
-for n, ((x, z), at, roads, stops) in points:
+for n, ((x, z), at, roads, stops, through) in points:
     tags = (nodes[n] or {'t': {}})['t']
     if tags.get('highway') != 'traffic_signals':
         continue
     faces = {'forward': 1, 'backward': -1}.get(tags.get('traffic_signals:direction') or tags.get('direction'))
+    # (One that faces one way, where a road runs on through the point, is that road's: those that only end there would have a line in the middle of it.)
+    if faces and through:
+        continue
     for road, end in at:
         w = ways[way(road)]['n']
         if n != w[-1 if end > 0 else 0]:

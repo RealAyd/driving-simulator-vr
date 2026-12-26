@@ -187,7 +187,11 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
   };
   // Where two roads come out side by side and their lines meet, one line: no end of either across the other's way to its own.
   const alone=(m:JunctionMouth,own:Stroke[]):Stroke[]=>{
-    const at=begins.get(m)!;let left=own;
+    const at=begins.get(m)!;
+    // (On round its corner, but not across the mouth of a side road of its own just there: Abergavenny, Holywell Road at Fosterville Crescent.)
+    const sides=mouths.filter(o=>o.main===m.road&&o.road.level===m.road.level&&within(begins.get(o)!,at,LINES_NEAR)),off=(r:Road,p:Vec2)=>sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r);
+    if(sides.length){const kept=own.filter(s=>off(m.road,middleOf(s))<.2||!sides.some(o=>off(o.road,middleOf(s))<0));if(kept.length*3>own.length)own=kept}
+    let left=own;
     for(const o of mouths){
       if(o===m||o.road===m.road||o.kind==='stop'||o.edge?.length===0||o.road.level!==m.road.level)continue;
       const by=begins.get(o)!;

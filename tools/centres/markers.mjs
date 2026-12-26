@@ -29,12 +29,14 @@ for(const r of routes){
     console.log(`${r.id} ${c.id}/${st.id}: (${p.x}, ${p.z}) is ${d.toFixed(1)} m off the way: (${r1(q.x)}, ${r1(q.z)})`);
   }
   if(!WRITE||!moves.length)continue;
-  const set=`content/sets/${r.id}.json`,file=fs.existsSync(set)?set:files.find(f=>new RegExp(`^  id:'${r.id}'`,'m').test(fs.readFileSync(f,'utf8')));
+  const set=`content/sets/${r.id}.json`,file=fs.existsSync(set)?set:files.find(f=>new RegExp(`^ +(id:'${r.id}'|"id": "${r.id}")`,'m').test(fs.readFileSync(f,'utf8')));
   let text=fs.readFileSync(file,'utf8'),n=0;
   const to=(x,z)=>moves.find(m=>near(x,m.p.x)&&near(z,m.p.z))?.q;
   text=file===set
     ?text.replace(/("pause":\s*\["\w+",\s*)(-?[\d.]+),\s*(-?[\d.]+)(\])/g,(all,a,x,z,b)=>{const q=to(x,z);if(!q)return all;n++;return `${a}${q.x}, ${q.z}${b}`})
     :text.replace(/(\bp\()(-?[\d.]+),\s*(-?[\d.]+)(\))/g,(all,a,x,z,b)=>{const q=to(x,z);if(!q)return all;n++;return `${a}${q.x},${q.z}${b}`});
+  // (A few routes are written as JSON, each point's x and z on lines of their own.)
+  if(file!==set)text=text.replace(/("x": )(-?[\d.]+)(,\s*"z": )(-?[\d.]+)/g,(all,a,x,b,z)=>{const q=to(x,z);if(!q)return all;n++;return `${a}${q.x}${b}${q.z}`});
   fs.writeFileSync(file,text);console.log(`  ${file}: ${n} written`);
 }
 console.log(`${routes.length} routes, ${asked} questions: ${off} markers more than ${MOST} m off the way, on ${on.size} routes`);

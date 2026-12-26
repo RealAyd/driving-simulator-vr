@@ -9,7 +9,8 @@ const lose=(page:Page,back:boolean)=>page.evaluate(async back=>{
   x.loseContext();
   if(back){await new Promise(r=>setTimeout(r,500));x.restoreContext()}
 },back);
-test.beforeEach(async({page})=>{test.setTimeout(180_000);await page.addInitScript(seen)});
+// (The longest takes 112 to 179 s on GitHub's machines, 189 to 193 on a slow one, 80 to 93 of them for Goodmayes to open.)
+test.beforeEach(async({page})=>{test.setTimeout(420_000);await page.addInitScript(seen)});
 
 test('G77: with the browser\'s storage off, a test centre chosen is the learner\'s for the visit',async({page})=>{
   await page.addInitScript(()=>{for(const k of ['localStorage','sessionStorage'])Object.defineProperty(window,k,{get(){throw new DOMException('denied','SecurityError')}})});
@@ -40,8 +41,8 @@ test('G77: the picture lost in a drive: given back, the drive goes on; not given
   await home(page);
   await page.click('[data-tab=drive]');
   await page.locator('#drive-more button',{hasText:'Goodmayes'}).click();
-  await expect(page.locator('#exercise-detail')).toBeVisible({timeout:60_000});
-  await expect(page.locator('#busy')).toBeHidden({timeout:60_000});
+  await expect(page.locator('#exercise-detail')).toBeVisible({timeout:150_000});
+  await expect(page.locator('#busy')).toBeHidden({timeout:150_000});
   await page.click('#start-practice');
   await expect.poll(()=>session(page),{timeout:90_000}).toBe('running');
   await expect(page.locator('#busy')).toBeHidden({timeout:60_000});
@@ -71,8 +72,8 @@ test('G77: motion refused for the phone\'s holder: said where it can be seen',as
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await page.click('[data-tab=drive]');
   await page.locator('#drive-more button',{hasText:'Goodmayes'}).click();
-  await expect(page.locator('#exercise-detail')).toBeVisible({timeout:60_000});
-  await expect(page.locator('#busy')).toBeHidden({timeout:60_000});
+  await expect(page.locator('#exercise-detail')).toBeVisible({timeout:150_000});
+  await expect(page.locator('#busy')).toBeHidden({timeout:150_000});
   await page.evaluate(()=>{for(let e=document.getElementById('viewer-familiarise');e;e=e.parentElement)if(e.tagName==='DETAILS')(e as HTMLDetailsElement).open=true});
   await page.click('#viewer-familiarise');
   await expect(page.locator('#viewer-status')).toContainText('refused');

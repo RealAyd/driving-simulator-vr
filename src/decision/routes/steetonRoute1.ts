@@ -47,7 +47,7 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Steeton route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:20,z:-245,headingDeg:5},
   through:pts([[60,-328],[300,-285],[395,-238],[370,-90],[300,60],[230,195],[100,197],[-160,190],[-355,196],[-366,100],[-300,22],[-90,9],[-75,100],[-65,175],[90,197],[215,212],[250,140],[350,-50],[402,-225],[350,-255],[200,-300],[60,-328],[30,-300]]),
-  shifts:[{from:p(23.2,188.0),to:p(-1.7,186.0),left:0.5}],
+  shifts:[{from:p(23.1,189),to:p(-1.7,186.0),left:0.5}],
   actors:[
     {id:'station-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(STATION_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -192,7 +192,7 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (The cyclist's whole way: a car stopped short of a smaller circle stood in front of the cyclist.)
       quiet:[{x:65,z:195,radius:80},{x:-2,z:186,radius:42}],
       place:{
-        approach:{pause:{kind:'moving',at:p(23.2,188.0)},frame:{yaw:-15,pitch:28},state:'On Skipton Road.'},
+        approach:{pause:{kind:'moving',at:p(23.1,189)},frame:{yaw:-15,pitch:28},state:'On Skipton Road.'},
         stopped:{pause:{kind:'stop',at:p(-1.7,186.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
