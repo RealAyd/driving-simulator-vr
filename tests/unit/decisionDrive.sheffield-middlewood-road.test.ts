@@ -1,3 +1,4 @@
+import {everyButtonPasses} from './everyButton';
 import {describe,expect,it} from 'vitest';
 import {decisionPath} from '../../src/decision/plan';
 import {SHEFFIELD_MIDDLEWOOD_ROUTE_1} from '../../src/decision/routes/sheffieldMiddlewoodRoute1';
@@ -16,11 +17,11 @@ const PAUSES:Record<string,string[]>={
     'worrall-emerge/approach','worrall-emerge/clear',
     'wadsley-pull-up/approach','wadsley-pull-up/stopped',
     'wadsley-move-off/check','wadsley-move-off/clear',
-    'middlewood-crossing/approach','middlewood-crossing/clear',
+    'middlewood-crossing/approach',
     'leppings-lights/approach',
     'winn-gardens-right/approach','winn-gardens-right/clear'],
   'sheffield-middlewood-road-2':['leave-test-centre/approach','leave-test-centre/clear',
-    'parkside-lights/approach','parkside-lights/green','parkside-lights/clear',
+    'parkside-lights/approach','parkside-lights/green',
     'southey-green-right/approach','southey-green-right/clear',
     'southey-green-roundabout/approach','southey-green-roundabout/clear',
     'wordsworth-pull-up/approach','wordsworth-pull-up/stopped',
@@ -70,8 +71,7 @@ describe('Sheffield (Middlewood Road) decision challenges as authored',()=>{
       // first stage counts at the last.)
       const history=new Map<string,readonly string[]>();
       for(const st of c.stages){for(const seq of st.accepted)expect(assessStage(c,st.id,seq,history).faults,`${st.id}: ${seq.join(', ')}`).toEqual([]);history.set(st.id,st.accepted[0]!)}
-      const worst=c.stages.flatMap(st=>assessStage(c,st.id,st.buttons).faults.map(f=>f.level));
-      expect(worst.some(l=>l==='serious'||l==='dangerous')).toBe(true);
+      expect(everyButtonPasses(c)).toBe(false);
       for(const st of c.stages)for(const b of st.buttons)expect(assessStage(c,st.id,[b]).faults.some(f=>f.ruleId.startsWith('unnecessary-')),`${st.id}: ${b}`).toBe(false);
       if(c.turn)for(const st of c.stages.filter(x=>x.id!=='stopped'))for(const b of TURN_BUTTONS)expect(st.buttons,`${st.id}: ${b}`).toContain(b);
       for(const st of c.stages){

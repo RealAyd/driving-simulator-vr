@@ -437,6 +437,8 @@ const PASSING_FROM=30,PASSING=1.2,ROOM_EACH=.45;
 const TURN_CLEAR=.35,TURN_SEES=90;
 /** One on the learner's way (metres to the side of it), so far ahead (metres), leads it. */
 const ON_WAY_SIDE=1.2,ON_WAY_FAR=80;
+/** Crossing the learner's way unmarked: looked for so far ahead (metres), for a learner due there so soon (seconds), the two ways at more than about 45 degrees. */
+const CROSS_FROM=40,CROSS_SOON=5,CROSS_ANGLE=.7;
 /** What an everyday car needs over its own width to go between the learner's and one parked (metres). */
 const BETWEEN=.35;
 /** Lights at amber that were seen at green no longer ago than this (seconds) have only just changed. */
@@ -2556,6 +2558,12 @@ export class Traffic implements SimModule{
         const toStop=this.shortOf(d,planned,remaining);
         if(toStop!==null)target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,Math.min(remaining-1.5,toStop)-.3)));
       }
+      // (Where its road crosses the learner's way with no lines or lights for either, and the learner's car is about to come through: short of it. Neither
+      // looked for the other there, and they met at 9 and 11 m/s: Salisbury 1, Kelsey Road over Wessex Road.)
+      if(planned&&d.leg.road&&learner.speed>1&&!this.bending(d)){
+        const toStop=this.crossing(d,planned,learner.speed,remaining);
+        if(toStop!==null){target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,toStop-.3)));if(toStop<4)why='crossing learner'}
+      }
       // A scenario's own road users coming up to a junction ahead, or in it, on the move (as at a mouth with lines:
       // mainRoadComing). (Not one following this car in, behind it.)
       const onward=d.leg.road&&remaining<SIGNAL_AHEAD&&d.upcoming?.road&&this.runsOn(d.leg,d.upcoming)?d.upcoming:null;
@@ -3331,6 +3339,41 @@ export class Traffic implements SimModule{
     for(let k=.5;k<most;k+=.5)if(inWay(k))return k-.5;
     return Infinity;
   }
+
+  /** How far on it can go before its body is in the learner's way where the two roads cross unmarked, somewhere along this one, with the learner's car
+   * due there within CROSS_SOON and not yet by. Null: nothing to wait for, or it is there already, or too near to stop. */
+  private crossing(d:Driver,planned:{path:readonly Vec2[];s:number},speed:number,remaining:number):number|null{
+    const road=d.leg.road!,p=d.car.pose.position,far=Math.min(remaining,CROSS_FROM);
+    let run=0;
+    for(let i=1;i<planned.path.length;i++){
+      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);run+=l;
+      if(run<planned.s-2.15-d.car.halfWidth)continue;
+      if(run>planned.s+speed*CROSS_SOON)return null;
+      if(Math.hypot(b.x-p.x,b.z-p.z)>far+l)continue;
+      const at=sampleRoad(road,b.x,b.z);
+      if(at.distance>l)continue;
+      const k=(at.along-sampleRoad(road,p.x,p.z).along)*d.leg.dir;
+      if(k<0||k>far)continue;
+      const dir=this.wayAt(d,d.s+k).dir,cos=((b.x-a.x)*dir.x+(b.z-a.z)*dir.z)/(l||1);
+      if(Math.abs(cos)>CROSS_ANGLE||!this.unmarked(road,b))continue;
+      const toStop=this.shortOf(d,planned,far);
+      return toStop!==null&&toStop<k&&toStop>=d.car.speed**2/(2*BRAKE)?toStop:null;
+    }
+    return null;
+  }
+  /** Whether a road is crossed at a place by another at its level, neither ending there, with no lines, lights or junction. */
+  private unmarked(road:Road,p:Vec2):boolean{
+    const key=`${road.id}|${Math.round(p.x/8)}|${Math.round(p.z/8)}`;let v=this.unmarkedAt.get(key);
+    if(v===undefined){
+      const inside=(r:Road)=>{const at=sampleRoad(r,p.x,p.z);return at.distance<4&&at.along>8&&roadLength(r)-at.along>8};
+      v=inside(road)&&this.location.roads.some(r=>r!==road&&r.level===road.level&&inside(r))
+        &&!this.lights.some(l=>Math.hypot(l.lane.x-p.x,l.lane.z-p.z)<30)&&!this.nodes.some(n=>n.junction&&Math.hypot(n.x-p.x,n.z-p.z)<n.radius+8)
+        &&![...this.mouths.values()].some(m=>Math.hypot(m.point.x-p.x,m.point.z-p.z)<12);
+      this.unmarkedAt.set(key,v);
+    }
+    return v;
+  }
+  private readonly unmarkedAt=new Map<string,boolean>();
 
   /** Whether it is going round a roundabout, or at the way in to one. */
   private atRoundabout(d:Driver):boolean{

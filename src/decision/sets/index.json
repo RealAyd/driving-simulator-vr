@@ -60,6 +60,7 @@
 {"key":"swindon","centre":"Swindon","place":71,"sets":[[1,"Swindon: Roughmoor Way and Tewkesbury Cross",0],[2,"Swindon: Sparcells and Purton Road",0]]},
 {"key":"guildford","centre":"Guildford","place":72,"sets":[[1,"Guildford: Moorfield Road and Woking Road",1]]},
 {"key":"goodmayes-london","centre":"Goodmayes (London)","place":73,"sets":[[1,"Goodmayes (London): High Road and Felbrigge Road",5]]},
+{"key":"paisley","centre":"Paisley","place":301,"sets":[[1,"Paisley: Linwood Road and Griffin Avenue",9]]},
 {"key":"ballachulish","centre":"Ballachulish","sets":[[1,"Ballachulish: Loan Fern and West Laroch",0,"held"]]},
 {"key":"lairg","centre":"Lairg","sets":[[1,"Lairg: Main Street and Saval Road",0,"held"]]},
 {"key":"isle-of-skye-broadford","centre":"Isle of Skye (Broadford)","sets":[[1,"Broadford: Main Road and Ford Road",0,"held"]]},
