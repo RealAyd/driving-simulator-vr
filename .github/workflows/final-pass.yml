@@ -1,8 +1,7 @@
 name: Final pass
 
-# Every route on offer, all six checks of each (as authored, its way planned, and driven four ways), on one version: the commit
-# named in .github/final-pass.txt. Started by pushing a change to that file to claude/release-checks. Nothing is deployed.
-# 40 machines' work, three routes at a time on each. The table is on the run's page (job `report`), and its artifact `final-pass`.
+# Everything there is to check, on one version (tools/final-pass/README.md). Started by pushing a change to
+# .github/final-pass.txt to claude/release-checks, which says which. Nothing is deployed, and nothing is written to the repository.
 on:
   push:
     branches: [claude/release-checks]
@@ -10,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: final-pass
@@ -20,60 +20,69 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       commit: ${{steps.read.outputs.commit}}
+      against: ${{steps.read.outputs.against}}
+      machines: ${{steps.read.outputs.machines}}
+      parts: ${{steps.read.outputs.parts}}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - id: read
         run: |
-          commit=$(grep -v '^#' .github/final-pass.txt | tr -d '[:space:]')
+          said() { sed -n "s/^$1 //p" .github/final-pass.txt | head -1; }
+          commit=$(said commit); against=$(said against); machines=$(said machines)
           echo "$commit" | grep -Eq '^[0-9a-f]{40}$' || { echo "final-pass.txt names no commit"; exit 1; }
-          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          echo "${against:-0}" | grep -Eq '^[0-9]+$' || { echo "against: the number of a run"; exit 1; }
+          echo "${machines:-14}" | grep -Eq '^([1-9]|1[0-9])$' || { echo "machines: 1 to 19"; exit 1; }
+          parts=$(node tools/final-pass/parts.mjs "$(said only)")
+          { echo "commit=$commit"; echo "against=$against"; echo "machines=${machines:-14}"; echo "parts=$parts"; } >> "$GITHUB_OUTPUT"
 
-  drive:
+  part:
     needs: plan
+    name: ${{matrix.part.name}}
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 180
     strategy:
       fail-fast: false
+      max-parallel: ${{fromJSON(needs.plan.outputs.machines)}}
       matrix:
-        machine: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]
-    env:
-      MACHINE: ${{matrix.machine}}
+        part: ${{fromJSON(needs.plan.outputs.parts)}}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{needs.plan.outputs.commit}}
-      # (How the routes are shared out, from here: the version checked may be from before it.)
+      # (How it is shared out is from here: the version checked may be from before it.)
       - uses: actions/checkout@v4
         with:
           path: .final-pass
           sparse-checkout: |
-            tests/unit/routesWanted.ts
+            /tools/final-pass/
+            /tests/unit/routesWanted.ts
           sparse-checkout-cone-mode: false
-      - run: cp .final-pass/tests/unit/routesWanted.ts tests/unit/ && rm -rf .final-pass
+      - run: |
+          mv .final-pass/tools/final-pass "$RUNNER_TEMP/final-pass"
+          mv .final-pass/tests/unit/routesWanted.ts tests/unit/routesWanted.ts
+          rm -rf .final-pass
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: |
-          mkdir -p results
-          ok=0
-          for k in 0 1 2; do
-            part=$(( MACHINE + 40*k ))
-            ROUTES=part:$part/120 npx vitest run tests/unit/decisionDrive.centre.test.ts --reporter=json --outputFile=results/part-$part.json > results/part-$part.log 2>&1 &
-            pids="$pids $!"
-          done
-          for p in $pids; do wait "$p" || ok=1; done
-          exit $ok
+      - if: matrix.part.browser
+        run: npx vite build --config sim/vite.config.ts && npx playwright install --with-deps chromium
+      - run: mkdir -p results && node "$RUNNER_TEMP/final-pass/run.mjs" "$PART" "results/$PART.txt"
+        env:
+          PART: ${{matrix.part.name}}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: part-${{matrix.machine}}
+          name: part-${{matrix.part.name}}
           path: results
           retention-days: 14
 
   report:
-    needs: [plan,drive]
+    needs: [plan,part]
     if: always()&&needs.plan.result=='success'
     runs-on: ubuntu-latest
     steps:
@@ -84,16 +93,26 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: part-*
-          path: parts
+          path: now
           merge-multiple: true
-      - run: node tools/centres/finish/final_pass.mjs parts 120 "$COMMIT" final-pass.md
+      - if: needs.plan.outputs.against
+        uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: before
+          merge-multiple: true
+          run-id: ${{needs.plan.outputs.against}}
+          github-token: ${{github.token}}
+      - run: |
+          mkdir -p now; ended=0
+          node tools/final-pass/report.mjs now "$PARTS" $([ -d before ] && echo before) > report.md || ended=1
+          cat report.md; head -c 900000 report.md >> "$GITHUB_STEP_SUMMARY"
+          exit $ended
         env:
-          COMMIT: ${{needs.plan.outputs.commit}}
-      - run: cat final-pass.md >> "$GITHUB_STEP_SUMMARY"
-        if: always()
+          PARTS: ${{needs.plan.outputs.parts}}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: final-pass
-          path: final-pass.md
+          name: report
+          path: report.md
           retention-days: 30

@@ -1,0 +1,62 @@
+// One part of the final pass, on the version in this folder: node <where this is>/run.mjs <part> <result file>      (run from its root)
+// The file has a line for each command run (`# tool: how it ended`) and, after it, `tool | what it found`.
+import {spawn} from 'node:child_process';
+import {existsSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {PARTS} from './parts.mjs';
+
+const [,,name,to]=process.argv,part=PARTS.find(p=>p.name===name);
+if(!part||!to){console.error('run.mjs <part> <result file>');process.exit(2)}
+const TMP=mkdtempSync(join(tmpdir(),'final-')),plain=s=>s.replace(/\u001b\[[0-9;]*m/g,''),lines=[];
+
+let ids=null;
+if([...part.run,...part.then??[]].some(c=>c.cmd.includes('{ids'))){
+  const {engine}=await import(pathToFileURL(join(process.cwd(),'tools/centres/draft/lib.mjs')).href),E=await engine();
+  ids=(await E.L('/src/decision/routes/index.ts')).ALL_ROUTES.map(r=>r.id);await E.vite.close();
+}
+const share=s=>s.replace(/\{ids (\d+)\/(\d+)\}/g,(_,k,n)=>ids.filter((_,i)=>i%n===k-1).join(','));
+
+/** What a failed test said, in one line: its message, and what it found where the message leaves that out. */
+const said=m=>plain(m).split('\n').map(l=>l.trim()).filter(l=>l&&!/^(❯|at |- Expected|\+ Received|[-+]? ?[[\]{}],?$|- (Array )?\[\])/.test(l)).slice(0,6).join(' ').slice(0,600);
+
+let n=0;
+function run(c){
+  const k=++n,out=join(TMP,`out${k}`),report=join(TMP,`report${k}.json`),began=Date.now();
+  // (The JSON report beside the usual words.)
+  const cmd=share(c.cmd)+(c.vitest?` --reporter=json --outputFile=${report}`:'');
+  return new Promise(done=>{
+    let text='';
+    const p=spawn('bash',['-c',cmd],{env:{...process.env,TMP,...(c.out?{OUT:out}:{}),...(c.free?{FREE_REPORT:out}:{})}}),add=d=>{text+=d};
+    p.stdout.on('data',add);if(!c.vitest)p.stderr.on('data',add);
+    p.on('close',code=>{
+      let found=[],ran='';
+      if(c.vitest){
+        const suites=existsSync(report)?JSON.parse(readFileSync(report,'utf8')).testResults:[],tests=suites.flatMap(s=>s.assertionResults);
+        ran=`${tests.filter(t=>t.status==='passed').length} passed, ${tests.filter(t=>t.status==='failed').length} failed`;
+        found=tests.filter(t=>t.status==='failed').map(t=>`${t.title} => ${said(t.failureMessages?.[0]??'')}`);
+        if(!tests.length)found.push(`NOTHING RAN: ${said(suites[0]?.message??'no report')}`);
+      }else if(c.browser){
+        // (The list at the end: "  1) tests/browser/x.spec.ts:10:3 › title".)
+        found=[...new Set(plain(text).split('\n').filter(l=>/^\s+\d+\) /.test(l)).map(l=>l.replace(/^\s+\d+\) (\[[^\]]*\] › )?/,'').replace(/:\d+:\d+ ›/,' ›').replace(/ ─+$/,'').trim()))];
+        ran=(plain(text).match(/^\s+\d+ (passed|failed|flaky|skipped|did not run).*$/gm)??[]).map(l=>l.trim()).join(', ');
+        if(!ran)found.push(`NOTHING RAN: ${plain(text).trim().split('\n').at(-1)}`);
+      }else found=plain(text).split('\n').map(l=>l.trimEnd()).filter(Boolean);
+      if((c.out||c.free)&&existsSync(out)){
+        let more=readFileSync(out,'utf8').split('\n').filter(Boolean);
+        if(c.free)more=more.map(l=>JSON.parse(l)).flatMap(d=>d.error?[`${d.centre}: ERROR ${d.error.split('\n')[0]}`]:d.faults.map(f=>`${d.centre}: ${JSON.stringify(f)}`));
+        found.push(...more.filter(l=>!c.keep||c.keep.test(l)));
+      }
+      // (A tool that broke off, rather than one that found something: it says so in a stack.)
+      if(!c.vitest&&!c.browser&&code>1||/^\s+at .*\(?(file|node):/m.test(text)&&code&&!c.vitest&&!c.browser)found.push(`BROKE OFF (exit ${code}): ${plain(text).split('\n').find(l=>/Error/.test(l))??''}`);
+      lines.push(`# ${c.tool}: exit ${code}, ${Math.round((Date.now()-began)/1000)} s${ran?`, ${ran}`:''}`,...found.map(f=>`${c.tool} | ${f}`));
+      writeFileSync(to,lines.join('\n')+'\n');
+      console.log(lines.findLast(l=>l.startsWith('# ')),`${found.length} lines`);
+      done();
+    });
+  });
+}
+const queue=async(all,at)=>{const left=[...all];await Promise.all(Array.from({length:at},async()=>{while(left.length)await run(left.shift())}))};
+await queue(part.run,part.browser?1:3);
+await queue(part.then??[],1);
