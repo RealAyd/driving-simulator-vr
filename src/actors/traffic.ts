@@ -295,6 +295,8 @@ const GRAZE=.15;
 const GRAZE_DEPTH=.02;
 /** A turn with more of a bus off the road than this, on the way round, is one it does not take where there is another way. */
 const BUS_TURN_OFF=3;
+/** The same for the rest, by its wheels at some twenty places round the curve: more than a corner's kerb clipped. */
+const TURN_OFF=12;
 /** A learner standing this near a junction (metres along the road) is just round the corner for a car turning in. */
 const JUST_ROUND=14;
 /** Where a leg starts along its road. */
@@ -1092,9 +1094,11 @@ export class Traffic implements SimModule{
     if(kind==='bus'&&!options.some(leads))options=this.waysOn(leg,'car');
     // (And not round a corner a bus cannot get round, where there is any other way.)
     if(kind==='bus'){
-      const able=(o:typeof options[number])=>this.busTurns(leg,o),can=options.filter(able),other=can.length?can:this.waysOn(leg,'car').filter(able);
+      const able=(o:typeof options[number])=>this.turns(leg,o,kind),can=options.filter(able),other=can.length?can:this.waysOn(leg,'car').filter(able);
       if(other.some(leads)||can.length)options=other;
     }
+    // (Nor a car across the grass, where two roads' ends lie some metres apart or meet at too sharp a corner.)
+    else if(options.length>1){const can=options.filter(o=>this.turns(leg,o,kind));if(can.length)options=can}
     if(options.length===0)return null;
     // Nor into a cul-de-sac, however deep (every way on from it ends at a dead end): only roads it can drive on from,
     // and with a way on at their end where there is one (not out to the edge of the map, to stand at the end).
@@ -1247,20 +1251,20 @@ export class Traffic implements SimModule{
     return sampleRoad(road,other.x,other.z).distance<sampleRoad(road,end.x,end.z).distance-.5;
   }
 
-  /** Whether a bus gets round from one road into the next (a roundabout's own way round is made for one). */
-  private busTurns(from:Leg,to:{road:Road;dir:1|-1;at?:number;make:()=>Leg}):boolean{
+  /** Whether one gets round from one road into the next on the road (a roundabout's own way round is made for all). */
+  private turns(from:Leg,to:{road:Road;dir:1|-1;at?:number;make:()=>Leg},kind:TrafficCar['kind']):boolean{
     if(!from.road)return true;
-    const key=`${from.road.id},${from.dir},${from.endAlong?.toFixed(0)}|${to.road.id},${to.dir},${to.at?.toFixed(0)}`;
-    let turns=this.turnsBus.get(key);
+    const key=`${from.road.id},${from.dir},${from.endAlong?.toFixed(0)}|${to.road.id},${to.dir},${to.at?.toFixed(0)}|${kind}`;
+    let turns=this.gotRound.get(key);
     if(turns===undefined){
       // (Looked at only: what chance has in store for the others stays as it was.)
       const seed=this.seed;
-      turns=(this.bend(from,to.make(),{kind:'bus'})?.off??0)<=BUS_TURN_OFF;
-      this.seed=seed;this.turnsBus.set(key,turns);
+      turns=(this.bend(from,to.make(),{kind})?.off??0)<=(kind==='bus'?BUS_TURN_OFF:TURN_OFF);
+      this.seed=seed;this.gotRound.set(key,turns);
     }
     return turns;
   }
-  private readonly turnsBus=new Map<string,boolean>();
+  private readonly gotRound=new Map<string,boolean>();
 
   /** Whether a road's end beside another road is only where the map divides it: clear of that road's carriageway, and it
    * carries straight on from there as another piece. (The two sides of a dual carriageway: cars turned round over the

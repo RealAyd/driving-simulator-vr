@@ -136,10 +136,10 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
 
   // Before, each of these jumped .8 to 3.5 m: moving over at the end of a one-way road for a two-way one it was not going to take
   // (Swansea, Rothesay); its way on chosen too late for a wide curve, and so by none (Scarborough); a bus with one turn hard on
-  // another, its front axle still going by the last (Newton Abbot, Tolworth).
-  for(const [centre,seconds] of [['Swansea',50],['Rothesay',47],['Scarborough',22],['Newton Abbot',76],['Tolworth (London)',26]] as const)it(`nobody jumps from one road to the next (${centre})`,async()=>{
+  // another, its front axle still going by the last (Newton Abbot, Tolworth). Or turned on the spot, into a corner too sharp (Newtownards).
+  for(const [centre,seconds] of [['Swansea',50],['Rothesay',47],['Scarborough',22],['Newton Abbot',76],['Tolworth (London)',26],['Newtownards',88]] as const)it(`nobody jumps from one road to the next (${centre})`,async()=>{
     const {faults}=auditTraffic(await openFreeDrive(centre),1,seconds);
-    expect(faults.filter(f=>f.what==='a car jumps').map(f=>f.where)).toEqual([]);
+    expect(faults.filter(f=>f.what==='a car jumps'||f.what==='a car turns on the spot').map(f=>f.where)).toEqual([]);
   },60_000);
 
   // Before: the road it was turning into closed for a question, a car half round the corner chose another, and jumped to it
