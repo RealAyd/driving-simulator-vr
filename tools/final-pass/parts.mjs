@@ -47,8 +47,21 @@ export const PARTS=[
   ].map(([name,args])=>({name:`browser-${name}`,browser:true,run:[{tool:'browser',cmd:`npx playwright test ${args}`}]}))
 ];
 
+/** Only these routes, after a mend: driven as in the pass, three to a command, and what is measured on their line and their words. */
+export function partsOf(ids){
+  const chunks=n=>Array.from({length:Math.ceil(ids.length/n)},(_,i)=>ids.slice(i*n,i*n+n).join(',')),runs=[
+    ...chunks(3).map(r=>({tool:'drives',cmd:`ROUTES=${r} ${vitest('unit/decisionDrive.centre')}`})),
+    ...chunks(8).map(r=>({tool:'firstInLine',cmd:`FIRST=${r} ${vitest('unit/firstInLine')}`})),
+    ...chunks(40).map(r=>({tool:'kerbClear',cmd:`KERB=${r} ${vitest('unit/kerbClear')}`})),
+    ...chunks(25).map(r=>({tool:'word_checks',cmd:`node tools/centres/word_checks.mjs ${r.replaceAll(',',' ')} --full`})),
+    ...chunks(20).map((r,k)=>({tool:'car_line',cmd:line(r,k+1)}))];
+  return Array.from({length:Math.ceil(runs.length/9)},(_,i)=>({name:`some-${i+1}`,run:runs.slice(i*9,i*9+9)}));
+}
+
+// parts.mjs [<part of a name>] [<routes, commas between; all, or nothing: every part>]
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const only=process.argv[2]?new RegExp(process.argv[2]):/./,some=PARTS.filter(p=>only.test(p.name));
+  const routes=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(',').filter(Boolean):null,from=routes?partsOf(routes):process.argv[3]==='all'?PARTS.filter(p=>/^drives/.test(p.name)):PARTS;
+  const only=process.argv[2]?new RegExp(process.argv[2]):/./,some=from.filter(p=>only.test(p.name));
   if(!some.length){console.error(`no part is called ${process.argv[2]}`);process.exit(1)}
-  console.log(JSON.stringify(some.map(p=>({name:p.name,browser:!!p.browser}))));
+  console.log(JSON.stringify(some.map(p=>({name:p.name,browser:!!p.browser,...(routes?{run:p.run}:{})}))));
 }

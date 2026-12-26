@@ -4,6 +4,7 @@
 // Exit 1 if there is anything new or not compared, or a part is missing or broke off.
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {drivesIn,wrong} from './lines.mjs';
 
 const read=d=>d&&existsSync(d)?readdirSync(d).filter(f=>f.endsWith('.txt')).flatMap(f=>readFileSync(`${d}/${f}`,'utf8').split('\n').filter(Boolean)):[];
 const BROKEN=/ \| (NOTHING RAN|BROKE OFF)/,isFind=l=>!l.startsWith('# ')&&!/ \| # /.test(l);
@@ -27,7 +28,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
   const tools=[...new Set(now.map(l=>l.split(' | ')[0]))].sort(),n=(k,t)=>lists[k].filter(l=>l.startsWith(`${t} | `)).length;
   console.log([missing.length?`MISSING, ${missing.length} parts: ${missing.join(', ')}\n`:'Every part ran.\n',
     tools.length?['| Check | New | Before, not live | Live too | Not compared | Broke off |','|---|---|---|---|---|---|',...tools.map(t=>`| ${t} | ${['fresh','before','live','unasked','broken'].map(k=>n(k,t)).join(' | ')} |`),''].join('\n'):'Nothing found.',
-    block('Broke off, or nothing ran',lists.broken),block('New',lists.fresh),block('Not compared with an older version',lists.unasked),
+    block('Broke off, or nothing ran',lists.broken),block('New',lists.fresh),block('Everything wrong in the drives: set | pattern | second | who | where | check',drivesIn(dir).flatMap(wrong)),block('Not compared with an older version',lists.unasked),
     block('There before, and not on the live version, or it has no such check',lists.before),block('On the live version too',lists.live),block('Older versions that could not be asked',again)].filter(Boolean).join('\n'));
   process.exit(missing.length||lists.broken.length||lists.fresh.length||lists.unasked.length?1:0);
 }

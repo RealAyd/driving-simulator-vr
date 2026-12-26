@@ -34,7 +34,7 @@ jobs:
           commit=$(said commit); before=$(said before); live=$(said live); machines=$(said machines)
           for c in "$commit" "$before" "$live"; do echo "$c" | grep -Eq '^[0-9a-f]{40}$' || { echo "commit, before and live: 40 characters each"; exit 1; }; done
           echo "${machines:-14}" | grep -Eq '^([1-9]|1[0-9])$' || { echo "machines: 1 to 19"; exit 1; }
-          parts=$(node tools/final-pass/parts.mjs "$(said only)")
+          parts=$(node tools/final-pass/parts.mjs "$(said only)" "$(said routes)")
           { echo "commit=$commit"; echo "before=$before"; echo "live=$live"; echo "machines=${machines:-14}"; echo "parts=$parts"; } >> "$GITHUB_OUTPUT"
 
   part:
@@ -70,9 +70,15 @@ jobs:
       - run: npm ci
       - if: matrix.part.browser
         run: npx vite build --config sim/vite.config.ts && npx playwright install --with-deps chromium
-      - run: mkdir -p results && node "$RUNNER_TEMP/final-pass/run.mjs" "$PART" "results/$PART.txt"
+      # (Of some routes only, a part comes with what it does: a file, not a name.)
+      - run: |
+          mkdir -p results; what="$PART"
+          if [ "$SOME" = true ]; then what="$RUNNER_TEMP/part.json"; echo "$WHOLE" > "$what"; fi
+          node "$RUNNER_TEMP/final-pass/run.mjs" "$what" "results/$PART.txt"
         env:
           PART: ${{matrix.part.name}}
+          SOME: ${{matrix.part.run&&true||false}}
+          WHOLE: ${{toJSON(matrix.part)}}
           QUICKER: '1'
       - uses: actions/upload-artifact@v4
         if: always()

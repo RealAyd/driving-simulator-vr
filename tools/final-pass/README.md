@@ -15,9 +15,21 @@ before <the version to compare with>
 live <the version that is live>
 only <a part's name, or some of it; | between several>
 machines <how many at once; 14 without it>
+routes <after a mend: only these sets, commas between; `all`: every drive, and nothing else>
 ```
 
-`only` and `machines` can be left out. A new start stops the one before. The report is on the run's page and in its artifact
+`only`, `machines` and `routes` can be left out. A new start stops the one before. The report is on the run's page and in its artifact
 `report`; the artifacts `part-*` and `again-*` have all that was found.
 
 One part here: `node tools/final-pass/run.mjs tools-1 /tmp/tools-1.txt`.
+
+## A line for each thing wrong
+
+Every drive is written down (`part-*/*.drives`), and the report has a line for each thing wrong in it, all of them where the test
+stops at the first: `set | pattern | second | who | where | check`. By hand: `node tools/final-pass/lines.mjs <folder>`; with a second folder, only
+what that one has not, and the sets whose drives are not the same.
+
+## After a mend
+
+`node tools/final-pass/again.mjs <commit checked> <commit with the mend> <folder of the pass's drives>` prints the `routes` line: the sets whose own
+data changed and those that had something wrong. A change to code every drive goes through can alter any, and it says so: `routes all`.

@@ -1,11 +1,13 @@
 // One part of the final pass, on the version in this folder (run from its root):
 //   node <where this is>/run.mjs <part, or a file with one as JSON> <result file>
-// The file has a line for each command run (`# tool: how it ended`) and, after it, `tool | what it found`.
+// The file has a line for each command run (`# tool: how it ended`) and, after it, `tool | what it found`. Beside it, with .drives for
+// .txt, every drive written down (lines.mjs).
 import {spawn} from 'node:child_process';
-import {existsSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {appendFileSync,existsSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {drivesIn,testOf,wrong} from './lines.mjs';
 import {KINDS,PARTS} from './parts.mjs';
 
 const [,,name,to]=process.argv,part=PARTS.find(p=>p.name===name)??(existsSync(name??'')?JSON.parse(readFileSync(name,'utf8')):null);
@@ -33,17 +35,21 @@ function run({tool,cmd:written}){
   const c={tool,cmd:written,...KINDS[tool]};
   const k=++n,out=join(TMP,`out${k}`),report=join(TMP,`report${k}.json`),began=Date.now();
   // (The JSON report beside the usual words.)
-  const cmd=share(c.cmd)+(c.vitest?` --reporter=json --outputFile=${report}`:'');
+  const drives=c.tool==='drives'?join(TMP,`drives${k}`):null;
+  const cmd=share(c.cmd)+(c.vitest?` --reporter=json --outputFile=${report}`:'')+(drives?` --config ${fileURLToPath(new URL('./vitest.config.mjs',import.meta.url))}`:'');
   return new Promise(done=>{
     let text='';
-    const p=spawn('bash',['-c',cmd],{env:{...process.env,TMP,...(c.out?{OUT:out}:{}),...(c.free?{FREE_REPORT:out}:{})}}),add=d=>{text+=d};
+    const p=spawn('bash',['-c',cmd],{env:{...process.env,TMP,...(c.out?{OUT:out}:{}),...(c.free?{FREE_REPORT:out}:{}),...(drives?{DRIVES:drives}:{})}}),add=d=>{text+=d};
     p.stdout.on('data',add);if(!c.vitest)p.stderr.on('data',add);
     p.on('close',code=>{
       let found=[],ran='';
       if(c.vitest){
         const suites=existsSync(report)?JSON.parse(readFileSync(report,'utf8')).testResults:[],tests=suites.flatMap(s=>s.assertionResults);
         ran=`${tests.filter(t=>t.status==='passed').length} passed, ${tests.filter(t=>t.status==='failed').length} failed`;
-        found=tests.filter(t=>t.status==='failed').map(t=>`${t.title} => ${said(t.failureMessages?.[0]??'')}`);
+        // (A drive that fails: all that is wrong in it, not only what the test stopped at.)
+        const driven=drivesIn(drives),all=t=>driven.filter(d=>t.title.startsWith(testOf(d))).flatMap(wrong).map(l=>l.split(' | ').slice(2).join(', ')).join(' ;; ');
+        found=tests.filter(t=>t.status==='failed').map(t=>`${t.title} => ${[said(t.failureMessages?.[0]??''),all(t)].filter(Boolean).join(' ;; ')}`);
+        if(driven.length)appendFileSync(to.replace(/\.txt$/,'')+'.drives',driven.map(d=>JSON.stringify(d)+'\n').join(''));
         // (Ended well with no test: an older version, and none of these routes in it yet.)
         if(!tests.length)found.push(code?`NOTHING RAN: ${said(suites[0]?.message??'no report')}`:'NOTHING RAN: none of these is there');
       }else if(c.browser){
