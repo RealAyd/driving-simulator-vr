@@ -205,9 +205,9 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:25,z:-43,radius:16},{x:-15,z:-41,radius:14},{x:55,z:-45,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-43.1,-42.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Pedders Way lights.'},
-        line:{pause:{kind:'stop',at:p(-13.1,-41.5)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-43.4)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-12.9,-42.7)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-43.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the line before the junction, the crossing beyond it.'},
-        clear:{pause:{kind:'stop',at:p(-13.1,-41.5)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-40.4)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-12.9,-42.7)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-40.4)},frame:{yaw:0,pitch:30},
           state:'Still at the line.'}
       },
       stages:[

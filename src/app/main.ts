@@ -889,9 +889,11 @@ export async function boot():Promise<void>{
     // straight on over the next corner (the route's last point carried on in a straight line: into a building).
     let assistNow=runtime?.assist??null;
     // (Not parking in a bay: the path ends in the bay, where the car stops, not on along the aisle.)
-    if(mode==='assist'&&runtime?.afterRoute&&!runtime.examiner?.manoeuvre?.bay&&assistNow?.ended(vehicle.state.position.x,vehicle.state.position.z)){
-      if(c.steer===0)runtime.afterRoute.update(vehicle.pose,vehicle.indicators.state,vehicle.state.speed);
-      assistNow=runtime.afterRoute.assist;
+    // (Its last metres too, on the way there: what comes right after the end is slowed for in time.)
+    const after=mode==='assist'?pastRoute():null;
+    if(after&&assistNow){
+      if(c.steer===0)after.updateAfter(assistNow,legsNow(),vehicle.pose,vehicle.indicators.state,vehicle.state.speed);
+      assistNow=after.assist;
     }
     // (Reversing in a manoeuvre: the assistance follows its reverse path where it has one.)
     const steer=c.steer!==0?c.steer:mode==='tilt'?tiltSteer:mode==='assist'&&assistNow&&vehicle.state.speed>=0&&!keys.reverse?assistNow.steer({...vehicle.pose,steerAngle:vehicle.state.steerAngle},vehicle.state.speed)
@@ -920,8 +922,14 @@ export async function boot():Promise<void>{
   const endWatch=():FreeDriveAssist|null=>{
     if(!runtime)return null;
     if(runtime.freeAssist)return driveKind(runtime.scenario.id)==='free drive'?runtime.freeAssist:null;
-    const after=runtime.afterRoute,route=runtime.assist;
-    return after&&route&&!runtime.examiner?.manoeuvre?.bay&&route.ended(vehicle.state.position.x,vehicle.state.position.z)?after:null;
+    return pastRoute();
+  };
+  /** The legs of the route being driven (none in a manoeuvre, whose way is its own). */
+  const legsNow=()=>runtime?.examiner&&!runtime.examiner.manoeuvre?runtime.examiner.legs:null;
+  /** The assistance that goes on from the end of a test's or lesson's route, once it is what steers. */
+  const pastRoute=():FreeDriveAssist|null=>{
+    const after=runtime?.afterRoute,route=runtime?.assist;
+    return after&&route&&!runtime?.examiner?.manoeuvre?.bay&&after.follows(route,legsNow(),vehicle.pose)?after:null;
   };
   /** Watch: the model bay park being driven (null: the learner drives), its pedals this frame, and Watch asked for
    * on the briefing (the next start is watched). */
@@ -3820,7 +3828,7 @@ export async function boot():Promise<void>{
       const stop=near((runtime?.trafficSignals?.stops??[]).map(q=>q.lane),at,12);
       return near(lightPoles,stop??at,14);
     },
-    holdLights:(at,aspect,others)=>runtime?.trafficSignals?.hold(at,aspect,others),
+    holdLights:(at,aspect,others,red)=>runtime?.trafficSignals?.hold(at,aspect,others,false,red),
     canStand:at=>!staticObstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
     setSignal:side=>{
       const now=vehicle.indicators.state;
