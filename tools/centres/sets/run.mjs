@@ -82,7 +82,7 @@ function save(){
       const later=path.join(dir,'paused');if(fs.existsSync(later))for(const f of fs.readdirSync(later).filter(f=>/-\d+\.json$/.test(f))){fs.mkdirSync(path.join(ROOT,PAUSED),{recursive:true});fs.copyFileSync(path.join(later,f),path.join(ROOT,PAUSED,f))}
       for(const f of waiting(k,PAUSED))if(!fs.existsSync(path.join(later,f)))fs.rmSync(path.join(ROOT,PAUSED,f));
     }
-    const at=[WAITS,PAUSED].filter(d=>fs.existsSync(path.join(ROOT,d))||git('ls-files','--',d));if(!at.length||!git('status','--porcelain','--',...at))return;
+    const at=[WAITS,PAUSED].filter(d=>fs.existsSync(path.join(ROOT,d))&&fs.readdirSync(path.join(ROOT,d)).length||git('ls-files','--',d));if(!at.length||!git('status','--porcelain','--',...at))return;
     git('add','-A','--',...at);git('commit','-q','-m',`Sets built, not through their checks yet: ${[...busy].join(', ')}\n\n[skip ci]\n\n${process.env.SETS_TRAILER??''}`.trim(),'--',...at);git('push','-q','-u','origin','HEAD');
   }catch(e){say(`built sets not saved (${String(e.message).slice(0,160)}): tried again in a quarter of an hour`)}
 }
