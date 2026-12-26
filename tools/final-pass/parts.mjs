@@ -25,7 +25,7 @@ export const PARTS=[
   // Every route on offer: as authored, its way planned, and driven without traffic, in patterns 4 and 14, and skipping ahead.
   ...shares('drives',18,(k,n)=>({tool:'drives',cmd:`ROUTES=part:${k}/${n} ${vitest('unit/decisionDrive.centre')}`})),
   // (What each of these sets is to show at its questions beside: Brentwood's and Chelmsford's by name. A file on its own for each.)
-  {name:'drives-named',run:['','.alone','.morden-london','.salisbury','.sheffield-middlewood-road'].map(f=>({tool:'drives',cmd:vitest(`unit/decisionDrive${f}`)}))},
+  {name:'drives-named',run:['','.alone','.morden-london','.salisbury','.sheffield-middlewood-road'].map(f=>({tool:'drives',cmd:(f==='.alone'?'ALONE=brentwood-1,brentwood-2,chelmsford-1,chelmsford-2 ':'')+vitest(`unit/decisionDrive${f}`)}))},
   ...shares('first-in-line',12,(k,n)=>({tool:'firstInLine',cmd:`FIRST=all PART=${k}/${n} ${vitest('unit/firstInLine')}`})),
   {name:'places-1',run:[1,2,3].flatMap(k=>[
     {tool:'stopLines',cmd:`STOPS=all PART=${k}/3 ${vitest('unit/stopLines')}`},
