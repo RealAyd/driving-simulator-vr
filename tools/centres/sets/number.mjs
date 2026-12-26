@@ -1,2 +1,4 @@
+/** Sets a centre has at the most for now, those already in the app counted (the owner, 26 December 2026). */
+export const MOST=6;
 /** A set's number in its centre. */
 export const num=id=>Number(/\d+$/.exec(id)[0]);

@@ -13,7 +13,9 @@ import {mark} from './judge.mjs';
 
 const QUIET=process.argv.includes('--no-traffic'),args=process.argv.slice(2).filter(a=>a!=='--no-traffic'),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]},[part,of]=opt('part','1/1').split('/').map(Number),dir=opt('dir','node_modules/.sets'),DRIVES=opt('drives',null);
 /** Whether the builder has driven this very set with everyday traffic, by the same rules (build.mjs --traffic). */
-const drove=id=>{try{return JSON.parse(fs.readFileSync(`${DRIVES}/${id}.json.keys`,'utf8')).drives===mark(JSON.parse(fs.readFileSync(`content/sets/${id}.json`,'utf8')))}catch{return false}};
+const notes=id=>JSON.parse(fs.readFileSync(`${DRIVES}/${id}.json.keys`,'utf8')),drove=id=>{try{return notes(id).drives===mark(JSON.parse(fs.readFileSync(`content/sets/${id}.json`,'utf8')))}catch{return false}};
+/** Made with one scenario at a known junction, no way round having room for two (build.mjs). */
+const one=id=>{try{return notes(id).known===1}catch{return false}};
 const ids=args.filter((_,i)=>i%of===part-1);fs.mkdirSync(dir,{recursive:true});fs.mkdirSync('content/sets/results',{recursive:true});
 const run=(cmd,a,env={})=>{const r=spawnSync(cmd,a,{encoding:'utf8',env:{...process.env,...env},maxBuffer:1<<28});return {ok:r.status===0,text:`${r.stdout}\n${r.stderr}`}};
 const test=(file,env)=>run('npx',['vitest','run',`tests/unit/${file}.test.ts`,'--reporter=default'],env),node=(...a)=>run('node',a);
@@ -37,7 +39,7 @@ for(const id of ids){
   const at=Date.now(),out={},note=(k,ok,what=[])=>{out[k]=ok?'pass':{fail:what}};
   const tmp=f=>path.join(dir,`${id}-${f}`);for(const f of ['arrivals'])fs.rmSync(tmp(f),{force:true});
   // Against the map.
-  {const r=node('tools/centres/check_route.mjs',id);note('check_route',r.ok,wrong(r.text));const s=/likely roads: (\d+)%/.exec(r.text),k=/known junctions: (\d+) of (\d+)/.exec(r.text),l=/: ([\d.]+) km/.exec(r.text);out.km=l?+l[1]:null;out.known_roads=s?+s[1]:null;out.known_junctions=k?+k[1]:null;out.scenarios=k?+k[2]:null}
+  {const r=node('tools/centres/check_route.mjs',id,...(one(id)?['--one']:[]));note('check_route',r.ok,wrong(r.text));const s=/likely roads: (\d+)%/.exec(r.text),k=/known junctions: (\d+) of (\d+)/.exec(r.text),l=/: ([\d.]+) km/.exec(r.text);out.km=l?+l[1]:null;out.known_roads=s?+s[1]:null;out.known_junctions=k?+k[1]:null;if(out.known_junctions===1)out.one_known_junction=true;out.scenarios=k?+k[2]:null}
   {const r=all('tools/centres/word_checks.mjs',...ids,'--full'),l=lines(r.text,id);note('word_checks',r.ok&&!l.length&&!r.text.includes(`${id}: no way`)&&/^\d+ routes, /m.test(r.text),l)}
   {const r=all('tools/centres/draft/exits.mjs',...ids),l=lines(r.text,id).filter(x=>/CHECK/.test(x));note('exits',r.ok&&!l.length&&/named exits to look at/.test(r.text),l)}
   {const r=all('tools/centres/first_exits.mjs','--only',ids.join(',')),l=r.text.split('\n').filter(x=>x.startsWith(`${id}/`)).map(x=>x.split('\t')),bad=l.filter(x=>(x[1]==='FIRST')!==(x[2]==='marked first')).map(x=>x.join(' ')),odd=r.text.split('\n').filter(x=>x.startsWith('?')&&(x.includes(`${id}/`)||!ids.some(k=>x.includes(`${k}/`))));note('first_exits',r.ok&&!bad.length&&!odd.length,[...bad,...odd])}

@@ -1,4 +1,4 @@
-// Ten sets (or as many as its streets have room for) at each centre of a list, by one command: made, checked, driven, and only those
+// Six sets (MOST in number.mjs, those already in the app counted; or as many as its streets have room for) at each centre of a list, by one command: made, checked, driven, and only those
 // that pass everything kept; three centres side by side. Stopped, the same command carries on where it was.
 //
 //   node tools/centres/sets/run.mjs --list 3/20 --out <folder> [--push] [--side 3] [--skip lanark,worksop] [--lights]
@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync,spawn} from 'node:child_process';
-import {num} from './number.mjs';
+import {MOST,num} from './number.mjs';
 
 const args=process.argv.slice(2),has=k=>args.includes(`--${k}`),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args[i+1]};
 const ROOT=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),room=JSON.parse(fs.readFileSync(path.join(ROOT,'tools/centres/sets/room.json'),'utf8'));
@@ -27,18 +27,21 @@ const LOOK=8,A_SET=33;
 const MEMORY=3300;
 /** A set that fails its checks is made again, without the scenario that failed, this often. */
 const AGAIN=2;
-const work=k=>LOOK+room[k].room*A_SET;
+const work=k=>LOOK+room[k].room*A_SET,
+  /** How many sets are still to be made there: no more than it may have for now. */
+  most=k=>Math.max(0,Math.min(room[k].room,MOST-room[k].have));
 /** The centres in `n` lists (but those made apart, first, and one not on offer) of about equal work: in the order of content/centres/BUILD_ALL.md (`order`; 0: built
  * before that list), each to the list with least. In a list, those with a `turn` come first, in that order,
- * and last those whose map gets more traffic lights (`lights`): --list leaves these out where the lights are not in yet (content/lights.json), but for --lights. Who is in which list never changes. */
+ * and last those whose map gets more traffic lights (`lights`): --list leaves these out where the lights are not in yet (content/lights.json), but for --lights. Who is in which list never changes: shared out by all the sets a centre has room for, whatever it may have for now. */
 export function lists(n){
   const out=Array.from({length:n},()=>({centres:[],minutes:0}));
   for(const k of Object.keys(room).filter(k=>!room[k].apart&&!room[k].held&&room[k].have<10).sort((a,b)=>room[a].order-room[b].order||work(b)-work(a)||(a<b?-1:1))){const l=out.reduce((a,b)=>b.minutes<a.minutes?b:a);l.centres.push(k);l.minutes+=work(k)}
   const last=k=>room[k].lights?100:room[k].turn??99;for(const l of out)l.centres.sort((a,b)=>last(a)-last(b));
+  for(const l of out){l.centres=l.centres.filter(k=>room[k].have<MOST);l.minutes=l.centres.reduce((n,k)=>n+LOOK+most(k)*A_SET,0)}
   return out;
 }
 if(has('lists')){
-  for(const [i,l] of lists(+opt('lists',20)).entries())console.log(`${i+1}: ${l.centres.length} centres, up to ${l.centres.reduce((n,k)=>n+room[k].room,0)} sets, about ${(l.minutes/60/3).toFixed(1)} hours: ${l.centres.filter(k=>!room[k].lights).join(' ')} | ${LIT?'and last':'once the traffic lights are in'}: ${l.centres.filter(k=>room[k].lights).join(' ')||'none'}`);
+  for(const [i,l] of lists(+opt('lists',20)).entries())console.log(`${i+1}: ${l.centres.length} centres, up to ${l.centres.reduce((n,k)=>n+most(k),0)} sets, about ${(l.minutes/60/3).toFixed(1)} hours: ${l.centres.filter(k=>!room[k].lights).join(' ')} | ${LIT?'and last':'once the traffic lights are in'}: ${l.centres.filter(k=>room[k].lights).join(' ')||'none'}`);
   process.exit(0);
 }
 const [part,of]=(opt('list','')).split('/').map(Number),centres=opt('centres',null)?.split(',')??(part>=1&&part<=of?lists(of)[part-1].centres.filter(k=>LIT||!room[k].lights):null),SIDE=+opt('side',3);
@@ -64,8 +67,10 @@ function onto(w){
   return at();
 }
 
+/** Sets beyond those a centre may have for now (MOST), kept for later; the app does not read them either. */
+const PAUSED='content/sets/paused';
 /** Sets built but not through their checks yet, kept in the repository (the app does not read them): a new machine goes on from them. */
-const WAITS='content/sets/unchecked',busy=new Set(),waiting=k=>{const d=path.join(ROOT,WAITS);return fs.existsSync(d)?fs.readdirSync(d).filter(f=>new RegExp(`^${k}-\\d+\\.json$`).test(f)):[]};
+const WAITS='content/sets/unchecked',busy=new Set(),waiting=(k,at=WAITS)=>{const d=path.join(ROOT,at);return fs.existsSync(d)?fs.readdirSync(d).filter(f=>new RegExp(`^${k}-\\d+\\.json$`).test(f)):[]};
 function save(){
   if(!has('push')||stopping)return;
   try{
@@ -74,9 +79,11 @@ function save(){
       for(const f of waiting(k))if(!fs.existsSync(path.join(dir,f)))fs.rmSync(path.join(ROOT,WAITS,f));
       if(built.length)fs.mkdirSync(path.join(ROOT,WAITS),{recursive:true});
       for(const f of built)fs.copyFileSync(path.join(dir,f),path.join(ROOT,WAITS,f));
+      const later=path.join(dir,'paused');if(fs.existsSync(later))for(const f of fs.readdirSync(later).filter(f=>/-\d+\.json$/.test(f))){fs.mkdirSync(path.join(ROOT,PAUSED),{recursive:true});fs.copyFileSync(path.join(later,f),path.join(ROOT,PAUSED,f))}
+      for(const f of waiting(k,PAUSED))if(!fs.existsSync(path.join(later,f)))fs.rmSync(path.join(ROOT,PAUSED,f));
     }
-    if(!git('status','--porcelain','--',WAITS))return;
-    git('add','-A','--',WAITS);git('commit','-q','-m',`Sets built, not through their checks yet: ${[...busy].join(', ')}\n\n[skip ci]\n\n${process.env.SETS_TRAILER??''}`.trim(),'--',WAITS);git('push','-q','-u','origin','HEAD');
+    const at=[WAITS,PAUSED].filter(d=>fs.existsSync(path.join(ROOT,d))||git('ls-files','--',d));if(!at.length||!git('status','--porcelain','--',...at))return;
+    git('add','-A','--',...at);git('commit','-q','-m',`Sets built, not through their checks yet: ${[...busy].join(', ')}\n\n[skip ci]\n\n${process.env.SETS_TRAILER??''}`.trim(),'--',...at);git('push','-q','-u','origin','HEAD');
   }catch(e){say(`built sets not saved (${String(e.message).slice(0,160)}): tried again in a quarter of an hour`)}
 }
 setInterval(save,15*60000).unref();
@@ -91,62 +98,80 @@ const run=(w,log,...a)=>new Promise(r=>{
 
 async function centre(k,w){
   const dir=path.join(OUT,k),log=path.join(dir,'log.txt'),state=path.join(dir,'state.json'),t0=Date.now();fs.mkdirSync(dir,{recursive:true});
-  const st=fs.existsSync(state)?read(state):{round:0,built:false,left:[],minutes:0},keep=()=>{st.minutes+=(Date.now()-keep.at)/60000;keep.at=Date.now();write(state,st)};keep.at=t0;
-  const on=onto(w),sets=()=>fs.readdirSync(dir).filter(f=>/-\d+\.json$/.test(f)&&fs.existsSync(path.join(dir,`${f}.keys`))).map(f=>f.slice(0,-5)).sort((a,b)=>num(a)-num(b)),result=id=>path.join(dir,'results',`${id}.json`),clean=()=>{for(const a of [['checkout','-q','--','.'],['clean','-fdq','content','src','public']])execFileSync('git',['-C',w,...a])};
+  // `builds`: how often the builder has been at it. (A state of an earlier version of this command: from its rounds.)
+  const old=fs.existsSync(state)?read(state):{},st={minutes:0,...old,builds:old.builds??Math.floor(old.round??0)+(old.built?1:0),none:old.none??false,left:(old.left??[]).filter(l=>old.builds!==undefined||!/^nothing the streets/.test(l.why))};delete st.round;delete st.built;
+  const keep=()=>{st.minutes+=(Date.now()-keep.at)/60000;keep.at=Date.now();write(state,st)};keep.at=t0;
+  const spare=path.join(dir,'paused'),files=d=>fs.existsSync(d)?fs.readdirSync(d).filter(f=>/-\d+\.json$/.test(f)).map(f=>f.slice(0,-5)).sort((a,b)=>num(a)-num(b)):[],move=(id,from,to)=>{fs.mkdirSync(to,{recursive:true});for(const f of [`${id}.json`,`${id}.json.keys`])if(fs.existsSync(path.join(from,f)))fs.renameSync(path.join(from,f),path.join(to,f))};
+  const on=onto(w),code=execFileSync('git',['-C',w,'rev-parse','HEAD:src'],{encoding:'utf8'}).trim(),sets=()=>files(dir),result=id=>path.join(dir,'results',`${id}.json`),clean=()=>{for(const a of [['checkout','-q','--','.'],['clean','-fdq','content','src','public']])execFileSync('git',['-C',w,...a])};
+  // (A result counts for the app it was made on: moved to a later commit, the centre's sets are checked again.)
+  const ready=id=>fs.existsSync(result(id))&&read(result(id)).code===code,need=Math.max(0,MOST-has_.get(k));
   // (Begun on another machine: on from the sets it had made. The builder works out again what each of them has.)
-  if(!fs.existsSync(log))for(const f of waiting(k))fs.copyFileSync(path.join(ROOT,WAITS,f),path.join(dir,f));
+  if(!fs.existsSync(log)){
+    for(const f of waiting(k))fs.copyFileSync(path.join(ROOT,WAITS,f),path.join(dir,f));
+    for(const f of waiting(k,PAUSED)){fs.mkdirSync(spare,{recursive:true});fs.copyFileSync(path.join(ROOT,PAUSED,f),path.join(spare,f))}
+  }
   busy.add(k);
   const BAN=path.join(dir,'ban.list');if(!fs.existsSync(BAN))fs.writeFileSync(BAN,'[]');
+  // No more than the centre may have (MOST): those that pass, in the order of their numbers. The rest wait in `paused`, and come back first where one fails.
   for(;;){
     clean();
-    if(!st.built){
-      const before=sets().length;
-      const b=await run(w,log,`--max-old-space-size=${MEMORY}`,'tools/centres/sets/build.mjs',k,'--traffic','--out',dir,'--ban',BAN,...(st.round?['--only',st.again.join(',')]:['--to','10']));
+    // (Notes are made for all of them at once: the builder takes minutes to look at the streets.)
+    const bare=[...sets().map(id=>path.join(dir,id)),...files(spare).map(id=>path.join(spare,id))].some(f=>!fs.existsSync(`${f}.json.keys`));
+    if(bare)for(const id of files(spare))if(!fs.existsSync(path.join(dir,`${id}.json`)))move(id,spare,dir);
+    const ok=sets().filter(ready),open=sets().filter(id=>!ready(id)),room_=need-ok.length;
+    if(!bare)for(const id of [...open.slice(Math.max(0,room_)),...ok.slice(need)])move(id,dir,spare);
+    for(const id of files(spare).slice(0,Math.max(0,room_-open.length)))if(!fs.existsSync(path.join(dir,`${id}.json`)))move(id,spare,dir);
+    const here=sets(),short=need-here.length;
+    if(short>0&&!st.none&&st.builds<=AGAIN||bare){
+      // (Numbers nobody has, a paused set neither. None wanted, only the notes of sets made elsewhere: up to the last it has.)
+      const taken=new Set([...here,...files(spare)].map(num)),wanted=[];if(!st.none&&st.builds<=AGAIN)for(let n=has_.get(k)+1;wanted.length<short;n++)if(!taken.has(n))wanted.push(n);
+      const b=await run(w,log,`--max-old-space-size=${MEMORY}`,'tools/centres/sets/build.mjs',k,'--traffic','--out',dir,'--ban',BAN,...(wanted.length?['--only',wanted.join(',')]:['--to',String(has_.get(k))]));
       // (Stopped part way, for want of memory say: on from the sets it had made.)
-      if((!b.ok||!/\] done/.test(b.text))&&sets().length>before&&!stopping){keep();continue}
+      if((!b.ok||!/\] done/.test(b.text))&&sets().length>here.length&&!stopping){keep();continue}
       if(!b.ok||!/\] done/.test(b.text))return `${k}: the builder stopped: ${b.text.trim().split('\n').slice(-3).join(' | ').slice(0,400)}`;
-      for(const s of read(path.join(dir,`${k}.log.json`)).sets)if(!s.made)st.left.push({set:s.id,why:'nothing the streets have left makes another set',room:s.why,tries:s.tries.length});
-      st.built=true;keep();
-    }
-    // (A result counts for the app it was made on: moved to a later commit, the centre's sets are checked again.)
-    const all=sets(),code=execFileSync('git',['-C',w,'rev-parse','HEAD:src'],{encoding:'utf8'}).trim(),ask=all.filter(id=>!fs.existsSync(result(id))||read(result(id)).code!==code);
-    if(ask.length){
-      const p=await run(w,log,'tools/centres/sets/put.mjs',dir);if(!p.ok)return `${k}: the sets could not be put in: ${p.text.slice(-400)}`;
-      const c=await run(w,log,'tools/centres/sets/check.mjs',...ask,'--drives',dir);
-      if(ask.some(id=>!fs.existsSync(path.join(w,'content/sets/results',`${id}.json`))))return `${k}: the checks stopped: ${c.text.slice(-400)}`;
-      const kerb='src/decision/kerbClear.json',scene=read(path.join(dir,`${all[0]}.json`)).scene,was=JSON.parse(execFileSync('git',['-C',w,'show',`HEAD:${kerb}`],{encoding:'utf8',maxBuffer:1<<28}))[scene]??[];
-      st.scene=scene;st.cars=(read(path.join(w,kerb))[scene]??[]).filter(p=>!was.some(q=>String(q)===String(p)));
-      const again=[],ban=new Set(read(BAN));
-      for(const id of ask){
-        const r=read(path.join(w,'content/sets/results',`${id}.json`));fs.mkdirSync(path.join(dir,'results'),{recursive:true});
-        if(r.ready){write(result(id),{...r,code});continue}
-        // Taken out, and the scenarios its faults name with it.
-        const faults=Object.entries(r).filter(([,v])=>v?.fail).map(([check,v])=>({check,what:v.fail.slice(0,3)})),keys=read(path.join(dir,`${id}.json.keys`)),said=JSON.stringify(faults);
-        for(const [c,key] of Object.entries(keys.of))if(new RegExp(`(?<![\\w-])${c}(?![\\w-])`).test(said))ban.add(key);
-        fs.mkdirSync(path.join(dir,'failed'),{recursive:true});for(const f of [`${id}.json`,`${id}.json.keys`])fs.renameSync(path.join(dir,f),path.join(dir,'failed',`${f}.${st.round}`));
-        again.push(num(id));st.left.push({set:id,why:'failed its checks',faults,again:st.round<AGAIN});
-      }
-      fs.writeFileSync(BAN,JSON.stringify([...ban]));
-      if(again.length&&st.round<AGAIN){st.round++;st.again=again;st.built=false;keep();continue}
+      const not=read(path.join(dir,`${k}.log.json`)).sets.filter(s=>!s.made);
+      if(wanted.length){st.builds++;st.none=not.length>0;st.left=[...st.left.filter(l=>!l.room),...not.map(s=>({set:s.id,why:'nothing the streets have left makes another set',room:s.why,tries:s.tries.length}))]}
       keep();
+      if(bare)continue;
     }
-    break;
+    const all=sets(),ask=all.filter(id=>!ready(id));
+    if(!ask.length)break;
+    const p=await run(w,log,'tools/centres/sets/put.mjs',dir);if(!p.ok)return `${k}: the sets could not be put in: ${p.text.slice(-400)}`;
+    const c=await run(w,log,'tools/centres/sets/check.mjs',...ask,'--drives',dir);
+    if(ask.some(id=>!fs.existsSync(path.join(w,'content/sets/results',`${id}.json`))))return `${k}: the checks stopped: ${c.text.slice(-400)}`;
+    const kerb='src/decision/kerbClear.json',scene=read(path.join(dir,`${all[0]}.json`)).scene,was=JSON.parse(execFileSync('git',['-C',w,'show',`HEAD:${kerb}`],{encoding:'utf8',maxBuffer:1<<28}))[scene]??[];
+    st.scene=scene;st.cars=(read(path.join(w,kerb))[scene]??[]).filter(p=>!was.some(q=>String(q)===String(p)));
+    const ban=new Set(read(BAN));
+    for(const id of ask){
+      const r=read(path.join(w,'content/sets/results',`${id}.json`));fs.mkdirSync(path.join(dir,'results'),{recursive:true});
+      if(r.ready){write(result(id),{...r,code});continue}
+      // Taken out, and the scenarios its faults name with it.
+      const faults=Object.entries(r).filter(([,v])=>v?.fail).map(([check,v])=>({check,what:v.fail.slice(0,3)})),keys=read(path.join(dir,`${id}.json.keys`)),said=JSON.stringify(faults);
+      for(const [c,key] of Object.entries(keys.of))if(new RegExp(`(?<![\\w-])${c}(?![\\w-])`).test(said))ban.add(key);
+      fs.mkdirSync(path.join(dir,'failed'),{recursive:true});for(const f of [`${id}.json`,`${id}.json.keys`])fs.renameSync(path.join(dir,f),path.join(dir,'failed',`${f}.${st.builds}`));
+      // (What it had is free again, so the streets may have room for another.)
+      st.left.push({set:id,why:'failed its checks',faults});st.none=false;
+    }
+    fs.writeFileSync(BAN,JSON.stringify([...ban]));keep();
   }
   // Numbered on from the last the centre has, without a gap.
-  const good=sets().filter(id=>fs.existsSync(result(id))),first=has_.get(k)+1,files=[];
+  const good=sets().filter(ready),paused=files(spare),first=has_.get(k)+1,done=[];
   good.forEach((id,i)=>{
     const to=`${k}-${first+i}`,f=`content/sets/${to}.json`,g=`content/sets/results/${to}.json`,text=fs.readFileSync(path.join(dir,`${id}.json`),'utf8');
     if(fs.existsSync(path.join(ROOT,f))&&!git('status','--porcelain','--',f).startsWith('??'))throw new Error(`${f} is there already`);
-    fs.writeFileSync(path.join(ROOT,f),text.replace(`"id": "${id}"`,`"id": "${to}"`));fs.mkdirSync(path.join(ROOT,'content/sets/results'),{recursive:true});fs.writeFileSync(path.join(ROOT,g),`${JSON.stringify({...read(result(id)),id:to},null,1)}\n`);files.push(f,g);
+    fs.writeFileSync(path.join(ROOT,f),text.replace(`"id": "${id}"`,`"id": "${to}"`));fs.mkdirSync(path.join(ROOT,'content/sets/results'),{recursive:true});fs.writeFileSync(path.join(ROOT,g),`${JSON.stringify({...read(result(id)),id:to},null,1)}\n`);done.push(f,g);
   });
   keep();busy.delete(k);
-  const left=waiting(k).map(f=>`${WAITS}/${f}`);if(left.length)git('rm','-q','-f','--ignore-unmatch','--',...left);
-  write(made(k),{centre:k,scene:st.scene??null,had:has_.get(k),made:good.length,sevens:good.filter(id=>read(path.join(dir,`${id}.json`)).seven).length,cars:st.cars??[],left:st.left.filter(l=>!l.again),again:st.left.filter(l=>l.again),minutes:Math.round(st.minutes),on:on.slice(0,9)});
-  git('add','--',...files,`content/sets/made/${k}.json`);git('commit','-q','-m',`${k}: ${good.length} more scenario sets, ${has_.get(k)+good.length} in all\n\n[skip ci]\n\n${process.env.SETS_TRAILER??''}`.trim(),'--',...files,...left,`content/sets/made/${k}.json`);
+  if(paused.length)fs.mkdirSync(path.join(ROOT,PAUSED),{recursive:true});
+  // (Numbered after those that are in, so no number means two sets.)
+  const later=paused.map((id,i)=>{const to=`${k}-${first+good.length+i}`,f=`${PAUSED}/${to}.json`;fs.writeFileSync(path.join(ROOT,f),fs.readFileSync(path.join(spare,`${id}.json`),'utf8').replace(`"id": "${id}"`,`"id": "${to}"`));done.push(f);return to});
+  const left=[...waiting(k).map(f=>`${WAITS}/${f}`),...waiting(k,PAUSED).filter(f=>!later.includes(f.slice(0,-5))).map(f=>`${PAUSED}/${f}`)];if(left.length)git('rm','-q','-f','--ignore-unmatch','--',...left);
+  write(made(k),{centre:k,scene:st.scene??null,had:has_.get(k),made:good.length,sevens:good.filter(id=>read(path.join(dir,`${id}.json`)).seven).length,cars:st.cars??[],left:st.left,...(paused.length?{paused:later.map(set=>({set,why:'paused: six sets for now'}))}:{}),minutes:Math.round(st.minutes),on:on.slice(0,9)});
+  git('add','--',...done,`content/sets/made/${k}.json`);git('commit','-q','-m',`${k}: ${good.length} more scenario sets, ${has_.get(k)+good.length} in all\n\n[skip ci]\n\n${process.env.SETS_TRAILER??''}`.trim(),'--',...done,...left,`content/sets/made/${k}.json`);
   if(has('push'))try{git('push','-q','-u','origin','HEAD')}catch(e){say(`${k}: not pushed (${String(e.message).slice(0,160)}): the next one tries again`)}
-  const line=`${k}: ${good.length} made, ${has_.get(k)+good.length} in all; ${st.left.filter(l=>!l.again).length} left out; ${Math.round(st.minutes)} minutes`;
-  // (Short of ten: what would make more, by the ways round looked at for the first set that was not made. For the owner to decide; no rule is loosened.)
-  const short=has_.get(k)+good.length<10&&st.left.find(l=>l.room?.ways!==undefined)?.room,more=short?`${k}: ${good.length} fit; of ${short.ways+short.out} ways round, another set fits on ${short.as_is} as the rules are, on ${short.one_known} with one scenario at a known junction, on ${short.two_shared??'?'} if two sets might share two turns, on ${short.repeats} if a scenario might come twice`:null;
+  const line=`${k}: ${good.length} made, ${has_.get(k)+good.length} in all; ${st.left.filter(l=>!l.room).length} failed${paused.length?`, ${paused.length} paused`:''}; ${Math.round(st.minutes)} minutes`;
+  // (Short of what it may have: what would make more, by the ways round looked at for the first set that was not made. For the owner to decide; no rule is loosened.)
+  const short=has_.get(k)+good.length<MOST&&st.left.find(l=>l.room?.ways!==undefined)?.room,more=short?`${k}: ${good.length} fit; of ${short.ways+short.out} ways round, another set fits on ${short.as_is} as the rules are, on ${short.none_known} with none at a known junction, on ${short.two_shared??'?'} if two sets might share two turns, on ${short.repeats} if a scenario might come twice`:null;
   for(const l of [line,...(more?[more]:[])]){fs.appendFileSync(path.join(OUT,'done.txt'),`${l}\n`);say(l)}
   return null;
 }
