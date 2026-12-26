@@ -541,7 +541,7 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(-488.9,600.4)},frame:{yaw:0,pitch:20},state:'On Clough Road, Reservoir Road ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-520.6,596.2)},when:{actor:'oncoming-car',at:p(-560.4,589.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Reservoir Road.'},
-        clear:{pause:{kind:'stop',at:p(-520.6,596.2)},when:{actor:'oncoming-car',at:p(-500.7,592.6)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-520.6,596.2)},when:{actor:'oncoming-car',at:p(-500.7,592.3)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

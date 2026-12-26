@@ -59,7 +59,8 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Avenue, Sutton Common Road, Woodstock Avenue, Elm Road West, Epsom Road and back into the service road.
   through:pts([[-491,350],[-44,347],[138,403],[315,699],[150,830],[-150,650],[-450,400],[-599,151],[-531,-13],[-640,50],[-750,150]]),
   // Pulled in to the kerb on Forest Road, past Romany Gardens (no cars parked along it: room for the cyclist to pass).
-  shifts:[{from:p(-66,362.8),to:p(-45.2,345.6),left:.35},
+  // (At the Tudor Drive lights, where the road bends at the line: the car's front corner was over the lane line.)
+  shifts:[{from:p(-770.7,163.2),to:p(-764.8,164),left:.12,ease:6},{from:p(-66,362.8),to:p(-45.2,345.6),left:.35},
     // (Clear of the island's tip, through the gap off Epsom Road: from past where the car waits to turn.)
     {from:p(-719.5,149.7),to:p(-721.8,147.8),left:-1.2,ease:3},
     // (Then out from the inside of the bend: the car cuts it, and its middle went over the pavement.)

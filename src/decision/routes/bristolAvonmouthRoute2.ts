@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'crowley-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-624.3,530.6)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-677.1,519.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Crowley Way, the crossing before the St Andrews roundabout just ahead, at red.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'kwl-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-453.9,-858.9)},frame:{yaw:0,pitch:32,shift:-4},
+  'kwl-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-454.1,-858.9)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction to turn right into Kings Weston Lane. The lights are green.'}}
 };
 
@@ -547,9 +547,9 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-460,z:-832,radius:22},{x:-452,z:-875,radius:30},{x:-472,z:-790,radius:26},{x:-425,z:-828,radius:20},{x:222,z:-679,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-475.3,-781.1)},frame:{yaw:0,pitch:20},state:'Approaching the Kings Weston Lane lights on green.'},
-        centre:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-453.9,-858.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-454.1,-858.9)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right.'},
-        clear:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-467.1,-800.7)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-465.5,-800.4)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction. The lights are green.'}
       },
       stages:[
