@@ -49,6 +49,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'bredbury-manchester-2/brinnington-crossing/green',
   'brentwood-1/station-crossing/green',
   'brentwood-3/weald-crossing/green',
+  'brentwood-4/junction-road-left/approach',
   'bridlington-1/quay-road-crossing/green',
   'bristol-avonmouth-1/high-street-zebra/approach',
   'bristol-avonmouth-2/crowley-crossing/approach',

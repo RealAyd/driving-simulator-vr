@@ -8,6 +8,8 @@ export interface Bay extends Vec2{heading:number;row:Vec2;
 
 /** A space, and the way between two rows (metres). */
 const WIDE=2.5,DEEP=4.8,AISLE=6;
+/** Its corners, just within the lines: along the row, and out from it. */
+const CORNERS=[[.15,.1],[WIDE-.15,.1],[WIDE-.15,DEEP-.1],[.15,DEEP-.1]] as const;
 /** At most this many spaces are marked out in one car park. */
 const MOST=420;
 
@@ -29,8 +31,10 @@ export function baysOf(ring:readonly Vec2[],blocked:(p:Vec2)=>boolean=()=>false)
     const facing=k%2?1:-1,heading=Math.atan2(v.x*facing,-v.z*facing);
     let last:Bay|null=null;
     for(let i=0;i<n&&out.length<MOST;i++){
-      const s=start+i*WIDE,corners=[[.15,.1],[WIDE-.15,.1],[WIDE-.15,DEEP-.1],[.15,DEEP-.1]].map(([a,b])=>at(s+a!,near+b!)),c=at(s+WIDE/2,near+DEEP/2);
-      if(!corners.every(p=>insidePolygon(p,ring))||[c,...corners].some(blocked)){last=null;continue}
+      const s=start+i*WIDE,corners:Vec2[]=[];
+      for(const [a,b] of CORNERS){const p=at(s+a,near+b);if(!insidePolygon(p,ring))break;corners.push(p)}
+      const c=at(s+WIDE/2,near+DEEP/2);
+      if(corners.length<4||blocked(c)||corners.some(p=>blocked(p))){last=null;continue}
       if(last)last.next=true;
       last={...c,heading,row:u,next:false};
       out.push(last);

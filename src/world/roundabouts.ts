@@ -157,6 +157,33 @@ export function prepareRoundabouts(location:Location):void{
 
 const views=new WeakMap<Location['roads'],Location>();
 
+/** The two halves of a roundabout's arm are no longer than this, nor further apart where they meet the ring (metres). */
+const HALF_ARM=80,ARM_WIDE=60;
+/**
+ * The way in to a roundabout and the way out beside it, drawn as roads of their own from where the arm splits round its island, that
+ * the map does not say are one way: which way each is driven (1 along its line, -1 against it), the island kept on the right.
+ * (Driven both ways, traffic met head on in each, and turned round the island's nose back on to the ring: Worksop, Spinella Road.)
+ */
+export function halfArms(location:Location):Map<Road,1|-1>{
+  const ways=new Map<Road,1|-1>(),two=location.roads.filter(r=>!r.oneway&&r.centreline.length>=2&&length(r)<HALF_ARM);
+  const same=(p:Vec2,q:Vec2)=>Math.hypot(p.x-q.x,p.z-q.z)<.5,ends=(r:Road)=>[r.centreline[0]!,r.centreline.at(-1)!] as const;
+  for(const ring of roundaboutRings(location)){
+    // Those that meet the ring at one end only: the end there, and the other.
+    const arms=two.flatMap(road=>{const [a,b]=ends(road),on=meetsRing(ring,a);return on===meetsRing(ring,b)?[]:[on?{road,at:a,tip:b,out:1 as const}:{road,at:b,tip:a,out:-1 as const}]});
+    for(const [i,a] of arms.entries())for(const b of arms.slice(i+1)){
+      const wide=Math.hypot(a.at.x-b.at.x,a.at.z-b.at.z);
+      if(!same(a.tip,b.tip)||wide<1||wide>ARM_WIDE||a.road.level!==b.road.level)continue;
+      // One road goes on from the split, both ways: not two streets that happen to meet there.
+      const on=location.roads.filter(r=>r!==a.road&&r!==b.road&&r.level===a.road.level&&ends(r).some(p=>same(p,a.tip)));
+      if(on.length!==1||on[0]!.oneway)continue;
+      // The way in is the one on the left, coming to the ring.
+      const x=ring.position.x-a.tip.x,z=ring.position.z-a.tip.z,left=(p:Vec2)=>p.x*z-p.z*x,[into,out]=left(a.at)>left(b.at)?[a,b]:[b,a];
+      ways.set(into.road,into.out===1?-1:1);ways.set(out.road,out.out);
+    }
+  }
+  return ways;
+}
+
 /**
  * The place as the route planner, the traffic and the assisted steering drive it: each ring is one junction (like a
  * mini-roundabout, with numbered exits, gone round clockwise on the ring's centreline: the "disc" is the island, sized

@@ -17,6 +17,8 @@ import {num} from './number.mjs';
 
 const args=process.argv.slice(2),has=k=>args.includes(`--${k}`),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args[i+1]};
 const ROOT=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),room=JSON.parse(fs.readFileSync(path.join(ROOT,'tools/centres/sets/room.json'),'utf8'));
+/** The lights of roads split in two are in this commit: the centres that waited for them need not. */
+const LIT=has('lights')||fs.existsSync(path.join(ROOT,'content/lights.json'));
 /** How many sets a centre has: by the last number of those the app comes with. */
 const has_=new Map(JSON.parse(fs.readFileSync(path.join(ROOT,'src/decision/sets/index.json'),'utf8')).centres.map(c=>[c.key,Math.max(...c.sets.map(([n])=>n))]));
 /** Minutes: to look at a centre's streets, and a set made, checked and driven (one of three side by side, on 4 processors). */
@@ -28,7 +30,7 @@ const AGAIN=2;
 const work=k=>LOOK+room[k].room*A_SET;
 /** The centres in `n` lists (but those made apart, first, and one not on offer) of about equal work: in the order of content/centres/BUILD_ALL.md (`order`; 0: built
  * before that list), each to the list with least. In a list, those with a `turn` come first, in that order,
- * and last those whose map gets more traffic lights (`lights`): --list leaves these out until --lights says they are in. Who is in which list never changes. */
+ * and last those whose map gets more traffic lights (`lights`): --list leaves these out where the lights are not in yet (content/lights.json), but for --lights. Who is in which list never changes. */
 export function lists(n){
   const out=Array.from({length:n},()=>({centres:[],minutes:0}));
   for(const k of Object.keys(room).filter(k=>!room[k].apart&&!room[k].held&&room[k].have<10).sort((a,b)=>room[a].order-room[b].order||work(b)-work(a)||(a<b?-1:1))){const l=out.reduce((a,b)=>b.minutes<a.minutes?b:a);l.centres.push(k);l.minutes+=work(k)}
@@ -36,10 +38,10 @@ export function lists(n){
   return out;
 }
 if(has('lists')){
-  for(const [i,l] of lists(+opt('lists',20)).entries())console.log(`${i+1}: ${l.centres.length} centres, up to ${l.centres.reduce((n,k)=>n+room[k].room,0)} sets, about ${(l.minutes/60/3).toFixed(1)} hours: ${l.centres.filter(k=>!room[k].lights).join(' ')} | once the traffic lights are in: ${l.centres.filter(k=>room[k].lights).join(' ')||'none'}`);
+  for(const [i,l] of lists(+opt('lists',20)).entries())console.log(`${i+1}: ${l.centres.length} centres, up to ${l.centres.reduce((n,k)=>n+room[k].room,0)} sets, about ${(l.minutes/60/3).toFixed(1)} hours: ${l.centres.filter(k=>!room[k].lights).join(' ')} | ${LIT?'and last':'once the traffic lights are in'}: ${l.centres.filter(k=>room[k].lights).join(' ')||'none'}`);
   process.exit(0);
 }
-const [part,of]=(opt('list','')).split('/').map(Number),centres=opt('centres',null)?.split(',')??(part>=1&&part<=of?lists(of)[part-1].centres.filter(k=>has('lights')||!room[k].lights):null),SIDE=+opt('side',3);
+const [part,of]=(opt('list','')).split('/').map(Number),centres=opt('centres',null)?.split(',')??(part>=1&&part<=of?lists(of)[part-1].centres.filter(k=>LIT||!room[k].lights):null),SIDE=+opt('side',3);
 if(!centres||!opt('out',null)){console.log('node tools/centres/sets/run.mjs --list 3/20 --out <folder> [--push] [--side 3]');process.exit(2)}
 const OUT=path.resolve(opt('out')),git=(...a)=>execFileSync('git',['-C',ROOT,...a],{encoding:'utf8',maxBuffer:1<<28}).trim(),say=s=>console.log(`${new Date().toISOString().slice(5,16).replace('T',' ')} ${s}`);
 const made=k=>path.join(ROOT,'content/sets/made',`${k}.json`),read=f=>JSON.parse(fs.readFileSync(f,'utf8')),write=(f,v)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f+'.new',`${JSON.stringify(v,null,1)}\n`);fs.renameSync(f+'.new',f)};

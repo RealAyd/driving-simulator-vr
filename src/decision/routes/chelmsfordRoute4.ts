@@ -48,7 +48,7 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'chelmsford-4',
   title:'Chelmsford: Princes Road and the Britvic Roundabout',
   scene:'chelmsford-route-4',
-  briefing:'Chelmsford, Princes Road and the Britvic Roundabout: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chelmsford, Princes Road and the Britvic Roundabout: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-558.51,z:-378.15,headingDeg:14.54},
   // Cromar Way, Waterhouse Lane south, Writtle Road east, New London Road north, Parkway (round the Market
   // Roundabout) east to the Odeon Roundabout and the Army & Navy, Van Dieman's Road, Princes Road, the Princes Road

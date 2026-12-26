@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'thorverton-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(152.8,12.4)},when:{actor:'thorverton-right-car',at:p(118.2,-29.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Thorverton Road, at the edge of Silverton Road.'}},
-  'hennock-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-275.5,-289.2)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'hennock-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-275.2,-290.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Hennock Road East. They are red.'}},
   'hennock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-430.9,-630.6)},when:{actor:'hennock-roundabout-car',at:p(-414.5,-648.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -48,7 +48,7 @@ export const EXETER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:259.9,z:-56.1,headingDeg:238},
   through:pts([[150,12],[97,-60],[-123,-228],[-354,-430],[-425,-650],[-354,-430],[-38,38],[110,262],[190,195],[150,20],[200,-20]]),
   // (And well to its own side where it waits to turn right into Thorverton Road: the oncoming car went by a hand's width off.)
-  shifts:[{from:p(-358.9,-445.6),to:p(-348.5,-422.8),left:.5},{from:p(154.6,33.5),to:p(150.1,26.5),left:.5,ease:7}],
+  shifts:[{from:p(-266.8,-287.4),to:p(-278.5,-290.1),left:-1.3,ease:10},{from:p(-358.9,-445.6),to:p(-348.5,-422.8),left:.5},{from:p(154.6,33.5),to:p(150.1,26.5),left:.5,ease:7}],
   actors:[
     {id:'thorverton-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(THORVERTON_RIGHT_CAR)},
     {id:'hennock-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(HENNOCK_ROUNDABOUT_CAR)},
@@ -134,7 +134,7 @@ export const EXETER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-322.4,-324.1),
       quiet:[{x:-318,z:-319,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-275.5,-289.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Hennock Road East.'},
+        approach:{pause:{kind:'moving',at:p(-275.2,-290.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Hennock Road East.'},
         line:{pause:{kind:'stop',at:p(-296.3,-292.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-296.3,-292.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
