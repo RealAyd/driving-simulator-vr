@@ -33,6 +33,20 @@ export class CellStream{
   /** Whether the cell `key` is built now (always, for a small area). */
   has(key:string):boolean{return this.built.has(key)}
 
+  /** These cells as they are to be now: built again, those that are (the new meshes). */
+  again(keys:Iterable<string>):Mesh[]{
+    const out:Mesh[]=[];
+    for(const key of keys){
+      const had=this.built.get(key);
+      if(this.job?.key===key){this.job.steps.return([]);this.job=null}
+      if(!had)continue;
+      for(const m of had)m.dispose();
+      const now=finish(this.build(key));
+      this.built.set(key,now);out.push(...now);
+    }
+    return out;
+  }
+
   /** Every mesh built now. */
   meshes():Mesh[]{return [...this.built.values()].flat()}
 
