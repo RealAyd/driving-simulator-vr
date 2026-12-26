@@ -67,7 +67,7 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Leads Road (no side roads along this stretch, and room for the cyclist to pass).
   shifts:[{from:p(-7.6,116),to:p(11.7,100),left:.5}],
   actors:[
-    {id:'reservoir-van',name:'white van',colour:'#e5e7eb',speed:9,path:pts(RESERVOIR_VAN)},
+    {id:'reservoir-van',name:'white van',colour:'#e5e7eb',speed:9,path:pts(RESERVOIR_VAN),signals:[{from:p(-529.7,507),to:p(-525.1,464.7),side:'off'}]},
     {id:'ring-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(RING_CAR)},
     // Along Leads Road from behind the car at the kerb, past it, and on north-east.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

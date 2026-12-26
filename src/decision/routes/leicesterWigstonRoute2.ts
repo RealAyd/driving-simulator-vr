@@ -73,7 +73,7 @@ export const LEICESTER_WIGSTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
     {id:'dorset-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(DORSET_CAR)},
     // Along Dorset Avenue from behind the car at the kerb, past it, and on east.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'gloucester-car',name:'red car',colour:'#dc2626',speed:8,path:pts(GLOUCESTER_CAR)},
+    {id:'gloucester-car',name:'red car',colour:'#dc2626',speed:8,path:pts(GLOUCESTER_CAR),signals:[{from:p(359,-84.4),to:p(328.4,-120.6),side:'off'}]},
     // On the signal crossing over Stonesby Avenue, from the pavement on the car's left across to the far one.
     {id:'stonesby-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-127.68,-613.55],[-126.88,-615.05],[-125.93,-616.81],[-124.7,-619.1],[-123.56,-621.21],[-122.43,-623.33]])},
     {id:'trenant-car',name:'green car',colour:'#16a34a',speed:9,path:pts(TRENANT_CAR)},
@@ -186,7 +186,7 @@ export const LEICESTER_WIGSTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: the traffic in the near lane of Dorset Avenue, which you cross, comes from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along Dorset Avenue from the right, out round the parked cars, was close, in the lane you were crossing. The examiner had to stop the car.'}},
+              message:'The blue car coming along Dorset Avenue from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
           ],
