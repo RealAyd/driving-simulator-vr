@@ -1,6 +1,7 @@
 // Where a scenario has the learner's car, a parked van or somebody crossing as no examiner would have it: the car's side near the middle line
 // where it is not turning right (begun to go out round something it is to wait behind); stopped at the kerb on or by a school's KEEP CLEAR
 // or a crossing's zigzags, or waiting on them where the wait could be elsewhere; and someone on a crossing that is not drawn there, or that ends on no pavement.
+// Where it waits at a turn is on the road the words turn out of.
 //
 //   node tools/centres/stand_clear.mjs <route ids, or files of sets: content/sets/unchecked/*.json> [--list]
 //
@@ -37,6 +38,13 @@ export function standClear(K,r,{place},path){
       const dir=on.same>0?1:-1,middle=L.dividerOf(on.road)*dir,left=-(dir*on.k.lateral+HALF+middle),lane=(G.roadHalfWidth(on.road)-middle)/2-HALF;
       if(left<Math.min(FROM_MIDDLE,lane-NEARLY)-.005)out.push({challenge:c.id,check:'near the middle',text:`${st.id}: ${q.pause.kind==='stop'?'stands':'is'} ${Math.max(0,left).toFixed(2)} m from the middle line p(${r1(m.x)},${r1(m.z)})`});
     }
+  }
+  // (At a turn it stands on the road the words turn out of: not at the junction before, where two follow close on one another.)
+  const plain=n=>n.toLowerCase().replace(/^the /,'').replace(/[’']/g,'');
+  for(const c of app.challenges){
+    const from=/^The end of (.+?), (?:left|right)\b/.exec(c.where)?.[1]??/^(.+?), (?:left|right) into /.exec(c.where)?.[1],st=c.stages.at(-1),q=c.place[st.id];if(!from||q.pause.kind!=='stop')continue;
+    const m=at(path,cum,points.get(q.pause.at)),on=G.roadsNear(place.roads,m.x,m.z).filter(r=>r.name&&G.sampleRoad(r,m.x,m.z).distance<=G.roadHalfWidth(r)+.5);
+    if(on.length&&!on.some(r=>plain(r.name)===plain(from)))out.push({challenge:c.id,check:'the road before',text:`"${c.where}", but it stands on ${on[0].name} p(${r1(m.x)},${r1(m.z)})`});
   }
   if(!K.paint.has(place))K.paint.set(place,new K.RoadPaint(place).markings.filter(m=>['school','zigzag','crossing','zebra'].includes(m.kind)));
   const all=K.paint.get(place),marks=all.filter(m=>m.kind==='school'||m.kind==='zigzag'),on=(x,z,h,half,long,room=ROOM)=>marks.find(m=>m.strokes.some(({a,b})=>{
