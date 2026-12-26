@@ -9,18 +9,18 @@ node tools/looks/round.cjs --commit <commit> --part 3/8 --out <folder> > <folder
 
 | Part | Routes | First, last |
 | ---: | ---: | --- |
-| 1 | 52 | brentwood-1, aberfeldy-1 |
-| 2 | 52 | brentwood-2, isles-of-scilly-1 |
-| 3 | 52 | brentwood-3, barra-1 |
-| 4 | 52 | brentwood-4, barry-1 |
-| 5 | 51 | chelmsford-1, golspie-1 |
-| 6 | 51 | chelmsford-2, inveraray-1 |
-| 7 | 51 | chelmsford-3, mallaig-1 |
-| 8 | 51 | chelmsford-4, ullapool-1 |
+| 1 | 52 | brentwood-1, ullapool-1 |
+| 2 | 52 | brentwood-2, aberfeldy-1 |
+| 3 | 52 | brentwood-3, isles-of-scilly-1 |
+| 4 | 52 | brentwood-4, barra-1 |
+| 5 | 52 | chelmsford-1, barry-1 |
+| 6 | 51 | chelmsford-2, golspie-1 |
+| 7 | 51 | chelmsford-3, inveraray-1 |
+| 8 | 51 | chelmsford-4, mallaig-1 |
 
-(Every eighth route of `src/decision/sets/index.json`, 412 of them on 26 December 2026, 6,036 questions: about 755 a part. Routes added since shift the names, not the parts: the command's log says how many yours has.)
+(Every eighth route of `src/decision/sets/index.json`, 413 of them at `ff872499`, 26 December 2026, some 6,050 questions: about 755 a part. Routes added since shift the names, not the parts: the command's log says how many yours has.)
 
-It copies that commit into `<folder>/app`, builds it there once, takes every question on the phone on its side and upright, three routes side by side, and writes the sheets. The routes with something new come first: roadworks, a bus to go round, lights that change as they are asked about. Stopped, or a route failed: the same command again carries on; what is taken stays. Measured with 4 processors and 15 GB: 38 to 48 seconds a route with three side by side, so 35 to 45 minutes a part, and about 170 sheets to look at; the first are there after two or three minutes. `--routes id,id` instead of `--part` for some routes, `--side=2` on a smaller machine (about 3 GB of memory each), `--conditions=night`, `--seed=2` for other traffic. Without `--commit`, the last commit here. Done with: `git worktree remove --force <folder>/app`.
+It copies that commit into `<folder>/app`, builds it there once, takes every question on the phone on its side and upright, three routes side by side, and writes the sheets. The routes with something new come first: roadworks, a bus to go round, lights that change as they are asked about. Stopped, or a route failed: the same command again carries on; what is taken stays. Measured with 4 processors and 15 GB: 38 to 48 seconds a route with three side by side, so 35 to 45 minutes a part, and about 170 sheets to look at; the first are there after two or three minutes. `--last id,id`: those at the end (a mend is still to come for them). `--routes id,id` instead of `--part` for some routes (mended since: with the new `--commit`, in another folder), `--side=2` on a smaller machine (about 3 GB of memory each), `--conditions=night`, `--seed=2` for other traffic. Without `--commit`, the last commit here. Done with: `git worktree remove --force <folder>/app`.
 
 | In the folder | |
 | --- | --- |
