@@ -202,7 +202,9 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'red-car',at:p(-79.8,730.2),delay:0}],
       endAt:p(5.8,735),
       // The junction, Red Lion Road to the right, where the blue car comes from, and to the left, where it goes.
-      quiet:[{x:-28,z:767,radius:20},{x:-50,z:785,radius:22},{x:0,z:740,radius:22}],
+      quiet:[{x:-28,z:767,radius:20},{x:-50,z:785,radius:22},{x:0,z:740,radius:22},
+        // (And back along Fullers Avenue: nobody turns off Red Lion Road into it, to stand in front of the car at the line as "go" is asked.)
+        {x:-62,z:732,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-51.1,739.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Fullers Avenue.'},
         line:{pause:{kind:'stop',at:p(-31.3,761.7)},when:{actor:'red-car',at:p(-42.6,777.7)},frame:{yaw:-70,pitch:26},state:'At the end of Fullers Avenue.'},

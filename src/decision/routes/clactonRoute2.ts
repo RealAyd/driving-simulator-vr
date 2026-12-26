@@ -51,7 +51,7 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'clacton-on-sea-2',
   title:'Clacton: Old Road and Anchor Road',
   scene:'clacton-on-sea-routes',
-  briefing:'Clacton, Old Road and Anchor Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Clacton, Old Road and Anchor Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // On Wellesley Road behind the test centre, facing north, towards the roundabout.
   start:{x:-65,z:-200,headingDeg:13},
   // Wellesley Road north through the roundabout, Wellesley Road to Olivers Road, Olivers Road west, Old Road south
