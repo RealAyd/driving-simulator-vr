@@ -42,6 +42,9 @@ export class FreeDriveAssist{
     else if(this.turnAt!==null&&along>this.turnAt+15){this.spent=true;this.turnAt=null}
     // (Nor is a way running short worked out again there: from halfway round, the new one left the turn half made too.)
     else if(onPath&&(turning||this.assist.length-along>60))return;
+    // (Nor every frame where a way soon ends: only once the car has gone a little further, never while it stands there.)
+    else if(onPath&&this.from&&Math.hypot(this.from.x-x,this.from.z-z)<AGAIN)return;
+    this.from={x,z};
     const turn=this.signal==='off'||this.spent?null:this.signal;
     // From where the car is; at the very end of a road (the map has the street carry on as another road that the
     // junctions do not join), from the road just ahead of the car instead.
@@ -74,7 +77,9 @@ export class FreeDriveAssist{
         avoid.add(wayKey(into));
       }
       if(path.length<2)continue;
-      // (With no other way to take from the start, it is taken as it is.)
+      // (With no other way to take from the start, it is taken as it is, if the car can make it: a hairpin it cannot is stopped
+      // before, not driven off the road at. Newtownards, Rathmullan Drive.)
+      if(tight===0)tight=tooTight(path);
       if(tight){path=path.slice(0,tight+1);ends=true}
       // (The road just ahead only where it carries on the car's way: one that doubles back from the end of this road,
       // two roads meeting at a point on the edge of the area, is no way on, and the car ran off the road trying.)
@@ -97,6 +102,8 @@ export class FreeDriveAssist{
     this.ends=plan.ends;
   }
   private planned=false;
+  /** Where the car was when the way ahead was last worked out. */
+  private from:Vec2|null=null;
   /** The way ahead stops at a dead end or the edge of the area (a cul-de-sac, or a road the map data stops on). */
   private ends=false;
 
@@ -141,6 +148,8 @@ const ROUND_TURN=1.75,ROUND_BEHIND=7,ROUND_AHEAD=5,ROUND_SPEED=3.4;
 const SLOWING=1.5;
 /** The road just ahead carries on the car's way when it starts within about 60° of the car's heading (the cosine). */
 const CARRIES_ON=.5;
+/** The way ahead is worked out again no sooner than this much further on (metres). */
+const AGAIN=2;
 /** A path starting more than this far ahead of the car (metres) is joined to the car. */
 const START_GAP=3;
 /** The speed a turning is taken at (m/s), and the braking to get down to it (m/s²). */
