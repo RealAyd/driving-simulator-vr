@@ -2466,9 +2466,6 @@ export class Traffic implements SimModule{
         return at;
       });
       if(planned&&car.kind==='cycle')this.leadLong(d,learner,planned,dt);
-      // (Beside the learner's car already, there is no more room to make: it stands, on its side, for that one to go by. Backing again, it
-      // came out from beside a parked car to .32 m from the learner's: Hastings Ore 1, Preston 1.)
-      if(d.backing?.for==='learner'&&this.besideLearner(d,learner)){d.backing=undefined;d.yieldTo={for:'learner',waited:0,madeDo:true};car.speed=0}
       if(d.backing){this.backUp(d,learner,dt);continue}
       // What is ahead in this car's path (a box 3.8 m wide, 40 m long): traffic going the same way, and the learner.
       let gap=Infinity;
@@ -4035,7 +4032,10 @@ export class Traffic implements SimModule{
       // (On a corner, only as far as its wheels stay on the road.)
       const lane=laneAt(d.leg,d.s);
       if(Math.abs(tuck-lane)>.05&&this.bending(d))tuck=lane+(tuck-lane)*([1,.75,.5,.25].find(k=>this.onRoad(d,lane+(tuck-lane)*k))??0);
-      d.lat+=Math.max(-SIDEWAYS*dt,Math.min(SIDEWAYS*dt,tuck-d.lat));
+      // (Beside the learner's car, straight back only: coming out from beside a parked car, it stood .32 m from the learner's: Hastings
+      // Ore 1, Preston 1. It can get no further, then.)
+      if(tuck<d.lat-.01&&b.for==='learner'&&this.besideLearner(d,learner)){d.s=s0;b.moved=moved0;b.touching=true}
+      else d.lat+=Math.max(-SIDEWAYS*dt,Math.min(SIDEWAYS*dt,tuck-d.lat));
     }
     d.why=`backing for ${b.for}`;
     this.place(d);
