@@ -1,4 +1,4 @@
-Part 3 of 8, ff872499: 92 sheets looked at so far.
+Part 3 of 8, ff872499: 119 sheets looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -7,6 +7,7 @@ Part 3 of 8, ff872499: 92 sheets looked at so far.
 | words do not fit | 3 | grantham-somerby-3 15 | belton-lane-lights / clear | "Go: nothing more was coming the other way", but the grey car is still coming, 8 m ahead in the other lane |
 | torn or floating | 3 | herne-bay-1 | the whole route | The same stop as cardigan-1. Mended in 52263600 |
 | words do not fit | 3 | cardiff-llanishen-1 4 | birchgrove-lights / approach | "The lights on green": the lamps in the picture are red and amber together |
+| torn or floating | 3 | llantrisant-1 | the whole route | The same stop as cardigan-1. Mended in 52263600 |
 | light not to be read | 2 | gillingham-1 4 | bowater-roundabout / approach | "The lights are red": every lamp in the picture is a black dot far off, no red to be seen |
 | wrong signal | 2 | birmingham-kingstanding-3 7 | kingstanding-crossing / green | Told to follow the road ahead and stopped at the crossing, the learner's car signals left |
 | subject too small | 2 | wolverhampton-1 7 | rookery-lights / approach | The person crossing Birmingham New Road is a speck far off, and crosses where there is no crossing |
@@ -25,6 +26,13 @@ Part 3 of 8, ff872499: 92 sheets looked at so far.
 | indicator dark | 2 | tolworth-london-3 10 | berrylands-emerge / clear | Signalling left, no amber |
 | indicator dark | 2 | west-wickham-london-3 11 | prestons-move-off / clear | Signalling right, seen from the front, no amber |
 | indicator dark | 2 | hull-1 4 | ferry-lane-roundabout / clear | Signalling left, no amber on the lamp or wing in full view |
+| overlap | 2 | bishops-stortford-1 13 | london-road-south-pedestrian / approach | Two traffic lights stand in one another at the left: red and green lit at once (under the panel) |
+| odd walker | 2 | bishops-stortford-1 3 | london-road-pedestrian / approach | The one with the pram leans back with bent legs under the pram, as if sitting on nothing |
+| subject too small | 2 | bishops-stortford-1 3 | london-road-pedestrian / approach | The person stepping off the kerb is a speck beside a fence, round a bend |
+| indicator dark | 2 | bishops-stortford-1 16 | south-road-roundabout / clear | Signalling right, but the right lamp shows red only, no amber |
+| indicator dark | 2 | chorley-1 9 | lyons-roundabout / clear | Signalling left, but the left lamp shows red only, no amber |
+| indicator dark | 2 | nelson-1 2 | netherfield-left / clear | Signalling left, no amber on nose, wing or tail in full view |
+| indicator dark | 2 | nottingham-colwick-1 2 | private-road-3-left / clear | Signalling left, no amber on nose, wing or tail in full view |
 | empty street | 1 | brentwood-3 | queens-roundabout, junction-road-right | Nobody on foot and no traffic at the roundabout and on Warley Hill |
 | empty street | 1 | gillingham-1 | bowater-roundabout, will-adams-roundabout | Nobody at two big roundabouts |
 | empty street | 1 | grantham-somerby-3 | barrowby-roundabout, asda-roundabout, belton-lane-lights | Nobody near and no traffic at two roundabouts and the Belton Lane lights |
@@ -47,3 +55,7 @@ Part 3 of 8, ff872499: 92 sheets looked at so far.
 | empty street | 1 | st-helens-liverpool-1 | navigation-emerge, college-mini, hall-emerge, navigation-right | Nobody and no other traffic at four of the eight places |
 | torn or floating | 1 | st-helens-liverpool-1 3, 4 | college-mini | The paved end of the grass island by the car has ragged patches of grass showing through |
 | empty street | 1 | paisley-1 | griffin-roundabout, pegasus-roundabout | Nobody and no other traffic at two roundabouts |
+| subject too small | 1 | bishops-stortford-1 13 | london-road-south-pedestrian / approach | The person stepping off the kerb is a speck far down the road |
+| empty street | 1 | bishops-stortford-1 | london-road-roundabout | Nobody near and no other traffic |
+| empty street | 1 | banbury-1 | broughton-roundabout, fairway-roundabout, woodgreen-roundabout | Hardly anybody and no other traffic at three roundabouts |
+| torn or floating | 1 | nottingham-colwick-1 6 | meadow-mini / approach | Rippled stripes in the shade on the pavement to the right of the car |
