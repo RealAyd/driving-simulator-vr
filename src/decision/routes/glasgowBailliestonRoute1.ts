@@ -54,7 +54,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   id:'glasgow-baillieston-1',
   title:'Glasgow (Baillieston): Edinburgh Road and Easterhouse Road',
   scene:'glasgow-baillieston-route-1',
-  briefing:'Glasgow (Baillieston), Edinburgh Road and Easterhouse Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Glasgow (Baillieston), Edinburgh Road and Easterhouse Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:218,z:-345,headingDeg:180},
   // Parkway Court south, Springhill Parkway west to its roundabout and on north-west to Edinburgh Road, Edinburgh Road
   // east to the Easterhouse Road lights, Easterhouse Road north to the Rhindmuir Road loop, Springcroft Road north-west to

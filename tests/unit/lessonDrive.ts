@@ -178,7 +178,7 @@ export async function driveLesson(place:Place,id:string,o:{seed?:number;mistakes
   for(;time<limit&&!over;){
     const x=car.position.x,z=car.position.z;
     // (The route driven to its end: on as in free driving, main.ts afterRoute.)
-    if(!own&&(onAfter||assist.length-assist.progress(x,z)<4)){
+    if(!own&&(onAfter||assist.ended(x,z))){
       after.update(pose(),indicator,car.speed);
       if(!onAfter||way.length<assist.progress(x,z)+70){const p:Vec2[]=[];for(let k=0;k<=after.assist.length;k+=3)p.push(after.assist.pointAt(k));if(p.length>1){way=new Way(p);lines=linesOn(location,way)}}
       onAfter=true;assist=after.assist;

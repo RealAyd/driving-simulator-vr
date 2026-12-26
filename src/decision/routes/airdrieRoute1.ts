@@ -47,7 +47,9 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Airdrie: Aitchison Street and Alexander Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-70,z:44,headingDeg:239},
   through:pts([[-200.0,140.0],[-380.0,290.0],[-577.0,403.0],[-791.0,540.0],[-855.0,655.0],[-380.0,340.0],[20.0,262.0],[300.0,125.0],[200.0,-108.0],[20.0,-12.0],[-75.0,48.0]]),
-  shifts:[{from:p(-671.3,570.2),to:p(-649.9,557.1),left:0.5}],
+  // (The second: straight on from Alexander Street's four lanes in the left-hand one. In the inner one it met the car beside it
+  // where the road narrows to one lane after the lights.)
+  shifts:[{from:p(-671.3,570.2),to:p(-649.9,557.1),left:0.5},{from:p(-487,360),to:p(-446,348.5),left:3.4}],
   actors:[
     {id:'deedes-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(DEEDES_CROSSING_PEDESTRIAN)},
     {id:'deedes-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DEEDES_CAR)},
@@ -296,9 +298,7 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-609.4,452.8),
       starts:[{actor:'deedes-car',at:p(-609.4,452.8),delay:0}],
       endAt:p(-627.8,436.6),
-      // (And where Alexander Street's two lanes become one, on until the car is past it: an everyday car beside it cut in across its nose.)
-      quietUntil:p(-430,345.9),
-      quiet:[{x:-666,z:462,radius:18},{x:-642,z:449,radius:14},{x:-442,z:348,radius:18}],
+      quiet:[{x:-666,z:462,radius:18},{x:-642,z:449,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-645.7,469.6)},frame:{yaw:0,pitch:22},state:'On Kennedy Drive, Deedes Street ahead.'},
         line:{pause:{kind:'stop',at:p(-663.6,470.3)},when:{actor:'deedes-car',at:p(-641.9,449.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},

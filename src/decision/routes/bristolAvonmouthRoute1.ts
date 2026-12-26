@@ -53,7 +53,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   id:'bristol-avonmouth-1',
   title:'Bristol (Avonmouth): Kings Weston Lane and Shirehampton',
   scene:'bristol-avonmouth-route-1',
-  briefing:'Bristol (Avonmouth), Kings Weston Lane and Shirehampton: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Bristol (Avonmouth), Kings Weston Lane and Shirehampton: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-757.5,z:-1563.3,headingDeg:175},
   // The way out of the test centre, Merebank Road south-west, Kings Weston Lane south-east through the Long Cross
   // roundabout to Kings Weston Road, Shirehampton Road and Park Hill west to Shirehampton, the High Street and Lower High

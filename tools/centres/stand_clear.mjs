@@ -1,6 +1,6 @@
 // Where a scenario has the learner's car, a parked van or somebody crossing as no examiner would have it: the car's side near the middle line
 // where it is not turning right (begun to go out round something it is to wait behind); stopped at the kerb on or by a school's KEEP CLEAR
-// or a crossing's zigzags; and someone on a crossing that is not drawn there, or that ends on no pavement.
+// or a crossing's zigzags, or waiting on them where the wait could be elsewhere; and someone on a crossing that is not drawn there, or that ends on no pavement.
 //
 //   node tools/centres/stand_clear.mjs <route ids, or files of sets: content/sets/unchecked/*.json> [--list]
 //
@@ -39,14 +39,19 @@ export function standClear(K,r,{place},path){
     }
   }
   if(!K.paint.has(place))K.paint.set(place,new K.RoadPaint(place).markings.filter(m=>['school','zigzag','crossing','zebra'].includes(m.kind)));
-  const all=K.paint.get(place),marks=all.filter(m=>m.kind==='school'||m.kind==='zigzag'),on=(x,z,h,half,long)=>marks.find(m=>m.strokes.some(({a,b})=>{
+  const all=K.paint.get(place),marks=all.filter(m=>m.kind==='school'||m.kind==='zigzag'),on=(x,z,h,half,long,room=ROOM)=>marks.find(m=>m.strokes.some(({a,b})=>{
     const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.3)),fx=Math.sin(h),fz=-Math.cos(h);
-    for(let i=0;i<=n;i++){const dx=a.x+(b.x-a.x)*i/n-x,dz=a.z+(b.z-a.z)*i/n-z;if(Math.abs(dx*fx+dz*fz)<long+ROOM&&Math.abs(dx*fz-dz*fx)<half+ASIDE)return true}
+    for(let i=0;i<=n;i++){const dx=a.x+(b.x-a.x)*i/n-x,dz=a.z+(b.z-a.z)*i/n-z;if(Math.abs(dx*fx+dz*fz)<long+room&&Math.abs(dx*fz-dz*fx)<half+ASIDE)return true}
     return false;
   })),NAME={school:"a school's KEEP CLEAR",zigzag:"a crossing's zigzags"};
   for(const c of app.challenges)if(/pull(ing)? up/i.test(c.title)&&c.place.stopped){
     const s=points.get(c.place.stopped.pause.at),m=at(path,cum,s),f=way.dir(s),k=on(m.x,m.z,Math.atan2(f.x,-f.z),HALF,LONG);
     if(k)out.push({challenge:c.id,check:'pull-up',text:`stops on, or within ${ROOM} m of, ${NAME[k.kind]} p(${r1(m.x)},${r1(m.z)})`});
+  }
+  // (Any other question that has it standing: at a crossing, lights or a junction the road tells it where; for somebody in the road it stops where it is.)
+  for(const c of app.challenges)if(!/pull(ing)? up|crossing|lights|stepping out|emerging|turn|roundabout/i.test(c.title)){
+    const st=c.stages.find(st=>{const q=c.place[st.id];if(q.pause.kind!=='stop')return false;const m=at(path,cum,points.get(q.pause.at)),f=way.dir(points.get(q.pause.at));return on(m.x,m.z,Math.atan2(f.x,-f.z),HALF,LONG,0)});if(!st)continue;
+    const m=c.place[st.id].pause.at;out.push({challenge:c.id,check:'zigzags',text:`${st.id}: "${c.title}" has it standing on keep-clear marks p(${r1(m.x)},${r1(m.z)})`});
   }
   for(const p of r.parked??[]){
     const [half,long]=PARKED[p.kind==='van'?'van':'car'],k=on(p.x,p.z,(p.headingDeg??0)*Math.PI/180,half,long);if(!k)continue;

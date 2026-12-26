@@ -54,7 +54,7 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'warrington-1',
   title:'Warrington: Capesthorne Road and Padgate',
   scene:'warrington-route-1',
-  briefing:'Warrington, Capesthorne Road and Padgate: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Warrington, Capesthorne Road and Padgate: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-541.9,z:-256.3,headingDeg:149.3},
   // The test centre's way out, Capesthorne Road, Poplars Island, the Capesthorne Road roundabout, Blackbrook Avenue,
   // the Padgate roundabout, Station Road, the mini-roundabout, Padgate Lane, the Orford Road lights, Orford Road, the
