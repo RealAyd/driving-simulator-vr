@@ -132,3 +132,41 @@ describe('what the question says is what is there',()=>{
     expect(gone).toBeGreaterThan(75);
   });
 });
+
+describe('a question that says the lights are green comes once they are',()=>{
+  /** The scenario on a straight road north, its lights 200 m on; someone sets off over the road beyond them, at red only, as the car is `from`
+   * metres on its way. What the lights showed as the first question that says they are green came, and how far they had walked. */
+  const greenAsked=(id:string,name:string,stage:string,from:number)=>{
+    const set=ALL_ROUTES.find(r=>r.id===id)!,c=set.challenges.find(x=>x.id===name)!,at=(z:number)=>({x:0,z}),asked=c.place[stage]!,who=asked.when!.actor;
+    const place={[stage]:{...asked,pause:{...asked.pause,at:at(asked.pause.kind==='moving'?-185:-197)},when:{actor:who,at:{x:3.8,z:-212}}}};
+    const route:DecisionRoute={...set,start:{x:0,z:0,headingDeg:0},actors:set.actors.filter(a=>a.id===who),shifts:[],
+      challenges:[{...c,turn:undefined,stages:c.stages.filter(x=>x.id===stage),place,lights:at(-200),instructAt:at(-90),endAt:at(-260),quiet:[],starts:[]}]};
+    const stop={id:'a-0',group:'a',lane:at(-200),heading:0,state:'red'},still=()=>{};
+    let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},want='red',changing=0,walked=0;
+    const actor=()=>({pose:{position:{x:5-walked,y:0,z:-212},heading:-Math.PI/2},x:5-walked,z:-212,speed:walked>0?1.3:0,started:walked>0,present:true,travelled:walked,path:[{x:5,z:-212},{x:-5,z:-212}],crossesAtLights:walked<.5,setTiming:still,reset:still});
+    const seen:{lights:string;walked:number;speed:number}[]=[];
+    const scene={car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),actor,setSignal:still,say:still,freeze:still,finished:still,signals:()=>[stop],traffic:()=>[],
+      paused:(p:unknown)=>{if(p)seen.push({lights:stop.state,walked,speed:car.speed})},
+      holdLights:(to:unknown,aspect:string)=>{if(to)want=aspect}} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,Array.from({length:71},(_,i)=>({x:0,z:-i*10})),LEARNER_CAR,scene);
+    runner.begin(null);
+    for(let i=0;i<90*60&&!seen.length;i++){
+      // (As lights do: red and amber for 2 s before green.)
+      if(want==='red'){stop.state='red';changing=0}else if(stop.state!=='green'){changing+=1/60;stop.state=changing>=2?'green':'red-amber'}
+      if(walked>0||-car.position.z>=from&&stop.state==='red')walked+=1.3/60;
+      car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);
+      runner.update();
+    }
+    return seen;
+  };
+  it('stopped at the line, someone having just stepped out at red (Wood Green 2, Bounds Green Road: red and amber)',()=>{
+    const [q]=greenAsked('wood-green-london-2','bounds-green-lights','approach',196);
+    expect(q?.lights).toBe('green');
+    expect(q!.walked).toBeLessThan(4);
+  });
+  it('and on the way up to them, the car still on the move (Tottenham 1, Wilbury Way)',()=>{
+    const [q]=greenAsked('tottenham-1','wilbury-crossing','approach',176);
+    expect(q?.lights).toBe('green');
+    expect(q!.speed).toBeGreaterThan(1.5);
+  });
+});
