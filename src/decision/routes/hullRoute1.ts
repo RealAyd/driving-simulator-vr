@@ -55,8 +55,9 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Hull: Ferry Lane and Sutton Road',
   scene:'hull-route-1',
   briefing:'Hull, Ferry Lane and Sutton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  // In the test centre's car park, on its aisle, facing the access road.
-  start:{x:-549.8,z:436.3,headingDeg:210},
+  // In the test centre's car park, on its aisle, facing the access road. (Nearer that than the aisle's far end: everyday traffic keeps
+  // off the road a drive starts by, and the way ends on this one. Three cars stood parked at its end, the learner's behind them.)
+  start:{x:-551.1,z:438.6,headingDeg:210},
   // The access road, Reservoir Road south, Clough Road east, the Clough Road roundabout ahead into Ferry Lane, the Ferry
   // Lane roundabout's first exit, Stoneferry Road north, the Holwell Road roundabout into Leads Road, Leads Road north-east
   // through the Lindengate Way lights to the Sutton Road lights, Sutton Road west to its roundabout, Holwell Road south,
@@ -541,7 +542,7 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(-488.9,600.4)},frame:{yaw:0,pitch:20},state:'On Clough Road, Reservoir Road ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-520.6,596.2)},when:{actor:'oncoming-car',at:p(-560.4,589.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Reservoir Road.'},
-        clear:{pause:{kind:'stop',at:p(-520.6,596.2)},when:{actor:'oncoming-car',at:p(-500.7,592.6)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-520.6,596.2)},when:{actor:'oncoming-car',at:p(-500.7,592.3)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

@@ -27,6 +27,12 @@ import data from './kerbClear.json';
  * (-26, -303.6), before the parked cars its question is about; stoke-on-trent-newcastle-under-lyme-route-1 (-129.5, 667.6);
  * greenock-route-1 (-2.6, -149.8), (5.9, -157.9); irvine-route-1 (-240.9, 291.1), (-224.6, 300.5), (-219.7, 302.8);
  * maidstone-route-1 (209.7, 292.9).
+ * Everyday cars that led the learner went over the middle to pass them, as the question's own car came the other way, and they
+ * touched: southall-london-route-1 (114.6, 364), (91.2, 386.3); speke-liverpool-route-1 (372.9, -80.2), (384, -90.2);
+ * hinckley-route-1 (193.7, 390.9), (167.1, 401.7), (217.5, 381.5); northampton-route-1 (164.4, 380); bishops-stortford-route-1 (446.9, -485.8);
+ * chippenham-route-1 (796.3, 575.5); gateshead-route-1 (256.4, 803.3); enfield-innova-route-3 (1361.3, -1133.1), (1362.3, -1142.8),
+ * (1362.9, -1148.7). (tools/centres/narrow_roads.mjs finds such places.) And one that crept by the
+ * waiting learner's car, a hand's width off, to pass it: speke-liverpool-route-1 (-454.9, 55.4).
  * Near a pull-up, where the car stood with its front or back out from the kerb because of them (pullUpKerb.test.ts):
  * birmingham-kings-heath-route-1 (220.5, 60.4); tunbridge-wells-route-1 (170.6, 152.2);
  * dunfermline-vine-route-1 (-716.2, 241.4); chelmsford-route-2 (-721.6, -1028.2); telford-route-1 (605.8, 20.8);
