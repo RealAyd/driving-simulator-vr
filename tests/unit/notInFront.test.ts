@@ -69,3 +69,19 @@ it('and not where they are nearly there (Enfield Innova 2, Stafford 2)',()=>{
   expect(r.asked).toBe(true);
   expect(r.waited).toBeLessThan(1);
 });
+
+/** The car waits at its line for one coming across; one of the everyday traffic in the next lane pulls out as that one goes by, this way. */
+function nextLane(heading:number){
+  const path=[{x:-150,z:-150},{x:150,z:-150}],who=user(path,8),mark=160;
+  const r=drive(route([{...rider,id:'rider',speed:8,path,waits:undefined}],[{...c,stages:[last],place:{[last.id]:place(last.id,{pause:{kind:'stop',at:at(-140)},when:{actor:'rider',at:{x:10,z:-150}}})},
+    instructAt:at(-20),endAt:at(-200),quiet:[{x:0,z:-150,radius:25}],starts:[{actor:'rider',at:at(-100),delay:0}]}]),last.id,who,()=>{
+      const out=Math.max(0,who.travelled-mark+8)/8*4;
+      return [{id:'traffic-1',x:4+Math.sin(heading)*out,z:-141-Math.cos(heading)*out,heading,speed:out>0?4:0}];
+    });
+  return {...r,past:who.travelled-mark};
+}
+it('one that waited in the next lane and pulls out after whoever is asked about does not hold the question up (Bodmin 1, Carminow Cross)',()=>{
+  const r=nextLane(0);
+  expect(r.asked).toBe(true);
+  expect(r.past).toBeLessThan(1);
+});
