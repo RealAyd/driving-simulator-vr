@@ -31,8 +31,9 @@ export interface DecisionRoute{
 
 export interface RouteActor{
   id:string;name:string;colour:string;speed:number;path:readonly Vec2[];
-  /** A car (the default), someone on a bicycle or a motorbike, or a person on foot walking the path. */
-  kind?:'car'|'cyclist'|'pedestrian'|'motorbike';
+  /** A car (the default), someone on a bicycle or a motorbike, a person on foot walking the path, or a bus: standing at its stop where its
+   * path starts, people getting on, for the car to go round (`passes`). */
+  kind?:'car'|'cyclist'|'pedestrian'|'motorbike'|'bus';
   /** Brakes for the learner's car when it is in the way (a car following it). */
   yields?:boolean;
   /** Stays parked at the end of its path (turned into a car park) rather than turning off out of sight. */
@@ -71,6 +72,8 @@ export interface ChallengeDef extends ChallengeLogic{
    * the challenge, with no room to meet traffic. */
   quietUntil?:Vec2;
   selfCancel?:false;
+  /** The bus (a road user of the route) standing in the car's lane that it goes round here (roundBus.ts, passingBus.ts). */
+  passes?:string;
   /** Its road user has already gone by when the car arrives (withPassedTraffic): never paced to meet the car. */
   passed?:true;
   /** Traffic lights the car comes to here, held green for it while the challenge is in hand (the stop line's middle,
@@ -91,8 +94,16 @@ export interface StagePlace{
   /** The buttons on the right of the screen, where what matters is on the left (a footway, a zebra, signals on the near
    * side): the panel would hide it. */
   panel?:'right';
-  /** The challenge's lights shown red to the car in this stage (people crossing): held green otherwise. */
-  lights?:'red';
+  /**
+   * What the challenge's lights show the car in this stage; without it they are held green.
+   * - 'red': red throughout (people crossing); stopped at the line, until it is clear.
+   * - 'amber', 'late-amber' (on the move): green as the car comes, amber at the question itself: with room to stop gently, or too near
+   *   the line to stop but by braking hard. The point follows from the car's speed (amber.ts); `pause` is about where. Answered, the car
+   *   does what is right; stopped, it waits at red, looks both ways at green and goes on by itself.
+   * - 'green' (at the line, whoever `when` names still crossing): red as the car comes, turned green by the question. Once they are off the
+   *   crossing, the car looks both ways and goes by itself.
+   */
+  lights?:'red'|'amber'|'late-amber'|'green';
   /** The camera behind the car: turned round it (degrees; negative shows the right) and raised (degrees). */
   frame:{yaw:number;pitch:number;
     /** Looking this far beside the car (metres right; negative: left): the junction's far side clear of the panel. */

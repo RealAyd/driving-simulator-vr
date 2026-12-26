@@ -9,7 +9,7 @@ import {roadLength} from '../../src/world/roadParts';
 import {lightsFor} from '../../src/world/roadworks/lights';
 import {FROM_START,pickWorks,placeOnStretch,seededRandom,worksProblems} from '../../src/world/roadworks/place';
 import {EDGE,WAIT,edgeAt,holeOf,layWorks,sOf,worksFootprints,worksPoint,type Works} from '../../src/world/roadworks/works';
-import {TrafficSignals} from '../../src/world/trafficSignals';
+import {AMBER,TrafficSignals} from '../../src/world/trafficSignals';
 import {loadCentre} from './trafficDrive';
 import {PLACES} from './roadworksPlaces';
 
@@ -96,8 +96,20 @@ describe('the temporary lights',()=>{
     expect(most).toBeGreaterThan(30);expect(most).toBeLessThan(45);
     busy=false;s.reset();
     const stop=s.stops.find(q=>q.group==='roadworks-lights')!;
-    s.hold(stop.lane,'green');expect(states(s).sort()).toEqual(['green','red']);expect(stop.state).toBe('green');
+    s.hold(stop.lane,'green',[],true);expect(states(s).sort()).toEqual(['green','red']);expect(stop.state).toBe('green');
     s.hold(null);
+  });
+  it('taken in hand for a question they change as lights do, one end at a time, once nobody is between them',()=>{
+    let busy=false;const lights=lightsFor({...works,length:60,lights:true},()=>busy),s=new TrafficSignals(place,[lights]);
+    const [a,b]=s.stops.filter(q=>q.group==='roadworks-lights') as [typeof s.stops[number],typeof s.stops[number]];
+    const run=(seconds:number)=>{const seen:string[]=[];for(let t=0;t<seconds;t+=.05){s.fixedUpdate(.05);const now=states(s);expect(now.filter(q=>q!=='red').length).toBeLessThan(2);if(seen.at(-1)!==now.join())seen.push(now.join())}return seen};
+    // (A road user on its way from the other end, asked for as well, and the whole set asked for: still one end.)
+    s.hold(a.lane,'green',[b.lane]);run(60);expect(states(s)).toEqual(['green','red']);
+    s.hold(b.lane,'green',[a.lane]);expect(run(60)).toEqual(['amber,red','red,red','red,red-amber','red,green']);
+    s.hold(a.lane,'all-green');expect(run(60).at(-1)).toBe('green,red');
+    busy=true;s.hold(b.lane,'green');expect(run(lights.allRed+AMBER+lights.most-1).at(-1)).toBe('red,red');
+    busy=false;expect(run(5).at(-1)).toBe('red,green');
+    s.hold(null);run(200);
   });
   it('leave the place\'s own lights as they were',()=>{
     const a=new TrafficSignals(place),b=new TrafficSignals(place,[lightsFor({...works,length:60,lights:true},()=>false)]);
