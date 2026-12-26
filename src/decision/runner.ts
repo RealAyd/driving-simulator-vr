@@ -237,6 +237,8 @@ const CAME_BACK=5;
 const WAY_BESIDE=2.6,WAY_PAST=6,WAY_EVERY=15;
 /** This near a circle kept clear (metres), it waits short of it. */
 const KEPT_SHORT=20;
+/** With the one the question waits for stood this long behind it (seconds), it goes on in all the same. */
+const STOOD_BEHIND=2;
 /** Behind the learner's car, traffic this near is seen in its mirrors (metres). */
 const IN_MIRROR=60;
 /** Ahead of it, this near (metres). */
@@ -1025,7 +1027,10 @@ export class DecisionRunner{
         // (Nor one in sight coming to a circle kept clear: waved on, it went in, and was there at the question. Chertsey 2, the Knoll
         // Road roundabout.)
         const edge=Math.min(...zones.map(z=>Math.hypot(q.x-z.x,q.z-z.z)-z.radius));
-        if(edge>0&&edge<KEPT_SHORT&&Math.hypot(q.x-car.x,q.z-car.z)<this.sight(q))continue;
+        // (But where the question's own has come to a stand behind it, the learner's car at its line for that one: the circle on the road
+        // the car turns into kept it there. Belvedere 2, Brook Street.)
+        const behindIt=x.started&&car.speed<.05&&(this.actorStand.get(def.id)??0)>STOOD_BEHIND;
+        if(!behindIt&&edge>0&&edge<KEPT_SHORT&&Math.hypot(q.x-car.x,q.z-car.z)<this.sight(q))continue;
         this.sentOff.set(q.id,{x:q.x,z:q.z});this.scene.retire?.(q.id,false);
       }
     }

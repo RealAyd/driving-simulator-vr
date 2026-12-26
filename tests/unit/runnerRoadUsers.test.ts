@@ -129,6 +129,25 @@ describe('road users a question is about',()=>{
     expect(sent(50),'well short of it').toEqual(['traffic-1']);
   });
 
+  it('but every one of them goes on once the one asked about stands behind them and the car at its line (Belvedere 2, Brook Street: held by the circle on the road the car turns into)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:70,z:-100},{x:-20,z:-100}];
+    const sent=(speed:number)=>{
+      const asked=new Map<string,number>();let stands=Infinity;
+      const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'grey-car',name:'grey car',colour:'#555b63',speed:9,path}],
+        challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-90)},when:{actor:'grey-car',at:{x:0,z:-100}}}},instructAt:at(-20),endAt:at(-150),quiet:[{x:0,z:-100,radius:20}],starts:[{actor:'grey-car',at:at(0),delay:0}]}]};
+      const grey={started:true,present:true,travelled:27,speed,path,pose:{position:{x:43,y:0,z:-100},heading:-Math.PI/2},setTiming:still,reset:still};
+      const other=(id:string,x:number,why:string)=>({id,x,z:-100,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why});let now=0;
+      drive(route,line(at(0),at(-400),40),{'grey-car':grey},go.id,30,t=>{now=t;return [other('head',30,'junction kept clear'),other('second',36,'behind head')]},z=>{if(z<-87&&stands===Infinity)stands=now},id=>{if(!asked.has(id))asked.set(id,now)});
+      return {asked,stands};
+    };
+    const {asked,stands}=sent(0);
+    expect([...asked.keys()].sort()).toEqual(['head','second']);
+    expect(asked.get('second')!).toBeGreaterThan(stands-1);
+    expect(asked.get('second')!-stands).toBeLessThan(5);
+    expect([...sent(5).asked.keys()],'on its way still').toEqual([]);
+  });
+
   it('someone on foot stays on the kerb while an everyday car is between them and the car (Chesterfield 1, Highfield Road: all three waited for good)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:6,z:-108},{x:-6,z:-108}];
