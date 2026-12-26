@@ -1,4 +1,4 @@
-Part 6 of 8, ff872499: 37 routes, 107 sheets, looked at so far.
+Part 6 of 8, ff872499: 44 routes, 128 sheets, looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -13,6 +13,7 @@ Part 6 of 8, ff872499: 37 routes, 107 sheets, looked at so far.
 | indicator dark | 2 | knaresborough-2 2, 8; watford-1 2 | gcw-emerge, stockwell-right, park-right / clear | Signalling right, seen from behind on the left: the right lamp is red, no amber |
 | indicator dark | 2 | burton-on-trent-2 9 | clays-move-off / clear | Signalling right, seen from the front: no lamp lit (it is lit upright) |
 | indicator dark | 2 | clacton-on-sea-2 8 | alton-park-mini / clear | Signalling left, the left lamp is red with the brakes, no amber (it is lit upright) |
+| car on the line | 2 | aberdeen-south-cove-2 4 | charleston-north-lights / approach | Astride the line between two lanes, 0.8 m over it, before the learner has signalled |
 | car on the line | 1 | derby-alvaston-2 3 | raynesway-island / approach | Told to be in the right-hand lane, left wheels 0.4 m over the line between the lanes |
 | light not to be read | 1 | derby-alvaston-2 3 | raynesway-island / approach | The red is a dot far off |
 | subject too small | 1 | birmingham-cocks-moors-woods-1 14 | alcester-pedestrian / approach | The one stepping off the kerb is some 15 pixels high, about 40 m off |
@@ -57,3 +58,14 @@ Part 6 of 8, ff872499: 37 routes, 107 sheets, looked at so far.
 | empty street | 1 | boston-1 6, 7 | market-zebra | Market Place, nobody but the one asked about |
 | subject too small | 1 | chingford-london-1 1, 6, 14; cheetham-hill-manchester-1 1, 11, 13; downpatrick-1 11, 13; dorchester-1 6; boston-1 14; craigavon-1 5, 7 | approach | The one asked about is a speck far off |
 | light not to be read | 1 | cheetham-hill-manchester-1 3; boston-1 5 | approach | Told they are red: dots among many poles |
+| indicator dark | 1 | aberdeen-south-cove-2 12; wanstead-london-1 2; dumfries-1 14 | clear | Signalling left, seen from the side and small: only a faint lamp |
+| subject covered | 1 | oxford-cowley-1 5 | slade-crossing / approach | The one crossing, in dark clothes, stands in front of a parked brown car and is hard to pick out |
+| overlap | 1 | kirkcaldy-1 8 | miller-pedestrian / held | A walker in a yellow vest passes through a man standing talking |
+| subject too small | 1 | lichfield-1 3, 11; wanstead-london-1 3, 12; oxford-cowley-1 10, 12; kirkcaldy-1 7, 9; dumfries-1 9, 15 | approach | The one crossing is a speck far off |
+| light not to be read | 1 | wanstead-london-1 11, 14; glasgow-anniesland-1 5; aberdeen-south-cove-2 3, 4 | approach | Told they are red: dots a few pixels wide; at Wanstead 14 the nearest light seen is turned away |
+| empty street | 1 | lichfield-1 9, 10 | swan-road-roundabout | Nobody but the one asked about |
+| empty street | 1 | wanstead-london-1 4 | high-street-zebra / clear | High Street, nobody but the one asked about |
+| empty street | 1 | oxford-cowley-1 3 | slade-mini | Nobody but the one asked about |
+| empty street | 1 | kirkcaldy-1 10, 12, 13 | randolph | Nobody but the one asked about |
+| empty street | 1 | dumfries-1 16 | brooms-pedestrian / held | Nobody but the one asked about |
+| empty street | 1 | aberdeen-south-cove-2 1, 2, 13 | Wellington Road roundabout | Nobody but the one asked about |
