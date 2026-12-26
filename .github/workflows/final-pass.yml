@@ -1,0 +1,99 @@
+name: Final pass
+
+# Every route on offer, all six checks of each (as authored, its way planned, and driven four ways), on one version: the commit
+# named in .github/final-pass.txt. Started by pushing a change to that file to claude/release-checks. Nothing is deployed.
+# 40 machines' work, three routes at a time on each. The table is on the run's page (job `report`), and its artifact `final-pass`.
+on:
+  push:
+    branches: [claude/release-checks]
+    paths: ['.github/final-pass.txt']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-pass
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      commit: ${{steps.read.outputs.commit}}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: |
+          commit=$(grep -v '^#' .github/final-pass.txt | tr -d '[:space:]')
+          echo "$commit" | grep -Eq '^[0-9a-f]{40}$' || { echo "final-pass.txt names no commit"; exit 1; }
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+  drive:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]
+    env:
+      MACHINE: ${{matrix.machine}}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{needs.plan.outputs.commit}}
+      # (How the routes are shared out, from here: the version checked may be from before it.)
+      - uses: actions/checkout@v4
+        with:
+          path: .final-pass
+          sparse-checkout: |
+            tests/unit/routesWanted.ts
+          sparse-checkout-cone-mode: false
+      - run: cp .final-pass/tests/unit/routesWanted.ts tests/unit/ && rm -rf .final-pass
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: |
+          mkdir -p results
+          ok=0
+          for k in 0 1 2; do
+            part=$(( MACHINE + 40*k ))
+            ROUTES=part:$part/120 npx vitest run tests/unit/decisionDrive.centre.test.ts --reporter=json --outputFile=results/part-$part.json > results/part-$part.log 2>&1 &
+            pids="$pids $!"
+          done
+          for p in $pids; do wait "$p" || ok=1; done
+          exit $ok
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-${{matrix.machine}}
+          path: results
+          retention-days: 14
+
+  report:
+    needs: [plan,drive]
+    if: always()&&needs.plan.result=='success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - run: node tools/centres/finish/final_pass.mjs parts 120 "$COMMIT" final-pass.md
+        env:
+          COMMIT: ${{needs.plan.outputs.commit}}
+      - run: cat final-pass.md >> "$GITHUB_STEP_SUMMARY"
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-pass
+          path: final-pass.md
+          retention-days: 30
