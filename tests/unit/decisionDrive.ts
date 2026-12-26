@@ -330,12 +330,15 @@ function comingOn(car:VehicleState,way:ReturnType<DecisionRunner['way']>,traffic
     const {x,z}=c.pose.position,ahead=mine.find(m=>Math.hypot(m.x-x,m.z-z)<2.2);
     if(c.speed<1||ahead&&Math.cos(ahead.h-c.pose.heading)>.5)return [];
     let was={x,z},goes=c.pose.heading;
+    // (Along that lane; or across it as it turns, into the learner's road, before the learner: Tolworth 4. Not one going straight on in the
+    // other lane of a road the learner turns off: Craigavon 1.)
+    const along=(h:number)=>turned(h,into!.h)<Math.PI/3||turned(h,into!.h)<Math.PI*2/3&&turned(h,c.pose.heading)>Math.PI/4;
     for(const q of inner.wayAhead(inner.drivers.find(d=>d.car.id===c.id)!,80)){
       if(Math.hypot(q.x-was.x,q.z-was.z)>.1)goes=Math.atan2(q.x-was.x,was.z-q.z);
       was=q;
       if(q.d<0)continue;
       if(Math.hypot(q.x-cx,q.z-cz)<2)return [];
-      if(!mine.some(m=>Math.hypot(m.x-q.x,m.z-q.z)<2.2)&&!(into&&turned(goes,into.h)<Math.PI/3&&lane.some(m=>Math.hypot(m.x-q.x,m.z-q.z)<1.6)))continue;
+      if(!mine.some(m=>Math.hypot(m.x-q.x,m.z-q.z)<2.2)&&!(into&&along(goes)&&lane.some(m=>Math.hypot(m.x-q.x,m.z-q.z)<1.6)))continue;
       const seconds=Math.max(0,q.d-c.halfLength)/c.speed;
       return seconds<=5?[{id:c.id,kind:c.kind,x,z,far:Math.hypot(x-cx,z-cz),speed:c.speed,seconds,why:why.get(c.id)??''}]:[];
     }
