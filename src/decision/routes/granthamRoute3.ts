@@ -45,8 +45,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Barrowby Road. The crossing\'s lights are red.'}},
   'asda-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-470.1,-1055.1)},when:{actor:'asda-car',at:p(-463.2,-1033.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Asda roundabout.'}},
-  'belton-lane-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(26.9,-1404.4)},when:{actor:'oncoming-car',at:p(32.1,-1436.1)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right into Belton Lane. The lights are green.'}}
+  'belton-lane-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(24.4,-1385.2)},when:{actor:'oncoming-car',at:p(37.6,-1470.2)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Belton Lane lights on green.'}}
 };
 
 export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -77,7 +77,7 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the crossing over Barrowby Road, from the kerb on the car's left, on the red.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1166.2,-1207.9],[-1167.4,-1193.9]])},
     {id:'asda-car',name:'red car',colour:'#b91c1c',speed:6,path:pts(ASDA_CAR)},
-    {id:'oncoming-car',name:'grey car',colour:'#6b7280',speed:9,path:pts(ONCOMING_CAR)}
+    {id:'oncoming-car',name:'grey car',colour:'#6b7280',speed:8,path:pts(ONCOMING_CAR)}
   ],
   challenges:[
     {
@@ -527,7 +527,8 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Manthorpe Road at the Belton Lane lights, right into Belton Lane',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(2,-1261.7),
-      // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
+      // (Set going as the car comes up to the lights. Asked about 42 m short of where the two would meet, it is still 5 m short of there as the car
+      // stops in the junction to wait.)
       starts:[{actor:'oncoming-car',at:p(21.3,-1359.8),delay:0}],
       // (The whole set held green: its other stop lines lie on the car's way across.)
       lights:p(27.4,-1395.1),lightsAll:true,
@@ -535,7 +536,7 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (And on to the Hill Avenue crossroads, where traffic crossing stood in the box in front of the car.)
       quietUntil:p(526,-1270),
       // The junction, Manthorpe Road opposite, where the oncoming car comes from, the mouth of Belton Lane, and the Hill Avenue crossroads on the way home.
-      quiet:[{x:30,z:-1412,radius:22},{x:38,z:-1450,radius:20},{x:60,z:-1426,radius:14},{x:534,z:-1283,radius:12}],
+      quiet:[{x:30,z:-1412,radius:22},{x:38,z:-1450,radius:20},{x:40,z:-1482,radius:16},{x:60,z:-1426,radius:14},{x:534,z:-1283,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(21.3,-1359.8)},frame:{yaw:0,pitch:20},state:'Approaching the Belton Lane lights on green.'},
         centre:{pause:{kind:'stop',at:p(26.9,-1404.4)},when:{actor:'oncoming-car',at:p(32.1,-1436.1)},frame:{yaw:0,pitch:32},
