@@ -423,6 +423,8 @@ const CORNER=3.5;
  * else's (metres, middle to middle, for a car), or past it this long before them (seconds); looked at again this often
  * (seconds). */
 const THROUGH_REACH=95,WAY_APART=2.6,WELL_BEFORE=2,THROUGH_EVERY=.2;
+/** One already held is let on with this much more room than that (metres). */
+const HELD_APART=.4;
 /** Its way through is followed over no more pieces of road and junctions than this. */
 const THROUGH_LEGS=10;
 /** How far ahead of a car its way is told (metres). */
@@ -1034,9 +1036,9 @@ export class Traffic implements SimModule{
     if(mine.some(p=>theirs.some(q=>Math.hypot(q.cx-p.x-p.dir.z*p.lat,q.cz-p.z+p.dir.x*p.lat)<PASSING)))return 0;
     return [0,.15,.3,.45].find(clear)??TUCK;
   }
-  /** Whether a way ever comes near the learner's or a scenario road user's, for a car this size, now going this fast. */
-  private meeting(way:readonly WayPoint[],car:{halfWidth:number;halfLength:number;kind?:TrafficCar['kind'];as?:WorkId|undefined},now:number,cruise:number):'never'|'before'|'meets'{
-    const apart=WAY_APART-HALF_WIDTH+car.halfWidth,others=this.ways,zones=this.zonesDue(others);
+  /** Whether a way ever comes near the learner's or a scenario road user's, for a car this size, now going this fast (`more`: kept this much further from them, metres). */
+  private meeting(way:readonly WayPoint[],car:{halfWidth:number;halfLength:number;kind?:TrafficCar['kind'];as?:WorkId|undefined},now:number,cruise:number,more=0):'never'|'before'|'meets'{
+    const apart=WAY_APART-HALF_WIDTH+car.halfWidth+more,others=this.ways,zones=this.zonesDue(others);
     // (`late`: still in a circle when somebody comes into it. Past the learner's way in good time, one was still going
     // round the roundabout in the picture when the question came: Stafford 2, Broad Eye.)
     let near:'never'|'before'='never',v=now,t=0,d=0,late=false;
@@ -1093,7 +1095,9 @@ export class Traffic implements SimModule{
         d.signal=this.signalFor(d.leg,d.upcoming);
       }
       if(d.upcoming===null&&kept||!this.knowsWay(d,learner)){d.goes='meets';d.goesAge=0;return false}
-      d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH),d.car,d.car.speed,Math.max(d.leg.cruise*.8,1));d.goesAge=0;
+      // (One held is let on only with a little more room. Its way and the learner's just about 2.6 m apart, the answer changed several times a
+      // second, and at each "never" it crept on, until it stood in the circle with nothing to hold it: Malton 1, Peasey Hills Road.)
+      d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH),d.car,d.car.speed,Math.max(d.leg.cruise*.8,1),d.goes==='meets'?HELD_APART:0);d.goesAge=0;
       // (Its lights red: it will not be through before anyone.)
       if(d.goes==='before'&&d.red)d.goes='meets';
     }
