@@ -1,5 +1,7 @@
 import {Boxes,Spots} from './spots';
 import {all,type Steps} from './steps';
+import {pointToBox} from './collisions';
+import {giveThings,isWith,poseWith} from './peopleWith/way';
 import type {Location,Road,Vec2} from '../contracts';
 import type {StreetLayout} from './streetscape';
 import type {SignPlan} from './signage';
@@ -62,6 +64,7 @@ const TURN=1.2;
 export function personPose(p:Person,t:number):FigurePose{
   // People waiting look along the road now and then (2 s in every 9 s), each at their own moment.
   if(p.kind==='stander'){if(p.talking)return {x:p.x,y:p.y,z:p.z,heading:p.heading,stride:0,walking:false};const c=((t+p.x*7.3)%9+9)%9;return {x:p.x,y:p.y,z:p.z,heading:p.heading,stride:0,walking:false,...(c<2?{look:c<1?'right' as const:'left' as const}:{})}}
+  if(isWith(p))return poseWith(p,t);
   const dx=p.b.x-p.a.x,dz=p.b.z-p.a.z,L=Math.hypot(dx,dz)||1;
   const ux=dx/L,uz=dz/L;
   const walk=L/p.speed,pause=pauseOf(p),leg=walk+pause,cycle=2*leg;
@@ -220,6 +223,11 @@ export function* crowdSteps(location:Location,layout:StreetLayout|null,signs:Sig
     people.push({kind:'walker',id:`walker-${n}`,a:c.a,b:c.b,y:c.y,out:c.out,speed:1.15+rand()*.4,offset:rand()*60,...person(n*13+5,options.walkers>50&&n%8===3)});
   }
   if(location.gather)yield* gather(location,location.gather,people,(p,margin=.45)=>onPavement(p,margin)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.4));
+  yield;
+  // Some of them with a pram, a dog, a wheelchair or a cane (peopleWith/): where all of it has room.
+  const paved=(x:number,z:number)=>surfaceAt(location,x,z)?.kind==='pavement',solid=location.blocks.map(b=>({pose:{position:{x:b.position.x,y:0,z:b.position.z},heading:b.headingDeg*Math.PI/180},w:b.size.width/2,d:b.size.depth/2,far:Math.hypot(b.size.width,b.size.depth)/2+1}));
+  giveThings(people,(p,r)=>onPavement(p)&&paved(p.x+r,p.z)&&paved(p.x-r,p.z)&&paved(p.x,p.z+r)&&paved(p.x,p.z-r)&&!blocked(p,r+.02)&&!inShelter(p,r)&&!nearBuilding(p,r+.05)
+    &&!solid.some(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<b.far&&pointToBox(p.x,p.z,b.pose,b.w,b.d)<r));
   return people;
 }
 
