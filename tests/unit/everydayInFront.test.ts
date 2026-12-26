@@ -82,15 +82,24 @@ describe('nobody of the everyday traffic is between the car and what a question 
       expect(r.speed,`the one in front off at ${until} s`).toBeGreaterThan(2);
     }
   });
-  it('one that stands there for them is not waited for (Knaresborough 1, York Road: a bus whose turn would sweep over them at the kerb stood until the learner was at the line)',()=>{
+  /** Someone on foot who is to be met at x = 2.6, and one of the everyday traffic that stands just short of their way until `until`, for the reason given. */
+  const standing=(reason:string,until:(t:number,gone:number)=>boolean)=>{
     const path=[{x:4,z:-145},{x:-9,z:-145}],who='island-pedestrian';
     const walker={started:true,present:true,travelled:0,speed:1.4,pace:null as number|null,path,pose:{position:{x:4,y:0,z:-145},heading:-Math.PI/2},setTiming:still,reset:still};
     const cross:DecisionRoute={...route,actors:[{...from.actors.find(a=>a.id===who)!,path}],challenges:[{...route.challenges[0]!,place:{...route.challenges[0]!.place,[near]:{...place(near,{kind:'moving',at:at(-100)}),when:{actor:who,at:{x:2.6,z:-145}}}}}]};
+    let off=Infinity;const stands=(t:number)=>{if(!until(t,walker.travelled))off=Math.min(off,t);return t<off};
+    return {...drive(cross,near,t=>stands(t)?-138.9:-138.9-8*(t-off),0,answer,walker,0,t=>stands(t)?reason:''),gone:walker.travelled};
+  };
+  it('one kept off them is not waited for (Knaresborough 1, York Road: a bus whose turn would sweep over them at the kerb stood until the learner was at the line)',()=>{
     // (Off once they are 3 m on their way.)
-    let off=Infinity;const until=(t:number)=>{if(walker.travelled>3)off=Math.min(off,t);return t<off};
-    const r=drive(cross,near,t=>until(t)?-133:-133-8*(t-off),0,answer,walker,0,t=>until(t)?'kept off':'');
+    const r=standing('kept off',(_t,gone)=>gone<=3);
     expect(r.asked).toBe(true);
     expect(r.speed).toBeGreaterThan(2);
+  });
+  it('one that waits short of their way is: they are not across by the time the question comes (Tottenham 1, Wilbury Way)',()=>{
+    const r=standing('crossing island-pedestrian',t=>t<18);
+    expect(r.asked).toBe(true);
+    expect(r.gone,'1.4 m on their way, where the question has them').toBeLessThan(3.4);
   });
   it('one coming the other way is not hung back for',()=>{
     // (On the car's side of the road, passing something, and out of its way again before they meet.)

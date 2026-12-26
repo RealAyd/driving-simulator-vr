@@ -923,10 +923,11 @@ export class DecisionRunner{
   }
   /** Whether one of the everyday traffic stands for the someone on foot a question waits for, near them and not in their way: they walk on,
    * so that it can go. (A bus whose turn would sweep over them at the kerb stood for them, and they for it, 30 s, the car at its line by
-   * then: Knaresborough 1, York Road.) */
+   * then: Knaresborough 1, York Road. Only one that would touch them if it moved: one that waits short of their way goes once they are
+   * over, and they were 5 m past their place as the question came. Tottenham 1, Wilbury Way.) */
   private standsFor(place:StagePlace,q:ReturnType<NonNullable<RunnerScene['traffic']>>[number]):boolean{
     const who=place.when!.actor,x=this.scene.actor(who),why=q.why??'';
-    if(!x?.path||q.speed>=.5||why!=='kept off'&&why.match(/(?:blocked by|facing|crossing|waiting for) (\S+?)\)*$/)?.[1]!==who)return false;
+    if(!x?.path||q.speed>=.5||why!=='kept off'&&why.match(/^kept off \((?:blocked by|facing|crossing|waiting for) (\S+?)\)$/)?.[1]!==who)return false;
     const half=q.halfLength??CAR_HALF,body={x:q.x,z:q.z,heading:q.heading,halfWidth:q.halfWidth??HALF_WIDTH,halfLength:half};
     const gaps=[0,1,2,3,4,5].map(d=>{const p=pointAt(x.path!,x.travelled+d);return boxGap({x:p.x,z:p.z,heading:0,halfWidth:.3,halfLength:.3},body)});
     return Math.min(...gaps)>=.2&&gaps[0]!<STANDS_NEAR;
