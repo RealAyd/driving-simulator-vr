@@ -305,9 +305,8 @@ export function misplaced(p:Awaited<ReturnType<typeof drive>>['pauses'][number])
   if(!w||!u||u.off<2)return null;
   const who=`${p.at.challenge.id}/${p.at.stage.id}: ${w.actor} ${u.off.toFixed(0)} m from its point`;
   if(p.at.place.pause.kind!=='stop')return who;
-  // (Gone by further than its point, and never to cross the car's way: "go" waited for another coming near, comingNear.ts. The words say it had gone by.)
-  if(u.left<0)return p.at.stage.safe==='go'&&u.meets===null?null:who;
   if(p.at.stage.safe==='go')return u.meets===null?null:`${who}, not yet out of the car's way`;
+  if(u.left<0)return who;
   return u.meets!==null&&u.meets>=u.speed?null:`${who}, already in the car's way or not coming`;
 }
 
