@@ -199,4 +199,14 @@ describe('a junction as the manual draws it (Traffic Signs Manual, chapter 3, fi
       }
     }
   });
+  it('no triangle between a crossing\'s zigzags, and still one before other lines (Belvedere, Nuxley Road; Luton)',async()=>{
+    for(const [scene,ids] of [['belvedere-london-route-1',['mouth-nuxley-road-34140317-end','mouth-albert-road-263005741-end']],['luton-route-1',['mouth-alma-street-52031540-end']]] as const){
+      const l=await place(scene),paint=new RoadPaint(l);
+      for(const id of ids){
+        expect(kinds(paint,'line').some(m=>m.id===`${id}-line`),id).toBe(true);
+        expect(kinds(paint,'triangle').filter(m=>m.id.startsWith(id)).map(m=>m.id)).toEqual([]);
+      }
+      expect(kinds(paint,'triangle').length).toBeGreaterThan(kinds(paint,'line').length*.6);
+    }
+  });
 });

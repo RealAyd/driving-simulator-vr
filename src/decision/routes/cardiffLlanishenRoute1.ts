@@ -147,7 +147,8 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       // (Early, so the roundabout is clear of background traffic by the time the car comes up to it.)
       instructAt:p(-332.6,-782.1),
       // (Set going as the car comes up to the line, so it comes round as the car gets there, whatever held it up.)
-      starts:[{actor:'ring-car',at:p(-429.6,-706.4),delay:0}],
+      // (Five seconds on: a car that leads the learner here from the lights is well round first. Setting off at once, that one stood beside the learner.)
+      starts:[{actor:'ring-car',at:p(-429.6,-706.4),delay:5}],
       endAt:p(-455.6,-663.3),
       // The roundabout, Thornhill Road, where the black car comes from, Caerphilly Road both ways and Beulah Road.
       quiet:[{x:-463,z:-689,radius:24},{x:-469,z:-728,radius:26},{x:-460,z:-662,radius:24},{x:-466,z:-640,radius:20},{x:-487,z:-677,radius:18},
