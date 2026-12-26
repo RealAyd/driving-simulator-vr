@@ -25,7 +25,7 @@ const tool=(name,args,n=1)=>Array.from({length:n},(_,i)=>({tool:name,cmd:`node t
 export const PARTS=[
   // Every route on offer: as authored, its way planned, and driven without traffic, in patterns 4 and 14, and skipping ahead.
   ...shares('drives',18,(k,n)=>({tool:'drives',cmd:`ROUTES=part:${k}/${n} ${vitest('unit/decisionDrive.centre')}`})),
-  ...shares('first-in-line',4,(k,n)=>({tool:'firstInLine',cmd:`FIRST=all PART=${k}/${n} ${vitest('unit/firstInLine')}`})),
+  ...shares('first-in-line',12,(k,n)=>({tool:'firstInLine',cmd:`FIRST=all PART=${k}/${n} ${vitest('unit/firstInLine')}`})),
   {name:'places-1',run:[1,2,3].flatMap(k=>[
     {tool:'stopLines',cmd:`STOPS=all PART=${k}/3 ${vitest('unit/stopLines')}`},
     {tool:'pullUpKerb',cmd:`PULLUPS=all PART=${k-1}/3 ${vitest('unit/pullUpKerb')}`},
