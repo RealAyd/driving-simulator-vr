@@ -42,7 +42,7 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
       endAt:p(114.3,581.8),
       quiet:[{x:80,z:570,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(56.3,545.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the lights on Nottingham Road. They are red.'},
+        approach:{pause:{kind:'moving',at:p(57.4,546.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the lights on Nottingham Road. They are red.'},
         clear:{pause:{kind:'stop',at:p(68.3,562.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[

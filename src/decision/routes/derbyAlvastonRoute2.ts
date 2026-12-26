@@ -33,7 +33,7 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
-  'raynesway-island':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(486.6,-84.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'raynesway-island':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(482.2,-77.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching Raynesway Island in the right-hand lane. The lights are red.'}},
   // (At the line: the houses on the corner hide Benson Street until there.)
   'radford-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-347.3,353.2)},when:{actor:'mini-car',at:p(-369.4,359.2)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -143,7 +143,7 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:452,z:-4,radius:24},{x:467,z:-46,radius:16},{x:420,z:-12,radius:16},
         {x:-152,z:-157,radius:9},{x:-162,z:-125,radius:16},{x:-178,z:-88,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(486.6,-84.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching Raynesway Island.'},
+        approach:{pause:{kind:'moving',at:p(482.2,-77.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching Raynesway Island.'},
         line:{pause:{kind:'stop',at:p(467.2,-50.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(467.2,-50.5)},lights:'red',frame:{yaw:-30,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

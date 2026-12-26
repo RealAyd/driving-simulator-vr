@@ -198,7 +198,9 @@ export const BURY_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       instructAt:p(-95.1,-59.9),
       starts:[{actor:'mini-car',at:p(-95.1,-59.9),delay:0}],
       endAt:p(37.4,-76.7),
-      quiet:[{x:11,z:-70,radius:20},{x:18,z:-40,radius:14},{x:32,z:-75,radius:14}],
+      // (The mini-roundabout, the way the blue car comes, and Bell Lane beyond it: held at its edge, one coming the other way
+      // went in ahead of the blue car and stood there at the question.)
+      quiet:[{x:11,z:-70,radius:20},{x:18,z:-40,radius:14},{x:32,z:-75,radius:14},{x:58,z:-78,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-17.6,-68.1)},frame:{yaw:0,pitch:22},state:'On Bell Lane, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(4.4,-67.8)},when:{actor:'mini-car',at:p(17.2,-38.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
