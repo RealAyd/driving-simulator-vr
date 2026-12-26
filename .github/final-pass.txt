@@ -1,8 +1,3 @@
 commit 02c802e2e55360de2bc5f4b61689b4533b7a846c
-before 979dd93db759e173bdfb9e99232218fd7710735b
-live 277f508894ae14ce872cbfdacb470f44a85200b0
-routes birmingham-cocks-moors-woods-1,inverurie-1,ludlow-1
-checks drives,firstInLine
-others rest
-data birmingham-cocks-moors-woods-1,inverurie-1,ludlow-1
-machines 16
+others watch
+machines 1

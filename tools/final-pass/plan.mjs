@@ -14,6 +14,11 @@ function dataOf(ids){
   return [0,1].map(k=>({name:`data-${k+1}`,run:runs.filter((_,i)=>i%2===k)}));
 }
 
+// (`watch` for the others: no checks, only what the screen says while a set opens on GitHub's machine; watch.spec.ts.)
+if(process.argv[5]==='watch'){
+  const cmd='cp "$RUNNER_TEMP/final-pass/watch.spec.ts" tests/browser/zz-watch.spec.ts && npx playwright test zz-watch';
+  console.log(JSON.stringify([{name:'watch',browser:true,run:[{tool:'watch',cmd}]}]));process.exit(0);
+}
 const routes=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(',').filter(Boolean):null,data=process.argv[6]?dataOf(process.argv[6].split(',').filter(Boolean)):[],from=routes?[...partsOf(routes,process.argv[4]),...data,...process.argv[5]?others(routes,process.argv[5]):[]]:process.argv[3]==='all'?PARTS.filter(p=>/^drives/.test(p.name)):PARTS;
 const only=process.argv[2]?new RegExp(process.argv[2]):/./,some=from.filter(p=>only.test(p.name));
 if(!some.length){console.error(`no part is called ${process.argv[2]}`);process.exit(1)}
