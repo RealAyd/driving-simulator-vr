@@ -27,16 +27,16 @@ export async function clearKit(E,over){return {over:over??await overKit(E),surfa
 export function standClear(K,r,{place},path){
   const {withStops,Way,placeRoutePoints,G,L}=K.over,out=[],cum=cumOf(path),way=new Way(path),app=withStops(place,r,path),points=placeRoutePoints(app,path),seen=new Set();
   for(const c of app.challenges){
-    // (Turning right it waits just left of the middle; the one that has moved off is on its way out.)
+    // (Turning right it waits just left of the middle; the one that has moved off is on its way out. Still on its way to a right turn it is not over the middle either.)
     const right=/\bright\b|moving off/i.test(c.title);
     for(const st of c.stages){
-      const q=c.place[st.id];if(right)continue;
+      const q=c.place[st.id];if(right&&q.pause.kind==='stop')continue;
       const s=points.get(q.pause.at),key=`${c.id} ${s.toFixed(1)}`;if(seen.has(key))continue;seen.add(key);
       const m=at(path,cum,s),f=way.dir(s);let on=null;
       for(const road of G.roadsNear(place.roads,m.x,m.z)){const k=G.sampleRoad(road,m.x,m.z),same=k.direction.x*f.x+k.direction.z*f.z;if(k.distance<=G.roadHalfWidth(road)&&Math.abs(same)>=.9&&(!on||k.distance<on.k.distance))on={road,k,same}}
       if(!on||on.road.oneway||on.road.lanes.count!==2)continue;
       const dir=on.same>0?1:-1,middle=L.dividerOf(on.road)*dir,left=-(dir*on.k.lateral+HALF+middle),lane=(G.roadHalfWidth(on.road)-middle)/2-HALF;
-      if(left<Math.min(FROM_MIDDLE,lane-NEARLY)-.005)out.push({challenge:c.id,check:'near the middle',text:`${st.id}: ${q.pause.kind==='stop'?'stands':'is'} ${Math.max(0,left).toFixed(2)} m from the middle line p(${r1(m.x)},${r1(m.z)})`});
+      if(right?left<-.1:left<Math.min(FROM_MIDDLE,lane-NEARLY)-.005)out.push({challenge:c.id,check:'near the middle',text:`${st.id}: ${q.pause.kind==='stop'?'stands':'is'} ${left<0?`${(-left).toFixed(2)} m over`:`${left.toFixed(2)} m from`} the middle line p(${r1(m.x)},${r1(m.z)})`});
     }
   }
   // (At a turn it stands on the road the words turn out of: not at the junction before, where two follow close on one another.)

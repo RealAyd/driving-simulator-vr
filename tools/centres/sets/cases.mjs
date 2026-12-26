@@ -7,13 +7,14 @@ import {setEngine} from './engine.mjs';
 import {judgeKit} from './judge.mjs';
 import {standClear} from '../stand_clear.mjs';
 
-/** The scenarios at the road before the one the words name, by set. */
-const BEFORE={'cases/sheffield-handsworth-4':['meetinghouse-right-walker'],'cases/sheffield-handsworth-5':['meetinghouse-left-walker'],'cases/edinburgh-currie-3':['palmer-left-walker'],
+/** The scenarios with a fault, by set: at the road before the one the words name, or another as it says. */
+const WANT={'cases/sheffield-handsworth-4':['meetinghouse-right-walker'],'cases/sheffield-handsworth-5':['meetinghouse-left-walker'],'cases/edinburgh-currie-3':['palmer-left-walker'],
+  'cases/lanark-3':['st-leonard-lights near the middle'],
   'brentwood-1':[],'brentwood-2':[],'loughborough-1':[],'loughborough-2':[],'grantham-somerby-4':[]};
 const E=await setEngine(),K=await judgeKit(E),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts');let bad=0;
-for(const [id,want] of Object.entries(BEFORE)){
+for(const [id,want] of Object.entries(WANT)){
   const r=id.startsWith('cases/')?K.route(JSON.parse(fs.readFileSync(new URL(`./${id}.json`,import.meta.url),'utf8'))):ALL_ROUTES.find(q=>q.id===id),scene=await E.loadScene(r),path=E.decisionPath(scene.place,r,scene.keepClear);
-  const got=[...new Set(standClear(K.clearKit,r,scene,path).filter(f=>f.check==='the road before').map(f=>f.challenge))],ok=String(got.sort())===String([...want].sort());if(!ok)bad++;
+  const got=[...new Set(standClear(K.clearKit,r,scene,path).filter(f=>f.check==='the road before'||id.startsWith('cases/')).map(f=>f.check==='the road before'?f.challenge:`${f.challenge} ${f.check}`))],ok=String(got.sort())===String([...want].sort());if(!ok)bad++;
   console.log(`${id}: ${ok?'right':'WRONG'}, finds ${got.join(', ')||'nothing'}${ok?'':`, not ${want.join(', ')||'nothing'}`}`);
 }
 await E.vite.close();process.exit(bad?1:0);
