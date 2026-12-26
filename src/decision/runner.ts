@@ -7,6 +7,7 @@ import {ACTION_SIGNAL} from './actions';
 import {amberRoom,isAmber} from './amber';
 import {placeRoutePoints} from './routePoints';
 import {pointAt} from './passing';
+import {comingNear,laneAhead} from './comingNear';
 import {counted} from './marks';
 import {plainGreen} from './plainGreen';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
@@ -407,6 +408,8 @@ export function nearer(a:Box,b:Box,than:number):boolean{
   if((apart-Math.max(ra,rb))*Math.SQRT1_2-Math.max(ra,rb)>than)return false;
   return boxGap(a,b)<than;
 }
+/** And for one on the move coming near (comingNear.ts). */
+const NEARING_WAIT=10;
 /** Longest wait at a line for background traffic ahead to clear the junction before the scene stops (seconds). */
 const CLEARING=6;
 /** And for a bus going round there, when the answer is to go: it is that much longer about it (longer than this from its middle, metres). */
@@ -615,7 +618,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.firstWait=0;this.footHeld=null;this.stoodFor=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.redWaited=0;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.nearing=0;this.firstWait=0;this.footHeld=null;this.stoodFor=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.redWaited=0;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
@@ -1358,6 +1361,9 @@ export class DecisionRunner{
     // (Not once whoever it is about has gone by: they were 15 to 54 m on by the time a bus only passing was off the junction. Brentwood 1
     // and Chesterfield 1, leaving the test centre. One across the car's way is waited for above, tail and all.)
     if(pause.kind==='stop'&&!next&&go&&!place.when&&this.clearing<CLEARING_LONG&&this.longAcross(c)){this.clearing+=1/60;return}
+    // (Nor with one coming on in the lane the car joins or crosses, or across its nose, wherever it goes from there: comingNear.ts.)
+    if(pause.kind==='stop'&&!next&&go&&this.nearing<NEARING_WAIT&&this.clearing<ACROSS_WAIT&&!plainGreen(c,this.stage)&&comingNear(car,d=>this.assist.pointAt(s+d),(this.scene.traffic?.()??[]).map(q=>({...q,way:this.scene.trafficWay?.(q.id)??[]})))){this.nearing+=1/60;return}
+    this.nearing=0;
     this.clearing=0;
     if(plainGreen(c,this.stage)){this.released=true;return}
     this.phase='paused';
@@ -1488,6 +1494,8 @@ export class DecisionRunner{
     return Math.hypot(dx,dz)>DRIVEN_OFF&&Math.sin(q.heading)*dx-Math.cos(q.heading)*dz>0;
   }
   private clearing=0;
+  /** How long "go" has waited for one coming near (s). */
+  private nearing=0;
   /** A bus on the move in front of the car with any of its length still in the junction (Hornchurch 1, Abbs Cross Lane: "the lights
    * have turned green", and a bus across the road the car turns into). */
   private longAcross(c:ChallengeDef):boolean{
@@ -1739,6 +1747,9 @@ export class DecisionRunner{
       lines.add(line);
       const t=p===place?due:this.carIn(p,s);
       out.push(...this.ringBefore(line).map(q=>({...q,t})));
+      // (And the lane joined, up to there, where the question asks for it: one that turned off just short of the car was "never near",
+      // and one after another came along it. Farnborough 2, Aerospace Boulevard.)
+      if(this.joins(p))out.push(...laneAhead(Math.atan2(this.assist.pointAt(line).x-this.assist.pointAt(line-2).x,this.assist.pointAt(line-2).z-this.assist.pointAt(line).z),d=>this.assist.pointAt(line+d)).map(q=>({...q,t})));
     }
     const seen=new Set<string>();
     for(const n of new Set([...(c?[c]:[]),...this.inHand()]))for(const st of n.starts){
@@ -1752,6 +1763,8 @@ export class DecisionRunner{
     }
     return this.ways=out;
   }
+  /** Whether a moment is one of a challenge whose lane joined is kept clear (route.ts, laneClear). */
+  private joins(place:StagePlace):boolean{return this.route.challenges.some(c=>!!c.laneClear&&Object.values(c.place).includes(place))}
   /** The middle of each lane of the roundabout the car stops at the line of, there (path metres), as far back round it as it is given way to. */
   private ringBefore(line:number):Vec2[]{
     const known=this.ringsBefore.get(line);if(known)return known;
