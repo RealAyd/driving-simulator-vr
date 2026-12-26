@@ -1,0 +1,100 @@
+{
+ "centre": "atherton-manchester",
+ "scene": "atherton-manchester-route-1",
+ "had": 2,
+ "made": 4,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "atherton-manchester-10",
+   "why": "paused: six sets for now (content/sets/paused; full checks not run)"
+  },
+  {
+   "set": "atherton-manchester-4",
+   "why": "measured: gibfield-park-pedestrian [picture] approach: 20 pixels high on a phone, under 24"
+  },
+  {
+   "set": "atherton-manchester-7",
+   "why": "failed its checks"
+  },
+  {
+   "set": "atherton-manchester-9",
+   "why": "measured: gibfield-park-pedestrian [picture] approach: 20 pixels high on a phone, under 24"
+  }
+ ],
+ "again": [
+  {
+   "set": "atherton-manchester-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "check_route",
+     "what": [
+      "NOT MET: under half of the length is on confirmed or likely roads",
+      "NOT MET: 48% on confirmed or likely roads (at least 50%) (the bar for routes built from 12 December 2026)"
+     ]
+    }
+   ],
+   "again": true
+  },
+  {
+   "set": "atherton-manchester-5",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "check_route",
+     "what": [
+      "NOT MET: under half of the length is on confirmed or likely roads",
+      "NOT MET: 48% on confirmed or likely roads (at least 50%) (the bar for routes built from 12 December 2026)"
+     ]
+    }
+   ],
+   "again": true
+  },
+  {
+   "set": "atherton-manchester-6",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "check_route",
+     "what": [
+      "NOT MET: under half of the length is on confirmed or likely roads",
+      "NOT MET: 49% on confirmed or likely roads (at least 50%) (the bar for routes built from 12 December 2026)"
+     ]
+    }
+   ],
+   "again": true
+  },
+  {
+   "set": "atherton-manchester-8",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "check_route",
+     "what": [
+      "NOT MET: under half of the length is on confirmed or likely roads",
+      "NOT MET: 48% on confirmed or likely roads (at least 50%) (the bar for routes built from 12 December 2026)"
+     ]
+    }
+   ],
+   "again": true
+  },
+  {
+   "set": "atherton-manchester-10",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "check_route",
+     "what": [
+      "NOT MET: under half of the length is on confirmed or likely roads",
+      "NOT MET: 47% on confirmed or likely roads (at least 50%) (the bar for routes built from 12 December 2026)"
+     ]
+    }
+   ],
+   "again": true
+  }
+ ],
+ "minutes": 141,
+ "on": "b2d70f8ef"
+}
