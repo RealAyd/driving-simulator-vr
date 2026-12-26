@@ -257,6 +257,8 @@ const FIRST_SPARE=1;
 const EASE=1.2;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
 const RED_WAIT=12;
+/** Who holds a background road user, from its reason: the one it is behind; or that one or another across its way. */
+const BEHIND=/^behind (\S+)/,IN_THE_WAY=/^(?:behind|crossing|blocked by) (\S+)/;
 /** A second stop line of the same set this near the first (metres) goes with it: they stay green until the car is past both. */
 const SAME_LIGHTS=12;
 /** Lights this far past a challenge's last question (metres) are still in its picture, close by. */
@@ -1883,13 +1885,16 @@ export class DecisionRunner{
     const next=c&&(s>this.s(c.lights!)+OVER_LINE||this.released||c!==this.route.challenges[this.challenge])?this.greenAt??(queued?this.lineOf(ahead!):null):null;
     const pastOwn=!!c&&(s>this.s(c.lights!)+PAST_OWN_LIGHTS||!!next&&Math.hypot(next.x-c.lights!.x,next.z-c.lights!.z)>SAME_LIGHTS);
     if((!c||pastOwn)&&this.phase==='drive'){
-      this.redWait=(this.heldBy==='lights'||queued)&&car.speed<.05?this.redWait+1/60:car.speed>1?0:this.redWait;
+      // (Or behind one that another stands across the way of, that one at a second line inside the junction, red for as long as the
+      // car's own was held green: nobody moved. That line first, then the car's own. Bridgend 1, 155 s.)
+      const inner=ahead&&car.speed<.05?this.lineOf(ahead,IN_THE_WAY):null;
+      this.redWait=(this.heldBy==='lights'||queued||inner)&&car.speed<.05?this.redWait+1/60:car.speed>1?0:this.redWait;
       // (The line the queue ahead waits at, where that is another than the car's own: going another way at a big junction
       // it had a stage of its own, red for as long as the car's was held green, and both stood there for good: Green Lane
       // and Goodmayes Lane. Looked at again each time the car has stood that long: others may have joined since.)
       if(this.redWait>RED_WAIT){
         // (The queue gone, and the car at its own line, red while the queue's is held: its own again.)
-        const line=queued?this.lineOf(ahead!):this.heldBy==='lights'?this.stopAhead(RETURN_LIGHTS):null;
+        const line=queued||inner?this.lineOf(ahead!)??inner:this.heldBy==='lights'?this.stopAhead(RETURN_LIGHTS):null;
         if(line){this.greenAt=line;this.redWait=0}else this.greenAt??=this.stopAhead(RETURN_LIGHTS);
       }
     }
@@ -2017,16 +2022,16 @@ export class DecisionRunner{
   /** Lights changed for the car after a long wait at red (RED_WAIT), held green until it is past them. */
   private greenAt:(Vec2&{group:string})|null=null;
 
-  /** The queue a background road user stands in: it, the one it is behind, and so on up to the head. */
-  private queueOf(id:string):string[]{
+  /** The queue a background road user stands in: it, the one it is behind (or held by as `held` says), and so on up to the head. */
+  private queueOf(id:string,held=BEHIND):string[]{
     const why=new Map((this.scene.traffic?.()??[]).map(q=>[q.id,q.why??''])),out=[id];
-    for(let next=id;out.length<8;out.push(next)){next=why.get(next)?.match(/^behind (\S+)/)?.[1]??'';if(!why.has(next)||out.includes(next))break}
+    for(let next=id;out.length<8;out.push(next)){next=why.get(next)?.match(held)?.[1]??'';if(!why.has(next)||out.includes(next))break}
     return out;
   }
 
   /** The red stop line a background road user waits at, or the one at the head of its queue does; null when none does. */
-  private lineOf(id:string):(Vec2&{group:string})|null{
-    const head=this.queueOf(id).at(-1),q=(this.scene.traffic?.()??[]).find(x=>x.id===head);
+  private lineOf(id:string,held=BEHIND):(Vec2&{group:string})|null{
+    const head=this.queueOf(id,held).at(-1),q=(this.scene.traffic?.()??[]).find(x=>x.id===head);
     if(!q||q.why!=='lights')return null;
     const fx=Math.sin(q.heading),fz=-Math.cos(q.heading);
     let best:(Vec2&{group:string})|null=null,least=20;
