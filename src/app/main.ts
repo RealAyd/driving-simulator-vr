@@ -4042,7 +4042,7 @@ export async function boot():Promise<void>{
     // From behind, the learner's car is drawn with a car model (wheels turning) in place of the plain body box.
     if(learnerBody){
       const show=behind;
-      if(learnerBody.isEnabled()!==show){learnerBody.setEnabled(show);lPlates?.setEnabled(show);learnerLamps?.setEnabled(show);if(learnerBox)learnerBox.isVisible=!show;cockpit.root.setEnabled(!show)}
+      if(learnerBody.isEnabled()!==show){learnerBody.setEnabled(show);lPlates?.setEnabled(show);learnerLamps?.setEnabled(show);if(learnerBox)learnerBox.isVisible=!show;cockpit.root.setEnabled(!show);for(const m of mirrors)m.setShown(!show)}
       if(show&&carModel){learnerTravelled+=vehicle.state.speed*dt;carModel.roll(learnerBody,learnerTravelled)}
       if(show){
         const lit=carControls.isOn('dipped')||carControls.isOn('main-beam');
@@ -4441,7 +4441,7 @@ export async function boot():Promise<void>{
       const ratio=canvas.clientWidth/engine.getRenderWidth();
       const points=box.map(v=>Vector3.Project(v,Matrix.IdentityReadOnly,scene.getTransformMatrix(),viewport));
       const xs=points.map(p=>p.x*ratio),ys=points.map(p=>p.y*ratio);
-      return {id:m.spec.id,active:m.isActive,left:Math.min(...xs),top:Math.min(...ys),right:Math.max(...xs),bottom:Math.max(...ys)};
+      return {id:m.spec.id,active:m.isActive,shown:m.glass.isEnabled(),left:Math.min(...xs),top:Math.min(...ys),right:Math.max(...xs),bottom:Math.max(...ys)};
     })
   })});
 
