@@ -18,8 +18,10 @@ export const KINDS={
 /**
  * Kinds no set is given for now, and why.
  * The motorbike at roadworks: as the car may go, the camera turns aside after it and shows no roadworks (Brentwood, Mascalls Lane).
+ * The other two (all three are on the Practice Ladder, and wanted back): the works are too small in the picture as the question comes. What is
+ * missing: works at least 40 pixels wide on a phone at that moment, by the question coming nearer or the app's camera drawing them larger.
  */
-export const HELD=new Set(['works-motorbike']);
+export const HELD=new Set(['works-motorbike','works','works-clear']);
 
 const LIKE={
   'emerge-left':'islay-island-1/main-left','emerge-right':'brentwood-3/crescent-emerge','emerge-right-left':'hendon-london-1/church-end-emerge',
@@ -68,6 +70,8 @@ export function marking(kind,{who='',road='',to='',opposite='',ordinal='',toward
     'mini-left':{'blue car':who},'mini-ahead':{'white car':who},'mini-first':{'white car':who},'mini-right':{'grey car':who},
     'ring-left':{'white car':who},'ring-ahead':{'white car':who},'ring-first':{'grey car':who},'ring-right':{'red car':who,...(ordinal==='third'?{}:{'the third exit':`the ${ordinal} exit`})},
     meeting:{'black car':who},bus:{'white car':who},
+    // (`who`: a rider needs no other words but the name.)
+    'move-off':who&&who!=='cyclist'?{'the cyclist':`the ${who}`,'The cyclist':`The ${who}`,...(who==='motorcyclist'?{}:{'Let them go by':'Let it go by'})}:{},
   }[kind]??{};
   // (No road on the right: they come from ahead, and turn right in front of the car.)
   if(towards){const them=Object.keys(names)[0];Object.assign(names,{[`${them} was coming round the ${towards} from your right, close`]:`${who} was coming towards you and turning right at the ${towards}, across your way`,[`${them} coming round from your right was close`]:`${who} coming towards you was turning right, across your way`})}

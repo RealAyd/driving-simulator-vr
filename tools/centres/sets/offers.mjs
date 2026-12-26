@@ -19,6 +19,8 @@ const AWAY={left:2.9,right:3.3,across:3.1,ring:2.8};
 /** Someone stepping out sets off this far back from the road, and this far out in it is crossing, no longer stepping off the kerb
  * (onFootAt.ts; metres). */
 const OFF_ROAD=1.4,STEPPED_OFF=1.5;
+/** The vans parked and the cyclists coming past, not the same one in every set of a centre. (No words name these colours; nor is one parked white, silver or black.) */
+const VANS=['#1e4a7a','#7f1d1d','#166534','#b45309'],RIDERS=['#15803d','#b91c1c','#1d4ed8','#ca8a04'];
 const slug=n=>String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g,'').replace(/^the /,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').replace(/-(road|street|lane|avenue|drive|way|close|gardens|crescent)$/,'');
 const the=n=>/^[AB]\d/.test(n)?`the ${n}`:n;
 
@@ -36,7 +38,7 @@ export function offers(E,C,W,X){
   const follow=(ask,by)=>Math.min(by,say(ask)??by);
   /** Side roads met on the way, by the side they are on. */
   const sides=(a,b)=>W.sides.filter(q=>q.s>a&&q.s<b);
-  let car=0;const nextCar=()=>CARS[X.carFrom+car++>=0?(X.carFrom+car)%CARS.length:0];
+  let vans=0,riders=0;let car=0;const nextCar=()=>CARS[X.carFrom+car++>=0?(X.carFrom+car)%CARS.length:0];
   const known=pts=>C.known.map(k=>({k,d:Math.min(...pts.map(p=>dist(p,k)))})).sort((a,b)=>a.d-b.d)[0];
   /**
    * Where a road user is so long before it comes to the car's way through the junction (its next `reach` metres), and
@@ -64,6 +66,9 @@ export function offers(E,C,W,X){
     return true;
   };
   const add=o=>{
+    // (The road a question says the car is on is the one it is on as it is asked, not the one of the crossing or the van ahead: some change their
+    // names in between. Sunderland, North Hylton Road and Washington Road.)
+    for(const [i,p] of Object.values(o.challenge.place).entries()){const on=/^On (.+?)[,.]/.exec(p.state)?.[1],s=o.stops[i];if(on&&s!==undefined&&on!==the(nameOf(W.road(s))??'')){why(on,`another name (${nameOf(W.road(s))}) where it is asked`);return}}
     // (Earlier on the same lane, on a road driven twice: the app would take the direction to be there.)
     const S0=W.at(o.said);o.twice=passes(W,S0,2.3).filter(s=>s<o.said-8);
     const pts=[W.at(o.said),W.at(o.end),...o.stops.map(W.at)],k=known(pts);
@@ -105,6 +110,8 @@ export function offers(E,C,W,X){
       if(Math.abs(m.goes)<50||mouth.q.kind==='stop')continue;
       const stop=mouth.o.s-LINE,end=ends(m,46),fromCentre=centre(A);if((!A&&!fromCentre)||stop<3||end===null||!enough(end)||!stands(stop,tag))continue;
       if(!laneRight(stop,dir)){why(tag,'in the wrong lane');continue}
+      // (Turning right out of a one-way street an examiner wants the car on its right; ours keeps to its middle.)
+      if(dir==='right'&&W.road(stop).oneway){why(tag,'right out of a one-way street');continue}
       const said=starting?2:say(stop);if(said===null){why(tag,'no room to say it');continue}
       const R=side(35,150,a=>a.canIn),L=side(-150,-35,a=>a.canIn),Ro=side(35,150,a=>a.canOut),Lo=side(-150,-35,a=>a.canOut);
       const opposite=ahead&&!ahead.road.oneway?ahead:null;
@@ -159,7 +166,7 @@ export function offers(E,C,W,X){
       const c=away(C,{road:m.to.road,dir:m.to.dir,from:m.e.o.from},40),w=half(m.to.road),deep=half(m.from.road)+3.2,q=c.find(p=>dist(p,m.at)>=deep)??c.at(-1);
       const u={x:-q.dz,z:q.dx},span=[w+1.5,w*.5,0,-w*.5,-w-1.5],from=(X.carFrom+n)%2?1:-1,walk=span.map(k=>({x:q.x+u.x*k*from,z:q.z+u.z*k*from}));
       const cross=W.near(q,stop,m.s+20),kind=`${dir}-walker`;
-      if(c.far>25&&cross&&w<4.5&&!place.roads.some(r=>r.id!==m.to.road.id&&[walk[0],walk.at(-1)].some(p=>onRoad(r,p,.2)))){
+      if(c.far>25&&cross&&w<4.5&&[walk[0],walk.at(-1)].every(p=>E.surfaceAt(place,p.x,p.z)?.kind==='pavement')&&!place.roads.some(r=>r.id!==m.to.road.id&&[walk[0],walk.at(-1)].some(p=>onRoad(r,p,.2)))){
         const wc=cumOf(walk),spot=s=>{const p=at(walk,wc,s);return {x:p.x,z:p.z}},mine=project(walk,wc,W.at(cross.s)).s;
         // (Asked as they come up to the car's side of the road, and again when they are well past it.)
         const t={wait:spot(Math.max(1.9,mine-2.4)),gone:spot(Math.min(wc.at(-1)-.4,mine+2.9))};
@@ -201,7 +208,9 @@ export function offers(E,C,W,X){
       if(a.road===b.road)continue;const path=drive(E,C,a,b,95,95);if(!path)continue;
       // (It must cross in front of the car, coming from its right.)
       const t=timed(path,who==='cyclist'?5.8:8,stop,AWAY.ring,{reach:Math.min(18,(mini?off:ring.off)-stop),clear:who==='cyclist'?4:6});if(!t)continue;
-      const rel=wrap(hdg(t.wait.x-W.at(stop).x,t.wait.z-W.at(stop).z)-W.head(stop));if(rel>125||rel<(mini?-20:12))continue;return {path,t,ahead:rel<32};
+      const rel=wrap(hdg(t.wait.x-W.at(stop).x,t.wait.z-W.at(stop).z)-W.head(stop));if(rel>125||rel<(mini?-20:12))continue;
+      // (From ahead by the road they come out of, too: out of the road on the right of a T-shaped one they wait at much the same bearing.)
+      return {path,t,ahead:rel<32&&Math.abs(a.at-180)<35};
     }return null};
     if(!R.length||!outs.length){why(tag,'nobody can come from the right');return}
     const what=mini?'mini-roundabout':'roundabout',other=nameOf(R[0].road)??nameOf(outs[0]?.road),name=other&&other!==A?`the ${other} ${what}`:`the ${what}`;
@@ -252,6 +261,7 @@ export function offers(E,C,W,X){
       const N=Math.abs(k.dx*X0.dx+k.dz*X0.dz)>.94?{x:-X0.dz,z:X0.dx}:null;if(!N||q0.d>half(own)){why(tag,'its own road does not go on to the crossing');continue}
       const walk=[1,.5,0,-.5,-1].map(q=>({x:k.x+N.x*q*wide,z:k.z+N.z*q*wide})),wc=cumOf(walk),mine=project(walk,wc,X0).s;
       if(mine<2.4||wc.at(-1)-mine<2.6||place.roads.some(r=>r!==own&&[walk[0],walk.at(-1)].some(p=>onRoad(r,p,.2)))){why(tag,'nowhere to cross');continue}
+      if([walk[0],walk.at(-1)].some(p=>E.surfaceAt(place,p.x,p.z)?.kind!=='pavement')){why(tag,'no pavement at one end of its crossing');continue}
       const spot=d=>{const q=at(walk,wc,d);return {x:q.x,z:q.z}},reach=Math.max(1.9,mine-.6),wait=reach/1.3,from=stop-1.1-Math.min(4,Math.max(0,wait-5))**2;
       if(from<ask+1||wait>9.4){why(tag,'too wide a road to be crossed');continue}
       const actor=`${id}-pedestrian`,where_=pt(W.at(stop)),across=pt(spot(wc.at(-1)-.4)),shot=dir==='left'?{panel:'right'}:{};
@@ -276,7 +286,7 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
     if(C.F.groups.some(g=>g.kind==='junction'&&dist(g,k)<34)||C.F.rings.concat(C.F.minis).some(g=>dist(g,k)<g.r+12)){why(tag,'part of a junction');continue}
     if(road.oneway&&place.roads.some(r=>r.oneway&&r!==road&&r.name===A&&Math.min(...r.centreline.map(p=>dist(p,k)))<22)){why(tag,'a dual carriageway');continue}
     const line=z?null:C.F.stops.map(q=>W.near(q,s-14,s+2)).filter(q=>q&&q.d<3.4).sort((a,b)=>a.s-b.s)[0];if(!z&&!line){why(tag,'no stop line');continue}
-    const stop=z?s-8.6:Math.min(s-7.5,line.s-6.5),ask=stop-(z?40:36),end=s+24,by=Math.max(say(ask,0,4)??-1,ask-45),said=follow(ask,by);
+    const stop=z?s-8.6:Math.min(s-7.5,line.s-6.5),ask=stop-(z?28:27),end=s+24,by=Math.max(say(ask,0,4)??-1,ask-45),said=follow(ask,by);
     if(by<4||ask-by<20||!straightOn(by-2,end)){why(tag,'a turn too close');continue}
     if(!laneRight(stop,null)||!stands(stop,tag))continue;
     const X0=W.at(s),R={x:-X0.dz,z:X0.dx},c0=project(road.centreline,cumOf(road.centreline),k),w=half(road)+1.7,side=(X.carFrom+Math.round(s/50))%2?1:-1;void c0;
@@ -307,22 +317,23 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
         // (Whoever goes by from behind sets off as the car is this far on, however soon the direction is said: else a long wait at the kerb: the app has them 40 m behind the car as they set off.)
         const I=said,from=Math.max(I,s-64),passed=W.sides.some(q=>q.side==='left'&&q.s>s-30&&q.s<s+14.5),id=slug(A),sh={x:P.x+P.dz*in_,z:P.z-P.dx*in_},end=s+34;
         if(s-25-I>=2.75*fast(s)){
-          const wide=2.55-in_,smooth=t=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)},ride=[];
+          const by_=(X?.carFrom??0)+riders++,past=by_%3===0?['cyclist','cyclist',RIDERS[(by_/3|0)%RIDERS.length],6.5]:by_%3===1?['car',...nextCar(),8]:['motorbike','motorcyclist',RIDERS[(by_/3|0)%RIDERS.length],8],who=past[0]==='car'?`${id}-car`:past[0];
+          const wide=(past[0]==='car'?2.75:2.55)-in_,smooth=t=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)},ride=[];
           for(let q=Math.max(1,from-92);q<=Math.min(W.length-2,s+120);q+=4){const v=W.at(q),o=wide*Math.min(smooth((q-(s-32))/16),smooth((s+34-q)/16));ride.push({x:v.x-v.dz*o,z:v.z+v.dx*o})}
           const rc=cumOf(ride),by=project(ride,rc,P,rc.at(-1)>200?s-from+20:0).s,spot=d=>{const q=at(ride,rc,by+d);return {x:q.x,z:q.z}},hit=W.kerb.some(k=>ride.some(q=>dist(q,k)<k.halfWidth+1.3));
           if(!hit&&by>70&&W.spans(W.at(s-25),sh,s)&&!pullUpProblems(around(P),{id:'x',title:'Pulling up',instructAt:W.at(I),stages:[{id:'approach'},{id:'stopped'}],place:{approach:{pause:{at:W.at(s-25)}},stopped:{pause:{at:sh}}}},null).length)add({id:`${id}-pull-up`,kind:'pull',key:`pull|${cell}`,said:I,stops:[s-25,s],end,moveSaid:s,shifts:[[...pt(W.at(s-25)),...pt(sh),Math.round(in_*100)/100]],
-            challenge:{id:`${id}-pull-up`,turn:'left',title:'Pulling up on the left',where:`${cap(the(A))}, on the straight`,instruction:'Pull up on the left at a convenient place, please.',instructAt:pt(W.at(I)),starts:[['cyclist',...pt(W.at(from)),0]],endAt:pt(sh),selfCancel:false,quiet:[[Math.round(sh.x),Math.round(sh.z),36]],
+            challenge:{id:`${id}-pull-up`,turn:'left',title:'Pulling up on the left',where:`${cap(the(A))}, on the straight`,instruction:'Pull up on the left at a convenient place, please.',instructAt:pt(W.at(I)),starts:[[who,...pt(W.at(from)),0]],endAt:pt(sh),selfCancel:false,quiet:[[Math.round(sh.x),Math.round(sh.z),36]],
               place:{approach:{pause:['moving',...pt(W.at(s-25))],frame:[-15,28],state:`On ${the(A)}.`},stopped:{pause:['stop',...pt(sh)],frame:[20,30],state:'Stopped at the kerb.'}},...marking(passed?'pull-up-past':'pull-up')},
-            also:{id:`${id}-move-off`,turn:'right',title:'Moving off',where:`${cap(the(A))}, from the kerb`,instruction:'Move off when you\'re ready, please.',instructAt:pt(sh),starts:[['cyclist',...pt(W.at(from)),0]],endAt:pt(W.at(end)),quietUntil:pt(W.at(Math.min(W.length-3,s+72))),quiet:[[Math.round(sh.x),Math.round(sh.z),42]],
-              place:{check:{pause:['stop',...pt(sh)],when:['cyclist',...pt(spot(-21))],frame:[-155,26],state:'Stopped at the kerb, in Park.'},clear:{pause:['stop',...pt(sh)],when:['cyclist',...pt(spot(35))],frame:[-170,26],state:'Still at the kerb.'}},...marking('move-off')},
-            actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:ride.map(pt)}]});
+            also:{id:`${id}-move-off`,turn:'right',title:'Moving off',where:`${cap(the(A))}, from the kerb`,instruction:'Move off when you\'re ready, please.',instructAt:pt(sh),starts:[[who,...pt(W.at(from)),0]],endAt:pt(W.at(end)),quietUntil:pt(W.at(Math.min(W.length-3,s+72))),quiet:[[Math.round(sh.x),Math.round(sh.z),42]],
+              place:{check:{pause:['stop',...pt(sh)],when:[who,...pt(spot(-21))],frame:[-155,26],state:'Stopped at the kerb, in Park.'},clear:{pause:['stop',...pt(sh)],when:[who,...pt(spot(35))],frame:[-170,26],state:'Still at the kerb.'}},...marking('move-off',{who:past[1]})},
+            actors:[{id:who,name:past[1],colour:past[2],speed:past[3],...(past[0]==='car'?{}:{kind:past[0]}),path:ride.map(pt)}]});
         }
       }
     }
     // Someone stepping out, from either side: not at a side road's end, nor from between parked cars.
     if(!feature(16)&&!mouth(-14,14)&&clear(-26,9,11,true)&&s%18<9){
       const near=Math.round(s/18)%2===0,w=half(road)+OFF_ROAD,c=project(road.centreline,cumOf(road.centreline),P),M=at(road.centreline,cumOf(road.centreline),c.s),l={x:P.dz,z:-P.dx},walk=[1,.5,0,-.5,-1].map(k=>({x:M.x+l.x*k*w*(near?1:-1),z:M.z+l.z*k*w*(near?1:-1)}));
-      const wc=cumOf(walk),spot=d=>{const q=at(walk,wc,d);return {x:q.x,z:q.z}},mine=project(walk,wc,P).s,ask=s-50,stop=s-16,end=s+34,off=Math.max(4,ask-20),said=follow(ask,off),id=`${slug(A)}-pedestrian`,gone=Math.min(wc.at(-1)-.4,mine+3);
+      const wc=cumOf(walk),spot=d=>{const q=at(walk,wc,d);return {x:q.x,z:q.z}},mine=project(walk,wc,P).s,ask=s-38,stop=s-16,end=s+34,off=Math.max(4,ask-20),said=follow(ask,off),id=`${slug(A)}-pedestrian`,gone=Math.min(wc.at(-1)-.4,mine+3);
       // (From the far side they have the whole of the other lane to cross: asked when they are in it.)
       const step=near?1.9:Math.max(1.9,mine-3.4);
       if(straightOn(off-8,end+2)&&!mouth(-20,-12)&&gone-mine>2&&!turns.some(m=>m.s>off-24&&m.s<off)&&mine-step>-.2)add({id,kind:'walker',key:`walker|${cell}`,said,stops:[ask,stop],end,
@@ -330,7 +341,7 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
           place:{approach:{pause:['moving',...pt(W.at(ask))],when:[id,...pt(spot(step))],frame:[0,28,2],state:`On ${the(A)}.`},held:{pause:['stop',...pt(W.at(stop))],when:[id,...pt(spot(gone))],frame:[0,26],state:'Stopped short of where the pedestrian crossed.'}},...marking(step-OFF_ROAD>=STEPPED_OFF?'walker-out':'walker')},
         actors:[{id,name:'pedestrian',colour:PEOPLE[Math.round(s)%4],speed:1.3,kind:'pedestrian',path:walk.map(pt)}]});
     }
-    // (Asked with that car by the van, about 39 m off: from 51 m before it was a speck.)
+    // (Asked with that car by the van, about 33 m off: from 51 m before it was a speck. The app keeps the car in its lane as far as it is to wait, src/decision/holdsLane.ts.)
     // A van parked on the car's side, and a car coming: it has priority, there is no room for both. (No side road as far as its clear
     // stretch goes: one coming out of it, the second question waited for that one until the car it is about was long past.)
     if(half(road)>=2.7&&half(road)<4.2&&s>170&&s%27<9&&!feature(24)&&!mouth(-34,102)&&!bus.some(b=>dist(b,P)<30)&&clear(-62,40,11,true)&&straightOn(s-95,s+45)&&[-60,-45,40].every(k=>Math.abs(W.turned(s+k,8))<9)&&W.road(s-85)?.name===A){
@@ -340,9 +351,9 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
       // (Where one stretch of the road meets the next, a point can lie a metre or two aside: held to its neighbours, or the car jinks there.)
       lane.forEach(({v},i)=>{const o=lane.slice(Math.max(0,i-2),i+3).map(q=>q.o).sort((a,b)=>a-b),k=o[o.length>>1];path.push({x:v.x-v.dz*k,z:v.z+v.dx*k})});
       const pc=cumOf(path),spot=q=>{const v=W.at(q),o=project(path,pc,v),p=at(path,pc,o.s);return {x:p.x,z:p.z}};
-      if(path.length>60&&turns.every(m=>m.s<s-130||m.s>s+110)&&!W.kerb.some(k=>path.some(q=>dist(q,k)<k.halfWidth+1.3)))add({id,kind:'meeting',key:`meeting|${cell}`,said,stops:[ask,stop],end,parked:[[r1(van.x),r1(van.z),r1(W.head(s)),'van','#1e4a7a']],vanAt:s,
+      if(path.length>60&&turns.every(m=>m.s<s-130||m.s>s+110)&&!W.kerb.some(k=>path.some(q=>dist(q,k)<k.halfWidth+1.3)))add({id,kind:'meeting',key:`meeting|${cell}`,said,stops:[ask,stop],end,parked:[[r1(van.x),r1(van.z),r1(W.head(s)),'van',VANS[((X?.carFrom??0)+vans++)%VANS.length]]],vanAt:s,
         challenge:{id,turn:'right',title:'Meeting traffic',where:`${cap(the(A))}, a van parked on your side`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),starts:[[actor,...pt(W.at(by)),0]],endAt:pt(W.at(end)),quiet:[[Math.round(P.x),Math.round(P.z),40],[Math.round(W.at(s+62).x),Math.round(W.at(s+62).z),36]],
-          place:{approach:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(spot(s+8))],frame:[0,30],state:`On ${the(A)}, a van parked on your side ahead.`},held:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(spot(stop-9))],frame:[0,26],state:'Stopped behind the parked van.'}},...marking('meeting',{who})},
+          place:{approach:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(spot(s-3))],frame:[0,30],state:`On ${the(A)}, a van parked on your side ahead.`},held:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(spot(stop-9))],frame:[0,26],state:'Stopped behind the parked van.'}},...marking('meeting',{who})},
         actors:[{id:actor,name:who,colour,speed:8,path:path.map(pt)}]});
     }
   }

@@ -12,6 +12,7 @@ import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
 import {commitFor} from './commit';
 import {inLaneAtLines} from './atLine';
+import {holdsLane} from './holdsLane';
 import {inLane,VEHICLE} from './inLane';
 import {roundBuses} from './roundBus';
 import {squareTurns} from './squareTurn';
@@ -52,11 +53,15 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   const planned=routeLegs(place,route);
   if(!planned)return null;
   // (Round what is parked. An island's posts are inLane's: steered a metre clear of each, the car was over the middle line.)
-  const vehicles=[...parked.filter(c=>(c.halfLength??VEHICLE)>=VEHICLE),...routeParking(route)];
-  const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway',linesOf(place),toldOn(place,route));
-  const all=[...parked,...routeParking(route)];
-  const way=squareTurns(place,inLane(place,shifted(lane,toKerb(place,route,lane,all)),all),route,all);
-  return roundBuses(smoothed(place,drivable(place,inLaneAtLines(place,way,laneGates(place,route),all),all),route,all),route);
+  const own=routeParking(route),all=[...parked,...own],vehicles=[...parked.filter(c=>(c.halfLength??VEHICLE)>=VEHICLE),...own];
+  const past=(some:ReadonlyArray<Vec2&Partial<KerbFootprint>>)=>{
+    const lane=routeLanePath(planned.legs,some,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway',linesOf(place),toldOn(place,route));
+    const beside=some===vehicles?all:all.filter(c=>some.includes(c)||!vehicles.includes(c));
+    const way=squareTurns(place,inLane(place,shifted(lane,toKerb(place,route,lane,beside)),beside),route,beside);
+    return roundBuses(smoothed(place,drivable(place,inLaneAtLines(place,way,laneGates(place,route),beside),beside),route,beside),route);
+  };
+  // (Last of all, that nothing but the way out round what is parked is another: a longer way is sampled elsewhere, and turns far on came out otherwise.)
+  return holdsLane(route,past(vehicles),vehicles,past);
 }
 
 /** Which way the learner is told to go at a line or a roundabout: what its scenario's title says, which is what is marked. */

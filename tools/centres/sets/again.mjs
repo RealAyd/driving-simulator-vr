@@ -1,5 +1,5 @@
 // The sets of run.mjs driven once more, on the code as it is here now: for when the runner or the traffic has changed since they were
-// made. Two drives a set with everyday traffic, by the same rules as every drive (judge.mjs); nothing about a set is changed.
+// made. First where the car stands and is driven (stand_clear.mjs: seconds; what fails there is not driven), then two drives a set with everyday traffic, by the same rules as every drive (judge.mjs); nothing about a set is changed.
 //
 //   node tools/centres/sets/again.mjs [centres] [--part 1/3] [--how 14,4]
 //
@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {setEngine} from './engine.mjs';
 import {judgeKit,driven} from './judge.mjs';
+import {standClear} from '../stand_clear.mjs';
 
 const args=process.argv.slice(2),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]},[part,of]=opt('part','1/1').split('/').map(Number),HOW=opt('how','14,4').split(',');
 const DIR='content/sets/results',commit=execFileSync('git',['log','-1','--format=%h','--','src'],{encoding:'utf8'}).trim(),made=f=>JSON.parse(fs.readFileSync(f,'utf8'));
@@ -17,7 +18,9 @@ const E=await setEngine(),K=await judgeKit(E),bad=[];
 for(const id of ids){
   const file=`${DIR}/${id}.json`,r=made(file);
   if(r.again?.on!==commit){
-    const found=[];for(const how of HOW)for(const f of await driven(K,K.route(made(`content/sets/${id}.json`)),how))found.push(`pattern ${how}: ${f.challenge??'-'} [${f.check}] ${f.text}`);
+    const found=[],route=K.route(made(`content/sets/${id}.json`)),scene=await E.loadScene(route),path=E.decisionPath(scene.place,route,scene.keepClear);
+    for(const f of path?standClear(K.clearKit,route,scene,path):[{challenge:null,check:'plan',text:'no way'}])found.push(`${f.challenge??'-'} [${f.check}] ${f.text}`);
+    if(!found.length)for(const how of HOW)for(const f of await driven(K,route,how))found.push(`pattern ${how}: ${f.challenge??'-'} [${f.check}] ${f.text}`);
     r.again={on:commit,drives:HOW,...(found.length?{fail:found.slice(0,4)}:{})};r.ready=!found.length;fs.writeFileSync(file,`${JSON.stringify(r,null,1)}\n`);
     console.log(`${id}: ${found.length?found.slice(0,2).join(' | ').slice(0,300):'passes'}`);
   }
