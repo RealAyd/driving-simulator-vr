@@ -1905,6 +1905,9 @@ export class Traffic implements SimModule{
     // (Where the area has no such road at all: any road with a way on.)
     if(!turnsOff&&(!this.keepsGoing(road,dir)&&(this.keeps!.size>0||this.waysOn(this.probe(road,dir),kind).length===0)))return false;
     if(isBig(kind)&&(!this.bigGoesOn(road,dir)||!this.bigLeads(road,dir,BIG_AHEAD)||this.leadsAlong(road,dir)))return false;
+    // Not in a narrow place the learner waits at: taken for in it already, it was let out first, and with one after another put there the learner
+    // never went (Glasgow Baillieston 2, Baldinnie Road: 734 s).
+    if(this.narrow.closedAt(road,dir,p))return false;
     // Clear of other traffic: well clear on the same road (a car appearing just ahead of one coming the other way,
     // perhaps out passing parked cars, would meet it head on).
     if(this.drivers.some(o=>{
