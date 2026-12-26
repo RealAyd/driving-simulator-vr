@@ -438,6 +438,9 @@ const NEARING_WAIT=10;
 /** Traffic out of a crossing road, from its lights: looked at this far on, and over the car's way within this of it (metres); that way from the
  * car's own lights to the scenario's end, at least this far, and straight on this far; this much further for lights on its way out (metres). */
 const ACROSS_REACH=42,OVER_WAY=2.5,ACROSS_LEAST=10,STRAIGHT_ON=46,ACROSS_OUT=20;
+/** One line on the crossing road comes before another where that is ahead of it, further than this (metres), and no more to the side than its lane and
+ * this much of the way there. */
+const FIRST_LINE=4,FIRST_BENDS=.12;
 /** Lights are the car's own side's, or the side's opposite, where their headings are this near the car's or its opposite (cosine: 45°, 60°). */
 const SAME_SIDE=.7,OTHER_SIDE=.5;
 /** Longest wait at a line for background traffic ahead to clear the junction before the scene stops (seconds). */
@@ -2002,7 +2005,8 @@ export class DecisionRunner{
   /**
    * The stop lines of a question's lights that let traffic out of the crossing road, over the car's way through the junction: red while the
    * rest of the set is green for the car. (Airdrie 1, Bank Street: a bus out of Broomknoll Street, a metre past the car's nose, both at
-   * green.) Not one on the car's own way out of there, nor one the road user the question names comes through.
+   * green.) Not one on the car's own way out of there, nor one the road user the question names comes through. Of two one after the other on the
+   * crossing road, the first: at the second, in the middle of the junction, a car stood behind which others stood across the car's way.
    */
   private leadAcross(c:ChallengeDef):readonly Vec2[]{
     const known=this.across.get(c);
@@ -2015,12 +2019,17 @@ export class DecisionRunner{
       const x=p.when&&this.scene.actor(p.when.actor);
       return x&&this.route.actors.find(a=>a.id===p.when!.actor)?.kind!=='pedestrian'?this.lightsOn(p.when!.actor,x.path).map(l=>l.at):[];
     });
-    const red=all.filter(q=>{
+    const theirs=all.filter(q=>{
       const {x,z}=q.lane,turn=Math.cos(q.heading-facing);
-      if(q.group!==own?.group||q.id===own.id||turn>SAME_SIDE||turn<-OTHER_SIDE||named.some(p=>p.x===x&&p.z===z))return false;
-      if(way.some(p=>p.s>from+3&&Math.hypot(p.x-x,p.z-z)<=(q.reach??2.5)&&Math.cos(q.heading-p.heading)>=.8))return false;
-      return Array.from({length:ACROSS_REACH-2},(_,i)=>i+2).some(d=>crossed.some(p=>Math.hypot(x+Math.sin(q.heading)*d-p.x,z-Math.cos(q.heading)*d-p.z)<OVER_WAY));
-    }).map(q=>({x:q.lane.x,z:q.lane.z}));
+      return q.group===own?.group&&q.id!==own.id&&turn<=SAME_SIDE&&turn>=-OTHER_SIDE&&!named.some(p=>p.x===x&&p.z===z)
+        &&!way.some(p=>p.s>from+3&&Math.hypot(p.x-x,p.z-z)<=(q.reach??2.5)&&Math.cos(q.heading-p.heading)>=.8);
+    });
+    const over=theirs.filter(({lane:{x,z},heading})=>Array.from({length:ACROSS_REACH-2},(_,i)=>i+2).some(d=>crossed.some(p=>Math.hypot(x+Math.sin(heading)*d-p.x,z-Math.cos(heading)*d-p.z)<OVER_WAY)));
+    const before=(q:typeof theirs[number])=>theirs.filter(o=>{
+      const dx=q.lane.x-o.lane.x,dz=q.lane.z-o.lane.z,fx=Math.sin(o.heading),fz=-Math.cos(o.heading),on=dx*fx+dz*fz;
+      return Math.cos(q.heading-o.heading)>SAME_SIDE&&on>FIRST_LINE&&on<ACROSS_REACH+FIRST_LINE&&Math.abs(dx*fz-dz*fx)<OVER_WAY+on*FIRST_BENDS;
+    });
+    const red=[...new Set(over.flatMap(q=>{const first=before(q);return first.length?first.filter(o=>!before(o).length):[q]}))].map(q=>({x:q.lane.x,z:q.lane.z}));
     this.across.set(c,red);
     return red;
   }

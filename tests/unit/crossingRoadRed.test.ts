@@ -42,6 +42,13 @@ it('a second light on the learner\'s own way out is green, and the crossing road
   expect(on('Broomknoll Street')).toEqual(['red']);
 },60_000);
 
+it('of two lines one after the other on the crossing road the first is red, and the one in the middle of the junction green (Uxbridge 1, Cowley Mill Road)',async()=>{
+  const {own,near,set}=await going('uxbridge-london-1','leave-test-centre'),inner=near(-537,273),first=set.find(s=>s!==inner&&s.road.name==='Cowley Mill Road'&&Math.cos(s.heading-inner.heading)>.9)!;
+  expect(own.state).toBe('green');
+  expect(first.state,'the first').toBe('red');
+  expect(inner.state,'the second').toBe('green');
+},60_000);
+
 it('the light the road user the question names comes through stays green, and the other way in red (Grantham 3, Harlaxton Road)',async()=>{
   const [a,b]=(await going('grantham-somerby-3','kfc-lights')).set.filter(s=>s.road.name==='Harlaxton Road'),on=(d:number)=>({x:a!.lane.x+Math.sin(a!.heading)*d,z:a!.lane.z-Math.cos(a!.heading)*d});
   const {near}=await going('grantham-somerby-3','kfc-lights',[on(-40),on(0),on(25)]);
