@@ -38,6 +38,7 @@ export class FreeDriveAssist{
     // signal cancelled, or the next one given, a moment early).
     // (Looked at bit by bit: one way and then the other, an S at a junction, is a turn though it ends up as it began.)
     const turning=onPath&&this.assist.length-along>TURN_AHEAD&&[4,8,12].some(d=>Math.abs(this.assist.turnBetween(along-TURN_BEHIND,along+d))>TURNING);
+    const changed=signal!==this.signal;
     if(signal!==this.signal&&!turning){this.signal=signal;this.spent=false}
     else if(this.turnAt!==null&&along>this.turnAt+15){this.spent=true;this.turnAt=null}
     // (Nor is a way running short worked out again there: from halfway round, the new one left the turn half made too.)
@@ -93,6 +94,9 @@ export class FreeDriveAssist{
     // beyond it) starts from the car instead: otherwise a later part of it that comes back along the same street the
     // other way could be nearer, and the car followed that part backwards, across the road and off it.
     const first=path[0]!,gap=(first.x-x)*Math.sin(pose.heading)-(first.z-z)*Math.cos(pose.heading);
+    // (Nor on to a way that sets off across the car's from well away from it: just out of a turn it was that of the road crossing there, and
+    // the car swerved for it, over the kerb. The way it is on, while there is any left. Exeter, Bad Homburg Way; Aylesbury, Coldharbour Way.)
+    if(onPath&&!changed&&this.assist.length-along>TURN_AHEAD&&Math.hypot(first.x-x,first.z-z)>AWAY&&setsOffAcross(pose.heading,path))return;
     if(gap>START_GAP)path.unshift({x,z});
     this.assist.setPath(path);
     this.assist.placedAt(0);
@@ -150,6 +154,14 @@ const SLOWING=1.5;
 const CARRIES_ON=.5;
 /** The way ahead is worked out again no sooner than this much further on (metres). */
 const AGAIN=2;
+/** A way that begins this far from the car begins somewhere else (metres). */
+const AWAY=10;
+/** A way sets off across the car's where its first few metres go this far off the car's heading (the cosine, about 15°). */
+const ACROSS=.966,FIRST_METRES=3;
+const setsOffAcross=(heading:number,path:readonly Vec2[]):boolean=>{
+  const a=path[0]!,b=path.find(p=>Math.hypot(p.x-a.x,p.z-a.z)>=FIRST_METRES)??path.at(-1)!,l=Math.hypot(b.x-a.x,b.z-a.z)||1;
+  return ((b.x-a.x)*Math.sin(heading)-(b.z-a.z)*Math.cos(heading))/l<ACROSS;
+};
 /** A path starting more than this far ahead of the car (metres) is joined to the car. */
 const START_GAP=3;
 /** The speed a turning is taken at (m/s), and the braking to get down to it (m/s²). */
