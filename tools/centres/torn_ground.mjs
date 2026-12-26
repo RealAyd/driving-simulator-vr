@@ -6,7 +6,7 @@
 import fs from 'node:fs';import {gunzipSync} from 'node:zlib';import {createServer} from 'vite';
 const GRID=.25,NEAR=3,SHARP=40*Math.PI/180,args=process.argv.slice(2),opt=k=>args.find(a=>a.startsWith(`--${k}`)),ids=args.filter(a=>!a.startsWith('--'));
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',logLevel:'error'}),L=m=>vite.ssrLoadModule(m);
-const {parseLocation}=await L('/src/contracts/index.ts'),{prepareRoundabouts}=await L('/src/world/roundabouts.ts'),{centralReservations}=await L('/src/world/dualCarriageway.ts'),{RoadGround}=await L('/src/world/roadGround.ts'),{layoutRoundabouts}=await L('/src/world/roundaboutLayout.ts');
+const {parseLocation}=await L('/src/contracts/index.ts'),{prepareRoundabouts}=await L('/src/world/roundabouts.ts'),{centralReservations}=await L('/src/world/dualCarriageway.ts'),{RoadGround}=await L('/src/world/roadGround.ts'),{layoutRoundabouts,carParksOn}=await L('/src/world/roundaboutLayout.ts'),{convexPieces}=await L('/src/world/polygons.ts');
 /** Places from single points: each with how many are in it. */
 function places(points){
   const cells=new Map(),out=[];
@@ -41,6 +41,8 @@ export function torn(l){
     for(let i=(Math.min(...xs)>>5)-1;i<=(Math.max(...xs)>>5)+1&&!by;i++)for(let j=(Math.min(...zs)>>5)-1;j<=(Math.max(...zs)>>5)+1;j++)if(near.has(i*WIDE+j)){by=true;break}
     if(by)each(p.ring,(i,j)=>{const k=i*WIDE+j,c=on.get(k);if(c===undefined)on.set(k,BIT[p.part]);else if(!(c&1)||p.part==='tarmac'||c>>4<<4===high(p.y))on.set(k,c|BIT[p.part])});
   }
+  // (A car park inside a roundabout has its own kerb round it, and is no bare ground.)
+  for(const i of layoutRoundabouts(l).islands)for(const park of carParksOn(l,i.outline))for(const ring of convexPieces(park))each(ring,(i,j)=>{const k=i*WIDE+j;if(!on.has(k))on.set(k,BIT.tarmac)});
   const bad=[];
   for(const [k,b] of on)if(b&1&&(b&6||!on.has(k+WIDE)||!on.has(k-WIDE)||!on.has(k+1)||!on.has(k-1))){const i=Math.round(k/WIDE);bad.push({x:(i+.5)*GRID,z:(k-i*WIDE+.5)*GRID})}
   // Kerbs by where they end; the road's side of a corner is where both face.
