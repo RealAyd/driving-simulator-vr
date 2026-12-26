@@ -1,4 +1,4 @@
-// g16's careful drive as it was and as it is now, with the simulated time of the look and of the brake. No part of the suite.
+// g16's careful drive, six times, with the simulated time of the look and of the brake. No part of the suite.
 import {expect,test,type Page} from '@playwright/test';
 import {pick} from './home';
 
@@ -39,7 +39,7 @@ async function drive(page:Page,speed:(c:Car)=>number,until:(c:Car,p:{state:strin
   }finally{for(const k of [...held])await hold(k,false)}
 }
 
-for(const n of [1,2])test('before ' + n,async({page},testInfo)=>{
+for(const n of [1,2,3,4,5,6])test('after ' + n,async({page},testInfo)=>{
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
   await start(page);
   await expect(page.locator('#hud-place')).toHaveText('Kings Road · Brentwood · 30 mph');
@@ -49,46 +49,17 @@ for(const n of [1,2])test('before ' + n,async({page},testInfo)=>{
   await drive(page,c=>toCrossing(c)>80?8:5.5,c=>toCrossing(c)<49);
   await page.screenshot({path:testInfo.outputPath('g16-02-passing-the-bus.png')});
   // Mirror check just before slowing for the crossing (no screenshot in between: on a slow renderer that takes
-  // seconds of simulated time, longer than the look-back the rule allows).
-  await read(page,"holdView('interior')");
-  await page.waitForFunction(()=>(window as any).__drivingPractice.events().some((e:any)=>e.type==='observation.dwell'&&e.payload.target==='interior'),null,{timeout:60_000});
-  await read(page,"holdView(null)");
-  // (At 4 m/s, not 3: at 3 the car came to rest just as the passenger reached the far kerb, and with them there first it stood
-  // waiting for a crossing that was over.)
-  await drive(page,c=>toCrossing(c)-2.15<GIVE_WAY+2.5?0:4,
-    (c,p)=>c.speed===0&&toCrossing(c)-2.15<GIVE_WAY+6&&(p.state==='preparing'||p.state==='crossing'));
-  await page.screenshot({path:testInfo.outputPath('g16-03-giving-way.png')});
-  await page.waitForFunction(()=>(window as any).__drivingPractice.pedestrian().state==='clear',null,{timeout:120_000});
-  await drive(page,()=>7,()=>false);
-  await expect(page.locator('#screen-results')).toBeVisible({timeout:60_000});
-  {const es=(await read(page,'events()')).filter((e:any)=>e.type==='vehicle.braking'||e.type==='observation.dwell').map((e:any)=>`${e.type.split('.')[1]} ${e.time.toFixed(2)} s ${e.payload.target??`${(e.payload.speed??0).toFixed(1)} m/s`}`);console.log(`at before: ${es.join(', ')}`)}
-  const result=await read(page,'result()');console.log(`at before notes: ${JSON.stringify(result.notes)} ${JSON.stringify(result.findings.map((f:any)=>f.explanation))}`);
-  const summary=JSON.stringify({outcome:result.outcome,findings:result.findings.map((f:any)=>`${f.severity}:${f.ruleId}:${f.explanation}`),notes:result.notes});
-  testInfo.annotations.push({type:'careful result',description:summary});
-  expect(result.outcome,summary).toBe('completed');
-  expect(result.findings.filter((f:any)=>f.severity==='serious'||f.severity==='dangerous'),summary).toEqual([]);
-  expect(result.notes.join(' '),summary).toMatch(/Gave way to the pedestrian/);
-  expect(result.notes.join(' '),summary).toMatch(/Checked the interior mirror/);
-  expect(errors).toEqual([]);
-});
-
-for(const n of [1,2])test('after ' + n,async({page},testInfo)=>{
-  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
-  await start(page);
-  await expect(page.locator('#hud-place')).toHaveText('Kings Road · Brentwood · 30 mph');
-  expect((await read(page,'buses()'))[0].state).toBe('waiting');
-  await page.screenshot({path:testInfo.outputPath('g16-01-start.png')});
-  // Into the approach zone (it starts about 51 m out): the slowing down that is marked is the first one there.
-  await drive(page,c=>toCrossing(c)>80?8:5.5,c=>toCrossing(c)<49);
-  await page.screenshot({path:testInfo.outputPath('g16-02-passing-the-bus.png')});
-  // Mirror check just before slowing for the crossing (no screenshot in between: on a slow renderer that takes
-  // seconds of simulated time, longer than the look-back the rule allows). The look and the brake in the page, in one go: a call
-  // each from out here, the car had coasted below the speed it was to slow to, and braked at the line long after the look.
+  // seconds of simulated time, longer than the look-back the rule allows). The look and the brake in the page, in one go, with
+  // the brake held until the car slows: coasting on a slow renderer it can be down to the speed it is to slow to already, and
+  // let go at once it would brake first at the line, long after the look.
   await read(page,"holdView('interior')");
   await page.evaluate(()=>new Promise<void>(done=>{
-    const D=(window as any).__drivingPractice,look=()=>{
+    const D=(window as any).__drivingPractice;
+    const brakes=()=>D.events().filter((e:any)=>e.type==='vehicle.braking').length;
+    const look=()=>{
       if(!D.events().some((e:any)=>e.type==='observation.dwell'&&e.payload.target==='interior')){requestAnimationFrame(look);return}
-      D.holdView(null);document.body.dispatchEvent(new KeyboardEvent('keydown',{code:'Space',key:' ',bubbles:true}));done();
+      const before=brakes(),slowing=()=>{if(brakes()>before)done();else requestAnimationFrame(slowing)};
+      D.holdView(null);document.body.dispatchEvent(new KeyboardEvent('keydown',{code:'Space',key:' ',bubbles:true}));slowing();
     };
     look();
   }));

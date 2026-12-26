@@ -48,13 +48,17 @@ test('G16: Kings Road, careful: passes the bus slowly, checks the mirror, gives 
   await drive(page,c=>toCrossing(c)>80?8:5.5,c=>toCrossing(c)<49);
   await page.screenshot({path:testInfo.outputPath('g16-02-passing-the-bus.png')});
   // Mirror check just before slowing for the crossing (no screenshot in between: on a slow renderer that takes
-  // seconds of simulated time, longer than the look-back the rule allows). The look and the brake in the page, in one go: a call
-  // each from out here, the car had coasted below the speed it was to slow to, and braked at the line long after the look.
+  // seconds of simulated time, longer than the look-back the rule allows). The look and the brake in the page, in one go, with
+  // the brake held until the car slows: coasting on a slow renderer it can be down to the speed it is to slow to already, and
+  // let go at once it would brake first at the line, long after the look.
   await read(page,"holdView('interior')");
   await page.evaluate(()=>new Promise<void>(done=>{
-    const D=(window as any).__drivingPractice,look=()=>{
+    const D=(window as any).__drivingPractice;
+    const brakes=()=>D.events().filter((e:any)=>e.type==='vehicle.braking').length;
+    const look=()=>{
       if(!D.events().some((e:any)=>e.type==='observation.dwell'&&e.payload.target==='interior')){requestAnimationFrame(look);return}
-      D.holdView(null);document.body.dispatchEvent(new KeyboardEvent('keydown',{code:'Space',key:' ',bubbles:true}));done();
+      const before=brakes(),slowing=()=>{if(brakes()>before)done();else requestAnimationFrame(slowing)};
+      D.holdView(null);document.body.dispatchEvent(new KeyboardEvent('keydown',{code:'Space',key:' ',bubbles:true}));slowing();
     };
     look();
   }));
