@@ -458,6 +458,7 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       starts:[{actor:'parc-pedestrian',at:p(13.7,-90.8),delay:0}],
       endAt:p(-59.3,-42.9),
       // The mouth of Parc Tŷ Glas, and Tŷ Glas Avenue at it.
+      laneClear:true,
       quiet:[{x:-61,z:-84,radius:16},{x:-35,z:-90,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-28.2,-87.8)},frame:{yaw:0,pitch:22},state:'On Tŷ Glas Avenue, Parc Tŷ Glas ahead on the left.'},

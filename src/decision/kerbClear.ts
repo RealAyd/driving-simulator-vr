@@ -23,6 +23,10 @@ import data from './kerbClear.json';
  * newton-abbot-route-1 (17.2, 288.1), (-14.6, -275.7); huntly-route-1 (134.1, -73.2), (129.7, -64.3), (-140.2, -96.4).
  * Beside an island's hatching or a car waiting to turn, which the car went over, or too near, to pass them: exeter-route-1 (152.2, 34.3);
  * wood-green-london-route-1 (415.3, -103.8); erith-london-route-1 (-122.5, 751.5), (-117.6, 753.5).
+ * Out round them, the car was asked its question over the middle line or on the line between two lanes: herne-bay-route-2 (-47.7, -305.3),
+ * (-26, -303.6), before the parked cars its question is about; stoke-on-trent-newcastle-under-lyme-route-1 (-129.5, 667.6);
+ * greenock-route-1 (-2.6, -149.8), (5.9, -157.9); irvine-route-1 (-240.9, 291.1), (-224.6, 300.5), (-219.7, 302.8);
+ * maidstone-route-1 (209.7, 292.9).
  * Near a pull-up, where the car stood with its front or back out from the kerb because of them (pullUpKerb.test.ts):
  * birmingham-kings-heath-route-1 (220.5, 60.4); tunbridge-wells-route-1 (170.6, 152.2);
  * dunfermline-vine-route-1 (-716.2, 241.4); chelmsford-route-2 (-721.6, -1028.2); telford-route-1 (605.8, 20.8);

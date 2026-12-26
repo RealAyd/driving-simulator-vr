@@ -369,7 +369,8 @@ export const WANSTEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(-505.5,836.2),
       endAt:p(-489.1,876.2),
-      quiet:[{x:-500,z:818,radius:14}],
+      // (And the two side roads just before: those who came out of them stood at the red ahead of the car, and the question came late.)
+      quiet:[{x:-500,z:818,radius:14},{x:-470,z:771,radius:14},{x:-439,z:702,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-482.6,790.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Hollybush Hill, the Green Man Roundabout lights ahead.'},
         line:{pause:{kind:'stop',at:p(-506.7,829.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
