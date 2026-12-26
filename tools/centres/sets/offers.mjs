@@ -356,7 +356,7 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
     for(let s=130;s<W.length-LONG-110;s+=36){
       const road=W.road(s),A=nameOf(road);if(!A||centre(A)||road.oneway||road.lanes.count!==2||[s-88,s+LONG+34].some(q=>W.road(q)?.name!==A)||!straightOn(s-96,s+LONG+60)||W.sides.some(q=>q.s>s-60&&q.s<s+LONG+62))continue;
       const P=W.at(s),{works,written}=placeOnStretch(place,{x:P.x,z:P.z,headingDeg:W.head(s),length:LONG},standing,8);if(!works)continue;
-      const first=W.near(worksPoint(works,0,1.6),s-20,s+20).s,at=(d,lat)=>{const p=worksPoint(works,d,lat);return {x:p.x,z:p.z}},ask=first-28,stop=first-20,sets=first-85,end=first+LONG+30,said=follow(ask,sets-4);
+      const first=W.near(worksPoint(works,0,1.6),s-20,s+20).s,at=(d,lat)=>{const p=worksPoint(works,d,lat);return {x:p.x,z:p.z}},ask=first-29,stop=first-23,sets=first-85,end=first+LONG+30,said=follow(ask,sets-4);
       if(said<2||C.F.cross.some(q=>{const o=W.near(q,said,end+20);return o&&o.d<8}))continue;
       const form=n++%3,free=form===2,bike=form===1,[who,colour]=bike?['motorbike','#b91c1c']:nextCar(),id=`${slug(A)}-roadworks`,actor=`${id}-${bike?'motorbike':'car'}`,path=[];
       // (The motorbike waits before the first cone, goes round and pulls back in.)
