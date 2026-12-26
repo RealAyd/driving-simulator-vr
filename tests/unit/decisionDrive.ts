@@ -145,7 +145,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     });
   };
   /** `signal`: the learner's, as the question comes. */
-  const pauses:Array<{signal:string;front:ReturnType<typeof inFront>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
+  const pauses:Array<{coming:ReturnType<typeof comingOn>;signal:string;front:ReturnType<typeof inFront>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
     /** Everyone on the move or about then: the route's own that have set off, and the traffic within 130 m. */
     own:Array<{id:string;x:number;z:number;speed:number;travelled:number}>;traffic:Array<{id:string;kind:string;colour:string;x:number;z:number;heading:number;speed:number}>}>=[];
   let driven=0;
@@ -184,7 +184,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         // (Within 45 m: what is in the picture; one far up the road is not.)
         return dx*fx+dz*fz>-3&&Math.hypot(dx,dz)<45&&towards&&p.challenge.quiet.some(q=>Math.hypot(c.pose.position.x-q.x,c.pose.position.z-q.z)<q.radius);
       });
-      pauses.push({signal:signals.at(-1)??'off',own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
+      pauses.push({coming:background&&p.stage.safe==='go'&&p.place.pause.kind==='stop'?comingOn(car,runner.way(),others(),background):[],signal:signals.at(-1)??'off',own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
         traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
         user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started,present:a.present,heading:a.pose.heading,speed:a.started?a.speed:0}])),
         lights:lights.stops.filter(q=>Math.hypot(q.lane.x-car.position.x,q.lane.z-car.position.z)<90).map(q=>({x:q.lane.x,z:q.lane.z,heading:q.heading,state:q.state})),
@@ -308,6 +308,36 @@ export function misplaced(p:Awaited<ReturnType<typeof drive>>['pauses'][number])
   if(p.at.stage.safe==='go')return u.meets===null?null:`${who}, not yet out of the car's way`;
   if(u.left<0)return who;
   return u.meets!==null&&u.meets>=u.speed?null:`${who}, already in the car's way or not coming`;
+}
+
+/**
+ * Everyday traffic that would be on the learner's way within 5 s, or in the lane it joins, though it turn off just before: nobody can be told
+ * "go" with one there. (Seen from outside, not by the runner's own rule for it, comingNear.ts: that one is what this checks.)
+ */
+function comingOn(car:VehicleState,way:ReturnType<DecisionRunner['way']>,traffic:Traffic['cars'],all:Traffic):Array<{id:string;kind:string;x:number;z:number;far:number;speed:number;seconds:number;why:string}>{
+  if(!way)return [];
+  const at=[0];for(let i=1;i<way.path.length;i++)at.push(at[i-1]!+Math.hypot(way.path[i]!.x-way.path[i-1]!.x,way.path[i]!.z-way.path[i-1]!.z));
+  const mine=Array.from({length:24},(_,k)=>{
+    const d=way.s+3+k;let i=1;while(i<at.length-1&&at[i]!<d)i++;
+    const u=way.path[i-1]!,v=way.path[i]!,f=(d-at[i-1]!)/Math.max(.01,at[i]!-at[i-1]!);
+    return {x:u.x+(v.x-u.x)*f,z:u.z+(v.z-u.z)*f,h:Math.atan2(v.x-u.x,u.z-v.z)};
+  });
+  const turned=(a:number,b:number)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b))),into=mine.find((m,i)=>i+5<mine.length&&turned(m.h,car.heading)>=.7&&turned(m.h,mine[i+5]!.h)<=.12);
+  const lane=into?[2,4,6,8,10,12,14].map(d=>({x:into.x-Math.sin(into.h)*d,z:into.z+Math.cos(into.h)*d})):[];
+  const why=new Map(all.reasons().map(r=>[r.id,r.why])),inner=all as unknown as {drivers:Array<{car:{id:string}}>;wayAhead(d:object,reach:number):Array<{x:number;z:number;d:number}>};
+  const {x:cx,z:cz}=car.position;
+  return traffic.flatMap(c=>{
+    const {x,z}=c.pose.position,ahead=mine.find(m=>Math.hypot(m.x-x,m.z-z)<2.2);
+    if(c.speed<1||ahead&&Math.cos(ahead.h-c.pose.heading)>.5)return [];
+    for(const q of inner.wayAhead(inner.drivers.find(d=>d.car.id===c.id)!,80)){
+      if(q.d<0)continue;
+      if(Math.hypot(q.x-cx,q.z-cz)<2)return [];
+      if(!mine.some(m=>Math.hypot(m.x-q.x,m.z-q.z)<2.2)&&!lane.some(m=>Math.hypot(m.x-q.x,m.z-q.z)<1.6))continue;
+      const seconds=Math.max(0,q.d-c.halfLength)/c.speed;
+      return seconds<=5?[{id:c.id,kind:c.kind,x,z,far:Math.hypot(x-cx,z-cz),speed:c.speed,seconds,why:why.get(c.id)??''}]:[];
+    }
+    return [];
+  });
 }
 
 /** What a question's words say its lights show: of the lights, not of a car or a road's name ("on Green Lane"). */
