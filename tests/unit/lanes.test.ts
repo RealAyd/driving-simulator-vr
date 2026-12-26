@@ -169,6 +169,18 @@ describe('the way at a line and past what is parked',()=>{
     let least=Infinity;for(let s=1;s<line.length-1;s+=.25){const p=line.at(s);least=Math.min(least,Math.hypot(p.x-152.2,p.z-25.1))}
     expect(least).toBeGreaterThan(2.4);
   },60_000);
+
+  // Before: moving over from 35 m before it, .04 m from the middle line where it stopped for the one coming (Brentwood 1), .5 m out of its lane
+  // for someone stepping out (Ullapool 1).
+  for(const [id,challenge,x,z,lane] of [['brentwood-1','queens-road-meeting',862.8,-849.2,1.55],['ullapool-1','terrace-pedestrian',-297.8,322.7,1.4]] as const)it(`stops in its lane behind what is parked, and goes out round it from there (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id===challenge)!.place['held']!.pause.at)!,p=line.at(s),f=line.dir(s);
+    const at=place.roads.map(r=>sampleRoad(r,p.x,p.z)).filter(k=>Math.abs(k.direction.x*f.x+k.direction.z*f.z)>.9).sort((a,b)=>a.distance-b.distance)[0]!;
+    expect(at.distance,'from the middle of the road where it stops').toBeGreaterThan(lane);
+    let least=Infinity,turn=0;for(let u=s;u<s+45;u+=.25){const q=line.at(u);least=Math.min(least,Math.hypot(q.x-x,q.z-z));turn=Math.max(turn,line.turn(u))}
+    expect(least,'from the middle of what is parked').toBeGreaterThan(2.3);
+    expect(turn,'the sharpest it turns on the way out').toBeLessThan(.3);
+  },60_000);
 });
 
 describe('a question on the move',()=>{
