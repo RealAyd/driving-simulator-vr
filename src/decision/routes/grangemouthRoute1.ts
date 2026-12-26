@@ -55,7 +55,7 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'caledon-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CALEDON_RIGHT_CAR)},
     {id:'beancross-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(BEANCROSS_ROUNDABOUT_CAR)},
     {id:'wood-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(WOOD_ROUNDABOUT_CAR)},
-    {id:'dundas-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(DUNDAS_LEFT_CAR)},
+    {id:'dundas-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(DUNDAS_LEFT_CAR),signals:[{from:p(995.5,-726.3),to:p(947.7,-778.6),side:'off'}]},
     {id:'station-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(STATION_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],

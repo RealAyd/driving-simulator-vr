@@ -125,3 +125,62 @@ test('G72: driven with the headset\'s own controllers, paused from them, and its
   await expect.poll(inHeadset,{timeout:20_000}).toBe(true);
   expect(await read(page,'session()')).toBe('running');
 });
+
+test('G72: in the headset the driver looks along the car whichever way it faces: going in, going in again, and after Recentre',async({page})=>{
+  test.setTimeout(240_000);
+  await page.route(/babylonjs\.com/,r=>r.abort());
+  await page.addInitScript(()=>localStorage.setItem('dp-tour-drive','1'));
+  // The car is turned while the headset is asked for, so it faces `faces` when the driver goes in. How far round from the way it faces they look
+  // (degrees) is read a few pictures later, and again after Recentre; then the car is
+  // turned back, before the drive ends for having left its route, and the drive paused.
+  await page.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{
+    const w=window as any,xr=(navigator as any).xr,ask=xr.requestSession.bind(xr),yaw=(m:ArrayLike<number>)=>Math.atan2(-m[8]!,m[10]!)*180/Math.PI;
+    w.faces=258;
+    xr.requestSession=async(...a:unknown[])=>{
+      const d=w.__drivingPractice,{scene}=d.stillScene(),{x,z}=d.vehicle().position;
+      d.placeCar(x,z,w.faces);await new Promise(r=>setTimeout(r,500));
+      const session=await ask(...a),looks:unknown[]=[];w.looks=null;let n=0;
+      const look=()=>{const car=yaw(scene.getTransformNodeByName('driver-seat').computeWorldMatrix(true).m);return {car:Math.round(car+360)%360,off:Math.round(Math.abs((yaw(scene.activeCamera.computeWorldMatrix(true).m)-car+540)%360-180))}};
+      const seen=scene.onAfterRenderObservable.add(()=>{
+        if(scene.activeCamera.getClassName()!=='WebXRCamera')return;
+        n++;
+        if(n===3){looks.push(look());window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyC',key:'c',bubbles:true}))}
+        if(n===5){looks.push(look());d.placeCar(x,z,0)}
+        if(n===8){w.looks=looks;scene.onAfterRenderObservable.remove(seen);document.getElementById('hud-pause')!.click()}
+      });
+      return session;
+    };
+  }));
+  const looks=async(faces:number,when:string)=>{
+    await expect.poll(()=>page.evaluate(()=>(window as any).looks),{timeout:40_000}).not.toBeNull();
+    expect.soft(await page.evaluate(()=>(window as any).looks),`${when}, the car facing ${faces}: at once, and after Recentre`).toEqual([{car:faces,off:0},{car:faces,off:0}]);
+    await expect.poll(()=>page.evaluate(()=>!!(window as any).headset.activeSession)).toBe(false);
+  };
+  await enter(page,'./?tiles=0&quality=phone');
+  await looks(258,'going in');
+  for(const faces of [0,90,180,258]){
+    await page.evaluate(f=>{const w=window as any;w.faces=f;w.looks=null},faces);
+    await page.locator('#resume-button:visible,#retry-button:visible').click();
+    await looks(faces,'going in again');
+  }
+});
+
+test('G72: in a headset each mirror is drawn when the head turns to it',async({page})=>{
+  await page.route(/babylonjs\.com/,r=>r.abort());
+  await enter(page,'./?tiles=0');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
+  const drawn=(id:string)=>page.evaluate(id=>(window as any).__drivingPractice.mirrors().find((m:any)=>m.id===id).active,id);
+  // Degrees to the left of straight ahead.
+  const look=(yaw:number)=>page.evaluate(a=>(window as any).headset.quaternion.set(0,Math.sin(a/2),0,Math.cos(a/2)),yaw*Math.PI/180);
+  await look(35);
+  await expect.poll(()=>drawn('left-door'),{timeout:30_000}).toBe(true);
+  // (Its own picture: the street behind, where a glass never drawn is one colour all over.)
+  await expect.poll(()=>page.evaluate(async()=>{
+    const {scene}=(window as any).__drivingPractice.stillScene(),glass=scene.getMeshByName('mirror-glass-left-door').material.emissiveTexture,px=await glass.readPixels();
+    const colours=new Set<number>();for(let i=0;i<px.length;i+=4)colours.add(px[i]>>4<<8|px[i+1]>>4<<4|px[i+2]>>4);
+    return colours.size;
+  }),{timeout:30_000}).toBeGreaterThan(20);
+  await look(-80);
+  await expect.poll(()=>drawn('left-door'),{timeout:30_000}).toBe(false);
+  expect(await drawn('right-door')).toBe(true);
+});
