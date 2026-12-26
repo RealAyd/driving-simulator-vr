@@ -181,6 +181,27 @@ describe('the way at a line and past what is parked',()=>{
     expect(least,'from the middle of what is parked').toBeGreaterThan(2.3);
     expect(turn,'the sharpest it turns on the way out').toBeLessThan(.3);
   },60_000);
+  // Before: out of the right turn over the end of the side road's middle line, 1.2 m for 4 m (Alness 1), .5 m for 4 m (Hull 1).
+  for(const [id,x,z] of [['alness-1',811.4,-631.9],['hull-1',-534.7,586.5]] as const)it(`turns right into a side road on its own half (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),line=new Line(decisionPath(place,route,keepClear)!);
+    let near=0,most=0;for(let s=1;s<line.length-1;s+=.25){const p=line.at(s);if(Math.hypot(p.x-x,p.z-z)<1.5){near++;most=Math.max(most,overMiddle(place,p,line.dir(s)))}}
+    expect(near).toBeGreaterThan(0);expect(most).toBeLessThan(.3);
+  },60_000);
+  // Before: about .4 m further in, where the two halves of Kingsway join: a car coming the other way was passed .21 m off.
+  it('keeps to its side where two halves of a road join (rochdale-manchester-1)',async()=>{
+    const route=ALL_ROUTES.find(r=>r.id==='rochdale-manchester-1')!,{place,keepClear}=await loadScene(route),line=new Line(decisionPath(place,route,keepClear)!);
+    // (Kingsway's halves meet here: how far to the left of that point the middle of the car goes by.)
+    let near=Infinity;for(let s=0;s<line.length;s+=.25){const p=line.at(s);near=Math.min(near,Math.hypot(p.x-104.2,p.z-326.9))}
+    expect(near,'from where the halves meet').toBeGreaterThan(1.1);
+  },60_000);
+  // Before: over to the middle line, .1 m from it, 10 to 20 m before the road parts into two halves.
+  for(const [id,challenge] of [['birmingham-kingstanding-1','dyas-crossing'],['tunbridge-wells-1','meadow-lights'],['norwich-peachman-way-1','peachman-north-pedestrian'],['sheffield-handsworth-1','furnace-lane-lights'],['arbroath-1','westway-crossing'],['stranraer-1','lewis-mini'],['barry-1','mileniwm-lights'],['salisbury-2','castle-roundabout'],['bedford-2','manton-crossing']] as const)it(`keeps to its lane up to where the road parts (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    const c=route.challenges.find(c=>c.id===challenge)!,points=placeRoutePoints(route,path);
+    // (The nearest it is at any of its questions.)
+    const near=Math.min(...c.stages.map(st=>{const s=points.get(c.place[st.id]!.pause.at)!;return -overMiddle(place,line.at(s),line.dir(s),-9)}));
+    expect(near,'from the middle line').toBeGreaterThan(.25);
+  },60_000);
   // Before: still coming back in, .10 and .04 m from the middle of the road where it stopped, 15 to 19 m past a parked car.
   for(const [id,challenge,stage] of [['chelmsford-2','primrose-emerge','line'],['isle-of-skye-portree-1','home-farm-pedestrian','held']] as const)it(`is back in its lane at a stop past what is parked (${id})`,async()=>{
     const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
