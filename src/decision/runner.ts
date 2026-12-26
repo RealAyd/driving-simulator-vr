@@ -372,6 +372,8 @@ const END_WAIT=30;
 const PACE_LEAST=.4,PACE_MARGIN=.6;
 /** The road user a stage waits for stands this far (metres) short of its point until the car is there. */
 const HOLD_SHORT=4;
+/** Slower than this (m/s) for traffic, coming up to its line, the car may stand short of it. */
+const SLOWED=4.5;
 /** Someone on foot the stage waits for stands this far (metres) short of their point until the car is there. */
 const HOLD_ON_FOOT=.8;
 /** For a car on the move, someone on foot there too early stands no further short of it than this (metres): near enough for the
@@ -977,7 +979,9 @@ export class DecisionRunner{
     }
     // (The car stood just short of its line, for traffic already on the roundabout: how long is unknown, so the road user slows to stand
     // where it is held. Timed as if the car were rolling up, it came on at full speed and was past its point: Hendon 2, Grantham Somerby 1.)
-    if(hold===HOLD_SHORT&&place.pause.kind==='stop'&&speed<.5){const most=Math.sqrt(2*EASE*Math.max(0,left-hold));x.pace=most<.3?0:Math.min(x.pace,most)}
+    // (And from when it slows for them: begun only once the car stood, a road user at full speed slid past where it is held. Dumbarton 1,
+    // the end of Main Street: 2 m past its point.)
+    if(hold===HOLD_SHORT&&place.pause.kind==='stop'&&(speed<.5||speed<SLOWED&&d>AT_LINE&&this.heldBy.startsWith('traffic '))){const most=Math.sqrt(2*EASE*Math.max(0,left-hold));x.pace=most<.3?0:Math.min(x.pace,most)}
   }
 
   /** Seconds the road user of a moment has stood at the line of a roundabout for the learner's car, held up. */
