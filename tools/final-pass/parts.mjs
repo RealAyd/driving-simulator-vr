@@ -64,8 +64,8 @@ export function partsOf(ids,checks=''){
 export function others(ids,how){
   const [n,at,t]={yes:[6,2," -t 'pattern 4\\)'"],all:[16,2," -t 'pattern|Skip ahead'"],full:[18,1,'']}[how];
   const parts=Array.from({length:n},(_,i)=>({name:`others-${i+1}`,not:ids,run:Array.from({length:3*at},(_,j)=>({tool:'drives',cmd:`ROUTES={others ${i*3*at+j+1}/${n*3*at}} ${vitest('unit/decisionDrive.centre')}${t}`}))}));
-  // (`full`: a whole final pass, the browser suite aside, with these routes first.)
-  return how==='full'?[...parts,...PARTS.filter(p=>!p.browser&&!/^drives/.test(p.name))]:parts;
+  // (`full`: a whole final pass, with these routes first.)
+  return how==='full'?[...parts,...PARTS.filter(p=>!/^drives/.test(p.name))]:parts;
 }
 
 // parts.mjs [<part of a name>] [<routes, commas between; all: every drive; nothing: every part>] [<checks, commas between>] [<yes, all or full: the others too>]
