@@ -1898,6 +1898,14 @@ export class Traffic implements SimModule{
     car.parked=false;car.speed=at.leg.cruise*.8;
     const driver:Driver={car,leg:at.leg,s:at.s,lat:at.leg.lane,next:null,dwell:0,served:new Set(),waited:0,...(at.on?{upcoming:at.on,goes:'never',goesAge:0}:{})};
     this.place(driver);
+    // (Near the end of a road of several lanes, already in the one for where it goes: come in in the other, it went over at the last moment, and was
+    // still between the two at the roundabout. Swindon, Whitehill Way. Not for a question's traffic: that is as it was looked at.)
+    const {leg}=driver,{road}=leg;
+    if(!this.options.ways&&road&&kind!=='cycle'&&lanesOn(road,leg.dir)>1&&leg.lengths.at(-1)!-at.s<LANE_AHEAD){
+      const to=driver.upcoming=this.choose(leg,kind,learner,car.pose);
+      driver.signal=this.signalFor(leg,to);
+      if(to){leg.lane=driver.lat=this.laneTo(leg,to,road);leg.laneFor=to;this.place(driver)}
+    }
     return driver;
   }
 
