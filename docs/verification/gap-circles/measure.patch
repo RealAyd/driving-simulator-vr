@@ -1,0 +1,50 @@
+diff --git a/tests/unit/decisionDrive.ts b/tests/unit/decisionDrive.ts
+index 192f5fc39..c7426c0a2 100644
+--- a/tests/unit/decisionDrive.ts
++++ b/tests/unit/decisionDrive.ts
+@@ -188,11 +188,24 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
+         return !!disturbs({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,way:background?.way(c.id)??[]},{x:car.position.x,z:car.position.z,heading:car.heading},samples(path,s,s+45),
+           who?.present&&who.started?{x:who.pose.position.x,z:who.pose.position.z,meets:metresToMeet(samples(path,s,s+20),who.path,who.travelled),speed:who.def.speed}:null);
+       });
++      const inGap=others().filter(c=>{
++        if(by?.has(c.id))return false;
++        // (Nor one standing at its own red light or line, off everyone's way, where nothing says that nobody is there: runner.ts, atOwnLine.)
++        if(runner.atOwnLine(c.id))return false;
++        const dx=c.pose.position.x-car.position.x,dz=c.pose.position.z-car.position.z;
++        const towards=-(Math.sin(c.pose.heading)*dx-Math.cos(c.pose.heading)*dz)>0;
++        // (Within 45 m: what is in the picture; one far up the road is not.)
++        if(!(dx*fx+dz*fz>-3&&Math.hypot(dx,dz)<45&&towards&&((globalThis as any).__gaps?.[p.challenge.id]??[]).some((q:any)=>Math.hypot(c.pose.position.x-q.x,c.pose.position.z-q.z)<q.radius)))return false;
++        // (And only where it is anything to the question: the third of a queue round a roundabout is not, nor one in the next street.)
++        const s=(runner as unknown as {carS():number}).carS(),who=p.place.when&&actors.get(p.place.when.actor);
++        return !!((c as any).__d=disturbs({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,way:background?.way(c.id)??[]},{x:car.position.x,z:car.position.z,heading:car.heading},samples(path,s,s+45),
++          who?.present&&who.started?{x:who.pose.position.x,z:who.pose.position.z,meets:metresToMeet(samples(path,s,s+20),who.path,who.travelled),speed:who.def.speed}:null));
++      });
+       pauses.push({signal:signals.at(-1)??'off',own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
+         traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
+         user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started,present:a.present,heading:a.pose.heading,speed:a.started?a.speed:0}])),
+         lights:lights.stops.filter(q=>Math.hypot(q.lane.x-car.position.x,q.lane.z-car.position.z)<90).map(q=>({x:q.lane.x,z:q.lane.z,heading:q.heading,state:q.state})),
+-        quiet:[...inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`),...inFront(p).filter(f=>f.on!==null).map(f=>`${f.kind} ${f.id} in front, ${f.on!.toFixed(0)} m on`)],front:inFront(p)});
++        ...({inGap:inGap.map(c=>`${(c as any).__d}: ${c.kind} ${c.id} (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) ${c.speed.toFixed(1)} m/s`)} as any),quiet:[...inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`),...inFront(p).filter(f=>f.on!==null).map(f=>`${f.kind} ${f.id} in front, ${f.on!.toFixed(0)} m on`)],front:inFront(p)});
+     },
+     finished:r=>{result=r}
+   },ringWays(place,path));
+diff --git a/tests/unit/decisionDriveQ.test.ts b/tests/unit/decisionDriveQ.test.ts
+new file mode 100644
+index 000000000..b51e38668
+--- /dev/null
++++ b/tests/unit/decisionDriveQ.test.ts
+@@ -0,0 +1,14 @@
++import {it} from 'vitest';
++import {writeFileSync} from 'node:fs';
++import {routesWanted} from './routesWanted';
++import {asDriven,drive} from './decisionDrive';
++const e=(globalThis as any).process.env;
++import {readFileSync} from 'node:fs';
++(globalThis as any).__gaps=JSON.parse(readFileSync('/tmp/claude-0/s/176942545815/scratchpad/gaps.json','utf8'))[e.ID!]??{};
++it('drive',async()=>{
++  const route=await asDriven(routesWanted(e.ID,undefined)[0]!),rows:any[]=[];let k=0;
++  (globalThis as any).__driveTrace=(x:any)=>{if(k++%15===0)rows.push([+x.t.toFixed(2),+x.car.position.x.toFixed(1),+x.car.position.z.toFixed(1),+x.car.speed.toFixed(2),x.heldBy,x.state,x.actors.filter((a:any)=>Math.hypot(a.x-x.car.position.x,a.z-x.car.position.z)<70).map((a:any)=>[a.id,+a.x.toFixed(1),+a.z.toFixed(1),+a.speed.toFixed(2),a.pace,+a.travelled.toFixed(1)]),x.traffic.filter((c:any)=>Math.hypot(c.x-x.car.position.x,c.z-x.car.position.z)<40).map((c:any)=>[c.id,+c.x.toFixed(1),+c.z.toFixed(1),+c.speed.toFixed(1),c.why])])};
++  const t0=Date.now(),skip=e.SEED.endsWith("s"),seed=parseInt(e.SEED),r:any=await drive({},null,seed<0?0:30,seed<0?undefined:seed,route,skip);
++  writeFileSync(e.OUT,JSON.stringify({id:e.ID,seed,took:(Date.now()-t0)/1000,closestTraffic:r.closestTraffic,who:r.closestTrafficWho,closest:r.closest,closestWho:r.closestWho,stand:r.longestStand,standAt:r.standAt,passed:r.result?.passed,faults:r.result?.faults?.length,driven:r.driven,red:r.redAt,off:r.offAt,hits:r.fixedHits,met:r.metWho,
++    pauses:r.pauses.map((p:any)=>({k:p.at.challenge.id+'/'+p.at.stage.id,kind:p.at.place.pause.kind,lights:p.at.place.lights,who:p.at.place.when?.actor,off:p.at.place.when?+Math.hypot(p.actors[p.at.place.when.actor].x-p.at.place.when.at.x,p.actors[p.at.place.when.actor].z-p.at.place.when.at.z).toFixed(2):null,t:+p.t.toFixed(2),v:+p.car.speed.toFixed(2),x:+p.car.position.x.toFixed(1),z:+p.car.position.z.toFixed(1),quiet:p.quiet,gap:p.inGap})),rows}));
++},3_600_000);
