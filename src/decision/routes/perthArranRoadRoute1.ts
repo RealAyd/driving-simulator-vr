@@ -595,7 +595,8 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
       starts:[{actor:'cyclist',at:p(389.8,-173.7),delay:0}],
       endAt:p(312.8,-229.5),
       selfCancel:false,
-      quiet:[{x:313,z:-229,radius:30}],
+      // (And the cyclist's way up to the car: everyday cars standing in it held the cyclist up, and the car at the kerb with it.)
+      quiet:[{x:313,z:-229,radius:30},{x:350,z:-202,radius:22},{x:385,z:-177,radius:26},{x:420,z:-151,radius:32}],
       place:{
         approach:{pause:{kind:'moving',at:p(333,-214.7)},frame:{yaw:-15,pitch:28},state:'On Bute Drive.'},
         stopped:{pause:{kind:'stop',at:p(312.8,-229.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -746,7 +747,8 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
       instructAt:p(312.8,-229.5),
       starts:[{actor:'cyclist',at:p(389.8,-173.7),delay:0}],
       endAt:p(284.5,-250.1),
-      quiet:[{x:313,z:-229,radius:34}],
+      // (And the cyclist's way up to the car, as above.)
+      quiet:[{x:313,z:-229,radius:34},{x:350,z:-202,radius:22},{x:385,z:-177,radius:26},{x:420,z:-151,radius:32}],
       place:{
         check:{pause:{kind:'stop',at:p(312.8,-229.5)},when:{actor:'cyclist',at:p(330.6,-217.9)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(312.8,-229.5)},when:{actor:'cyclist',at:p(282.1,-251.9)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}

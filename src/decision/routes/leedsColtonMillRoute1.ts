@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'stile-hill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(412.4,422.6)},when:{actor:'stile-hill-roundabout-car',at:p(387.2,412.8)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
-  'cracked-egg-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(345.1,72.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'cracked-egg-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(344.8,74.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Stile Hill Way. They are red.'}},
   'skyliner-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-243.1,-418.2)},when:{actor:'skyliner-roundabout-car',at:p(-243.0,-440.8)},frame:{yaw:-60,pitch:40,shift:6},
     state:'At the give way line of the roundabout.'}},
@@ -131,7 +131,7 @@ export const LEEDS_COLTON_MILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       endAt:p(339.0,-3.1),
       quiet:[{x:382,z:9,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(345.1,72.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Stile Hill Way.'},
+        approach:{pause:{kind:'moving',at:p(344.8,74.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Stile Hill Way.'},
         line:{pause:{kind:'stop',at:p(349.7,52.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(349.7,52.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

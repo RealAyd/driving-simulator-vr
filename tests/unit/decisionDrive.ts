@@ -293,8 +293,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
 
 /**
  * What is wrong with where a pause's road user is, if anything. It is at its point; or, the car standing at a line, one
- * that had to be waited for is out of the car's way already (it is asked about as soon as it has gone by, not once it is far
- * off), and one to wait for is still coming, with a second at least to judge it. But one from the left at a mini-roundabout goes first only
+ * that had to be waited for is out of the car's way already (short of its point or well past it: "go" is not asked while somebody
+ * else still comes near, and it drives on meanwhile), and one to wait for is still coming, with a second at least to judge it. But one from the left at a mini-roundabout goes first only
  * for being on it already, and it is less than a second across: that one has its front on it, is not yet in the car's way, and the car
  * stands at its line (the scene stands still while it is judged).
  */
@@ -304,9 +304,22 @@ export function misplaced(p:Awaited<ReturnType<typeof drive>>['pauses'][number])
     :`${p.at.challenge.id}/${p.at.stage.id}: ${w.actor} from the left, its front ${u.onMini.toFixed(1)} m from the mini-roundabout, ${u.meets?.toFixed(1)??'never'} m short of the car's way, the car ${u.atLine?'':'not '}at its line`;
   if(!w||!u||u.off<2)return null;
   const who=`${p.at.challenge.id}/${p.at.stage.id}: ${w.actor} ${u.off.toFixed(0)} m from its point`;
-  if(p.at.place.pause.kind!=='stop'||u.left<0)return who;
+  if(p.at.place.pause.kind!=='stop')return who;
   if(p.at.stage.safe==='go')return u.meets===null?null:`${who}, not yet out of the car's way`;
+  if(u.left<0)return who;
   return u.meets!==null&&u.meets>=u.speed?null:`${who}, already in the car's way or not coming`;
+}
+
+/** What a question's words say its lights show: of the lights, not of a car or a road's name ("on Green Lane"). */
+const COLOUR_SAID=/\b(?:are|is|at|on|to|turned|gone|stay) (red|green|amber)\b(?! [A-Z])/;
+/** What is wrong with the learner's own lights at a pause, if anything: another colour than the question's words say, or, where they name
+ * none, than it is set to be asked at. (Red and amber is neither.) */
+export function miscoloured(p:Awaited<ReturnType<typeof drive>>['pauses'][number]):string|null{
+  const l=p.at.challenge.lights,set=p.at.place.lights,moving=p.at.place.pause.kind==='moving';
+  const said=COLOUR_SAID.exec(p.at.place.state)?.[1]??(set==='late-amber'?'amber':set==='red'&&!moving?undefined:set);
+  if(!l||!said)return null;
+  const own=p.lights.map(q=>({...q,off:Math.hypot(q.x-l.x,q.z-l.z)})).sort((a,b)=>a.off-b.off)[0],shows=own&&own.off<15?own.state:'nothing';
+  return shows===said?null:`${p.at.challenge.id}/${p.at.stage.id}: said to be ${said}, the lights show ${shows}`;
 }
 
 export const segDistance=(a:{x:number;z:number},b:{x:number;z:number},p:{x:number;z:number})=>{
