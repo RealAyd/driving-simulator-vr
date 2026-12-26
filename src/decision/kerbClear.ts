@@ -41,8 +41,9 @@ import data from './kerbClear.json';
  * erith-london-route-1 (27.9, 247.8); boston-route-1 (309.6, -82.3); goodmayes-london-route-1 (-294.9, 258.7);
  * taunton-route-1 (170, 138.9); irvine-route-1 (-337.5, -11.3), (-339, -6.7), (-340.9, -1.7); larne-route-1 (281.4, -113.6).
  * Parked along the kerb instead, at the second (x, z) of the four, by hand (26 December 2026; tools/looks/questions.cjs --people):
- * between the learner and someone stepping out, halifax-route-1 and blackburn-with-darwen-route-1; a dark car right behind them,
- * scarborough-, ipswich-, newton-abbot-, newport-gwent-, ullapool-, kirkcaldy-, burgess-hill- and newtownards-route-1.
+ * between the learner and someone stepping out, blackburn-with-darwen-route-1; a dark car right behind them, scarborough-, ipswich-,
+ * newton-abbot-, newport-gwent-, ullapool-, kirkcaldy-, burgess-hill- and newtownards-route-1. Taken away, as at none of four places
+ * further along did the traffic get by the learner in every drive: halifax-route-1 (10.5, 66.5), which hid them.
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
