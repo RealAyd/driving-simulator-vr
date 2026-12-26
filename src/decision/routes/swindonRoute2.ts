@@ -65,7 +65,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [261,535],[206,662],[50,493],[111.3,470],[111.3,442]]),
   // Pulled in to the kerb on Mustang Way on the straight past Eriskay Place (no side roads along this stretch,
   // and room for the cyclist to pass).
-  shifts:[{from:p(381.5,-406.5),to:p(403.4,-420.2),left:.5},
+  shifts:[{from:p(447.1,-493.1),to:p(457.6,-498.8),left:-1,ease:8},{from:p(381.5,-406.5),to:p(403.4,-420.2),left:.5},
     // (Up Tower Road, clear of the car parked on the left, and wide of the kerb round the corner after it.)
     {from:p(22,48.3),to:p(19.1,40),left:-.5},{from:p(14.9,32),to:p(11,28.5),left:-.5},
     // (Left at the corner of Mustang Way, wide of its kerb, which the line clipped.)

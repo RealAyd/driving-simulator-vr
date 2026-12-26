@@ -68,7 +68,7 @@ export const PONTEFRACT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // On the crossing on Colorado Way, from the far (north) kerb across the car's lane, on the red.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[16.1,130.1],[13.9,139.7],[11,139]])},
-    {id:'keystone-car',name:'green car',colour:'#15803d',speed:8,path:pts(KEYSTONE_CAR)},
+    {id:'keystone-car',name:'green car',colour:'#15803d',speed:8,path:pts(KEYSTONE_CAR),signals:[{from:p(-202.3,-218.9),to:p(-245.4,-250.9),side:'off'}]},
     // Behind the car along Colorado Way, past it at the kerb, and on towards the crossing.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring2-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING2_CAR)},

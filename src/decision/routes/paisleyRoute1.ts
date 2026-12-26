@@ -152,10 +152,10 @@ export const PAISLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the direction is given, so it comes round whatever traffic held the car up on the way.)
       starts:[{actor:'burnbrae-car',at:p(-68.4,-47.1),delay:0}],
       endAt:p(-20.3,52.0),
-      // (And until it is round the corner off Burnbrae Drive: nose to nose there with a car coming out, neither could go on.)
-      quietUntil:p(51,137),
+      // (And until the next one's are kept: nose to nose at the corner off Burnbrae Drive, or at the one into Hillhead Drive, neither car could go on.)
+      quietUntil:p(88,183),
       // The entry, the roundabout, Burnbrae Drive, where the red car comes from, and Burnbrae Drive, where the car goes.
-      quiet:[{x:-11.5,z:-10.4,radius:14},{x:-7.6,z:-8.3,radius:20},{x:-23.3,z:9.8,radius:18},{x:-20.3,z:52.0,radius:16},{x:8,z:122,radius:28}],
+      quiet:[{x:-11.5,z:-10.4,radius:14},{x:-7.6,z:-8.3,radius:20},{x:-23.3,z:9.8,radius:18},{x:-20.3,z:52.0,radius:16},{x:8,z:122,radius:28},{x:16,z:264,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(-34.6,-21.2)},frame:{yaw:0,pitch:22},state:'On Linwood Road, the roundabout at Burnbrae Drive ahead.'},
         line:{pause:{kind:'stop',at:p(-11.5,-10.4)},when:{actor:'burnbrae-car',at:p(-22.7,6.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -217,7 +217,8 @@ export const PAISLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Hillhead Drive, on the straight past Rootes Place',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(8.0,260.5),
+      // (Past the road on the left before it, or it seemed to mean that one.)
+      instructAt:p(-17.8,266.0),
       starts:[{actor:'cyclist',at:p(8.0,260.5),delay:0}],
       selfCancel:false,
       endAt:p(-68.2,330.0),
@@ -392,7 +393,7 @@ export const PAISLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn left (first exit)',
       where:'Saturn Avenue at the Griffin Avenue roundabout, the first exit, on to Griffin Avenue',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(125.3,-146.8),
+      instructAt:p(96.3,-112.5),
       // (Set going as the direction is given, so it comes round whatever traffic held the car up on the way.)
       starts:[{actor:'griffin-car',at:p(125.3,-146.8),delay:0}],
       endAt:p(125.7,-207.0),
@@ -464,7 +465,9 @@ export const PAISLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'pegasus-car',at:p(-139.7,-412.4),delay:5}],
       endAt:p(-213.0,-432.4),
       // The entry, the roundabout, Pegasus Avenue north, where the white car comes from, and Pegasus Avenue, where the car goes.
-      quiet:[{x:-187.5,z:-448.8,radius:14},{x:-191.9,z:-449.4,radius:34},{x:-186.4,z:-473.9,radius:24},{x:-214,z:-478,radius:24},{x:-213.0,z:-432.4,radius:16}],
+      quiet:[{x:-187.5,z:-448.8,radius:14},{x:-191.9,z:-449.4,radius:34},{x:-186.4,z:-473.9,radius:24},{x:-214,z:-478,radius:24},{x:-213.0,z:-432.4,radius:16},{x:-186,z:-208,radius:18}],
+      // (And until it is round the next corner: stopped there for a bus coming round, the car had the one behind drive up beside it.)
+      quietUntil:p(-187,-175),
       place:{
         approach:{pause:{kind:'moving',at:p(-165.9,-435.9)},frame:{yaw:0,pitch:22},state:'On Griffin Avenue, the roundabout with Pegasus Avenue ahead.'},
         line:{pause:{kind:'stop',at:p(-187.5,-448.8)},when:{actor:'pegasus-car',at:p(-187.4,-471.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

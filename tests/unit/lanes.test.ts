@@ -7,7 +7,8 @@ import {ALL_ROUTES} from '../../src/decision/routes';
 import {giveWayWhereWaited} from '../../src/decision/giveWay';
 import {lightLine} from '../../src/decision/runner';
 import {standsAtLine} from '../../src/decision/atLine';
-import {linesOn,Way} from '../../src/decision/stopLines';
+import {linesOn,Way,withStops} from '../../src/decision/stopLines';
+import {placeRoutePoints} from '../../src/decision/routePoints';
 import {junctionMouths,mouthTriangles} from '../../src/world/junctionControls';
 import {pointAtAlong,roadHalfWidth,sampleRoad} from '../../src/world/roadGeometry';
 import {dividerOf,giveLanes,laneMiddle,lanesEach,lanesFor,lanesOn} from '../../src/world/roadLanes';
@@ -167,5 +168,23 @@ describe('the way at a line and past what is parked',()=>{
     const route=ALL_ROUTES.find(r=>r.id==='exeter-1')!,{place,keepClear}=await loadScene(route),line=new Line(decisionPath(place,route,keepClear)!);
     let least=Infinity;for(let s=1;s<line.length-1;s+=.25){const p=line.at(s);least=Math.min(least,Math.hypot(p.x-152.2,p.z-25.1))}
     expect(least).toBeGreaterThan(2.4);
+  },60_000);
+});
+
+describe('a question on the move',()=>{
+  // Before: asked while the car was still crossing into its lane before the lights, .5 to 1 m over the line between two lanes.
+  for(const [id,challenge] of [['kendal-oxenholme-road-1','burton-lights'],['newport-isle-of-wight-1','medina-lights'],['melton-mowbray-1','norman-lights'],['derby-alvaston-3','raynesway-park-lights'],['west-didsbury-manchester-1','princess-lights-east'],['greenock-1','brougham-lights']] as const)it(`is asked with the car in one lane (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    const app=withStops(place,route,path),c=app.challenges.find(c=>c.id===challenge)!,s=placeRoutePoints(app,path).get(c.place[c.stages[0]!.id]!.pause.at)!,p=line.at(s),f=line.dir(s);
+    const [road,at]=place.roads.map(r=>[r,sampleRoad(r,p.x,p.z)] as const).filter(([,k])=>Math.abs(k.direction.x*f.x+k.direction.z*f.z)>.9).sort((a,b)=>a[1].distance-b[1].distance)[0]!;
+    const dir=at.direction.x*f.x+at.direction.z*f.z>0?1:-1,left=-dir*at.lateral,half=roadHalfWidth(road);
+    let over=0;for(let i=1;i<lanesOn(road,dir);i++){const edge=half-i*road.lanes.width;over=Math.max(over,Math.min(left+.875-edge,edge-left+.875))}
+    expect(over).toBeLessThan(.3);
+  },60_000);
+  // Before: two cars parked further back had it 1.3 m over the middle when asked to hold back for the one coming.
+  it('about someone coming the other way is asked on the car\'s own side (Herne Bay 2, King Edward Avenue)',async()=>{
+    const route=ALL_ROUTES.find(r=>r.id==='herne-bay-2')!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id==='kea-meeting')!.place['approach']!.pause.at)!;
+    expect(overMiddle(place,line.at(s),line.dir(s))).toBeLessThan(.1);
   },60_000);
 });
