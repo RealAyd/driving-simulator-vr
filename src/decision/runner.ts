@@ -101,8 +101,9 @@ export interface RunnerScene{
    * when it can. */
   signals?():ReadonlyArray<{id:string;group:string;lane:{x:number;z:number};reach?:number;heading:number;state:string}>;
   /** Holds the lights at a stop line (near `at`) green for the car (or red: people crossing), or releases the hold
-   * (null). `others`: stop lines on the ways of road users about to be met, green for them. */
-  holdLights?(at:Vec2|null,aspect?:'green'|'red'|'all-green',others?:readonly Vec2[]):void;
+   * (null). `others`: stop lines on the ways of road users about to be met, green for them. `red`: those of the set that stay red, all the
+   * rest of it green. */
+  holdLights?(at:Vec2|null,aspect?:'green'|'red'|'all-green',others?:readonly Vec2[],red?:readonly Vec2[]):void;
   /** Where the head of the traffic light at a stop line (near `at`) stands. */
   lightHead?(at:Vec2):Vec2|null;
   /** Whether the car can be put here without touching anything fixed (a bollard, a parked car, a wall). */
@@ -434,6 +435,17 @@ export function nearer(a:Box,b:Box,than:number):boolean{
 }
 /** And for one on the move coming near (comingNear.ts). */
 const NEARING_WAIT=10;
+/** Traffic out of a crossing road, from its lights: looked at this far on, and over the car's way within this of it (metres); that way from the
+ * car's own lights to the scenario's end, at least this far, and straight on this far; this much further for lights on its way out (metres). */
+const ACROSS_REACH=42,OVER_WAY=2.5,ACROSS_LEAST=10,STRAIGHT_ON=46,ACROSS_OUT=20;
+/** One line on the crossing road comes before another where that is ahead of it, further than this (metres), and no more to the side than its lane and
+ * this much of the way there. */
+const FIRST_LINE=4,FIRST_BENDS=.12;
+/** Lights are the car's own side's, or the side's opposite, where their headings are this near the car's or its opposite (cosine: 45°). */
+const SAME_SIDE=.7,OTHER_SIDE=.7;
+/** A scenario's lights are the car's own where it goes over their line no further than this before its first question (metres), and before its end:
+ * others are only those a road user it names comes through. */
+const OWN_BEFORE=250;
 /** Longest wait at a line for background traffic ahead to clear the junction before the scene stops (seconds). */
 const CLEARING=6;
 /** And for a bus going round there, when the answer is to go: it is that much longer about it (longer than this from its middle, metres). */
@@ -1990,8 +2002,42 @@ export class DecisionRunner{
     const aspect=red?'red':own?.lightsAll&&!this.letOut?'all-green':'green',key=(at?`${at.x},${at.z},${aspect}`:'')+others.map(p=>`;${p.x},${p.z}`).join('');
     if(key===this.heldKey)return;
     this.heldKey=key;
-    this.scene.holdLights?.(at,aspect,others);
+    this.scene.holdLights?.(at,aspect,others,aspect==='all-green'&&own?this.leadAcross(own):[]);
   }
+
+  /**
+   * The stop lines of a question's lights that let traffic out of the crossing road, over the car's way through the junction: red while the
+   * rest of the set is green for the car. (Airdrie 1, Bank Street: a bus out of Broomknoll Street, a metre past the car's nose, both at
+   * green.) Not one on the car's own way out of there, nor one the road user the question names comes through. Of two one after the other on the
+   * crossing road, the first: at the second, in the middle of the junction, a car stood behind which others stood across the car's way.
+   */
+  private leadAcross(c:ChallengeDef):readonly Vec2[]{
+    const known=this.across.get(c);
+    if(known)return known;
+    const all=this.scene.signals?.()??[],own=this.ownLight(c),from=this.s(c.lights!),to=Math.max(from+ACROSS_LEAST,this.s(c.endAt)),facing=this.poseAt(from-3).heading;
+    if(from>this.s(c.endAt)||from<Math.min(...Object.values(c.place).map(p=>this.s(p.pause.at)))-OWN_BEFORE){this.across.set(c,[]);return []}
+    const way=Array.from({length:Math.ceil(to-from)+ACROSS_OUT+1},(_,i)=>({...this.poseAt(from+i),s:from+i}));
+    // (Its way as it turns, and straight on over the junction: who comes out crosses the one or the other.)
+    const crossed:Vec2[]=[...way.filter(p=>p.s<=to),...Array.from({length:STRAIGHT_ON},(_,d)=>({x:c.lights!.x+Math.sin(facing)*d,z:c.lights!.z-Math.cos(facing)*d}))];
+    const named=Object.values(c.place).flatMap(p=>{
+      const x=p.when&&this.scene.actor(p.when.actor);
+      return x&&this.route.actors.find(a=>a.id===p.when!.actor)?.kind!=='pedestrian'?this.lightsOn(p.when!.actor,x.path).map(l=>l.at):[];
+    });
+    const theirs=all.filter(q=>{
+      const {x,z}=q.lane,turn=Math.cos(q.heading-facing);
+      return q.group===own?.group&&q.id!==own.id&&turn<=SAME_SIDE&&turn>=-OTHER_SIDE&&!named.some(p=>p.x===x&&p.z===z)
+        &&!way.some(p=>p.s>from+3&&Math.hypot(p.x-x,p.z-z)<=(q.reach??2.5)&&Math.cos(q.heading-p.heading)>=.8);
+    });
+    const over=theirs.filter(({lane:{x,z},heading})=>Array.from({length:ACROSS_REACH-2},(_,i)=>i+2).some(d=>crossed.some(p=>Math.hypot(x+Math.sin(heading)*d-p.x,z-Math.cos(heading)*d-p.z)<OVER_WAY)));
+    const before=(q:typeof theirs[number])=>theirs.filter(o=>{
+      const dx=q.lane.x-o.lane.x,dz=q.lane.z-o.lane.z,fx=Math.sin(o.heading),fz=-Math.cos(o.heading),on=dx*fx+dz*fz;
+      return Math.cos(q.heading-o.heading)>SAME_SIDE&&on>FIRST_LINE&&on<ACROSS_REACH+FIRST_LINE&&Math.abs(dx*fz-dz*fx)<OVER_WAY+on*FIRST_BENDS;
+    });
+    const red=[...new Set(over.flatMap(q=>{const first=before(q);return first.length?first.filter(o=>!before(o).length):[q]}))].map(q=>({x:q.lane.x,z:q.lane.z}));
+    this.across.set(c,red);
+    return red;
+  }
+  private readonly across=new Map<ChallengeDef,readonly Vec2[]>();
 
   /**
    * The car's lights held red until the road user it waits for has come through, and that one stopped at a red light of its own in
