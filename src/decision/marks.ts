@@ -5,8 +5,9 @@ import type {ChallengeLogic,FaultLevel,RecordedFault,Stage,StageRule} from './as
  * stands unless a line of MARKS fits first.
  */
 
-/** So many minor faults in one scenario are a fail; and the same one for the third time in a drive is serious. */
-export const MINORS_FAIL=4,SAME_AGAIN=3;
+/** So many minor faults in one scenario are a fail, and more than so many in the whole drive; and the same one for the third time in a
+ * drive is serious. */
+export const MINORS_FAIL=4,MINORS_MOST=15,SAME_AGAIN=3;
 
 /** A slip as it was made: the rule it broke, where, and what was pressed after it up to the decision, and everything pressed in the scenario
  * so far. */
@@ -33,6 +34,8 @@ const MARKS:ReadonlyArray<{what:string;level:FaultLevel;fits:(q:Slip)=>boolean}>
     fits:q=>(q.rule.kind==='unsafe'||q.rule.kind==='distractor'&&q.rule.action==='speed-up')&&plainRed(q)},
   {what:'never looks in the blind spot on the side the car moves off to',level:'serious',
     fits:q=>!!q.challenge.turn&&never(q)===`blind-spot-${q.challenge.turn}`},
+  {what:'moves off without ever looking in the door mirror on that side',level:'serious',
+    fits:q=>MOVE_OFF.test(q.challenge.id)&&never(q)===`mirror-${q.challenge.turn}`},
   {what:'comes out of a side road without ever looking one way',level:'serious',
     fits:q=>/^look-/.test(never(q)??'')&&sideRoad(q)},
   {what:'joins a roundabout without ever looking right',level:'serious',
