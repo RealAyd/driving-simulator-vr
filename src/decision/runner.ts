@@ -46,6 +46,8 @@ export interface RunnerActor{
   /** On foot: how far along their way they next step out into the road (null: they have), and kept at the kerb there. */
   readonly kerb?:number|null|undefined;
   waitAtKerb?:boolean;
+  /** Its moments over and the learner's car in front, going its way: stops behind it. */
+  behindLearner?:boolean;
   /** At lights, there: they step out only while the traffic has red. */
   readonly crossesAtLights?:boolean;
   /** Seen waiting at the start of its path before it moves (set while its challenge is in hand). */
@@ -833,20 +835,16 @@ export class DecisionRunner{
    * roundabout.)
    */
   private behindTraffic():void{
-    const car=this.scene.car(),all=[...this.scene.traffic?.()??[],{id:'learner',...car,halfWidth:.9,halfLength:HALF_LENGTH}];
+    const all=this.scene.traffic?.()??[],car=this.scene.car();
     for(const a of this.route.actors){
       const x=this.scene.actor(a.id);
       if(a.kind==='pedestrian'||!x?.started||x.present===false||!('pace' in x)||x.travelled<=this.lastMark(a.id))continue;
       const own=a.kind==='cyclist'?.9:HALF_LENGTH,wide=a.kind==='cyclist'?.3:.9,way=samples(x.path,x.travelled+own,x.travelled+own+BEHIND_REACH);
+      // (The learner's car too, in front and going their way: ridden up to at the lights, it had the cyclist through its side. Exeter 1,
+      // Hennock Road. Level with them it is not waited for: it waits for them.)
+      const b=way[1],o=x.pose.position,l=b?Math.hypot(b.x-o.x,b.z-o.z)||1:1,ux=b?(b.x-o.x)/l:0,uz=b?(b.z-o.z)/l:0;
+      x.behindLearner=Math.sin(car.heading)*ux-Math.cos(car.heading)*uz>.5&&(car.x-o.x)*ux+(car.z-o.z)*uz>.3;
       for(const q of all){
-        // (The learner's car too, once it is in front and going their way: ridden up to at the lights, it had the cyclist through its
-        // side. Exeter 1, Hennock Road. Level with them it is not waited for: it waits for them.)
-        if(q.id==='learner'){
-          const b=way[1],o=x.pose.position;
-          if(!b||q.speed<0)continue;
-          const l=Math.hypot(b.x-o.x,b.z-o.z)||1,fx=(b.x-o.x)/l,fz=(b.z-o.z)/l;
-          if(Math.sin(q.heading)*fx-Math.cos(q.heading)*fz<.5||(q.x-o.x)*fx+(q.z-o.z)*fz<own+1)continue;
-        }
         const i=way.findIndex(p=>Math.hypot(p.x-q.x,p.z-q.z)<(q.halfLength??HALF_LENGTH)+.5);
         if(i<0)continue;
         // (Its middle that near the way, or its body over it: one in the other lane is no matter.)

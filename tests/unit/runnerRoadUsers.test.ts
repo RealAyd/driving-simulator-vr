@@ -151,22 +151,22 @@ describe('road users a question is about',()=>{
     expect(walk(4,-101,30).early,'one in the other lane').toBeGreaterThan(4);
   });
 
-  it('one whose moment is over stops behind the learner\'s car too, and not level with it (Exeter 1, Hennock Road: a cyclist through its side at the lights)',()=>{
+  it('one whose moment is over stops behind the learner\'s car too, and goes by where there is room (Exeter 1, Hennock Road: a cyclist through its side at the lights)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
-    const pace=(x:number,z:number)=>{
-      // (The learner's car at 0, 0, facing the way the cyclist goes, 0.6 m to its side; its moment 30 m back.)
-      const path=[{x,z:60},{x,z:-120}],travelled=60-z;
+    // (Riding `x` m to the side of the car's line, its moment behind it from the start; the car drives to its line and stops there.)
+    const ride=(x:number)=>{
+      const path=[{x,z:45},{x,z:-250}],car={x:0,z:0,speed:0,was:0};
       const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'rider',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
-        challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'rider',at:{x,z:50}}}},instructAt:at(-20),endAt:at(-150),quiet:[],passed:true,starts:[]}]};
-      const rider={started:true,present:true,travelled,speed:6.5,pace:null as number|null,path,pose:{position:{x,y:0,z},heading:0},setTiming:still,reset:still};
-      drive(route,line(at(0),at(-400),40),{rider},'none',.1);
-      return rider.pace??Infinity;
+        challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'rider',at:{x,z:44.9}}}},instructAt:at(-20),endAt:at(-150),quiet:[],passed:true,starts:[{actor:'rider',at:at(-.1),delay:0}]}]};
+      const rider=new PassingVehicle({...actorDefs(route)[0] as PassingVehicleActorDef,delaySeconds:1e9},()=>({pose:{position:{x:0,y:0,z:car.z},heading:0},halfWidth:.9,halfLength:2.15,speed:car.speed}));
+      let was=0,least=Infinity;
+      // (How far the front of the bicycle is behind the back of the car.)
+      drive(route,line(at(0),at(-400),40),{rider},'none',45,now=>{rider.fixedUpdate(now-was);was=now;return []},z=>{car.speed=(car.z-z)*60;car.z=z;if(rider.started)least=Math.min(least,rider.pose.position.z-.9-(z+2.15))});
+      return least;
     };
-    expect(pace(-.6,5),'right behind it').toBeLessThan(2.5);
-    expect(pace(-.6,25),'well back').toBeGreaterThan(5);
-    expect(pace(-.6,1),'level with it').toBe(Infinity);
-    expect(pace(-2.2,5),'room to go by').toBe(Infinity);
+    expect(ride(-.6),'behind it at its line').toBeGreaterThan(.5);
+    expect(ride(-2.2),'room to go by').toBeLessThan(-5);
   });
 
   it('one whose moment is over stops behind a car on its way, and not for one in the other lane (Chesterfield 1: into the back of one at red lights)',()=>{

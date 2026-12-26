@@ -55,6 +55,8 @@ export class PassingVehicle implements SimModule{
   /** Follows the learner's car when it is ahead on the path (keeping a gap of about a second), rather than only
    * braking for it: a car behind it on a decision route. Set by the app; not part of the scenario file. */
   followsLearner=false;
+  /** So does any road user of a decision once its moment is over, while the learner's car is in front (set by the runner). */
+  behindLearner=false;
   /** Drawn (and solid) while waiting to start, not only once moving: a car waiting at a junction. Set by the app. */
   shownWaiting=false;
   /** Its speed held to at most this now (m/s), or null: a decision test paces a road user to meet the learner's car
@@ -266,7 +268,7 @@ export class PassingVehicle implements SimModule{
     }
     let target=this.pace===null?this.cruise:Math.min(this.cruise,this.pace);
     if(this.speed>target)this.speed=Math.max(target,this.speed-1.5*dt);
-    if(this.def.yieldsToLearner&&this.learner&&this.followsLearner){
+    if((this.def.yieldsToLearner&&this.followsLearner||this.behindLearner)&&this.learner){
       const gap=this.gapToLearner();
       if(gap<Infinity){
         const ahead=Math.max(0,this.learner().speed??0);
@@ -364,6 +366,7 @@ export class PassingVehicle implements SimModule{
     this.s=0;
     this.on=0;
     this.waitAtKerb=false;
+    this.behindLearner=false;
     this.wanting=0;
     this.pace=null;
     this.waited=0;
