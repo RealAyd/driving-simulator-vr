@@ -58,7 +58,7 @@ describe('a side road beside a roundabout',()=>{
     const learner={pose:{position:{x:-106.5939106494926,y:0,z:289.40189014959054},heading:0},speed:0},still=new Map<string,number>();
     const traffic=new Traffic(loc,{count:30,parked:kerbFootprints(layoutTownscape(loc)!),learner:()=>learner,seed:2});
     let worst=0;
-    for(let t=0;t<490;t+=1/30){
+    for(let t=0;t<600;t+=1/30){
       traffic.fixedUpdate(1/30);
       for(const c of traffic.cars){
         const v=c.visible&&!c.parked&&c.speed<.2?(still.get(c.id)??0)+1/30:0;still.set(c.id,v);worst=Math.max(worst,v);

@@ -98,10 +98,6 @@ interface Driver{
   busyBy?:string|undefined;
   /** When it next asks whether its way out has since been taken (queuedOut). */
   outAt?:number;
-  /** How often it has been let slip by another since it last drove on. */
-  slips?:number;
-  /** The one it slips by now, its way taking it clear of that one (passes). */
-  passes?:Driver|undefined;
   /** The way it came: its way through the junction before this road, the road before that, and so on (the last few). */
   came?:Leg[]|undefined;
   /** The way on at the end of this road, chosen in good time before it (to signal for it). */
@@ -2066,8 +2062,9 @@ export class Traffic implements SimModule{
     // (But where it does not clear, all round a roundabout standing for each other, it goes.)
     if(!first){d.tight=tight;d.tries=2;return}
     d.tight=0;
-    first.passes=by?other:undefined;
-    first.slip=3;first.slips=(first.slips??0)+1;other.slip=0;other.stay={for:first,left:8};
+    // (And waved on: it stood out its turn at the line, for one that waited behind it.)
+    first.waved=Math.max(first.waved??0,6);
+    first.slip=3;other.slip=0;other.stay={for:first,left:8};
   }
   /** Whether a car's way takes it right past another standing there, their sides in one another by centimetres at most: beside it at the
    * one line, a queue behind them (Bradford, Toller Lane), or a bus out and a car in at a corner (Basildon, Paycocke Road). */
@@ -3010,12 +3007,14 @@ export class Traffic implements SimModule{
       // (As fast as its lane itself moves over, where a two-way road becomes a one-way street: behind it, its wheels were
       // over the kerb.)
       const over=d.leg.road&&dt>0&&d.leg.splitStart!==undefined&&d.s<(d.leg.easeStart??0)+2?Math.max(SIDEWAYS,Math.abs(laneAt(d.leg,d.s+car.speed*dt)-lane)/dt+LANE_CATCH):SIDEWAYS;
+      // (Slipping by another, it keeps its line: back over to its lane, it was in the same place as that one. Bradford, Toller Lane.)
+      if(d.slip)want=d.lat;
       d.lat+=Math.max(-over*dt,Math.min(over*dt,want-d.lat));
       const counted=d.heldBy;
       // Its whole body a little further on against every other vehicle's (a bus's corner sweeping round a turn, a car
       // waiting at a give way line beside the way in): hold where moving on would run into one it is not touching yet.
       // (On its way right past one, until it is: out of time half way, it stood there touching it.)
-      if(d.slip)d.slip=Math.max(d.passes?.stay?.for===d?dt:0,d.slip-dt);
+      if(d.slip)d.slip=Math.max(this.drivers.some(o=>o.stay?.for===d)?dt:0,d.slip-dt);
       if(d.stay){
         const o=d.stay.for,q=o.car.pose.position;d.stay.left-=dt;
         if(d.stay.left<=0||!o.car.visible||Math.hypot(q.x-pos.x,q.z-pos.z)>car.halfLength+o.car.halfLength+1)d.stay=undefined;
@@ -3067,7 +3066,7 @@ export class Traffic implements SimModule{
         // Held by one standing in its way at a junction (a bus swinging out past a car at its line): the one on its road backs
         // to make room. Or on a bend, that one waiting for this one in turn.
         this.tangled(d,held,dt);
-        if(car.speed>2){d.tries=d.slips=0;d.leans=undefined}
+        if(car.speed>2){d.tries=0;d.leans=undefined}
         // (And a scenario's own road users, standing (a car waiting at a junction's mouth) or on the move: a bus's
         // body sweeping round a mini-roundabout is held short of one going by it.)
         for(const o of this.others){
@@ -3426,13 +3425,6 @@ export class Traffic implements SimModule{
   }
   private readonly unmarkedAt=new Map<string,boolean>();
 
-  /** Whether it is going round a roundabout, or at the way in to one. */
-  private atRoundabout(d:Driver):boolean{
-    if(!d.leg.road)return !!d.leg.ring||!!d.leg.inLane;
-    const n=d.leg.endNode>=0?this.nodes[d.leg.endNode]!:null,p=d.car.pose.position;
-    return !!n?.junction&&Math.hypot(p.x-n.x,p.z-n.z)<n.radius+10||d.s<10&&this.minis.some(m=>m&&Math.hypot(p.x-m.position.x,p.z-m.position.z)<m.radius+10);
-  }
-
   /** Another vehicle this one's last step brought it into (it was clear of it before; `brush`: by more than this): no two are
    * ever one inside the other, whatever lets them by each other. */
   private intoAnother(d:Driver,from:Pose,brush=0):string|null{
@@ -3440,12 +3432,9 @@ export class Traffic implements SimModule{
     const box=(q:Pose,c:TrafficCar):Box=>({id:c.id,cx:q.position.x,cz:q.position.z,heading:q.heading,halfW:c.halfWidth,halfD:c.halfLength});
     for(const o of this.drivers){
       if(o===d||!o.car.visible)continue;
-      // (At a roundabout, one that slips by out of a knot nobody could back out of still does.)
-      // (Elsewhere only the third time, the first two having done nothing: four or five in each other's way on a street with
-      // nowhere to back to stood there for good. Morden, Rutland Drive.)
+      // (One let slip by another, out of a knot nobody could back out of, goes by that one: slipBy.)
       const q=o.car.pose.position,reach=car.halfLength+o.car.halfLength+.6,dx=q.x-p.x,dz=q.z-p.z;
-      // (At once where its way takes it by, touching by centimetres at most: passes.)
-      if(d.slip&&o.car.speed<.3&&o.stay?.for===d&&((d.slips??0)>2||this.atRoundabout(d)||d.passes===o))continue;
+      if(d.slip&&o.car.speed<.3&&o.stay?.for===d)continue;
       if(dx*dx+dz*dz>reach*reach)continue;
       const them=box(o.car.pose,o.car),now=box(car.pose,car),was=box(from,car);
       if(!boxesOverlap(now,them))continue;
