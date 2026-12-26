@@ -553,6 +553,18 @@ describe('road users a question is about',()=>{
     expect(drives(-100).started,'one between the car and them').toBe(false);
   });
 
+  it.each([['with one standing off the junction for the car, in time for it','junction kept clear',true],['with one in the way, once the car stands at the line','',false]])('so do they where the first question about them is one on the move: %s (Knaresborough 1, York Road: 2,000 s at the lights)',(_how,why,inTime)=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,before={...first.stages[0]!,id:'before'},{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:14,z:-107},{x:-4,z:-107}];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'walker',name:'person',colour:'#15803d',speed:1.4,kind:'pedestrian',path}],
+      challenges:[{...first,stages:[before,go],place:{before:{...place,pause:{kind:'moving',at:at(-60)},when:{actor:'walker',at:{x:-1,z:-107}}},[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'walker',at:{x:-2,z:-107}}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'walker',at:at(-20),delay:0}]}]};
+    const walker=new PassingVehicle({...actorDefs(route)[0] as PassingVehicleActorDef,delaySeconds:1e9});let was=0;
+    const queue=(now:number)=>{walker.fixedUpdate(now-was);was=now;return [{id:'traffic-1',x:0,z:-107.5,heading:0,speed:0,halfWidth:.9,halfLength:2.2,why}]};
+    let setOff=NaN;
+    drive(route,line(at(0),at(-400),40),{walker},'before',90,queue,z=>{if(walker.started&&Number.isNaN(setOff))setOff=z});
+    if(inTime)expect(setOff).toBeGreaterThan(-60);else expect(setOff).toBeLessThan(-95);
+  });
+
   it('the second car waited for at a line comes when the first has gone by (Isleworth 1, Fleming Way: both came at once)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='isleworth-fleming-way-1')!,c=from.challenges[0]!,due:Record<string,number>={};
     const user=(id:string,mark:P)=>{

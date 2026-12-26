@@ -115,3 +115,23 @@ it('waits to turn right with its nose out of the way the learner\'s car will go'
   // (And goes once it is by.)
   expect(d.leg===leg).toBe(false);
 },120_000);
+
+// Knaresborough 1, York Road: one that led the learner into the lights stopped half way round the turn, for the junction kept clear for the learner.
+describe('An everyday car on the learner\'s own route',()=>{
+  const scene=async(id:string)=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,kerb,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,along=[0];
+    for(let i=1;i<path.length;i++)along.push(along[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
+    const nearest=(p:{x:number;z:number})=>along[path.reduce((best,q,i)=>Math.hypot(q.x-p.x,q.z-p.z)<Math.hypot(path[best]!.x-p.x,path[best]!.z-p.z)?i:best,0)]!;
+    const on=(s:number)=>{const i=Math.max(1,along.findIndex(l=>l>=s)),a=path[i-1]!,b=path[i]!,k=(s-along[i-1]!)/(along[i]!-along[i-1]!);return {position:{x:a.x+(b.x-a.x)*k,y:0,z:a.z+(b.z-a.z)*k},heading:Math.atan2(b.x-a.x,a.z-b.z)}};
+    return {route,place,parked:[...kerb,...routeParking(route)],path,nearest,on};
+  };
+  it('leads it on round a turn, not stopping there for the junction kept clear',async()=>{
+    const {route,place,path,nearest,on}=await scene('knaresborough-1'),quiet=route.challenges.find(c=>c.id==='york-road-lights')!.quiet,s=nearest({x:-706,z:-306.3}),turn=nearest({x:-758.4,z:-302.7});
+    const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>({pose:on(s),speed:4.5}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),keepClear:()=>quiet,oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as {onItsWay(pose:unknown,planned:unknown):boolean};
+    const round=on(turn),back={position:round.position,heading:round.heading+Math.PI},aside={position:{...round.position,x:round.position.x+4,z:round.position.z+4},heading:round.heading};
+    expect(Math.cos(round.heading-on(s).heading),'pointing another way than the learner').toBeLessThan(.7);
+    expect(inside.onItsWay(round,{path,s})).toBe(true);
+    expect(inside.onItsWay(back,{path,s})).toBe(false);
+    expect(inside.onItsWay(aside,{path,s})).toBe(false);
+  },120_000);
+});

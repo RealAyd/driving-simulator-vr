@@ -860,11 +860,11 @@ export class DecisionRunner{
   private readonly lastMarks=new Map<string,number>();
 
   /** Whether everyday traffic is on the car's way between it and somewhere further on (path metres), and going on there: not one
-   * waiting at red lights. */
+   * waiting at red lights, nor one standing off the junction for the car to go through first (Knaresborough 1, York Road). */
   private oneBetween(s:number,to:number):boolean{
     const way=samples(this.path,s+HALF_LENGTH,to);
     const all=this.scene.traffic?.()??[],atRed=(id:string)=>all.find(o=>o.id===this.queueOf(id).at(-1))?.why==='lights';
-    return all.some(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE)&&!atRed(q.id));
+    return all.some(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE)&&!atRed(q.id)&&!(q.speed<.3&&q.why==='junction kept clear'));
   }
   /** Where on its way the car comes to whoever a moment is about (path metres), from where it is asked on. (The nearest of the whole
    * way was on the way back, over the same crossing: any car on the 1.9 km between kept them at the kerb, and the learner's at the
@@ -1167,7 +1167,8 @@ export class DecisionRunner{
         const moment=this.route.actors.find(a=>a.id===st.actor)?.kind==='pedestrian'?this.momentOf(ch,st.actor):null;
         // (Not once the car stands at its line for them: a queue beyond it kept them, and the car, there for good. Castle Douglas 1, St
         // Andrew Street.)
-        const atLine=moment?.place.pause.kind==='stop'&&car.speed<.05&&this.s(moment.place.pause.at)-s<=SHORT_FOR;
+        // (Nor at any line of theirs, where the first question about them is one on the move. Knaresborough 1, York Road.)
+        const lines=ch===c?c.stages.map(q=>c.place[q.id]):[moment?.place],atLine=car.speed<.05&&lines.some(q=>q?.pause.kind==='stop'&&Math.abs(this.s(q.pause.at)-s)<=SHORT_FOR);
         if(moment&&!atLine&&this.oneBetween(s,this.metAt(moment.place)))continue;
         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
         const from=this.route.actors.find(a=>a.id===st.actor)?.path[0];
