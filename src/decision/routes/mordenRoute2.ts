@@ -210,8 +210,8 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Tudor Drive at the Beverley roundabout, second exit on to Grand Drive',
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-253.6,54.5),
-      // (Set going once the car is at the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'bev-car',at:p(-255.4,51.1),delay:0}],
+      // (Set going as the car slows for its line: earlier, it was 3 m past its point by the time the car stood there.)
+      starts:[{actor:'bev-car',at:p(-265.2,40.2),delay:0}],
       endAt:p(-296.2,-68.8),
       // The roundabout's entry, and its east side, where the black car comes round from Lower Morden Lane.
       quiet:[{x:-280,z:20,radius:22},{x:-245,z:5,radius:30},{x:-300,z:-30,radius:24}],
