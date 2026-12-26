@@ -106,8 +106,8 @@ describe('two tangled on a roundabout',()=>{
     const traffic=new Traffic(loc,{count:2,parked:[],learner:()=>({pose:{position:{x:900,y:0,z:900},heading:0},speed:0}),seed:1}) as unknown as {drivers:Driver[];slipBy(d:Driver,o:Driver):void};
     const [back,front]=traffic.drivers as [Driver,Driver],way=[{x:0,z:0},{x:0,z:-30},{x:0,z:-60}];
     for(const [d,s] of [[back,10],[front,13]] as const){
-      d.leg={points:way,lengths:[0,30,60],road:null,dir:1,cruise:5,lane:0,endNode:-1};d.s=s;d.lat=0;d.car.visible=true;d.car.speed=0;
-      d.car.pose={position:{x:d===back?0:1.5,y:0,z:-s},heading:0};
+      d.leg={points:way,lengths:[0,30,60],road:null,dir:1,cruise:5,lane:0,endNode:-1};d.s=s;d.lat=d===back?0:-1.6;d.car.visible=true;d.car.speed=0;
+      d.car.pose={position:{x:d===back?0:1.6,y:0,z:-s},heading:0};
     }
     traffic.slipBy(back,front);
     expect(front.slip).toBeGreaterThan(0);
@@ -117,6 +117,21 @@ describe('two tangled on a roundabout',()=>{
     traffic.slipBy(front,back);
     expect(back.slip??0).toBe(0);
     expect(front.stay).toBeUndefined();
+  });
+  // Worksop: one went at once wherever its way took it, 2.6 m into the bus it went by.
+  it('neither goes at once where that takes it into the other: the knot is left to loosen first',()=>{
+    const loc=parseLocation(goodmayesJson);prepareRoundabouts(loc);
+    type Driver={car:{visible:boolean;speed:number;pose:object};leg:object;s:number;lat:number;slip?:number};
+    const traffic=new Traffic(loc,{count:2,parked:[],learner:()=>({pose:{position:{x:900,y:0,z:900},heading:0},speed:0}),seed:1}) as unknown as {drivers:Driver[];slipBy(d:Driver,o:Driver):void};
+    const [a,b]=traffic.drivers as [Driver,Driver];
+    // (Across each other, nose to side, each with its way through the other.)
+    const put=(d:Driver,way:Array<{x:number;z:number}>,s:number,x:number,z:number,heading:number)=>{
+      d.leg={points:way,lengths:[0,30,60],road:null,dir:1,cruise:5,lane:0,endNode:-1};d.s=s;d.lat=0;d.car.visible=true;d.car.speed=0;d.car.pose={position:{x,y:0,z},heading};
+    };
+    put(a,[{x:0,z:0},{x:0,z:-30},{x:0,z:-60}],10,0,-10,0);put(b,[{x:-15,z:-12.6},{x:15,z:-12.6},{x:45,z:-12.6}],13,-2,-12.6,Math.PI/2);
+    for(let k=0;k<2;k++){traffic.slipBy(a,b);expect((a.slip??0)+(b.slip??0)).toBe(0)}
+    traffic.slipBy(a,b);
+    expect((a.slip??0)+(b.slip??0)).toBeGreaterThan(0);
   });
 });
 
