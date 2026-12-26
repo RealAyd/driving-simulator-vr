@@ -122,6 +122,10 @@ export interface DecisionRunResult extends DecisionResult{
 
 /** A route's start this near its way (metres), facing along it, is on it. */
 const START_BESIDE=4;
+/** The first challenge practised by itself starts where the drive does if it would start this near it anyway (metres). */
+const START_NEAR=60;
+/** And no nearer than this to where one of the route's own road users stands or sets off (metres). */
+const START_CLEAR_OF=8;
 /** Cruising speed between challenges (m/s, 25 mph), sideways acceleration round bends and braking (m/s²). */
 const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
 /** The fastest it goes with the wheel right over (m/s). */
@@ -584,7 +588,7 @@ export class DecisionRunner{
 
   /** Where the car starts: the route's start, or a little before the challenge practised. */
   startPose(only:number|null=null):{x:number;z:number;heading:number}{
-    if(only===null||only===0){
+    if(only===null||only===0&&!this.startS(0)){
       // (On its way, where the start as written is beside it: put down on the middle of the road, it set off over the line and across.
       // Moving off from the kerb, it stands there as written: Tilbury 1 and 2.)
       const st=this.route.start,heading=st.headingDeg*Math.PI/180,on=this.poseAt(this.standAtS(.5));
@@ -607,11 +611,24 @@ export class DecisionRunner{
   }
   /** Where the examiner gives a challenge's direction (path metres). */
   private sayS(c:ChallengeDef):number{return this.s(c.instructAt)-(c.sayEarlier??0)}
+  /** The nearest place at or before `s` on a straight, in no junction or roundabout and by nobody of the route's own (from the route's start: none). */
+  private clearOf(s:number):number{
+    const junctions=this.scene.junctions?.()??[];
+    for(let at=s;at>0;at-=2){
+      const p=this.poseAt(at),near=(q:Vec2,r:number)=>Math.hypot(q.x-p.x,q.z-p.z)<r;
+      if([4,8,12].every(d=>Math.cos(this.poseAt(at+d).heading-p.heading)>.95)&&!junctions.some(j=>near(j,j.radius+HALF_LENGTH))&&!this.route.actors.some(a=>near(a.path[0]!,START_CLEAR_OF)))return at;
+    }
+    return 0;
+  }
   /** Path metres where practising challenge `only` starts. */
   private startS(only:number):number{
     // (Moving off starts from the kerb: 30 m before, the car would first pull in there, with no signal.)
     const c=this.route.challenges[only]!;
-    return this.standAtS(Math.max(0,this.s(c.instructAt)-(/^moving off/i.test(c.title)?0:30)));
+    // (The first one from the drive's start, where that is near. Not from any further: up to 3 km off, it was minutes before its question
+    // came, through all the streets' traffic. Haddington 1, Chelmsford 4.)
+    const at=Math.max(0,this.s(c.instructAt)-(/^moving off/i.test(c.title)?0:30));
+    if(only===0)return at<START_NEAR?0:this.standAtS(this.clearOf(at));
+    return this.standAtS(at);
   }
 
   /** From the start (the whole test), or practising one challenge, or (staging, for the admins) the whole test from
@@ -623,7 +640,7 @@ export class DecisionRunner{
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
     // and every question was asked at the start.)
-    this.assist.placedAt(only?this.startS(only):from?this.startS(from):0);
+    this.assist.placedAt(only!==null?this.startS(only):from?this.startS(from):0);
     this.showWaiting();
     this.heldKey='-';this.holdLights();
     this.scene.setSignal('off');
