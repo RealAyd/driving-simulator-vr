@@ -81,7 +81,7 @@ export async function sheet({E,samples,metresToMeet,prepareRoundabouts},route,{p
     if(sP-sI<28&&!/moving-off|move-off/.test(c.id)&&n>0&&said&&!/follow the road ahead|move off/i.test(said))flags.push(`said only ${r0(sP-sI)} m before the stop`);
     const text=[said,c.where,c.title,...Object.values(c.place).map(p=>p.state),...c.stages.flatMap(s=>[s.explain,...s.rules.map(r=>r.fault?.message)])].map(short).join(' | ');
     if(/[—–]/.test(text))flags.push('a long dash in the words');
-    const named=[...new Set([...text.matchAll(KIND)].map(m=>m[0].replace(/^(?:The|At|In|On|From|Into|Along|Up|Down|Past|Mirrors|Right|Left|Look|Turn|Take|After|Before|When|With|Your|Out|Of|To|And|For)\s+/,'')))];
+    const named=[...new Set([...text.matchAll(KIND)].map(m=>m[0].replace(/^(?:The|At|In|On|From|Into|Along|Up|Down|Past|Mirrors|Right|Left|Look|Check|Turn|Take|After|Before|When|With|Your|Out|Of|To|And|For)\s+/,'')))];
     // (KIND finds part of some names: "Boulevard" of Boulevard St Brieuc, "Drive" of The Drive, "Spring Gardens" of a name in two languages. Such
     // a part is right where all of it stands inside a road's whole name, or its name in one of the languages, everywhere the words have it.)
     const whole=[...known].flatMap(k=>[k,...k.split(' / ')]).map(k=>k.toLowerCase()),low=text.toLowerCase(),places=q=>{const l=[];for(let i=low.indexOf(q);i>=0;i=low.indexOf(q,i+1))if(!/[a-z]/.test(low[i-1]??' ')&&!/[a-z]/.test(low[i+q.length]??' '))l.push([i,i+q.length]);return l};

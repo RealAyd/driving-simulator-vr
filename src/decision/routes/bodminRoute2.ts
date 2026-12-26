@@ -335,6 +335,7 @@ export const BODMIN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes along Priory Road, so it is there whatever traffic, or the crossing, held the car up.)
       starts:[{actor:'mini-car',at:p(-730.1,-778.6),delay:0}],
       endAt:p(-819.7,-766.7),
+      laneClear:true,
       // The mini-roundabout, Turf Street to the right (north), where the green car comes from, Turf Street to the left,
       // where it goes, and the car's own approach.
       quiet:[{x:-794,z:-803,radius:14},{x:-792,z:-830,radius:16},{x:-815,z:-775,radius:14},{x:-770,z:-790,radius:12}],

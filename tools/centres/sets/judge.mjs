@@ -1,12 +1,14 @@
 // What is wrong with a set, found the way the checks find it but in one process: first against the map (seconds), then
 // by driving it. Each fault names its scenario where it can, so the builder can take that one out and put in another.
 import {createHash} from 'node:crypto';
-import {cumOf,at,dist,project} from '../draft/lib.mjs';
+import {execFileSync} from 'node:child_process';
+import {roadAt,cumOf,at,dist,project} from '../draft/lib.mjs';
 import {wordChecks,mouthsOf,appOf} from '../word_checks.mjs';
 import {pullUpProblems} from '../pullUpPlace.mjs';
 import {borrowed} from './kinds.mjs';
 import {carLine,lineKit,sayLine} from '../car_line.mjs';
 import {overAtLine,overKit,sayOver} from '../over_at_line.mjs';
+import {clearKit,standClear} from '../stand_clear.mjs';
 import {sheet,sheetKit} from '../review_sheet.mjs';
 
 /** The gear, which review_sheet.mjs takes for a road: check.mjs lets it by too (REASONS). */
@@ -23,10 +25,16 @@ export async function judgeKit(E){
   const stale=borrowed((await E.L('/src/decision/routes/index.ts')).RULED_ROUTES);if(stale.length)throw new Error(`kinds.mjs borrows markings that have changed:\n${stale.join('\n')}`);
   const [D,passing,build,routes,assess,actors,obstacles]=await Promise.all(['/tests/unit/decisionDrive.ts','/src/decision/passing.ts','/src/decision/sets/build.ts','/src/decision/routes/index.ts','/src/decision/assess.ts','/src/actors/ownWays.ts','/src/world/obstacles.ts'].map(p=>E.L(p)));
   const ruled=new Map(routes.RULED_ROUTES.map(r=>[r.id,r]));
-  return {E,D,withStops:(await E.L('/src/decision/stopLines.ts')).withStops,lineKit:await lineKit(E),sheetKit:await sheetKit(E),overKit:await overKit(E),...(await E.L('/src/decision/onFootAt.ts')),...(await E.L('/src/decision/plainGreen.ts')),...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
+  return {E,D,withStops:(await E.L('/src/decision/stopLines.ts')).withStops,lineKit:await lineKit(E),sheetKit:await sheetKit(E),overKit:await overKit(E),clearKit:await clearKit(E),...(await E.L('/src/decision/onFootAt.ts')),...(await E.L('/src/decision/plainGreen.ts')),...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
 }
 const whose=(route,actor)=>route.challenges.find(c=>c.starts.some(s=>s.actor===actor))?.id??null;
 
+/** How much of a way is on known roads (percent), measured as check_route.mjs does, along the way driven: by whole roads it came to up to 4 points more. */
+export function knownShare(place,path,known){
+  let all=0,on=0;
+  for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],l=dist(a,b),q=roadAt(place.roads,{x:(a.x+b.x)/2,z:(a.z+b.z)/2});all+=l;if(q&&known.has(q.road.id))on+=l}
+  return Math.round(on/all*100);
+}
 /** Against the map: the words and places (word_checks.mjs), pulling up, the marking, and everyone's way clear and on the road. */
 export async function onTheMap(K,route){
   const {E,D}=K,S=await D.loadScene(route),{place,kerb,keepClear}=S,out=[],path=E.decisionPath(place,route,keepClear);
@@ -40,6 +48,8 @@ export async function onTheMap(K,route){
   }
   for(const f of (await sheet(K.sheetKit,route,{path,scene:S})).found)if(!GEAR.test(f.text))out.push(fault(f.challenge,'review sheet',f.text));
   for(const o of overAtLine(K.overKit,route,S,path))out.push(fault(o.challenge,'over the middle',`${o.stage}: ${sayOver(o)}`));
+  if(K.known){const share=knownShare(place,path,K.known);if(share<50)out.push(fault(null,'known roads',`${share}% on known roads`))}
+  for(const f of standClear(K.clearKit,route,S,path))out.push(fault(f.challenge,f.check,f.text));
   for(const f of K.onFoot(place,K.withStepsOff(place,route))){
     const [,c,s]=f.id.split('/'),said=route.challenges.find(q=>q.id===c).stages.find(q=>q.id===s).explain;
     if(f.is==='still')out.push(fault(c,'on foot',`${s}: still in the road as the answer is to go`));
@@ -96,20 +106,27 @@ export function drivenWrong(K,r,route,path,{traffic=false,skip=false}={}){
 
 /** The screens a question is seen on, and what the panel and the buttons leave free: as tests/unit/arrivals.test.ts has them. */
 const SCREENS=[['phone',844,390,381],['computer',1280,720,345]].map(([name,w,h,panel])=>[name,{left:2*panel/w-1,right:1,bottom:-1,top:1-120/h},{halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*h/w)}]);
-/** Questions whose road user the app cannot get into its picture, on a phone or a computer. */
+/** Someone on foot is at least this high in the picture on a phone (pixels of its 390): smaller, they are not found at a first look. */
+const FOOT_HIGH=24;
+/** Questions whose road user the app cannot get into its picture, on a phone or a computer, or not large enough. */
 async function unseen(K,route,run){
   const F=await K.E.L('/src/decision/framing.ts'),{place,layout}=await K.D.loadScene(route),tall=F.tallThings(place,layout),out=[];
   for(const p of run.pauses){
     // (Where the answer is to wait for them. Gone by, they are out of it on the published routes too.)
     if(!p.subject||p.at.stage.safe==='go')continue;
     const q=F.fromCar({position:{x:p.car.position.x,y:0,z:p.car.position.z},heading:p.car.heading},p.subject,tall),frame=p.at.place.frame;
-    for(const [name,free,lens] of SCREENS){const shot=F.frameQuestion(frame,q.subject,free,lens,q.tall);if(!F.shows(shot??F.ownShot(frame),q.subject.at,free,lens,q.tall))out.push(fault(p.at.challenge.id,'picture',`${p.at.stage.id}: not in the picture on a ${name}`))}
+    for(const [name,free,lens] of SCREENS){const shot=F.frameQuestion(frame,q.subject,free,lens,q.tall);if(!F.shows(shot??F.ownShot(frame),q.subject.at,free,lens,q.tall))out.push(fault(p.at.challenge.id,'picture',`${p.at.stage.id}: not in the picture on a ${name}`));
+      if(name!=='phone')continue;
+      const s=shot??F.ownShot(frame),[foot,top]=q.subject.up??[.1,1.6],on=y=>F.onScreen(F.shotEye(s),s.look,{x:q.subject.at.x,y,z:q.subject.at.z},F.lensOf(s,lens))?.y??0,high=Math.round((on(top)-on(foot))*390/2);
+      K.sizes?.push({id:p.at.challenge.id,stage:p.at.stage.id,foot:!!q.subject.foot,high});
+      if(q.subject.foot&&high<FOOT_HIGH)out.push(fault(p.at.challenge.id,'picture',`${p.at.stage.id}: ${high} pixels high on a phone, under ${FOOT_HIGH}`))}
   }
   return out;
 }
 
-/** What a set asks, whatever its number: its drives stand for it as long as this is the same. */
-export const mark=set=>createHash('sha256').update(JSON.stringify({...set,id:''})).digest('hex').slice(0,16);
+/** What a set asks, whatever its number, and the app's code it was driven on: its drives stand for it as long as this is the same. */
+let code=null;
+export const mark=set=>createHash('sha256').update(JSON.stringify({...set,id:''})).update(code??=execFileSync('git',['rev-parse','HEAD:src'],{encoding:'utf8'}).trim()).digest('hex').slice(0,16);
 /** The three drives with everyday traffic (tests/unit/decisionDrive.centre.test.ts has the same three, and the same rules): the short one first. */
 export const TRAFFIC=['skip','14','4'];
 

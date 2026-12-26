@@ -293,8 +293,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
 
 /**
  * What is wrong with where a pause's road user is, if anything. It is at its point; or, the car standing at a line, one
- * that had to be waited for is out of the car's way already (it is asked about as soon as it has gone by, not once it is far
- * off), and one to wait for is still coming, with a second at least to judge it. But one from the left at a mini-roundabout goes first only
+ * that had to be waited for is out of the car's way already (short of its point or well past it: "go" is not asked while somebody
+ * else still comes near, and it drives on meanwhile), and one to wait for is still coming, with a second at least to judge it. But one from the left at a mini-roundabout goes first only
  * for being on it already, and it is less than a second across: that one has its front on it, is not yet in the car's way, and the car
  * stands at its line (the scene stands still while it is judged).
  */

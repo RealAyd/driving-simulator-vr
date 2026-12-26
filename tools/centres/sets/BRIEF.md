@@ -22,11 +22,11 @@ export SETS_TRAILER='<the two lines your commit messages end with>'
 nohup node tools/centres/sets/run.mjs --list NN/20 --out <scratch>/run --push > <scratch>/run.log 2>&1 &
 ```
 
-It works on three centres side by side, which is all that 4 processors and 15 GB can take: run nothing else heavy beside it but the pictures below. For each centre it makes the sets, checks them, drives them (alone, in two patterns of traffic, with Skip ahead, and each scenario by itself), makes a set that failed again without the scenario that failed, and commits and pushes those that pass everything. The first centres are done after about 5 hours, the whole list after about 22. `<scratch>/run/done.txt` gets a line for each centre, `<scratch>/run/<centre>/log.txt` says what is going on.
+It works on three centres side by side, which is all that 4 processors and 15 GB can take: run nothing else heavy beside it but the pictures below. For each centre it makes the sets, checks them, drives them (alone, in two patterns of traffic, with Skip ahead, and each scenario by itself), makes a set that failed again without the scenario that failed, and commits those that pass everything. With `--push` it also pushes them, and every quarter of an hour the sets built but not checked yet, to `content/sets/unchecked/` (the app does not read it): so nothing is lost with the machine. The first centres are done after about 5 hours, the whole list after about 22. `<scratch>/run/done.txt` gets a line for each centre, `<scratch>/run/<centre>/log.txt` says what is going on.
 
 Keep a wait of 55 minutes running in the background (`sleep 3300`), and start the next when it ends: it wakes you for the hourly line, and an idle machine is taken away with your run on it.
 
-**Stopped** (the machine restarted, say): the same command carries on. On a new machine: set up again with `origin/claude/ten-NN` in place of START. Centres already pushed are not made again.
+**Stopped** (the machine restarted, say): the same command carries on. On a new machine: set up again with `origin/claude/ten-NN` in place of START. Centres already pushed are not made again, and a half-made one goes on from its sets in `content/sets/unchecked/`.
 
 ## 2. When to give up
 
@@ -54,7 +54,7 @@ A new folder each time (`look2` ...): a folder keeps to the commit it began with
 8. Words that do not fit the picture: which side, which exit, which road.
 9. Two scenarios of a centre that feel the same.
 
-**A set with a fault of its own**: delete its two files (`content/sets/<id>.json`, `content/sets/results/<id>.json`), add it to `left` in `content/sets/made/<centre>.json` as `{"set":"<id>","why":"looked at: <what is wrong>"}`, commit with `[skip ci]` in the message, push. The numbers of the others stay as they are.
+**A set with a fault of its own**: delete its two files (`content/sets/<id>.json`, `content/sets/results/<id>.json`), add it to `left` in `content/sets/made/<centre>.json` as `{"set":"<id>","why":"looked at: <what is wrong>"}`, commit with `[skip ci]` in the message. The numbers of the others stay as they are.
 
 **The same fault in three sets or more** is the command's or the app's: send the places to the session that wrote the command, at once.
 
@@ -74,7 +74,7 @@ One line to the session that started you: list NN, centres done of how many, set
 
 ## Keep to
 
-- Push only to `claude/ten-NN`. No pull request, no force-push, no deploy, no message to learners.
+- Push only to `claude/ten-NN`, and only sets: no pictures, sheets or films, they never go into the repository (it is public). In no file or commit message who asked for a centre, or that somebody did. No pull request, no force-push, no deploy, no message to learners.
 - Commit only `content/sets/`. Never `public/`, `src/` or `tools/`, but for the merge of the final commit. `npm run build` and `contentSets.test.ts` complain on your branch until the shared files are made after joining: that is as it should be.
 - No secrets and no learner data in files, logs or messages. Never weaken or skip a check to get a set through.
 - Start no other sessions.
@@ -95,7 +95,7 @@ Then stop.
 
 ## For the session that starts them
 
-- `node tools/centres/sets/run.mjs --lists 20` prints the lists and how long each takes. They come from `room.json` and do not change as centres are done. Those learners have written for come first in a list; those whose map gets more traffic lights in the next release are left out until you add `--lights`, once these are in; any number of lists will do (`--lists 40`, `--list 3/40`). Each starts with the centres learners ask for most, and a finished centre is a commit of its own on its branch: take them as they come. No centre is in two lists, and no two lists write the same file.
+- `node tools/centres/sets/run.mjs --lists 20` prints the lists and how long each takes. They come from `room.json` and do not change as centres are done. Those with a `turn` come first in a list, in that order; those whose map gets more traffic lights in the next release are left out until you add `--lights`, once these are in; any number of lists will do (`--lists 40`, `--list 3/40`). A finished centre is a commit of its own on its branch: take them as they come. No centre is in two lists, and no two lists write the same file.
 - All start from the same commit.
 - After merging the branches, once: `node tools/centres/sets/gather.mjs`, then the unit tests, then commit what it wrote.
-- To move a run to a later commit: between two centres, never in one (stop it when a centre has just been committed). Merge the commit on your branch, write its full id to `<out>/commit`, check out the same commit in `<out>/w1`, `w2` and `w3` (`git -C <out>/w1 checkout -q --detach <id>`), and start the same command. Stopped in the middle of a centre, a run goes on with the sets it has and does not try again what failed, on the same commit; on another it tries that anew.
+- To move a run to a later commit without losing a try: fetch the commit (merging it on the branch can wait) and write its full id to `<out>/commit`. Each of the three copies takes it as it begins its next centre. Do not stop the run for it, and move one in the middle of a centre only for a fault that makes wrong sets: stop it, check the commit out in `<out>/w1`, `w2` and `w3` as well, start it again. It keeps the sets it has, and tries anew what failed on the older code.
