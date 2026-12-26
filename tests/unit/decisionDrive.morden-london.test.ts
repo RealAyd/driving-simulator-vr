@@ -7,7 +7,7 @@ import {MORDEN_ROUTE_1} from '../../src/decision/routes/mordenRoute1';
 import {MORDEN_ROUTE_2} from '../../src/decision/routes/mordenRoute2';
 import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
-import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
+import {asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
 
 /** The Morden (London) pilot routes: the authoring rules every route keeps (tests/unit/decision.test.ts), and each
  * route driven headless with the right answers, without and with background traffic, and with Skip ahead. */
@@ -128,20 +128,20 @@ function trafficRight(r:Run){
 describe('Morden routes, driven',()=>{
   for(const route of ROUTES){
     it(`${route.id}: drives the right answers to a pass, each pause as depicted, nothing hit`,async()=>{
-      const r=await drive({},null,0,undefined,route);
+      const r=await drive({},null,0,undefined,await asDriven(route));
       drivenRight(r,route);
       // The directions, in order; and between challenges far apart, that the drive goes on to the next.
       expect(r.said.filter(t=>t!==TO_NEXT&&t!==BACK_TO_CENTRE)).toEqual(route.challenges.map(c=>c.instruction));
       expect(r.said).toContain(TO_NEXT);
     },900_000);
     for(const seed of [4,14])it(`${route.id}: with background traffic (pattern ${seed})`,async()=>{
-      const r=await drive({},null,30,seed,route);
+      const r=await drive({},null,30,seed,await asDriven(route));
       console.log(`${route.id} pattern ${seed}: closest traffic ${r.closestTraffic.toFixed(2)} ${r.closestTrafficWho}; stand ${r.longestStand.toFixed(1)} ${r.standAt}`);
       drivenRight(r,route);
       trafficRight(r);
     },1_500_000);
     it(`${route.id}: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted`,async()=>{
-      const r=await drive({},null,30,4,route,true);
+      const r=await drive({},null,30,4,await asDriven(route),true);
       console.log(`${route.id} with skips: ${r.skips} skips, ${Math.round(r.driven)} s driven`);
       expect(r.skips).toBeGreaterThan(1);
       drivenRight(r,route);

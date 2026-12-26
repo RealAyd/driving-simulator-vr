@@ -77,6 +77,7 @@ import goodmayesMockTestJson from '../../content/scenarios/goodmayes-mock-test.j
 import goodmayesLessonJson from '../../content/scenarios/goodmayes-lesson.json';
 import {DriverBody} from '../cockpit/driverBody';
 import {buildArea} from '../generator/area';
+import {centreMap} from '../generator/centreMaps';
 import {placeToGeo,type Geo} from '../preview/geo';
 import {initStreetPhoto} from '../ui/streetPhoto';
 import {centreRequest,setUpAreaSearch,setUpCentreBrowser,TEST_CENTRES} from '../ui/areaSearch';
@@ -549,6 +550,8 @@ export async function boot():Promise<void>{
   /** What each place was last opened for (the scenario set driven there, or its map), and what the streets standing were built for:
    * every set of a test centre has the same place id, and each has streets, signs and parked cars of its own. */
   const openedFor=new Map<string,unknown>();
+  /** The test centres opened that have a bigger map (generator/centreMaps.ts), by place, and whether they stand on it now. */
+  const mappedCentres=new Map<string,{request:import('../generator/area').AreaRequest;onMap:boolean}>();
   let builtFor:unknown=place.id,builds=0;
   /** Building a place, in stages: [percent done, what comes next] after each (the loading screen shows them). */
   function* locationStages(id:string):Generator<void|[number,string],void,void>{
@@ -2779,10 +2782,11 @@ export async function boot():Promise<void>{
     button.addEventListener('click',()=>showExercise(button.dataset.exercise!));
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-run]'))b.addEventListener('click',()=>{
     if(!shownKey)return;
-    const back=byId('exercise-back').textContent;
+    const back=byId('exercise-back').textContent,centre=mappedCentres.get(shownKey);
     driveMode=b.dataset['run'] as typeof driveMode;
-    showExercise(shownKey);
-    byId('exercise-back').textContent=back;
+    // (A lesson there is on other streets than the mock test and the free drive.)
+    if(centre&&centre.onMap===(driveMode==='lesson'))void openArea(centre.request).then(id=>{if(id)byId('exercise-back').textContent=back});
+    else{showExercise(shownKey);byId('exercise-back').textContent=back}
   });
   // ---- Drive: the learner's test centre (kept on this device), then its mock test, free drive and Scenarios ----
   const centreName=(r:import('../generator/area').AreaRequest)=>r.centre??r.label.replace(/ test centre$/,'');
@@ -3114,19 +3118,22 @@ export async function boot():Promise<void>{
     // (The Google backdrop belongs to one Scenarios route: gone when any place is opened, put back by openDecision.)
     backdrop?.dispose();backdrop=null;hideTilesCredit();
     try{
+      // (Lessons are on the centre's own streets; a mock test or a free drive on a bigger map where those are too few.)
+      const map=request.scene||driveMode==='lesson'?undefined:centreMap(request.centre);
       // One loading screen: the map data and the streets (the first half), then the place itself.
       const onScene=request.scene?sets.onScene(request.scene):null;
       onScene?.catch(()=>{/* said below, with the map's own */});
       return await withLoading(request.label?`Building the streets round ${request.label}…`:'Building the streets…',async rep=>{
-        const b=await buildArea(request,(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
+        const b=await buildArea({...request,...(map?{map}:{})},(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
         const routes=onScene?await onScene:[];
-        await paced(finishSteps(l,{scene:request.scene,routes,sea:b.sea}));
+        await paced(finishSteps(l,{scene:request.scene,routes,sea:b.sea,passing:!!request.scene||b.onMap}));
         if(b.sea)seas.set(l.id,b.sea);else seas.delete(l.id);
         if(!request.scene)await paced(clearSteps(l));
         locations.set(l.id,l);
         // (Staged for no set, as the picture tools do: always built.)
-        openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene,request.lat,request.lon])));
+        openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene??(b.onMap?map!.scene:undefined),request.lat,request.lon])));
+        if(centreMap(request.centre))mappedCentres.set(l.id,{request,onMap:b.onMap});else mappedCentres.delete(l.id);
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);
         scenarios.set(lessonScenario.id,lessonScenario);
@@ -3138,7 +3145,7 @@ export async function boot():Promise<void>{
         // (A prebuilt scene gives its origin in its description.)
         const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(l.description??'');
         const origin=b.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
-        if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin);refreshStreetPhoto()}
+        if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):b.onMap?{lat:request.lat,lon:request.lon}:origin);refreshStreetPhoto()}
         events.emit('area.built',{locationId:l.id,label:request.label||l.name,lat:request.lat,lon:request.lon,summary:b.summary});
         areaStatus.textContent='';
         // (The car put at its start before the card goes: the place is never seen from where the last one's car stood.)

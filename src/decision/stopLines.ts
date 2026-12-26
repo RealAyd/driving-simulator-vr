@@ -216,7 +216,7 @@ const TURN_AHEAD=26,TURN_BEHIND=5;
 /** Either side of the middle of a turn, its two roads run straight (metres); and it turns by this much at least (radians). */
 const ROUND=9,TURNS=.7;
 /** Waiting to turn, the car has turned by no more than this (radians). */
-const STRAIGHT=.2;
+const STRAIGHT=.1;
 /** A road the car turns off goes on at least this far past the side road (metres). */
 const RUNS_ON=6;
 
