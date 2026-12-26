@@ -1,4 +1,4 @@
-Part 7 of 8, ff872499: 30 of 51 routes, 88 sheets, the rest to come.
+Part 7 of 8, ff872499: 39 of 51 routes, 115 sheets, the rest to come.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -53,3 +53,21 @@ Part 7 of 8, ff872499: 30 of 51 routes, 88 sheets, the rest to come.
 | subject too small | 1 | stoke-on-trent-newcastle-under-lyme-1 10 | clayton-lane-zebra / approach | The zebra and the one stepping on are specks at the left edge |
 | empty street | 1 | stoke-on-trent-newcastle-under-lyme-1 7 | clayton-roundabout / approach, clear | Nobody about (7, 8) |
 | empty street | 1 | york-1 12 | malton-roundabout / approach, clear | Nobody about (12, 13) |
+| indicator dark | 2 | cheltenham-1 5 | cromwell-right / clear | Right signal is on, the lamp behind is plainly red, not amber, large in the picture on its side; lit upright |
+| light not to be read | 1 | telford-1 9 | trench-lock-lights / approach | The red light is small, far round the bend |
+| empty street | 1 | telford-1 5 | several / approach, clear | Nobody at the pull up, the lights, the crossing and the roundabout (5, 6, 8-12) |
+| torn or floating | 1 | telford-1 10 | trench-lock-crossing / approach | Shadows on grass and road break into fine stripes, left and lower right |
+| subject too small | 1 | cheltenham-1 12 | hewlett-pedestrian / approach | The one stepping off is in brown, a few pixels against the road, 60 m off at 25 mph; hardly seen |
+| subject covered | 1 | newton-abbot-1 6 | quay-pedestrian / approach | The one stepping off stands before a parked car behind another; a red speck |
+| signs and lines | 1 | skipton-1 6 | keighley-pedestrian / approach | A yellow zigzag along the right-hand kerb ends in nothing, no words, no school |
+| empty street | 1 | skipton-1 7 | several / approach, clear | Nobody at the pedestrian's crossing place and the Eller Lane roundabout (7, 10, 11) |
+| empty street | 1 | redhill-aerodrome-1 1 | several / approach, clear | Nobody at the end of Kings Mill Lane and the Three Arch roundabout (1, 2, 7, 8) |
+| indicator dark | 2 | redhill-aerodrome-1 10 | bushfield-turn / clear | Right signal is on, the lamp behind is plainly red, not amber, large in the picture on its side; lit upright |
+| subject covered | 1 | redhill-aerodrome-1 14 | spencer-right / clear | The Spencer Way name plate stands across the learner's car |
+| wrong signal | 2 | ipswich-1 8 | central-west-pedestrian / held | Told to follow the road ahead, the car stands signalling left, for the roundabout to come |
+| indicator dark | 2 | ipswich-1 4 | central-pull-up / stopped | Left signal is on, the lamps are only red on the phone on its side; the question is to cancel that signal |
+| indicator dark | 2 | tunbridge-wells-1 9 | norman-move-off / clear | Right signal is on, no lamp lit at the front on the phone on its side; lit upright |
+| indicator dark | 1 | tunbridge-wells-1 12 | grosvenor-mini / clear | Right signal is on, only red behind on the phone on its side; lit upright |
+| subject covered | 1 | ipswich-1 13 | bluestem-east-pedestrian / approach | The one stepping off, in red, stands before a parked orange pickup, a few pixels |
+| subject too small | 1 | ipswich-1 15 | bluestem-north-pedestrian / approach | The one stepping off is a pale speck before parked cars |
+| empty street | 1 | horsforth-1 3 | several / approach, clear | Nobody at the roundabout and the pull up (3, 4, 6) |
