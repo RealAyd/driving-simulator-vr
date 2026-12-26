@@ -66,6 +66,8 @@ export function others(ids,how){
   const parts=Array.from({length:n},(_,i)=>({name:`others-${i+1}`,not:ids,run:Array.from({length:3*at},(_,j)=>({tool:'drives',cmd:`ROUTES={others ${i*3*at+j+1}/${n*3*at}} ${vitest('unit/decisionDrive.centre')}${t}`}))}));
   if(how==='full')return [...parts,...PARTS.filter(p=>!/^drives/.test(p.name))];
   if(how==='code')return [...parts,...PARTS.filter(p=>/^(first-in-line|free-drives|browser)/.test(p.name)),
-    {name:'reds',run:[...tool('reds_seen','all',3),...tool('light_lines','--list'),...tool('on_foot','--check'),...tool('done_words','--check')]}];
+    {name:'reds',run:[...tool('reds_seen','all',3),...tool('light_lines','--list'),...tool('on_foot','--check'),...tool('done_words','--check')]},
+    // (Lights are drawn by code, whatever the set's own data.)
+    {name:'lights',run:tool('lights_seen','all --list',3)}];
   return parts;
 }
