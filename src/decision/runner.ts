@@ -1769,13 +1769,13 @@ export class DecisionRunner{
    * kept clear is never near these, or past well before, drives on (Traffic.ways): the streets stay as busy as streets
    * are, with nothing coming that the decision is not about.
    */
-  waysAhead():ReadonlyArray<{x:number;z:number;t:number}>{
+  waysAhead():ReadonlyArray<{x:number;z:number;t:number;h?:number}>{
     if(this.phase==='finished')return [];
     // (By the steps gone by, not by how often it is asked for: with nobody near to ask, the next was told of the way as it had been
     // long before, and let into the junction on it. Glasgow Anniesland 1, Ryvra Road.)
     if(this.steps-this.waysAt<WAYS_EVERY)return this.ways;
     this.waysAt=this.steps;
-    const s=this.carS(),out:Array<{x:number;z:number;t:number}>=[];
+    const s=this.carS(),out:Array<{x:number;z:number;t:number;h?:number}>=[];
     const c=this.ending||this.released?undefined:this.route.challenges[this.challenge],place=c?.place[this.stage];
     // (When the next decision comes: the car there, and the road user it waits for at its point.)
     const at=place?this.s(place.pause.at):null;
@@ -1834,7 +1834,7 @@ export class DecisionRunner{
     return out;
   }
   private readonly ringsBefore=new Map<number,Vec2[]>();
-  private ways:ReadonlyArray<{x:number;z:number;t:number}>=[];
+  private ways:ReadonlyArray<{x:number;z:number;t:number;h?:number}>=[];
   /** Steps so far, and the one the ways were last worked out at. */
   private steps=0;
   private waysAt=-Infinity;
