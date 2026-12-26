@@ -170,3 +170,29 @@ describe('a question that says the lights are green comes once they are',()=>{
     expect(q!.speed).toBeGreaterThan(1.5);
   });
 });
+
+describe('a question that says the lights are red comes once they are',()=>{
+  it('with one ahead, a little to the side, kept on green a while still short of the line (Brentwood 2, Brook Street: amber)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='brentwood-2')!,{turn:_,...c}=from.challenges.find(x=>x.id==='brook-street-lights')!,at=(z:number)=>({x:0,z});
+    const place=Object.fromEntries(Object.entries(c.place).map(([k,v])=>[k,{...v,pause:{...v.pause,at:at(v.pause.kind==='moving'?-175:-197)}}]));
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],shifts:[],challenges:[{...c,lights:at(-200),place,instructAt:at(-90),endAt:at(-260),quiet:[],starts:[]}]};
+    const stop={id:'a-0',group:'a',lane:at(-200),heading:0,state:'green'},still=()=>{},seen:{lights:string;z:number}[]=[];
+    let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},want='green',changing=0,ahead=-188,since=0;
+    const scene={car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),actor:()=>undefined,setSignal:still,say:still,freeze:still,finished:still,signals:()=>[stop],
+      traffic:()=>[{id:'traffic-1',x:2,z:ahead,heading:0,speed:since>2?6:0}],paused:(p:unknown)=>{if(p)seen.push({lights:stop.state,z:car.position.z})},
+      holdLights:(to:unknown,aspect:string)=>{if(to)want=aspect}} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,Array.from({length:71},(_,i)=>({x:0,z:-i*10})),LEARNER_CAR,scene);
+    runner.begin(null);
+    for(let i=0;i<90*60&&!seen.length;i++){
+      // (As lights do: amber for 3 s before red.)
+      if(want!=='red'){stop.state='green';changing=0}else if(stop.state!=='red'){changing+=1/60;stop.state=changing>=3?'red':'amber'}
+      // (The one ahead stands short of the line, and goes 2 s after the car has come to the question's place.)
+      if(car.position.z<-175)since+=1/60;
+      if(since>2)ahead-=6/60;
+      car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);
+      runner.update();
+    }
+    expect(seen.map(q=>q.lights)).toEqual(['red']);
+    expect(seen[0]!.z-2.15).toBeGreaterThan(-200);
+  });
+});
