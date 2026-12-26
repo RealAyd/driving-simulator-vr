@@ -27,7 +27,7 @@
  "barnstaple":{"have":1,"room":9,"order":151},
  "barra":{"have":1,"room":2,"why":"too few different scenarios on its streets","order":252},
  "barrow-in-furness":{"have":1,"room":5,"why":"too few scenarios at known junctions","order":186},
- "barry":{"have":1,"room":9,"order":0},
+ "barry":{"have":1,"room":0,"order":0,"held":true},
  "basildon":{"have":1,"room":9,"order":130},
  "basingstoke":{"have":1,"room":9,"order":125},
  "bedford":{"have":2,"room":8,"order":0},

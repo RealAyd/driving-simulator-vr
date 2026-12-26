@@ -26,11 +26,11 @@ const MEMORY=3300;
 /** A set that fails its checks is made again, without the scenario that failed, this often. */
 const AGAIN=2;
 const work=k=>LOOK+room[k].room*A_SET;
-/** The centres in `n` lists (but those made apart, first) of about equal work, those learners ask for most first in each: in the order of content/centres/BUILD_ALL.md (`order`; 0: built
+/** The centres in `n` lists (but those made apart, first, and one not on offer) of about equal work, those learners ask for most first in each: in the order of content/centres/BUILD_ALL.md (`order`; 0: built
  * before that list, for having been asked for), each to the list with least. */
 export function lists(n){
   const out=Array.from({length:n},()=>({centres:[],minutes:0}));
-  for(const k of Object.keys(room).filter(k=>!room[k].apart&&room[k].have<10).sort((a,b)=>room[a].order-room[b].order||work(b)-work(a)||(a<b?-1:1))){const l=out.reduce((a,b)=>b.minutes<a.minutes?b:a);l.centres.push(k);l.minutes+=work(k)}
+  for(const k of Object.keys(room).filter(k=>!room[k].apart&&!room[k].held&&room[k].have<10).sort((a,b)=>room[a].order-room[b].order||work(b)-work(a)||(a<b?-1:1))){const l=out.reduce((a,b)=>b.minutes<a.minutes?b:a);l.centres.push(k);l.minutes+=work(k)}
   return out;
 }
 if(has('lists')){
