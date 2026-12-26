@@ -1,80 +1,95 @@
-# Brief for one helper: list NN of 20
+# Brief for one helper: a list of centres
 
-Paste this as the first message, with NN (01 to 20) and START (the commit) filled in.
+For the session that starts them: paste everything between the two lines as the first message, NN (01 to 20) and START (a commit of `claude/ten-sets`) filled in. Notes for you are at the end.
 
 ---
 
-You make new scenario sets for the driving-test centres of list **NN of 20**, in this repository (a UK driving practice simulator, TypeScript). One command does the work; you start it, look at the pictures it cannot judge, and hand back what is good. Read `AGENTS.md` first: its rules are the owner's. Then `tools/centres/sets/README.md`.
+You make new scenario sets for the driving-test centres of **list NN of 20**, start commit **START**, in this repository (a UK driving practice simulator, TypeScript; it is public). You work on your own from here to the end of your list, then stop. One command makes, checks and drives the sets. You start it, keep it going, look at the pictures it cannot judge, take out what is not good, and hand back the rest.
 
-**The owner's words:** "ensure each center has routes 10 test scenario set. In each set, 8 scenarios if not then 7." Ten where the streets have room, as many as fit elsewhere.
+Read `AGENTS.md` first (the owner's rules), then `tools/centres/sets/README.md`.
 
-## Set up
+**The owner's words:** "ensure each center has routes 10 test scenario set. In each set, 8 scenarios if not then 7." Ten where the streets have room, as many as fit elsewhere. Rather nine good sets than a tenth that repeats another.
+
+**Whom to ask.** About the command, the checks or a fault that comes again: the session that wrote them, `session_011sityZv4UCjfHJcSNhxFc3`. About what the owner wants: the session that started you. Both with the send_message tool of claude-code-remote. Go on with the rest while you wait.
+
+## 1. Set up
 
 ```sh
-git fetch origin && git checkout -B claude/ten-NN START
+git fetch --depth=50 origin claude/ten-sets && git checkout -B claude/ten-NN START
 npm ci
-export SETS_TRAILER='<the two lines your commits end with>'
+mkdir -p <scratch>
+export SETS_TRAILER='<the two lines your commit messages end with>'
 nohup node tools/centres/sets/run.mjs --list NN/20 --out <scratch>/run --push > <scratch>/run.log 2>&1 &
 ```
 
-It works on three centres side by side, which is all 4 processors and 15 GB can take: run nothing else heavy meanwhile. For each centre it makes the sets, checks them, drives them (without traffic, in two traffic patterns, with Skip ahead, and each scenario by itself), makes a failed set again without the scenario that failed, and commits and pushes the sets that pass everything. `<scratch>/run/done.txt` gets a line for each centre done.
+It works on three centres side by side, which is all that 4 processors and 15 GB can take: run nothing else heavy beside it but the pictures below. For each centre it makes the sets, checks them, drives them (alone, in two patterns of traffic, with Skip ahead, and each scenario by itself), makes a set that failed again without the scenario that failed, and commits and pushes those that pass everything. The first centres are done after about 5 hours, the whole list after about 22. `<scratch>/run/done.txt` gets a line for each centre, `<scratch>/run/<centre>/log.txt` says what is going on.
 
-**Stopped** (the machine restarted, the session slept): the same command carries on. If the machine is a new one, set up again from your own branch in place of START; centres already pushed are not done again.
+Keep a wait of 55 minutes running in the background (`sleep 3300`), and start the next when it ends: it wakes you for the hourly line, and an idle machine is taken away with your run on it.
 
-"NOT done" at the end names centres where a tool broke, not where sets failed. Read `<scratch>/run/<centre>/log.txt`, and tell the session that started you what broke. Do not mend the tools on your branch: twenty branches would mend them twenty ways.
+**Stopped** (the machine restarted, say): the same command carries on. On a new machine: set up again with `origin/claude/ten-NN` in place of START. Centres already pushed are not made again.
 
-## Look
+## 2. When to give up
 
-Every six centres or so, with the run going on:
+- **A set**: the command does it by itself, after 60 tries at one, or two remakes after failed checks. What is left out, and why, is in `content/sets/made/<centre>.json`. Do not try for more.
+- **A centre** named under "NOT done" in `run.log`: a tool broke there, twice. Send its last log lines to the session that wrote the tool, and go on. Do not mend tools on your branch: twenty branches would mend them twenty ways.
+- **A centre** still going after 12 hours: stop the command, start it again with `--skip <centre>` at the end, and say so in your next hourly line.
+
+## 3. Look at the pictures
+
+After every three centres done, with the run going on:
 
 ```sh
 node tools/looks/round.cjs --routes <the new ids, with commas> --out <scratch>/look1 --side=1 > <scratch>/look1.log 2>&1 &
 ```
 
-A new folder each time: a folder keeps to the commit it began with. Look at **every** sheet, not only the doubtful ones, as a learner who has never been there and then as an examiner. `tools/looks/README.md`, "Check in Each Picture", says what for. In these sets, look above all for (the first three are the owner's own remarks):
+A new folder each time (`look2` ...): a folder keeps to the commit it began with. Look at **every** sheet, not only the doubtful ones, first as a learner who has never been there, then as an examiner. `tools/looks/README.md`, "Check in Each Picture", says what for. A black picture is the photo tool's fault, not the set's: judge by the other one of the same question. In these sets, look above all for (the first three are the owner's own remarks):
 
 1. Someone walking to, or over, a crossing that is not there.
 2. An odd walker: aslant, through something, turning back, or crossing where nobody would.
 3. The learner's car on the line down the middle, or astride two lanes.
 4. The one the question is about hidden behind something, or too small to see.
-5. A stopped bus that is not at a stop, or is half off the road; the car coming the other way not in sight.
+5. A stopped bus that is not at a stop, or half off the road; the car coming the other way not in sight.
 6. "The lights have turned green" with the person crossing not in front of the car.
-7. Roadworks: the car's way through them clear, no cone or barrier in it, and room beside whoever comes.
+7. Roadworks: a cone or barrier in the car's way, or no room beside whoever comes.
 8. Words that do not fit the picture: which side, which exit, which road.
-9. Two scenarios of a set that feel the same.
+9. Two scenarios of a centre that feel the same.
 
-A set with a fault of its own: delete its two files (`content/sets/<id>.json`, `content/sets/results/<id>.json`), and add it to `left` in `content/sets/made/<centre>.json` as `{"set":"<id>","why":"looked at: <what is wrong>"}`. The numbers of the others stay as they are. The same fault in three sets or more is the builder's or the app's: write it down with the places and tell the session that started you at once.
+**A set with a fault of its own**: delete its two files (`content/sets/<id>.json`, `content/sets/results/<id>.json`), add it to `left` in `content/sets/made/<centre>.json` as `{"set":"<id>","why":"looked at: <what is wrong>"}`, commit with `[skip ci]` in the message, push. The numbers of the others stay as they are.
 
-## Drive again
+**The same fault in three sets or more** is the command's or the app's: send the places to the session that wrote the command, at once.
 
-The code of the drives (`src/actors/traffic.ts`, `src/decision/runner.ts`) may still change after START. When the session that started you names the final commit, merge it into your branch and, once your run is done or has been stopped:
+## 4. Drive again on the final commit
+
+The app's traffic may still change after START. When the session that started you names the final commit, merge it into your branch. Once your run is done:
 
 ```sh
 for n in 1 2 3; do node tools/centres/sets/again.mjs --part $n/3 > <scratch>/again$n.log 2>&1 & done; wait
 ```
 
-Two drives a set, about 10 minutes. Those it names as NOT passing are taken out as a set with a fault of its own is, with what it found as the `why`. No set is ready to hand on before that.
+Two drives a set, about 10 minutes each set. Those it names as NOT passing are taken out like a set with a fault of its own, with what it found as the `why`. Commit the results with `[skip ci]`. Nothing is ready to hand on before this.
+
+## 5. Every hour
+
+One line to the session that started you: list NN, centres done of how many, sets made, sets left out, the commonest reason.
 
 ## Keep to
 
 - Push only to `claude/ten-NN`. No pull request, no force-push, no deploy, no message to learners.
-- Commit only `content/sets/`. Never `public/`, `src/`, or anything under `public/scenes` or `public/centres`: those would add 100 MB a commit. `npm run build` and `contentSets.test.ts` complain on your branch until the shared files are made after the merge: that is as it should be.
-- The repository is public: no secrets, no learner data. Never weaken or skip a check to get a set through.
-- Do not start other sessions.
+- Commit only `content/sets/`. Never `public/`, `src/` or `tools/`, but for the merge of the final commit. `npm run build` and `contentSets.test.ts` complain on your branch until the shared files are made after joining: that is as it should be.
+- No secrets and no learner data in files, logs or messages. Never weaken or skip a check to get a set through.
+- Start no other sessions.
 
-## Every hour
+## 6. Hand back, and stop
 
-One line to the session that started you: centres done, sets made, sets left out and the commonest reason.
-
-## Hand back
-
-One message to the session that started you, when the list is done:
+One message to the session that started you:
 
 1. The branch and its last commit.
-2. How many centres, how many sets made, how many of them have seven scenarios.
-3. The centres short of ten, how many each has, and why (`left` in their files under `content/sets/made`).
-4. What you deleted after looking, and why; faults seen three times or more, with the places.
-5. Hours it took.
+2. How many centres, how many sets, how many of those with seven scenarios.
+3. The centres short of ten: how many each has, and why.
+4. What you took out after looking, and why; faults seen three times or more, with the places.
+5. The hours it took.
+
+Then stop.
 
 ---
 

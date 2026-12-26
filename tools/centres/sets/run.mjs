@@ -1,7 +1,7 @@
 // Ten sets (or as many as its streets have room for) at each centre of a list, by one command: made, checked, driven, and only those
 // that pass everything kept; three centres side by side. Stopped, the same command carries on where it was.
 //
-//   node tools/centres/sets/run.mjs --list 3/20 --out <folder> [--push] [--side 3]
+//   node tools/centres/sets/run.mjs --list 3/20 --out <folder> [--push] [--side 3] [--skip lanark,worksop]
 //   node tools/centres/sets/run.mjs --centres lanark,worksop --out <folder> [--push]
 //   node tools/centres/sets/run.mjs --lists 20                                            what is in each list, and how long it takes
 //
@@ -117,7 +117,7 @@ async function centre(k,w){
 }
 
 if(git('diff','--cached','--name-only'))throw new Error('there are staged changes here: commit them first');
-const queue=centres.filter(k=>{if(!room[k])throw new Error(`no centre ${k}`);return !fs.existsSync(made(k))}),stuck=[],tried=new Set();
+const SKIP=(opt('skip','')).split(','),queue=centres.filter(k=>!SKIP.includes(k)).filter(k=>{if(!room[k])throw new Error(`no centre ${k}`);return !fs.existsSync(made(k))}),stuck=[],tried=new Set();
 say(`${centres.length} centres, ${centres.length-queue.length} done already; on ${commit().slice(0,9)}`);
 await Promise.all(Array.from({length:Math.min(SIDE,queue.length)},async(_,i)=>{
   const w=copy(i+1);
