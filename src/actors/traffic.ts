@@ -1395,6 +1395,17 @@ export class Traffic implements SimModule{
     }
     return false;
   }
+  /** How far short of the end of its road a car stands (at most `short` metres) with none of it on a road that crosses there: a car's tail lay on
+   * the carriageway its road goes over just before it ends, and all behind stood for good (Farnborough, Gladiator Way). `short` where it is nowhere clear. */
+  private offOthers(d:Driver,short:number):number{
+    const {leg,car}=d,road=leg.road!,end=leg.lengths.at(-1)!,long=2*car.halfLength+1;
+    const roads=this.location.roads.filter(r=>r!==road&&r.level===road.level&&this.nearBox(r,leg.points.at(-1)!,short+long+10));
+    for(let k=short;k>=0;k-=.5){
+      const back=end-k-long-.5;
+      if(back>0&&[0,.25,.5,.75,1].every(u=>{const q=this.at(leg,back+u*long);return !roads.some(r=>sampleRoad(r,q.x,q.z).distance<roadHalfWidth(r)+.3)}))return k;
+    }
+    return short;
+  }
   /** Whether there is room behind those parked on a road that leads nowhere for this one to stand clear of the junction. */
   private roomOut(d:Driver,to:Leg):boolean{
     if(this.waysFor(to,d.car.kind).length)return true;
@@ -3070,6 +3081,7 @@ export class Traffic implements SimModule{
           // (Other roads meeting where it ends (the map cut off just past a junction): it stops short of them, not
           // across the junction; nor, on a short road, back across the one it came in by.)
           d.deadEnd=this.waysFor(d.leg,car.kind).length>0?false:this.location.roads.some(r=>r!==d.leg.road&&sampleRoad(r,end.x,end.z).distance<12)?Math.max(0,Math.min(12,d.leg.lengths.at(-1)!-2*car.halfLength-6)):0;
+          if(d.deadEnd&&!this.options.ways)d.deadEnd=this.offOthers(d,d.deadEnd);
           // (And short of the hedge across the road at the edge of the area, some metres before the road's own end: it stood in it, in the
           // learner's sight. Newtown, Stone Street.)
           if(d.deadEnd!==false)for(const b of this.location.blocks){
