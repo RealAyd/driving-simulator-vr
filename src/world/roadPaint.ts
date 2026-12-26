@@ -1,7 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {bayLines} from './carPark';
 import {lightZigzags} from './signalLines';
-import {behindLine,hasMiddle,junctionMouths,mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,sameLine,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
+import {behindLine,hasMiddle,junctionMouths,mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,lineEnds,mouthTriangles,sameLine,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
 import {dividerOf,lanesOn} from './roadLanes';
 import {insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt,waysIn} from './roadGeometry';
 import {layoutRoundabouts,splitterMarks,splitterOutline} from './roundaboutLayout';
@@ -31,6 +31,7 @@ const LINE_TURN=40,EDGE_TURN=30;
  * cosine), and what goes is no longer than LINE_END. */
 const LINES_NEAR=25,LINES_MEET=1,SIDE_BY_SIDE=.3,LINE_END=5;
 const middleOf=(s:Stroke):Vec2=>({x:(s.a.x+s.b.x)/2,z:(s.a.z+s.b.z)/2});
+const within=(p:Vec2,q:Vec2,far:number)=>(p.x-q.x)**2+(p.z-q.z)**2<far*far;
 const headingOf=(d:Vec2)=>Math.atan2(d.x,-d.z);
 /** A rectangle `along` metres each way in direction `d`, and `across` each way beside it. */
 const box=(c:Vec2,d:Vec2,along:number,across:number):Vec2[]=>[[1,1],[1,-1],[-1,-1],[-1,1]].map(([u,v])=>({x:c.x+d.x*along*u!-d.z*across*v!,z:c.z+d.z*along*u!+d.x*across*v!}));
@@ -170,23 +171,34 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     if(there)lay({id:`${id}-line`,kind:'line',level,y,strokes:left});
     return there;
   };
-  const painted:JunctionMouth[]=[];
-  const marks=(m:JunctionMouth):Stroke[]=>[.1,.55].flatMap(row=>mouthLine(m,row,.6,.3,LINE_TURN)).map(([a,b])=>({a,b,width:.2})).filter(s=>open(middleOf(s)));
+  // (Each line's ends found once: every one is held against all those painted before it.)
+  const painted:JunctionMouth[]=[],found=new Map<JunctionMouth,ReturnType<typeof lineEnds>>(),ends=(m:JunctionMouth)=>{let e=found.get(m);if(!e)found.set(m,e=lineEnds(m));return e};
+  // (And its marks, and the place where it begins.)
+  const drawn=new Map<JunctionMouth,Stroke[]>(),begins=new Map(mouths.map(m=>[m,mouthPoint(m,0,0)]));
+  const marks=(m:JunctionMouth):Stroke[]=>{
+    let ss=drawn.get(m);
+    if(!ss)drawn.set(m,ss=[.1,.55].flatMap(row=>mouthLine(m,row,.6,.3,LINE_TURN)).map(([a,b])=>({a,b,width:.2})).filter(s=>open(middleOf(s))));
+    return ss;
+  };
   // Where two roads come out side by side and their lines meet, one line: no end of either across the other's way to its own.
   const alone=(m:JunctionMouth,own:Stroke[]):Stroke[]=>{
-    const at=mouthPoint(m,0,0);let left=own;
+    const at=begins.get(m)!;
+    // (On round its corner, but not across the mouth of a side road of its own just there: Abergavenny, Holywell Road at Fosterville Crescent.)
+    const sides=mouths.filter(o=>o.main===m.road&&o.road.level===m.road.level&&within(begins.get(o)!,at,LINES_NEAR)),off=(r:Road,p:Vec2)=>sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r);
+    if(sides.length){const kept=own.filter(s=>off(m.road,middleOf(s))<.2||!sides.some(o=>off(o.road,middleOf(s))<0));if(kept.length*3>own.length)own=kept}
+    let left=own;
     for(const o of mouths){
-      if(o===m||o.road===m.road||o.kind==='stop'||o.edge?.length===0||o.road.level!==m.road.level||sameLine(o,m))continue;
-      const by=mouthPoint(o,0,0);
-      if(Math.hypot(by.x-at.x,by.z-at.z)>LINES_NEAR||by.dir.x*at.dir.x+by.dir.z*at.dir.z<SIDE_BY_SIDE)continue;
+      if(o===m||o.road===m.road||o.kind==='stop'||o.edge?.length===0||o.road.level!==m.road.level)continue;
+      const by=begins.get(o)!;
+      if(!within(by,at,LINES_NEAR)||by.dir.x*at.dir.x+by.dir.z*at.dir.z<SIDE_BY_SIDE||sameLine(o,m,ends))continue;
       const his=marks(o);
-      if(!own.some(s=>his.some(t=>Math.min(...[s.a,s.b].flatMap(p=>[t.a,t.b].map(q=>Math.hypot(p.x-q.x,p.z-q.z))))<LINES_MEET)))continue;
+      if(!own.some(s=>his.some(t=>[s.a,s.b].some(p=>within(p,t.a,LINES_MEET)||within(p,t.b,LINES_MEET)))))continue;
       // (An end of it only: two lines that run along together for longer are left as they are.)
       const less=left.filter(s=>!behindLine(o,middleOf(s)));
       if(long(left)-long(less)<2*LINE_END)left=less;
     }
     // (And no odd mark by itself beyond the part that is gone.)
-    if(left.length<own.length)left=left.filter(s=>left.filter(t=>Math.hypot(middleOf(s).x-middleOf(t).x,middleOf(s).z-middleOf(t).z)<2.2).length>4);
+    if(left.length<own.length)left=left.filter(s=>left.filter(t=>within(middleOf(s),middleOf(t),2.2)).length>4);
     return left.length*2>own.length?left:own;
   };
   // The main road's edge, on across the half where traffic turns in: one thin row (diagram 1009A), none of it on a pavement or an island.
@@ -197,7 +209,7 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     lay({id:`${m.id}-edge`,kind:'edge',level:m.road.level,y:m.road.surfaceHeight+.013,strokes:laid.clear(strokes,m.road.level,.05,.2)});
   };
   for(const m of [...mouths].sort((a,b)=>+b.signed-+a.signed||roadHalfWidth(b.road)-roadHalfWidth(a.road))){
-    if(m.edge?.length===0||painted.some(o=>sameLine(o,m)))continue;
+    if(m.edge?.length===0||painted.some(o=>sameLine(o,m,ends)))continue;
     yield;
     const [from,to]=mouthLane(m),y=m.road.surfaceHeight+.013,level=m.road.level;
     if(m.kind==='stop'){

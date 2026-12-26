@@ -51,7 +51,7 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'bredbury-manchester-1',
   title:'Bredbury (Manchester): Ashton Road and Stockport Road West',
   scene:'bredbury-manchester-route-1',
-  briefing:'Bredbury (Manchester), Ashton Road and Stockport Road West: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Bredbury (Manchester), Ashton Road and Stockport Road West: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-405.3,z:-598.9,headingDeg:170},
   // The car park and the test centre's service road, Lingard Lane east, Ashton Road south through the Bredbury
   // Interchange's north roundabout, Stockport Road West and Stockport Road East east, right at the Hyde Road lights on to

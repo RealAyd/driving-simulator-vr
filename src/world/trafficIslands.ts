@@ -47,9 +47,11 @@ const laid=new WeakMap<Location,Laid>(),CELL=25;
 export const trafficIslands=(location:Location):readonly TrafficIsland[]=>lay(location).all;
 /** The traffic island a place is on, between the middles of the roads round it (a carriageway there comes first: `surfaceAt`). */
 export function trafficIslandAt(location:Location,x:number,z:number):TrafficIsland|null{
-  const own=placeOf(location);
-  if(levelStrips(own).some(s=>Math.abs(x-s.at.x)<LEVEL.reach&&Math.abs(z-s.at.z)<LEVEL.reach&&s.rings.some(r=>insidePolygon({x,z},r))))return null;
-  return lay(own).cells.get(Math.floor(x/CELL)*65537+Math.floor(z/CELL))?.find(t=>insidePolygon({x,z},t.ring))?.island??null;
+  const own=placeOf(location),near=lay(own).cells.get(Math.floor(x/CELL)*65537+Math.floor(z/CELL));
+  if(!near)return null;
+  const p={x,z},island=near.find(t=>insidePolygon(p,t.ring))?.island;
+  if(!island||levelStrips(own).some(s=>Math.abs(x-s.at.x)<LEVEL.reach&&Math.abs(z-s.at.z)<LEVEL.reach&&s.rings.some(r=>insidePolygon(p,r))))return null;
+  return island;
 }
 function lay(location:Location):Laid{
   const was=laid.get(location),rings=ringIslands(location);

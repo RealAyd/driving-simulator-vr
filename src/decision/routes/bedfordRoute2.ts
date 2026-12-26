@@ -51,7 +51,7 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'bedford-2',
   title:'Bedford: Manton Lane and Clapham Road',
   scene:'bedford-route-2',
-  briefing:'Bedford, Manton Lane and Clapham Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Bedford, Manton Lane and Clapham Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the car park at the centre's map pin, on its one-way aisle, facing the way out.
   start:{x:278,z:-163,headingDeg:243},
   // Along the car park's aisle, out to Manton Lane's western arm, right at its lights and at the Brickhill Drive lights,

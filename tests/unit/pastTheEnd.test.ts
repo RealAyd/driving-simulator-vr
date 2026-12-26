@@ -37,6 +37,14 @@ describe('past the end of a route',()=>{
     expect(assist.ended(0,-50)).toBe(true);
   });
 
+  it('stays past it when the car came back to the route only beside its end',()=>{
+    // Off along another street, and out of that on to the last metres of the route; then on, and round the next corner.
+    const assist=new SteeringAssist(route,LEARNER_CAR);
+    along([{x:0,z:200},{x:0,z:60},{x:30,z:60},{x:30,z:118},{x:60,z:118}],(x,z)=>assist.ended(x,z));
+    along([{x:60,z:118},{x:60,z:125}],(x,z)=>assist.ended(x,z));
+    along([{x:60,z:125},{x:60,z:150},{x:12,z:150}],(x,z)=>expect(assist.ended(x,z)).toBe(true));
+  });
+
   it('begins anew with another route, and when the car is put back',()=>{
     const assist=new SteeringAssist(route,LEARNER_CAR);
     along(route,(x,z)=>assist.ended(x,z));

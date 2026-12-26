@@ -1,8 +1,9 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {insidePolygon,nearRoad,roadsNear,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
+import {insidePolygon,nearRoad,roadsNear,onRoad,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {dividerOf,lanesOn} from './roadLanes';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
+import {Boxes,type Box} from './spots';
 import {all,type Steps} from './steps';
 
 /**
@@ -154,7 +155,7 @@ function edgeOf(location:Location,road:Road,atEnd:boolean,len:number,back:number
       const left=edge+way*(d+step),b=backAt(left);
       if(b>=far)break;
       const p=at(b,left);
-      if(surfaceAt(location,p.x,p.z)?.kind!=='carriageway')break;
+      if(!onRoad(location,p.x,p.z))break;
     }
     return d>CORNER_REACH-.3?0:d;
   };
@@ -207,6 +208,23 @@ function withRest(piece:Road,atEnd:boolean,armsOf:(road:Road,atEnd:boolean)=>Arm
   return {road:{...piece,centreline:atEnd?line:line.reverse()},on:other.road,onEnd:other.atEnd,rest:roadLength(other.road)};
 }
 
+/** A road's lights are this near its end at the most (metres) where they are the junction's, and no line is painted there. */
+const LIGHTS_NEAR=25;
+/** Whether traffic coming to a road's end stops at lights that near it on a piece further back: the map cuts a road up wherever something about
+ * it changes, a few metres from the junction too. (Uxbridge 1, Cowley Mill Road: in pieces of 9 and 5 m, the light on the third.)
+ * On to a roundabout, a crossing's own lights do not say who goes there (Aylesbury 1, Bicester Road). */
+function lightsFurther(location:Location,piece:Road,atEnd:boolean,armsOf:(road:Road,atEnd:boolean)=>Arm[],toRing:boolean):boolean{
+  let far=roadLength(piece),on=piece,end=atEnd;
+  while(far<LIGHTS_NEAR){
+    const next=withRest(on,end,armsOf);
+    if(!next||next.on===piece)return false;
+    on=next.on;end=next.onEnd;
+    if(location.signals.some(g=>!(toRing&&g.kind==='crossing')&&g.stops.some(s=>s.dir===(end?1:-1)&&(s.mapped??[s]).some(p=>p.roadId===on.id&&far+(end?next.rest-p.along:p.along)<LIGHTS_NEAR))))return true;
+    far+=next.rest;
+  }
+  return false;
+}
+
 /** Pieces of the main road that begin within this of a mouth (metres) have an edge its line follows too. */
 const NEXT_PIECE=12;
 /** How steeply a line goes back or out from one place to the next across the lane, at the most; more than this and it is broken there. */
@@ -255,7 +273,18 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       const road=whole?.road??piece,len=whole?own+whole.rest:own;
       const end=atEnd?road.centreline.at(-1)!:road.centreline[0]!;
       if(location.junctions.some(j=>Math.hypot(j.position.x-end.x,j.position.z-end.z)<=j.radius+4))continue;
-      if(location.signals.some(g=>g.stops.some(s=>(s.mapped??[s]).some(p=>p.roadId===piece.id&&Math.abs(p.along-(atEnd?own:0))<25||whole&&p.roadId===whole.on.id&&own+Math.abs(p.along-(whole.onEnd?whole.rest:0))<25))))continue;
+      // On to a roundabout (the map often splits its ring where each road meets it: the piece nearest, end or not).
+      const ring=rings.find(g=>!g.roads.has(piece)&&meetsRing(g,end));
+      // (Lights just before a roundabout for people crossing this road there, with room for a car after them, and none for those going round:
+      // it is given way to all the same. Loughborough, the Forest Road roundabout. Lights right at a way on, as at an interchange, say who
+      // goes: so do those of a roundabout with lights of its own further round. Bristol, Siston Hill.)
+      // (Straight to the ring's edge, not along a road that comes in at a slant.)
+      const toRing=(ring:Ring,p:Vec2)=>Math.min(...[...ring.roads].map(r=>sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r)));
+      const forCrossing=(g:Location['signals'][number],ring:Ring)=>!location.signals.some(o=>o.stops.some(s=>[...ring.roads].some(r=>r.id===s.roadId)))&&g.stops.some(s=>s.roadId===piece.id&&s.dir===(atEnd?1:-1)
+        &&location.crossings.some(c=>c.roadId===piece.id&&!!g.crossings?.includes(c.id)&&(c.along-s.along)*s.dir>0&&(c.along-s.along)*s.dir<OWN_CROSSING
+          &&toRing(ring,pointAtAlong(piece,c.along))-c.width/2>A_CAR));
+      if(location.signals.some(g=>!(ring&&forCrossing(g,ring))&&g.stops.some(s=>(s.mapped??[s]).some(p=>p.roadId===piece.id&&Math.abs(p.along-(atEnd?own:0))<25||whole&&p.roadId===whole.on.id&&own+Math.abs(p.along-(whole.onEnd?whole.rest:0))<25))))continue;
+      if(lightsFurther(location,piece,atEnd,joined,!!ring))continue;
       // The road it meets, at its side (not its end: that is the same street carrying on, or a bend).
       let main:Road|null=null,mainHalf=0;
       for(const o of roadsNear(location.roads,end.x,end.z)){
@@ -264,8 +293,6 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
         if(s.distance>half+1.5||s.along<3||s.along>roadLength(o)-3)continue;
         if(!main||s.distance<sampleRoad(main,end.x,end.z).distance){main=o;mainHalf=half}
       }
-      // On to a roundabout (the map often splits its ring where each road meets it: the piece nearest, end or not).
-      const ring=rings.find(g=>!g.roads.has(piece)&&meetsRing(g,end));
       if(ring)for(const o of ring.roads){
         const s=sampleRoad(o,end.x,end.z);
         if(s.distance<roadHalfWidth(o)+1.5&&(!main||!ring.roads.has(main)||s.distance<sampleRoad(main,end.x,end.z).distance)){main=o;mainHalf=roadHalfWidth(o)}
@@ -284,6 +311,7 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       }
       if(!main)continue;
       if(!mapped&&!told&&!rings.some(g=>[...g.roads].some(r=>nearRoad(r,end.x,end.z,SLIP_END*2)&&sampleRoad(r,end.x,end.z).distance<SLIP_END*2))&&carriesOn(piece,atEnd,main,armsOf))continue;
+      if(!mapped&&!told&&!ring&&besideOwn(piece,main,end,armsOf))continue;
       if(!mapped&&!told&&(runByLights(location,piece,atEnd,own,main,main2,ring?.roads.has(main)?ring:undefined)||main2&&offRing(piece,atEnd,rings,armsOf)))continue;
       if(own<12&&!whole&&!told)continue;
       let back=mainHalf+.5,skew=0;
@@ -332,13 +360,27 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
  * on each (Traffic Signs Manual, chapter 3, 3.2.3), not a car park's way out or a track. */
 export const hasMiddle=(road:Road)=>!road.oneway&&!service(road)&&road.lanes.count>1&&roadHalfWidth(road)-Math.abs(dividerOf(road))>=2.75;
 
+/** A crossing is this near past the stop line of its own lights (metres). */
+const OWN_CROSSING=12;
+/** Room for a car to wait at the line, clear of the crossing behind it (metres). */
+const A_CAR=4.8;
 /** Room for a car to stand between a road it has crossed and its line (metres). */
 const STANDS=6;
+/** The roads by where a line could be that is just past one of them (each asked about at every line of a town). */
+const stood=new WeakMap<readonly Road[],{count:number;by:Boxes<Box&{road:Road}>}>();
+function standingBy(roads:readonly Road[]):Boxes<Box&{road:Road}>{
+  let k=stood.get(roads);
+  if(k?.count!==roads.length)stood.set(roads,k={count:roads.length,by:new Boxes(roads.map(road=>{
+    const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z),m=roadHalfWidth(road)+STANDS+2;
+    return {road,x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m};
+  }))});
+  return k!.by;
+}
 /** The first road that another goes over just before its line, with no room to stand after it: and how far along it is crossed. */
 export function crossedBefore(location:Location,road:Road,atEnd:boolean,line:number,not:readonly (Road|undefined)[]):{road:Road;along:number}|null{
   const dir=atEnd?1:-1,long=roadLength(road),at=pointAtAlong(road,line);
   let first:{road:Road;along:number}|null=null;
-  for(const o of location.roads){
+  for(const {road:o} of standingBy(location.roads).at(at)){
     if(o===road||not.includes(o)||o.level!==road.level||!nearRoad(o,at.x,at.z,roadHalfWidth(o)+STANDS+2))continue;
     const half=roadHalfWidth(o);
     for(let b=0;b<half+STANDS&&line-dir*b>0&&line-dir*b<long;b+=.5){
@@ -353,6 +395,19 @@ export function crossedBefore(location:Location,road:Road,atEnd:boolean,line:num
   return first;
 }
 
+/** Whether a one-way road only goes on ahead at its end, nobody joining it there, and what lies beside it is the other carriageway of the same
+ * street, its traffic coming the other way: there is nobody to give way to (Belvedere, Woolwich Road; Paisley, Pegasus Avenue). */
+const besideOwn=(piece:Road,main:Road,end:Vec2,armsOf:(road:Road,atEnd:boolean)=>Arm[])=>{
+  if(!piece.oneway||!main.oneway)return false;
+  const arms=armsOf(piece,true),own=arms.find(a=>a.road===piece&&a.atEnd),others=arms.filter(a=>a!==own);
+  if(!own||others.some(a=>a.road===main||a.atEnd||!a.road.oneway))return false;
+  const ahead=others.filter(a=>Math.PI-apart(a.out,own.out)<ASIDE);
+  if(!ahead.length||main.name!==piece.name&&!ahead.some(a=>a.road.name===main.name))return false;
+  const d=sampleRoad(main,end.x,end.z).direction,way=own.out+Math.PI;
+  return d.x*Math.sin(way)-d.z*Math.cos(way)<OTHER_WAY;
+};
+/** Two carriageways of a street: they run within about 35 degrees of right against each other (as a cosine). */
+const OTHER_WAY=-.82;
 /** The street itself, going straight on past the end of a slip road that joins it (its end a few metres from a cut in the street on the
  * map): it is the slip road that gives way. Middlesbrough, Cargo Fleet Lane; Scarborough, Seamer Road. */
 const SLIP_END=12;
@@ -384,7 +439,7 @@ const runByLights=(location:Location,piece:Road,atEnd:boolean,own:number,main:Ro
   const end=atEnd?piece.centreline.at(-1)!:piece.centreline[0]!,ends=(r:Road)=>[r.centreline[0]!,r.centreline.at(-1)!];
   // Every other way in to where it ends has just been let on by the same lights too: two streams, one at a time. (Gillingham,
   // Sovereign Boulevard; Leeds, Thorpe Park.)
-  const coming=location.roads.filter(r=>r!==piece&&r.level===piece.level).flatMap(r=>([1,-1] as const).flatMap(dir=>{
+  const coming=location.roads.filter(r=>r!==piece&&r.level===piece.level&&nearRoad(r,end.x,end.z,1.5)).flatMap(r=>([1,-1] as const).flatMap(dir=>{
     if(r.oneway&&dir<0)return [];
     const s=sampleRoad(r,end.x,end.z),to=Math.max(0,Math.min(roadLength(r),s.along-dir*10));
     if(s.distance>1.5||Math.abs(to-s.along)<1)return [];
@@ -456,13 +511,14 @@ export function mouthLinePoint(m:JunctionMouth,row:number,left:number):Vec2&{dir
 
 /** Whether two mouths' lines are one line to a driver: the map brings two pieces of road to the same place, one over the other. Painted
  * once, and marked once. (Traffic keeps both: each is the end of its own piece.) */
-export function sameLine(a:JunctionMouth,b:JunctionMouth):boolean{
+export function sameLine(a:JunctionMouth,b:JunctionMouth,ends=lineEnds):boolean{
   if(a.road.level!==b.road.level)return false;
-  // (From kerb to kerb: one that only begins at the same place is a line of its own.)
-  const ends=(m:JunctionMouth)=>mouthLane(m).map(left=>mouthLinePoint(m,0,left)),p=ends(a),q=ends(b);
+  const p=ends(a),q=ends(b);
   return p.every((e,i)=>Math.hypot(e.x-q[i]!.x,e.z-q[i]!.z)<ONE_LINE&&e.dir.x*q[i]!.dir.x+e.dir.z*q[i]!.dir.z>.9);
 }
 const ONE_LINE=1.5;
+/** The two ends of a mouth's line. (From kerb to kerb: one that only begins at the same place is a line of its own.) */
+export const lineEnds=(m:JunctionMouth)=>mouthLane(m).map(left=>mouthLinePoint(m,0,left));
 /** Where a painted line turns too sharply it goes straight on instead, over this far (metres). */
 const STRAIGHT_ON=5;
 /** How far along a list of even steps (0 to 1): the value there. */
