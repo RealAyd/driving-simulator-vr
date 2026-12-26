@@ -10,8 +10,9 @@ on:
 permissions:
   contents: read
 
+# (A new start stops the one before, unless its commit's message says [beside]: that one runs next to it.)
 concurrency:
-  group: final-pass
+  group: ${{contains(github.event.head_commit.message,'[beside]')&&'final-pass-beside'||'final-pass'}}
   cancel-in-progress: true
 
 jobs:
@@ -32,9 +33,9 @@ jobs:
         run: |
           said() { sed -n "s/^$1 //p" .github/final-pass.txt | head -1; }
           commit=$(said commit); before=$(said before); live=$(said live); machines=$(said machines)
-          for c in "$commit" "$before" "$live"; do echo "$c" | grep -Eq '^[0-9a-f]{40}$' || { echo "commit, before and live: 40 characters each"; exit 1; }; done
+          for c in "$commit" ${before:+"$before"} ${live:+"$live"}; do echo "$c" | grep -Eq '^[0-9a-f]{40}$' || { echo "commit, before and live: 40 characters each"; exit 1; }; done
           echo "${machines:-14}" | grep -Eq '^([1-9]|1[0-9])$' || { echo "machines: 1 to 19"; exit 1; }
-          parts=$(node tools/final-pass/parts.mjs "$(said only)" "$(said routes)")
+          parts=$(node tools/final-pass/parts.mjs "$(said only)" "$(said routes)" "$(said checks)" "$(said others)")
           { echo "commit=$commit"; echo "before=$before"; echo "live=$live"; echo "machines=${machines:-14}"; echo "parts=$parts"; } >> "$GITHUB_OUTPUT"
 
   part:

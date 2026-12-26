@@ -47,21 +47,26 @@ export const PARTS=[
   ].map(([name,args])=>({name:`browser-${name}`,browser:true,run:[{tool:'browser',cmd:`npx playwright test ${args}`}]}))
 ];
 
-/** Only these routes, after a mend: driven as in the pass, three to a command, and what is measured on their line and their words. */
-export function partsOf(ids){
+/** Only these routes, after a mend: driven as in the pass, three to a command, and what is measured on their line and their words.
+ * `checks`: only those of these (commas between). */
+export function partsOf(ids,checks=''){
   const chunks=n=>Array.from({length:Math.ceil(ids.length/n)},(_,i)=>ids.slice(i*n,i*n+n).join(',')),runs=[
     ...chunks(3).map(r=>({tool:'drives',cmd:`ROUTES=${r} ${vitest('unit/decisionDrive.centre')}`})),
     ...chunks(8).map(r=>({tool:'firstInLine',cmd:`FIRST=${r} ${vitest('unit/firstInLine')}`})),
     ...chunks(40).map(r=>({tool:'kerbClear',cmd:`KERB=${r} ${vitest('unit/kerbClear')}`})),
     ...chunks(25).map(r=>({tool:'word_checks',cmd:`node tools/centres/word_checks.mjs ${r.replaceAll(',',' ')} --full`})),
-    ...chunks(20).map((r,k)=>({tool:'car_line',cmd:line(r,k+1)}))];
+    ...chunks(20).map((r,k)=>({tool:'car_line',cmd:line(r,k+1)}))].filter(r=>!checks||checks.split(',').includes(r.tool));
   return Array.from({length:Math.ceil(runs.length/9)},(_,i)=>({name:`some-${i+1}`,run:runs.slice(i*9,i*9+9)}));
 }
 
-// parts.mjs [<part of a name>] [<routes, commas between; all, or nothing: every part>]
+/** Every other route on offer driven once, in pattern 4: to be compared with the drives of a version already checked (lines.mjs). A drive
+ * that is the same there is taken to be the same in the rest; one that is not is driven in full. */
+export const others=(ids,n=6)=>Array.from({length:n},(_,i)=>({name:`others-${i+1}`,not:ids,run:[1,2,3].flatMap(j=>[1,2].map(h=>({tool:'drives',cmd:`ROUTES={others ${i*6+(j-1)*2+h}/${n*6}} ${vitest('unit/decisionDrive.centre')} -t 'pattern 4\\)'`})))}));
+
+// parts.mjs [<part of a name>] [<routes, commas between; all: every drive; nothing: every part>] [<checks, commas between>] [<yes: the others too>]
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const routes=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(',').filter(Boolean):null,from=routes?partsOf(routes):process.argv[3]==='all'?PARTS.filter(p=>/^drives/.test(p.name)):PARTS;
+  const routes=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(',').filter(Boolean):null,from=routes?[...partsOf(routes,process.argv[4]),...process.argv[5]?others(routes):[]]:process.argv[3]==='all'?PARTS.filter(p=>/^drives/.test(p.name)):PARTS;
   const only=process.argv[2]?new RegExp(process.argv[2]):/./,some=from.filter(p=>only.test(p.name));
   if(!some.length){console.error(`no part is called ${process.argv[2]}`);process.exit(1)}
-  console.log(JSON.stringify(some.map(p=>({name:p.name,browser:!!p.browser,...(routes?{run:p.run}:{})}))));
+  console.log(JSON.stringify(some.map(p=>({name:p.name,browser:!!p.browser,...(routes?{run:p.run,...(p.not?{not:p.not}:{})}:{})}))));
 }

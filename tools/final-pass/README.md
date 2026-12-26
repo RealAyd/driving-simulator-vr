@@ -16,9 +16,12 @@ live <the version that is live>
 only <a part's name, or some of it; | between several>
 machines <how many at once; 14 without it>
 routes <after a mend: only these sets, commas between; `all`: every drive, and nothing else>
+checks <with routes: only these checks of them, commas between, as `drives`>
+others <with routes: `yes`, every other set driven once, in pattern 4, to compare with a version already checked>
 ```
 
-`only`, `machines` and `routes` can be left out. A new start stops the one before. The report is on the run's page and in its artifact
+Only `commit` has to be there. Without `before` or `live` nothing is asked again of that one. A new start whose commit message has
+`[beside]` in it runs next to the one before instead of stopping it. A new start stops the one before. The report is on the run's page and in its artifact
 `report`; the artifacts `part-*` and `again-*` have all that was found.
 
 One part here: `node tools/final-pass/run.mjs tools-1 /tmp/tools-1.txt`.

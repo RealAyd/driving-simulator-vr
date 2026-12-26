@@ -22,12 +22,12 @@ if(process.env.QUICKER){
 for(const k of ['PART','NAME','AT','SOME','WHOLE'])delete process.env[k];
 const TMP=mkdtempSync(join(tmpdir(),'final-')),plain=s=>s.replace(/\u001b\[[0-9;]*m/g,''),lines=[];
 
-let ids=null;
-if([...part.run,...part.then??[]].some(c=>c.cmd.includes('{ids'))){
+let ids=null,rest=null;
+if([...part.run,...part.then??[]].some(c=>/\{(ids|others) /.test(c.cmd))){
   const {engine}=await import(pathToFileURL(join(process.cwd(),'tools/centres/draft/lib.mjs')).href),E=await engine();
-  ids=(await E.L('/src/decision/routes/index.ts')).ALL_ROUTES.map(r=>r.id);await E.vite.close();
+  {const M=await E.L('/src/decision/routes/index.ts');ids=M.ALL_ROUTES.map(r=>r.id);rest=M.DECISION_ROUTES.map(r=>r.id).filter(id=>!part.not?.includes(id))}await E.vite.close();
 }
-const share=s=>s.replace(/\{ids (\d+)\/(\d+)\}/g,(_,k,n)=>ids.filter((_,i)=>i%n===k-1).join(','));
+const share=s=>s.replace(/\{(ids|others) (\d+)\/(\d+)\}/g,(_,of,k,n)=>(of==='ids'?ids:rest).filter((_,i)=>i%n===k-1).join(','));
 
 /** What a failed test said, in one line: its message, and what it found where the message leaves that out. */
 const said=m=>plain(m).split('\n').map(l=>l.trim()).filter(l=>l&&!/^(❯|at |- Expected|\+ Received|[-+]? ?[[\]{}],?$|- (Array )?\[\])/.test(l)).slice(0,6).join(' ').slice(0,600);
