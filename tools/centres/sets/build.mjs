@@ -99,6 +99,8 @@ for(const c of G.corners)corners_.add(c);C.rough.push(...G.rough);
 const roundOf=v=>v.round.legs.map(l=>`${l.road.id}|${l.dir}`).join(' '),off=v=>G.ways.has(roundOf(v))||v.W.moves.some(m=>G.corners.has(cornerOf(m)))||G.rough.some(p=>{const n=v.W.near(p);return n.d<2.5&&Math.cos((v.W.head(n.s)-p.heading)*Math.PI/180)>.7});
 const forget=()=>{let n=0;for(const v of surveys)if(v.offers.length&&off(v)){v.offers=[];n++}return n};
 if(G.size)say(`given up before the restart: ${G.size} scenarios and places, ${forget()} ways out`);
+/** Where the car stood still too long, at no scenario. */
+const jams=[];
 const wanted=(ONLY??Array.from({length:TO},(_,i)=>i+1)).filter(n=>!done.has(n));
 
 /** What stops another set: how many of the ways left would have room for one as the rules are, and with each rule in turn left out. */
@@ -164,6 +166,11 @@ for(const n of wanted){
       if(has.length){has.forEach(h=>lend.add(h));continue}
       const m=W.moves.filter(m=>dist(m.at,f.at)<30).map(m=>({m,d:W.near(f.at,m.s-35,m.s+35).d})).sort((a,b)=>a.d-b.d)[0];
       if(m){corners.add(cornerOf(m.m));corners_.add(cornerOf(m.m))}else{const q=W.near(f.at);spots.push({...f.at,heading:W.head(q.s)})}
+    }
+    // (Stood still too long, at no scenario of its own, where it did so on another way as well: no way there is driven again.)
+    for(const f of faults){
+      const m=!f.challenge&&/^stands \d.* car at \((-?[\d.]+), (-?[\d.]+)\) heading (-?\d+)/.exec(f.text);if(!m)continue;
+      const here={x:+m[1],z:+m[2],heading:+m[3]};if(jams.some(j=>dist(j,here)<12))spots.push(here);jams.push(here);
     }
     if(lend.size){
       C.lent.push(...lend);let n=0;
