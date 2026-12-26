@@ -1402,6 +1402,12 @@ export class DecisionRunner{
     // junction (waiting there, as often for the route's own road user the moment is about, which is timed to meet the
     // car, so it would not go before the moment came): it turns off, so the car comes to the moment on the move and
     // first in line, as depicted. (Brentwood 1, King Edward Road: the car came to it at a crawl behind one.)
+    // (One standing clear of the junction for the car, yet in its way, goes on: each waited for the other, whoever is on foot crossed meanwhile,
+    // and "slow down" was asked of a car stood still 30 s, nobody on the crossing. Heysham 1, Middleton Way.)
+    if(pause.kind==='moving'&&this.s(pause.at)-s<FIRST_FROM){
+      const stood=(this.scene.traffic?.()??[]).filter(q=>q.speed<.3&&q.why==='junction kept clear');
+      if(stood.length)for(const f of this.inFront(c,place,s))if(stood.some(q=>q.id===f.id))this.scene.waveOn?.(f.id);
+    }
     if(pause.kind==='moving'&&!there){
       const fx=Math.sin(car.heading),fz=-Math.cos(car.heading),to=this.s(pause.at)-s;
       if(to<LEAD_CLEAR)for(const q of this.scene.traffic?.()??[]){
