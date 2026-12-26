@@ -1,3 +1,4 @@
+import {THINGS} from '../world/peopleWith/things';
 import {z} from 'zod';
 
 /**
@@ -50,6 +51,8 @@ export const PassingVehicleActorSchema=z.object({
   body:z.enum(['car','cyclist','pedestrian']).default('car'),
   path:z.array(point).min(2),
   speed:z.number().min(.5).max(31),
+  /** On foot: what they have with them (src/world/peopleWith/README.md). */
+  with:z.enum(THINGS).optional(),
   delaySeconds:z.number().min(0).max(120).default(0),
   /** Start again from the beginning after reaching the end. */
   repeat:z.boolean().default(false),

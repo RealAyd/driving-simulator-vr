@@ -1,6 +1,7 @@
 import {headingFromDirection,type EventSink,type PassingVehicleActorDef,type Pose,type Seconds,type SimModule,type Vec2} from '../contracts';
 import {pointToBox} from '../world/collisions';
 import type {StepOut} from './stepOut';
+import {GOES} from '../world/peopleWith/things';
 
 export const BODY_SIZE={car:{halfWidth:.9,halfLength:2.15},cyclist:{halfWidth:.3,halfLength:.9},pedestrian:{halfWidth:.3,halfLength:.3}} as const;
 
@@ -176,12 +177,14 @@ export class PassingVehicle implements SimModule{
   waitAtKerb=false;
   /** The next place they step out, while they are still on the pavement before it. */
   private get step():StepOut|undefined{return this.stepsOut.find(q=>q.at>this.s)}
-  /** How far along their way that is (metres), or null once they have; undefined where they step into no road. */
-  get kerb():number|null|undefined{return this.stepsOut.length?this.step?.at??null:undefined}
+  /** How far along their way that is (metres), or null once they have; undefined where they step into no road. (What they have with them is at the kerb first.) */
+  get kerb():number|null|undefined{const q=this.step;return this.stepsOut.length?q?q.at-this.ahead:null:undefined}
   /** Whether they are to step out at lights. */
   get crossesAtLights():boolean{return !!this.step?.lights}
   /** Standing at the kerb: facing the road, looking both ways. */
-  get atKerb():boolean{return this.started&&this.speed<.05&&!!this.step&&this.step.at-this.s<TO_KERB}
+  get atKerb():boolean{return this.started&&this.speed<.05&&!!this.step&&this.step.at-this.s<TO_KERB+this.ahead}
+  /** How far in front of them what they have with them reaches (metres): they stop that much short of the kerb. */
+  private get ahead():number{return this.def.with?GOES[this.def.with].ahead:0}
   /** Seconds at the kerb, wanting to cross. */
   wanting=0;
   /** Where they are about to cross: at the kerb, looking for a way over (traffic lets them). */
@@ -330,7 +333,7 @@ export class PassingVehicle implements SimModule{
       }
     }
     // On foot: up to the kerb, and out into the road only once nothing is coming that could not stop for them.
-    const step=this.def.body==='pedestrian'?this.step:undefined,room=step?step.at-AT_KERB-this.s:Infinity;
+    const step=this.def.body==='pedestrian'?this.step:undefined,room=step?step.at-AT_KERB-this.ahead-this.s:Infinity;
     if(step&&room<TO_KERB){
       const free=!this.waitAtKerb&&(this.looks?.(step)??true);
       this.wanting=this.waitAtKerb?0:this.wanting+dt;
