@@ -1,7 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {bayLines} from './carPark';
 import {lightZigzags} from './signalLines';
-import {hasMiddle,junctionMouths,mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,sameLine,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
+import {hasMiddle,junctionMouths,mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,lineEnds,mouthTriangles,sameLine,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
 import {dividerOf,lanesOn} from './roadLanes';
 import {insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt,waysIn} from './roadGeometry';
 import {layoutRoundabouts,splitterMarks,splitterOutline} from './roundaboutLayout';
@@ -164,7 +164,8 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     if(there)lay({id:`${id}-line`,kind:'line',level,y,strokes:left});
     return there;
   };
-  const painted:JunctionMouth[]=[];
+  // (Each line's ends found once: every one is held against all those painted before it.)
+  const painted:JunctionMouth[]=[],found=new Map<JunctionMouth,ReturnType<typeof lineEnds>>(),ends=(m:JunctionMouth)=>{let e=found.get(m);if(!e)found.set(m,e=lineEnds(m));return e};
   // The main road's edge, on across the half where traffic turns in: one thin row (diagram 1009A), none of it on a pavement or an island.
   const open=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='carriageway';
   const across=(m:JunctionMouth)=>{
@@ -173,7 +174,7 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     lay({id:`${m.id}-edge`,kind:'edge',level:m.road.level,y:m.road.surfaceHeight+.013,strokes:laid.clear(strokes,m.road.level,.05,.2)});
   };
   for(const m of [...mouths].sort((a,b)=>+b.signed-+a.signed||roadHalfWidth(b.road)-roadHalfWidth(a.road))){
-    if(m.edge?.length===0||painted.some(o=>sameLine(o,m)))continue;
+    if(m.edge?.length===0||painted.some(o=>sameLine(o,m,ends)))continue;
     yield;
     const [from,to]=mouthLane(m),y=m.road.surfaceHeight+.013,level=m.road.level;
     if(m.kind==='stop'){
