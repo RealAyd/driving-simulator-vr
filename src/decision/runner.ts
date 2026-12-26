@@ -146,6 +146,8 @@ const FIRST_SPARE=1;
 /** Still on their way as the car passes the question's point: it comes on no slower than this (m/s), and is this far short of its line (metres)
  * as they get to theirs. */
 const FIRST_ROLLS=2.2,FIRST_SHORT=2;
+/** One kept off someone on foot has its middle this near them (metres; a bus is 11 m long). */
+const KEPT_OFF=8;
 /** A road user held short of its point while the car stands short of its line slows no harder than this for it (m/s²). */
 const EASE=1.2;
 /** The car this near its line (metres), waiting for a busy junction: no road user is set going to meet it there yet. */
@@ -871,10 +873,12 @@ export class DecisionRunner{
       return [{id:q.id,clear:(end-on.d)/Math.max(FIRST_GOES,q.speed)+.5,stands:q.speed<FIRST_GOES,forThem:this.standsFor(place,q)}];
     });
   }
-  /** Whether one of the everyday traffic stands for the someone on foot a question waits for, and is not in their way. */
+  /** Whether one of the everyday traffic cannot go on for the someone on foot a question waits for (its turn would sweep over them), and is
+   * not in their way. (One that waits short of their way is waited for: let by first, they were across by the time the question came:
+   * Tottenham 1, Wilbury Way.) */
   private standsFor(place:StagePlace,q:Everyday):boolean{
-    const who=place.when?.actor,x=who&&this.scene.actor(who),why=q.why??'';
-    if(!x||q.speed>=.5||!why.startsWith('kept off')&&why.match(/^(?:blocked by|facing|crossing|waiting for) (\S+)/)?.[1]!==who)return false;
+    const x=place.when&&this.scene.actor(place.when.actor);
+    if(!x||q.speed>=.5||!q.why?.startsWith('kept off')||Math.hypot(x.pose.position.x-q.x,x.pose.position.z-q.z)>KEPT_OFF)return false;
     const body={x:q.x,z:q.z,heading:q.heading,halfWidth:q.halfWidth??HALF_WIDTH,halfLength:q.halfLength??CAR_HALF};
     return ![0,1,2,3,4,5].some(d=>{const p=pointAt(x.path,x.travelled+d);return boxGap({x:p.x,z:p.z,heading:0,halfWidth:.3,halfLength:.3},body)<.2});
   }
