@@ -369,6 +369,8 @@ const ON_IT=7.5,COMES_BY=3;
 const MAKE_ROOM=4;
 /** One turning right that has set off waits after all for whoever comes on at this speed or more (m/s). */
 const COMING_ON=2;
+/** A right turn at the end of a road is slowed for from this far (m). */
+const TURN_AHEAD=45;
 /** Slower than this (m/s), the car ahead past a crossing is not going to make room there in time. */
 const ON_THE_MOVE=2;
 /** The room past a crossing beyond a car's own length: what it leaves to the one it stands behind, and a little. */
@@ -2379,6 +2381,12 @@ export class Traffic implements SimModule{
         if(r<reach+o.halfLength)return true;
         return (ofx*dx+ofz*dz)/(r||1)>.5&&r<80&&(r-reach-o.halfLength)/o.speed<SAFE_GAP;
       });
+      // A right turn off this road, for which it may have to wait: slowing in good time for where it begins. (From 20 m out, at 12 m/s, one waiting to turn right came to
+      // a stand with its nose round in the oncoming lane: Dundee 1, Coupar Angus Road.)
+      if(this.options.careful&&d.leg.road&&!onward&&remaining<TURN_AHEAD&&d.upcoming?.road&&!this.nodes[d.leg.endNode]?.junction){
+        const turn=this.bendOf(d);
+        if(turn&&turnBetween(endDir(d.leg),startDir(d.upcoming))>SIGNAL_TURN)target=Math.min(target,Math.sqrt(CORNER**2+2*LINE_DECEL*Math.max(0,remaining-turn.before)));
+      }
       if(d.leg.road&&remaining<20){
         const node=d.leg.endNode>=0?this.nodes[d.leg.endNode]!:null;
         const point=node?.junction?{x:node.x,z:node.z}:d.leg.points.at(-1)!;
@@ -2455,8 +2463,10 @@ export class Traffic implements SimModule{
         const right=!mouth&&(d.leg.rightTurn||!node?.junction&&turnOn>SIGNAL_TURN&&this.facing(d.leg).length>0);
         // (Where it waits: its nose not yet round into the way the learner's car will go: its turn begins short of the end of its lane.
         // Durham 2, the A690. In that way already (null), it goes on.)
-        const short=right&&remaining<25&&planned?this.shortOf(d,planned,remaining):Infinity,toStop=Math.min(remaining-1.5,short??Infinity);
-        if(right&&d.atLine==='going'&&!d.waved&&!d.slip&&short!==null&&toStop>car.speed*car.speed/(2*BRAKE)&&this.oncomingComing(d,learner,COMING_ON))d.atLine=undefined;
+        const free=right&&remaining<25&&!planned?this.bendOf(d):null;
+        // (On a free drive that way is not known: barely into its turn, in its own lane.)
+        const short=right&&remaining<25&&planned?this.shortOf(d,planned,remaining):free?remaining-free.before*.6-.3:Infinity,toStop=Math.min(remaining-1.5,short??Infinity);
+        if(right&&d.atLine==='going'&&!d.waved&&!d.slip&&short!==null&&(free?remaining-1.5:toStop)>car.speed*car.speed/(2*BRAKE)&&this.oncomingComing(d,learner,COMING_ON))d.atLine=undefined;
         if(mouth&&d.atLine!=='going'){
           // (Careful: with its nose short of the main road's edge, wherever the line is drawn, never out into its lane.)
           const nose={x:pos.x+fwd.x*car.halfLength,z:pos.z+fwd.z*car.halfLength};

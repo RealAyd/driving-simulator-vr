@@ -11,7 +11,7 @@ import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinem
 async function faced(others:(t:number)=>Array<{id:string;why:string;back?:number}>,narrow=false){
   const {place,keepClear}=await loadScene(BRENTWOOD_ROUTE_1),path=decisionPath(place,BRENTWOOD_ROUTE_1,keepClear)!;
   let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},t=0;
-  const retired:Array<{id:string;t:number;inView?:boolean|undefined}>=[],waved=new Set<string>();let kept=NaN;
+  const retired:Array<{id:string;t:number;inView?:boolean|undefined}>=[],waved=new Set<string>();let kept=NaN,keptAt=NaN;
   const actor={pose:{position:{x:1e5,z:1e5}},started:false,travelled:0,path:[{x:1e5,z:1e5},{x:1e5+9,z:1e5}],setTiming:()=>{},reset:()=>{}} as unknown as RunnerActor;
   let at={x:0,z:0,heading:0};
   const runner=new DecisionRunner(BRENTWOOD_ROUTE_1,path,LEARNER_CAR,{
@@ -26,8 +26,10 @@ async function faced(others:(t:number)=>Array<{id:string;why:string;back?:number
   runner.begin(2);
   at={x:start.x+Math.sin(start.heading)*8,z:start.z-Math.cos(start.heading)*8,heading:start.heading+Math.PI};
   for(;t<60;t+=1/60){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update();
-    if(Number.isNaN(kept)&&runner.keepClear().some(c=>Math.hypot(c.x-car.position.x,c.z-car.position.z)<1))kept=t}
-  return {waved,retired,kept};
+    if(Number.isNaN(kept)&&runner.keepClear().some(c=>Math.hypot(c.x-car.position.x,c.z-car.position.z)<1))kept=t;
+    // (Where the one 7 m further on stands, a small circle of its own.)
+    const on={x:at.x-Math.sin(at.heading)*7,z:at.z+Math.cos(at.heading)*7};if(Number.isNaN(keptAt)&&runner.keepClear().some(c=>Math.hypot(c.x-on.x,c.z-on.z)<.1))keptAt=t}
+  return {waved,retired,kept,keptAt};
 }
 it('a stand counts from when the car stopped, whoever holds it from one moment to the next',async()=>{
   // (Another one there every 5 s, face to face with the car, waiting for it.)
@@ -54,6 +56,14 @@ it('held long at a narrow place, the car has the next ones wait',async()=>{
   expect(kept).toBeGreaterThan(10);
   expect(kept).toBeLessThan(25);
   expect((await faced(one(0))).kept,'not elsewhere').toBeNaN();
+},60_000);
+// (Norris Green 2, Strawberry Road: the one ahead waited at its line for a gap that never came, and was taken away in view after 40 s.)
+it('behind one that waits at its line for a gap, the next ones are kept back there, not where it waits for something else',async()=>{
+  const queue=(why:string)=>()=>[{id:'traffic-1',why:'behind traffic-2'},{id:'traffic-2',why,back:7}];
+  const {keptAt}=await faced(queue('giving way'));
+  expect(keptAt).toBeGreaterThan(10);
+  expect(keptAt).toBeLessThan(25);
+  expect((await faced(queue('lights'))).keptAt).toBeNaN();
 },60_000);
 // (About one a drive went where the learner saw it, most of them after 25 to 33 s: it looked broken.)
 it('nobody goes in the learner\'s sight until the car has stood 40 s, and then in time for 45',async()=>{

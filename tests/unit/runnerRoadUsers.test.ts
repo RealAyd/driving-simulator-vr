@@ -11,11 +11,11 @@ import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinem
 type P={x:number;z:number};
 const still=()=>{};
 /** Drives a route along `path`, its road users as `actors` say they are, until a question of `stage` is asked. */
-function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:string,seconds=60,traffic?:(t:number)=>object[],each?:(z:number)=>void,retire:(id:string,inView?:boolean)=>void=still,answer?:string[]){
+function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:string,seconds=60,traffic?:(t:number)=>object[],each?:(z:number)=>void,retire:(id:string,inView?:boolean)=>void=still,answer?:string[],waveOn:(id:string)=>void=still){
   const h=Math.atan2(path[1]!.x-path[0]!.x,-(path[1]!.z-path[0]!.z));
   let car:VehicleState={position:{x:path[0]!.x,y:0,z:path[0]!.z},heading:h,speed:0,steerAngle:0},asked=false;
   let runner:DecisionRunner,t=0,go=false;
-  const scene={...(traffic?{traffic:()=>traffic(t),retire}:{}),car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),actor:(id:string)=>actors[id],setSignal:still,say:still,freeze:still,finished:still,
+  const scene={...(traffic?{traffic:()=>traffic(t),retire,waveOn}:{}),car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),actor:(id:string)=>actors[id],setSignal:still,say:still,freeze:still,finished:still,
     paused:(q:{stage:{id:string}}|null)=>{if(q?.stage.id===stage)asked=true;else if(answer&&q)go=true}} as unknown as RunnerScene;
   runner=new DecisionRunner(route,path,LEARNER_CAR,scene);
   runner.begin(null);
@@ -129,23 +129,37 @@ describe('road users a question is about',()=>{
     expect(sent(50),'well short of it').toEqual(['traffic-1']);
   });
 
-  it('but every one of them goes on once the one asked about stands behind them and the car at its line (Belvedere 2, Brook Street: held by the circle on the road the car turns into)',()=>{
+  it('but those on the way of the one asked about go through, one after another, once it stands behind them and the car at its line (Belvedere 2, Brook Street; Grangemouth 1, Earl\'s Road)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:70,z:-100},{x:-20,z:-100}];
-    const sent=(speed:number)=>{
-      const asked=new Map<string,number>();let stands=Infinity;
-      const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'grey-car',name:'grey car',colour:'#555b63',speed:9,path}],
-        challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-90)},when:{actor:'grey-car',at:{x:0,z:-100}}}},instructAt:at(-20),endAt:at(-150),quiet:[{x:0,z:-100,radius:20}],starts:[{actor:'grey-car',at:at(0),delay:0}]}]};
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'grey-car',name:'grey car',colour:'#555b63',speed:9,path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-90)},when:{actor:'grey-car',at:{x:0,z:-100}}}},instructAt:at(-20),endAt:at(-150),quiet:[{x:0,z:-100,radius:20}],starts:[{actor:'grey-car',at:at(0),delay:0}]}]};
+    // (Each held at the edge of the circle until it is waved on; the next then comes up to it. One across the road is on nobody's way.)
+    const waved=(speed:number)=>{
+      const on:string[]=[];
       const grey={started:true,present:true,travelled:27,speed,path,pose:{position:{x:43,y:0,z:-100},heading:-Math.PI/2},setTiming:still,reset:still};
-      const other=(id:string,x:number,why:string)=>({id,x,z:-100,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why});let now=0;
-      drive(route,line(at(0),at(-400),40),{'grey-car':grey},go.id,30,t=>{now=t;return [other('head',30,'junction kept clear'),other('second',36,'behind head')]},z=>{if(z<-87&&stands===Infinity)stands=now},id=>{if(!asked.has(id))asked.set(id,now)});
-      return {asked,stands};
+      const other=(id:string,x:number,why:string,z=-100)=>({id,x,z,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why});
+      const traffic=()=>[...on.includes('head')?[other('second',30,'junction kept clear')]:[other('head',30,'junction kept clear'),other('second',36,'behind head')],other('beside',30,'junction kept clear',-105)];
+      drive(route,line(at(0),at(-400),40),{'grey-car':grey},go.id,30,traffic,undefined,still,undefined,id=>{if(!on.includes(id))on.push(id)});
+      return on;
     };
-    const {asked,stands}=sent(0);
-    expect([...asked.keys()].sort()).toEqual(['head','second']);
-    expect(asked.get('second')!).toBeGreaterThan(stands-1);
-    expect(asked.get('second')!-stands).toBeLessThan(5);
-    expect([...sent(5).asked.keys()],'on its way still').toEqual([]);
+    expect(waved(0)).toEqual(['head','second']);
+    expect(waved(5),'on its way still').toEqual([]);
+  });
+
+  it('but goes on through it while the one asked about is still a long way off (Chippenham 1, Bristol Road: a cyclist stood behind it, and the car 50 s at the kerb)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
+    const waved=(off:number,x=30)=>{
+      const ids=new Set<string>(),path=[{x:off,z:-100},{x:-20,z:-100}],route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
+        challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-90)},when:{actor:'cyclist',at:{x:0,z:-100}}}},instructAt:at(-20),endAt:at(-150),quiet:[{x:0,z:-100,radius:20}],starts:[{actor:'cyclist',at:at(0),delay:0}]}]};
+      const cyclist={started:true,present:true,travelled:0,speed:0,path,pose:{position:{x:off,y:0,z:-100},heading:-Math.PI/2},setTiming:still,reset:still};
+      drive(route,line(at(0),at(-400),40),{cyclist},go.id,3,()=>[{id:'traffic-1',x,z:-100,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why:'junction kept clear'}],undefined,undefined,undefined,id=>ids.add(id));
+      return [...ids];
+    };
+    expect(waved(170)).toEqual(['traffic-1']);
+    expect(waved(70),'the cyclist near').toEqual([]);
+    expect(waved(170,10),'in it already').toEqual([]);
   });
 
   it('someone on foot stays on the kerb while an everyday car is between them and the car (Chesterfield 1, Highfield Road: all three waited for good)',()=>{
