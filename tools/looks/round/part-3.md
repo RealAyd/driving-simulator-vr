@@ -1,4 +1,4 @@
-Part 3 of 8, ff872499: 68 sheets looked at so far.
+Part 3 of 8, ff872499: 92 sheets looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -6,6 +6,7 @@ Part 3 of 8, ff872499: 68 sheets looked at so far.
 | words do not fit | 3 | pembroke-dock-3 4 | military-right / clear | "Go: nothing more was coming the other way", but the black car is still coming, 10 m off in the mouth of the junction where the learner turns |
 | words do not fit | 3 | grantham-somerby-3 15 | belton-lane-lights / clear | "Go: nothing more was coming the other way", but the grey car is still coming, 8 m ahead in the other lane |
 | torn or floating | 3 | herne-bay-1 | the whole route | The same stop as cardigan-1. Mended in 52263600 |
+| words do not fit | 3 | cardiff-llanishen-1 4 | birchgrove-lights / approach | "The lights on green": the lamps in the picture are red and amber together |
 | light not to be read | 2 | gillingham-1 4 | bowater-roundabout / approach | "The lights are red": every lamp in the picture is a black dot far off, no red to be seen |
 | wrong signal | 2 | birmingham-kingstanding-3 7 | kingstanding-crossing / green | Told to follow the road ahead and stopped at the crossing, the learner's car signals left |
 | subject too small | 2 | wolverhampton-1 7 | rookery-lights / approach | The person crossing Birmingham New Road is a speck far off, and crosses where there is no crossing |
@@ -15,6 +16,15 @@ Part 3 of 8, ff872499: 68 sheets looked at so far.
 | indicator dark | 2 | skegness-1 8 | burgh-pull-up / stopped | Signalling left at the kerb, but the left lamp shows red only, no amber |
 | subject too small | 2 | skegness-1 4 | roman-zebra / approach | The person on the zebra round the corner is a speck, with a lamp post and walkers about them |
 | subject covered | 2 | morden-london-1 14 | elm-road-emerge / clear | The "Elm Road West" name sign lies across the learner's car, as if written on its door |
+| indicator dark | 2 | bodmin-3 2 | leave-test-centre / clear | Signalling right at the way out, but the right lamp shows red only, no amber |
+| indicator dark | 2 | belvedere-london-1 6 | knee-hill-lights / clear | Signalling right in the junction, but the right lamp shows red only, no amber |
+| indicator dark | 2 | leicester-wigston-1 2 | leave-test-centre / clear | Signalling left at the way out, but no amber on the nose or the wing, both in full view |
+| indicator dark | 2 | paisley-1 14 | pegasus-roundabout / clear | Signalling left, no amber on nose, wing or tail |
+| indicator dark | 2 | pembroke-dock-3 2 | leave-test-centre / clear | Signalling left, no amber |
+| indicator dark | 2 | pembroke-dock-3 4 | military-right / clear | Signalling right, no amber |
+| indicator dark | 2 | tolworth-london-3 10 | berrylands-emerge / clear | Signalling left, no amber |
+| indicator dark | 2 | west-wickham-london-3 11 | prestons-move-off / clear | Signalling right, seen from the front, no amber |
+| indicator dark | 2 | hull-1 4 | ferry-lane-roundabout / clear | Signalling left, no amber on the lamp or wing in full view |
 | empty street | 1 | brentwood-3 | queens-roundabout, junction-road-right | Nobody on foot and no traffic at the roundabout and on Warley Hill |
 | empty street | 1 | gillingham-1 | bowater-roundabout, will-adams-roundabout | Nobody at two big roundabouts |
 | empty street | 1 | grantham-somerby-3 | barrowby-roundabout, asda-roundabout, belton-lane-lights | Nobody near and no traffic at two roundabouts and the Belton Lane lights |
@@ -32,3 +42,8 @@ Part 3 of 8, ff872499: 68 sheets looked at so far.
 | subject covered | 1 | morden-london-1 3 | forest-road-mini / approach | A big slate roof stands in the near left of the picture (under the panel for the most part) |
 | empty street | 1 | birmingham-garretts-green-1 | leave-test-centre, mackadown-lights | Nobody about at the way out or at the Mackadown Lane lights |
 | empty street | 1 | pembroke-dock-3 | military-right | Nobody and no other traffic |
+| empty street | 1 | bodmin-3 | halgavor-roundabout | Nobody and no other traffic |
+| empty street | 1 | leicester-wigston-1 | glen-right | Nobody and no other traffic |
+| empty street | 1 | st-helens-liverpool-1 | navigation-emerge, college-mini, hall-emerge, navigation-right | Nobody and no other traffic at four of the eight places |
+| torn or floating | 1 | st-helens-liverpool-1 3, 4 | college-mini | The paved end of the grass island by the car has ragged patches of grass showing through |
+| empty street | 1 | paisley-1 | griffin-roundabout, pegasus-roundabout | Nobody and no other traffic at two roundabouts |
