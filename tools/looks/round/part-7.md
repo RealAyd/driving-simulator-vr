@@ -1,4 +1,4 @@
-Part 7 of 8, ff872499: 15 of 51 routes, 43 sheets, the rest to come.
+Part 7 of 8, ff872499: 22 of 51 routes, 64 sheets, the rest to come.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -22,3 +22,16 @@ Part 7 of 8, ff872499: 15 of 51 routes, 43 sheets, the rest to come.
 | words do not fit | 1 | enfield-innova-1 2 | leave-test-centre / clear | "Solar Way was clear", and a dark blue car stands on the road just to the right, parked, facing the learner |
 | signs and lines | 1 | enfield-innova-1 5 | ordnance-lights / approach, clear | A yellow-green smear like a flattened arrow on the road of the junction (5, 6) |
 | empty street | 1 | enfield-innova-1 3 | several / approach, clear | Nobody at the two roundabouts (3, 4, 15, 16) |
+| words do not fit | 3 | upton-1 5 | ford-road-lights / approach | "Lights on green", and the light by the car shows red and amber |
+| subject covered | 1 | preston-1 8 | egerton-emerge / clear | The learner's car is small, seen from over the roofs, with a sign and its name plate across it |
+| empty street | 1 | upton-1 3 | several / approach, clear | Nobody at the roundabouts and the Houghton Road lights (4, 8-10) |
+| indicator dark | 1 | derby-alvaston-3 6 | shardlow-pull-up / stopped | Left signal is on, the lamp is only red on the phone on its side; lit upright |
+| car on the line | 2 | derby-alvaston-3 13 | raynesway-park-lights / approach | 0.82 m over the line between the two lanes our way, 22.5 mph |
+| subject too small | 1 | derby-alvaston-3 13 | raynesway-park-lights / approach | The red light and the one crossing are specks behind the lamp post, far round the bend |
+| empty street | 1 | derby-alvaston-3 9 | several / approach, clear | Nobody at the roundabout and the bypass lights (9, 10, 13) |
+| indicator dark | 1 | leeds-old-fire-station-1 13 | coldcotes-emerge / clear | Right signal is on, the lamp is only red on the phone on its side; lit upright |
+| subject covered | 1 | leeds-old-fire-station-1 2 | leave-test-centre / clear | A street name plate stands across the learner's car, seen small |
+| empty street | 1 | leeds-old-fire-station-1 5 | several / approach, clear | Nobody at the roundabout and the Gipton turn (5, 6, 14, 15) |
+| empty street | 1 | bristol-avonmouth-1 1 | several / approach, clear | Nobody at the test centre's way out, the Long Cross roundabout and the Kings Weston Avenue lights (1, 2, 6, 13, 14) |
+| torn or floating | 1 | bristol-avonmouth-1 3 | merebank-emerge / approach, clear | Bright blue pools of water lie in the paved yard opposite, cut off square (3, 4) |
+| empty street | 1 | stevenage-1 3 | several / approach, clear | Nobody at the mini-roundabout and the Lytton Way roundabout (3-6) |
