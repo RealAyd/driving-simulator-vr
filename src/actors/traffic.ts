@@ -1674,11 +1674,12 @@ export class Traffic implements SimModule{
   }
 
   /** The roads a kind of road user keeps to: buses to the through roads (a centre line), where the bus stops are; cyclists
-   * to roads of 30 mph or less. */
+   * to roads of 30 mph or less. (None of those near a scenario's car: no cyclist is brought in there. Put on any road instead, one rode
+   * along the A167 at 70 mph ahead of the learner's car for minutes: Durham 2.) */
   private roadsFor(kind:TrafficCar['kind'],from:readonly Road[]):readonly Road[]{
     const open=from.filter(r=>roadLength(r)>30&&!this.privateWay(r)),wide=open.filter(r=>!singleTrack(r)),all=wide.length?wide:open;
     const own=kind==='bus'?all.filter(busRoad):kind==='cycle'?all.filter(r=>(r.speedLimitMph??30)<=30):all;
-    return own.length?own:all;
+    return own.length||kind==='cycle'&&this.options.ways?own:all;
   }
 
   /** Whether traffic may appear here: on a road that goes on, and clear of everyone and everything on it. `follow`: how
