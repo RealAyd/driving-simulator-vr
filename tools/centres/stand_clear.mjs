@@ -42,7 +42,7 @@ export function standClear(K,r,{place},path){
   // (At a turn it stands on the road the words turn out of: not at the junction before, where two follow close on one another.)
   const plain=n=>n.toLowerCase().replace(/^the /,'').replace(/[’']/g,'');
   for(const c of app.challenges){
-    const from=/^The end of (.+?), (?:left|right)\b/.exec(c.where)?.[1]??/^(.+?), (?:left|right) into /.exec(c.where)?.[1],st=c.stages.at(-1),q=c.place[st.id];if(!from||q.pause.kind!=='stop')continue;
+    const from=/^The end of (.+?), (?:left|right)\b/.exec(c.where)?.[1]??/^(.+?)(?: at (?:the |its ).+)?, (?:left|right) into /.exec(c.where)?.[1],st=c.stages.at(-1),q=c.place[st.id];if(!from||q.pause.kind!=='stop'||/crossing/i.test(c.title))continue;
     const m=at(path,cum,points.get(q.pause.at)),on=G.roadsNear(place.roads,m.x,m.z).filter(r=>r.name&&G.sampleRoad(r,m.x,m.z).distance<=G.roadHalfWidth(r)+.5);
     if(on.length&&!on.some(r=>plain(r.name)===plain(from))){out.push({challenge:c.id,check:'the road before',text:`"${c.where}", but it stands on ${on[0].name} p(${r1(m.x)},${r1(m.z)})`});continue}
     // (Nor with another road on that side still between it and its own: that one is the next. One it stands level with counts as passed.)
