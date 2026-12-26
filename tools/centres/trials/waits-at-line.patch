@@ -1,0 +1,94 @@
+diff --git a/src/actors/traffic.ts b/src/actors/traffic.ts
+index ff8cb794c..9075f1f0f 100644
+--- a/src/actors/traffic.ts
++++ b/src/actors/traffic.ts
+@@ -446,6 +446,9 @@ const ON_THE_MOVE=2;
+ const BEHIND_STOOD=3.3;
+ /** One turning in waits for one coming out of there this near its end (m), and this long (s). */
+ const IN_MOUTH=20,MOUTH_WAIT=20;
++/** One coming out of its road looks this far on (metres), at this speed (m/s), for a question's own vehicle no further off than this (metres), due where the two
++ * meet no later than this after it (seconds). */
++const NOSE_ON=30,NOSE_SPEED=4,NOSE_FAR=80,NOSE_SOON=2;
+ /** A car with no way on chosen looks for one again this far before the end of its road (metres). */
+ const TURN_ROOM=14;
+ /** It backs at least this far (metres): less, and the next one of a ring is in the same place again. */
+@@ -592,7 +595,7 @@ export interface TrafficOptions{
+   /** Other road users on the roads (a scenario's own): followed, or waited for when across the way, as traffic is. */
+   others?:()=>ReadonlyArray<{id:string;pose:Pose;speed:number;halfLength:number;halfWidth?:number;
+     /** Where it is about to drive (its path ahead): kept out of, as its body is. */
+-    ahead?:()=>ReadonlyArray<Pose>;
++    ahead?:(reach?:number)=>ReadonlyArray<Pose>;
+     /** On foot, at the kerb and looking for a way over: where, and for how long (seconds). */
+     wants?:{step:StepOut;for:number}|null}>;
+ }
+@@ -3013,7 +3016,7 @@ export class Traffic implements SimModule{
+           const toEdge=this.options.careful?Math.min(...mouth.main.map(r=>sampleRoad(r,nose.x,nose.z).distance-roadHalfWidth(r)))-EDGE_CLEAR:Infinity;
+           const toLine=Math.min(remaining-Math.abs((d.leg.endAlong??0)-mouth.lineAlong)-car.halfLength,toEdge>-1?toEdge:Infinity);
+           if(mouth.kind==='stop'&&car.speed<.15&&toLine<2.5)d.atLine='stopped';
+-          const clear=!this.mainRoadComing(d,mouth.main,mouth.point,learner);
++          const clear=!this.mainRoadComing(d,mouth.main,mouth.point,learner)&&!(d.waited<MOUTH_WAIT&&this.noseToNose(d));
+           // (Decided at the line, where the main road can be seen: not from further back, where a fast car may come.)
+           if(clear&&(mouth.kind==='stop'?d.atLine==='stopped':toLine<2.5))d.atLine='going';
+           // (Slowing in good time, gently, then creeping up to the line.)
+@@ -3636,7 +3639,7 @@ export class Traffic implements SimModule{
+    * How far along its way (metres, to its middle) this car would first be in the way of a scenario's road user on the move,
+    * by the ways they both go: Infinity where they do not meet, or one of them is well through before the other comes.
+    */
+-  private meetsWay(d:Driver,o:{pose:Pose;speed:number;halfLength:number;halfWidth?:number;ahead?:()=>ReadonlyArray<Pose>}):number{
++  private meetsWay(d:Driver,o:{pose:Pose;speed:number;halfLength:number;halfWidth?:number;ahead?:(reach?:number)=>ReadonlyArray<Pose>}):number{
+     const car=d.car,pos=car.pose.position,REACH=50,STEP=2,end=d.leg.lengths.at(-1)!;
+     if(o.speed<1||Math.hypot(o.pose.position.x-pos.x,o.pose.position.z-pos.z)>REACH+o.speed*5)return Infinity;
+     const way=o.ahead?.()??[];
+@@ -3708,6 +3711,26 @@ export class Traffic implements SimModule{
+     return Infinity;
+   }
+ 
++  /** Whether, going now out of its road, it would come nose to nose with a question's own vehicle, whose way is over the middle there: it waits at its line for
++   * that one, not half way round. (It stood across the way of the one it stood for, 40 s: Kings Heath 1, Henlow Road.) */
++  private noseToNose(d:Driver):boolean{
++    const {halfWidth,halfLength,pose:{position:p}}=d.car,left=d.leg.lengths.at(-1)!-d.s,beside=d.lat-laneOn(d.leg,d.s);
++    const theirs=this.others.flatMap(o=>{
++      if(o.halfLength<1||o.speed<1||Math.hypot(o.pose.position.x-p.x,o.pose.position.z-p.z)>NOSE_FAR)return [];
++      return (o.ahead?.(NOSE_FAR)??[]).map(q=>({id:'way',cx:q.position.x,cz:q.position.z,heading:q.heading,halfW:o.halfWidth??.9,halfD:o.halfLength,at:Math.hypot(q.position.x-o.pose.position.x,q.position.z-o.pose.position.z)/o.speed}));
++    });
++    if(!theirs.length)return false;
++    // (Looking there may lay out its way on, picked by chance: left as it was.)
++    const seed=this.seed,via=d.via,after=d.after;
++    let meets=false;
++    for(let k=left;k<left+NOSE_ON&&!meets;k+=1.5){
++      const f=this.onWay(d,d.s+k+1,beside),b=this.onWay(d,d.s+k-1,beside),me={id:d.car.id,cx:(f.x+b.x)/2,cz:(f.z+b.z)/2,heading:Math.atan2(f.x-b.x,b.z-f.z),halfW:halfWidth,halfD:halfLength},t=1+k/NOSE_SPEED;
++      meets=theirs.some(o=>Math.cos(o.heading-me.heading)<-.3&&o.at<t+NOSE_SOON&&boxesOverlap(me,o));
++    }
++    if(!meets){this.seed=seed;d.via=via;d.after=after}
++    return meets;
++  }
++
+   /** How far on a long one can go before it swings: a bus or a lorry, on a turn or moving over at a junction, whose body would come within SWING_CLEAR of
+    * the learner's car, or of a question's own, coming the other way. Null: it has room, or is in it already. (The two stood side by side, a hand apart, each
+    * waiting for the other: 24 s at Perth's Gowans Terrace, 47 s at Hinckley's Brookside lights.) */
+diff --git a/src/app/main.ts b/src/app/main.ts
+index 4862faef6..b0d9efcda 100644
+--- a/src/app/main.ts
++++ b/src/app/main.ts
+@@ -1257,7 +1257,7 @@ export async function boot():Promise<void>{
+       others:()=>[...patrols?.others()??[],...passers.filter(p=>p.present).map(p=>({id:p.id,speed:p.started?p.speed:0,...takesUp(p,true),
+       wants:p.wants?{step:p.wants,for:p.wanting}:null,
+       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
+-      ahead:()=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(Math.max(10,p.speed*5))}))]}):null;
++      ahead:(reach=Math.max(10,p.speed*5))=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(reach)}))]}):null;
+     boarding=traffic&&level.traffic.buses>0?new BusStopBoarding(busStops,crowd.filter(p=>p.kind==='stander')):null;
+     // (The stop level with its front, on its left: the one across the road may be nearer, and people came over the road to get on.)
+     const stopOf=({position:p,heading:h}:Pose,half:number)=>{
+diff --git a/tests/unit/decisionDrive.ts b/tests/unit/decisionDrive.ts
+index 98c213316..7c29b0f1c 100644
+--- a/tests/unit/decisionDrive.ts
++++ b/tests/unit/decisionDrive.ts
+@@ -105,7 +105,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
+     others:()=>[...actors.values()].filter(a=>a.present).map(a=>({id:a.id,pose:a.pose,speed:a.started?a.speed:0,halfLength:a.size.halfLength,halfWidth:a.size.halfWidth,
+       wants:a.wants?{step:a.wants,for:a.wanting}:null,
+       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
+-      ahead:()=>a.def.body==='pedestrian'||!a.started?[]:a.pathAhead(Math.max(10,a.speed*5))}))}):null;
++      ahead:(reach=Math.max(10,a.speed*5))=>a.def.body==='pedestrian'||!a.started?[]:a.pathAhead(reach)}))}):null;
+   const others=()=>(background?.cars??[]).filter(c=>c.visible);
+   for(const a of actors.values()){
+     a.offRoad=surfaceAt(place,a.path[0]!.x,a.path[0]!.z)?.kind!=='carriageway';a.followsLearner=a.def.yieldsToLearner;a.goneAtEnd=!route.actors.find(x=>x.id===a.id)?.parks;
