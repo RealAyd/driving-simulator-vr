@@ -1,0 +1,36 @@
+{
+ "centre": "hendon-london",
+ "scene": "hendon-london-route-1",
+ "had": 2,
+ "made": 4,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "hendon-london-6",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "queens-meeting [traffic] approach: car traffic-24 in front, 21 m on in its junction"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "hendon-london-7",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "great-north-left [traffic] approach: traffic-1 (756, -620) in its junction"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 156,
+ "on": "4d10a9640"
+}
