@@ -3287,8 +3287,11 @@ export class Traffic implements SimModule{
       const works=this.works.length&&d.leg.road?roundWorks(this.works,{road:d.leg.road,dir:d.leg.dir,along:d.leg.endAlong!-d.leg.dir*(d.leg.lengths.at(-1)!-d.s),lat:d.lat,speed:car.speed,halfWidth:car.halfWidth,halfLength:car.halfLength},place.going):null;
       if(works){want=Math.min(want,works.lat);target=Math.min(target,works.speed)}
       // Nor in to the kerb where one is parked beside it; nor out, for one further on, into one parked on the other side.
-      const beside=this.parkedRoom(d);
-      want=Math.min(Math.max(want,beside.right),beside.left);
+      // (In a free drive, going round one at its own kerb it is kept out of those at the other, down the middle of the gap where that is narrow;
+      // over to its own kerb for one coming the other way, as it was: kept off those there too, two stood nose to nose for minutes. Cardiff.)
+      const beside=this.parkedRoom(d,0,true);
+      if(streets)want=Math.min(Math.max(want,beside.right),beside.left);
+      else if(want<d.leg.lane)want=Math.max(want,beside.right>beside.left?(beside.right+beside.left)/2:beside.right);
       // Its wheels stay on the road, whatever it is going round. (Where a road splits, as far over as its lane there is.)
       if(d.leg.road){
         const room=Math.max(roadHalfWidth(d.leg.road)-car.halfWidth-.05,0),lane=laneAt(d.leg,d.s);
@@ -3663,9 +3666,9 @@ export class Traffic implements SimModule{
 
   /** How far across its way it can be here, by the cars parked beside it (metres left of its way): at most `left`, for those
    * on its own side; at least `right`, for those on the other. `behind`: and as far back as this, for one backing. */
-  private parkedRoom(d:Driver,behind=0):{left:number;right:number}{
+  private parkedRoom(d:Driver,behind=0,always=false):{left:number;right:number}{
     const room={left:Infinity,right:-Infinity};
-    if(!this.options.learnerWay||!d.leg.road||d.leg.lane<=0)return room;
+    if(!this.options.learnerWay&&!always||!d.leg.road||d.leg.lane<=0)return room;
     const p=d.car.pose.position,fx=Math.sin(d.car.pose.heading),fz=-Math.cos(d.car.pose.heading),hw=d.car.halfWidth+.1;
     for(const q of this.parkedBy(d)){
       const dx=q.x-p.x,dz=q.z-p.z,along=dx*fx+dz*fz,reach=d.car.halfLength+(q.halfLength??2.2);
