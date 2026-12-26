@@ -7,6 +7,7 @@ import {CAR_MODELS,PARKED_CAR_COLOURS,fewerParked,kerbCarModels,parkedSize,type 
 import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
 import {polesOf} from './lightView';
+import {onCrossingEnd} from './crossingEnds';
 import {KERB_ROOM,roadWithin,zebraBeacons} from './zebraBeacons';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
 import {backFromKerb,areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,onRoad,surfaceAt} from './roadGeometry';
@@ -129,6 +130,8 @@ const SHOP_HOUSE=260;
 const FORECOURT={room:1,near:25,height:4.2,shop:1000};
 /** A bell tower stands beside its church when it is this near (metres): the church has none of its own. */
 const BESIDE=14;
+/** A lamp stands at least this far from the paving where people cross the middle of a road (metres). */
+const LAMP_ROOM=.15;
 /** A tree's trunk is at least this far from where a route's own people walk (metres). */
 const TRUNK_CLEAR=1.1;
 /** A tree's lowest branches, as a share of its height (trees.ts), and how high they are over a road (metres). */
@@ -466,7 +469,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   const nearJunction=(p:Vec2,extra:number)=>location.junctions.some(j=>Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius+extra);
   // (What else has a post of its own: a lamp stands beside it, not in it.)
   const lights=location.signals.length?polesOf(location):null,posts=new Spots<Vec2>(4,[...town.busStops,...out.items,...zebraBeacons(location),...(lights?[...lights.primaries,...lights.secondaries]:[])]);
-  const stands=(p:Vec2)=>!posts.near(p,.9)&&!roadWithin(location,p,KERB_ROOM);
+  const stands=(p:Vec2)=>!posts.near(p,.9)&&!roadWithin(location,p,KERB_ROOM)&&!onCrossingEnd(location,p,LAMP_ROOM);
   for(const road of location.roads){
     yield;
     if(road.pavementWidth<=0)continue;
@@ -493,7 +496,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
       let p=clear(s,side,half+.45);
       if(!p||lit.near(p,spacing*.6))continue;
       const first=p;
-      if(!stands(p))p=[[0,.6],[0,.8],[1.5,.45],[-1.5,.45],[1.5,.7],[-1.5,.7],[3,.45],[-3,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).find(q=>q&&stands(q))??p;
+      if(!stands(p))p=[[0,.6],[0,.8],[1.5,.45],[-1.5,.45],[1.5,.7],[-1.5,.7],[3,.45],[-3,.45],[4.5,.45],[-4.5,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).find(q=>q&&stands(q))??p;
       const heading=headingFromDirection({x:p.direction.z*side,z:-p.direction.x*side});
       lit.add(first);
       out.lamps.push({x:p.x,z:p.z,heading,y:road.surfaceHeight+road.kerbHeight,...(p===first?{}:{first:{x:first.x,z:first.z}})});
