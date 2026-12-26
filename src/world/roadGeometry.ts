@@ -57,11 +57,13 @@ export function reservationAt(road:Road,along:number):number{
 /** Projects a point onto a road centreline (closest segment). */
 export function sampleRoad(road:Road,x:number,z:number):RoadSample{
   // (The nearest so far as plain numbers, one result object at the end: asked many times every simulation step.)
-  let found=false,bestDistance=Infinity,bestAlong=0,bestLateral=0,bestUx=0,bestUz=0;
-  let along=0;
+  let best=-1,bestDistance=Infinity,bestT=0,bestLateral=0,bestUx=0,bestUz=0;
   const line=road.centreline;
   for(let i=0;i<line.length-1;i++){
     const a=line[i]!,b=line[i+1]!;
+    // (A piece whose box is further than the nearest so far has no nearer point; a hair for rounding.)
+    const far=bestDistance+1e-6;
+    if(x-a.x>far&&x-b.x>far||a.x-x>far&&b.x-x>far||z-a.z>far&&z-b.z>far||a.z-z>far&&b.z-z>far)continue;
     const dx=b.x-a.x,dz=b.z-a.z;
     const length=Math.hypot(dx,dz);
     if(length===0)continue;
@@ -70,14 +72,15 @@ export function sampleRoad(road:Road,x:number,z:number):RoadSample{
     const px=a.x+ux*t,pz=a.z+uz*t;
     const distance=Math.hypot(x-px,z-pz);
     if(distance<bestDistance){
-      found=true;bestDistance=distance;bestAlong=along+t;bestUx=ux;bestUz=uz;
+      best=i;bestDistance=distance;bestT=t;bestUx=ux;bestUz=uz;
       // Right of travel direction (ux,uz) is (-uz,ux) in this convention.
       bestLateral=(x-px)*(-uz)+(z-pz)*ux;
     }
-    along+=length;
   }
-  if(!found)throw new Error(`Road ${road.id} has no non-zero segments`);
-  return {roadId:road.id,along:bestAlong,lateral:bestLateral,direction:{x:bestUx,z:bestUz},distance:bestDistance};
+  if(best<0)throw new Error(`Road ${road.id} has no non-zero segments`);
+  let along=0;
+  for(let i=0;i<best;i++){const a=line[i]!,b=line[i+1]!;along+=Math.hypot(b.x-a.x,b.z-a.z)}
+  return {roadId:road.id,along:along+bestT,lateral:bestLateral,direction:{x:bestUx,z:bestUz},distance:bestDistance};
 }
 
 /** Point and travel direction at a distance along a road centreline (before its start or past its end: straight on from there). */
@@ -115,7 +118,7 @@ export function partsOf(a:Vec2,b:Vec2,ok:(p:Vec2)=>boolean):Array<[Vec2,Vec2]>{
 /** The parts of a wall that stand clear of the carriageways, `half` its thickness. */
 export function offRoad(location:Location,a:Vec2,b:Vec2,half:number):Array<[Vec2,Vec2]>{
   const l=Math.hypot(b.x-a.x,b.z-a.z),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
-  return partsOf(a,b,p=>[-half,half].every(d=>surfaceAt(location,p.x-u.z*d,p.z+u.x*d)?.kind!=='carriageway'));
+  return partsOf(a,b,p=>[-half,half].every(d=>!onRoad(location,p.x-u.z*d,p.z+u.x*d)));
 }
 /** The parts of a wall that do not cut across a pavement (one along it, at its edge, is let be). */
 export function offFootway(location:Location,a:Vec2,b:Vec2):Array<[Vec2,Vec2]>{
@@ -194,19 +197,30 @@ function roadsAt(roads:readonly Road[],x:number,z:number):readonly Road[]{
 }
 
 /** A road that may be in reach of a square, and the pieces of it any point there can be nearest to (which, and how far along each starts). */
-interface Close{road:Road;pieces:number[];starts:number[]}
+interface Close{road:Road;pieces:Piece[]}
+/** A piece of a road: where it begins, how long it is and which way it goes, and how far along the road it begins. */
+interface Piece{x:number;z:number;length:number;ux:number;uz:number;start:number}
 /** The same by small squares, worked out for a square when it is first asked about: behind the houses there is mostly none. */
-interface Square{roads:readonly Close[];/** The mini-roundabouts it is on or by. */junctions:Location['junctions']}
+interface Square{roads:readonly Close[];/** Those of them whose carriageway comes into it. */on:readonly Close[];/** The mini-roundabouts it is on or by. */junctions:Location['junctions']}
 const squares=new WeakMap<readonly Road[],{count:number;junctions:Location['junctions'];cells:Map<number,Square>}>();
-const FINE=6.25,BESIDE_MINI=3,EMPTY:Square={roads:[],junctions:[]};
+const FINE=6.25,BESIDE_MINI=3,EMPTY:Square={roads:[],on:[],junctions:[]};
+/** The square last asked for: the next place asked about is mostly in it too. */
+let lately:{roads:readonly Road[];count:number;junctions:Location['junctions'];key:number;square:Square}|null=null;
 function closeTo({roads,junctions}:Location,x:number,z:number):Square{
+  const key=cellOf(Math.floor(x/FINE),Math.floor(z/FINE));
+  if(lately&&lately.key===key&&lately.roads===roads&&lately.junctions===junctions&&lately.count===roads.length)return lately.square;
+  const square=squareAt(roads,junctions,x,z);
+  lately={roads,count:roads.length,junctions,key,square};
+  return square;
+}
+function squareAt(roads:readonly Road[],junctions:Location['junctions'],x:number,z:number):Square{
   let g=squares.get(roads);
   if(!g||g.count!==roads.length||g.junctions!==junctions)squares.set(roads,g={count:roads.length,junctions,cells:new Map()});
   const i=Math.floor(x/FINE),j=Math.floor(z/FINE),k=cellOf(i,j);
   let square=g.cells.get(k);
   if(!square){
     // (Half the square's diagonal, and a hair for rounding.)
-    const cx=(i+.5)*FINE,cz=(j+.5)*FINE,corner=FINE*Math.SQRT1_2+1e-6,found:Close[]=[];
+    const cx=(i+.5)*FINE,cz=(j+.5)*FINE,corner=FINE*Math.SQRT1_2+1e-6,found:Close[]=[],on:Close[]=[];
     for(const road of roadsAt(roads,cx,cz)){
       const c=road.centreline,away:number[]=[],at:number[]=[];
       let nearest=Infinity,along=0;
@@ -220,22 +234,24 @@ function closeTo({roads,junctions}:Location,x:number,z:number):Square{
       }
       if(nearest>boundsOf(road).reach+2+corner)continue;
       const pieces=away.flatMap((d,n)=>d<=nearest+corner*2?[n]:[]);
-      found.push({road,pieces,starts:pieces.map(n=>at[n]!)});
+      const close={road,pieces:pieces.map((n):Piece=>{
+        const a=c[n]!,b=c[n+1]!,dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);
+        return {x:a.x,z:a.z,length,ux:dx/length,uz:dz/length,start:at[n]!};
+      })};
+      found.push(close);if(nearest<=roadHalfWidth(road)+corner)on.push(close);
     }
     const minis=junctions.filter(({position:p,radius})=>Math.hypot(cx-p.x,cz-p.z)<=radius+BESIDE_MINI+corner);
-    g.cells.set(k,square=found.length||minis.length?{roads:found,junctions:minis}:EMPTY);
+    g.cells.set(k,square=found.length||minis.length?{roads:found,on,junctions:minis}:EMPTY);
   }
   return square;
 }
 /** `sampleRoad` for a point of the square: how far it is, how far along, and on which side (one answer, written over by the next). */
 const met={distance:0,along:0,lateral:0};
-function sampleClose({road,pieces,starts}:Close,x:number,z:number):typeof met{
-  const line=road.centreline;
+function sampleClose({pieces}:Close,x:number,z:number):typeof met{
   met.distance=Infinity;
-  for(let n=0;n<pieces.length;n++){
-    const a=line[pieces[n]!]!,b=line[pieces[n]!+1]!,dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz),ux=dx/length,uz=dz/length;
-    const t=Math.max(0,Math.min(length,(x-a.x)*ux+(z-a.z)*uz)),px=a.x+ux*t,pz=a.z+uz*t,distance=Math.hypot(x-px,z-pz);
-    if(distance<met.distance){met.distance=distance;met.along=starts[n]!+t;met.lateral=(x-px)*(-uz)+(z-pz)*ux}
+  for(const p of pieces){
+    const {ux,uz}=p,t=Math.max(0,Math.min(p.length,(x-p.x)*ux+(z-p.z)*uz)),px=p.x+ux*t,pz=p.z+uz*t,distance=Math.hypot(x-px,z-pz);
+    if(distance<met.distance){met.distance=distance;met.along=p.start+t;met.lateral=(x-px)*(-uz)+(z-pz)*ux}
   }
   return met;
 }
@@ -302,9 +318,19 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
   return result;
 }
 
+/** Whether a place is on a carriageway: `surfaceAt` there is one, asked without all it finds out about the pavements. */
+export function onRoad(location:Location,x:number,z:number):boolean{
+  const by=closeTo(location,x,z);
+  for(const junction of by.junctions)if(within(junction,x,z,0))return true;
+  const island=islandAt(location,x,z);
+  if(island)return [...island.through].some(r=>nearRoad(r,x,z,roadHalfWidth(r))&&sampleRoad(r,x,z).distance<=roadHalfWidth(r));
+  for(const near of by.on)if(sampleClose(near,x,z).distance<=roadHalfWidth(near.road))return true;
+  return atCorner(location,x,z)?.kind==='carriageway';
+}
+
 /** Whether there is no carriageway within `room` metres (looked for all round, corners' curves too). */
-export const clearOfRoad=(location:Location,p:Vec2,room:number)=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'
-  &&Array.from({length:16},(_,k)=>k*Math.PI/8).every(a=>surfaceAt(location,p.x+Math.cos(a)*room,p.z+Math.sin(a)*room)?.kind!=='carriageway');
+export const clearOfRoad=(location:Location,p:Vec2,room:number)=>!onRoad(location,p.x,p.z)
+  &&Array.from({length:16},(_,k)=>k*Math.PI/8).every(a=>!onRoad(location,p.x+Math.cos(a)*room,p.z+Math.sin(a)*room));
 
 /** Where something mapped on a pavement stands: as mapped, or the nearest place within a metre on it that is `room` metres clear of the
  * road, where the kerb comes nearer than that (round a corner's curve). */

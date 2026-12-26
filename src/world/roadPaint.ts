@@ -1,17 +1,18 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {bayLines} from './carPark';
 import {lightZigzags} from './signalLines';
-import {junctionMouths,mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,sameLine,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
+import {behindLine,hasMiddle,junctionMouths,mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,lineEnds,mouthTriangles,sameLine,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
 import {dividerOf,lanesOn} from './roadLanes';
-import {insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
+import {insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt,waysIn} from './roadGeometry';
 import {layoutRoundabouts,splitterMarks,splitterOutline} from './roundaboutLayout';
+import {roundaboutRings,type Ring} from './roundabouts';
 import {all,type Steps} from './steps';
 
 /**
  * All the paint on a place's roads, as data: buildWorld.ts draws it, tools/centres/paint.mjs counts where one marking lies on
  * another. (The stop lines at traffic lights are drawn with the lights, signalLights.ts, and are here to be kept clear of.)
  */
-export type PaintKind='zebra'|'crossing'|'lights'|'splitter'|'mini'|'line'|'triangle'|'words'|'zigzag'|'school'|'lane'|'bay';
+export type PaintKind='zebra'|'crossing'|'lights'|'splitter'|'mini'|'line'|'edge'|'triangle'|'words'|'zigzag'|'school'|'lane'|'bay';
 /** One straight stroke, `width` metres wide, square at its ends. */
 export interface Stroke{a:Vec2;b:Vec2;width:number}
 export interface Marking{id:string;kind:PaintKind;level:number;
@@ -22,10 +23,20 @@ export interface Marking{id:string;kind:PaintKind;level:number;
   /** Words on the road, read by someone facing `heading`. */
   words?:{text:'STOP'|'SCHOOL KEEP CLEAR';at:Vec2;heading:number;width:number;height:number}}
 
+/** A road that turns more than this at one place (25 degrees, as a cosine) has a corner there: no mark goes round it. */
+const CORNER=Math.cos(25*Math.PI/180);
+/** A line across a mouth turns no more than this from one place to the next, and the main road's edge no more than this (degrees). */
+const LINE_TURN=40,EDGE_TURN=30;
+/** Two mouths this near (metres) may have lines that meet: marks no further apart than this; the roads run within about 70 degrees of each other (as a
+ * cosine), and what goes is no longer than LINE_END. */
+const LINES_NEAR=25,LINES_MEET=1,SIDE_BY_SIDE=.3,LINE_END=5;
+const middleOf=(s:Stroke):Vec2=>({x:(s.a.x+s.b.x)/2,z:(s.a.z+s.b.z)/2});
+const within=(p:Vec2,q:Vec2,far:number)=>(p.x-q.x)**2+(p.z-q.z)**2<far*far;
 const headingOf=(d:Vec2)=>Math.atan2(d.x,-d.z);
 /** A rectangle `along` metres each way in direction `d`, and `across` each way beside it. */
 const box=(c:Vec2,d:Vec2,along:number,across:number):Vec2[]=>[[1,1],[1,-1],[-1,-1],[-1,1]].map(([u,v])=>({x:c.x+d.x*along*u!-d.z*across*v!,z:c.z+d.z*along*u!+d.x*across*v!}));
-const lengthOf=(road:Road)=>{const end=road.centreline.at(-1)!;return sampleRoad(road,end.x,end.z).along};
+/** (Its pieces added up: a roundabout that is one road, its end at its own start, came out as no metres long, and had no line between its lanes.) */
+const lengthOf=(road:Road)=>road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
 
 /** What is painted already, found by place. */
 class Laid{
@@ -84,6 +95,8 @@ function allOver(ground:readonly Vec2[]):Vec2[]{
 /** Bare road between two markings (metres). A crossing has two marks of its zigzags on a side at least: where a give way triangle
  * leaves room for fewer, the triangle goes. */
 const GAP=.15,LEAST_ZIGZAGS=2;
+/** A painted island this near the line across its road (metres) has the line down the middle begin at its far end. */
+const ISLAND_NEAR=12;
 /** A line cut to less than this much of itself is left out. */
 const LEAST_LINE=.2;
 /** A school's stretch of kerb is painted where this much of it is clear (metres), and its words have a metre more than they are long. */
@@ -158,22 +171,56 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     if(there)lay({id:`${id}-line`,kind:'line',level,y,strokes:left});
     return there;
   };
-  const painted:JunctionMouth[]=[];
+  // (Each line's ends found once: every one is held against all those painted before it.)
+  const painted:JunctionMouth[]=[],found=new Map<JunctionMouth,ReturnType<typeof lineEnds>>(),ends=(m:JunctionMouth)=>{let e=found.get(m);if(!e)found.set(m,e=lineEnds(m));return e};
+  // (And its marks, and the place where it begins.)
+  const drawn=new Map<JunctionMouth,Stroke[]>(),begins=new Map(mouths.map(m=>[m,mouthPoint(m,0,0)]));
+  const marks=(m:JunctionMouth):Stroke[]=>{
+    let ss=drawn.get(m);
+    if(!ss)drawn.set(m,ss=[.1,.55].flatMap(row=>mouthLine(m,row,.6,.3,LINE_TURN)).map(([a,b])=>({a,b,width:.2})).filter(s=>open(middleOf(s))));
+    return ss;
+  };
+  // Where two roads come out side by side and their lines meet, one line: no end of either across the other's way to its own.
+  const alone=(m:JunctionMouth,own:Stroke[]):Stroke[]=>{
+    const at=begins.get(m)!;let left=own;
+    for(const o of mouths){
+      if(o===m||o.road===m.road||o.kind==='stop'||o.edge?.length===0||o.road.level!==m.road.level)continue;
+      const by=begins.get(o)!;
+      if(!within(by,at,LINES_NEAR)||by.dir.x*at.dir.x+by.dir.z*at.dir.z<SIDE_BY_SIDE||sameLine(o,m,ends))continue;
+      const his=marks(o);
+      if(!own.some(s=>his.some(t=>[s.a,s.b].some(p=>within(p,t.a,LINES_MEET)||within(p,t.b,LINES_MEET)))))continue;
+      // (An end of it only: two lines that run along together for longer are left as they are.)
+      const less=left.filter(s=>!behindLine(o,middleOf(s)));
+      if(long(left)-long(less)<2*LINE_END)left=less;
+    }
+    // (And no odd mark by itself beyond the part that is gone.)
+    if(left.length<own.length)left=left.filter(s=>left.filter(t=>within(middleOf(s),middleOf(t),2.2)).length>4);
+    return left.length*2>own.length?left:own;
+  };
+  // The main road's edge, on across the half where traffic turns in: one thin row (diagram 1009A), none of it on a pavement or an island.
+  const open=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='carriageway';
+  const across=(m:JunctionMouth)=>{
+    if(!m.across)return;
+    const strokes=mouthLine({...m,...m.across,edge:m.across.edge??[],ahead:m.across.ahead??[]},.05,.6,.3,EDGE_TURN).filter(([a,b])=>open(a)&&open(b)&&open({x:(a.x+b.x)/2,z:(a.z+b.z)/2})).map(([a,b])=>({a,b,width:.1}));
+    lay({id:`${m.id}-edge`,kind:'edge',level:m.road.level,y:m.road.surfaceHeight+.013,strokes:laid.clear(strokes,m.road.level,.05,.2)});
+  };
   for(const m of [...mouths].sort((a,b)=>+b.signed-+a.signed||roadHalfWidth(b.road)-roadHalfWidth(a.road))){
-    if(m.edge?.length===0||painted.some(o=>sameLine(o,m)))continue;
+    if(m.edge?.length===0||painted.some(o=>sameLine(o,m,ends)))continue;
     yield;
     const [from,to]=mouthLane(m),y=m.road.surfaceHeight+.013,level=m.road.level;
     if(m.kind==='stop'){
-      if(!line(m.id,level,y,mouthLine(m,.15,1,0).map(([a,b])=>({a,b,width:.3}))))continue;
-      painted.push(m);
+      if(!line(m.id,level,y,mouthLine(m,.15,1,0,LINE_TURN).map(([a,b])=>({a,b,width:.3}))))continue;
+      painted.push(m);across(m);
       const middle=(from+to)/2,at=mouthPoint(m,4.5+mouthLineBack(m,middle),middle),width=Math.min(2.2,to-from-.4),height=2.8;
       whole.push({id:`${m.id}-words`,kind:'words',level,y:y+.001,strokes:[],ground:box(at,at.dir,height/2,width/2),words:{text:'STOP',at,heading:headingOf(mouthPoint(m,0,0).dir),width,height}});
       continue;
     }
     // Two rows of broken lines across the lane, along the edge of the road it gives way to, then in each lane the
     // triangle a few metres back, its point towards the driver approaching (diagrams 1003 and 1023).
-    if(!line(m.id,level,y,[.1,.55].flatMap(row=>mouthLine(m,row,.6,.3)).map(([a,b])=>({a,b,width:.2}))))continue;
-    painted.push(m);
+    // (All of it on another's line already: that is its line too, and its triangle is painted.)
+    const own=alone(m,marks(m)),there=own.filter(s=>laid.touches(s,level,.05)).length;
+    if(!line(m.id,level,y,own)&&there<own.length*.8)continue;
+    painted.push(m);across(m);
     if(!m.short)mouthTriangles(location,m).forEach(([p,q,r],i)=>whole.push({id:`${m.id}-triangle-${i}`,kind:'triangle',level,y,strokes:([[p,q],[p,r],[q,r]] as const).map(([a,b])=>({a,b,width:.12})),ground:[p,q,r]}));
   }
   yield;
@@ -204,7 +251,12 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     lay({id:`${z.id}-zigzag`,kind:'zigzag',level:z.level,y:road.surfaceHeight+.008,strokes:laid.clear(Array.from({length:n},(_,k)=>strokes(k)).flat(),z.level,.03,.5)});
     for(const m of z.marks)if(m.mark<n)(bare.get(m.roadId)??bare.set(m.roadId,[]).get(m.roadId)!).push([m.along-1.3,m.along+1.3]);
   }
-  for(const {m,over} of blocked)if(!gone.has(m)&&!over.some(p=>laid.under(p,m.level,GAP).size))lay(m);
+  // (Nor a triangle between a crossing's zigzags, on none of them: only the crossing's own marks are there.)
+  const inZigzags=(m:Marking)=>m.kind==='triangle'&&[...bare].some(([id,spans])=>{
+    const road=roads.get(id)!;
+    return road.level===m.level&&m.ground!.some(p=>{const s=sampleRoad(road,p.x,p.z);return s.distance<roadHalfWidth(road)&&spans.some(([a,b])=>s.along>a&&s.along<b)});
+  });
+  for(const {m,over} of blocked)if(!gone.has(m)&&!inZigzags(m)&&!over.some(p=>laid.under(p,m.level,GAP).size))lay(m);
   yield;
   for(const f of schoolFrontages(location)){
     yield;
@@ -242,6 +294,7 @@ export class RoadPaint{
   private readonly laid:Laid;
   private readonly bare:Bare;
   private readonly known=new Map<Road,Marking>();
+  private readonly joined=new Map<Ring,readonly string[]>();
   constructor(private readonly location:Location,made=all(RoadPaint.standing(location))){this.markings=made.markings;this.laid=made.laid;this.bare=made.bare}
   private static *standing(location:Location):Steps<{markings:readonly Marking[];laid:Laid;bare:Bare}>{
     const laid=new Laid(),bare:Bare=new Map();
@@ -262,11 +315,49 @@ export class RoadPaint{
     const across=[...location.signals.flatMap(g=>g.stops.filter(s=>s.roadId===road.id).map(s=>({at:s.along,way:s.dir,over:g.kind==='junction'?18:4}))),
       ...junctionMouths(location).filter(m=>m.road===road&&m.edge?.length!==0).map(m=>({at:m.lineAlong,way:m.dir,over:18}))];
     const beyond=(at:number,way:1|-1)=>across.some(l=>{const past=(at-l.at)*way,left=way>0?total-l.at:l.at;return l.way===way&&past>-.1&&past<(left<30?30:l.over)});
+    const middle=-dividerOf(road),mouths=junctionMouths(location).filter(m=>m.road===road&&m.edge?.length!==0);
+    // The longer marks of a warning line (diagram 1004, over 40 mph 1004.1) on the way to a line across the road, right up to it, and past a painted
+    // island from where that begins: down the middle of a street that gives way, or comes to a mini-roundabout, and between lanes at lights too.
+    const limit=road.speedLimitMph??30,[mark,space]=limit>40?[6,3]:[4,2],reach=(limit>30?7:5)*(mark+space);
+    const warned=(offset:number,way?:1|-1):Array<{at:number;way:1|-1;far:number}>=>{
+      if(!way&&road.markings.centre==='none'&&!hasMiddle(road))return [];
+      const ends=mouths.filter(m=>!way||m.dir===way).map(m=>({at:m.lineAlong-m.dir*(mouthLineBack(m,-offset*m.dir)+(m.kind==='stop'?.3:.65)),way:m.dir}));
+      for(const j of location.junctions)if(!road.oneway&&j.entries.includes(road.id))for(const w of waysIn(location,j))if(w.road===road){
+        const p=sampleRoad(road,w.x,w.z),to=p.direction.x*w.direction.x+p.direction.z*w.direction.z>0?1:-1;
+        if(!way||way===to)ends.push({at:p.along-to*.65,way:to});
+      }
+      if(way){for(const g of location.signals)for(const s of g.stops)if(s.roadId===road.id&&s.dir===way)ends.push({at:s.along-way*.15,way})}
+      else for(const e of ends){const on=islands.find(([a,b])=>e.way>0?b>e.at-ISLAND_NEAR&&a<e.at:a<e.at+ISLAND_NEAR&&b>e.at);if(on)e.at=e.way>0?on[0]:on[1]}
+      // (Two lines a short street apart share it.)
+      return ends.map(e=>{const next=ends.filter(o=>o.way!==e.way&&(o.at-e.at)*e.way<0).map(o=>Math.abs(o.at-e.at)/2);return {...e,far:Math.min(reach,...next)}});
+    };
+    // (One mark, in pieces short enough to follow a bend. At a corner, but for a roundabout's own, it stops: the longer straight part of it is painted.)
+    const longMark=(offset:number,width:number,from:number,way:1|-1,length:number,on:string|readonly string[]=road.id)=>{
+      const beside=(s:number)=>{const p=pointAtAlong(road,s),d=p.direction;return {x:p.x-d.z*offset,z:p.z+d.x*offset}};
+      let runs:Stroke[][]=[[]];
+      for(let d=0;d<length-.1;d+=2){
+        const s=from+way*d,e=from+way*Math.min(length,d+2),mid=(s+e)/2;
+        if(Math.min(s,e)<-.01||Math.max(s,e)>total+.01||bare.some(([a,b])=>mid>a&&mid<b))continue;
+        const u=pointAtAlong(road,s-way*.02).direction,v=pointAtAlong(road,e).direction;
+        if(on===road.id&&d>0&&u.x*v.x+u.z*v.z<CORNER)runs.push([]);
+        const c=beside(mid),w=pointAtAlong(road,s+way*.02).direction;
+        if(on===road.id&&w.x*v.x+w.z*v.z<CORNER){runs.push([]);continue}
+        if(!onOtherCarriageway(location,c.x,c.z,on))runs.at(-1)!.push({a:beside(s),b:beside(e),width});
+      }
+      if(runs.length>1)runs=[runs.reduce((a,b)=>b.length>a.length?b:a)];
+      strokes.push(...this.laid.clear(runs[0]!,road.level,GAP,.5));
+    };
+    const warning=(offset:number,width:number,ends:ReturnType<typeof warned>)=>{
+      for(const {at,way,far} of ends)for(let s=0;s+mark<=far+.01;s+=mark+space)longMark(offset,width,at-way*s,way===1?-1:1,mark);
+    };
     // (`way`: a line between two lanes going that way: up to the line across them, and not on over the junction.)
-    const middle=-dividerOf(road),lines=(offset:number,dash:number,gap:number,width:number,way?:1|-1)=>{
+    const lines=(offset:number,dash:number,gap:number,width:number,way?:1|-1)=>{
       const centre=!road.oneway&&way===undefined&&offset===middle;
-      const piece=gap>0?dash:1,step=gap>0?dash+gap:1;
+      const piece=gap>0?dash:1,step=gap>0?dash+gap:1,ends=(centre||way)&&gap>0?warned(offset,way):[];
+      warning(offset,width,ends);
       for(let s=centre?road.markings.centreFrom:0;s<total;s+=step){
+        // (Not among the longer marks, nor past the line they lead to.)
+        if(ends.some(e=>{const back=(e.at-s-piece/2)*e.way;return back<e.far+piece/2&&back>(centre?-Math.min(30,(e.way>0?total-e.at:e.at)+1):0)}))continue;
         const long=Math.min(piece,total-s),mid=s+long/2,p=pointAtAlong(road,mid),d=p.direction,c={x:p.x-d.z*offset,z:p.z+d.x*offset};
         if(inJunction(c)||onOtherCarriageway(location,c.x,c.z,road.id)||bare.some(([a,b])=>mid>a&&mid<b)||way&&beyond(mid+way*dash/2,way)||centre&&islands.some(([a,b])=>mid+piece/2>a&&mid-piece/2<b))continue;
         const to=(h:number):[Vec2,Vec2]=>[{x:c.x-d.x*h,z:c.z-d.z*h},{x:c.x+d.x*h,z:c.z+d.z*h}];
@@ -277,14 +368,32 @@ export class RoadPaint{
     };
     // Between lanes that go the same way, lane lines (diagram 1005: short dashes, long gaps); between the two ways, the
     // centre line (none on a one-way road).
-    for(const way of [1,-1] as const)for(let k=1;k<lanesOn(road,way);k++)lines(-way*(half-k*road.lanes.width),2,4,.1,way);
+    // Round a roundabout the longer marks, all the way: on past the roads that come to it, whose last metres lie across its outer lane.
+    const ring=road.oneway?roundaboutRings(location).find(g=>g.roads.has(road)):undefined;
+    const round=ring&&this.about(ring);
+    for(const way of [1,-1] as const)for(let k=1;k<lanesOn(road,way);k++){
+      const offset=-way*(half-k*road.lanes.width);
+      // (A metre in from where one road of the ring ends and the next begins, so their marks never touch.)
+      if(round)for(let s=1;s<total-2;s+=6)longMark(offset,.1,s,1,Math.min(4,total-1-s),round);
+      else lines(offset,2,4,.1,way);
+    }
     if(!road.oneway&&road.markings.centre==='dashed')lines(middle,3,6,.1);   // UK centre/lane line: short dash, long gap
     else if(!road.oneway&&road.markings.centre==='hazard')lines(middle,6,3,.15);  // hazard warning line
     else if(!road.oneway&&road.markings.centre==='solid')lines(middle,0,0,.1);
+    else if(!road.oneway)warning(middle,.1,warned(middle));
     if(road.markings.edges)for(const side of [-1,1])lines(side*(half-.2),0,0,.1);
     const out:Marking={id:`lines-${road.id}`,kind:'lane',level:road.level,y:road.surfaceHeight+.006,strokes};
     this.known.set(road,out);
     return out;
+  }
+  /** A roundabout's own roads and those that end on it, by their ids. */
+  private about(ring:Ring):readonly string[]{
+    let ids=this.joined.get(ring);
+    if(!ids){
+      const near=(p:Vec2)=>ring.line.some((q,i)=>{const o=ring.line[(i+1)%ring.line.length]!,x=o.x-q.x,z=o.z-q.z,k=Math.max(0,Math.min(1,((p.x-q.x)*x+(p.z-q.z)*z)/(x*x+z*z||1)));return Math.hypot(p.x-q.x-x*k,p.z-q.z-z*k)<1});
+      this.joined.set(ring,ids=this.location.roads.filter(r=>ring.roads.has(r)||near(r.centreline[0]!)||near(r.centreline.at(-1)!)).map(r=>r.id));
+    }
+    return ids;
   }
   /** Every marking there is. */
   all():Marking[]{return [...this.markings,...this.location.roads.map(r=>this.laneLines(r)).filter(m=>m.strokes.length)]}

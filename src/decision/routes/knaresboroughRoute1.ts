@@ -53,7 +53,7 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   id:'knaresborough-1',
   title:'Knaresborough: Arnold Kellett Way and Wetherby Road',
   scene:'knaresborough-route-1',
-  briefing:'Knaresborough, Arnold Kellett Way and Wetherby Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Knaresborough, Arnold Kellett Way and Wetherby Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the test centre's car park, on its way out, facing Grimbald Crag Close.
   start:{x:-46,z:161.3,headingDeg:303.4},
   // The car park's way out to Grimbald Crag Close, the Close to Grimbald Crag Way, east round the Grimbald Crag Road

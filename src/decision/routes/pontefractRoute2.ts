@@ -46,7 +46,7 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'pontefract-2',
   title:'Pontefract: Tomahawk Trail and Thunderhead Ridge',
   scene:'pontefract-route-2',
-  briefing:'Pontefract, Tomahawk Trail and Thunderhead Ridge: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Pontefract, Tomahawk Trail and Thunderhead Ridge: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:352.9,z:115.3,headingDeg:180},
   // The test centre's way out, Whistler Drive east to the Colorado Way roundabout, Tomahawk Trail west to the Thunderhead
   // Ridge roundabout, Colorado Way north to the roundabout at its top, Thunderhead Ridge back south, the Thunderhead Ridge

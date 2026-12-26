@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the trees on the corner hide Warley Road to the right until there.)
   'warley-road-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-333.8,637.1)},when:{actor:'warley-road-car',at:p(-321.6,617.4)},frame:{yaw:-80,pitch:40,shift:-4},
     state:'At the give way line at the end of Warley Gap.'}},
-  'junction-road-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(222.2,-476.9)},when:{actor:'junction-pedestrian',at:p(217.8,-490.3)},panel:'right',frame:{yaw:-20,pitch:40,shift:-3},
+  'junction-road-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(222.2,-476.9)},when:{actor:'junction-pedestrian',at:p(218.0,-491.7)},panel:'right',frame:{yaw:-20,pitch:40,shift:-3},
     state:'Slowed to turn into Junction Road.'}}
 };
 
@@ -51,7 +51,7 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'brentwood-4',
   title:'Brentwood: Eagle Way and Warley Gap',
   scene:'brentwood-route-4',
-  briefing:'Brentwood, Eagle Way and Warley Gap: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Brentwood, Eagle Way and Warley Gap: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:97.95,z:-563.29,headingDeg:161.99},
   // Junction Road south-east, Warley Hill south through The Drive mini-roundabout to the crossroads, Eagle Way east,
   // Clive Road south, Warley Gap west, Warley Road north-east, Warley Hill north, and Junction Road to the finish.
@@ -214,6 +214,7 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes down Warley Hill to the crossroads.)
       starts:[{actor:'eagle-pedestrian',at:p(-145,365.9),delay:0}],
       endAt:p(-160.9,464.5),
+      laneClear:true,
       // The mouth of Eagle Way, and Warley Hill at it.
       quiet:[{x:-196,z:450,radius:18},{x:-185,z:425,radius:20}],
       place:{
@@ -521,7 +522,7 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:220,z:-490,radius:16},{x:221,z:-462,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(217.1,-451.3)},frame:{yaw:0,pitch:22},state:'On Warley Hill, Junction Road ahead on the left.'},
-        line:{pause:{kind:'stop',at:p(222.2,-476.9)},when:{actor:'junction-pedestrian',at:p(217.8,-490.3)},panel:'right',frame:{yaw:-20,pitch:34,shift:-3},state:'Slowed to turn into Junction Road.'},
+        line:{pause:{kind:'stop',at:p(222.2,-476.9)},when:{actor:'junction-pedestrian',at:p(218.0,-491.7)},panel:'right',frame:{yaw:-20,pitch:34,shift:-3},state:'Slowed to turn into Junction Road.'},
         clear:{pause:{kind:'stop',at:p(222.2,-476.9)},when:{actor:'junction-pedestrian',at:p(219.1,-497.9)},panel:'right',frame:{yaw:-30,pitch:34,shift:-3},state:'Still waiting to turn in.'}
       },
       stages:[

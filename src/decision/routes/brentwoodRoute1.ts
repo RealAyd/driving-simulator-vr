@@ -801,7 +801,8 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'King Edward Road, left on to Kings Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(635,-454.8),
-      starts:[{actor:'kings-car',at:p(672.8,-433.5),delay:0}],
+      // (In good time: it comes up to its point slowly. Starting later, it was past it where someone turning in front slowed the learner at the last.)
+      starts:[{actor:'kings-car',at:p(690.7,-423.4),delay:0}],
       // (The station crossing the grey car comes through: no one using it.)
       lights:p(580,-523),lightsAll:true,
       endAt:p(568.3,-444.6),
