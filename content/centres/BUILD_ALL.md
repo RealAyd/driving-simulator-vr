@@ -7,7 +7,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | # | Centre | Premium | Requests | Tests a year | Status |
 |---|---|---|---|---|---|
 | 1 | East Kilbride | 1 | 2 | 2451 | |
-| 2 | Paisley | 1 | 1 | 5777 | |
+| 2 | Paisley | 1 | 1 | 5777 | built: route 1 (`paisley-1`), all checks pass, 25 December; in the next release |
 | 3 | Greenock | 1 | 1 | 2036 | |
 | 4 | Dudley | 0 | 1 | 11354 | built: route 1 (`dudley-1`), all checks pass, 23 December; in the next release |
 | 5 | Watford | 0 | 1 | 10896 | |
