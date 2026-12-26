@@ -1,4 +1,4 @@
-Part 3 of 8, ff872499: 144 sheets looked at so far.
+Part 3 of 8, ff872499: 153 sheets looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -55,4 +55,8 @@ Part 3 of 8, ff872499: 144 sheets looked at so far.
 | empty street | 1 | malton-1 | town-street-old-malton-roundabout | Nobody and no other traffic |
 | empty street | 1 | dunoon-1 | highland-into | Nobody and no other traffic |
 | car on the line | 1 | morden-london-1 1 | leave-test-centre / approach | The left wheels are on the line between the two lanes, 0.3 m over |
-| indicator dark | 1 | skegness-1 8, bodmin-3 2, belvedere-london-1 6, leicester-wigston-1 2, paisley-1 14, pembroke-dock-3 2, pembroke-dock-3 4, tolworth-london-3 10, west-wickham-london-3 11, hull-1 4, bishops-stortford-1 16, chorley-1 9, nelson-1 2, nottingham-colwick-1 2, grangemouth-1 2, grangemouth-1 7, grangemouth-1 12, greenford-horsenden-lane-1 6, isles-of-scilly-1 16 | clear, stopped | Not a fault of the app: dark in the picture on its side, lit in the upright one of the same question. The picture was taken in the dark half of the flash (tools/looks/questions.cjs) |
+| indicator dark | 1 | skegness-1 8, bodmin-3 2, belvedere-london-1 6, leicester-wigston-1 2, paisley-1 14, pembroke-dock-3 2, pembroke-dock-3 4, tolworth-london-3 10, west-wickham-london-3 11, hull-1 4, bishops-stortford-1 16, chorley-1 9, nelson-1 2, nottingham-colwick-1 2, grangemouth-1 2, grangemouth-1 7, grangemouth-1 12, greenford-horsenden-lane-1 6, isles-of-scilly-1 16, cardigan-1 12 | clear, stopped | Not a fault of the app: dark in the picture on its side, lit in the upright one of the same question. The picture was taken in the dark half of the flash (tools/looks/questions.cjs) |
+| subject covered | 1 | cardigan-1 1, 2 | aberystwyth-right | A 20 sign on its post stands right across the middle of the learner's car (picture from 52263600) |
+| empty street | 1 | cardigan-1 | a487-lights, pont-y-cleifion-roundabout | Nobody and no other traffic (52263600) |
+| empty street | 1 | herne-bay-1 | boulevard-roundabout | Nobody and no other traffic (52263600) |
+| empty street | 1 | llantrisant-1 | school-road-roundabout, new-mill-turn, school-road-roundabout-back | Nobody and no other traffic at three places (52263600) |
