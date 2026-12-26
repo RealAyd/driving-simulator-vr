@@ -441,7 +441,8 @@ export const BARRA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(338.9,-2.5),
       starts:[{actor:'square-left-car',at:p(338.9,-2.5),delay:0}],
       endAt:p(256.2,-97.9),
-      quiet:[{x:293,z:-67,radius:18},{x:321,z:-60,radius:14}],
+      // (And Main Street down to it: cars waiting there for the junction went in ahead of the car, and stood in the blue car's way.)
+      quiet:[{x:293,z:-67,radius:18},{x:321,z:-60,radius:14},{x:290,z:-38,radius:16},{x:300,z:-12,radius:16},{x:326,z:-4,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(288.5,-49.6)},frame:{yaw:0,pitch:22},state:'On Main Street, The Square ahead.'},
         line:{pause:{kind:'stop',at:p(293.0,-66.7)},when:{actor:'square-left-car',at:p(321.2,-59.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
