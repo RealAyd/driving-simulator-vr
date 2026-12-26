@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'dodnor-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-48.4,-401.3)},when:{actor:'dodnor-left-car',at:p(-48.1,-430.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Monks Brook, at the edge of Dodnor Lane.'}},
-  'medina-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-214.1,8.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'medina-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-219,10.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Parkhurst Road. They are red.'}},
   'daish-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-153.7,-146.5)},when:{actor:'daish-mini-car',at:p(-154.9,-168.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -133,7 +133,7 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       endAt:p(-241.1,56.0),
       quiet:[{x:-279,z:27,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-214.1,8.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Parkhurst Road.'},
+        approach:{pause:{kind:'moving',at:p(-219,10.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Parkhurst Road.'},
         line:{pause:{kind:'stop',at:p(-238.4,30.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-238.4,30.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

@@ -51,6 +51,8 @@ export interface Subject{
   up?:readonly [number,number];
   /** The road the car turns into, a little way along: seen too, for "is it clear?" to be answered from the picture. */
   into?:Vec2|null;
+  /** On foot: small, and mostly met far up the road, so drawn larger than the rest (FOOT). */
+  foot?:true;
   /** They have gone by: `at` is where the next one would come from, and the road turned into matters as much. */
   gone?:boolean;
   /** What else belongs in the picture (`y` above the road): the lights at a crossing, a car waiting at the side road. */
@@ -122,7 +124,7 @@ export const inTheWay=(who:ReadonlyArray<Vec2&{heading:number;halfWidth:number;h
 export function fromCar(car:Pose,s:Subject,tall:readonly Tall[]):{subject:Subject;tall:Tall[]}{
   const {position:c,heading}=car,cos=Math.cos(heading),sin=Math.sin(heading);
   const turned=(p:Vec2)=>({x:p.x*cos+p.z*sin,z:-p.x*sin+p.z*cos}),local=(p:Vec2)=>turned({x:p.x-c.x,z:p.z-c.z});
-  return {subject:{at:local(s.at),meets:s.meets?local(s.meets):null,way:(s.way??[]).map(local),...(s.up?{up:s.up}:{}),into:s.into?local(s.into):null,...(s.gone?{gone:true}:{}),
+  return {subject:{at:local(s.at),meets:s.meets?local(s.meets):null,way:(s.way??[]).map(local),...(s.up?{up:s.up}:{}),into:s.into?local(s.into):null,...(s.gone?{gone:true}:{}),...(s.foot?{foot:true as const}:{}),
       ...(s.also?.length?{also:s.also.map(p=>({...p,...local(p)}))}:{})},
     tall:tall.filter(t=>Math.hypot(t.x-c.x,t.z-c.z)<(t.thin||t.small||t.low||t.leaves&&!t.out?45:90)).map(t=>({...t,...local(t),heading:t.heading-heading,...(t.faces?{faces:t.faces.map(turned)}:{}),...(t.says?{says:turned(t.says)}:{})}))};
 }
@@ -157,6 +159,12 @@ const CLOSER=[1,.7,.5,.38],CLOSER_COST=[0,.3,.6,.75];
  * picture is about twice as many pixels across), and how much a picture where it is half that costs; more from TINY on, where they are
  * about 12 pixels high on a phone. */
 const SEEN=.1,SEEN_WIDE=.055,SEEN_COST=1.3,TINY=.75,TINY_COST=2.5;
+/** Someone on foot is to be `big` times as high as that, and falling short of it costs `cost` times as much: on a phone on its side the middle
+ * one of the 537 asked about on the move is 23 pixels high in place of 18 (the owner, 26 December 2026). The camera taken without this stays
+ * wherever the larger picture is a worse one: with more against it than `spare` (its price but for the size and the moving there), of that
+ * more than `fill` for what fills the picture; without the sky line (`sky`: how far down the free part) where there was one; with more of it
+ * posts than there was, over `posts` (`across`: of its width); or with them not `least` times as high. */
+const FOOT={big:1.4,cost:8,spare:.3,posts:.0399,across:.05,least:1.08,fill:.02,sky:.045};
 /** The sky line this far down the free part of the picture at least (a share of its height), and what a picture without costs. */
 const SKY=.08,SKY_COST=7;
 /** The camera keeps this far from the sides and the roof of a vehicle (metres). */
@@ -301,6 +309,19 @@ function fills(e:Vec3,look:Vec3,lens:Lens,free:Free,tall:readonly Box[],bare:Bar
 interface Fill{built:number;bare:number;thing:number;before:number}
 const fillCost=(f:Fill)=>Math.max(0,f.before-FILL.before)*FILL.beforeCost+Math.max(0,f.built-FILL.built)*FILL.builtCost+Math.max(0,f.bare-FILL.bare)*FILL.bareCost+Math.max(0,f.thing-FILL.thing)*FILL.thingCost;
 
+/** How much of the free part of a picture posts take, whatever stands before them. */
+function fillsPosts(e:Vec3,look:Vec3,lens:Lens,free:Free,tall:readonly Box[]):number{
+  const f={x:look.x-e.x,y:look.y-e.y,z:look.z-e.z},n=Math.hypot(f.x,f.y,f.z),flat=Math.hypot(f.x,f.z)||1e-9,sin=f.y/n,cos=flat/n,tx=Math.tan(lens.halfAcross),ty=Math.tan(lens.halfUp);
+  const [across,up]=POST_RAYS,posts=tall.filter(t=>t.thin&&!t.low&&(t.x-e.x)*f.x+(t.z-e.z)*f.z>0);let on=0;
+  if(posts.length)for(let i=0;i<across;i++)for(let j=0;j<up;j++){
+    const X=(free.left+(free.right-free.left)*(i+.5)/across)*tx,Y=(free.bottom+(free.top-free.bottom)*(j+.5)/up)*ty,m=Math.sqrt(1+X*X+Y*Y);
+    const dx=(f.x/n-f.z/flat*X-f.x/flat*sin*Y)/m,dy=(f.y/n+cos*Y)/m,dz=(f.z/n+f.x/flat*X-f.z/flat*sin*Y)/m;
+    if(posts.some(t=>along(e,dx,dy,dz,t)<Infinity))on++;
+  }
+  return on/(across*up);
+}
+const POST_RAYS=[40,30] as const;
+
 /** Where the next one would come from, as far back along its way as is seen from the car: not from behind the corner house. */
 function whereSeen({at,meets,gone}:Subject,tall:readonly Box[]):Vec2{
   if(!gone||!meets)return at;
@@ -394,6 +415,8 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     // (Where the next one would come from is a stretch of road: something before a part of it hides less.)
     return c+over*(subject.gone?.6:1);
   };
+  // (Someone on foot, looked for again once the usual camera is known: `larger`, and what another may have against it at the most.)
+  let larger=false,within=Infinity,filled=Infinity,posts=Infinity,skyFrom=-Infinity,size=0,fill=0,sky=0;
   const cost=(base:number,from:{e:Eye;hides?:number},look:Vec3,lens:Lens,most:number):number=>{
     const e=from.e;
     if(base+(from.hides??0)>=most)return Infinity;
@@ -403,13 +426,16 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     let c=base+Math.max(0,Math.min(right-left,1.6*(roof-bottom)*Math.tan(lens.halfUp)/Math.tan(lens.halfAcross))-CAR_WIDE)*CAR_WIDE_COST;
     c+=OWN_COST*Math.max(0,ownWide*2/(right-left)-1);
     // (The sky line in the picture, under the buttons along the top.)
-    const line=(look.y-e.y)/(Math.hypot(look.x-e.x,look.z-e.z)||1),sky=(free.top+line/Math.tan(lens.halfUp))/(free.top-free.bottom);
+    const line=(look.y-e.y)/(Math.hypot(look.x-e.x,look.z-e.z)||1);
+    sky=(free.top+line/Math.tan(lens.halfUp))/(free.top-free.bottom);
+    if(sky<skyFrom)return Infinity;
     if(sky<SKY)c+=(SKY-sky)*SKY_COST;
     if(loose&&!inside(on(middle),free))c+=GONE_COST;
     // How large it is: too small to make out costs.
     const f=Math.hypot(look.x-e.x,look.z-e.z)||1,depth=((at.x-e.x)*(look.x-e.x)+(at.z-e.z)*(look.z-e.z))/f;
-    const less=Math.max(0,large/((top-foot)/Math.max(1,depth)/Math.tan(lens.halfAcross))-1);
-    c+=SEEN_COST*Math.min(3.5,less)+(subject.up||subject.gone?0:TINY_COST*Math.min(1.5,Math.max(0,less-TINY)));
+    const less=Math.max(0,large*(larger?FOOT.big:1)/((top-foot)/Math.max(1,depth)/Math.tan(lens.halfAcross))-1);
+    size=SEEN_COST*(larger?FOOT.cost:1)*Math.min(3.5,less)+(subject.up||subject.gone?0:TINY_COST*Math.min(1.5,Math.max(0,less-TINY)));
+    c+=size;
     if(turned){const q=on(turned);if(!inside(q,free))c+=intoCost}
     for(const p of whole)if(!inside(on(p),free))c+=CUT_COST;
     for(const p of others)if(!inside(on(p),free))c+=p.told?TOLD_COST:.8;
@@ -426,9 +452,20 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(thin.length)c+=thin.reduce((s,t)=>{if(t.low)return s;const d=Math.hypot(t.x-e.x,t.z-e.z);if(d<AT_LENS&&e.y<t.height+1)return s+4;return d<NEAR_POST&&POST_AT.some(y=>y<=t.height&&inside(on({x:t.x,y,z:t.z}),free))?s+NEAR_POST_COST*Math.min(1,(NEAR_POST-d)/6):s},0);
     if(small.length)c+=small.filter(t=>{const d=Math.hypot(t.x-e.x,t.z-e.z);if(d>NEAR_LENS+Math.max(t.halfWidth,t.halfDepth))return false;const q=on({x:t.x,y:(t.from+t.height)/2,z:t.z});return !!q&&Math.abs(q.x)<1.25&&q.y<free.top&&q.y>free.bottom-.6}).length*1.5;
     if(c>=most)return Infinity;
-    return c+fillCost(fills(e,look,lens,free,round,bare,most-c));
+    fill=fillCost(fills(e,look,lens,free,round,bare,most-c));c+=fill;
+    return c-base-size>within||fill>filled||larger&&postsAcross(e,look,lens)>posts?Infinity:c;
   };
-  let best:{cost:number;shot:Shot}|null=null;
+  /** How much of the free part's width the posts in it take: quick, for every camera tried. */
+  const postsAcross=(e:Vec3,look:Vec3,lens:Lens):number=>{
+    const on=viewFrom(e,look,lens),f=Math.hypot(look.x-e.x,look.z-e.z)||1;
+    return tall.reduce((sum,t)=>{
+      const depth=((t.x-e.x)*(look.x-e.x)+(t.z-e.z)*(look.z-e.z))/f,q=t.thin&&!t.low&&depth>.5?on({x:t.x,y:Math.min(t.height,e.y),z:t.z}):null;
+      return q&&q.x>free.left&&q.x<free.right?sum+2*t.halfWidth/(depth*Math.tan(lens.halfAcross)*(free.right-free.left)):sum;
+    },0);
+  };
+  /** How much of the free part the posts in it take, and how high who is asked about is in it (of half the picture's height). */
+  const postsIn=({shot,lens,from}:Found):number=>fillsPosts(from.e,shot.look,lens,free,tall);
+  const highIn=({shot,lens,from}:Found):number=>{const on=viewFrom(from.e,shot.look,lens);return (on({x:at.x,y:top,z:at.z})?.y??0)-(on({x:at.x,y:foot,z:at.z})?.y??0)};
   // The free part of the picture as angles from its middle, for each lens.
   const parts=lenses.map(lens=>{
     const tanX=Math.tan(lens.halfAcross),tanY=Math.tan(lens.halfUp);
@@ -445,7 +482,11 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     places.set(id,from);return from;
   };
   // (The nearest to the place's own framing first: most of the rest then cost more before anything is worked out.)
-  for(const {base,turn,pitch,back,k,id} of cameras(!!subject.up,frame.high??LOW)){
+  interface Found{cost:number;against:number;shot:Shot;base:number;from:From;lens:Lens}
+  let best:Found|null=null;
+  const search=(first:Found|null)=>{
+    best=first;
+    for(const {base,turn,pitch,back,k,id} of cameras(!!subject.up,frame.high??LOW)){
     if(best&&base>=best.cost)break;
     const yaw=((frame.yaw+turn+540)%360)-180,from=placeOf(id,yaw,pitch,back),{e,to,l,r,wl,wr,t}=from,part=parts[k]!;
     if(best&&base+(from.hides??0)>=best.cost)continue;
@@ -466,10 +507,20 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
       const down=Math.max(flattest,Math.min(steepest,part.want));
       const reach=Math.hypot(e.x,e.z),look={x:e.x+sin*reach,y:e.y-Math.tan(down)*reach,z:e.z-cos*reach};
       const c=cost(base+(pan?PAN_COST:0),from,look,part.lens,best?.cost??Infinity);
-      if(Number.isFinite(c)&&(!best||c<best.cost))best={cost:c,shot:{yaw,pitch,back,look,...(k?{halfAcross:part.lens.halfAcross}:{})}};
+      if(Number.isFinite(c)&&(!best||c<best.cost))best={cost:c,against:c-base-(pan?PAN_COST:0)-size,shot:{yaw,pitch,back,look,...(k?{halfAcross:part.lens.halfAcross}:{})},base:base+(pan?PAN_COST:0),from,lens:part.lens};
     }
-  }
-  return best?.shot??null;
+    }
+    return best as Found|null;
+  };
+  const usually=search(null);
+  if(!usually||!subject.foot||subject.gone)return usually?.shot??null;
+  larger=true;
+  // (The usual one is where it starts from, at its price for someone on foot.)
+  fill=0;
+  const first={...usually,cost:cost(usually.base,usually.from,usually.shot.look,usually.lens,Infinity)};
+  within=usually.against+FOOT.spare;filled=fill+FOOT.fill;skyFrom=Math.min(FOOT.sky,sky);posts=Math.max(FOOT.across,postsAcross(usually.from.e,usually.shot.look,usually.lens));
+  const found=search(first)??usually;
+  return found.shot!==usually.shot&&(highIn(found)<highIn(usually)*FOOT.least||postsIn(found)>Math.max(FOOT.posts,postsIn(usually)))?usually.shot:found.shot;
 }
 
 /** Every camera tried, the nearest to a place's own framing first: how far round from it, how high, how far back and with which lens, and

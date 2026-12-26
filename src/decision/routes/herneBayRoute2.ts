@@ -335,7 +335,7 @@ export const HERNE_BAY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:20,z:-298,radius:40},{x:-20,z:-301,radius:30},
         {x:83,z:-292,radius:40},{x:135,z:-298,radius:40},{x:190,z:-314,radius:40},{x:242,z:-325,radius:40},{x:294,z:-313,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-18,-300.7)},when:{actor:'meet-car',at:p(41.5,-294.5)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-17.9,-302.4)},when:{actor:'meet-car',at:p(41.5,-294.5)},frame:{yaw:0,pitch:30},
           state:'On King Edward Avenue, a car parked on your side ahead.'},
         held:{pause:{kind:'stop',at:p(0,-300.1)},when:{actor:'meet-car',at:p(-8.3,-298.8)},frame:{yaw:0,pitch:26},
           state:'Waiting short of the parked car.'}
