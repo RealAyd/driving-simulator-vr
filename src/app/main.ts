@@ -1222,6 +1222,8 @@ export async function boot():Promise<void>{
   let forcedVariant:string|null=null;
   const clearHeldButtons=()=>{for(const b of document.querySelectorAll('[data-hold].held'))b.classList.remove('held')};
   const resetAttempt=()=>{
+    // (A look round begun before a restart is over: its time was the old clock's.)
+    endSweep(false);
     input.clear();
     clearHeldButtons();
     buttonSteer.reset();
