@@ -1,10 +1,11 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
-import {junctionMouths,schoolFrontages} from '../../src/world/junctionControls';
+import {hasMiddle,junctionMouths,mouthLane,mouthLinePoint,schoolFrontages} from '../../src/world/junctionControls';
+import {lanesOn} from '../../src/world/roadLanes';
 import {pointAtAlong,roadHalfWidth} from '../../src/world/roadGeometry';
 import {RoadPaint,onStroke,overlaps,type PaintKind} from '../../src/world/roadPaint';
-import {prepareRoundabouts} from '../../src/world/roundabouts';
+import {prepareRoundabouts,roundaboutRings} from '../../src/world/roundabouts';
 import {oneStopLine} from '../../src/world/signalLines';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
@@ -120,5 +121,39 @@ describe('at lights',()=>{
   it('one stop line where the road bends at the lights (Stoke, Newcastle Road)',async()=>{
     const l=await place('stoke-on-trent-newcastle-under-lyme-route-1');
     expect(l.signals.find(g=>g.id==='signals-2')!.stops.filter(s=>s.roadId==='newcastle-road-165955485')).toHaveLength(1);
+  });
+});
+
+describe('a junction as the manual draws it (Traffic Signs Manual, chapter 3, figure 3-5; chapter 5, figures 5-1 and 6-3)',()=>{
+  const ends=(m:{strokes:ReadonlyArray<{a:{x:number;z:number};b:{x:number;z:number}}>})=>m.strokes.flatMap(s=>[s.a,s.b]),gap=(p:{x:number;z:number},q:{x:number;z:number})=>Math.hypot(p.x-q.x,p.z-q.z);
+  it('a side road\'s middle line runs right up to its give way line, and the main road\'s edge goes on across the other half (Tottenham, Paisley)',async()=>{
+    for(const scene of ['tottenham-route-1','paisley-route-1']){
+      const l=await place(scene),paint=new RoadPaint(l),streets=junctionMouths(l).filter(m=>m.edge?.length!==0&&hasMiddle(m.road)&&paint.markings.some(p=>p.id===`${m.id}-line`));
+      expect(streets.length).toBeGreaterThan(50);
+      // (On to a roundabout it begins at the far end of the painted island.)
+      const rings=new Set(roundaboutRings(l).flatMap(g=>[...g.roads])),plain=streets.filter(m=>!rings.has(m.main)),near=plain.filter(m=>{const p=mouthLinePoint(m,.65,mouthLane(m)[0]);return ends(paint.laneLines(m.road)).some(q=>gap(p,q)<.6)});
+      expect(near.length/plain.length,scene).toBeGreaterThan(.95);
+      const across=streets.filter(m=>m.across),edges=across.filter(m=>paint.markings.some(p=>p.id===`${m.id}-edge`));
+      expect(edges.length/across.length,scene).toBeGreaterThan(.95);
+      // (It carries on from the give way line's end at the middle, on the side traffic turns in by.)
+      for(const m of edges){
+        const edge=paint.markings.find(p=>p.id===`${m.id}-edge`)!,middle=mouthLinePoint(m,0,mouthLane(m)[0]);
+        for(const s of edge.strokes)expect(s.width).toBe(.1);
+        const left=(q:{x:number;z:number})=>(q.x-middle.x)*middle.dir.z-(q.z-middle.z)*middle.dir.x;
+        expect(Math.max(...ends(edge).map(left)),m.id).toBeLessThan(.3);
+      }
+      const joined=edges.filter(m=>{const p=mouthLinePoint(m,0,mouthLane(m)[0]);return ends(paint.markings.find(e=>e.id===`${m.id}-edge`)!).some(q=>gap(p,q)<1)});
+      expect(joined.length/edges.length,scene).toBeGreaterThan(.97);
+      // None on beyond the line, out in the main road.
+      for(const m of streets){const p=mouthLinePoint(m,0,mouthLane(m)[0]);for(const q of ends(paint.laneLines(m.road)))if(gap(p,q)<5)expect((q.x-p.x)*p.dir.x+(q.z-p.z)*p.dir.z,m.id).toBeLessThan(.2)}
+    }
+  });
+  it('two lanes round a roundabout have a line between them all the way, in the longer marks, one road or several (Lanark)',async()=>{
+    const l=await place('lanark-route-1'),paint=new RoadPaint(l),rings=roundaboutRings(l);
+    expect(rings.length).toBeGreaterThan(1);
+    for(const g of rings){
+      const round=g.line.slice(1).reduce((n,p,i)=>n+gap(p,g.line[i]!),0),painted=[...g.roads].filter(r=>lanesOn(r,1)>1).reduce((n,r)=>n+paint.laneLines(r).strokes.reduce((m,{a,b})=>m+gap(a,b),0),0);
+      if([...g.roads].every(r=>lanesOn(r,1)===2))expect(painted/round).toBeGreaterThan(.6);
+    }
   });
 });
