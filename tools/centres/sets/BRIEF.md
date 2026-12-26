@@ -8,7 +8,7 @@ You make new scenario sets for the driving-test centres of **list NN of 20**, st
 
 Read `AGENTS.md` first (the owner's rules), then `tools/centres/sets/README.md`.
 
-**The owner's words:** "ensure each center has routes 10 test scenario set. In each set, 8 scenarios if not then 7." At centres without room for ten: as many as fit (the owner's yes of 25 December). The main session's own rule: rather nine good sets than a tenth that repeats another; any two sets of a centre share one turn at the most, with another road user.
+**The owner's words:** "ensure each center has routes 10 test scenario set. In each set, 8 scenarios if not then 7." At centres without room for ten: as many as fit (the owner's yes of 25 December). **For now six a centre at the most**, those already in the app counted, and one scenario at a known junction is enough where no way round makes a set with two (the owner, 26 December: "Yes, allow one known junction where two won't fit. and pause centres with more than 5 or 6 sets"). The command keeps to both. The main session's own rule: rather one good set fewer than one that repeats another; any two sets of a centre share one turn at the most, with another road user.
 
 **Whom to ask.** About the command, the checks or a fault that comes again: the session that wrote them, `session_011sityZv4UCjfHJcSNhxFc3`. About what the owner wants: the session that started you. Both with the send_message tool of claude-code-remote. Go on with the rest while you wait.
 
@@ -22,7 +22,7 @@ export SETS_TRAILER='<the two lines your commit messages end with>'
 nohup node tools/centres/sets/run.mjs --list NN/20 --out <scratch>/run --push > <scratch>/run.log 2>&1 &
 ```
 
-It works on three centres side by side, which is all that 4 processors and 15 GB can take: run nothing else heavy beside it but the pictures below. For each centre it makes the sets, checks them, drives them (alone, in two patterns of traffic, with Skip ahead, and each scenario by itself), makes a set that failed again without the scenario that failed, and commits those that pass everything. With `--push` it also pushes them, and every quarter of an hour the sets built but not checked yet, to `content/sets/unchecked/` (the app does not read it): so nothing is lost with the machine. The first centres are done after about 5 hours, the whole list after about 22. `<scratch>/run/done.txt` gets a line for each centre, `<scratch>/run/<centre>/log.txt` says what is going on.
+It works on three centres side by side, which is all that 4 processors and 15 GB can take: run nothing else heavy beside it but the pictures below. For each centre it makes the sets, checks them, drives them (alone, in two patterns of traffic, with Skip ahead, and each scenario by itself), makes a set that failed again without the scenario that failed, and commits those that pass everything. With `--push` it also pushes them, and every quarter of an hour the sets built but not checked yet, to `content/sets/unchecked/` (the app does not read it): so nothing is lost with the machine. Sets beyond the sixth are kept in `content/sets/paused/` for later: nothing is built, checked or driven for them. The first centres are done after about 3 hours, a whole list after about 14. `<scratch>/run/done.txt` gets a line for each centre, `<scratch>/run/<centre>/log.txt` says what is going on.
 
 Keep a wait of 55 minutes running in the background (`sleep 3300`), and start the next when it ends: it wakes you for the hourly line, and an idle machine is taken away with your run on it.
 
@@ -85,7 +85,7 @@ One message to the session that started you:
 
 1. The branch and its last commit.
 2. How many centres, how many sets, how many of those with seven scenarios.
-3. The centres short of ten: how many each has, and why.
+3. The centres short of six: how many each has, and why; the sets with one scenario at a known junction (`one_known_junction` in their result).
 4. What you took out after looking, and why; faults seen three times or more, with the places.
 5. The hours it took.
 
