@@ -49,6 +49,11 @@ describe('lights the map has where a road is split in two',()=>{
     expect(own.stops.map(s=>s.roadId)).toEqual(['longfield-road-1500300484']);
     expect(lit(place,-68.4,101.7).some(s=>s.set===own)).toBe(false);
   });
+  it('none on side roads that end on a road the light is for, in the middle of it (Maidstone 1, Hayle Road)',async()=>{
+    const l=parseLocation(await raw('maidstone-route-1'));
+    expect(l.signals.flatMap(g=>g.stops).filter(s=>/-(28354975|305618656)$/.test(s.roadId))).toEqual([]);
+    expect(lit(l,-143.7,-344.4).map(s=>s.road)).toEqual(['hayle-road-28354960']);
+  });
   // Each end of a road with room for one car was made a crossing of its own, and both were green at once.
   it.each([
     ['grantham-somerby-route-3',['388298195','945443789']],['enfield-innova-route-4',['810324821','1391731326']],['folkestone-route-1',['5043936','5200418']],
@@ -56,13 +61,6 @@ describe('lights the map has where a road is split in two',()=>{
     const place=parseLocation(await raw(scene)),there=(id:string)=>ways.some(w=>id.endsWith(`-${w}`));
     expect(place.roads.some(r=>there(r.id))).toBe(true);
     expect(place.signals.flatMap(g=>g.stops).filter(s=>there(s.roadId))).toEqual([]);
-  });
-  it('two one-way roads that come out on to another wait short of it, not across each other (Maidstone 1, Hayle Road)',async()=>{
-    const place=parseLocation(await raw('maidstone-route-1'));
-    const lines=place.signals.flatMap(g=>g.stops).filter(s=>/-(28354975|305618656)$/.test(s.roadId)).map(s=>{
-      const road=place.roads.find(r=>r.id===s.roadId)!,end=road.centreline.at(-1)!,p=pointAtAlong(road,s.along);return Math.hypot(p.x-end.x,p.z-end.z)});
-    expect(lines).toHaveLength(2);
-    expect(Math.min(...lines)).toBeGreaterThan(8);
   });
   it('none where one road is only cut in two (Scarborough 1), nor on a piece no longer than a car and a half between two others (Lichfield 1)',async()=>{
     expect(lit(parseLocation(await raw('scarborough-route-1')),119.8,52.5)).toEqual([]);

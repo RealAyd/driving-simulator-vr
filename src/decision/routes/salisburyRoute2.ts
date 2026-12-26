@@ -56,7 +56,8 @@ export const SALISBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [296.8,-380.2],[234.8,-290.2],[187.8,-179.2]]),
   // Pulled in to the kerb on Kelsey Road, short of Elm Grove Road (the cars parked there are on the far side); wide of
   // the inside corners from High Street into Silver Street and from Silver Street into Minster Street.
-  shifts:[{from:p(132,-31.3),to:p(118.3,-28.6),left:.35},{from:p(-496,230.5),to:p(-495.7,226.6),left:.6},{from:p(-436.4,217.1),to:p(-432,213.2),left:-.6}],
+  // (In its lane up to where the road parts into two halves ahead: it went over to the middle line before it.)
+  shifts:[{from:p(-488.6,-532.7),to:p(-489.6,-541.7),left:.4,ease:8},{from:p(132,-31.3),to:p(118.3,-28.6),left:.35},{from:p(-496,230.5),to:p(-495.7,226.6),left:.6},{from:p(-436.4,217.1),to:p(-432,213.2),left:-.6}],
   actors:[
     // Down Manor Road from the left as the car comes out of Rougemont Close, in the lane it joins.
     {id:'manor-down',name:'orange car',colour:'#cc5a14',speed:10,path:pts(MANOR_DOWN)},
