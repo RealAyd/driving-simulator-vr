@@ -60,13 +60,12 @@ function instructor():string[]{
       `check the interior mirror first, then the ${t} mirror`]),
     'signal in good time: after the mirrors, before you slow down and turn',
     'going ahead, do not signal on the approach (signal left after passing the exit before yours)',
-    ...TURNS.flatMap(t=>[`signal ${t} on the approach`,`you signalled the wrong way: signal ${t}`,`signal ${t} after your mirror check`]),
+    ...TURNS.flatMap(t=>[`signal ${t} on the approach`,`signal ${t} after your mirror check`]),
     'no signal is needed to go straight ahead (it suggests you are turning)',
     ...range(14,45).map(v=>`slow down more for the turn (${v} mph; about 10–15 mph)`),
-    'position just left of the middle of the road before turning right',
-    'you turned across an oncoming vehicle: wait for it to pass when turning right',
-    'you came out in front of a vehicle on the main road: wait for a gap so nobody has to slow down'
+    'position just left of the middle of the road before turning right'
   ];
+  out.push(...TURNS.map(t=>`You signalled the wrong way: signal ${t}.`),'You turned across an oncoming vehicle: wait for it to pass when turning right.');
   out.push(...next.map(n=>`Next time, ${n}.`),...MANOEUVRE_COACHING.map(n=>`Next time, ${n}.`));
   for(const [rule,c] of Object.entries(CORRECTIONS))for(const severity of rule==='traffic-lights'?['minor','serious']:['minor'])
     for(const limit of rule==='speed-limit'?[20,30,40,50,60,70]:[30])out.push(c(severity,limit).say);

@@ -78,7 +78,7 @@ describe('the phone screen size, estimated for each phone',()=>{
 });
 
 describe('phone viewer: a sensor that has stopped',()=>{
-  afterEach(()=>vi.unstubAllGlobals());
+  afterEach(()=>{vi.unstubAllGlobals();vi.restoreAllMocks()});
 
   it('is told from a slow frame, which holds the readings back as well',async()=>{
     const page=new EventTarget();
@@ -91,13 +91,17 @@ describe('phone viewer: a sensor that has stopped',()=>{
     reading();tracker.frame(33);
     expect(tracker.silence).toBe(0);
     // One frame of a second while the phone draws a new street: the readings come after it.
+    const now=performance.now();vi.spyOn(performance,'now').mockReturnValue(now+1000);
     tracker.frame(1000);
     expect(tracker.silence).toBeLessThan(500);
+    expect(tracker.receiving).toBe(true);
     reading();tracker.frame(33);
     expect(tracker.silence).toBe(0);
     // Stopped: half a second of ordinary frames, or a few slow ones.
     for(let i=0;i<16;i++)tracker.frame(33);
+    vi.spyOn(performance,'now').mockReturnValue(now+2000);
     expect(tracker.silence).toBeGreaterThan(500);
+    expect(tracker.receiving).toBe(false);
     reading();tracker.frame(33);
     for(let i=0;i<3;i++)tracker.frame(400);
     expect(tracker.silence).toBeGreaterThan(500);
