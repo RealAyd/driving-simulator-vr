@@ -5,6 +5,10 @@ import {ALL_ROUTES} from '../../src/decision/routes';
 import {DecisionRunner,type RunnerScene} from '../../src/decision/runner';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {LEARNER_CAR} from '../../src/vehicle/kinematics';
+import {drive} from './decisionDrive';
+import {actorDefs} from '../../src/decision/actors';
+import {PassingVehicle} from '../../src/actors/passingVehicle';
+import type {PassingVehicleActorDef} from '../../src/contracts';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
 /** The point `s` metres along a path, and the way it goes there. */
@@ -48,4 +52,48 @@ describe("the learner's car signals for its exit at every roundabout",()=>{
     expect(said(way.off-way.on),'as it leaves').toBe('left');
     expect(said(way.off-way.on+10),'once it has left').toBe('off');
   },60_000);
+
+  // "Follow the road ahead", for someone crossing 41 to 45 m before a roundabout, and the car's lamp flashed for it already.
+  it.each([
+    ['ipswich-1','central-west-pedestrian','left'],
+    ['weston-super-mare-1','hildesheim-crossing','right'],
+  ] as const)('%s, %s: not until that question is answered',async(id,challenge,side)=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const route=ALL_ROUTES.find(r=>r.id===id)!,place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
+    prepareRoundabouts(place);
+    const path=decisionPath(place,route,[])!,ways=ringWays(place,path),c=route.challenges.findIndex(q=>q.id===challenge);
+    let s=0,signal='off';const still=()=>{};
+    const scene={car:()=>({...along(path,s),speed:8,steerAngle:0}),actor:()=>undefined,traffic:()=>[],junctions:()=>[],setSignal:(v:string)=>{signal=v},say:still,freeze:still,paused:still,finished:still,holdLights:still} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,path,LEARNER_CAR,scene,ways) as unknown as {phase:string;challenge:number;released:boolean;s(p:Vec2):number;assist:{placedAt(s:number):void};update():void;begin(s:number|null):void};
+    runner.begin(null);
+    const places=route.challenges[c]!.place,last=Math.max(...Object.values(places).map(p=>runner.s(p.pause.at)));
+    const way=ways.find(w=>w.on>last)!;
+    expect(way.signal,'the question lies in the stretch the signal is for').toBeLessThanOrEqual(last+1);
+    const to=(end:number,released:boolean)=>{for(;s<end;s++){runner.phase='drive';runner.challenge=c;runner.released=released;runner.assist.placedAt(s);runner.update()}};
+    s=way.signal-5;to(last,false);
+    expect(signal,'at the question').toBe('off');
+    to(last+2,true);
+    expect(signal,'as soon as it is answered').toBe(side);
+  },60_000);
+});
+
+// Lights that have just turned green with nobody there: nothing is asked, the car goes by itself, and nothing took its signal off after the turn.
+describe('the signal for a turn at lights goes off after it',()=>{
+  it('airdrie-1: off again at the next question, 300 m on along the road',async()=>{
+    const route=ALL_ROUTES.find(r=>r.id==='airdrie-1')!,d=await drive({},null,0,undefined,route);
+    const at=(challenge:string)=>d.pauses.filter(p=>p.at.challenge.id===challenge).map(p=>p.signal);
+    expect(d.signals[d.signals.indexOf('right')+1],'after the turn it is given for').toBe('off');
+    expect(at('deedes-crossing')).toEqual(['off']);
+  },120_000);
+});
+
+// Its own road bends, and it goes on along it: the oncoming car signalled right 35 m before the bend and drove straight on past the turning.
+describe("a set's car that keeps to its road round a bend does not signal",()=>{
+  it.each([['lairg-1','manse-right-car'],['oswestry-1','roft-emerge-car'],['taunton-1','oncoming-car']] as const)('%s, %s',(id,who)=>{
+    const def=actorDefs(ALL_ROUTES.find(r=>r.id===id)!).find(d=>d.id===who)! as PassingVehicleActorDef;
+    const car=new PassingVehicle(def,()=>({pose:{position:{x:1e6,y:0,z:1e6},heading:0},halfWidth:.9,halfLength:2.15,speed:0}));
+    car.setTiming(0);car.reset();const seen=new Set<string>();
+    for(let i=0;i<60*60;i++){car.fixedUpdate(1/60);seen.add(car.indicating)}
+    expect(car.travelled).toBeGreaterThan(140);expect([...seen]).toEqual(['off']);
+  });
 });

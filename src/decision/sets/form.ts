@@ -31,7 +31,7 @@ export interface ActorForm extends Omit<RouteActor,'path'|'signals'>{
   signals?:readonly (readonly [number,number,number,number,'left'|'right'|'off'])[];
 }
 /** A challenge but for its marking, which each kind of file says in its own way. */
-export interface ChallengeForm extends Pick<ChallengeDef,'id'|'title'|'turn'|'lanes'|'where'|'instruction'|'still'|'sayEarlier'|'selfCancel'|'lightsAll'|'passes'>{
+export interface ChallengeForm extends Pick<ChallengeDef,'id'|'title'|'turn'|'lanes'|'where'|'instruction'|'still'|'sayEarlier'|'selfCancel'|'lightsAll'|'passes'|'laneClear'>{
   instructAt:Pt;
   /** [road user, x, z, delay] */
   starts:readonly (readonly [string,number,number,number])[];
@@ -130,6 +130,7 @@ export function readSet<C extends ChallengeForm>(set:SetForm<C>,marking:(c:C)=>S
     challenges:challenges.map((c):ChallengeDef=>({id:c.id,title:c.title,where:c.where,instruction:c.instruction,...(c.still===undefined?{}:{still:c.still}),...(c.sayEarlier===undefined?{}:{sayEarlier:c.sayEarlier}),instructAt:at(c.instructAt),
       ...(c.turn===undefined?{}:{turn:c.turn}),...(c.lanes===undefined?{}:{lanes:c.lanes}),
       ...(c.selfCancel===undefined?{}:{selfCancel:c.selfCancel}),...(c.lightsAll===undefined?{}:{lightsAll:c.lightsAll}),...(c.passes===undefined?{}:{passes:c.passes}),
+      ...(c.laneClear?{laneClear:true as const}:{}),
       ...(c.lights?{lights:at(c.lights)}:{}),...(c.quietUntil?{quietUntil:at(c.quietUntil)}:{}),
       starts:c.starts.map(([actor,sx,sz,delay])=>({actor,at:{x:sx,z:sz},delay})),
       endAt:at(c.endAt),quiet:c.quiet.map(([qx,qz,radius])=>({x:qx,z:qz,radius})),

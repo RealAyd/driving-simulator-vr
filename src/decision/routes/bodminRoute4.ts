@@ -86,7 +86,10 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'leave-car',at:p(1073.5,667.9),delay:0}],
       endAt:p(1057.5,707.9),
       // The way out, Beatrice Road to the right, where the orange car comes from, and to the left, where it goes.
-      quiet:[{x:1085.6,z:684.7,radius:16},{x:1061.6,z:701.7,radius:20},{x:1117.6,z:659.7,radius:22}],
+      // (And Normandy Way on to its bend, kept quiet until the car is past: narrow, with cars parked, a stream coming the
+      // other way through the one gap kept the car standing at it.)
+      quiet:[{x:1085.6,z:684.7,radius:16},{x:1061.6,z:701.7,radius:20},{x:1117.6,z:659.7,radius:22},{x:1010,z:668,radius:34}],
+      quietUntil:p(998,658),
       place:{
         line:{pause:{kind:'stop',at:p(1084.1,679.8)},when:{actor:'leave-car',at:p(1069.6,696.7)},frame:{yaw:-60,pitch:32},
           state:'At the end of the way out, at the edge of Beatrice Road.'},

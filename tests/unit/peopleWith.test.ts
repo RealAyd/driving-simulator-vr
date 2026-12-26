@@ -127,6 +127,17 @@ it('a dog is still drawn after the last one like it was let go',()=>{
   for(let i=0;i<9;i++){one(`next-${i}`,'dog',300+i);const {mesh}=things.of(`next-${i}`)!.gear.dog!;expect(mesh.getTotalIndices(),`next-${i}`).toBeGreaterThan(1500);expect(mesh.getTotalVertices()).toBeGreaterThan(1000)}
 });
 
+it('somebody who comes back beside somebody new keeps their own thing (the drawing stopped for good: kettering-1, 26 December 2026)',()=>{
+  const {things,at}=people,f=(id:string,t:number)=>({id,height:1.74,pose:poseWith(who('pram',id),t),with:'pram' as const,priority:true});
+  things.forget();
+  for(let i=0;i<14;i++)at([f(`seen-${i}`,600+i)],600+i);
+  const theirs=things.of('seen-13')!.gear;
+  // Fourteen things are kept and nobody has one now. The first of the two takes up their own again, and the other needs a new one.
+  at([],620);at([f('seen-13',621),f('new',621)],621);
+  expect(things.of('seen-13')!.gear).toBe(theirs);expect(things.of('new')).toBeTruthy();
+  expect(things.drawn()).toHaveLength(2);
+});
+
 it('has everybody\'s bones on the graphics card from the start, and keeps nothing of the last place',()=>{
   const {scene,things,at}=people;things.forget();
   const count=()=>[scene.textures.length,scene.skeletons.length,scene.meshes.length].join(),first=count();

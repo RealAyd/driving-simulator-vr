@@ -238,8 +238,11 @@ fieldset.steering{border:none;margin:0;padding:0;display:grid;gap:8px;min-width:
 .account-close{position:absolute;top:16px;right:18px}
 #account-title,#account-main-title{padding-right:64px}
 .signin-buttons{display:grid;gap:10px;margin:14px 0 6px}
-.provider{min-height:44px;width:100%}
+/* (Google's button is 400 px wide at most. Its frame is a light page: on a dark one the browser would lay white under it.) */
+.provider{min-height:44px;width:100%;max-width:400px;margin-inline:auto}
+#google-button{color-scheme:light}
 .provider.apple{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#000;border-color:#fff;font-weight:600;border-radius:22px}
+html[data-theme="light"] .provider.apple{background:#000;color:#fff;border-color:#000}
 .divider{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px}
 .divider::before,.divider::after{content:"";flex:1;border-top:1px solid var(--line)}
 .email-form{display:flex;gap:8px;margin:8px 0}
