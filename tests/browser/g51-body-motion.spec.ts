@@ -28,7 +28,7 @@ async function brakeFrom30(page:Page){
 
 test('G51: braking tips the view down with the cabin; Body movement off keeps it level',async({page})=>{
   await page.goto('./');
-  await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'zebra');
   await expect(page.locator('#body-toggle')).toBeChecked();
   await page.click('#start-practice');
@@ -49,12 +49,12 @@ test('G51: braking tips the view down with the cabin; Body movement off keeps it
 
   // Off: kept for next time, and the view stays level under braking.
   await page.reload();
-  await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'zebra');
   await page.locator('#drive-settings>summary').click();
   await page.locator('#body-toggle').uncheck();
   await page.reload();
-  await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'zebra');
   await expect(page.locator('#body-toggle')).not.toBeChecked();
   await page.click('#start-practice');

@@ -39,7 +39,10 @@ test('G79: a free drive with roadworks: the car goes round them and back in, tou
   const within=line.filter(p=>p.s>14&&p.s<w.length-5);
   expect(within.length).toBeGreaterThan(0);
   for(const p of within)expect(p.left).toBeLessThan(-.6);
-  expect(line.find(p=>p.s>w.length+30)!.left).toBeGreaterThan(.8);
+  // Back in its lane 30 m past them: there, between the two pictures either side of it. (Drawn slowly, they are 10 m apart; from 35 m on
+  // it moves out again, for a car parked at 58 m.)
+  const past=w.length+30,i=line.findIndex(p=>p.s>past),[a,b]=[line[i-1]!,line[i]!];
+  expect(a.left+(b.left-a.left)*(past-a.s)/(b.s-a.s)).toBeGreaterThan(.8);
   const hits=await page.evaluate(()=>(window as any).__drivingPractice.events().filter((e:any)=>e.type==='vehicle.collision'&&/roadworks/.test(e.payload.obstacleId)).map((e:any)=>e.payload.obstacleId));
   expect(hits).toEqual([]);
 });
