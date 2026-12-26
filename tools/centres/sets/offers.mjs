@@ -215,8 +215,8 @@ export function offers(E,C,W,X){
       // (It must cross in front of the car, coming from its right.)
       const t=timed(path,who==='cyclist'?5.8:8,stop,AWAY.ring,{reach:Math.min(18,(mini?off:ring.off)-stop),clear:who==='cyclist'?4:6});if(!t)continue;
       const rel=wrap(hdg(t.wait.x-W.at(stop).x,t.wait.z-W.at(stop).z)-W.head(stop));if(rel>125||rel<(mini?-20:12))continue;
-      // (From ahead by the road they come out of, too: out of the road on the right of a T-shaped one they wait at much the same bearing.)
-      return {path,t,ahead:rel<32&&Math.abs(a.at-180)<35};
+      // (From ahead by the road they come out of, too: out of the road on the right of a T-shaped one they wait at much the same bearing. Going ahead at a mini-roundabout, whoever comes out of the road the learner takes is ahead, however it bends.)
+      return {path,t,ahead:rel<32&&Math.abs(a.at-180)<35||mini&&!dir&&a.road.id===m.to.road.id};
     }return null};
     if(!R.length||!outs.length){why(tag,'nobody can come from the right');return}
     const what=mini?'mini-roundabout':'roundabout',other=nameOf(R[0].road)??nameOf(outs[0]?.road),name=other&&other!==A?`the ${other} ${what}`:`the ${what}`;

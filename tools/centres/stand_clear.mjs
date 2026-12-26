@@ -86,11 +86,14 @@ export function standClear(K,r,{place},path){
   }
   // (Someone at a roundabout "coming towards you": out of a road that is ahead, not from the right.)
   for(const c of app.challenges){
-    const st=c.stages.find(s=>/coming towards you was turning right/.test(s.explain));if(!st||!/roundabout/i.test(c.title))continue;
+    const st=c.stages.find(s=>/coming towards you was turning right|coming round from your right/.test(s.explain));if(!st||!/roundabout/i.test(c.title))continue;
     const q=c.place[st.id],a=r.actors.find(a=>a.id===q.when?.actor);if(!a)continue;
     const w=q.when.at,ac=cumOf(a.path);let i=0;a.path.forEach((p,k)=>{if(Math.hypot(p.x-w.x,p.z-w.z)<Math.hypot(a.path[i].x-w.x,a.path[i].z-w.z))i=k});
     const p=at(a.path,ac,Math.max(1,ac[i]-14)),f=way.dir(points.get(q.pause.at)),off=Math.acos(Math.max(-1,Math.min(1,-(p.dx*f.x+p.dz*f.z))))*180/Math.PI;
-    if(off>40)out.push({challenge:c.id,check:'words',text:`${st.id}: "coming towards you", out of a road ${Math.round(off)} degrees off straight ahead`});
+    // (Out of the road the learner goes on by, going ahead: that is ahead, however it bends. Round a large one it does come from the right.)
+    const end=project(path,cum,c.endAt).s,theirs=/ahead/i.test(c.title)&&a.path.slice(0,i).some(q=>{const n=project(path,cum,q);return n.d<4.5&&n.s>end-8});
+    if(/from your right/.test(st.explain)){if(theirs&&/^mini/i.test(c.title))out.push({challenge:c.id,check:'words',text:`${st.id}: "coming round from your right", out of the road the learner goes on by`});continue}
+    if(off>40&&!theirs)out.push({challenge:c.id,check:'words',text:`${st.id}: "coming towards you", out of a road ${Math.round(off)} degrees off straight ahead`});
   }
   // (Someone the words have on a crossing: at lights, a zebra, a signal crossing; and over the end of a side road.)
   for(const c of app.challenges){
