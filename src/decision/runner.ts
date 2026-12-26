@@ -249,6 +249,8 @@ const SAME_LIGHTS=12;
 const NOT_ASKED=15;
 /** Past its own lights by this much (metres), a challenge in hand no longer keeps other lights from changing for the car. */
 const PAST_OWN_LIGHTS=15;
+/** The car's middle this far past a stop line (metres), all of it is over it. */
+const OVER_LINE=3;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
 const WAIT_GIVE_UP=8;
 /** One this far on in a single step (metres) was taken off and has come back. */
@@ -1835,10 +1837,14 @@ export class DecisionRunner{
     const car=this.scene.car();
     // (Or past the lights of the challenge in hand, waiting at other lights it runs on to: Avonmouth 2, from the Crowley
     // Way crossing on through the St Andrews roundabout's lights.)
-    const pastOwn=!!c&&s>this.s(c.lights!)+PAST_OWN_LIGHTS;
+    // (Queued behind traffic waiting there: Salisbury 2, Sheffield 2.)
+    const ahead=this.phase==='drive'?this.heldBy.match(/^traffic (\S+)$/)?.[1]:undefined,queued=!!ahead&&/^(lights|behind )/.test((this.scene.traffic?.()??[]).find(q=>q.id===ahead)?.why??'');
+    // (Nearer than that too, over its own line or all it asks there answered, in a queue that reaches back from the next: fourth in it, 11 m past its own, the
+    // wait was not counted, and it stood there for the whole of the red. Wanstead 1, High Street.)
+    // (And once those have changed for it, until it is past them: as the queue moved off they went back to red.)
+    const next=c&&(s>this.s(c.lights!)+OVER_LINE||this.released||c!==this.route.challenges[this.challenge])?this.greenAt??(queued?this.lineOf(ahead!):null):null;
+    const pastOwn=!!c&&(s>this.s(c.lights!)+PAST_OWN_LIGHTS||!!next&&Math.hypot(next.x-c.lights!.x,next.z-c.lights!.z)>SAME_LIGHTS);
     if((!c||pastOwn)&&this.phase==='drive'){
-      // (Or queued behind traffic waiting there: Salisbury 2, Sheffield 2.)
-      const ahead=this.heldBy.match(/^traffic (\S+)$/)?.[1],queued=!!ahead&&/^(lights|behind )/.test((this.scene.traffic?.()??[]).find(q=>q.id===ahead)?.why??'');
       this.redWait=(this.heldBy==='lights'||queued)&&car.speed<.05?this.redWait+1/60:car.speed>1?0:this.redWait;
       // (The line the queue ahead waits at, where that is another than the car's own: going another way at a big junction
       // it had a stage of its own, red for as long as the car's was held green, and both stood there for good: Green Lane
