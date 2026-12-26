@@ -143,7 +143,7 @@ async function centre(k,w){
   if(has('push'))try{git('push','-q','-u','origin','HEAD')}catch(e){say(`${k}: not pushed (${String(e.message).slice(0,160)}): the next one tries again`)}
   const line=`${k}: ${good.length} made, ${has_.get(k)+good.length} in all; ${st.left.filter(l=>!l.again).length} left out; ${Math.round(st.minutes)} minutes`;
   // (Short of ten: what would make more, by the ways round looked at for the first set that was not made. For the owner to decide; no rule is loosened.)
-  const short=has_.get(k)+good.length<10&&st.left.find(l=>l.room?.ways!==undefined)?.room,more=short?`${k}: ${good.length} fit; of ${short.ways+short.out} ways round, another set fits on ${short.as_is} as the rules are, on ${short.one_known} with one scenario at a known junction, on ${short.repeats} if a scenario might come twice at the centre`:null;
+  const short=has_.get(k)+good.length<10&&st.left.find(l=>l.room?.ways!==undefined)?.room,more=short?`${k}: ${good.length} fit; of ${short.ways+short.out} ways round, another set fits on ${short.as_is} as the rules are, on ${short.one_known} with one scenario at a known junction, on ${short.two_shared??'?'} if two sets might share two turns, on ${short.repeats} if a scenario might come twice`:null;
   for(const l of [line,...(more?[more]:[])]){fs.appendFileSync(path.join(OUT,'done.txt'),`${l}\n`);say(l)}
   return null;
 }

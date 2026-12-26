@@ -8,7 +8,7 @@ You make new scenario sets for the driving-test centres of **list NN of 20**, st
 
 Read `AGENTS.md` first (the owner's rules), then `tools/centres/sets/README.md`.
 
-**The owner's words:** "ensure each center has routes 10 test scenario set. In each set, 8 scenarios if not then 7." Ten where the streets have room, as many as fit elsewhere. Rather nine good sets than a tenth that repeats another.
+**The owner's words:** "ensure each center has routes 10 test scenario set. In each set, 8 scenarios if not then 7." At centres without room for ten: as many as fit (the owner's yes of 25 December). The main session's own rule: rather nine good sets than a tenth that repeats another; any two sets of a centre share one turn at the most, with another road user.
 
 **Whom to ask.** About the command, the checks or a fault that comes again: the session that wrote them, `session_011sityZv4UCjfHJcSNhxFc3`. About what the owner wants: the session that started you. Both with the send_message tool of claude-code-remote. Go on with the rest while you wait.
 
