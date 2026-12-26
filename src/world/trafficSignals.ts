@@ -127,16 +127,20 @@ export class TrafficSignals implements SimModule{
 
   /** The stages a held set shows green (a decision test's lights: the moment depicted), by set. */
   private readonly held=new Map<number,number[]>();
+  /** Those of a set held all green that stay red. */
+  private keptRed:ReadonlySet<LiveStop>=new Set();
 
   /**
    * Holds the lights whose stop line is nearest `at` (within 15 m) on green for that approach and red for the rest of
    * its set (or red for all of it: people crossing; or green for all of it: a set of crossings no one is using), until
    * released (null releases it). `others`: stop lines in other sets, green for a road user on its way; in the set held
    * at `at`, only one facing it. Each call replaces the last. The lights change to it as lights do (`change`): amber (AMBER) before
-   * red, red and amber (RED_AMBER) before green; `now`: shown so at once (a picture taken with no time gone by).
+   * red, red and amber (RED_AMBER) before green; `now`: shown so at once (a picture taken with no time gone by). `red`: the stop lines
+   * that stay red in a set all green, for those who would drive across the learner's way.
    */
-  hold(at:{x:number;z:number}|null,aspect:'green'|'red'|'all-green'='green',others:ReadonlyArray<{x:number;z:number}>=[],now=false):void{
+  hold(at:{x:number;z:number}|null,aspect:'green'|'red'|'all-green'='green',others:ReadonlyArray<{x:number;z:number}>=[],now=false,red:ReadonlyArray<{x:number;z:number}>=[]):void{
     this.held.clear();
+    this.keptRed=new Set(aspect==='all-green'?this.stops.filter(q=>red.some(p=>p.x===q.lane.x&&p.z===q.lane.z)):[]);
     // (Red: every stop of the set red, as while people cross. All green: no one crossing anywhere in it.)
     const own=at&&this.nearest(at);
     if(own)this.held.set(own.set,[aspect==='red'?-1:aspect==='all-green'&&!this.sets[own.set]!.waits?ALL_GREEN:own.stage]);
@@ -167,7 +171,7 @@ export class TrafficSignals implements SimModule{
   private update(dt=0,jump=false){
     for(const [k,set] of this.sets.entries()){
       const green=this.held.get(k),t=(this.time+set.offset)%set.cycle,at=Math.max(0,set.segments.findIndex(s=>t<s.until)),seg=set.segments[at]!;
-      const want=set.stops.map((_,i):Aspect=>green?green.includes(ALL_GREEN)||green.includes(set.stages[i]!)?'green':'red':seg.stage===set.stages[i]?seg.aspect:'red');
+      const want=set.stops.map((_,i):Aspect=>green?(green.includes(ALL_GREEN)?!this.keptRed.has(set.stops[i]!):green.includes(set.stages[i]!))?'green':'red':seg.stage===set.stages[i]?seg.aspect:'red');
       set.stops.forEach((stop,i)=>{
         const to=jump?want[i]!:this.change(set.stops,want,i,(this.shown.get(stop)??0)+dt,green?Infinity:seg.until-t,!set.waits||this.through(set.waits,set.stops,stop,!!green));
         this.shown.set(stop,jump?green?0:t-(set.segments[at-1]?.until??0):to===stop.state?(this.shown.get(stop)??0)+dt:0);
