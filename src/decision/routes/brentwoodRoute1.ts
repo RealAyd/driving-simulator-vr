@@ -579,7 +579,8 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(825.6,-827.7),
       quiet:[{x:862,z:-850,radius:40},{x:800,z:-814,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(906.2,-877.8)},when:{actor:'queens-car',at:p(845.3,-843.2)},frame:{yaw:0,pitch:30},
+        // (Far enough back that whoever goes ahead of the car round the van has room to pull in again: a bus stood nose to nose with it.)
+        approach:{pause:{kind:'moving',at:p(906.2,-877.8)},when:{actor:'queens-car',at:p(834.9,-837.1)},frame:{yaw:0,pitch:30},
           state:'Approaching the parked van.'},
         held:{pause:{kind:'stop',at:p(885.6,-863.5)},when:{actor:'queens-car',at:p(891.3,-871)},frame:{yaw:0,pitch:26},
           state:'Stopped behind the parked van.'}
