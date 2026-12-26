@@ -352,10 +352,13 @@ export async function boot():Promise<void>{
   const BUILT=.97;
   const loadLocation=async(id:string,rep:Report,from=0,to=100,set=false)=>{
     await streetKitLoading;
+    // (Whoever sees children over the road here is there from the start, not some seconds into the drive: only a free drive has them, and
+    // they are fetched as the streets are built. Another kind of drive opened first asks for them as a free drive starts.)
+    const here=locations.get(id),patrols=here&&!set&&driveMode==='free'&&conditions.time==='day'?patrolsReady(scene,here):null;
+    patrols?.catch(()=>{/* said below, once waited for */});
     const built=warmed===world&&place.id===id?to:from+(to-from)*BUILT;
     await paced(locationStages(id),(p,step)=>rep(from+(built-from)*p/100,step));
-    // (Whoever sees children over the road here is there from the start, not some seconds into the drive.)
-    if(!set&&conditions.time==='day')await patrolsReady(scene,place);
+    await patrols;
     // (The place's own only, and once: the car models' templates are never drawn as they stand.)
     if(warmed===world)return;
     laying++;
