@@ -101,7 +101,9 @@ export const CrossingSchema=z.object({
    */
   zigzagMarks:z.number().int().min(0).max(18).default(0),
   /** false: no stop lines of its own; the lights it belongs to have theirs (world/signalLines.ts). */
-  line:z.boolean().optional()
+  line:z.boolean().optional(),
+  /** On the way out of a junction with lights: no stop is made up for it there (mappedCrossings.ts). */
+  out:z.literal(true).optional()
 }).strict();
 
 /**

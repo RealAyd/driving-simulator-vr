@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  'dyas-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-161.6,-31.2)},lights:'red',when:{actor:'dyas-pedestrian',at:p(-135.2,-27)},frame:{yaw:0,pitch:52,shift:-6},
+  'dyas-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-161.1,-32.3)},lights:'red',when:{actor:'dyas-pedestrian',at:p(-135.2,-27)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the lights on Dyas Road. They are red.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
   'plumstead-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(442.7,99.3)},when:{actor:'oncoming-car',at:p(455.7,100.3)},frame:{yaw:0,pitch:40,shift:-4},
@@ -147,7 +147,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       // Warren Farm Road.
       quiet:[{x:-135,z:-25,radius:22},{x:-162,z:-31,radius:16},{x:-100,z:-4,radius:18},{x:-62,z:9,radius:18},{x:-40,z:-14,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-161.6,-31.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
+        approach:{pause:{kind:'moving',at:p(-161.1,-32.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(-140.5,-25.9)},lights:'red',when:{actor:'dyas-pedestrian',at:p(-135.2,-27)},frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(-140.5,-25.9)},lights:'red',when:{actor:'dyas-pedestrian',at:p(-134.6,-21.2)},frame:{yaw:0,pitch:30},
