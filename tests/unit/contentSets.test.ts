@@ -69,6 +69,15 @@ describe('the sets written as data',()=>{
       for(const r of sets.slice(1))for(const q of asked(r))expect(toRoad(q),`${r.id} ${q.id}`).toBeLessThan(12);
     }
   });
+  it('a junction that is on two maps of a centre is one place, so a scenario there in both sets is found',()=>{
+    const key='salisbury',[one,two]=ALL_ROUTES.filter(r=>centre(r.id)===key) as [DecisionRoute,DecisionRoute];
+    const junctions=(r:DecisionRoute)=>(JSON.parse(gunzipSync(readFileSync(`public/scenes/${r.scene}.json.gz`)).toString()) as {location:{roads:Array<{id:string;centreline:Array<{x:number;z:number}>}>}}).location.roads.map(q=>({id:q.id,at:q.centreline[0]!}));
+    const there=junctions(two),both=junctions(one).flatMap(a=>there.filter(b=>b.id===a.id).map(b=>({a:a.at,b:b.at})));
+    expect(both.length).toBeGreaterThan(20);
+    const moved=onOneMap(key,[one,{...two,through:both.map(q=>q.b)}]).sets[1]!.through,near=both.filter(({a},i)=>Math.hypot(moved[i]!.x-a.x,moved[i]!.z-a.z)<SAME).length;
+    // (A road cut off at the edge of one of the maps begins elsewhere there.)
+    expect(near/both.length).toBeGreaterThan(.8);
+  });
   it('no two sets of a centre have the same title, either way round',()=>{
     for(const key of new Set(ids.map(centre))){const t=ALL_ROUTES.filter(r=>centre(r.id)===key).map(r=>r.title.replace(/^(.*: )(.*) and (.*)$/,(_,c:string,a:string,b:string)=>c+[a,b].sort().join(' and ')));expect(new Set(t).size,key).toBe(t.length)}
   });
