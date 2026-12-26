@@ -54,7 +54,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Avenue, the Poplars Island roundabout and Capesthorne Road towards the test centre. (It finishes there, as route 1
   // does: the planner runs a route on 80 m past its last junction, and a turn into the car park would pass the start.)
   through:pts([[213.7,259.8],[-131,267.7],[-265,71],[-20,-530],[140,-610],[530.1,-175.6],[579.4,8.9]]),
-  // Pulled in to the kerb on Howson Road, between the cars parked along it.
+  // Pulled in to the kerb on Howson Road, on the straight.
   shifts:[{from:p(-115.3,-442.8),to:p(-106.3,-453.5),left:1.68}],
   actors:[
     {id:'leave-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(LEAVE_CAR)},
@@ -325,7 +325,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'howson-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Howson Road, between the parked cars',
+      where:'Howson Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-128.2,-427.6),
       starts:[{actor:'pass-car',at:p(-128.2,-427.6),delay:0}],
@@ -333,7 +333,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-108,z:-451,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-116.6,-441.3)},frame:{yaw:15,pitch:28},state:'On Howson Road, cars parked along the kerb, a car behind.'},
+        approach:{pause:{kind:'moving',at:p(-116.6,-441.3)},frame:{yaw:15,pitch:28},state:'On Howson Road, a car behind.'},
         stopped:{pause:{kind:'stop',at:p(-108.2,-451.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -346,7 +346,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
               message:'Signal left before you pull in, so the grey car behind knows you are stopping.'}},
             {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
-              message:'Choose where to stop before you pull in: a gap at the kerb clear of the parked cars and of the side roads.'}},
+              message:'Choose where to stop before you pull in: on the straight, well clear of the side roads.'}},
             {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
               message:'Never stop within 10 metres of a junction: drivers turning in could not see past you.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
@@ -354,7 +354,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-left','stop-past-junction','signal-left'],['stop-past-junction','mirror-interior','mirror-left','signal-left']],
           next:{then:'stopped'},
-          explain:'Choose a gap at the kerb clear of the parked cars and the side roads; mirrors (the grey car was behind), then signal left.'
+          explain:'Choose a place on the straight, clear of the side roads; mirrors (the grey car was behind), then signal left.'
         },
         {
           id:'stopped',safe:'approach',

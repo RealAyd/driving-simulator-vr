@@ -360,6 +360,7 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-845.8,-190.4),
       starts:[{actor:'mini-car',at:p(-845.8,-190.4),delay:0}],
       endAt:p(-792.7,-125.1),
+      laneClear:true,
       quiet:[{x:-839,z:-120,radius:11},{x:-841,z:-149,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-841.7,-154.6)},frame:{yaw:0,pitch:22},state:'On Geneva Road, the mini-roundabout ahead.'},

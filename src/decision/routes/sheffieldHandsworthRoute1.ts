@@ -280,6 +280,7 @@ export const SHEFFIELD_HANDSWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       instructAt:p(139.3,730.1),
       starts:[{actor:'market-car',at:p(139.3,730.1),delay:0}],
       endAt:p(125.5,798.2),
+      laneClear:true,
       quiet:[{x:95,z:774,radius:14},{x:65,z:767,radius:18},{x:118,z:792,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(121.9,753.3)},frame:{yaw:0,pitch:22},state:'On Beaver Hill Road, Market Street ahead.'},

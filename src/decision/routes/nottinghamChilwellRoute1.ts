@@ -47,7 +47,7 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   title:'Chilwell: Nottingham Road and High Road',
   scene:'nottingham-chilwell-route-1',
   briefing:'Chilwell: Nottingham Road and High Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:541.4,z:254,headingDeg:344},
+  start:{x:542.1,z:253.8,headingDeg:344},
   through:pts([[361,211.4],[-80,352.4],[-466.5,218],[-491.5,134],[207,173.5],[507,126.5],[541.3,238.6]]),
   shifts:[{from:p(94.6,212.5),to:p(98.8,209.9),left:0.7},{from:p(-287.7,-230.4),to:p(-280.3,-206.6),left:0.5}],
   actors:[

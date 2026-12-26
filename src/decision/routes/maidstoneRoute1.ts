@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Armstrong Road. They are red.'}},
   'armstrong-lights-right':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(294.3,226.8)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Loose Road. They are red.'}},
-  'armstrong-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(200.9,293.1)},when:{actor:'armstrong-zebra-pedestrian',at:p(159,308.9)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
+  'armstrong-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(201.3,294.3)},when:{actor:'armstrong-zebra-pedestrian',at:p(159,308.9)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
     state:'On Armstrong Road, the crossing just ahead.'}}
 };
 

@@ -42,6 +42,9 @@ export interface JunctionMouth{
   /** Where the line begins and ends (left offsets from the centreline): the lane coming out, and on round the corners'
    * curves to the kerb. */
   span:readonly [number,number];
+  /** The rest of the mouth, where traffic turns in: the main road's edge goes on across it as one thin broken line (diagram 1009A), as
+   * `edge` and `span` have the lane coming out. Absent where there is none: a one-way road, a narrow one or one without a name, a roundabout. */
+  across?:{edge?:readonly number[];span:readonly [number,number]};
 }
 
 /** How far from straight on the main road may bend at a junction it is split at, and how far off it a side road comes in. */
@@ -99,12 +102,12 @@ function splitMain(arms:readonly Arm[],own:Arm,signed:boolean):[Road,Road]|null{
 /** Two roads running within about 35 degrees of each other (as a cosine). */
 const ALONGSIDE=.82;
 /** The line is followed at this many places across the lane, and no further back than this (metres). */
-const EDGE_STEPS=24,EDGE_BACK=25;
+const EDGE_STEPS=24,ACROSS_STEPS=8,EDGE_BACK=25;
 /** Where the main road's edge is, all across a mouth's lane, for a side road that comes in at a slant or on a bend: a
  * line straight across would lie partly out in the main road. Nothing where it is straight across (within `ROUGHLY`). */
 const ROUGHLY=.15;
-function edgeOf(location:Location,road:Road,atEnd:boolean,len:number,back:number,skew:number,mains:readonly Road[],clear:number,ring:readonly Vec2[]|null):{edge?:number[];span:[number,number]}{
-  const dir=atEnd?1:-1,half=roadHalfWidth(road),[from,to]=mouthLane({road,dir}),far=Math.min(len-1,EDGE_BACK);
+function edgeOf(location:Location,road:Road,atEnd:boolean,len:number,back:number,skew:number,mains:readonly Road[],clear:number,ring:readonly Vec2[]|null,turningIn=false):{edge?:number[];span:[number,number]}{
+  const dir=atEnd?1:-1,half=roadHalfWidth(road),lane=mouthLane({road,dir}),[from,to]=turningIn?[-half,lane[0]]:lane,far=Math.min(len-1,EDGE_BACK);
   if(!mains.length)return {span:[from,to]};
   // (How far a place is from a main road, less than nothing across it from the side this road comes in on: a
   // roundabout's island, or a slanting road's far side.)
@@ -139,16 +142,18 @@ function edgeOf(location:Location,road:Road,atEnd:boolean,len:number,back:number
     }
     return d>CORNER_REACH-.3?0:d;
   };
-  const span:[number,number]=[road.oneway?from-on(from,-1):from,to+on(to,1)],out:number[]=[];
+  const span:[number,number]=[road.oneway||turningIn?from-on(from,-1):from,turningIn?to:to+on(to,1)],out:number[]=[];
+  // (Fewer places will do where nobody stops at it.)
+  const steps=turningIn?ACROSS_STEPS:EDGE_STEPS;
   let within=0;
-  for(let k=0;k<=EDGE_STEPS;k++){
+  for(let k=0;k<=steps;k++){
     // (A little in from the kerbs, as far as the marks go.)
-    const left=span[0]+.1+(span[1]-span[0]-.2)*k/EDGE_STEPS,b=backAt(left);
+    const left=span[0]+.1+(span[1]-span[0]-.2)*k/steps,b=backAt(left);
     if(b>=far)within++;
     out.push(b-back);
   }
   // (It runs on as part of the main road, a lane of its own: no line.)
-  if(within>EDGE_STEPS/2)return {edge:[],span};
+  if(within>steps/2)return {edge:[],span};
   return skew===0&&out.every(b=>Math.abs(b)<ROUGHLY)?{span}:{edge:out,span};
 }
 /** The furthest a line goes on round a corner's curve to the kerb (metres). */
@@ -184,6 +189,21 @@ function withRest(piece:Road,atEnd:boolean,armsOf:(road:Road,atEnd:boolean)=>Arm
   // (Away from the junction along the short piece, then on along the other from the end that joins it.)
   const c=other.road.centreline,on=other.atEnd?c:[...c].reverse(),to=atEnd?piece.centreline:[...piece.centreline].reverse(),line=[...on,...to.slice(1)];
   return {road:{...piece,centreline:atEnd?line:line.reverse()},on:other.road,onEnd:other.atEnd,rest:roadLength(other.road)};
+}
+
+/** Pieces of the main road that begin within this of a mouth (metres) have an edge its line follows too. */
+const NEXT_PIECE=12;
+/** How steeply a line goes back or out from one place to the next across the lane, at the most; more than this and it is broken there. */
+const breaks=({edge,span}:{edge?:readonly number[]|undefined;span:readonly [number,number]})=>edge?.length?Math.max(...edge.slice(1).map((b,i)=>Math.abs(b-edge[i]!)))*(edge.length-1)/(span[1]-span[0]):0,BROKEN=2.5;
+/** The main road with the pieces it goes on as by one name, where one ends close by the mouth: past the end of a piece of a few metres its line
+ * found no edge, and ran out into the road (Tolworth, Hollyfield Road). */
+function withNext(mains:readonly Road[],at:Vec2,armsOf:(road:Road,atEnd:boolean)=>Arm[]):Road[]{
+  const all=[...mains];
+  for(const m of all)if(m.name)for(const atEnd of [false,true]){
+    const e=atEnd?m.centreline.at(-1)!:m.centreline[0]!;
+    if(Math.hypot(e.x-at.x,e.z-at.z)<NEXT_PIECE)for(const a of armsOf(m,atEnd))if(a.road.name===m.name&&!all.includes(a.road))all.push(a.road);
+  }
+  return all;
 }
 
 /** Each place's, kept while its roads, lights, junctions and crossings are the same lists. */
@@ -274,17 +294,27 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       // (On the last piece, where it is long enough for the line; otherwise on the one before.)
       const short=own<12&&back<own-1;
       if(back>len-(short||told?1:6)||whole&&!short&&whole.on.oneway!==piece.oneway)continue;
-      const onRing=!!ring&&ring.roads.has(main),{edge,span}=piece.oneway&&!onRing&&goesRound(piece,location)?{edge:[],span:mouthLane({road,dir:piece.oneway?1:atEnd?1:-1})}
+      // (Where a roundabout's own ring closes, however small it is, nobody on it gives way: a line was drawn across the circle beside the island,
+      // and the car stood at it. Cardiff, the Morrisons roundabout.)
+      const onRing=!!ring&&ring.roads.has(main),{edge,span}=piece.oneway&&!onRing&&(!mapped&&rings.some(g=>g.roads.has(piece))||goesRound(piece,location))?{edge:[],span:mouthLane({road,dir:piece.oneway?1:atEnd?1:-1})}
         :edgeOf(location,road,atEnd,len,back,skew,onRing?[...ring.roads]:[main,...main2?[main2]:[]].filter(m=>m!==piece&&m!==whole?.on),onRing?.3:.5,onRing?ring.line:null);
       const on=whole&&!short?whole:null,end2=on?on.onEnd:atEnd;
       // (`road` runs the way of the last piece, that piece at its junction end; the one before may run the other way.)
       const lineAlong=on?(end2?on.rest+own-back:back-own):atEnd?own-back:back;
+      // (Past the end of a piece of the main road a few metres long the line found no edge, and ran out into the road.)
+      const mains=[main,...main2?[main2]:[]],next=!onRing&&breaks({edge,span})>BROKEN&&edge!.some(b=>b<.3-back)
+        ?edgeOf(location,road,atEnd,len,back,skew,withNext(mains,end,joined).filter(m=>m!==piece&&m!==whole?.on),.5,null):null,line=next&&breaks(next)<breaks({edge,span})/2?next:{edge,span};
+      const across=onRing||line.edge?.length===0||!hasMiddle(piece)?null:edgeOf(location,road,atEnd,len,back,skew,(line===next?withNext(mains,end,joined):mains).filter(m=>m!==piece&&m!==whole?.on),.5,null,true);
       out.push({id:`mouth-${piece.id}-${atEnd?'end':'start'}`,road:on?on.on:piece,atEnd:end2,dir:end2?1:-1,lineAlong,main,
-        ...(main2?{main2}:{}),...(over?{crosses:true as const}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(edge?{edge}:{}),span});
+        ...(main2?{main2}:{}),...(over?{crosses:true as const}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(line.edge?{edge:line.edge}:{}),span:line.span,...(across&&across.edge?.length!==0&&breaks(across)<BROKEN?{across}:{})});
     }
   }
   return oneGivesWay(out,armsOf,new Set(location.giveWay?.filter(g=>g.to.length).map(g=>`mouth-${g.road}-${g.atEnd?'end':'start'}`)));
 }
+
+/** Whether a side road has a line down its middle where it comes to its give way line: a street with two ways and room for a line of 2.75 m
+ * on each (Traffic Signs Manual, chapter 3, 3.2.3), not a car park's way out or a track. */
+export const hasMiddle=(road:Road)=>!road.oneway&&!service(road)&&road.lanes.count>1&&roadHalfWidth(road)-Math.abs(dividerOf(road))>=2.75;
 
 /** Room for a car to stand between a road it has crossed and its line (metres). */
 const STANDS=6;
@@ -417,15 +447,26 @@ export function sameLine(a:JunctionMouth,b:JunctionMouth):boolean{
   return p.every((e,i)=>Math.hypot(e.x-q[i]!.x,e.z-q[i]!.z)<ONE_LINE&&e.dir.x*q[i]!.dir.x+e.dir.z*q[i]!.dir.z>.9);
 }
 const ONE_LINE=1.5;
+/** The main road's edge across a mouth turns no more than this from one place to the next (30 degrees, as a cosine). */
+const SPIKE=Math.cos(Math.PI/6);
 
 /** The line as it is painted, `row` metres back from the main road's edge, from one side of the lane to the other:
- * marks `mark` metres long with `gap` between them (none: one line all the way). */
-export function mouthLine(m:JunctionMouth,row:number,mark:number,gap:number):Array<[Vec2,Vec2]>{
+ * marks `mark` metres long with `gap` between them (none: one line all the way). `even`: past places where it turns back on itself, measured
+ * along a side road that bends just before its end (Brentwood, Crescent Road: a spike out of the line). */
+export function mouthLine(m:JunctionMouth,row:number,mark:number,gap:number,even=false):Array<[Vec2,Vec2]>{
   const [from,to]=m.span,a=from+.1,b=to-.1,n=m.edge?.length?EDGE_STEPS:1,line:Vec2[]=[];
   for(let k=0;k<=n;k++){
     const p=mouthLinePoint(m,0,a+(b-a)*k/n),last=line.at(-1);
     // (Points no closer than most of a metre: enough to follow a roundabout's edge.)
     if(!last||k===n||Math.hypot(p.x-last.x,p.z-last.z)>.8)line.push(p);
+  }
+  while(even&&line.length>2){
+    const turns=line.map((p,i)=>{
+      const u=line[i-1],v=line[i+1];if(!u||!v)return 1;
+      const ax=p.x-u.x,az=p.z-u.z,bx=v.x-p.x,bz=v.z-p.z;return (ax*bx+az*bz)/(Math.hypot(ax,az)*Math.hypot(bx,bz)||1);
+    }),most=Math.min(...turns);
+    if(most>SPIKE)break;
+    line.splice(turns.indexOf(most),1);
   }
   // (Its rows apart square to the line, not along the road.)
   const moved=line.map((p,i)=>{
