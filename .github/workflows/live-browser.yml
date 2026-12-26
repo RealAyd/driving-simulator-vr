@@ -1,0 +1,31 @@
+name: Live browser, repair
+
+# The whole browser suite on the live repair as it is to go out (what fails on live too is known from run 51855885247). On this scratch branch only; it is deleted afterwards.
+on:
+  push:
+    branches: [claude/live-browser-2]
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+        v:
+          - {name: repair, ref: 59e9635a7ae4e441ff71ed6cfeeab26702e0e7ce}
+    name: ${{ matrix.v.name }} ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ matrix.v.ref }}"}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - run: npx vite build --config sim/vite.config.ts
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --shard=${{ matrix.part }}/6 --workers=1 --trace off
