@@ -83,6 +83,17 @@ describe('Taking turns past parked cars (Lynn Road, Oban)',()=>{
     expect(places.turn(on('a',-1,16,0,{stopAt:()=>16+30,queue:()=>({back:16+30,count:0})})).going).toBe(true);
   });
 
+  it('two parked cars 15 m apart are one place to the learner too, waited for before both: a bus leading a queue cannot get in beside it there (Nottingham Colwick 1)',()=>{
+    const road={id:'r',kind:'residential',lanes:{count:2,width:3.4},pavementWidth:1.8,oneway:false,centreline:Array.from({length:41},(_,i)=>({x:0,z:-5*i}))} as unknown as Road;
+    const parked=(z:number)=>({x:2.1,z,heading:0,halfWidth:.9,halfLength:2.2}),way=Array.from({length:201},(_,i)=>({x:-1.5,z:-i}));
+    const street=new NarrowPlaces([road],[parked(-80),parked(-103)]),learner=(s:number)=>({path:way,s,speed:5});
+    const bus:Mover={id:'bus',halfLength:5.75,speed:3,ways:[{road,dir:-1,at:103,end:-1000,off:0}]};
+    street.step(learner(50),1/60);street.turn(bus);street.step(learner(50),1/60);street.turn(bus);
+    const stop=street.learnerStop();
+    expect(stop?.who).toBe('bus');
+    expect(stop?.at).toBeLessThan(76);
+  });
+
   it('the learner waits for one already in it, before the junction; nobody else is let in, and it goes next',()=>{
     reset();
     const s=wayAt(parkedAt)-40,learner=(at:number,speed=6)=>({path,s:at,speed});
