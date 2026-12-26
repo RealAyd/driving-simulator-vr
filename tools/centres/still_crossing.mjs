@@ -8,9 +8,9 @@ import fs from 'node:fs';
 import {engine} from './draft/lib.mjs';
 const flag=n=>process.argv.includes(n);
 /** Metres: at the car's own line, at most this far past it; walked in the road by the time they are in front of the car, at least; and this
- * far short of the middle of its way there. */
-const AT_LINE=14,WALKED=3.2,SHORT=.4;
-const E=await engine(),{atRed}=await E.L('/src/decision/routes/index.ts'),{Way}=await E.L('/src/decision/stopLines.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{samples}=await E.L('/src/decision/gap.ts'),{surfaceAt}=await E.L('/src/world/roadGeometry.ts');
+ * far short of the middle of its way there; and no further from a marked crossing. */
+const AT_LINE=14,WALKED=3.2,SHORT=.4,CROSSING=8;
+const E=await engine(),{atRed}=await E.L('/src/decision/routes/index.ts'),{Way}=await E.L('/src/decision/stopLines.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{samples}=await E.L('/src/decision/gap.ts'),{surfaceAt,sampleRoad,roadHalfWidth}=await E.L('/src/world/roadGeometry.ts');
 const out=[],no=new Map();let all=0,near=0;
 for(const r of atRed()){
   const could=r.challenges.filter(c=>c.lights&&!c.turn&&(c.stages.length===2&&c.stages[0].safe==='wait'&&c.place[c.stages[0].id].lights==='red'&&r.actors.find(a=>a.id===c.place[c.stages[0].id].when?.actor)?.kind==='pedestrian'));
@@ -43,6 +43,8 @@ for(const r of atRed()){
     // (Told of a turn or an exit to come, the car may signal for it already, and the question says it goes straight on.)
     if(!/follow the road ahead/i.test(c.still??c.instruction)){skip('told of a turn just after it');continue}
     const a=walk[cross.k-1],b=walk[cross.k],m={x:b.x+(a.x-b.x)*SHORT,z:b.z+(a.z-b.z)*SHORT};
+    // ("Still on the crossing": there is one to see.)
+    if(!place.crossings.some(q=>{const road=place.roads.find(x=>x.id===q.roadId),s=road&&sampleRoad(road,m.x,m.z);return s&&s.distance<roadHalfWidth(road)+3&&Math.abs(s.along-q.along)<CROSSING})){skip('no marked crossing there');continue}
     out.push([id,Math.round(m.x*10)/10,Math.round(m.z*10)/10,turned]);
   }
 }
