@@ -219,6 +219,8 @@ const FIRST_NEAR=60,FIRST_QUEUE=3;
 /** For someone on foot still on their way it goes slower yet where that brings it to its line rolling, not standing: no slower than this
  * (m/s), and this far short of the line (metres) as they are there. */
 const FOOT_SLOWEST=2,FOOT_SHORT=2.5;
+/** One of the everyday traffic that stands for someone on foot is no further from them than this (metres). */
+const STANDS_NEAR=8;
 /** The road user a question is about stands this long at the most (s) for one ahead of the car that stopped for them. */
 const LET_BY=12;
 /** What a question on the move is about is looked for this far on from its point (metres), and one in front that stands is taken to go
@@ -832,7 +834,7 @@ export class DecisionRunner{
     // for the learner's, for good. Chesterfield 1, Highfield Road; South Yardley 1, Pierce Avenue.)
     // (On the move they set off as the last of those in front will be through by the time they are there. Setting off only once it was,
     // they were still on their way as the car stood at its line, and it was asked about them there: Wolverhampton 1, Letchworth 1.)
-    const between=onPavement&&!arrived&&this.oneBetween(s,this.metAt(place)),moving=between&&place.pause.kind==='moving'&&place===c.place[this.stage],front=moving?this.inFront(c,place,s):[];
+    const between=onPavement&&!arrived&&this.oneBetween(s,place),moving=between&&place.pause.kind==='moving'&&place===c.place[this.stage],front=moving?this.inFront(c,place,s):[];
     if(moving)this.footHeld=place;
     if(between&&!(front.length&&front.every(f=>!f.stands&&f.clear+FIRST_SPARE<=left/def.speed))){
       if(kerb!==null)x.waitAtKerb=true;else x.pace=0;
@@ -914,10 +916,20 @@ export class DecisionRunner{
 
   /** Whether everyday traffic is on the car's way between it and somewhere further on (path metres), and going on there: not one
    * waiting at red lights, nor one standing off the junction for the car to go through first (Knaresborough 1, York Road). */
-  private oneBetween(s:number,to:number):boolean{
-    const way=samples(this.path,s+HALF_LENGTH,to);
+  private oneBetween(s:number,place:StagePlace):boolean{
+    const way=samples(this.path,s+HALF_LENGTH,this.metAt(place));
     const all=this.scene.traffic?.()??[],atRed=(id:string)=>all.find(o=>o.id===this.queueOf(id).at(-1))?.why==='lights';
-    return all.some(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE)&&!atRed(q.id)&&!(q.speed<.3&&q.why==='junction kept clear'));
+    return all.some(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE)&&!atRed(q.id)&&!(q.speed<.3&&q.why==='junction kept clear')&&!this.standsFor(place,q));
+  }
+  /** Whether one of the everyday traffic stands for the someone on foot a question waits for, near them and not in their way: they walk on,
+   * so that it can go. (A bus whose turn would sweep over them at the kerb stood for them, and they for it, 30 s, the car at its line by
+   * then: Knaresborough 1, York Road.) */
+  private standsFor(place:StagePlace,q:ReturnType<NonNullable<RunnerScene['traffic']>>[number]):boolean{
+    const who=place.when!.actor,x=this.scene.actor(who),why=q.why??'';
+    if(!x?.path||q.speed>=.5||why!=='kept off'&&why.match(/(?:blocked by|facing|crossing|waiting for) (\S+?)\)*$/)?.[1]!==who)return false;
+    const half=q.halfLength??CAR_HALF,body={x:q.x,z:q.z,heading:q.heading,halfWidth:q.halfWidth??HALF_WIDTH,halfLength:half};
+    const gaps=[0,1,2,3,4,5].map(d=>{const p=pointAt(x.path!,x.travelled+d);return boxGap({x:p.x,z:p.z,heading:0,halfWidth:.3,halfLength:.3},body)});
+    return Math.min(...gaps)>=.2&&gaps[0]!<STANDS_NEAR;
   }
   /** Where on its way the car comes to whoever a moment is about (path metres), from where it is asked on. (The nearest of the whole
    * way was on the way back, over the same crossing: any car on the 1.9 km between kept them at the kerb, and the learner's at the
@@ -1224,7 +1236,7 @@ export class DecisionRunner{
         // (Nor at any line of theirs, where the first question about them is one on the move. Knaresborough 1, York Road.)
         const lines=ch===c?c.stages.map(q=>c.place[q.id]):[moment?.place],atLine=car.speed<.05&&lines.some(q=>q?.pause.kind==='stop'&&Math.abs(this.s(q.pause.at)-s)<=SHORT_FOR);
         // (The car goes slower for them from now on: it was at its line as they came to their place.)
-        if(moment&&!atLine&&this.oneBetween(s,this.metAt(moment.place))){if(moment.place.pause.kind==='moving')this.footHeld=moment.place;continue}
+        if(moment&&!atLine&&this.oneBetween(s,moment.place)){if(moment.place.pause.kind==='moving')this.footHeld=moment.place;continue}
         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
         const from=this.route.actors.find(a=>a.id===st.actor)?.path[0];
         const onStart=from&&!this.route.actors.find(a=>a.id===st.actor)?.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)):[];
