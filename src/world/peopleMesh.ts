@@ -8,6 +8,8 @@ import type {Thing} from './peopleWith/things';
 
 /** People within this distance of the car or the camera are drawn as animated models when there is a free copy. */
 const ANIMATED_RANGE=70;
+/** Those a busy set has besides: only this near the camera (metres), with a copy nobody else wants. */
+const EXTRA_RANGE=25;
 
 /**
  * Project-owned low-poly people, drawn as thin instances of three shared
@@ -29,6 +31,8 @@ export const needOf=(p:{x:number;z:number},eye:Eye)=>{
 };
 
 export interface Figure{id:string;look:Appearance;pose:(t:number)=>FigurePose;visible?:()=>boolean;child?:boolean;
+  /** One more for a busy set (crowd.ts). */
+  extra?:boolean;
   /** What they have with them (peopleWith/): a pram, a dog, a wheelchair, a cane. */
   with?:Thing}
 
@@ -139,8 +143,8 @@ export class PeopleRenderer{
       const far=(p:FigurePose)=>Math.hypot(p.x-near.x,p.z-near.z),d=(p:FigurePose)=>eye?needOf(p,eye):far(p);
       const own=this.things?.update(list.filter(({f})=>f.with).sort((a,b)=>d(a.pose)-d(b.pose)).map(({f,pose})=>({id:f.id,height:f.look.height,pose,with:f.with!,priority:f.id.startsWith('actor-')})),t,near,eye??near);
       if(own?.size)list=list.filter(({f})=>!own.has(f.id));
-      const wanted=list.filter(({f,pose})=>f.id.startsWith('actor-')||Math.min(d(pose),far(pose))<ANIMATED_RANGE)
-        .sort((a,b)=>Number(b.f.id.startsWith('actor-'))-Number(a.f.id.startsWith('actor-'))||d(a.pose)-d(b.pose))
+      const wanted=list.filter(({f,pose})=>f.id.startsWith('actor-')||(f.extra?d(pose)<EXTRA_RANGE:Math.min(d(pose),far(pose))<ANIMATED_RANGE))
+        .sort((a,b)=>Number(b.f.id.startsWith('actor-'))-Number(a.f.id.startsWith('actor-'))||Number(!!a.f.extra)-Number(!!b.f.extra)||d(a.pose)-d(b.pose))
         .map(({f,pose})=>({id:f.id,height:f.look.height,pose,priority:f.id.startsWith('actor-'),child:!!f.child}));
       this.animatedIds=this.animated.update(wanted,t,own?.size??0);
       list=list.filter(({f})=>!this.animatedIds.has(f.id));
