@@ -1,5 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
+import {addMappedLights} from '../../src/contracts/mappedLights';
 import {locationFromMap} from '../../src/generator/area';
 import {pointAtAlong} from '../../src/world/roadGeometry';
 
@@ -30,6 +31,19 @@ describe('lights the map has where a road is split in two',()=>{
     const grantham=parseLocation(await raw('grantham-somerby-route-3')),own=lit(grantham,151.4,279.4)[0]!.set;
     expect(own.id).toMatch(/^lights-\d+$/);
     expect(own.stops.every(s=>s.roadId.includes('springfield-road'))).toBe(true);
+  });
+  it('makes two sets for one junction one, so that they never let two streets go at once',async()=>{
+    const place=await raw('durham-route-3'),before=place.signals.length,at=lit(parseLocation(place),1264.9,-1480.3)[0]!.set;
+    expect(at.kind).toBe('junction');
+    expect(at.stops.map(s=>s.roadId).sort()).toEqual(['church-street-head-4800919','quarryheads-lane-377494912','south-road-377392192','stockton-road-1340343228']);
+    expect(place.signals.length).toBe(before);
+  });
+  it('leaves a crossing in mid-street its own lights, with others 30 m off for a road that is not for its junction',()=>{
+    const road=(id:string,line:number[][],oneway=true)=>({id,name:'',speedLimitMph:30,oneway,centreline:line.map(([x,z])=>({x,z})),lanes:{count:1,width:3},surfaceHeight:0,pavementWidth:2,kerbHeight:.12,markings:{centre:'none',centreFrom:0,edges:false}});
+    const place={signals:[{id:'signals-0',kind:'crossing',position:{x:30,z:0},stops:[{roadId:'side-10000001',along:50,dir:1,line:true}],crossings:['signal-1']}],
+      roads:[road('riversway-512689918',[[-60,0],[0,0]]),road('riversway-1308675998',[[0,0],[60,0]]),road('side-10000001',[[30,-50],[30,50]])]} as unknown as Location;
+    addMappedLights(place);
+    expect(place.signals.map(g=>[g.kind,g.stops.length])).toEqual([['crossing',1],['crossing',1]]);
   });
   it('leaves alone a road that does not go on there',async()=>{
     const place=await raw('preston-route-2');place.roads=place.roads.filter(r=>!r.id.endsWith('-1308675998'));
