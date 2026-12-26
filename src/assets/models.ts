@@ -1,8 +1,9 @@
 import {packed} from '../world/packed';
-import {Color3,CreateBox,Matrix,Mesh,StandardMaterial,TransformNode,Vector3,VertexData,type AbstractMesh,type Scene} from '../engine/babylon';
+import {Color3,CreateBox,Matrix,Mesh,Quaternion,StandardMaterial,TransformNode,Vector3,VertexData,type AbstractMesh,type Scene} from '../engine/babylon';
 import {CellStream,type StreamRange} from '../world/cellStream';
 import {isStaleImport,reportStaleBuild} from '../app/staleBuild';
 import {VertexBuffer} from '@babylonjs/core/Buffers/buffer';
+import type {FloatArray,IndicesArray} from '@babylonjs/core/types';
 import type {AssetContainer} from '@babylonjs/core/assetContainer';
 import type {AnimationGroup} from '@babylonjs/core/Animations/animationGroup';
 import type {BaseTexture} from '@babylonjs/core/Materials/Textures/baseTexture';
@@ -261,56 +262,51 @@ export class CarModel{
     w.group.goToFrame(w.group.from+t*(w.group.to-w.group.from));
   }
 
-  /** Adds this model's triangles, posed in the world and with colours baked in (body in `colour`), to `target`. */
-  bakeInto(target:BakedGeometry,scene:Scene,colour:string,x:number,y:number,z:number,heading:number):void{
-    const entries=this.container.instantiateModelsToScene(name=>`bake-${name}`,false,{doNotInstantiate:true});
-    const holder=new TransformNode('bake',scene);
-    holder.position.set(x,y,z);
-    holder.rotation.y=-heading+this.spec.yawOffset;
-    const size=parkedSize(this.spec),centreHeight=size.height*.45;
-    holder.scaling.setAll(size.scale);
-    for(const root of entries.rootNodes)root.parent=holder;
-    const paint=Color3.FromHexString(colour);
-    const p=new Vector3(),n=new Vector3();
-    for(const mesh of holder.getChildMeshes(false)){
-      if(!(mesh instanceof Mesh)||mesh.getTotalVertices()===0)continue;
-      const world=mesh.computeWorldMatrix(true);
-      const positions=mesh.getVerticesData(VertexBuffer.PositionKind)!,normals=mesh.getVerticesData(VertexBuffer.NormalKind),indices=mesh.getIndices()!;
+  /** The model's meshes as they are baked: what each is made of and where it lies in the model, looked up once (a street has hundreds of parked cars). */
+  private parts:BakedPart[]|null=null;
+  private bakedParts():BakedPart[]{
+    const local=(o:TransformNode)=>Matrix.Compose(o.scaling,o.rotationQuaternion??Quaternion.FromEulerVector(o.rotation),o.position);
+    return this.parts??=this.container.rootNodes.flatMap(root=>[root,...root.getChildMeshes(false)]).flatMap((mesh):BakedPart[]=>{
+      if(!(mesh instanceof Mesh)||mesh.getTotalVertices()===0)return [];
+      const lies:Matrix[]=[];
+      for(let o:TransformNode|null=mesh;o;o=o.parent as TransformNode|null)lies.unshift(local(o));
+      const positions=mesh.getVerticesData(VertexBuffer.PositionKind)!;
       // Glass tinted dark, as the moving cars' is (pale glass on a white or brown car read as one colour). The parts in
       // their shared look are already (vehiclePart).
-      const name=mesh.material?.name??'',own=(mesh.material as StandardMaterial|null)?.diffuseColor??Color3.Gray();
-      const c=this.painted(name)?paint:GLASS.test(name)&&!name.startsWith('vehicle-part-')?own.scale(.28):own;
+      const name=mesh.material?.name??'',painted=this.painted(name),tint=GLASS.test(name)&&!name.startsWith('vehicle-part-')?.28:1;
       // Colours baked into the vertices (the new set's parked models, from their textures), where there are some.
-      const vc=this.painted(mesh.material?.name)?null:mesh.getVerticesData(VertexBuffer.ColorKind);
-      const stride=vc&&positions.length?vc.length/(positions.length/3):4;
       // (Already in gamma space: converted at load.)
-      const colourAt=(v:number):[number,number,number]=>vc?[vc[v*stride]!,vc[v*stride+1]!,vc[v*stride+2]!]:[c.r,c.g,c.b];
+      const colours=painted?null:mesh.getVerticesData(VertexBuffer.ColorKind);
       // How much it reflects (the vertex alpha: see applyParkedFinish): each part as its finish.
       const part=/^vehicle-part-(.+)$/.exec(name)?.[1] as VehiclePart|undefined;
-      const shine=this.painted(name)?reflectivity('paint'):GLASS.test(name)&&!part?reflectivity('glass'):part?reflectivity(PART_FINISH[part]):.3;
-      const base=target.positions.length/3;
-      if(normals){
-        for(let i=0;i<positions.length;i+=3){
-          Vector3.TransformCoordinatesFromFloatsToRef(positions[i]!,positions[i+1]!,positions[i+2]!,world,p);
-          Vector3.TransformNormalFromFloatsToRef(normals[i]!,normals[i+1]!,normals[i+2]!,world,n);n.normalize();
-          target.positions.push(p.x,p.y,p.z);target.normals.push(n.x,n.y,n.z);target.colors.push(...colourAt(i/3),shine);
-        }
-        for(const i of indices)target.indices.push(base+i);
-        continue;
-      }
+      return [{mesh,lies,positions,normals:mesh.getVerticesData(VertexBuffer.NormalKind),indices:mesh.getIndices()!,colours,stride:colours&&positions.length?colours.length/(positions.length/3):4,
+        colour:painted?null:()=>((mesh.material as StandardMaterial|null)?.diffuseColor??Color3.Gray()).scale(tint),
+        shine:painted?reflectivity('paint'):GLASS.test(name)&&!part?reflectivity('glass'):part?reflectivity(PART_FINISH[part]):.3}];
+    });
+  }
+
+  /** Adds this model's triangles, posed in the world and with colours baked in (body in `colour`), to `target`. */
+  bakeInto(target:BakedGeometry,colour:string,x:number,y:number,z:number,heading:number):void{
+    const size=parkedSize(this.spec),centreHeight=size.height*.45;
+    const stands=Matrix.Compose(new Vector3(size.scale,size.scale,size.scale),Quaternion.FromEulerAngles(0,-heading+this.spec.yawOffset,0),new Vector3(x,y,z));
+    const paint=Color3.FromHexString(colour);
+    const p=new Vector3(),n=new Vector3();
+    for(const {mesh,lies,positions,normals,indices,colours,stride,colour:own,shine} of this.bakedParts()){
+      const world=lies.reduce((to,m)=>m.multiply(to),stands),c=own?.()??paint,base=target.positions.length/3;
       // No normals (simplified parked-car models): made once per model (smoothNormals) in the mesh's own frame.
-      const local=smoothNormals(mesh,Vector3.TransformCoordinates(new Vector3(x,y+centreHeight,z),Matrix.Invert(world)));
-      for(let i=0;i<positions.length;i+=3){
+      const facing=normals??smoothNormals(mesh,Vector3.TransformCoordinates(new Vector3(x,y+centreHeight,z),Matrix.Invert(world)));
+      for(let i=0,v=0;i<positions.length;i+=3,v+=stride){
         Vector3.TransformCoordinatesFromFloatsToRef(positions[i]!,positions[i+1]!,positions[i+2]!,world,p);
-        Vector3.TransformNormalFromFloatsToRef(local[i]!,local[i+1]!,local[i+2]!,world,n);n.normalize();
-        target.positions.push(p.x,p.y,p.z);target.normals.push(n.x,n.y,n.z);target.colors.push(...colourAt(i/3),shine);
+        Vector3.TransformNormalFromFloatsToRef(facing[i]!,facing[i+1]!,facing[i+2]!,world,n);n.normalize();
+        target.positions.push(p.x,p.y,p.z);target.normals.push(n.x,n.y,n.z);
+        if(colours)target.colors.push(colours[v]!,colours[v+1]!,colours[v+2]!,shine);else target.colors.push(c.r,c.g,c.b,shine);
       }
       for(const i of indices)target.indices.push(base+i);
     }
-    entries.dispose();
-    holder.dispose();
   }
 }
+/** A mesh of a model as it is baked: its own data, how it lies in the model (from the outside in), and its colour (none: the body's paint). */
+interface BakedPart{mesh:Mesh;lies:Matrix[];positions:FloatArray;normals:FloatArray|null;indices:IndicesArray;colours:FloatArray|null;stride:number;colour:(()=>Color3)|null;shine:number}
 
 /**
  * Normals for a mesh that has none (the simplified parked-car models), in its own frame, made once per model: each
@@ -408,7 +404,7 @@ function* bakeSection(scene:Scene,parent:TransformNode,name:string,cars:ParkedCa
   for(const car of cars){
     yield;
     const model=models.get(car.model);
-    if(model){model.bakeInto(g,scene,car.colour,car.x,car.y,car.z,car.heading);continue}
+    if(model){model.bakeInto(g,car.colour,car.x,car.y,car.z,car.heading);continue}
     const spec=parkedSize(CAR_MODELS[car.model]);
     const box=VertexData.CreateBox({width:spec.width,depth:spec.length,height:spec.height*.85});
     const c=Color3.FromHexString(car.colour),base=g.positions.length/3;
