@@ -2149,7 +2149,7 @@ export class DecisionRunner{
     let best:(Vec2&{group:string})|null=null,least=20;
     for(const st of this.scene.signals?.()??[]){
       const dx=st.lane.x-q.x,dz=st.lane.z-q.z,on=dx*fx+dz*fz;
-      if(st.state!=='green'&&on>0&&on<least&&Math.abs(dx*fz-dz*fx)<=2.5&&Math.cos(st.heading-q.heading)>=.8){least=on;best={x:st.lane.x,z:st.lane.z,group:st.group}}
+      if(st.state!=='green'&&on>0&&on<least&&Math.abs(dx*fz-dz*fx)<=Math.max(2.5,st.reach??0)&&Math.cos(st.heading-q.heading)>=.8){least=on;best={x:st.lane.x,z:st.lane.z,group:st.group}}
     }
     return best;
   }
