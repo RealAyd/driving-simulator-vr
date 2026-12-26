@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'queensway-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(223.4,135.2)},when:{actor:'queensway-right-car',at:p(230.0,168.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Burns Road, at the edge of Queensway.'}},
-  'queensway-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(555.1,819.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'queensway-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(559,815.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Northampton Road. They are red.'}},
   'northampton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(885.2,519.0)},lights:'red',when:{actor:'northampton-crossing-pedestrian',at:p(915.5,484.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Northampton Road, the crossing just ahead.'}},
@@ -242,7 +242,7 @@ export const WELLINGBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       endAt:p(599.0,775.7),
       quiet:[{x:590,z:790,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(555.1,819.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Northampton Road.'},
+        approach:{pause:{kind:'moving',at:p(559,815.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Northampton Road.'},
         line:{pause:{kind:'stop',at:p(568.2,803.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(568.2,803.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
