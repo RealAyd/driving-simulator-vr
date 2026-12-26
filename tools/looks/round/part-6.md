@@ -1,4 +1,4 @@
-Part 6 of 8, ff872499: 25 routes, 71 sheets, looked at so far.
+Part 6 of 8, ff872499: 31 routes, 89 sheets, looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -12,6 +12,7 @@ Part 6 of 8, ff872499: 25 routes, 71 sheets, looked at so far.
 | indicator dark | 2 | sheffield-middlewood-road-2 8 | southey-green-roundabout / clear | Signalling right, the right lamp is red with the brakes, no amber |
 | indicator dark | 2 | knaresborough-2 2, 8; watford-1 2 | gcw-emerge, stockwell-right, park-right / clear | Signalling right, seen from behind on the left: the right lamp is red, no amber |
 | indicator dark | 2 | burton-on-trent-2 9 | clays-move-off / clear | Signalling right, seen from the front: no lamp lit (it is lit upright) |
+| indicator dark | 2 | clacton-on-sea-2 8 | alton-park-mini / clear | Signalling left, the left lamp is red with the brakes, no amber (it is lit upright) |
 | car on the line | 1 | derby-alvaston-2 3 | raynesway-island / approach | Told to be in the right-hand lane, left wheels 0.4 m over the line between the lanes |
 | light not to be read | 1 | derby-alvaston-2 3 | raynesway-island / approach | The red is a dot far off |
 | subject too small | 1 | birmingham-cocks-moors-woods-1 14 | alcester-pedestrian / approach | The one stepping off the kerb is some 15 pixels high, about 40 m off |
@@ -38,3 +39,14 @@ Part 6 of 8, ff872499: 25 routes, 71 sheets, looked at so far.
 | empty street | 1 | chadderton-2 4 | broadgate-roundabout | Nobody but the one asked about |
 | empty street | 1 | watford-1 4 | park-roundabout | Nobody but the one asked about |
 | subject too small | 1 | watford-1 10; knaresborough-2 3, 4; burton-on-trent-2 12; chadderton-2 7 | approach | The one crossing is a speck far off, and the red lights are dots |
+| empty street | 1 | clacton-on-sea-2 1, 2 | carnarvon-roundabout | Nobody but the one asked about |
+| empty street | 1 | rugby-1 15, 16 | somers-right | Nobody but the one asked about |
+| subject too small | 1 | rugby-1 1, 5, 11; nuneaton-1 13; clacton-on-sea-2 5 | approach | The one crossing is a speck far off |
+| wrong signal | 1 | blackpool-1 3, 4 | amy-johnson-right | The white car coming towards you has its right signal on and goes straight by |
+| subject covered | 1 | ludlow-1 11 | steventon-right / approach | The grey car asked about is one of several alike, close to parked ones and partly behind a green one |
+| indicator dark | 1 | blackpool-1 2; gateshead-1 2 | clear | Seen from the side and small: no lit lamp to be seen |
+| empty street | 1 | gateshead-1 6 | dunston-pull-up | Nobody at all |
+| empty street | 1 | blackpool-1 5, 7, 8 | amy-johnson | Works road, nobody but the one asked about |
+| empty street | 1 | ludlow-1 1, 2, 15 | sheet-right, sheet-roundabout | Nobody but the one asked about |
+| subject too small | 1 | ludlow-1 3, 9, 13; gateshead-1 3, 12; blackpool-1 10 | approach | The one crossing is a speck far off |
+| light not to be read | 1 | blackpool-1 12; burton-on-trent-2 12 | approach | Told they are red: dots among many poles |
