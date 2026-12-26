@@ -75,6 +75,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'carmarthen-1/spilman-crossing/green',
   'castle-douglas-1/king-right-3/approach',
   'castle-douglas-1/st-andrew-right/approach',
+  'chadderton-2/eaves-crossing/approach',
   'chelmsford-1/leave-test-centre/green',
   'chelmsford-3/forest-crossing/green',
   'chelmsford-3/london-road-crossing/approach',
