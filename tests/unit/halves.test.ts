@@ -22,6 +22,13 @@ describe('where a road parts into two halves, or they join',()=>{
     expect(near).toBeLessThan(6);
     expect(over).toBeLessThan(.25);
   },60_000);
+  // Before: 1.65 m over it as driven, 25 m along the road.
+  it('the car is clear of the painted line once out of John Hall Way (High Wycombe 1)',async()=>{
+    const route=ALL_ROUTES.find(r=>r.id==='high-wycombe-1')!,{place,keepClear}=await loadScene(route),line=new Line(decisionPath(place,route,keepClear)!);
+    let near=0,over=-Infinity;for(let s=20;s<62;s+=.5){const p=line.at(s);if(p.x<30&&p.x>10){near++;over=Math.max(over,overMiddle(place,p,line.dir(s),-9))}}
+    expect(near).toBeGreaterThan(10);
+    expect(over).toBeLessThan(.1);
+  },60_000);
   it('moves nothing a second time by more than a hand\'s breadth, and nothing where no road parts',async()=>{
     const {place,path,keepClear}=await goesBy('warrington-1',-250.6,467.1),again=new Line(apartAtHalves(place,path,keepClear)),line=new Line(path);
     let most=0;for(let s=0;s<line.length;s+=2){const p=line.at(s);let d=Infinity;for(let u=Math.max(0,s-3);u<=s+3;u+=.25){const q=again.at(u);d=Math.min(d,Math.hypot(q.x-p.x,q.z-p.z))}most=Math.max(most,d)}
