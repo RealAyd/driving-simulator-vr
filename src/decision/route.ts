@@ -1,5 +1,6 @@
 import type {Thing} from '../world/peopleWith/things';
 import type {Vec2} from '../contracts';
+import type {WrittenWorks} from '../world/roadworks/works';
 import type {ChallengeLogic} from './assess';
 
 /**
@@ -21,6 +22,9 @@ export interface DecisionRoute{
   /** Vehicles parked for the route (a van on the car's side of the road, to be passed): drawn, solid, and passed by
    * the car and by traffic, as the cars parked at the kerb are. */
   parked?:readonly {x:number;z:number;headingDeg:number;kind:'van'|'car';colour?:string}[];
+  /** Roadworks on the way: the side driven at `headingDeg` closed from `x`, `z` on, by turns or with temporary lights
+   * (src/world/roadworks/README.md says how to place them). */
+  works?:readonly WrittenWorks[];
   /** The car's way moved this far to the left of its lane (metres) from one point to the other, easing in and out
    * (over `ease` metres at each end; 14 without it): pulled in to the kerb to stop. */
   shifts?:readonly {from:Vec2;to:Vec2;left:number;ease?:number}[];
@@ -28,8 +32,8 @@ export interface DecisionRoute{
 
 export interface RouteActor{
   id:string;name:string;colour:string;speed:number;path:readonly Vec2[];
-  /** A car (the default), someone on a bicycle, or a person on foot walking the path. */
-  kind?:'car'|'cyclist'|'pedestrian';
+  /** A car (the default), someone on a bicycle or a motorbike, or a person on foot walking the path. */
+  kind?:'car'|'cyclist'|'pedestrian'|'motorbike';
   /** On foot: with a pram, a dog, a wheelchair or a white cane, at the pace that goes with it (`speed` is then not used), and as
    * much further back from the kerb as it reaches: src/world/peopleWith/README.md. */
   with?:Thing;

@@ -113,6 +113,8 @@ async function pose(p,s){
     for(const q of crowd)if(q.away){delete q.away;Object.assign(q,q.kind==='walker'?{a:{x:9e4,z:9e4},b:{x:9e4,z:9.1e4}}:{x:9e4,z:9e4})}
     // (A bay practice marks its bay and where to stop: not in a picture.)
     for(const m of scene.meshes)if(/^bay-(highlight|pin|ref)/.test(m.name))m.setEnabled(false);
+    // (The driver's-seat door mirrors hang beside the car's own when it is seen from outside.)
+    for(const m of scene.meshes)if(m.name.startsWith('mirror-'))m.layerMask=0;
     dp.stillView({eye:{x:s.eye[0],y:s.eye[1],z:s.eye[2]},look:{x:s.look[0],y:s.look[1],z:s.look[2]},fov:s.fov??44});
   },s);
 }

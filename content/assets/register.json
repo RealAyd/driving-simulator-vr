@@ -1948,7 +1948,7 @@
       "storage": "public",
       "pack": "microsoft-rocketbox",
       "sourceFile": "man_hivis.glb with the walk and idle clips",
-      "use": "People walking and standing on the pavements",
+      "use": "People walking and standing on the pavements; the two at work at roadworks (src/world/roadworks/draw.ts)",
       "modifications": [
         "tools/assets/rocketbox-people.mjs: the Walk and Idle clips merged into the avatar file"
       ],

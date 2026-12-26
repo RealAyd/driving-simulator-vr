@@ -12,13 +12,19 @@ import {SchoolCrossing,patrolPlaces,type Coming} from './schoolCrossing';
 type Vehicle=Coming&{speed?:number|undefined};
 interface Around{
   obstacles:StaticObstacles;
+  /** This drive's roadworks: nobody is seen over the road among them. */
+  works:ReadonlyArray<{x:number;z:number}>;
   learner():{pose:Vehicle['pose'];halfWidth:number;halfLength:number;speed?:number};
   traffic():{cars:ReadonlyArray<{id:string;visible:boolean;pose:Vehicle['pose'];speed:number;halfWidth:number;halfLength:number}>;way(id:string):readonly {x:number;z:number}[]}|null;
   groundAt(x:number,z:number):number}
 
+/** A patrol is at least this far from any roadworks (metres). */
+const WORKS=45;
+
 /** The lollipop people of a place, for one free drive: what the app draws, moves, and has traffic wait for. Null where no school has one. */
 export function schoolPatrols(scene:Scene,place:Location,see:Around){
-  const places=patrolPlaces(place,(p,r)=>!see.obstacles.firstCollision({position:{x:p.x,y:0,z:p.z},heading:0},r,r));
+  const places=patrolPlaces(place,(p,r)=>!see.obstacles.firstCollision({position:{x:p.x,y:0,z:p.z},heading:0},r,r))
+    .filter(p=>{const c=pointAtAlong(p.road,p.along);return !see.works.some(w=>Math.hypot(w.x-c.x,w.z-c.z)<WORKS)});
   if(!places.length)return null;
   let gone=false;
   const all=places.map(at=>{

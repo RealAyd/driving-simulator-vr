@@ -3,7 +3,7 @@ import {pointToBox} from '../world/collisions';
 import type {StepOut} from './stepOut';
 import {GOES} from '../world/peopleWith/things';
 
-export const BODY_SIZE={car:{halfWidth:.9,halfLength:2.15},cyclist:{halfWidth:.3,halfLength:.9},pedestrian:{halfWidth:.3,halfLength:.3}} as const;
+export const BODY_SIZE={car:{halfWidth:.9,halfLength:2.15},cyclist:{halfWidth:.3,halfLength:.9},pedestrian:{halfWidth:.3,halfLength:.3},motorbike:{halfWidth:.5,halfLength:1.05}} as const;
 
 /** The learner's car as other road users see it. */
 export interface LearnerFootprint{pose:Pose;halfWidth:number;halfLength:number;
@@ -14,7 +14,7 @@ export interface LearnerFootprint{pose:Pose;halfWidth:number;halfLength:number;
 const STOP_GAP=3;
 /** Braking firmer than this counts as an avoiding response the learner caused (m/s²). */
 export const AVOIDING_DECEL=1.5;
-const ACCELERATION={car:2.5,cyclist:1.2,pedestrian:1.5};
+const ACCELERATION={car:2.5,cyclist:1.2,pedestrian:1.5,motorbike:2.5};
 /** A car signals for a turn on its path from this far before it (metres). */
 const SIGNAL_AHEAD=35;
 /** A turn of more than this in all (radians, 35 degrees) is signalled for. */
@@ -23,7 +23,7 @@ const SIGNAL_TURN=.6;
 const TURNING=.15;
 /** Turning stretches this close (metres) are one manoeuvre (round a mini-roundabout's disc). */
 const WEAVE_GAP=6;
-const MAX_DECEL={car:7.5,cyclist:4.5,pedestrian:3};
+const MAX_DECEL={car:7.5,cyclist:4.5,pedestrian:3,motorbike:6.5};
 /** Braking for red lights (m/s²): steady, as a driver does. */
 const LIGHTS_DECEL=2.5;
 

@@ -48,7 +48,7 @@ export const PassingVehicleActorSchema=z.object({
   id:z.string().regex(/^[a-z0-9-]+$/),
   kind:z.literal('passing-vehicle'),
   /** Shape: car, cyclist, or a person on foot (a decision test's pedestrian, walking its path). */
-  body:z.enum(['car','cyclist','pedestrian']).default('car'),
+  body:z.enum(['car','cyclist','pedestrian','motorbike']).default('car'),
   path:z.array(point).min(2),
   speed:z.number().min(.5).max(31),
   /** On foot: what they have with them (src/world/peopleWith/README.md). */
