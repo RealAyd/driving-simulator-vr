@@ -94,7 +94,7 @@ export class AnimatedPeople{
   /** Each model's standing height as drawn (metres, skinned, Idle pose): people are scaled from this to their own height. */
   readonly modelHeights:number[]=[];
 
-  private constructor(private readonly scene:Scene,containers:Array<AssetContainer|null>,children:number,private readonly urls:readonly string[]){
+  private constructor(private readonly scene:Scene,private readonly containers:Array<AssetContainer|null>,children:number,private readonly urls:readonly string[]){
     const copies=Math.max(1,Math.round(ANIMATED_AT_ONCE/Math.max(1,containers.filter(c=>c).length)));
     containers.forEach((c,model)=>{
       if(!c)return;
@@ -132,6 +132,8 @@ export class AnimatedPeople{
   }
 
   get capacity(){return this.slots.length}
+  /** This visit's looks, as loaded: for those drawn with a pram, a dog or a wheelchair (peopleWith/). */
+  get models():Array<{url:string;container:AssetContainer;height:number;walk:number}>{return this.containers.flatMap((container,i)=>container?[{url:this.urls[i]!,container,height:this.modelHeights[i]!,walk:walkSpeed(this.urls[i]!)}]:[])}
 
   /** The model a person always gets (so the same person keeps the same look as they come and go). */
   modelFor(id:string,child=false):number{
@@ -141,10 +143,10 @@ export class AnimatedPeople{
 
   /**
    * Draws `wanted` (people who are part of an exercise first, then in the order given: the nearest to the camera) with free copies of their model;
-   * returns the ids drawn, so the instanced renderer leaves them out.
+   * returns the ids drawn, so the instanced renderer leaves them out. `besides`: how many are drawn in full besides these (peopleWith/): as many fewer here.
    */
-  update(wanted:AnimatedFigure[],t:number):Set<string>{
-    const ordered=[...wanted].sort((a,b)=>Number(b.priority)-Number(a.priority));
+  update(wanted:AnimatedFigure[],t:number,besides=0):Set<string>{
+    const ordered=[...wanted].sort((a,b)=>Number(b.priority)-Number(a.priority)).slice(0,besides?Math.max(1,this.slots.length-besides):undefined);
     const wantedIds=new Set(ordered.map(f=>f.id));
     // Copies whose person is no longer wanted are freed; people keep the copy they already have.
     for(const s of this.slots)if(s.owner&&!wantedIds.has(s.owner))s.owner=null;

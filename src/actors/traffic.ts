@@ -13,6 +13,8 @@ import {passingRoads} from '../world/passingRoads';
 import {roadHalfWidth} from '../world/roadGeometry';
 import type {ColourName} from './colourNames';
 import {FREE,NarrowPlaces,type Stretch,type Turn} from './narrowPlaces';
+import {insideWorks,nearWorks,roundWorks} from '../world/roadworks/turns';
+import type {Works} from '../world/roadworks/works';
 import {zebraLines,type ZebraLine} from './zebras';
 import {SHORT_OF_WAY,wayMeets,type StepOut} from './stepOut';
 import {headingFromDirection,type Location,type Pose,type Road,type Seconds,type SimModule,type Vec2} from '../contracts';
@@ -63,6 +65,10 @@ interface Leg{points:Vec2[];lengths:number[];road:Road|null;dir:1|-1;cruise:numb
   splitStart?:number;splitEnd?:number;
   /** Over how many metres (SPLIT_EASE, where not given): only as far as the other carriageway is close beside it. */
   easeStart?:number;easeEnd?:number;
+  /** On at its end into another one-way road: no moving over for the two-way road it meets there. */
+  onOneWay?:boolean;
+  /** The way the car was going on the road before it, at that one's end. */
+  came?:Vec2;
   /** Round a bigger roundabout: its lanes, and where each move out a lane begins (metres along). */
   ring?:RingLanes;shifts?:number[];
   /** Drawn where the car goes (its lane offset is 0), not along the middle of a road: the way through a mini-roundabout. */
@@ -223,11 +229,13 @@ const UTURN_COS=.87;
 /** A turning head (its arm, or the loop at the end of a close) shorter than this has no room to come round in: back out of it on to the same road is a
  * U-turn, and it is a dead end (metres). (Cars swung round over the grass; from 15 m up every one is driven on the road.) */
 const TURNING_HEAD=12;
+/** So far into where a turn's curve would be (metres), one that has only now chosen its way is late for it. */
+const LATE_TURN=1;
 /** The lane offset a car keeps at distance `s` along a leg (left of the road's centre, metres). */
 function laneAt(leg:Leg,s:number):number{
   const end=leg.lengths.at(-1)!-s,e0=leg.easeStart??SPLIT_EASE,e1=leg.easeEnd??SPLIT_EASE;
   if(leg.splitStart!==undefined&&s<e0)return leg.splitStart+(leg.lane-leg.splitStart)*s/e0;
-  if(leg.splitEnd!==undefined&&end<e1)return leg.splitEnd+(leg.lane-leg.splitEnd)*Math.max(0,end)/e1;
+  if(leg.splitEnd!==undefined&&!leg.onOneWay&&end<e1)return leg.splitEnd+(leg.lane-leg.splitEnd)*Math.max(0,end)/e1;
   return leg.lane;
 }
 /** The same, on a way through a junction too. */
@@ -289,6 +297,8 @@ const GRAZE=.15;
 const GRAZE_DEPTH=.02;
 /** A turn with more of a bus off the road than this, on the way round, is one it does not take where there is another way. */
 const BUS_TURN_OFF=3;
+/** The same for the rest, by its wheels at some twenty places round the curve: more than a corner's kerb clipped. */
+const TURN_OFF=12;
 /** A learner standing this near a junction (metres along the road) is just round the corner for a car turning in. */
 const JUST_ROUND=14;
 /** Where a leg starts along its road. */
@@ -377,6 +387,8 @@ const IN_MOUTH=20,MOUTH_WAIT=20;
 const TURN_ROOM=14;
 /** It backs at least this far (metres): less, and the next one of a ring is in the same place again. */
 const ROOM_MADE=3;
+/** No further than this from where it stood a step before (metres), it has not been set anywhere else. */
+const AS_IT_STANDS=.1;
 /** One of two turning across each other backs this far for the other (metres), waits for it so long (seconds) or until it is this far
  * off (metres). */
 const ACROSS_BACK=6,ACROSS_WAITS=12,ACROSS_GONE=16;
@@ -395,6 +407,10 @@ const ROOM_BY=.65,ROOM_FROM=24,LEARNER_ASKEW=1.5,TUCK=.55;
 const PASSING_FROM=30,PASSING=1.2,ROOM_EACH=.45;
 /** Waiting to turn right: clear of the learner's way by this much, looked at this far along it (metres). */
 const TURN_CLEAR=.35,TURN_SEES=90;
+/** One on the learner's way (metres to the side of it), so far ahead (metres), leads it. */
+const ON_WAY_SIDE=1.2,ON_WAY_FAR=80;
+/** Crossing the learner's way unmarked: looked for so far ahead (metres), for a learner due there so soon (seconds), the two ways at more than about 45 degrees. */
+const CROSS_FROM=40,CROSS_SOON=5,CROSS_ANGLE=.7;
 /** What an everyday car needs over its own width to go between the learner's and one parked (metres). */
 const BETWEEN=.35;
 /** Lights at amber that were seen at green no longer ago than this (seconds) have only just changed. */
@@ -434,6 +450,8 @@ export interface TrafficOptions{
   /** Parked cars (their centres, and sizes where known): traffic eases towards the crown of the road to pass them. */
   parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>;
   learner:()=>{pose:Pose;speed:number};
+  /** Roadworks on the roads: both ways take turns through them, or go by their lights (world/roadworks). None of it is among `parked`. */
+  works?:readonly Works[];
   /** How many of `count` are buses (they stop at the bus stops on their way, at the kerb). */
   buses?:number;
   /** How many of `count` are cyclists (after the buses). */
@@ -464,6 +482,8 @@ export interface TrafficOptions{
   /** Coming out of a side road, slowing in good time for the give way or STOP line and waiting with the nose short of
    * the main road's edge (a decision test, where every junction is looked at closely). */
   careful?:boolean;
+  /** How fast everyday traffic drives now, as a share of a dry day's speed (fog, snow). */
+  pace?:()=>number;
   /** The colours a decision names a car by now ("the red car"): everyday cars take others, so that there is one such car. */
   named?:()=>readonly ColourName[];
   /** Roads kept to the learner (ids): a decision test's start road, the test centre's own. */
@@ -516,7 +536,14 @@ export class Traffic implements SimModule{
   private readonly passing:ReadonlySet<string>;
   /** Where traffic stops for people on a zebra. */
   private readonly zebraLines:readonly ZebraLine[];
+  private readonly works:readonly Works[];
+  /** Whether anybody, the learner too, is between the two ends of these works (their lights ask). */
+  inWorks(w:Works):boolean{
+    const l=this.options.learner().pose.position;
+    return insideWorks(w,[{x:l.x,z:l.z,halfLength:2.15},...this.drivers.filter(d=>d.car.visible).map(d=>({x:d.car.pose.position.x,z:d.car.pose.position.z,halfLength:d.car.halfLength})),...(this.options.others?.()??[]).filter(o=>o.halfLength>.5).map(o=>({x:o.pose.position.x,z:o.pose.position.z,halfLength:o.halfLength}))]);
+  }
   constructor(place:Location,private readonly options:TrafficOptions){
+    this.works=options.works??[];
     // (As the scene has them: the place as driven, below, has no islands.)
     this.bollards=layoutRoundabouts(place).bollards;
     // The place as driven: a roundabout's ring is one junction, gone round clockwise.
@@ -573,12 +600,24 @@ export class Traffic implements SimModule{
       while(back<length-6&&main.some(r=>{const p=pointAtAlong(e.road,e.dir>0?length-back:back);return sampleRoad(r,p.x,p.z).distance<roadHalfWidth(r)+.5}))back+=.5;
       this.mouths.set(`${e.road.id}|${e.dir>0?1:0}`,{kind:'give-way',main,point:e.dir>0?e.road.centreline.at(-1)!:e.road.centreline[0]!,lineAlong:e.dir>0?length-back:back});
     }
-    this.narrow=new NarrowPlaces(location.roads,options.parked);
+    this.narrow=new NarrowPlaces(location.roads,options.parked,this.works);
     this.reset();
   }
   private readonly narrow:NarrowPlaces;
   /** Where the learner is to wait for those coming through a narrow place ahead (metres along its way, its front). */
-  learnerStop(){return this.options.learnerWay?this.narrow.learnerStop():null}
+  learnerStop(){return this.options.learnerWay?this.atWorks?.stop??this.narrow.learnerStop():null}
+  /** The learner's turn at roadworks near it: where its own way has it wait (`stop`), and whether it stands there for one coming. */
+  private atWorks:{stop:{at:number;who:string}|null;waits:boolean}|null=null;
+  private learnerAtWorks(learner:{pose:Pose;speed:number},s:number):void{
+    this.atWorks=null;
+    const p=learner.pose.position,w=this.works.length?this.works.find(w=>nearWorks([w],p,90)):undefined;
+    if(!w)return;
+    const road=this.location.roads.find(r=>r.id===w.road.id)!,q=sampleRoad(road,p.x,p.z),same=q.direction.x*Math.sin(learner.pose.heading)-q.direction.z*Math.cos(learner.pose.heading);
+    if(Math.abs(same)<.7)return;
+    const dir:1|-1=same>0?1:-1,turn=this.narrow.turn({id:'learner',halfLength:2.15,speed:Math.abs(learner.speed),worksOnly:true,ways:[{road,dir,at:q.along,end:dir>0?roadLength(road):0,off:0}],
+      stopAt:()=>Math.min(Infinity,...this.lights.filter(st=>st.road.id===road.id&&st.dir===dir&&st.state!=='green'&&(st.along-q.along)*dir>0).map(st=>(st.along-q.along)*dir))});
+    this.atWorks={stop:turn.room<Infinity&&turn.who!=='queue'?{at:s+turn.room+2.15,who:turn.who}:null,waits:turn.room<8};
+  }
   private readonly roadNodes=new Map<Road,[number,number]>();
   /** Nodes where a road ends at the side of another that goes on past it (a T-junction the map does not split). */
   private readonly joins=new Set<number>();
@@ -648,6 +687,18 @@ export class Traffic implements SimModule{
     // (Not one on another road that happens to run the same way: taken for a leader until it was too near to stop, it was in
     // the junction when the question came, coming to Stafford's Broad Eye by Broad Street.)
     return Math.cos(pose.heading-learner.pose.heading)>.7&&ahead>0&&Math.hypot(dx,dz)<150&&Math.abs(dx*cos+dz*sin)<LEADS_SIDE+ahead*LEADS_BEND;
+  }
+  /** On the way the learner's car will go, just ahead of it, and going along it, round a bend or a turn too: it leads the learner. (It stopped half way
+   * round the turn, for the junction kept clear for the learner behind it. Knaresborough 1, York Road.) */
+  private onItsWay(pose:Pose,planned:{path:readonly Vec2[];s:number}):boolean{
+    const p=pose.position;let run=0;
+    for(let i=1;i<planned.path.length&&run<planned.s+ON_WAY_FAR;i++){
+      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);run+=l;
+      if(run<=planned.s||Math.hypot(b.x-p.x,b.z-p.z)>ON_WAY_SIDE+l)continue;
+      const dx=(b.x-a.x)/(l||1),dz=(b.z-a.z)/(l||1);
+      if(Math.abs((p.x-a.x)*dz-(p.z-a.z)*dx)<ON_WAY_SIDE&&dx*Math.sin(pose.heading)-dz*Math.cos(pose.heading)>.7)return true;
+    }
+    return false;
   }
   /** Going the learner's way, ahead of it, on the last LED_TO metres before a circle kept clear. */
   private ledTo(d:Driver,learner:{pose:Pose}):boolean{
@@ -925,7 +976,7 @@ export class Traffic implements SimModule{
       rightTurn=!road.oneway&&o.x*way.z-o.z*way.x<-.3;
     }
     // (A motorbike rides nearer the limit than a car.)
-    const cruise=cycle?mph(11+this.rand()*4):Math.min(limit,mph(30))*(kind==='motorbike'?.93+this.rand()*.07:.85+this.rand()*.12);
+    const cruise=cycle?mph(11+this.rand()*4):Math.min(limit,mph(30))*(kind==='motorbike'?.93+this.rand()*.07:.85+this.rand()*.12)*(this.options.pace?.()??1);
     return {points,lengths,road,dir,cruise,lane,endNode:exit?-1:dir>0?nb:na,exit,endAlong:a1,rightTurn,
       ...(splitStart?{splitStart:laneOf(splitStart),easeStart:easeFrom(dir>0?na:nb,true)}:{}),...(splitEnd?{splitEnd:laneOf(splitEnd),easeEnd:easeFrom(dir>0?nb:na,false)}:{})};
   }
@@ -1074,6 +1125,11 @@ export class Traffic implements SimModule{
   /** The way on at the end of a leg: a side road it turns into, or another road at the node (not straight back). */
   private choose(leg:Leg,kind:TrafficCar['kind'],learner:{pose:Pose},from?:Pose):Leg|null{
     let options=this.waysOn(leg,kind);
+    // (Nor, by a piece a few metres long round the nose of an island, straight back by the other carriageway, where there is another way.)
+    if(leg.came&&leg.road&&roadLength(leg.road)<TURNING_HEAD){
+      const {x,z}=leg.came,on=options.filter(o=>{const t=pointAtAlong(o.road,o.at??(o.dir>0?0:roadLength(o.road))).direction;return (t.x*x+t.z*z)*o.dir>-UTURN_COS});
+      if(on.length)options=on;
+    }
     // Not into a road that leads nowhere (it stops at the edge of the area, where the map data ends): a car there
     // would have to vanish in view. Only when there is nothing else. (A bus, kept to the through roads, takes a side
     // road rather than one of those.)
@@ -1081,9 +1137,11 @@ export class Traffic implements SimModule{
     if(kind==='bus'&&!options.some(leads))options=this.waysOn(leg,'car');
     // (And not round a corner a bus cannot get round, where there is any other way.)
     if(kind==='bus'){
-      const able=(o:typeof options[number])=>this.busTurns(leg,o),can=options.filter(able),other=can.length?can:this.waysOn(leg,'car').filter(able);
+      const able=(o:typeof options[number])=>this.turns(leg,o,kind),can=options.filter(able),other=can.length?can:this.waysOn(leg,'car').filter(able);
       if(other.some(leads)||can.length)options=other;
     }
+    // (Nor a car across the grass, where two roads' ends lie some metres apart or meet at too sharp a corner.)
+    else if(options.length>1){const can=options.filter(o=>this.turns(leg,o,kind));if(can.length)options=can}
     if(options.length===0)return null;
     // Nor into a cul-de-sac, however deep (every way on from it ends at a dead end): only roads it can drive on from,
     // and with a way on at their end where there is one (not out to the edge of the map, to stand at the end).
@@ -1150,6 +1208,7 @@ export class Traffic implements SimModule{
   /** Turned (or come off a roundabout) into a road of several lanes too short to change lane in: straight into the lane for where
    * it goes at the far end, chosen now. */
   private inItsLane(from:Leg,to:Leg,kind:TrafficCar['kind'],learner:{pose:Pose}):Leg{
+    from.onOneWay=!!to.road?.oneway;to.came=endDir(from);
     const road=to.road;
     if(!road||kind==='cycle'||this.ahead>1||lanesOn(road,to.dir)<2||to.lengths.at(-1)!>=LANE_AHEAD)return to;
     if(!(from.endNode>=0&&(this.ringAt(from.endNode)||this.minis[from.endNode]))&&Math.abs(turnBetween(endDir(from),startDir(to)))<LANE_TURN)return to;
@@ -1235,20 +1294,20 @@ export class Traffic implements SimModule{
     return sampleRoad(road,other.x,other.z).distance<sampleRoad(road,end.x,end.z).distance-.5;
   }
 
-  /** Whether a bus gets round from one road into the next (a roundabout's own way round is made for one). */
-  private busTurns(from:Leg,to:{road:Road;dir:1|-1;at?:number;make:()=>Leg}):boolean{
+  /** Whether one gets round from one road into the next on the road (a roundabout's own way round is made for all). */
+  private turns(from:Leg,to:{road:Road;dir:1|-1;at?:number;make:()=>Leg},kind:TrafficCar['kind']):boolean{
     if(!from.road)return true;
-    const key=`${from.road.id},${from.dir},${from.endAlong?.toFixed(0)}|${to.road.id},${to.dir},${to.at?.toFixed(0)}`;
-    let turns=this.turnsBus.get(key);
+    const key=`${from.road.id},${from.dir},${from.endAlong?.toFixed(0)}|${to.road.id},${to.dir},${to.at?.toFixed(0)}|${kind}`;
+    let turns=this.gotRound.get(key);
     if(turns===undefined){
       // (Looked at only: what chance has in store for the others stays as it was.)
       const seed=this.seed;
-      turns=(this.bend(from,to.make(),{kind:'bus'})?.off??0)<=BUS_TURN_OFF;
-      this.seed=seed;this.turnsBus.set(key,turns);
+      turns=(this.bend(from,to.make(),{kind})?.off??0)<=(kind==='bus'?BUS_TURN_OFF:TURN_OFF);
+      this.seed=seed;this.gotRound.set(key,turns);
     }
     return turns;
   }
-  private readonly turnsBus=new Map<string,boolean>();
+  private readonly gotRound=new Map<string,boolean>();
 
   /** Whether a road's end beside another road is only where the map divides it: clear of that road's carriageway, and it
    * carries straight on from there as another piece. (The two sides of a dual carriageway: cars turned round over the
@@ -1355,8 +1414,9 @@ export class Traffic implements SimModule{
   /** Whether it goes through the narrow place it is at, or waits short of it. `stopAt`: where it has to stop in any case. */
   private narrowTurn(d:Driver,pos:Vec2,fwd:Vec2,stopAt:()=>number):Turn{
     // (A cyclist takes less room: passed, and passing, as before. And on a free drive nobody takes turns: the learner drives
-    // for themselves, and the rules for meeting them hold.)
-    if(d.car.kind==='cycle'||!this.options.learnerWay)return FREE;
+    // for themselves, and the rules for meeting them hold. But at roadworks everyone takes turns.)
+    const worksOnly=d.car.kind==='cycle'||!this.options.learnerWay;
+    if(worksOnly&&!this.works.length)return FREE;
     const ways:Stretch[]=[],left=d.leg.lengths.at(-1)!-d.s;
     const add=(leg:Leg|null|undefined,off:number,mouth?:number)=>{
       if(!leg?.road)return;
@@ -1370,7 +1430,7 @@ export class Traffic implements SimModule{
         add(d.upcoming,left+Math.hypot(b.x-a.x,b.z-a.z),on?undefined:left-(m?Math.abs(d.leg.endAlong!-m.lineAlong):1.5));
       }
     }else add(d.next,left,-1);
-    return this.narrow.turn({id:d.car.id,halfLength:d.car.halfLength,speed:d.car.speed,crossing:!d.leg.road,ways,stopAt,queue:()=>{
+    return this.narrow.turn({id:d.car.id,halfLength:d.car.halfLength,speed:d.car.speed,crossing:!d.leg.road,worksOnly,ways,stopAt,queue:()=>{
       let back=Infinity,count=0;
       const same:Array<{along:number;back:number;speed:number}>=[];
       for(const o of this.drivers){
@@ -1481,7 +1541,7 @@ export class Traffic implements SimModule{
     // of a road user on the move was run into: Enfield).
     if(this.others.some(o=>Math.hypot(o.pose.position.x-p.x,o.pose.position.z-p.z)<40||(o.ahead?.()??[]).some(q=>Math.hypot(q.position.x-p.x,q.position.z-p.z)<15)))return false;
     // Not on top of a parked car (it would appear out of it), nor just behind one with no room to pull out.
-    if(this.options.parked.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<9))return false;
+    if(this.options.parked.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<9)||nearWorks(this.works,p))return false;
     // Not just short of traffic lights (a car appearing there could not stop for red).
     return !this.lights.some(st=>Math.hypot(st.lane.x-p.x,st.lane.z-p.z)<50);
   }
@@ -1595,7 +1655,8 @@ export class Traffic implements SimModule{
     if(by){
       const b=by.turn!,on=Math.max(0,Math.min(d.leg.lengths.at(-1)!,s)),into=intoTurn(by,d.leg,on,d.next===by.to)+s-on,all=b.before+b.middle+b.after;
       const leg=into<0?by.from:by.to,l=leg.lengths.at(-1)!,want=into<0?l-b.before+into:into-b.before-b.middle,k=Math.max(0,Math.min(l,want));
-      if(want>=0||into>=0){
+      // (Past it, by the way on from there: another turn, as like as not.)
+      if((want>=0||into>=0)&&(into<=all||d.leg!==by.to)){
       const p=into>=0&&into<=all?this.onTurn(b,into,0):this.at(leg,k),lat=(into>=0&&into<=all?0:laneOn(leg,k))+beside,over=into>=0&&into<=all?0:want-k;
       return {x:p.x+p.dir.z*lat+p.dir.x*over,z:p.z-p.dir.x*lat+p.dir.z*over};
       }
@@ -1608,8 +1669,10 @@ export class Traffic implements SimModule{
       if(!on)break;
       at-=leg.lengths.at(-1)!;from=leg;leg=on;
     }
-    const most=leg.lengths.at(-1)!,k=Math.max(0,Math.min(most,at)),turn=[this.bendOf(d)?d.bend:undefined,d.outOf].find(b=>b?.turn&&(leg===b.from||leg===b.to||!leg.road&&from===b.from)&&intoTurn(b,leg,k)>=0&&intoTurn(b,leg,k)<=b.turn.before+b.turn.middle+b.turn.after);
-    const p=turn?this.onTurn(turn.turn!,intoTurn(turn,leg,k),leg.lane):this.at(leg,k),plain=!turn&&leg!==d.leg&&![this.bendOf(d)?d.bend:undefined,d.outOf].some(b=>b?.turn&&(b.to===leg||b.to===d.leg)&&(b.from===leg||b.from===d.leg||b.via===leg||b.via===d.leg||!leg.road||!d.leg.road))&&[leg,d.leg].every(l=>!l.ring&&!l.inLane);
+    // (One turn hard on another: the front is in the next while the bus is not yet out of the last.)
+    const now=this.bendOf(d)?d.bend:undefined,then=now&&!now.via&&d.leg===now.to&&d.leg.road&&d.upcoming?.road&&s>d.s?{from:d.leg,via:undefined,to:d.upcoming,turn:this.bend(d.leg,d.upcoming,d.car)}:undefined;
+    const most=leg.lengths.at(-1)!,k=Math.max(0,Math.min(most,at)),turn=[now,then,d.outOf].find(b=>b?.turn&&(leg===b.from||leg===b.to||!leg.road&&from===b.from)&&intoTurn(b,leg,k)>=0&&intoTurn(b,leg,k)<=b.turn.before+b.turn.middle+b.turn.after);
+    const p=turn?this.onTurn(turn.turn!,intoTurn(turn,leg,k),leg.lane):this.at(leg,k),plain=!turn&&leg!==d.leg&&![now,then,d.outOf].some(b=>b?.turn&&(b.to===leg||b.to===d.leg)&&(b.from===leg||b.from===d.leg||b.via===leg||b.via===d.leg||!leg.road||!d.leg.road))&&[leg,d.leg].every(l=>!l.ring&&!l.inLane);
     // (Straight on into a road where it will take another lane, or out of one (a turn's curve goes from lane to lane): where the two meet it is as far over on the one as on the other.)
     const onward=s>0,meets=plain?laneOn(d.leg,onward?d.leg.lengths.at(-1)!:0)-laneOn(leg,onward?0:most):0,lat=beside+(turn?leg.lane:laneOn(leg,k)+meets);
     return {x:p.x+p.dir.z*lat+p.dir.x*(at-k),z:p.z-p.dir.x*lat+p.dir.z*(at-k)};
@@ -1677,6 +1740,11 @@ export class Traffic implements SimModule{
     if(!d.leg.road||!d.upcoming)return null;
     const via=d.upcoming,through=this.through(d.leg,via,d.car);
     d.bend=through?{from:d.leg,via,to:via.then!,turn:through}:{from:d.leg,to:via,turn:this.bend(d.leg,via,d.car)};
+    // (Its way chosen only once it is well into where the curve would be: round by a tighter one from here, where there is room for that.)
+    if(d.bend.turn&&!d.backing&&d.car.kind!=='bus'&&this.into(d,d.bend.turn)>LATE_TURN){
+      const tighter=this.curve(d.leg,via,d.car,false,undefined,d.leg.lengths.at(-1)!-d.s);
+      if(tighter)d.bend={from:d.leg,to:via,turn:tighter};
+    }
     return d.bend.turn;
   }
   /** The turn by way of a short piece of road: a corner at one end of it, the road carrying on at the other (the map draws a
@@ -1687,9 +1755,16 @@ export class Traffic implements SimModule{
     const to=via.then;
     if(!to?.road)return null;
     const corner=(a:Leg,b:Leg)=>Math.abs(turnBetween(endDir(a),startDir(b)))>=BEND_TURN,first=corner(from,via);
-    if(first===corner(via,to))return null;
+    if(first===corner(via,to))return first?this.round(from,via,to,car):null;
     const by=this.bend(from,to,car,via,first),plain=this.bend(first?from:via,first?via:to,car);
     return by&&(!plain||by.off<=plain.off)?by:null;
+  }
+  /** One curve from road to road over a short piece with a corner at each end: a corner in the metre or two at each, it swung round on the spot. */
+  private round(from:Leg,via:Leg,to:Leg,car:TrafficCar):Bend|null{
+    const by=this.bend(from,to,car),ins=this.connector(from,via),outs=this.connector(via,to);
+    if(!by||ins.ring||ins.inLane||outs.ring||outs.inLane||by.off>(this.bend(from,via,car)?.off??0)+(this.bend(via,to,car)?.off??0))return null;
+    const first=ins.lengths.at(-1)!;
+    return {...by,first,middle:first+via.lengths.at(-1)!+outs.lengths.at(-1)!};
   }
   /** The turn a car is in now, if any. */
   private bending(d:Driver):Bend|null{const b=this.bendOf(d);return b&&this.into(d,b)>=0?b:null}
@@ -1730,7 +1805,7 @@ export class Traffic implements SimModule{
     const rest={before:first?b.before:b.before-gap,after:first?b.after-gap:b.after,middle:b.middle+gap};
     return {...b,...rest,first:first?b.middle:on.lengths.at(-1)!};
   }
-  private curve(from:Leg,to:Leg,car:Pick<TrafficCar,'kind'>,carryOn=false,by?:{first:boolean;road:Leg;gap:number;at(s:number):[Leg,number]}):Bend|null{
+  private curve(from:Leg,to:Leg,car:Pick<TrafficCar,'kind'>,carryOn=false,by?:{first:boolean;road:Leg;gap:number;at(s:number):[Leg,number]},room=Infinity):Bend|null{
     const way=this.connector(from,to);
     if(way.ring||way.inLane)return null;
     const L=from.lengths.at(-1)!,M=to.lengths.at(-1)!,din=endDir(from),dout=startDir(to),turn=turnBetween(din,dout);
@@ -1745,7 +1820,7 @@ export class Traffic implements SimModule{
     // roundabout, where there is none.)
     const round=(n:number|undefined)=>n!==undefined&&!!this.nodes[n]?.junction,begins=(leg:Leg)=>this.roadNodes.get(leg.road!)![leg.dir>0?0:1];
     const most=(leg:Leg,open:boolean)=>{const l=leg.lengths.at(-1)!;return open?Math.max(l/2,l-.5):l/2};
-    const most0=by&&!by.first?by.gap+most(by.road,round(begins(by.road))):most(from,round(begins(from)));
+    const most0=Math.min(room,by&&!by.first?by.gap+most(by.road,round(begins(by.road))):most(from,round(begins(from))));
     const most1=by?.first?by.gap+most(by.road,round(by.road.endNode)):most(to,round(to.endNode));
     // (By way of a short piece: on past it, where the turn needs more of it than half; and past where the lane of the road
     // beyond moves over, from a two-way road into a one-way street: along that its wheels were over the kerb.)
@@ -1781,7 +1856,7 @@ export class Traffic implements SimModule{
       if(!off)break;
     }
     // (The lanes meet too far from the junction, their ends some way apart: from the one road's end to the other's.)
-    return best||carryOn||by?best:this.curve(from,to,car,true);
+    return best||carryOn||by?best:this.curve(from,to,car,true,undefined,room);
   }
 
   /** The one a car says it is held up by. */
@@ -1858,6 +1933,7 @@ export class Traffic implements SimModule{
     this.unknot(dt);
     const planned=this.options.learnerWay?.()??null;
     this.narrow.step(planned&&{...planned,speed:Math.abs(learner.speed)},dt);
+    this.learnerAtWorks(learner,planned?.s??0);
     // The learner held up where it should be: at lights not at green (up to 40 m before the line, facing it), or behind a
     // vehicle close ahead going its way. Never gone round, as a car standing in the road would be: queued behind.
     const lp0=learner.pose.position,lf={x:Math.sin(learner.pose.heading),z:-Math.cos(learner.pose.heading)};
@@ -1867,6 +1943,8 @@ export class Traffic implements SimModule{
       ||this.drivers.some(o=>o.car.visible&&o.car.speed<1.5&&Math.cos(o.car.pose.heading-learner.pose.heading)>.7&&ahead0(o.car.pose.position.x,o.car.pose.position.z,15,1.8)&&!ahead0(o.car.pose.position.x,o.car.pose.position.z,2,1.8))
       // (Or waiting its turn at a junction kept clear; or, careful, at any junction just ahead of it.)
       ||this.inQuiet(lp0)
+      // (Or its turn at roadworks.)
+      ||!!this.atWorks?.waits
       ||!!this.options.careful&&this.nodes.some(n=>n.junction&&ahead0(n.x,n.z,n.radius+15,6));
     for(const [i,d] of this.drivers.entries()){
       const car=d.car;
@@ -1887,7 +1965,7 @@ export class Traffic implements SimModule{
       if(planned&&this.narrow.learnerWaitsFor(car.id))d.letOut=LET_OUT;
       else if(d.letOut)d.letOut=Math.max(0,d.letOut-dt);
       if(this.options.keepClear&&!d.backing&&!d.letOut&&!this.inQuiet(pos)){
-        const toQuiet=this.leadsLearner(car.pose,learner)?Infinity:this.toQuiet(d,QUIET_LOOKAHEAD);
+        const toQuiet=this.leadsLearner(car.pose,learner)||planned&&this.onItsWay(car.pose,planned)?Infinity:this.toQuiet(d,QUIET_LOOKAHEAD);
         if(toQuiet<QUIET_LOOKAHEAD&&!this.goesOn(d,learner))quietAt=toQuiet;
       }
       const place=d.turn=this.narrowTurn(d,pos,fwd,()=>{
@@ -1910,7 +1988,8 @@ export class Traffic implements SimModule{
         const dx=x-pos.x,dz=z-pos.z,along=dx*fwd.x+dz*fwd.z,side=Math.abs(dx*fwd.z-dz*fwd.x);
         if(along>0&&along<40&&side<car.halfWidth+1.15&&along-len-car.halfLength<gap){gap=along-len-car.halfLength;why=what;leadSpeed=Math.max(0,speed);following=what.startsWith('behind')}
       };
-      const oncoming:Array<{along:number;stood?:boolean}>=[];
+      // (`edge`: the side of it nearer the middle of the road, across the road.)
+      const oncoming:Array<{along:number;stood?:boolean;edge?:number;blocks?:boolean}>=[];
       const ringLeg=!!d.leg.ring;
       // Meeting a car out past parked cars on a narrow street: the one in its lane tucks in to its kerb and waits
       // (tuck); the one out passing squeezes by, closer to the parked cars (tight).
@@ -1979,13 +2058,13 @@ export class Traffic implements SimModule{
           // (Its turn through a narrow place, or in it: those coming wait short of it, where there is room for both.)
           if(place.going&&!this.narrow.together(place,o.car.id))continue;
           // (Not one standing tucked in, waiting for another to come through: it is not coming.)
-          if(along>0&&along<40&&side<4&&!(o.car.speed<.3&&/^(waiting for|letting|backing)/.test(o.why??'')))oncoming.push({along,stood:o.car.speed<.3&&o.waited>NOT_COMING});
+          if(along>0&&along<40&&side<4&&!(o.car.speed<.3&&/^(waiting for|letting|backing)/.test(o.why??'')))oncoming.push({along,stood:o.car.speed<.3&&o.waited>NOT_COMING,edge:d.lat+dx*fwd.z-dz*fwd.x-o.car.halfWidth});
           const narrow=!atJunction(d)&&!atJunction(o);
           const oOut=narrow&&o.lat<o.leg.lane-.4,meOut=narrow&&d.lat<d.leg.lane-.4,near=along>0&&along<40&&side<car.halfWidth+o.car.halfWidth+.8;
           // Out past parked cars with it coming: carry on by it (it tucks in), stopping only while there is no room.
           // (Nor for one that stands letting it by, or waiting for it, a way off yet: it goes round what it is out for first.)
           const forMe=o.car.speed<.3&&(o.yieldTo?.for===car.id||o.why===`waiting for ${car.id}`);
-          if(meOut&&!oOut&&near){tight=true;if(!(forMe&&along>car.halfLength+o.car.halfLength+6)&&side<car.halfWidth+o.car.halfWidth+.05){blocked=true;ahead(op.x,op.z,o.car.halfLength+1.5,`facing ${o.car.id}`)}}
+          if(meOut&&!oOut&&near){tight=true;if(!(forMe&&along>car.halfLength+o.car.halfLength+6)&&side<car.halfWidth+o.car.halfWidth+.05){const on=oncoming.at(-1);if(on?.along===along)on.blocks=true;else blocked=true;ahead(op.x,op.z,o.car.halfLength+1.5,`facing ${o.car.id}`)}}
           // In this lane with it coming out past parked cars: tuck in and wait well back for it.
           // (One standing out there a while, or in a queue, is not coming: up to it, as round the learner it may be held up behind.)
           else if(oOut&&!meOut&&near){tuck=true;ahead(op.x,op.z,o.car.halfLength+(o.car.speed<.3&&(o.waited>NOT_COMING||!!o.why?.startsWith('behind '))?0:9),`waiting for ${o.car.id}`)}
@@ -2318,6 +2397,17 @@ export class Traffic implements SimModule{
         const m=this.mouths.get(`${d.leg.road.id}|${d.leg.dir>0?1:0}`);
         if(m){const toLine=remaining-Math.abs((d.leg.endAlong??0)-m.lineAlong)-car.halfLength;target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,toLine-.3))+1)}
       }
+      // (And in good time to turn right, with the learner's car coming: from 20 m out at 11 m/s it was over where it waits. Hastings 1, Elphinstone Road.)
+      if(planned&&d.leg.road&&d.leg.rightTurn&&d.atLine!=='going'&&!d.waved&&remaining<LINE_LOOKAHEAD&&this.oncomingComing(d,learner)){
+        const toStop=this.shortOf(d,planned,remaining);
+        if(toStop!==null)target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,Math.min(remaining-1.5,toStop)-.3)));
+      }
+      // (Where its road crosses the learner's way with no lines or lights for either, and the learner's car is about to come through: short of it. Neither
+      // looked for the other there, and they met at 9 and 11 m/s: Salisbury 1, Kelsey Road over Wessex Road.)
+      if(planned&&d.leg.road&&learner.speed>1&&!this.bending(d)){
+        const toStop=this.crossing(d,planned,learner.speed,remaining);
+        if(toStop!==null){target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,toStop-.3)));if(toStop<4)why='crossing learner'}
+      }
       // A scenario's own road users coming up to a junction ahead, or in it, on the move (as at a mouth with lines:
       // mainRoadComing). (Not one following this car in, behind it.)
       const onward=d.leg.road&&remaining<SIGNAL_AHEAD&&d.upcoming?.road&&this.runsOn(d.leg,d.upcoming)?d.upcoming:null;
@@ -2477,7 +2567,7 @@ export class Traffic implements SimModule{
       // own side: it waits behind them (passing parked cars, below). Only while the learner is coming: one standing
       // still a while (waiting for this car, or pulled up) is not, and it comes on.
       let giveWay=false;
-      if(!planned&&d.leg.road&&!d.leg.road.oneway&&car.kind!=='cycle'&&!d.yieldTo&&this.learnerIdle<5&&Math.cos(learner.pose.heading-car.pose.heading)<-.6
+      if(!planned&&!place.going&&d.leg.road&&!d.leg.road.oneway&&car.kind!=='cycle'&&!d.yieldTo&&this.learnerIdle<5&&Math.cos(learner.pose.heading-car.pose.heading)<-.6
         &&learnerAlong>car.halfLength&&learnerAlong<70&&sampleRoad(d.leg.road,learner.pose.position.x,learner.pose.position.z).distance<roadHalfWidth(d.leg.road)+.8){
         const full=roadHalfWidth(d.leg.road)*2;
         let narrowAt=Infinity;
@@ -2565,7 +2655,10 @@ export class Traffic implements SimModule{
         const behind=along>qHalfLength+car.halfLength+.8;
         // (Out, and stopped by one coming: back in, too.)
         const stoodOut=streets&&car.speed<.1&&!!d.why?.startsWith('blocked by');
-        d.heldBack=behind&&!alongside&&!place.going&&((oncoming.some(o=>o.along<along+(o.stood&&(streets||facingIdle&&learnerAlong>0&&learnerAlong<o.along)?10:25))&&(d.lat>d.leg.lane-.2||!!d.heldBack))||blocked||stoodOut);
+        // (Nor one standing behind the learner, where the way round the learner is clear of it too: Folkestone, Westbourne Gardens, for good.)
+        const roundAt=Math.max(roundRight().edge+car.halfWidth+.05,Math.min(d.leg.lane-2.6,learnerAcross-learnerHalf-car.halfWidth-Math.max(.4,roundClear)));
+        const passes=(o:typeof oncoming[number])=>isLearner&&facingIdle&&!!o.stood&&o.along>learnerAlong&&o.edge!==undefined&&o.edge>roundAt+car.halfWidth+.1;
+        d.heldBack=behind&&!alongside&&!place.going&&((oncoming.some(o=>!passes(o)&&o.along<along+(o.stood&&(streets||facingIdle&&learnerAlong>0&&learnerAlong<o.along)?10:25))&&(d.lat>d.leg.lane-.2||!!d.heldBack))||blocked||oncoming.some(o=>o.blocks&&!passes(o))||stoodOut);
         // (Nor with the learner's car beside it, or just past it, and no room between the two: it went by through the van. Guildford 1, Old Farm Road.)
         if(planned&&!isLearner&&along>qHalfLength+car.halfLength&&Math.cos(learner.pose.heading-car.pose.heading)<-.5&&learnerAlong>0&&Math.abs(learnerAlong-along)<qHalfLength+2.15+car.halfLength
           &&d.lat+left-((q as Partial<KerbFootprint>).halfWidth??.9)-learnerAcross-learnerHalf<2*car.halfWidth+BETWEEN)d.heldBack=true;
@@ -2580,7 +2673,7 @@ export class Traffic implements SimModule{
         }
         // Out round the learner: well clear of it, as far as the road (and anything parked on the far side) allows.
         if(!d.heldBack&&learnerToPass)
-          want=Math.min(want,Math.max(roundRight().edge+car.halfWidth+.05,Math.min(d.leg.lane-2.6,learnerAcross-learnerHalf-car.halfWidth-Math.max(.4,roundClear))));
+          want=Math.min(want,roundAt);
       }
       // Tucked in for a car coming out past parked cars (not while alongside a parked car on this side).
       const besideParked=!!pass&&!pass.isLearner&&pass.along<pass.qHalfLength+car.halfLength+1;
@@ -2596,7 +2689,8 @@ export class Traffic implements SimModule{
         return !inLane(learner.pose,2.15)&&!this.others.some(q=>q.halfLength>.5&&inLane(q.pose,q.halfLength))
           &&!this.drivers.some(q=>q!==d&&q!==o&&q.car.visible&&q.car.kind!=='cycle'&&inLane(q.car.pose,q.car.halfLength));
       };
-      if(car.kind!=='cycle'&&d.leg.road&&!giveWay)for(const o of this.drivers){
+      // (Nor at roadworks: there it follows.)
+      if(car.kind!=='cycle'&&d.leg.road&&!giveWay&&!nearWorks(this.works,pos))for(const o of this.drivers){
         if(o.car.kind!=='cycle'||!o.car.visible||o===d)continue;
         const dx=o.car.pose.position.x-pos.x,dz=o.car.pose.position.z-pos.z,along=dx*fwd.x+dz*fwd.z,left=dx*fwd.z-dz*fwd.x;
         if(along<-(car.halfLength+2)||along>30||Math.cos(o.car.pose.heading-car.pose.heading)<.8||Math.abs(left)>3)continue;
@@ -2669,6 +2763,9 @@ export class Traffic implements SimModule{
         if(learnerAcross<d.lat&&d.lat-learnerAcross>clear-.6)want=Math.max(want,Math.min(tuckIn,Math.max(learnerAcross+clear,this.options.careful&&comingBy?d.lat:-Infinity)));
         else if(learnerAcross>d.lat&&learnerAcross-d.lat>clear-.6)want=Math.min(want,learnerAcross-clear);
       }
+      // Round the cones of roadworks, once its turn has come.
+      const works=this.works.length&&d.leg.road?roundWorks(this.works,{road:d.leg.road,dir:d.leg.dir,along:d.leg.endAlong!-d.leg.dir*(d.leg.lengths.at(-1)!-d.s),lat:d.lat,speed:car.speed,halfWidth:car.halfWidth,halfLength:car.halfLength},place.going):null;
+      if(works){want=Math.min(want,works.lat);target=Math.min(target,works.speed)}
       // Nor in to the kerb where one is parked beside it; nor out, for one further on, into one parked on the other side.
       const beside=this.parkedRoom(d);
       want=Math.min(Math.max(want,beside.right),beside.left);
@@ -3038,6 +3135,41 @@ export class Traffic implements SimModule{
     return Infinity;
   }
 
+  /** How far on it can go before its body is in the learner's way where the two roads cross unmarked, somewhere along this one, with the learner's car
+   * due there within CROSS_SOON and not yet by. Null: nothing to wait for, or it is there already, or too near to stop. */
+  private crossing(d:Driver,planned:{path:readonly Vec2[];s:number},speed:number,remaining:number):number|null{
+    const road=d.leg.road!,p=d.car.pose.position,far=Math.min(remaining,CROSS_FROM);
+    let run=0;
+    for(let i=1;i<planned.path.length;i++){
+      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);run+=l;
+      if(run<planned.s-2.15-d.car.halfWidth)continue;
+      if(run>planned.s+speed*CROSS_SOON)return null;
+      if(Math.hypot(b.x-p.x,b.z-p.z)>far+l)continue;
+      const at=sampleRoad(road,b.x,b.z);
+      if(at.distance>l)continue;
+      const k=(at.along-sampleRoad(road,p.x,p.z).along)*d.leg.dir;
+      if(k<0||k>far)continue;
+      const dir=this.wayAt(d,d.s+k).dir,cos=((b.x-a.x)*dir.x+(b.z-a.z)*dir.z)/(l||1);
+      if(Math.abs(cos)>CROSS_ANGLE||!this.unmarked(road,b))continue;
+      const toStop=this.shortOf(d,planned,far);
+      return toStop!==null&&toStop<k&&toStop>=d.car.speed**2/(2*BRAKE)?toStop:null;
+    }
+    return null;
+  }
+  /** Whether a road is crossed at a place by another at its level, neither ending there, with no lines, lights or junction. */
+  private unmarked(road:Road,p:Vec2):boolean{
+    const key=`${road.id}|${Math.round(p.x/8)}|${Math.round(p.z/8)}`;let v=this.unmarkedAt.get(key);
+    if(v===undefined){
+      const inside=(r:Road)=>{const at=sampleRoad(r,p.x,p.z);return at.distance<4&&at.along>8&&roadLength(r)-at.along>8};
+      v=inside(road)&&this.location.roads.some(r=>r!==road&&r.level===road.level&&inside(r))
+        &&!this.lights.some(l=>Math.hypot(l.lane.x-p.x,l.lane.z-p.z)<30)&&!this.nodes.some(n=>n.junction&&Math.hypot(n.x-p.x,n.z-p.z)<n.radius+8)
+        &&![...this.mouths.values()].some(m=>Math.hypot(m.point.x-p.x,m.point.z-p.z)<12);
+      this.unmarkedAt.set(key,v);
+    }
+    return v;
+  }
+  private readonly unmarkedAt=new Map<string,boolean>();
+
   /** Whether it is going round a roundabout, or at the way in to one. */
   private atRoundabout(d:Driver):boolean{
     if(!d.leg.road)return !!d.leg.ring||!!d.leg.inLane;
@@ -3283,6 +3415,14 @@ export class Traffic implements SimModule{
     if(d.s!==s0||d.lat!==lat0){
       // (Straight back without tucking in, where that alone is clear.)
       if(this.intoAnother(d,wasPose)&&d.lat!==lat0){d.lat=lat0;this.place(d)}
+      // (And one standing straight on its road, not on the curve of the turn it is to make: straight back, its way on chosen again. Only
+      // where that is where it stands: set straight from the curve, it was 1.9 m to the side at once, in the learner's car. Durham 1.)
+      if(d.leg.road&&d.s>BACK_ROOM&&d.upcoming&&this.intoAnother(d,wasPose)){
+        const {upcoming,via,bend}=d,was=wasPose.position;
+        d.upcoming=undefined;d.via=undefined;d.bend=undefined;this.place(d);
+        const p=car.pose.position,there=Math.hypot(p.x-was.x,p.z-was.z)<AS_IT_STANDS&&Math.cos(car.pose.heading-wasPose.heading)>.99;
+        if(!there||this.intoAnother(d,wasPose)||this.intoTouch(car,wasPose,car.pose,learner,false)){Object.assign(d,{upcoming,via,bend});this.place(d)}
+      }
       b.touching=!!this.intoAnother(d,wasPose)||this.intoTouch(car,wasPose,car.pose,learner,false);
       if(b.touching){d.s=s0;d.lat=lat0;car.pose=wasPose;b.moved=moved0}
     }

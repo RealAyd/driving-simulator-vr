@@ -1,3 +1,5 @@
+import {inWayOf} from './roadworks/place';
+import {placeWorks} from './roadworks/works';
 import {headingFromDirection,type Block,type Building,type Location,type Vec2} from '../contracts';
 import type {Palette,StreetLayout,Tree} from './streetscape';
 import {CAR_MODELS,PARKED_CAR_COLOURS,fewerParked,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
@@ -9,6 +11,7 @@ import {CLEARED,inTheWay,withGateways} from './routeWays';
 import {backFromKerb,areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
 import {inTheMiddle} from './dualCarriageway';
+import {carParksOn,layoutRoundabouts} from './roundaboutLayout';
 import {THICKNESS,gardenSteps,type HomeFront} from './frontGardens';
 import {canopyPlaces} from './fuelStations';
 import {underDeck} from './roadBridges';
@@ -491,6 +494,12 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     out.cars=out.cars.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c)));
     out.colliders=out.colliders.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c.position)));
   }
+  // (Nor where the place has roadworks.)
+  if(location.works?.length){
+    const inWay=inWayOf(placeWorks(location));
+    out.cars=out.cars.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c)));
+    out.colliders=out.colliders.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c.position)));
+  }
   return out;
 }
 
@@ -677,10 +686,12 @@ function* fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,mar
   const spaces:Array<Vec2&{heading:number;turn:number}>=[],near=(p:Vec2,list:readonly Vec2[],d:number)=>list.some(q=>Math.abs(q.x-p.x)<d&&Math.abs(q.z-p.z)<d);
   // (In no order: a car park filled from one end looks odd.)
   const add=(p:Vec2,heading:number)=>spaces.push({x:p.x,z:p.z,heading,turn:hash(`space-${p.x.toFixed(1)},${p.z.toFixed(1)}`)});
+  // (Not on a roundabout's grass, though a yard is mapped over it.)
+  const islands=layoutRoundabouts(location).islands.map(i=>({ring:i.outline,parks:carParksOn(location,i.outline)}));
   // (Metres from the road's edge. Clear of the pavement too: some car parks are mapped up to the road's own line.)
   const seen=(p:Vec2,from=4.6)=>{
     const d=Math.min(Infinity,...roadsBy.at(p).map(r=>sampleRoad(r.road,p.x,p.z).distance-roadHalfWidth(r.road)));
-    return d>from&&d<SEEN&&!near(p,[location.spawn.position],7)&&!kept(p);
+    return d>from&&d<SEEN&&!near(p,[location.spawn.position],7)&&!kept(p)&&!islands.some(i=>insidePolygon(p,i.ring)&&!i.parks.some(a=>insidePolygon(p,a)));
   };
   for(const area of location.areas){
     if(area.kind!=='parking'&&area.kind!=='yard')continue;

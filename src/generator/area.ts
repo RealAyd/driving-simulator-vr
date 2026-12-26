@@ -44,6 +44,8 @@ export interface Stage{actors:unknown[];
     title?:string;briefing?:string;start?:{position:{x:number;z:number};headingDeg:number};
     /** Vehicles the drive parks (an obstruction to pass), added to the location's blocks. */
     blocks?:readonly Block[];
+    /** Roadworks on its way (world/roadworks). */
+    works?:NonNullable<Location['works']>;
 }
 export interface BuiltArea{location:Location;scenario:Scenario;mockTest:Scenario;lesson:Scenario;summary:string;
   /** Where the place's scene origin is on the Earth (null: not known, as for a scene without one). */
@@ -137,6 +139,7 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
   giveLanes(location,lanes);
   if(stage&&!stage.lived)location.streetParking=0;
   if(stage?.blocks)location.blocks.push(...stage.blocks);
+  if(stage?.works)location.works=[...stage.works];
   const scenario=parseScenario({
     schemaVersion:1,id:`${id}-free-drive`,locationId:id,
     title:stage?.title??`${request.label} (free drive)`,

@@ -521,7 +521,8 @@ export class Manoeuvre{
     const row=parked.map(c=>({c,s:sampleRoad(k.road,c.x,c.z)})).filter(({s})=>s.distance<=half+2&&-s.lateral*k.dir>=half-2.2)
       .map(({c,s})=>({c,along:s.along,ahead:(s.along-k.along)*k.dir,left:-s.lateral*k.dir})).sort((a,b)=>a.ahead-b.ahead);
     for(const t of row){
-      if(t.ahead<25||t.ahead>140)continue;
+      // (Not behind roadworks, which are among them.)
+      if(t.ahead<25||t.ahead>140||'works' in t.c)continue;
       // Room behind it (the space, and the next parked car clear of it), and away from the road's ends.
       if(row.some(o=>o.ahead<t.ahead&&t.ahead-o.ahead<CAR_LENGTH*3+PARK_SPARE+((t.c as Partial<KerbFootprint>).halfLength??CAR_LENGTH/2)-CAR_LENGTH/2))continue;
       const behindEnd=k.dir>0?t.along-CAR_LENGTH*3:len-t.along-CAR_LENGTH*3;

@@ -1,8 +1,9 @@
 import {headingFromDirection,type EventSink,type PassingVehicleActorDef,type Pose,type Seconds,type SimModule,type Vec2} from '../contracts';
 import {pointToBox} from '../world/collisions';
 import type {StepOut} from './stepOut';
+import {GOES} from '../world/peopleWith/things';
 
-export const BODY_SIZE={car:{halfWidth:.9,halfLength:2.15},cyclist:{halfWidth:.3,halfLength:.9},pedestrian:{halfWidth:.3,halfLength:.3}} as const;
+export const BODY_SIZE={car:{halfWidth:.9,halfLength:2.15},cyclist:{halfWidth:.3,halfLength:.9},pedestrian:{halfWidth:.3,halfLength:.3},motorbike:{halfWidth:.5,halfLength:1.05},bus:{halfWidth:1.275,halfLength:5.75}} as const;
 
 /** The learner's car as other road users see it. */
 export interface LearnerFootprint{pose:Pose;halfWidth:number;halfLength:number;
@@ -13,7 +14,7 @@ export interface LearnerFootprint{pose:Pose;halfWidth:number;halfLength:number;
 const STOP_GAP=3;
 /** Braking firmer than this counts as an avoiding response the learner caused (m/s²). */
 export const AVOIDING_DECEL=1.5;
-const ACCELERATION={car:2.5,cyclist:1.2,pedestrian:1.5};
+const ACCELERATION={car:2.5,cyclist:1.2,pedestrian:1.5,motorbike:2.5,bus:.9};
 /** A car signals for a turn on its path from this far before it (metres). */
 const SIGNAL_AHEAD=35;
 /** A turn of more than this in all (radians, 35 degrees) is signalled for. */
@@ -22,7 +23,7 @@ const SIGNAL_TURN=.6;
 const TURNING=.15;
 /** Turning stretches this close (metres) are one manoeuvre (round a mini-roundabout's disc). */
 const WEAVE_GAP=6;
-const MAX_DECEL={car:7.5,cyclist:4.5,pedestrian:3};
+const MAX_DECEL={car:7.5,cyclist:4.5,pedestrian:3,motorbike:6.5,bus:3.5};
 /** Braking for red lights (m/s²): steady, as a driver does. */
 const LIGHTS_DECEL=2.5;
 
@@ -31,6 +32,8 @@ const AT_KERB=.3,TO_KERB=.7;
 /** Turning to face the road (radians a second). */
 const TURNS=3;
 
+/** From the middle of a vehicle to each of its axles (metres). */
+const AXLE={car:1.3,cyclist:.5};
 /**
  * Drives a fixed lane path (an overtaking car, a cyclist). If it yields to the
  * learner, it brakes when the learner's car is in its path ahead and follows
@@ -55,6 +58,8 @@ export class PassingVehicle implements SimModule{
   /** Follows the learner's car when it is ahead on the path (keeping a gap of about a second), rather than only
    * braking for it: a car behind it on a decision route. Set by the app; not part of the scenario file. */
   followsLearner=false;
+  /** So does any road user of a decision once its moment is over, while the learner's car is in front (set by the runner). */
+  behindLearner=false;
   /** Drawn (and solid) while waiting to start, not only once moving: a car waiting at a junction. Set by the app. */
   shownWaiting=false;
   /** Its speed held to at most this now (m/s), or null: a decision test paces a road user to meet the learner's car
@@ -91,7 +96,7 @@ export class PassingVehicle implements SimModule{
    * the scenario says (round a roundabout), as it says.
    */
   private planSignals():Array<'left'|'right'|'off'>{
-    const n=Math.floor(this.length)+1,heading=(s:number)=>this.sample(Math.max(0,Math.min(this.length,s))).heading;
+    const n=Math.floor(this.length)+1,heading=(s:number)=>this.onPath(Math.max(0,Math.min(this.length,s))).heading;
     const wrap=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a));
     // Turning this way now: its heading 3 m on against 3 m back.
     const rate=Array.from({length:n},(_,s)=>{const r=wrap(heading(s+3)-heading(s-3));return Math.abs(r)<TURNING?0:Math.sign(r)});
@@ -176,12 +181,14 @@ export class PassingVehicle implements SimModule{
   waitAtKerb=false;
   /** The next place they step out, while they are still on the pavement before it. */
   private get step():StepOut|undefined{return this.stepsOut.find(q=>q.at>this.s)}
-  /** How far along their way that is (metres), or null once they have; undefined where they step into no road. */
-  get kerb():number|null|undefined{return this.stepsOut.length?this.step?.at??null:undefined}
+  /** How far along their way that is (metres), or null once they have; undefined where they step into no road. (What they have with them is at the kerb first.) */
+  get kerb():number|null|undefined{const q=this.step;return this.stepsOut.length?q?q.at-this.ahead:null:undefined}
   /** Whether they are to step out at lights. */
   get crossesAtLights():boolean{return !!this.step?.lights}
   /** Standing at the kerb: facing the road, looking both ways. */
-  get atKerb():boolean{return this.started&&this.speed<.05&&!!this.step&&this.step.at-this.s<TO_KERB}
+  get atKerb():boolean{return this.started&&this.speed<.05&&!!this.step&&this.step.at-this.s<TO_KERB+this.ahead}
+  /** How far in front of them what they have with them reaches (metres): they stop that much short of the kerb. */
+  private get ahead():number{return this.def.with?GOES[this.def.with].ahead:0}
   /** Seconds at the kerb, wanting to cross. */
   wanting=0;
   /** Where they are about to cross: at the kerb, looking for a way over (traffic lets them). */
@@ -204,13 +211,22 @@ export class PassingVehicle implements SimModule{
     this.cruise=speed??this.def.speed;
   }
 
-  private sample(s:number):Pose{
+  private onPath(s:number):Pose{
     let i=0;
     while(i<this.def.path.length-2&&this.lengths[i+1]!<s)i++;
     const a=this.def.path[i]!,b=this.def.path[i+1]!;
     const seg=this.lengths[i+1]!-this.lengths[i]!||1;
     const k=Math.max(0,Math.min(1,(s-this.lengths[i]!)/seg));
     return {position:{x:a.x+(b.x-a.x)*k,y:0,z:a.z+(b.z-a.z)*k},heading:headingFromDirection({x:b.x-a.x,z:b.z-a.z})};
+  }
+
+  /** Where it is, `s` along its path, facing as it goes: a vehicle by its two axles, each on the path. By the piece of path its middle was
+   * on it snapped round at a corner, 46 degrees in a step, its tail into whoever waited there: Brentwood 2, Jasons Close. */
+  private sample(s:number):Pose{
+    const at=this.onPath(s),reach=AXLE[this.def.body as keyof typeof AXLE]??0;
+    if(!reach)return at;
+    const a=this.onPath(Math.max(0,s-reach)).position,b=this.onPath(Math.min(this.length,s+reach)).position,x=b.x-a.x,z=b.z-a.z;
+    return Math.hypot(x,z)<.2?at:{...at,heading:headingFromDirection({x,z})};
   }
 
   /** Where it will be along its path ahead, every `step` m up to `reach` m on: background traffic keeps out of it. */
@@ -266,7 +282,7 @@ export class PassingVehicle implements SimModule{
     }
     let target=this.pace===null?this.cruise:Math.min(this.cruise,this.pace);
     if(this.speed>target)this.speed=Math.max(target,this.speed-1.5*dt);
-    if(this.def.yieldsToLearner&&this.learner&&this.followsLearner){
+    if((this.def.yieldsToLearner&&this.followsLearner||this.behindLearner)&&this.learner){
       const gap=this.gapToLearner();
       if(gap<Infinity){
         const ahead=Math.max(0,this.learner().speed??0);
@@ -330,7 +346,7 @@ export class PassingVehicle implements SimModule{
       }
     }
     // On foot: up to the kerb, and out into the road only once nothing is coming that could not stop for them.
-    const step=this.def.body==='pedestrian'?this.step:undefined,room=step?step.at-AT_KERB-this.s:Infinity;
+    const step=this.def.body==='pedestrian'?this.step:undefined,room=step?step.at-AT_KERB-this.ahead-this.s:Infinity;
     if(step&&room<TO_KERB){
       const free=!this.waitAtKerb&&(this.looks?.(step)??true);
       this.wanting=this.waitAtKerb?0:this.wanting+dt;
@@ -364,6 +380,7 @@ export class PassingVehicle implements SimModule{
     this.s=0;
     this.on=0;
     this.waitAtKerb=false;
+    this.behindLearner=false;
     this.wanting=0;
     this.pace=null;
     this.waited=0;

@@ -1,3 +1,4 @@
+import {everyButtonPasses} from './everyButton';
 import {describe,expect,it} from 'vitest';
 import {assessStage} from '../../src/decision/assess';
 import {decisionPath} from '../../src/decision/plan';
@@ -20,13 +21,13 @@ const PAUSES:Record<string,string[]>={
     'denison-pull-up/approach','denison-pull-up/stopped',
     'denison-move-off/check','denison-move-off/clear',
     'barrington-lights/approach',
-    'london-road-crossing/approach','london-road-crossing/clear',
+    'london-road-crossing/approach',
     'kelsey-right/approach','kelsey-right/clear'],
   'salisbury-2':['leave-test-centre/approach','leave-test-centre/clear',
     'kelsey-pull-up/approach','kelsey-pull-up/stopped',
     'kelsey-move-off/check','kelsey-move-off/clear',
     'milford-lights/approach','milford-lights/clear',
-    'castle-street-lights/approach','castle-street-lights/clear',
+    'castle-street-lights/approach',
     'castle-street-mini/approach','castle-street-mini/clear',
     'castle-roundabout/approach',
     'manor-right/approach','manor-right/clear']
@@ -43,8 +44,7 @@ describe('Salisbury decision routes as authored',()=>{
       // first stage counts at the last.)
       const history=new Map<string,readonly string[]>();
       for(const st of c.stages){for(const seq of st.accepted)expect(assessStage(c,st.id,seq,history).faults,`${st.id}: ${seq.join(', ')}`).toEqual([]);history.set(st.id,st.accepted[0]!)}
-      const worst=c.stages.flatMap(st=>assessStage(c,st.id,st.buttons).faults.map(f=>f.level));
-      expect(worst.some(l=>l==='serious'||l==='dangerous')).toBe(true);
+      expect(everyButtonPasses(c)).toBe(false);
     });
     it(`${route.id} ${c.id}: every button is known, and the scene is set up for each stage`,()=>{
       for(const st of c.stages){

@@ -28,6 +28,8 @@ import landmarks from '../../content/landmarks.json';
 import {giveLanes} from '../../src/world/roadLanes';
 import roadLanes from '../../content/roadLanes.json';
 import {TrafficSignals} from '../../src/world/trafficSignals';
+import {lightsFor} from '../../src/world/roadworks/lights';
+import {placeWorks,worksFootprints} from '../../src/world/roadworks/works';
 import {layoutStreetscape} from '../../src/world/streetscape';
 import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
 
@@ -38,7 +40,7 @@ const DT=1/60;
  * route parks. */
 export function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true):ReturnType<typeof laidOut>{
   // (The last one kept: a route's checks each ask for the same scene, and a large one takes seconds to lay out.)
-  const key=JSON.stringify([route.scene,route.parked??[],clear&&kerbClear(route.scene)]);
+  const key=JSON.stringify([route.scene,route.parked??[],route.works??[],clear&&kerbClear(route.scene)]);
   if(kept?.key!==key){const scene=laidOut(route,clear);kept={key,scene};scene.catch(()=>{kept=null})}
   return kept!.scene;
 }
@@ -50,6 +52,7 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   rightBuildings(place,landmarks as unknown as Landmarks);giveLanes(place,roadLanes);
   place.blocks.push(...routeBlocks(route));
+  if(route.works)place.works=route.works.map(w=>({...w}));
   finishPlace(place,{scene:route.scene,routes:ALL_ROUTES.filter(r=>r.scene===route.scene),clear});
   // (The start settled first, as the app does: which cars keep clear of it decides where all the others stand.)
   settleSpawn(place);
@@ -57,7 +60,8 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   const layout=layoutStreetscape(place)??layoutTownscape(place);
   const signs=layoutSignage(place,layout),colliders=[...place.blocks,...(layout?.colliders??[]),...signs.colliders];
   const furniture=streetFurniture(place,colliders);
-  return {place,layout,signs,kerb:kerbFootprints(layout),furniture,keepClear:[...kerbFootprints(layout),...furniture],obstacles:new StaticObstacles(colliders)};
+  const works=placeWorks(place);
+  return {place,layout,signs,works,kerb:kerbFootprints(layout),furniture,keepClear:[...kerbFootprints(layout),...works.flatMap(worksFootprints),...furniture],obstacles:new StaticObstacles(colliders)};
 }
 type Box={x:number;z:number;heading:number;halfWidth:number;halfLength:number};
 /** The shortest distance between two cars' boxes (metres), corner to corner too; 0 when they touch. */
@@ -82,7 +86,7 @@ export async function asDriven(route:DecisionRoute):Promise<DecisionRoute>{
  */
 /** `skip`: Skip ahead pressed whenever it is offered (as the app does it: the car put there at a standstill, traffic brought in again). */
 export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false){
-  const {place,kerb,keepClear,obstacles}=await loadScene(written);
+  const {place,kerb,keepClear,obstacles,works}=await loadScene(written);
   const path=decisionPath(place,written,keepClear)!;
   // (Standing at its lines, as the app has it: nothing more to do where the caller has done it.)
   const route=withStops(place,written,path);
@@ -90,10 +94,10 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0};
   const learner=()=>({pose:{position:car.position,heading:car.heading},halfWidth:.9,halfLength:2.15,speed:car.speed});
   const actors=new Map(ownWays(place,actorDefs(route)).map(d=>[d.id,new PassingVehicle(d as PassingVehicleActorDef,learner)]));
-  const lights=new TrafficSignals(place);
+  const lights=new TrafficSignals(place,works.filter(w=>w.lights).map(w=>lightsFor(w,()=>background?.inWorks(w)??false)));
   let runner!:DecisionRunner;
   const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
-  const background=traffic>0?new Traffic(place,{count:traffic,buses:2,cycles:2,busStops,parked:[...kerb,...routeParking(route)],learner:()=>({pose:learner().pose,speed:car.speed}),signals:()=>lights.stops,...(seed===undefined?{}:{seed}),
+  const background:Traffic|null=traffic>0?new Traffic(place,{count:traffic,buses:2,cycles:2,busStops,parked:[...kerb,...routeParking(route)],works,learner:()=>({pose:learner().pose,speed:car.speed}),signals:()=>lights.stops,...(seed===undefined?{}:{seed}),
     keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],named:()=>runner?.named()??[],learnerWay:()=>runner?.way()??null,oncoming:true,careful:true,motorbikes:false,range:180,offLimits:startRoads(place,route),
     others:()=>[...actors.values()].filter(a=>a.present).map(a=>({id:a.id,pose:a.pose,speed:a.started?a.speed:0,halfLength:a.size.halfLength,halfWidth:a.size.halfWidth,
       wants:a.wants?{step:a.wants,for:a.wanting}:null,
@@ -196,6 +200,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   background?.reset();
   let closest=Infinity,offRoad=0,closestWho='',redRun=0,stood=0,longestStand=0,met=0,standAt='',nearSum=0,nearSteps=0,aheadSum=0;
   let closestTraffic=Infinity,closestTrafficWho='';const fixedHits:string[]=[];const offAt:string[]=[];const retired:string[]=[];const redAt:string[]=[];const metWho:string[]=[];
+  /** Everyday traffic caught out by a light: over its line at red, and the hardest any braked for one (m/s²). */
+  const caughtAtRed:string[]=[],lineBy=new Map<string,number>(),speedBy=new Map<string,number>();let hardestForLights=0,hardestAt='';
   let skips=0;const heldFor=new Map<string,number>();
   // Steering corrections: the wheel turned back the other way by more than a tenth of a full turn (a weave).
   let reversals=0,lastSteer=0,steerDir=0;
@@ -248,6 +254,21 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       const side=Math.abs((st.lane.x-car.position.x)*fz-(st.lane.z-car.position.z)*fx);
       if(side<2.5&&ahead(before)>0&&ahead(car)<=0){redRun++;redAt.push(`${t.toFixed(1)} s at (${st.lane.x.toFixed(1)}, ${st.lane.z.toFixed(1)})`)}
     }
+    if(background){
+      const why=new Map(background.reasons().map(x=>[x.id,x.why]));
+      for(const c of others()){
+        const was=speedBy.get(c.id),drop=((was??c.speed)-c.speed)/DT;speedBy.set(c.id,c.speed);
+        if(why.get(c.id)==='lights'&&drop>hardestForLights&&drop<20){hardestForLights=drop;hardestAt=`${c.kind} ${c.id} at ${t.toFixed(1)} s (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) ${c.speed.toFixed(1)} m/s`}
+        for(const st of lights.stops){
+          const dx=c.pose.position.x-st.lane.x,dz=c.pose.position.z-st.lane.z;
+          if(Math.abs(dx)>20||Math.abs(dz)>20||Math.cos(st.heading-c.pose.heading)<.9)continue;
+          const hx=Math.sin(st.heading),hz=-Math.cos(st.heading),key=`${c.id}/${st.id}`,front=dx*hx+dz*hz+c.halfLength,before=lineBy.get(key);
+          if(Math.abs(dx*hz-dz*hx)>1.8){lineBy.delete(key);continue}
+          if(before!==undefined&&before<0&&front>=0&&front-before<1&&st.state==='red')caughtAtRed.push(`${c.kind} ${c.id} at ${t.toFixed(1)} s, ${st.id}, ${c.speed.toFixed(1)} m/s`);
+          lineBy.set(key,front);
+        }
+      }
+    }
     // How much traffic is about: background road users within 100 m (averaged over the drive).
     nearSum+=others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<100).length;nearSteps++;
     {const fx=Math.sin(car.heading),fz=-Math.cos(car.heading);aheadSum+=others().filter(c=>{const dx=c.pose.position.x-car.position.x,dz=c.pose.position.z-car.position.z,d=Math.hypot(dx,dz);return d<100&&(dx*fx+dz*fz)/d>.5}).length}
@@ -268,7 +289,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   // (Where each road user ended up, and what held the car last: diagnostics for a drive that did not finish.)
   const final=Object.fromEntries([...actors].map(([id,a])=>[id,`(${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) ${a.started?'started':'waiting'} ${a.speed.toFixed(1)} m/s, pace ${a.pace===null?'-':a.pace.toFixed(2)}, travelled ${a.travelled.toFixed(1)}`]));
   const near=others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<60).map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)}) ${c.speed.toFixed(1)} ${background!.reasons().find(x=>x.id===c.id)?.why}`);
-  return {wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,saidAt,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
+  return {caughtAtRed,hardestForLights,hardestAt,wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,saidAt,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
 }
 
 /**
