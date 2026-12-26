@@ -1,0 +1,39 @@
+{
+ "centre": "newton-abbot",
+ "scene": "newton-abbot-route-1",
+ "had": 1,
+ "made": 4,
+ "sevens": 1,
+ "cars": [],
+ "left": [
+  {
+   "set": "newton-abbot-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "- [traffic] touching: bus traffic-0 heading 189 () and forde-right-car at 1028.9 s (23.7, -107.9) and (23.3, -110.2)"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "newton-abbot-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 187,
+    "out": 1,
+    "as_is": 5,
+    "none_known": 6,
+    "any_distance": 9,
+    "repeats": 43,
+    "two_shared": 11,
+    "faulty": 29
+   },
+   "tries": 4
+  }
+ ],
+ "minutes": 94,
+ "on": "0a70a62b9"
+}
