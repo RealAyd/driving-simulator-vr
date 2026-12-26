@@ -1,5 +1,5 @@
-commit fdc7ddc1bc13d15c63a55be800caf21c217b3ad7
-routes dip@6d143cbddb2af8119dcd475e8bbd948ce13021c6
+commit 79fde7a2c2bf2cf49894894296eaf929686c403f
+routes opens
 others watch
 machines 1
-note g51 frame by frame, both versions
+note what opened too late, step by step
