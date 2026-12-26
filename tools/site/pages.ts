@@ -151,9 +151,9 @@ function listPage(site:Site,pages:ReadonlyMap<string,Listed>):string{
   return page({
     file:LIST,name:'UK test centres',
     title:'UK driving test centres and pass rates | Driving Practice',
-    description:`${site.centres.length} UK driving test centres with postcodes and pass rates. ${pages.size} have practice routes to drive in the simulator. Take a mock test at any of them.`,
+    description:`${site.centres.length} UK driving test centres with postcodes and pass rates, ${pages.size} of them with practice routes to drive in the simulator.`,
     body:`<h1>UK driving test centres</h1>
-<p>${site.centres.length} centres, ${pages.size} with practice routes. You can take a mock test at any of them.</p>
+<p>${site.centres.length} centres, ${pages.size} with practice routes.</p>
 <nav class="letters" aria-label="Letters">${[...letters.keys()].map(l=>`<a href="#${l}">${l}</a>`).join('')}</nav>
 <table><thead><tr><th scope="col">Test centre</th><th scope="col">Postcode</th><th scope="col">Pass rate</th><th scope="col">Practise</th></tr></thead>
 ${[...letters].map(([l,centres])=>`<tbody><tr class="letter" id="${l}"><th colspan="4" scope="rowgroup">${l}</th></tr>
@@ -171,7 +171,7 @@ const llms=(site:Site,pages:ReadonlyMap<string,Listed>)=>`# Driving Practice Sim
 ## Practice
 
 - [Driving Practice Simulator](${ORIGIN}/): Test Route Scenarios (the decisions along a practice route), mock tests with the examiner's directions, Guided Practice (lessons, drills and manoeuvres) and Free Drive.
-- [UK test centres](${ORIGIN}/${LIST}): ${site.centres.length} driving test centres with postcodes and pass rates. Mock tests and free drives at all of them, practice routes at ${pages.size}.
+- [UK test centres](${ORIGIN}/${LIST}): ${site.centres.length} driving test centres with postcodes and pass rates, ${pages.size} of them with practice routes.
 
 ## Test centres with practice routes
 
