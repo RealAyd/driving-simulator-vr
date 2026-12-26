@@ -221,8 +221,9 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       starts:[],
       endAt:p(468.4,525.1),
       selfCancel:false,
-      // The pull-up, and the stretch of Little Glen Road behind it.
-      quiet:[{x:468,z:525,radius:34},{x:500,z:517,radius:30}],
+      // The pull-up, the stretch of Little Glen Road behind it, and the way on ahead: one coming the other way, held at the circle's
+      // edge, went in little by little and was beside the cyclist's way at the question.
+      quiet:[{x:468,z:525,radius:34},{x:500,z:517,radius:30},{x:424,z:545,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(492.5,518.4)},frame:{yaw:-15,pitch:28},state:'On Little Glen Road, past Alderleigh Road.'},
         stopped:{pause:{kind:'stop',at:p(468.4,525.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -278,7 +279,7 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       // (Set going as the car stops at the kerb, 80 m behind it.)
       starts:[{actor:'cyclist',at:p(468.4,525.1),delay:0}],
       endAt:p(437,537.8),
-      quiet:[{x:468,z:525,radius:40},{x:500,z:517,radius:30}],
+      quiet:[{x:468,z:525,radius:40},{x:500,z:517,radius:30},{x:424,z:545,radius:20}],
       place:{
         check:{pause:{kind:'stop',at:p(468.4,525.1)},when:{actor:'cyclist',at:p(483.2,518.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
@@ -399,7 +400,8 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-907.6,557.6),
       // (Set going as the car comes down Leicester Road, so it comes round whatever held the car up on the way.)
-      starts:[{actor:'ring-car',at:p(-907.6,557.6),delay:0}],
+      // (Not sooner: everyday cars ahead of the learner's stood at the line for it, and it waited for the learner's car behind them.)
+      starts:[{actor:'ring-car',at:p(-907.5,580),delay:0}],
       endAt:p(-919.9,604),
       // The entry, the roundabout's north side, where the green car comes round from the Blaby Bypass, the Bypass's way in,
       // and Leicester Road into Blaby, where it goes.
