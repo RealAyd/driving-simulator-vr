@@ -296,6 +296,8 @@ const BACK_CLEAR=30;
 /** A route's road user sets off only with no background car this near the start of its way (metres; further for a
  * longer vehicle, as a bus, its middle a good way from its ends). */
 const ACTOR_START_CLEAR=8;
+/** And with this much room (metres) to one that only goes by, in the other lane. */
+const START_ROOM=.3;
 /** A car's half-length (metres), the measure ACTOR_START_CLEAR is for. */
 const CAR_HALF=2.3;
 /** Driving back to the centre, stood this long (seconds) held by background traffic, one road user after another (a
@@ -1287,9 +1289,9 @@ export class DecisionRunner{
         if(moment&&!atLine&&this.oneBetween(s,moment.place)){if(moment.place.pause.kind==='moving')this.footHeld=moment.place;continue}
         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
         // (One going by the other way in its own lane is not on it: with a stream of those the van that is to be close behind set off 100 m
-        // back. Brentwood 2, London Road.)
+        // back. Brentwood 2, London Road. Right beside it, it is let by first: a bus and the car were in each other. Nuneaton 1.)
         const who=this.route.actors.find(a=>a.id===st.actor),from=who?.path[0];
-        const onStart=who&&from&&!who.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)&&!(who.kind!=='pedestrian'&&this.passesBy(q,who.path,0))):[];
+        const onStart=who&&from&&!who.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)&&!(who.kind!=='pedestrian'&&this.passesBy(q,who.path,0)&&!this.besideStart(q,who.path))):[];
         if(onStart.length){
           // (Traffic standing there a while, parked or queued, so it would never set off: that traffic turns off.)
           const t=(this.startBlocked.get(key)??0)+1/60;this.startBlocked.set(key,t);
@@ -1604,6 +1606,11 @@ export class DecisionRunner{
     for(let d=Math.max(0,at-NEARER_CLEAR*1.5);d<=at+NEARER_CLEAR*1.5;d++){const p=pointAt(path,d),off=Math.hypot(p.x-o.x,p.z-o.z);if(off<near){near=off;on=d}}
     const a=pointAt(path,Math.max(0,on-1)),b=pointAt(path,on+1),l=Math.hypot(b.x-a.x,b.z-a.z);
     return near>=OWN_LANE&&l>0&&((b.x-a.x)*Math.sin(o.heading)-(b.z-a.z)*Math.cos(o.heading))/l<-.8;
+  }
+  /** Whether an everyday car is so near where a road user's way begins that the two would touch (START_ROOM metres). */
+  private besideStart(o:{x:number;z:number;heading:number;halfWidth?:number;halfLength?:number},path:readonly Vec2[]):boolean{
+    const a=pointAt(path,0),b=pointAt(path,1);
+    return nearer({x:a.x,z:a.z,heading:Math.atan2(b.x-a.x,-(b.z-a.z)),halfWidth:HALF_WIDTH,halfLength:CAR_HALF},{x:o.x,z:o.z,heading:o.heading,halfWidth:o.halfWidth??HALF_WIDTH,halfLength:o.halfLength??CAR_HALF},START_ROOM);
   }
   /** Whether the car is to stand for the question it is at where it stands for the one a road user of the next challenge is about. */
   private sameStand(c:ChallengeDef,next:ChallengeDef,id:string):boolean{
