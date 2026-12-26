@@ -1,7 +1,7 @@
 // One part of the final pass, on the version in this folder (run from its root):
 //   node <where this is>/run.mjs <part, or a file with one as JSON> <result file>
 // The file has a line for each command run (`# tool: how it ended`) and, after it, `tool | what it found`. Beside it, with .drives for
-// .txt, every drive written down (lines.mjs).
+// .txt, every drive written down (lines.mjs); and with .failures, all that a failed browser test said.
 import {spawn} from 'node:child_process';
 import {appendFileSync,existsSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -42,11 +42,16 @@ function failedIn(text){
     return [name,[...new Set(block)].slice(0,7).join(' ').slice(0,600)];
   }))];
 }
+/** All that each failed browser test said (40 lines at the most), beside the result file, with .failures for .txt. */
+function keep(text,when=''){
+  const ls=plain(text).split('\n'),heads=ls.flatMap((l,i)=>/^\s+\d+\) /.test(l)?[i]:[]);
+  if(heads.length)appendFileSync(to.replace(/\.txt$/,'')+'.failures',heads.map((at,i)=>[...when?[`(${when})`]:[],...ls.slice(at,heads[i+1]).filter(l=>l.trim()).slice(0,40),''].join('\n')).join('\n'));
+}
 /** Those that failed, once more by themselves: twice wrong counts; right this time is a slow machine's, listed as such. */
 const alone=()=>new Promise(done=>{
   let text='';
   const p=spawn('bash',['-c','npx playwright test --last-failed'],{env:{...process.env,TMP}}),add=d=>{text+=d};
-  p.stdout.on('data',add);p.stderr.on('data',add);p.on('close',()=>done({again:new Map(failedIn(text)),ran:/^\s+\d+ (passed|failed)/m.test(plain(text))}));
+  p.stdout.on('data',add);p.stderr.on('data',add);p.on('close',()=>{keep(text,'again, alone');done({again:new Map(failedIn(text)),ran:/^\s+\d+ (passed|failed)/m.test(plain(text))})});
 });
 
 let n=0;
@@ -72,6 +77,7 @@ function run({tool,cmd:written}){
         // (Ended well with no test: an older version, and none of these routes in it yet.)
         if(!tests.length)found.push(code?`NOTHING RAN: ${said(suites[0]?.message??'no report')}`:'NOTHING RAN: none of these is there');
       }else if(c.browser){
+        keep(text);
         found=failedIn(text).map(([name,said])=>`${name} => ${said}`);
         ran=(plain(text).match(/^\s+\d+ (passed|failed|flaky|skipped|did not run).*$/gm)??[]).map(l=>l.trim()).join(', ');
         if(found.length&&!process.env.ONCE){
