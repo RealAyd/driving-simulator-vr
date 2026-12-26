@@ -3,6 +3,7 @@ import {parseLocation,type Location} from '../../src/contracts';
 import {RoadNetwork} from '../../src/test/route';
 import {routeLanePath} from '../../src/test/routePath';
 import {surfaceAt,roadHalfWidth} from '../../src/world/roadGeometry';
+import {offRing,ringIslands} from '../../src/world/roundaboutIslands';
 import {drivingView,roundaboutRings,prepareRoundabouts} from '../../src/world/roundabouts';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
@@ -94,4 +95,21 @@ describe('roundabouts',()=>{
     expect(ringSaid/Math.max(1,said)).toBeGreaterThan(.95);
     expect(off/Math.max(1,points)).toBeLessThan(.005);
   },900_000);
+});
+
+it('the island of a long roundabout comes up to the road all the way round, also where its ring bends or gets narrower',async()=>{
+  const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+  // (The Hardwick, the Green Man, Coppins Bridge, and three smaller: its edge ran straight across their corners.)
+  for(const scene of ['kings-lynn-route-1','wanstead-london-route-1','newport-isle-of-wight-route-1','nelson-route-1','hinckley-route-1','yeovil-route-1']){
+    const l=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location) as Location;prepareRoundabouts(l);
+    const long=ringIslands(l).filter(i=>i.ring.line.some(p=>Math.abs(Math.hypot(p.x-i.ring.position.x,p.z-i.ring.position.z)-i.ring.radius)>i.ring.radius*.35));
+    expect(long.length,scene).toBeGreaterThan(0);
+    let worst=0,over=0,back=0;
+    for(const {ring,outline} of long)outline.forEach((p,i)=>{
+      const q=outline[(i+1)%outline.length]!,r=outline[(i+2)%outline.length]!,n=Math.ceil(Math.hypot(q.x-p.x,q.z-p.z)*4);
+      for(let k=0;k<n;k++){const off=offRing(ring,{x:p.x+(q.x-p.x)*k/n,z:p.z+(q.z-p.z)*k/n});worst=Math.max(worst,off);over=Math.max(over,-off)}
+      if(Math.min(Math.hypot(q.x-p.x,q.z-p.z),Math.hypot(r.x-q.x,r.z-q.z))<1&&(q.x-p.x)*(r.x-q.x)+(q.z-p.z)*(r.z-q.z)<0)back++;
+    });
+    expect(worst,`${scene}: off the road`).toBeLessThan(.45);expect(over,`${scene}: on the road`).toBeLessThan(.15);expect(back,`${scene}: doubles back`).toBe(0);
+  }
 });

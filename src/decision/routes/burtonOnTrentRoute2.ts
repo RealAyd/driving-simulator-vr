@@ -52,7 +52,7 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
   id:'burton-on-trent-2',
   title:'Burton on Trent: Clays Lane and Branston',
   scene:'burton-on-trent-route-2',
-  briefing:'Burton on Trent, Clays Lane and Branston: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Burton on Trent, Clays Lane and Branston: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:493.0,z:-392.2,headingDeg:216.9},
   // The test centre's way out, the Wellington Park roundabout, Wellington Park to the Wellington Road lights, Wellington
   // Road south-west to its roundabout, the way down to the Eighth Avenue roundabout, Eighth Avenue, Clays Lane south
