@@ -7,7 +7,7 @@ import {looksOf,policeMarks,workShape,type Geometry} from '../../src/assets/work
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {routeParking,startRoads} from '../../src/decision/plan';
 import {boxesOverlap,overlapDepth} from '../../src/world/obstacles';
-import {parkVans} from '../../src/world/parkedVans';
+import {SEEN,parkVans,vanToLine} from '../../src/world/parkedVans';
 import {pointAtAlong,surfaceAt} from '../../src/world/roadGeometry';
 import {roadLength} from '../../src/world/roadParts';
 import type {Works} from '../../src/world/roadworks/works';
@@ -198,6 +198,18 @@ describe('vans at the kerb',()=>{
     expect(faces.length).toBeGreaterThan(10);
     for(const c of vans)for(const p of faces)expect(Math.hypot(p.x-c.x,p.z-c.z),p.id).toBeGreaterThan(19);
   });
+});
+
+describe('vans at the kerb and the questions',()=>{
+  // (Nuneaton 1, a van stood right across the line to the one about to cross; Newtownards 1, a metre from it.)
+  it.each(['nuneaton-1','newtownards-1'])('none between the car and what a question is about, nor close by that line (%s)',async id=>{
+    const {place,layout,signs}=await loadScene(ALL_ROUTES.find(r=>r.id===id)!);
+    parkVans(place,layout!,signs);
+    const vans=layout!.cars.filter(c=>c.van),seen=place.gather!.seen!;
+    expect(vans.length).toBeGreaterThan(5);
+    expect(seen.length).toBeGreaterThan(10);
+    expect(vans.filter(c=>seen.some(([a,b])=>vanToLine(c,c.van!.as,a,b)<SEEN)).map(c=>c.id)).toEqual([]);
+  },120_000);
 });
 
 describe('their shapes',()=>{
