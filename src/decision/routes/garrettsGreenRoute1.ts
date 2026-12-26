@@ -65,7 +65,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   // the splitter islands' noses. Pulled in to the kerb on Mackadown Lane, south of the low bridge (no cars parked along
   // it here: room for the cyclist to pass). And kept off the inside corner turning from Granby Avenue into the test
   // centre.
-  shifts:[{from:p(-416.2,-649.9),to:p(-429,-662.4),left:.8},{from:p(516.4,-10.9),to:p(517.1,19),left:.5},
+  shifts:[{from:p(119.3,-886.4),to:p(124.8,-888.7),left:-0.45,ease:8},{from:p(-416.2,-649.9),to:p(-429,-662.4),left:.8},{from:p(516.4,-10.9),to:p(517.1,19),left:.5},
     {from:p(-47.2,877.6),to:p(-59.2,886.5),left:.8},{from:p(206.1,-11.5),to:p(212.4,-12.1),left:-.8},
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
     ],

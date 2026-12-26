@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (Where the car waits to turn: the oncoming car, not the map, sets when it gets there.)
   'gipton-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-528.2,490.5)},when:{actor:'oncoming-car',at:p(-563.5,474.9)},frame:{yaw:0,pitch:40,shift:-3},
     state:'Waiting at the Gipton Approach lights to turn right.'}},
-  'selby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(13.1,412.6)},lights:'red',when:{actor:'selby-pedestrian',at:p(-24.4,434.2)},frame:{yaw:0,pitch:52,shift:6},
+  'selby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(15.7,410.9)},lights:'red',when:{actor:'selby-pedestrian',at:p(-24.4,434.2)},frame:{yaw:0,pitch:52,shift:6},
     state:'Approaching the Selby Road lights. They are red.'}}
 };
 
@@ -458,7 +458,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       // The lights, the approach to them, and York Road through the junction (one set of lights).
       quiet:[{x:-25,z:432,radius:22},{x:10,z:413,radius:16},{x:-70,z:460,radius:22},{x:-110,z:478,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(13.1,412.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Selby Road lights.'},
+        approach:{pause:{kind:'moving',at:p(15.7,410.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Selby Road lights.'},
         line:{pause:{kind:'stop',at:p(-18.6,430.2)},lights:'red',when:{actor:'selby-pedestrian',at:p(-24.4,434.2)},frame:{yaw:0,pitch:30},state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(-18.6,430.2)},lights:'red',when:{actor:'selby-pedestrian',at:p(-27.4,428.9)},frame:{yaw:0,pitch:30},state:'Still at the lights.'}
       },

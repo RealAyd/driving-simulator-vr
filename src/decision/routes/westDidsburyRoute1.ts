@@ -39,7 +39,7 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
       endAt:p(-276.7,176.4),
       quiet:[{x:-432,z:82,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-460.2,61.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the lights on Barlow Moor Road. They are red.'},
+        approach:{pause:{kind:'moving',at:p(-465.6,58.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the lights on Barlow Moor Road. They are red.'},
         clear:{pause:{kind:'stop',at:p(-442.8,73.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
