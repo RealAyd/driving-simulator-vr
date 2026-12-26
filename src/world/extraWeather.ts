@@ -52,7 +52,7 @@ export class ExtraWeather{
     if(!wet){this.map?.dispose();this.map=null;this.noise?.dispose();this.noise=null}
     this.windscreen=keep(wet,this.windscreen,()=>new Windscreen(scene,this.cockpit,this.doorMirrors,this.quality));
     this.windscreen?.fall(white?'snow':c.heavy?'heavy':'rain');
-    this.windscreen?.look(sky.horizon,dark?new Color3(.05,.05,.055):c.time==='dusk'?new Color3(.16,.16,.18):new Color3(.27,.28,.29),c.time!=='day');
+    this.windscreen?.look(dark?new Color3(.3,.27,.23):sky.horizon,dark?new Color3(.15,.135,.12):c.time==='dusk'?new Color3(.16,.16,.18):new Color3(.27,.28,.29),c.time!=='day');
     // (Snow is driven slower in, and slush is not thrown as high: no spray.)
     this.spray=keep(c.rain,this.spray,()=>phone?new Spray(scene,5,16):new Spray(scene,8,30));
     this.spray?.look(dark?new Color3(.24,.23,.22):sky.horizon.scale(1.02));
