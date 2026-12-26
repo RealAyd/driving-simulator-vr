@@ -15,7 +15,7 @@ const node=(tool,args,ids)=>`node tools/centres/${tool}.mjs ${args.replace('{}',
 /** By check: the commands that ask again about these finds. (said_earlier needs every drive there is: not asked.) */
 const ASK={
   drives:fs=>DRIVES.flatMap(d=>chunks([...new Set(fs.filter(f=>new RegExp(d).test(keyOf(f))).map(routeOf))],3).map(ids=>`ROUTES=${ids.join(',')} ${vitest('unit/decisionDrive.centre')} -t ${q(d)}`)),
-  browser:fs=>chunks([...new Set(fs.map(f=>f.split(' › ').at(-1)))],4).map(ts=>`npx playwright test -g ${q(ts.map(t=>t.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')).join('|'))}`),
+  browser:fs=>chunks([...new Set(fs.map(f=>keyOf(f).split(' › ').at(-1)))],4).map(ts=>`npx playwright test -g ${q(ts.map(t=>t.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')).join('|'))}`),
   freeDriveAll:fs=>chunks([...new Set(fs.map(f=>f.split(': ')[0]))],20).map(ps=>`FREE_SECONDS=100 FREE_PLACES=${q(ps.join(';'))} ${FREE}`),
   firstInLine:by(ids=>`FIRST=${ids} ${vitest('unit/firstInLine')}`,5),stopLines:()=>[1,2,3].map(k=>`STOPS=all PART=${k}/3 ${vitest('unit/stopLines')}`),pullUpKerb:by(ids=>`PULLUPS=${ids} ${vitest('unit/pullUpKerb')}`,40),
   vehicleWays:by(ids=>`WAYS=${ids} ${vitest('unit/vehicleWays')}`,60),solidWays:by(ids=>`SOLID=${ids} ${vitest('unit/solidWays')}`,60),kerbClear:by(ids=>`KERB=${ids} ${vitest('unit/kerbClear')}`,40),

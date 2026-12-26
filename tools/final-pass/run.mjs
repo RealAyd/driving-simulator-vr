@@ -56,7 +56,12 @@ function run({tool,cmd:written}){
         if(!tests.length)found.push(code?`NOTHING RAN: ${said(suites[0]?.message??'no report')}`:'NOTHING RAN: none of these is there');
       }else if(c.browser){
         // (The list at the end: "  1) tests/browser/x.spec.ts:10:3 › title".)
-        found=[...new Set(plain(text).split('\n').filter(l=>/^\s+\d+\) /.test(l)).map(l=>l.replace(/^\s+\d+\) (\[[^\]]*\] › )?/,'').replace(/:\d+:\d+ ›/,' ›').replace(/ ─+$/,'').trim()))];
+        // (And what it said: its first error, with what it wanted and got.)
+        const ls=plain(text).split('\n'),heads=ls.flatMap((l,i)=>/^\s+\d+\) /.test(l)?[i]:[]);
+        found=[...new Map(heads.map((at,i)=>{
+          const name=ls[at].replace(/^\s+\d+\) (\[[^\]]*\] › )?/,'').replace(/:\d+:\d+ ›/,' ›').replace(/ ─+$/,'').trim(),block=ls.slice(at+1,heads[i+1]).map(l=>l.trim()).filter(l=>/^(Error|Test timeout|Locator|Expected|Received|Timeout|> \d+ \|)/.test(l));
+          return [name,`${name} => ${[...new Set(block)].slice(0,7).join(' ').slice(0,600)}`];
+        })).values()];
         ran=(plain(text).match(/^\s+\d+ (passed|failed|flaky|skipped|did not run).*$/gm)??[]).map(l=>l.trim()).join(', ');
         if(!ran)found.push(`NOTHING RAN: ${plain(text).trim().split('\n').at(-1)}`);
       }else{
