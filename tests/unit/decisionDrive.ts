@@ -135,7 +135,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       return on>=0||hides?[{id:c.id,kind:c.kind,on:on<0?null:on,speed:c.speed,why:background!.reasons().find(x=>x.id===c.id)?.why??''}]:[];
     });
   };
-  const pauses:Array<{front:ReturnType<typeof inFront>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
+  /** `signal`: the learner's, as the question comes. */
+  const pauses:Array<{signal:string;front:ReturnType<typeof inFront>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
     /** Everyone on the move or about then: the route's own that have set off, and the traffic within 130 m. */
     own:Array<{id:string;x:number;z:number;speed:number;travelled:number}>;traffic:Array<{id:string;kind:string;colour:string;x:number;z:number;heading:number;speed:number}>}>=[];
   let driven=0;
@@ -174,7 +175,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         // (Within 45 m: what is in the picture; one far up the road is not.)
         return dx*fx+dz*fz>-3&&Math.hypot(dx,dz)<45&&towards&&p.challenge.quiet.some(q=>Math.hypot(c.pose.position.x-q.x,c.pose.position.z-q.z)<q.radius);
       });
-      pauses.push({own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
+      pauses.push({signal:signals.at(-1)??'off',own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
         traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
         user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started,present:a.present,heading:a.pose.heading,speed:a.started?a.speed:0}])),
         lights:lights.stops.filter(q=>Math.hypot(q.lane.x-car.position.x,q.lane.z-car.position.z)<90).map(q=>({x:q.lane.x,z:q.lane.z,heading:q.heading,state:q.state})),
@@ -293,6 +294,18 @@ export function misplaced(p:Awaited<ReturnType<typeof drive>>['pauses'][number])
   if(p.at.place.pause.kind!=='stop'||u.left<0)return who;
   if(p.at.stage.safe==='go')return u.meets===null?null:`${who}, not yet out of the car's way`;
   return u.meets!==null&&u.meets>=u.speed?null:`${who}, already in the car's way or not coming`;
+}
+
+/** What a question's words say its lights show: of the lights, not of a car or a road's name ("on Green Lane"). */
+const COLOUR_SAID=/\b(?:are|is|at|on|to|turned|gone|stay) (red|green|amber)\b(?! [A-Z])/;
+/** What is wrong with the learner's own lights at a pause, if anything: another colour than the question's words say, or, where they name
+ * none, than it is set to be asked at. (Red and amber is neither.) */
+export function miscoloured(p:Awaited<ReturnType<typeof drive>>['pauses'][number]):string|null{
+  const l=p.at.challenge.lights,set=p.at.place.lights,moving=p.at.place.pause.kind==='moving';
+  const said=COLOUR_SAID.exec(p.at.place.state)?.[1]??(set==='late-amber'?'amber':set==='red'&&!moving?undefined:set);
+  if(!l||!said)return null;
+  const own=p.lights.map(q=>({...q,off:Math.hypot(q.x-l.x,q.z-l.z)})).sort((a,b)=>a.off-b.off)[0],shows=own&&own.off<15?own.state:'nothing';
+  return shows===said?null:`${p.at.challenge.id}/${p.at.stage.id}: said to be ${said}, the lights show ${shows}`;
 }
 
 export const segDistance=(a:{x:number;z:number},b:{x:number;z:number},p:{x:number;z:number})=>{

@@ -124,6 +124,8 @@ const CHEVRON_HEIGHT=.6,CHEVRON_BOTTOM=.5;
 const CHEVRON_ROOM=.65;
 /** A sign is this much wider for the drivers who are to read the lights beyond it (metres each side). */
 const BESIDE_LIGHT=.15;
+/** Right before a light's face: this near (metres), over the height its lamps are at. */
+const BEFORE_LIGHT=2.5,LAMPS_FOOT=2.1,LAMPS_TOP=3;
 /** Petrol station canopy: the depth of its edge fascia, and where the pump islands stand (share of its length out
  * from the middle; metres either side of the centre line). */
 export const CANOPY_FASCIA=.9,PUMP_ALONG=.32,PUMP_APART=1;
@@ -193,7 +195,14 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   const offRoad=(p:Vec2,room:number)=>!roadWithin(location,p,room);
   // Not between the drivers coming to lights and the near one, nor right beside it as they see it (lightView.ts).
   const views:LightView[]=location.signals.length?lightViews(location):[];
-  const hidesLight=(p:Vec2,normal:Vec2,width:number,from:number,to:number,of=views)=>of.some(v=>Math.hypot(v.light.x-p.x,v.light.z-p.z)<45&&hides(v,{x:p.x,z:p.z,half:width/2+BESIDE_LIGHT,from,to,normal})>0);
+  // (Nor, but for a name plate, right before its face, whoever looks: a car waiting in the junction to turn right looks at it from nowhere on its way in. Leeds, York Road.)
+  // (`near`: not where a sign has no other place at all.)
+  let near=true;
+  const before=(v:LightView,p:Vec2,from:number,to:number)=>{
+    const dx=p.x-v.light.x,dz=p.z-v.light.z;
+    return Math.hypot(dx,dz)<BEFORE_LIGHT&&-dx*Math.sin(v.stop.heading)+dz*Math.cos(v.stop.heading)>.2&&from<LAMPS_TOP&&to>LAMPS_FOOT;
+  };
+  const hidesLight=(p:Vec2,normal:Vec2,width:number,from:number,to:number,of=views)=>of.some(v=>Math.hypot(v.light.x-p.x,v.light.z-p.z)<45&&(near&&of===views&&before(v,p,from,to)||hides(v,{x:p.x,z:p.z,half:width/2+BESIDE_LIGHT,from,to,normal})>0));
   // What a sign may stand behind, and the signs already placed that it may stand before: of the places with room for it, the first where
   // it is seen all the way by those who come to it and hides none of those (else where the least is hidden).
   const things:Thing[]=[...lamps.map(l=>({x:l.x,z:l.z,half:.09,from:0,to:6})),
@@ -340,7 +349,10 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
         }
       }
     };
-    return bestOf(places(2.5,false),size,SIGN_BOTTOM,least)||bestOf(places(1.2,true),size,SIGN_BOTTOM,least);
+    const put=()=>bestOf(places(2.5,false),size,SIGN_BOTTOM,least)||bestOf(places(1.2,true),size,SIGN_BOTTOM,least);
+    if(put())return true;
+    near=false;const placed=put();near=true;
+    return placed;
   };
   // STOP and GIVE WAY signs, beside the line, where the map has one (unsigned give way lines have none).
   yield;

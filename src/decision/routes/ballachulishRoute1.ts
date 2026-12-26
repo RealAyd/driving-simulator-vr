@@ -129,6 +129,7 @@ export const BALLACHULISH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(-278.8,-161.5),
       starts:[{actor:'village-left-pedestrian',at:p(-278.8,-161.5),delay:0}],
       endAt:p(-368.4,-98.4),
+      laneClear:true,
       quiet:[{x:-369,z:-132,radius:20},{x:-372,z:-143,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-340.8,-150.1)},frame:{yaw:0,pitch:22},state:'On the A82, the village road ahead on the left.'},
