@@ -345,6 +345,9 @@ export class NarrowPlaces{
       let line=start-(w.dir>0?part.before:part.after)-m.halfLength;
       // (Its wait is off this road, before it, or with its back still in the junction: at the end of the one before.)
       if(w.mouth!==undefined&&w.mouth>=0&&line<w.off+m.halfLength+BACK_CLEAR||w.mouth!==undefined&&line<w.off)line=Math.min(line+m.halfLength,w.mouth)-m.halfLength;
+      // (Joining this road part way along it: at the end of its own, where it can still wait. Its line lay behind it, and it was taken for in already.
+      // Durham 2, St John's Road from St John's Court.)
+      if(w.mouth!==undefined&&w.mouth>=0&&start<w.off)line=w.mouth-m.halfLength;
       // (One that runs on from this road into the next is one place still.)
       const same=ahead?.find(a=>a.part.place===part.place&&a.dir===dir);
       if(same){same.line=Math.min(same.line,line);same.start=Math.min(same.start,start);same.end=Math.max(same.end,end)}
