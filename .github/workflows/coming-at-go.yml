@@ -20,9 +20,9 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 6
       matrix:
-        machine: [1,2,3,4,5,6,7,8]
+        machine: [1,2,3,4,5,6]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,7 +34,7 @@ jobs:
           mkdir out
           for p in 1 2 3 4; do
             part=$(( (MACHINE-1)*4+p ))
-            COMING=all PART=$part/32 OUT=out/$part.jsonl npx vitest run tests/unit/comingAtGo.test.ts --testTimeout=36000000 > out/$part.log 2>&1 &
+            COMING=all PART=$part/24 OUT=out/$part.jsonl npx vitest run tests/unit/comingAtGo.test.ts --testTimeout=36000000 > out/$part.log 2>&1 &
           done
           wait
           grep -h "Tests " out/*.log
