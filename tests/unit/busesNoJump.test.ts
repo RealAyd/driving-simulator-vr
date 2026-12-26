@@ -35,3 +35,30 @@ it('a bus goes on smoothly over short pieces of road: it never jumps',async()=>{
   expect(went).toBeGreaterThan(1000);
   expect(jumps).toEqual([]);
 },120_000);
+
+/** And backing over them, round the corner it came by: its back axle was put on the road it had just left, and it turned end for end. */
+it('a bus backs smoothly over short pieces of road: it never turns round at once',async()=>{
+  type Leg={road:{id:string}|null;lengths:number[]};
+  type Driver={car:{id:string;kind:string;visible:boolean;speed:number;pose:{position:{x:number;z:number};heading:number}};leg:Leg;next?:Leg|null;upcoming?:Leg|null|undefined;s:number;lat:number;backing?:object|undefined;yieldTo?:object|undefined};
+  const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+  const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/scenes/west-wickham-london-route-4.json.gz')).toString()).location);
+  prepareRoundabouts(loc);
+  const traffic=new Traffic(loc,{count:1,buses:1,parked:[],learner:()=>({pose:{position:{x:-560,y:0,z:-740},heading:0},speed:0}),seed:1}) as unknown as
+    {drivers:Driver[];legOf(r:object,dir:1|-1,at:undefined,kind:string):Leg;choose(l:Leg,...a:unknown[]):Leg|null;place(d:Driver):void;fixedUpdate(dt:number):void};
+  const way=['links-way-607714716','links-way-1579632137','links-way-1579632121','south-eden-park-road-1579632117'].map(id=>traffic.legOf(loc.roads.find(r=>r.id===id)!,1,undefined,'bus'));
+  traffic.choose=leg=>way[way.indexOf(leg)+1]??null;
+  const bus=traffic.drivers.find(d=>d.car.kind==='bus')!;
+  Object.assign(bus,{leg:way[0],next:null,upcoming:undefined,s:way[0]!.lengths.at(-1)!-25,lat:1.75});bus.car.visible=true;bus.car.speed=4;traffic.place(bus);
+  for(let t=0;t<40&&!(bus.leg===way[2]&&bus.s>4);t+=1/30)traffic.fixedUpdate(1/30);
+  expect(bus.leg).toBe(way[2]);
+  let was=bus.car.pose,back=0,most=0,turned=0;const from=was.position;
+  for(let t=0;t<20;t+=1/30){
+    bus.yieldTo=undefined;bus.backing={for:'learner',moved:0,least:99};
+    traffic.fixedUpdate(1/30);
+    const now=bus.car.pose,p=now.position;
+    most=Math.max(most,Math.hypot(p.x-was.position.x,p.z-was.position.z));turned=Math.max(turned,1-Math.cos(now.heading-was.heading));back=Math.max(back,Math.hypot(p.x-from.x,p.z-from.z));was=now;
+  }
+  expect(back).toBeGreaterThan(12);
+  expect(most).toBeLessThan(1);
+  expect(turned).toBeLessThan(.2);
+},60_000);

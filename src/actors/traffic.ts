@@ -3503,11 +3503,12 @@ export class Traffic implements SimModule{
     // (Back at the start of its road: on round the corner it came by, across the junction, and on to the road before.)
     if(d.s<.001&&this.backsRound(d)){
       const {from,via,to}=d.bend!,next=via??to,across=d.leg.road?this.connector(from,next):null,l=across?.lengths.at(-1)??0;
-      if(across&&l>.1){d.lat+=across.lane-laneAt(d.leg,0);d.leg=across;d.next=next;d.s=l;d.came=d.came?.slice(1)}
+      if(across&&l>.1){d.lat+=across.lane-laneAt(d.leg,0);d.leg=across;d.next=next;d.s=l;d.came=d.came?.slice(1);if(d.past)d.past=d.past.slice(1)}
       else{
         const end=from.lengths.at(-1)!;
         d.lat+=laneAt(from,end)-(d.leg.road?laneAt(d.leg,0):d.leg.lane);
-        d.came=d.came?.slice(d.leg.road?2:1);d.s=end;d.leg=from;d.next=null;d.signal=this.signalFor(from,next);
+        // (And what a bus has behind it: its back axle was put on the road it had just left, and it faced the other way at once. West Wickham.)
+        const gone=d.leg.road?2:1;d.came=d.came?.slice(gone);if(d.past)d.past=d.past.slice(gone);d.s=end;d.leg=from;d.next=null;d.signal=this.signalFor(from,next);
       }
       d.upcoming=d.leg.road?next:undefined;d.atLine=undefined;d.ringEdge=undefined;
     }
