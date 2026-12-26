@@ -20,6 +20,9 @@ export interface Site{
   /** The centres that can be driven. */
   centres:readonly Centre[];
   offers:readonly Offer[];
+  /** The centres whose map is too small for a mock test worth the name, under three directions: a free drive is offered instead
+   * (short-mock-tests.json, kept true by tests/unit/shortMockTests.test.ts). */
+  shortTests:readonly string[];
   /** The legal pages' file names (public/legal). */
   legal:readonly string[];
 }
@@ -110,9 +113,12 @@ ${body}
 const legalName=(file:string)=>file[0]!.toUpperCase()+file.slice(1,-'.html'.length);
 const OURS='<p class="small">Practice routes are ours, built from map data. They are not official DVSA routes.</p>';
 
+/** What a visitor can drive at a centre besides practice routes: its link in the app, and what it is. */
+const drives=(site:Site,c:Centre)=>site.shortTests.includes(c.name)?{to:`drive/${slug(c.name)}`,what:'free drive'}:{to:`test/${slug(c.name)}`,what:'mock test'};
+
 function centrePage(c:Listed,site:Site,pages:ReadonlyMap<string,Listed>,average:string):string{
-  const name=esc(c.name),mock=`../test/${slug(c.name)}`,routes=count(c.routes.length,'practice route');
-  const intro=`Practise for your driving test at ${c.name}: ${routes}`,on=` on roads such as ${and(signed(c.routes[0]!.main_roads).slice(0,2))}`,also=', mock tests and free drives.';
+  const name=esc(c.name),free=`../drive/${slug(c.name)}`,mock=drives(site,c).what==='mock test'?`../test/${slug(c.name)}`:null,routes=count(c.routes.length,'practice route');
+  const intro=`Practise for your driving test at ${c.name}: ${routes}`,on=` on roads such as ${and(signed(c.routes[0]!.main_roads).slice(0,2))}`,also=mock?', mock tests and free drives.':', and free drives.';
   const rate=c.passRate===null?'':` Pass rate ${percent(c.passRate)}.`;
   const facts=[c.postcode?['Postcode',c.postcode]:[],c.passRate===null?[]:['Pass rate',percent(c.passRate)],c.passRate===null?[]:['Car tests',c.tests.toLocaleString('en-GB')]].filter(f=>f.length);
   const near=site.centres.filter(o=>o.name!==c.name).map(o=>({o,far:miles(c,o)})).sort((a,b)=>a.far-b.far).slice(0,5);
@@ -122,8 +128,8 @@ function centrePage(c:Listed,site:Site,pages:ReadonlyMap<string,Listed>,average:
     description:fitting(DESCRIPTION_MAX,intro+on+also+rate,intro+on+also,intro+also+rate,intro+also),
     about:{'@type':'Place',name:`${c.name} driving test centre`,address:{'@type':'PostalAddress',...(c.postcode?{postalCode:c.postcode}:{}),addressCountry:'GB'}},
     body:`<h1>${name} driving test centre: practice routes</h1>
-<p>Drive the roads round the centre in a 3D simulator. Make the decisions along a practice route, follow the examiner's directions in a mock test, or explore in a <a href="../drive/${slug(c.name)}" rel="nofollow">free drive</a>.</p>
-<p class="go"><a href="../scenario/${c.key}" rel="nofollow">Practise at ${name}</a><a href="${mock}" rel="nofollow">Take a mock test</a></p>
+<p>Drive the roads round the centre in a 3D simulator. Make the decisions along a practice route${mock?`, follow the examiner's directions in a mock test, or explore in a <a href="${free}" rel="nofollow">free drive</a>`:', or explore in a free drive'}.</p>
+<p class="go"><a href="../scenario/${c.key}" rel="nofollow">Practise at ${name}</a>${mock?`<a href="${mock}" rel="nofollow">Take a mock test</a>`:`<a href="${free}" rel="nofollow">Free drive</a>`}</p>
 <dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v!)}</dd></div>`).join('')}</dl>${c.passRate===null?'':`
 <p class="small">${YEAR}. The pass rate for all test centres was ${average}.</p>`}
 <h2>${routes}</h2>
@@ -131,8 +137,8 @@ function centrePage(c:Listed,site:Site,pages:ReadonlyMap<string,Listed>,average:
 ${OURS}
 <h2>Nearest test centres</h2>
 <ul class="rows">${near.map(({o,far})=>{
-      const own=pages.get(o.name);
-      return `<li><a href="${own?`${own.key}.html"`:`../test/${slug(o.name)}" rel="nofollow"`}><i>${far.toFixed(far<10?1:0)} miles</i><b>${esc(o.name)}</b>${own?'':' mock test'}</a></li>`;
+      const own=pages.get(o.name),other=drives(site,o);
+      return `<li><a href="${own?`${own.key}.html"`:`../${other.to}" rel="nofollow"`}><i>${far.toFixed(far<10?1:0)} miles</i><b>${esc(o.name)}</b>${own?'':` ${other.what}`}</a></li>`;
     }).join('')}</ul>
 <p class="small">Distances are in a straight line.</p>
 <h2>Book your driving test</h2>
@@ -145,8 +151,8 @@ function listPage(site:Site,pages:ReadonlyMap<string,Listed>):string{
   const letters=new Map<string,Centre[]>();
   for(const c of [...site.centres].sort(byName))letters.set(c.name[0]!,[...letters.get(c.name[0]!)??[],c]);
   const row=(c:Centre)=>{
-    const own=pages.get(c.name),name=esc(c.name);
-    return `<tr><th scope="row">${own?`<a href="${fileOf(own)}">${name}</a>`:name}</th><td>${c.postcode??''}</td><td>${percent(c.passRate)}</td><td>${own?count(own.routes.length,'route'):`<a href="test/${slug(c.name)}" rel="nofollow">Mock test</a>`}</td></tr>`;
+    const own=pages.get(c.name),name=esc(c.name),other=drives(site,c);
+    return `<tr><th scope="row">${own?`<a href="${fileOf(own)}">${name}</a>`:name}</th><td>${c.postcode??''}</td><td>${percent(c.passRate)}</td><td>${own?count(own.routes.length,'route'):`<a href="${other.to}" rel="nofollow">${other.what[0]!.toUpperCase()}${other.what.slice(1)}</a>`}</td></tr>`;
   };
   return page({
     file:LIST,name:'UK test centres',
