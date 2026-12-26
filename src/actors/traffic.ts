@@ -411,6 +411,8 @@ const ON_IT=7.5,COMES_BY=3;
 const MAKE_ROOM=4;
 /** Its turn at the end of the road is this near (metres). */
 const TURN_NEAR=15;
+/** Two beside each other overlap by less than this of their widths (metres): one slips by. */
+const NEARLY_CLEAR=.35;
 /** One turning right that has set off waits after all for whoever comes on at this speed or more (m/s). */
 const COMING_ON=2;
 /** Slower than this (m/s), the car ahead past a crossing is not going to make room there in time. */
@@ -3424,8 +3426,12 @@ export class Traffic implements SimModule{
       // (At a roundabout, one that slips by out of a knot nobody could back out of still does.)
       // (Elsewhere only the third time, the first two having done nothing: four or five in each other's way on a street with
       // nowhere to back to stood there for good. Morden, Rutland Drive.)
-      if(d.slip&&o.car.speed<.3&&((d.slips??0)>2||this.atRoundabout(d)))continue;
       const q=o.car.pose.position,reach=car.halfLength+o.car.halfLength+.6,dx=q.x-p.x,dz=q.z-p.z;
+      // (At once for two at the one line, going the same way, a queue behind them (Bradford, Toller Lane), and for two beside each other,
+      // almost their whole widths apart, as a bus out and a car in at a corner (Basildon, Paycocke Road).)
+      const abreast=!!d.leg.road&&d.leg.road===o.leg.road&&d.leg.dir===o.leg.dir;
+      const beside=()=>Math.abs(dx*Math.cos(car.pose.heading)+dz*Math.sin(car.pose.heading))>car.halfWidth+o.car.halfWidth-NEARLY_CLEAR;
+      if(d.slip&&o.car.speed<.3&&((d.slips??0)>2||this.atRoundabout(d)||abreast||beside()))continue;
       if(dx*dx+dz*dz>reach*reach)continue;
       const them=box(o.car.pose,o.car),now=box(car.pose,car),was=box(from,car);
       if(!boxesOverlap(now,them))continue;
