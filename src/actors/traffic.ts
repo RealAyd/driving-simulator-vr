@@ -406,6 +406,8 @@ const ROOM_BY=.65,ROOM_FROM=24,LEARNER_ASKEW=1.5,TUCK=.55;
 const PASSING_FROM=30,PASSING=1.2,ROOM_EACH=.45;
 /** Waiting to turn right: clear of the learner's way by this much, looked at this far along it (metres). */
 const TURN_CLEAR=.35,TURN_SEES=90;
+/** One on the learner's way (metres to the side of it), so far ahead (metres), leads it. */
+const ON_WAY_SIDE=1.2,ON_WAY_FAR=80;
 /** What an everyday car needs over its own width to go between the learner's and one parked (metres). */
 const BETWEEN=.35;
 /** Lights at amber that were seen at green no longer ago than this (seconds) have only just changed. */
@@ -683,6 +685,18 @@ export class Traffic implements SimModule{
     // (Not one on another road that happens to run the same way: taken for a leader until it was too near to stop, it was in
     // the junction when the question came, coming to Stafford's Broad Eye by Broad Street.)
     return Math.cos(pose.heading-learner.pose.heading)>.7&&ahead>0&&Math.hypot(dx,dz)<150&&Math.abs(dx*cos+dz*sin)<LEADS_SIDE+ahead*LEADS_BEND;
+  }
+  /** On the way the learner's car will go, just ahead of it, and going along it, round a bend or a turn too: it leads the learner. (It stopped half way
+   * round the turn, for the junction kept clear for the learner behind it. Knaresborough 1, York Road.) */
+  private onItsWay(pose:Pose,planned:{path:readonly Vec2[];s:number}):boolean{
+    const p=pose.position;let run=0;
+    for(let i=1;i<planned.path.length&&run<planned.s+ON_WAY_FAR;i++){
+      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);run+=l;
+      if(run<=planned.s||Math.hypot(b.x-p.x,b.z-p.z)>ON_WAY_SIDE+l)continue;
+      const dx=(b.x-a.x)/(l||1),dz=(b.z-a.z)/(l||1);
+      if(Math.abs((p.x-a.x)*dz-(p.z-a.z)*dx)<ON_WAY_SIDE&&dx*Math.sin(pose.heading)-dz*Math.cos(pose.heading)>.7)return true;
+    }
+    return false;
   }
   /** Going the learner's way, ahead of it, on the last LED_TO metres before a circle kept clear. */
   private ledTo(d:Driver,learner:{pose:Pose}):boolean{
@@ -1982,7 +1996,7 @@ export class Traffic implements SimModule{
       if(planned&&this.narrow.learnerWaitsFor(car.id))d.letOut=LET_OUT;
       else if(d.letOut)d.letOut=Math.max(0,d.letOut-dt);
       if(this.options.keepClear&&!d.backing&&!d.letOut&&!this.inQuiet(pos)){
-        const toQuiet=this.leadsLearner(car.pose,learner)?Infinity:this.toQuiet(d,QUIET_LOOKAHEAD);
+        const toQuiet=this.leadsLearner(car.pose,learner)||planned&&this.onItsWay(car.pose,planned)?Infinity:this.toQuiet(d,QUIET_LOOKAHEAD);
         if(toQuiet<QUIET_LOOKAHEAD&&!this.goesOn(d,learner))quietAt=toQuiet;
       }
       const place=d.turn=this.narrowTurn(d,pos,fwd,()=>{
@@ -2413,6 +2427,11 @@ export class Traffic implements SimModule{
       if(d.leg.road&&!d.leg.exit&&remaining<LINE_LOOKAHEAD&&d.atLine!=='going'){
         const m=this.mouths.get(`${d.leg.road.id}|${d.leg.dir>0?1:0}`);
         if(m){const toLine=remaining-Math.abs((d.leg.endAlong??0)-m.lineAlong)-car.halfLength;target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,toLine-.3))+1)}
+      }
+      // (And in good time to turn right, with the learner's car coming: from 20 m out at 11 m/s it was over where it waits. Hastings 1, Elphinstone Road.)
+      if(planned&&d.leg.road&&d.leg.rightTurn&&d.atLine!=='going'&&!d.waved&&remaining<LINE_LOOKAHEAD&&this.oncomingComing(d,learner)){
+        const toStop=this.shortOf(d,planned,remaining);
+        if(toStop!==null)target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,Math.min(remaining-1.5,toStop)-.3)));
       }
       // A scenario's own road users coming up to a junction ahead, or in it, on the move (as at a mouth with lines:
       // mainRoadComing). (Not one following this car in, behind it.)

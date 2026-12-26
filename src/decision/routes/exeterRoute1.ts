@@ -47,7 +47,8 @@ export const EXETER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Exeter: Hennock Road and Bad Homburg Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:259.9,z:-56.1,headingDeg:238},
   through:pts([[150,12],[97,-60],[-123,-228],[-354,-430],[-425,-650],[-354,-430],[-38,38],[110,262],[190,195],[150,20],[200,-20]]),
-  shifts:[{from:p(-358.9,-445.6),to:p(-348.5,-422.8),left:.5}],
+  // (And well to its own side where it waits to turn right into Thorverton Road: the oncoming car went by a hand's width off.)
+  shifts:[{from:p(-358.9,-445.6),to:p(-348.5,-422.8),left:.5},{from:p(154.6,33.5),to:p(150.1,26.5),left:.5,ease:7}],
   actors:[
     {id:'thorverton-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(THORVERTON_RIGHT_CAR)},
     {id:'hennock-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(HENNOCK_ROUNDABOUT_CAR)},
