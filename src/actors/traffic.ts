@@ -275,6 +275,8 @@ function laneAt(leg:Leg,s:number):number{
 const laneOn=(leg:Leg,s:number)=>leg.road?laneAt(leg,s):leg.lane;
 /** A lorry goes on to a road only with this many more ways on for one after it. */
 const BIG_AHEAD=3;
+/** A hedge closing a road at the edge of the area is no further than this from the road's end (metres). */
+const HEDGE_NEAR=8;
 /** How far into a turn `s` along one of its legs is (metres; below 0 before it). */
 function intoTurn({from,via,to,turn}:NonNullable<Driver['bend']>,leg:Leg,s:number,pastVia=false):number{
   const b=turn!;
@@ -2859,6 +2861,12 @@ export class Traffic implements SimModule{
           // (Other roads meeting where it ends (the map cut off just past a junction): it stops short of them, not
           // across the junction; nor, on a short road, back across the one it came in by.)
           d.deadEnd=this.waysFor(d.leg,car.kind).length>0?false:this.location.roads.some(r=>r!==d.leg.road&&sampleRoad(r,end.x,end.z).distance<12)?Math.max(0,Math.min(12,d.leg.lengths.at(-1)!-2*car.halfLength-6)):0;
+          // (And short of the hedge across the road at the edge of the area, some metres before the road's own end: it stood in it, in the
+          // learner's sight. Newtown, Stone Street.)
+          if(d.deadEnd!==false)for(const b of this.location.blocks){
+            const far=/^edge-barrier-\d/.test(b.id)?Math.hypot(b.position.x-end.x,b.position.z-end.z):Infinity;
+            if(far<HEDGE_NEAR)d.deadEnd=Math.max(d.deadEnd??0,far+Math.min(b.size.width,b.size.depth)/2);
+          }
         }
         if(d.deadEnd!==false){
           const short=d.deadEnd;
