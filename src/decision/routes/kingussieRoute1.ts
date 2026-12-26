@@ -51,7 +51,7 @@ export const KINGUSSIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'ruthven-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(RUTHVEN_LEFT_CAR)},
     {id:'taits-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(TAITS_RIGHT_CAR)},
-    {id:'gynack-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(GYNACK_RIGHT_CAR)},
+    {id:'gynack-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(GYNACK_RIGHT_CAR),signals:[{from:p(-211.9,-338),to:p(-251.7,-356.9),side:'off'}]},
     {id:'east-terrace-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(EAST_TERRACE_PEDESTRIAN)},
     {id:'dunbarry-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(DUNBARRY_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
