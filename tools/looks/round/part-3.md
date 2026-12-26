@@ -15,31 +15,12 @@ Part 3 of 8, ff872499: 144 sheets looked at so far.
 | subject too small | 2 | wolverhampton-1 13 | manor-road-lights / approach | The person crossing Manor Road is a speck beyond a car park, and crosses where there is no crossing |
 | subject covered | 2 | ashford-london-middlesex-1 12 | fordbridge-mini / clear | A flat roof fills the foot of the picture, the learner's car is small in the corner |
 | subject too small | 2 | belfast-1 9 | boucher-crossing / approach | The one stepping on to the crossing is a dark speck far off, lost among three light posts and three others on foot |
-| indicator dark | 2 | skegness-1 8 | burgh-pull-up / stopped | Signalling left at the kerb, but the left lamp shows red only, no amber |
 | subject too small | 2 | skegness-1 4 | roman-zebra / approach | The person on the zebra round the corner is a speck, with a lamp post and walkers about them |
 | subject covered | 2 | morden-london-1 14 | elm-road-emerge / clear | The "Elm Road West" name sign lies across the learner's car, as if written on its door |
-| indicator dark | 2 | bodmin-3 2 | leave-test-centre / clear | Signalling right at the way out, but the right lamp shows red only, no amber |
-| indicator dark | 2 | belvedere-london-1 6 | knee-hill-lights / clear | Signalling right in the junction, but the right lamp shows red only, no amber |
-| indicator dark | 2 | leicester-wigston-1 2 | leave-test-centre / clear | Signalling left at the way out, but no amber on the nose or the wing, both in full view |
-| indicator dark | 2 | paisley-1 14 | pegasus-roundabout / clear | Signalling left, no amber on nose, wing or tail |
-| indicator dark | 2 | pembroke-dock-3 2 | leave-test-centre / clear | Signalling left, no amber |
-| indicator dark | 2 | pembroke-dock-3 4 | military-right / clear | Signalling right, no amber |
-| indicator dark | 2 | tolworth-london-3 10 | berrylands-emerge / clear | Signalling left, no amber |
-| indicator dark | 2 | west-wickham-london-3 11 | prestons-move-off / clear | Signalling right, seen from the front, no amber |
-| indicator dark | 2 | hull-1 4 | ferry-lane-roundabout / clear | Signalling left, no amber on the lamp or wing in full view |
 | overlap | 2 | bishops-stortford-1 13 | london-road-south-pedestrian / approach | Two traffic lights stand in one another at the left: red and green lit at once (under the panel) |
 | odd walker | 2 | bishops-stortford-1 3 | london-road-pedestrian / approach | The one with the pram leans back with bent legs under the pram, as if sitting on nothing |
 | subject too small | 2 | bishops-stortford-1 3 | london-road-pedestrian / approach | The person stepping off the kerb is a speck beside a fence, round a bend |
-| indicator dark | 2 | bishops-stortford-1 16 | south-road-roundabout / clear | Signalling right, but the right lamp shows red only, no amber |
-| indicator dark | 2 | chorley-1 9 | lyons-roundabout / clear | Signalling left, but the left lamp shows red only, no amber |
-| indicator dark | 2 | nelson-1 2 | netherfield-left / clear | Signalling left, no amber on nose, wing or tail in full view |
-| indicator dark | 2 | nottingham-colwick-1 2 | private-road-3-left / clear | Signalling left, no amber on nose, wing or tail in full view |
-| indicator dark | 2 | grangemouth-1 2 | caledon-right / clear | Signalling right, but the right lamp shows red only |
-| indicator dark | 2 | grangemouth-1 7 | wood-roundabout / clear | Signalling right, but the right lamp shows red only |
-| indicator dark | 2 | grangemouth-1 12 | earls-pull-up / stopped | Signalling left, but the left lamp shows red only |
-| indicator dark | 2 | greenford-horsenden-lane-1 6 | whitton-mini / clear | Signalling right, but the right lamp shows red only |
 | signs and lines | 2 | dunoon-1 11, 12 | ferry-pedestrian | A give way triangle and give way lines lie aslant on the learner's own road, and the answer goes over them without a word about giving way |
-| indicator dark | 2 | isles-of-scilly-1 16 | well-right / clear | Signalling right, but the right lamp shows red only |
 | empty street | 1 | brentwood-3 | queens-roundabout, junction-road-right | Nobody on foot and no traffic at the roundabout and on Warley Hill |
 | empty street | 1 | gillingham-1 | bowater-roundabout, will-adams-roundabout | Nobody at two big roundabouts |
 | empty street | 1 | grantham-somerby-3 | barrowby-roundabout, asda-roundabout, belton-lane-lights | Nobody near and no traffic at two roundabouts and the Belton Lane lights |
@@ -73,3 +54,5 @@ Part 3 of 8, ff872499: 144 sheets looked at so far.
 | car on the line | 1 | malton-1 5 | wheelgate-lights / approach | The car heads straight up the line between the two lanes; no line painted beside it yet, so it hardly shows |
 | empty street | 1 | malton-1 | town-street-old-malton-roundabout | Nobody and no other traffic |
 | empty street | 1 | dunoon-1 | highland-into | Nobody and no other traffic |
+| car on the line | 1 | morden-london-1 1 | leave-test-centre / approach | The left wheels are on the line between the two lanes, 0.3 m over |
+| indicator dark | 1 | skegness-1 8, bodmin-3 2, belvedere-london-1 6, leicester-wigston-1 2, paisley-1 14, pembroke-dock-3 2, pembroke-dock-3 4, tolworth-london-3 10, west-wickham-london-3 11, hull-1 4, bishops-stortford-1 16, chorley-1 9, nelson-1 2, nottingham-colwick-1 2, grangemouth-1 2, grangemouth-1 7, grangemouth-1 12, greenford-horsenden-lane-1 6, isles-of-scilly-1 16 | clear, stopped | Not a fault of the app: dark in the picture on its side, lit in the upright one of the same question. The picture was taken in the dark half of the flash (tools/looks/questions.cjs) |
