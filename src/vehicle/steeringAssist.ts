@@ -27,6 +27,9 @@ const TRY_BEFORE=10,TRY_BRAKING=1.2,TRY_SHORT=.2;
 /** From there it is to keep this near its way (metres) over the next TRY_ON metres; tried for so long at most, in steps of so much (seconds). */
 const WIDE=.3,TURNS_ON=.3,TRY_ON=14,TRY_FOR=20,TRY_STEP=1/20;
 
+/** This near the end of the path (metres), the car is at it. */
+const AT_END=4;
+
 export class SteeringAssist{
   private lengths:number[]=[];
 
@@ -45,6 +48,8 @@ export class SteeringAssist{
     this.path=path;
     this.wait=null;
     this.last=null;
+    this.found=-Infinity;
+    this.over=false;
     this.cutUntil=-Infinity;
     let s=0;
     this.lengths=path.map((p,i)=>{
@@ -55,6 +60,7 @@ export class SteeringAssist{
       // (A way planned from here begins here: out past the car parked in front, its beginning can be further off than a later lap.)
       const begins=this.nearest(from.position.x,from.position.z,-Infinity,20,0,from.heading);
       this.last=(begins.d<8?begins:this.nearest(from.position.x,from.position.z,-Infinity,Infinity,1.5,from.heading)).at;
+      this.found=this.last;
     }
   }
 
@@ -67,8 +73,22 @@ export class SteeringAssist{
   /** Where the car was last found along the path (a route can pass the same road twice, once each way). */
   private last:number|null=null;
 
+  /** Where the car was when it was last looked for along the whole path (metres): followed along it from there. */
+  private found=-Infinity;
+  private over=false;
+  /**
+   * Whether the car has come to the path's end: from then on it has, until it follows another path. (Looked at afresh each time, a car
+   * driving on round the next corner was nearest to an earlier part of the route some way off, and was steered for that: over the
+   * pavement and into a house. Goodmayes, Green Lane.) Come to it along the path, or on past it: not where a search of the whole path
+   * happens to name the end, as at the start of a route that ends where it began.
+   */
+  ended(x:number,z:number):boolean{
+    if(!this.over){const at=this.progress(x,z);this.over=at>Math.max(this.length-AT_END,this.found+AT_END)}
+    return this.over;
+  }
+
   /** The car has been put here (path metres): found from here on, not on an earlier part of the path that runs close by. */
-  placedAt(s:number):void{this.last=s}
+  placedAt(s:number):void{this.last=this.found=s;this.over=false}
 
   /**
    * Distance along the path of the point closest to (x, z): searched a little behind and ahead of where the car
@@ -80,7 +100,8 @@ export class SteeringAssist{
     const about=(ahead:number)=>this.last===null?null:this.nearest(x,z,this.last-15,this.last+ahead);
     let near=about(12);
     if(near&&near.d>2)near=about(40);
-    const found=near&&near.d<8?near:this.nearest(x,z,-Infinity,Infinity,1.5);
+    const close=near&&near.d<8?near:null,found=close??this.nearest(x,z,-Infinity,Infinity,1.5);
+    if(!close)this.found=found.at;
     this.last=found.at;
     return found.at;
   }

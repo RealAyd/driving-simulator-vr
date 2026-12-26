@@ -862,7 +862,7 @@ export async function boot():Promise<void>{
     // straight on over the next corner (the route's last point carried on in a straight line: into a building).
     let assistNow=runtime?.assist??null;
     // (Not parking in a bay: the path ends in the bay, where the car stops, not on along the aisle.)
-    if(mode==='assist'&&runtime?.afterRoute&&!runtime.examiner?.manoeuvre?.bay&&assistNow&&assistNow.length-assistNow.progress(vehicle.state.position.x,vehicle.state.position.z)<4){
+    if(mode==='assist'&&runtime?.afterRoute&&!runtime.examiner?.manoeuvre?.bay&&assistNow?.ended(vehicle.state.position.x,vehicle.state.position.z)){
       if(c.steer===0)runtime.afterRoute.update(vehicle.pose,vehicle.indicators.state,vehicle.state.speed);
       assistNow=runtime.afterRoute.assist;
     }
@@ -894,7 +894,7 @@ export async function boot():Promise<void>{
     if(!runtime)return null;
     if(runtime.freeAssist)return driveKind(runtime.scenario.id)==='free drive'?runtime.freeAssist:null;
     const after=runtime.afterRoute,route=runtime.assist;
-    return after&&route&&!runtime.examiner?.manoeuvre?.bay&&route.length-route.progress(vehicle.state.position.x,vehicle.state.position.z)<4?after:null;
+    return after&&route&&!runtime.examiner?.manoeuvre?.bay&&route.ended(vehicle.state.position.x,vehicle.state.position.z)?after:null;
   };
   /** Watch: the model bay park being driven (null: the learner drives), its pedals this frame, and Watch asked for
    * on the briefing (the next start is watched). */
