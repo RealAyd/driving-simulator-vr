@@ -389,7 +389,10 @@ export function withStops(place:Location,written:DecisionRoute,path:readonly Vec
   return {...route,challenges:route.challenges.map((c):ChallengeDef=>{
     const stops=c.stages.filter(st=>c.place[st.id]?.pause.kind==='stop').map(st=>({id:st.id,s:points.get(c.place[st.id]!.pause.at)!}));
     const users=route.actors.filter(a=>!a.yields&&a.kind!=='bus'&&c.starts.some(q=>q.actor===a.id));
-    const at=stops.map(x=>{const to=standFor(place,way,lines,c,x.id,x.s);return {...to,s:roomToPass(way,x.s,to.s,users)}});
+    // (Not one on foot it was asked about on the way there: they are over by then, and the car goes up to its line after them. Chelmsford 2,
+    // Primrose Hill: it stood 6 m short of the line it was said to be at.)
+    const over=(id:string)=>{const n=c.stages.findIndex(st=>st.id===id);return new Set(c.stages.slice(0,n).filter(st=>c.place[st.id]?.pause.kind==='moving').map(st=>c.place[st.id]?.when?.actor))};
+    const at=stops.map(x=>{const to=standFor(place,way,lines,c,x.id,x.s),gone=over(x.id);return {...to,s:roomToPass(way,x.s,to.s,users.filter(u=>u.kind!=='pedestrian'||!gone.has(u.id)))}});
     // (The car's own lights are the ones it stops at: of a wide junction's, the point for them may be nearer those inside it.
     // Kingstanding 4, Hawthorn Road: asked past the line the car waits at, the question never came.)
     const stood=c.lights&&at.find(x=>x.line?.line.kind==='lights'&&Math.hypot(way.at(x.line.s).x-c.lights!.x,way.at(x.line.s).z-c.lights!.z)<SAME_SET)?.line;
