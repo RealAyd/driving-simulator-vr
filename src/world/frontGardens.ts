@@ -54,13 +54,13 @@ export interface HomeFront{building:TownBuilding;wall:TownWall;road:Road}
 
 /** Whether a mapped hedge, wall or fence runs within about a metre of a point. */
 function nearBoundary(boundaries:Location['boundaries']):(p:Vec2)=>boolean{
-  const cells=new Set<string>();
+  const cells=new Set<number>(),cell=(i:number,j:number)=>i*65537+j;
   for(const {line} of boundaries)line.slice(1).forEach((b,i)=>{
     const a=line[i]!,n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.8));
-    for(let k=0;k<=n;k++)cells.add(`${Math.round(a.x+(b.x-a.x)*k/n)},${Math.round(a.z+(b.z-a.z)*k/n)}`);
+    for(let k=0;k<=n;k++)cells.add(cell(Math.round(a.x+(b.x-a.x)*k/n),Math.round(a.z+(b.z-a.z)*k/n)));
   });
   return p=>{
-    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(cells.has(`${Math.round(p.x)+i},${Math.round(p.z)+j}`))return true;
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(cells.has(cell(Math.round(p.x)+i,Math.round(p.z)+j)))return true;
     return false;
   };
 }
@@ -69,15 +69,15 @@ function nearBoundary(boundaries:Location['boundaries']):(p:Vec2)=>boolean{
 const HARD:ReadonlySet<Location['areas'][number]['kind']>=new Set(['paved','yard','parking','street','access']);
 /** Whether a point is on ground the map says is paved, a yard, a car park or a lane. */
 function onHardGround(areas:Location['areas']):(p:Vec2)=>boolean{
-  const CELL=50,cells=new Map<string,Array<{polygon:readonly Vec2[];x0:number;x1:number;z0:number;z1:number}>>();
+  const CELL=50,cells=new Map<number,Array<{polygon:readonly Vec2[];x0:number;x1:number;z0:number;z1:number}>>();
   for(const {kind,polygon} of areas){
     if(!HARD.has(kind))continue;
     const xs=polygon.map(p=>p.x),zs=polygon.map(p=>p.z),box={polygon,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)};
     for(let i=Math.floor(box.x0/CELL);i<=Math.floor(box.x1/CELL);i++)for(let j=Math.floor(box.z0/CELL);j<=Math.floor(box.z1/CELL);j++){
-      const k=`${i},${j}`;(cells.get(k)??cells.set(k,[]).get(k)!).push(box);
+      const k=i*65537+j;(cells.get(k)??cells.set(k,[]).get(k)!).push(box);
     }
   }
-  return p=>!!cells.get(`${Math.floor(p.x/CELL)},${Math.floor(p.z/CELL)}`)?.some(b=>p.x>=b.x0&&p.x<=b.x1&&p.z>=b.z0&&p.z<=b.z1&&insidePolygon(p,b.polygon));
+  return p=>!!cells.get(Math.floor(p.x/CELL)*65537+Math.floor(p.z/CELL))?.some(b=>p.x>=b.x0&&p.x<=b.x1&&p.z>=b.z0&&p.z<=b.z1&&insidePolygon(p,b.polygon));
 }
 
 export const frontGardens=(...of:Parameters<typeof gardenSteps>):void=>all(gardenSteps(...of));
