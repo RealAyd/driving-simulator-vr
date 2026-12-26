@@ -46,6 +46,8 @@ export interface RunnerActor{
   /** On foot: how far along their way they next step out into the road (null: they have), and kept at the kerb there. */
   readonly kerb?:number|null|undefined;
   waitAtKerb?:boolean;
+  /** Its moments over and the learner's car in front, going its way: stops behind it. */
+  behindLearner?:boolean;
   /** At lights, there: they step out only while the traffic has red. */
   readonly crossesAtLights?:boolean;
   /** Seen waiting at the start of its path before it moves (set while its challenge is in hand). */
@@ -385,6 +387,8 @@ const ACROSS_FROM=2,ACROSS_TO=16,ACROSS_SECONDS=4,ACROSS_NEAR=2.2,ACROSS_ANGLE=M
 const OUT_TO=24,OUT_ROOM=1.2;
 /** Traffic going away from the car and this far from it (metres) has driven off. */
 const DRIVEN_OFF=14;
+/** Traffic further off than this is not in the picture a question is about (metres; as the drives' own check has it). */
+const IN_PICTURE=45;
 /** Why everyday traffic stands at a line of its own (Traffic.reasons). */
 const OWN_LINE=/^(lights|giving way|junction busy)$/;
 /** Words that say nobody is there, not only that nobody is coming. */
@@ -834,12 +838,15 @@ export class DecisionRunner{
    * roundabout.)
    */
   private behindTraffic():void{
-    const all=this.scene.traffic?.()??[];
-    if(!all.length)return;
+    const all=this.scene.traffic?.()??[],car=this.scene.car();
     for(const a of this.route.actors){
       const x=this.scene.actor(a.id);
       if(a.kind==='pedestrian'||!x?.started||x.present===false||!('pace' in x)||x.travelled<=this.lastMark(a.id))continue;
       const own=a.kind==='cyclist'?.9:HALF_LENGTH,wide=a.kind==='cyclist'?.3:.9,way=samples(x.path,x.travelled+own,x.travelled+own+BEHIND_REACH);
+      // (The learner's car too, in front and going their way: ridden up to at the lights, it had the cyclist through its side. Exeter 1,
+      // Hennock Road. Level with them it is not waited for: it waits for them.)
+      const b=way[1],o=x.pose.position,l=b?Math.hypot(b.x-o.x,b.z-o.z)||1:1,ux=b?(b.x-o.x)/l:0,uz=b?(b.z-o.z)/l:0;
+      x.behindLearner=Math.sin(car.heading)*ux-Math.cos(car.heading)*uz>.5&&(car.x-o.x)*ux+(car.z-o.z)*uz>.3;
       for(const q of all){
         const i=way.findIndex(p=>Math.hypot(p.x-q.x,p.z-q.z)<(q.halfLength??HALF_LENGTH)+.5);
         if(i<0)continue;
@@ -861,11 +868,11 @@ export class DecisionRunner{
   private readonly lastMarks=new Map<string,number>();
 
   /** Whether everyday traffic is on the car's way between it and somewhere further on (path metres), and going on there: not one
-   * waiting at red lights. */
+   * waiting at red lights, nor one standing off the junction for the car to go through first (Knaresborough 1, York Road). */
   private oneBetween(s:number,to:number):boolean{
     const way=samples(this.path,s+HALF_LENGTH,to);
     const all=this.scene.traffic?.()??[],atRed=(id:string)=>all.find(o=>o.id===this.queueOf(id).at(-1))?.why==='lights';
-    return all.some(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE)&&!atRed(q.id));
+    return all.some(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE)&&!atRed(q.id)&&!(q.speed<.3&&q.why==='junction kept clear'));
   }
   /** Where on its way the car comes to whoever a moment is about (path metres), from where it is asked on. (The nearest of the whole
    * way was on the way back, over the same crossing: any car on the 1.9 km between kept them at the kerb, and the learner's at the
@@ -1168,7 +1175,8 @@ export class DecisionRunner{
         const moment=this.route.actors.find(a=>a.id===st.actor)?.kind==='pedestrian'?this.momentOf(ch,st.actor):null;
         // (Not once the car stands at its line for them: a queue beyond it kept them, and the car, there for good. Castle Douglas 1, St
         // Andrew Street.)
-        const atLine=moment?.place.pause.kind==='stop'&&car.speed<.05&&this.s(moment.place.pause.at)-s<=SHORT_FOR;
+        // (Nor at any line of theirs, where the first question about them is one on the move. Knaresborough 1, York Road.)
+        const lines=ch===c?c.stages.map(q=>c.place[q.id]):[moment?.place],atLine=car.speed<.05&&lines.some(q=>q?.pause.kind==='stop'&&Math.abs(this.s(q.pause.at)-s)<=SHORT_FOR);
         if(moment&&!atLine&&this.oneBetween(s,this.metAt(moment.place)))continue;
         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
         const from=this.route.actors.find(a=>a.id===st.actor)?.path[0];
@@ -1334,7 +1342,9 @@ export class DecisionRunner{
     const car=this.scene.car(),fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
     const forActor=(why:string|undefined)=>{const who=why?.match(/^(?:behind|crossing|blocked by|facing|waiting for) (\S+)/)?.[1];return !!who&&this.route.actors.some(a=>a.id===who)};
     // (Nor, with the road user it names gone by, one driving off and past the car's way: a street away by the time it had left the circle.)
-    const off=(q:Vec2&{heading:number})=>this.drivingOff(q);
+    // (Nor one still far off: someone 45 m and more down the road kept "go" 6 s, and the one gone by was 41 m past its point. Crawley 1, the
+    // Bellevue roundabout; Pembroke Dock 1, Dimond Street.)
+    const off=(q:Vec2&{heading:number})=>this.drivingOff(q)||Math.hypot(q.x-car.x,q.z-car.z)>IN_PICTURE;
     return (this.scene.traffic?.()??[]).some(q=>!q.goingBy&&!(moving&&(q.speed<CLEARING_SPEED||off(q)))&&(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&!this.atOwnLine(q.id)&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
   }
   private drivingOff(q:Vec2&{heading:number}):boolean{
