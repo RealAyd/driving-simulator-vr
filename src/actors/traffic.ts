@@ -8,7 +8,7 @@ import {layoutRoundabouts} from '../world/roundaboutLayout';
 import {ahead as round,aroundRing,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {laneMiddle,lanesFor,lanesOn,roundPoints} from '../world/roadLanes';
 import {junctionMouths} from '../world/junctionControls';
-import {drivingView} from '../world/roundabouts';
+import {drivingView,halfArms} from '../world/roundabouts';
 import {passingRoads} from '../world/passingRoads';
 import {roadHalfWidth} from '../world/roadGeometry';
 import type {ColourName} from './colourNames';
@@ -614,6 +614,7 @@ export class Traffic implements SimModule{
     this.bollards=layoutRoundabouts(place).bollards;
     // The place as driven: a roundabout's ring is one junction, gone round clockwise.
     const location=this.location=drivingView(place);
+    this.halfArms=halfArms(place);
     this.passing=passingRoads(place);
     this.zebraLines=zebraLines(place);
     this.seed=options.seed??20261021;
@@ -628,10 +629,7 @@ export class Traffic implements SimModule{
       if(road.centreline.length<2)continue;
       const a=nodeAt(road.centreline[0]!),b=nodeAt(road.centreline.at(-1)!);
       // Leaving a node: forwards from its start; backwards from its end unless one way.
-      this.ends[a]!.push({road,dir:1});
-      if(!road.oneway)this.ends[b]!.push({road,dir:-1});
-      this.comes[b]!.push({road,dir:1});
-      if(!road.oneway)this.comes[a]!.push({road,dir:-1});
+      for(const dir of this.waysAlong(road)){this.ends[dir>0?a:b]!.push({road,dir});this.comes[dir>0?b:a]!.push({road,dir})}
       this.roadNodes.set(road,[a,b]);
     }
     // Side roads joining part-way along a road (a T-junction: the side road's end meets the road's side, not its end).
@@ -640,7 +638,7 @@ export class Traffic implements SimModule{
       for(const other of location.roads){
         if(other===road||other.centreline.length<2||other.level!==road.level)continue;
         for(const [end,dir] of [[other.centreline[0]!,1],[other.centreline.at(-1)!,-1]] as const){
-          if(dir<0&&other.oneway)continue;
+          if(!this.waysAlong(other).includes(dir))continue;
           const at=sampleRoad(road,end.x,end.z);
           if(at.distance<7&&at.along>8&&at.along<len-8&&!this.beyond(road,other,end)&&!this.runsPast(road,other,end)&&!this.goesBy(road,other,dir,end)){list.push({along:at.along,road:other,dir});this.joins.add(this.roadNodes.get(other)![dir>0?0:1])}
         }
@@ -685,6 +683,12 @@ export class Traffic implements SimModule{
     this.atWorks={stop:turn.room<Infinity&&turn.who!=='queue'?{at:s+turn.room+2.15,who:turn.who}:null,waits:turn.room<8};
   }
   private readonly roadNodes=new Map<Road,[number,number]>();
+  /** The ways in and out of a roundabout that the map leaves two-way, and which way each is driven. */
+  private halfArms:ReadonlyMap<Road,1|-1>=new Map();
+  /** The ways a road is driven: along its line, against it, or both. */
+  private waysAlong(road:Road):ReadonlyArray<1|-1>{const half=this.halfArms.get(road);return half?[half]:road.oneway?[1]:[1,-1]}
+  /** One of the ways a road is driven, either as likely. */
+  private someWay(road:Road):1|-1{const ways=this.waysAlong(road);return ways.length===1?ways[0]!:this.rand()<.5?1:-1}
   /** Nodes where a road ends at the side of another that goes on past it (a T-junction the map does not split). */
   private readonly joins=new Set<number>();
   /** Side-road ends with give way or STOP lines (as the road markings have them), by road and end. */
@@ -1483,7 +1487,7 @@ export class Traffic implements SimModule{
       const x0=Math.min(...points.map(p=>p.x)),x1=Math.max(...points.map(p=>p.x)),z0=Math.min(...points.map(p=>p.z)),z1=Math.max(...points.map(p=>p.z));
       const atEdge=(p:Vec2)=>Math.min(p.x-x0,x1-p.x,p.z-z0,z1-p.z)<40;
       const out=new Map<string,string[]>(),into=new Map<string,string[]>();
-      for(const r of this.location.roads)for(const d of r.oneway?[1] as const:[1,-1] as const){
+      for(const r of this.location.roads)for(const d of this.waysAlong(r)){
         const k=key(r,d),next=this.waysOn(this.probe(r,d),'car').map(o=>key(o.road,o.dir));
         // (Off the edge of the area, or a main road that just stops (where the map data was cut off): a way on that is
         // never trimmed.)
@@ -1607,7 +1611,7 @@ export class Traffic implements SimModule{
       const at=sampleRoad(road,end.x,end.z);
       if(at.distance>7||at.along<3||at.along>roadLength(road)-3||leg.road&&(this.beyond(road,leg.road,end)||this.runsPast(road,leg.road,end)||this.goesBy(road,leg.road,leg.dir>0?-1:1,end)))continue;
       // (Not into the arm of a turning head.)
-      for(const dir of road.oneway?[1] as const:[1,-1] as const)if(!this.isArm(road,dir,at.along,leg.road))options.push({road,dir,at:at.along,make:()=>this.legOf(road,dir,at.along,kind)});
+      for(const dir of this.waysAlong(road))if(!this.isArm(road,dir,at.along,leg.road))options.push({road,dir,at:at.along,make:()=>this.legOf(road,dir,at.along,kind)});
     }
     // Nor back on to a road it met just before (the arm of a turning head, or a loop at the end of a close, too short to come round in).
     options=options.filter(o=>!this.justMet(leg.road!,leg.dir,o));
@@ -1616,7 +1620,7 @@ export class Traffic implements SimModule{
     // (Nor one that is all turning head: back by where it came in.)
     if(!options.length&&!this.options.careful&&roadLength(leg.road)>=2*TURNING_HEAD)for(const road of this.location.roads){
       if(road===leg.road||road.level!==leg.road.level||!this.nearBox(road,end,NEAR_END))continue;
-      for(const dir of road.oneway?[1] as const:[1,-1] as const){
+      for(const dir of this.waysAlong(road)){
         const from=dir>0?road.centreline[0]!:road.centreline.at(-1)!,L=roadLength(road);
         if(Math.hypot(from.x-end.x,from.z-end.z)>NEAR_END||L<NEAR_END*2)continue;
         const at=dir>0?NEAR_END:L-NEAR_END;
@@ -1624,9 +1628,9 @@ export class Traffic implements SimModule{
       }
     }
     // Nor off a roundabout, round the nose of the island between its way out and its way in, and back on.
-    if(leg.road.oneway){
-      const [off]=this.roadNodes.get(leg.road)!;
-      if(this.nodes[off]?.junction)options=options.filter(o=>!(o.road.oneway&&this.roadNodes.get(o.road)![1]===off&&roadLength(o.road)<SHORT_WAY_OUT));
+    if(this.waysAlong(leg.road).length===1){
+      const off=this.roadNodes.get(leg.road)![leg.dir>0?0:1];
+      if(this.nodes[off]?.junction)options=options.filter(o=>!(this.waysAlong(o.road).length===1&&this.roadNodes.get(o.road)![o.dir>0?1:0]===off&&roadLength(o.road)<SHORT_WAY_OUT));
     }
     // Never into a private way (a test centre's way in, built only for the drive that starts there).
     // (The road a drive starts on is a way on where it is the only one: a main road, as often as not. Cars stood at it as at a
@@ -1805,7 +1809,7 @@ export class Traffic implements SimModule{
     const roads=this.roadsFor(kind,this.location.roads),{position}=learner.pose;
     for(let tries=0;tries<80;tries++){
       const road=roads[Math.floor(this.rand()*roads.length)]!;
-      const dir:1|-1=road.oneway||this.rand()<.5?1:-1;
+      const dir=this.someWay(road);
       const leg=this.legOf(road,dir,undefined,kind);
       // (Ten metres from either end: on a road too short for that it came in half-way round the corner, and jumped to it.)
       const room=leg.lengths.at(-1)!-20;
@@ -1832,11 +1836,11 @@ export class Traffic implements SimModule{
   private nearPlace(d:Driver|null,i:number,kind:TrafficCar['kind'],learner:{pose:Pose;speed:number}):{leg:Leg;s:number;on?:Leg}|null{
     const {position}=learner.pose,roads=this.reach(position)[kind];
     if(!roads.length)return null;
-    const into=roads.flatMap(road=>(road.oneway?[1] as const:[1,-1] as const).filter(dir=>this.intoQuiet(road,dir)).map(dir=>({road,dir})));
+    const into=roads.flatMap(road=>this.waysAlong(road).filter(dir=>this.intoQuiet(road,dir)).map(dir=>({road,dir})));
     for(let tries=0;tries<80;tries++){
       const to=tries<INTO_TRIES&&into.length?into[Math.floor(this.rand()*into.length)]!:null;
       const road=to?.road??roads[Math.floor(this.rand()*roads.length)]!;
-      const dir:1|-1=to?.dir??(road.oneway||this.rand()<.5?1:-1);
+      const dir=to?.dir??this.someWay(road);
       const along=10+this.rand()*(roadLength(road)-20),p=pointAtAlong(road,along);
       const dist=Math.hypot(p.x-position.x,p.z-position.z);
       if(dist<60||dist>this.bringIn||this.seen(p,learner)||this.inQuiet(p,10))continue;
