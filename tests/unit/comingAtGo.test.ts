@@ -37,7 +37,7 @@ it.runIf(!!env.COMING)('who is coming at each "go"',async()=>{
       if(r.closestTraffic<=.25)wrong.push(`near ${r.closestTraffic.toFixed(2)} ${r.closestTrafficWho}`);
       if(r.longestStand>=JAM_AFTER+2)wrong.push(`stood ${r.longestStand.toFixed(0)} s ${r.standAt}`);
       const go=r.pauses.filter(p=>p.at.stage.safe==='go'&&p.at.place.pause.kind==='stop');
-      Object.assign(line,{driven:Math.round(r.driven),stand:+r.longestStand.toFixed(1),go:go.length,
+      Object.assign(line,{driven:Math.round(r.driven),stand:+r.longestStand.toFixed(1),about:+r.nearby.toFixed(2),go:go.length,
         coming:go.filter(p=>p.coming.length).map(p=>({q:key(p),t:Math.round(p.t),who:p.coming.map(c=>`${c.kind} ${c.id} ${c.far.toFixed(0)} m ${c.speed.toFixed(1)} m/s ${c.seconds.toFixed(1)} s ${c.why}`.trim())}))});
     }catch(e){wrong.push(`error ${String(e).slice(0,200)}`)}
     fs.appendFileSync(env.OUT!,JSON.stringify({...line,wrong})+'\n');

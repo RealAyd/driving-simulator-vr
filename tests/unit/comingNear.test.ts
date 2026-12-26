@@ -40,6 +40,12 @@ describe('"go" is not asked with one of the everyday traffic coming near',()=>{
     expect(comingNear(car,on(left),[across(12,-107.5)])).toBeNull();
     expect(comingNear(car,on(left),[across(-2,-118)])).toBeNull();
   });
+  it('and not in the other lane of the road it turns off, though that lies "before" the lane it joins (Craigavon 1, Charlestown Road: every oncoming car counted)',()=>{
+    // (On a road going north, about to turn left into one at z = -104; one comes the other way, at x = 3.5.)
+    const oncoming=one(3.5,-135,Math.PI,8,line({x:3.5,z:-135},{x:3.5,z:-90},22));
+    expect(comingNear(car,on(left),[oncoming])).toBeNull();
+    expect(comingNear(car,on(left),[from(35,8)]),'one going along it still does').not.toBeNull();
+  });
   it('and nobody waits for one behind the car, or driving on ahead of it',()=>{
     expect(comingNear(car,on(left),[one(0,-80,0,3,left.filter(p=>p.z<-80))])).toBeNull();
     expect(comingNear(car,on(straight),[one(0,-110,0,8,line({x:0,z:-110},{x:0,z:-160},25))])).toBeNull();
