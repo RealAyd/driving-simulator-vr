@@ -53,8 +53,14 @@ function copy(n){
   if(!fs.existsSync(to)){fs.mkdirSync(to);for(const f of fs.readdirSync(from))if(f==='.bin'||f==='.package-lock.json'||!f.startsWith('.'))fs.symlinkSync(path.join(from,f),path.join(to,f))}
   return w;
 }
-/** The commit all of it is made on: the last one when the folder was new. */
-function commit(){const f=path.join(OUT,'commit');if(!fs.existsSync(f))fs.writeFileSync(f,git('rev-parse','HEAD'));return fs.readFileSync(f,'utf8')}
+/** The commit its centres are made on: the last one when the folder was new. Another written there is taken by each copy as it begins its next
+ * centre: none loses the centre it is in. */
+function commit(){const f=path.join(OUT,'commit');if(!fs.existsSync(f))fs.writeFileSync(f,git('rev-parse','HEAD'));return fs.readFileSync(f,'utf8').trim()}
+function onto(w){
+  const to=execFileSync('git',['-C',ROOT,'rev-parse',`${commit()}^{commit}`],{encoding:'utf8'}).trim(),at=()=>execFileSync('git',['-C',w,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+  if(at()!==to){for(const a of [['checkout','-q','--','.'],['clean','-fdq','content','src','public'],['checkout','-q','--detach',to]])execFileSync('git',['-C',w,...a]);say(`${path.basename(w)}: on ${to.slice(0,9)} from here`)}
+  return at();
+}
 
 const running=new Set();let stopping=false;
 for(const s of ['SIGINT','SIGTERM'])process.on(s,()=>{stopping=true;for(const p of running)try{process.kill(-p.pid,'SIGKILL')}catch{}process.exit(130)});
@@ -67,7 +73,7 @@ const run=(w,log,...a)=>new Promise(r=>{
 async function centre(k,w){
   const dir=path.join(OUT,k),log=path.join(dir,'log.txt'),state=path.join(dir,'state.json'),t0=Date.now();fs.mkdirSync(dir,{recursive:true});
   const st=fs.existsSync(state)?read(state):{round:0,built:false,left:[],minutes:0},keep=()=>{st.minutes+=(Date.now()-keep.at)/60000;keep.at=Date.now();write(state,st)};keep.at=t0;
-  const sets=()=>fs.readdirSync(dir).filter(f=>/-\d+\.json$/.test(f)&&fs.existsSync(path.join(dir,`${f}.keys`))).map(f=>f.slice(0,-5)).sort((a,b)=>num(a)-num(b)),result=id=>path.join(dir,'results',`${id}.json`),clean=()=>{for(const a of [['checkout','-q','--','.'],['clean','-fdq','content','src','public']])execFileSync('git',['-C',w,...a])};
+  const on=onto(w),sets=()=>fs.readdirSync(dir).filter(f=>/-\d+\.json$/.test(f)&&fs.existsSync(path.join(dir,`${f}.keys`))).map(f=>f.slice(0,-5)).sort((a,b)=>num(a)-num(b)),result=id=>path.join(dir,'results',`${id}.json`),clean=()=>{for(const a of [['checkout','-q','--','.'],['clean','-fdq','content','src','public']])execFileSync('git',['-C',w,...a])};
   const BAN=path.join(dir,'ban.list');if(!fs.existsSync(BAN))fs.writeFileSync(BAN,'[]');
   for(;;){
     clean();
@@ -111,7 +117,7 @@ async function centre(k,w){
     fs.writeFileSync(path.join(ROOT,f),text.replace(`"id": "${id}"`,`"id": "${to}"`));fs.mkdirSync(path.join(ROOT,'content/sets/results'),{recursive:true});fs.writeFileSync(path.join(ROOT,g),`${JSON.stringify({...read(result(id)),id:to},null,1)}\n`);files.push(f,g);
   });
   keep();
-  write(made(k),{centre:k,scene:st.scene??null,had:has_.get(k),made:good.length,sevens:good.filter(id=>read(path.join(dir,`${id}.json`)).seven).length,cars:st.cars??[],left:st.left.filter(l=>!l.again),again:st.left.filter(l=>l.again),minutes:Math.round(st.minutes),on:commit().slice(0,9)});
+  write(made(k),{centre:k,scene:st.scene??null,had:has_.get(k),made:good.length,sevens:good.filter(id=>read(path.join(dir,`${id}.json`)).seven).length,cars:st.cars??[],left:st.left.filter(l=>!l.again),again:st.left.filter(l=>l.again),minutes:Math.round(st.minutes),on:on.slice(0,9)});
   git('add','--',...files,`content/sets/made/${k}.json`);git('commit','-q','-m',`${k}: ${good.length} more scenario sets, ${has_.get(k)+good.length} in all\n\n[skip ci]\n\n${process.env.SETS_TRAILER??''}`.trim(),'--',...files,`content/sets/made/${k}.json`);
   if(has('push'))try{git('push','-q','-u','origin','HEAD')}catch(e){say(`${k}: not pushed (${String(e.message).slice(0,160)}): the next one tries again`)}
   const line=`${k}: ${good.length} made, ${has_.get(k)+good.length} in all; ${st.left.filter(l=>!l.again).length} left out; ${Math.round(st.minutes)} minutes`;
