@@ -45,7 +45,7 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[126,29],[94,256],[234,335],[336,255],[234,335],[94,256],[126,29],[90,-144],[161,-216],[148,-291],[156,-288],[161,-216],[90,-144]]),
   shifts:[{from:p(229.8,336.5),to:p(249.6,321.2),left:.5}],
   actors:[
-    {id:'mullaghmenagh-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MULLAGHMENAGH_RIGHT_CAR)},
+    {id:'mullaghmenagh-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MULLAGHMENAGH_RIGHT_CAR),signals:[{from:p(50.3,-73.7),to:p(45.4,-123.1),side:'off'}]},
     {id:'gortrush-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GORTRUSH_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'gortrush-pedestrian-two',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(GORTRUSH_PEDESTRIAN_TWO)},

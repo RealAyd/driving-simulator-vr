@@ -53,7 +53,7 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
     {id:'step-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(STEP_PEDESTRIAN)},
     {id:'cottage-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(COTTAGE_CAR)},
-    {id:'milldale-car',name:'black car',colour:'#1f2328',speed:8,path:pts(MILLDALE_CAR)},
+    {id:'milldale-car',name:'black car',colour:'#1f2328',speed:8,path:pts(MILLDALE_CAR),signals:[{from:p(-839.4,395.7),to:p(-787,412),side:'off'}]},
     {id:'springfield-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SPRINGFIELD_CAR)},
     {id:'northycote-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(NORTHYCOTE_CAR)}
   ],
