@@ -50,7 +50,7 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'preston-1',
   title:'Preston: Pedders Lane and Blackpool Road',
   scene:'preston-route-1',
-  briefing:'Preston, Pedders Lane and Blackpool Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Preston, Pedders Lane and Blackpool Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-701.42,z:450.02,headingDeg:324.39},
   // Hardy Close, Chain Caul Way, Navigation Way and its roundabout, Pedders Way, the A583 lights, Pedders Lane, Egerton
   // Road, Tulketh Road, Blackpool Road west, Larches Avenue, Larches Lane, Whinfield Lane, Pedders Lane

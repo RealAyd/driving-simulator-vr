@@ -164,3 +164,49 @@ test('G72: in the headset the driver looks along the car whichever way it faces:
     await looks(faces,'going in again');
   }
 });
+
+test('G72: Recentre in the headset: where the head is and points becomes the seat and straight ahead, and the road stays level',async({page})=>{
+  test.setTimeout(180_000);
+  await page.route(/babylonjs\.com/,r=>r.abort());
+  await page.addInitScript(()=>localStorage.setItem('dp-tour-drive','1'));
+  await enter(page,'./?tiles=0&quality=phone');
+  const look=()=>page.evaluate(()=>{
+    const {scene}=(window as any).__drivingPractice.stillScene(),{position:p,rotationQuaternion:q}=scene.activeCamera,deg=180/Math.PI;
+    const ahead={x:-2*(q.x*q.z+q.w*q.y),y:-2*(q.y*q.z-q.w*q.x),z:-(1-2*(q.x*q.x+q.y*q.y))},right=2*(q.x*q.y+q.w*q.z);
+    return {side:Math.round(Math.atan2(ahead.x,-ahead.z)*deg)+0,up:Math.round(Math.asin(ahead.y)*deg)+0,tip:Math.round(Math.asin(right)*deg)+0,from:Math.round(p.length()*100)};
+  });
+  // The head 30 cm to one side, turned 40 degrees to the right and 10 down.
+  await page.evaluate(()=>{
+    const h=(window as any).headset,y=-20*Math.PI/180,x=-5*Math.PI/180;
+    h.position.set(h.position.x+.3,h.position.y,h.position.z);
+    h.quaternion.set(Math.cos(y)*Math.sin(x),Math.sin(y)*Math.cos(x),-Math.sin(y)*Math.sin(x),Math.cos(y)*Math.cos(x));
+  });
+  await expect.poll(look,{timeout:20_000}).toEqual({side:40,up:-10,tip:0,from:30});
+  await page.keyboard.press('c');
+  await expect.poll(look,{timeout:20_000}).toEqual({side:0,up:-10,tip:0,from:0});
+  // It stays so, and a turn of the head from there is seen as one.
+  await page.waitForTimeout(1500);
+  expect(await look()).toEqual({side:0,up:-10,tip:0,from:0});
+  await page.evaluate(()=>(window as any).headset.quaternion.set(0,0,0,1));
+  await expect.poll(look,{timeout:20_000}).toEqual({side:-40,up:0,tip:0,from:0});
+});
+
+test('G72: in a headset each mirror is drawn when the head turns to it',async({page})=>{
+  await page.route(/babylonjs\.com/,r=>r.abort());
+  await enter(page,'./?tiles=0');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
+  const drawn=(id:string)=>page.evaluate(id=>(window as any).__drivingPractice.mirrors().find((m:any)=>m.id===id).active,id);
+  // Degrees to the left of straight ahead.
+  const look=(yaw:number)=>page.evaluate(a=>(window as any).headset.quaternion.set(0,Math.sin(a/2),0,Math.cos(a/2)),yaw*Math.PI/180);
+  await look(35);
+  await expect.poll(()=>drawn('left-door'),{timeout:30_000}).toBe(true);
+  // (Its own picture: the street behind, where a glass never drawn is one colour all over.)
+  await expect.poll(()=>page.evaluate(async()=>{
+    const {scene}=(window as any).__drivingPractice.stillScene(),glass=scene.getMeshByName('mirror-glass-left-door').material.emissiveTexture,px=await glass.readPixels();
+    const colours=new Set<number>();for(let i=0;i<px.length;i+=4)colours.add(px[i]>>4<<8|px[i+1]>>4<<4|px[i+2]>>4);
+    return colours.size;
+  }),{timeout:30_000}).toBeGreaterThan(20);
+  await look(-80);
+  await expect.poll(()=>drawn('left-door'),{timeout:30_000}).toBe(false);
+  expect(await drawn('right-door')).toBe(true);
+});

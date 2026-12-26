@@ -51,7 +51,7 @@ export const CHICHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'chichester-1',
   title:'Chichester: Portfield and Tangmere Road',
   scene:'chichester-route-1',
-  briefing:'Chichester, Portfield and Tangmere Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chichester, Portfield and Tangmere Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:1613.06,z:-724.15,headingDeg:352.38},
   // Out of the car park on to City Fields Way, Meadow Way north, the A27 west from the Meadow Way roundabout to the Portfield Roundabout, north to the Resort Hotel roundabout, Westhampnett Road south, Portfield Way, the A27 south, Western Road, Longacres Way, Shopwhyke Road, Tangmere Road back through Tangmere, Meadow Way, City Fields Way, the way in and the aisle behind York House.
   through:pts([[1611,-759],[1515,-854],[1157,-943],[358,-746],[217,-660],[-1289,410],[-1540,240],[-1644,90],[-1714,226],[-1682,415],[-1480,600],[-1490,691],[-1339,735],[-1137,789],[-942,887],[533,360],[1162,-210],[1382,-481],[1492,-730],[1563,-735],[1520,-704]]),

@@ -52,7 +52,7 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'tolworth-london-1',
   title:'Tolworth: Raeburn Avenue and Alexandra Drive',
   scene:'tolworth-route-1',
-  briefing:'Tolworth, Raeburn Avenue and Alexandra Drive: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Tolworth, Raeburn Avenue and Alexandra Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-279.48,z:244.25,headingDeg:114.79},
   // Sage Yard and Douglas Road, Ewell Road past Red Lion Road and the Elgar Avenue lights, Tolworth Broadway, Ewell
   // Road to the roundabout, Raeburn Avenue, Alexandra Drive, Hollyfield Road, Ewell Road through the Ditton Road
