@@ -336,7 +336,7 @@ export const LocationSchema=z.object({
   streetParking:z.number().min(0).max(1).default(0),
   /** Where no car is parked at the kerb, and no post, lamp or sign stands: it would be in the way of a decision route's car
    * or road users. */
-  kerbClear:z.array(z.object({x:z.number(),z:z.number()})).optional(),
+  kerbClear:z.array(z.object({x:z.number(),z:z.number(),to:z.object({x:z.number(),z:z.number()}).optional()})).optional(),
   /** Roadworks a set has on its road (world/roadworks): the side driven at `headingDeg` closed from `x`, `z` on. */
   works:z.array(z.object({x:z.number(),z:z.number(),headingDeg:z.number(),length:z.number(),lights:z.literal(true).optional()})).optional(),
   /** Where a route's scenarios are (`at`): people gather round them, clear of the ways its own people walk (crowd.ts);

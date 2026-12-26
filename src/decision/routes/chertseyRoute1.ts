@@ -55,7 +55,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'chertsey-london-1',
   title:'Chertsey: Pyrcroft Road and Free Prae Road',
   scene:'chertsey-london-route-1',
-  briefing:'Chertsey, Pyrcroft Road and Free Prae Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chertsey, Pyrcroft Road and Free Prae Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-338,z:430.5,headingDeg:212.5},
   // The test centre's way out, Hanworth Lane, The Knoll, Bell Bridge Road, the Pyrcroft Road roundabout, Pyrcroft Road,
   // Guildford Street, Heriot Road, London Street, Pound Road, Free Prae Road, Eastworth Road, Queen Street, Station Road,
