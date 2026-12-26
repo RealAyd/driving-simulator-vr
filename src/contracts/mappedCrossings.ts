@@ -8,7 +8,8 @@ import mapped from '../../content/crossings.json';
  * `node` the map's point, `along` how far along the road, `long` the road's length there, so that a road cut shorter by the edge
  * of another place is left alone (metres). `lights`: what the set by it is, where the file has it wrong: the crossing's `own`, its
  * stop lines put too far back; or a `junction`'s, whose traffic is let go before it comes to the crossing; `alone`: in mid-street, and the file
- * has no lights for it: a stop line of its own, in the set of the road's other half or one by itself. Checked against the map with tools/centres/foot_spots.mjs --osm, or written from it by joint_crossings.py; never one that is not on it.
+ * has no lights for it: a stop line of its own, in the set of the road's other half or one by itself; `out`: on the way out of a junction, whose lights have let the traffic go: it has no
+ * stop line. Checked against the map with tools/centres/foot_spots.mjs --osm, or written from it by joint_crossings.py; never one that is not on it.
  */
 const MAPPED:Readonly<Record<string,{node:number;along:number;long:number;lights?:string}>>=mapped;
 /** A stop line of the crossing's own is this far before its middle (metres). */
@@ -28,7 +29,7 @@ export function addMappedCrossings(location:Location):Location{
     }
     if(Math.abs(long-c.long)>SAME||location.crossings.some(o=>o.roadId===road.id&&Math.abs(o.along-c.along)<NEAR))continue;
     const id=`signal-${c.node}`,far=(g:Location['signals'][number])=>Math.hypot(g.position.x-at.x,g.position.z-at.z);
-    location.crossings.push({id,roadId:road.id,kind:'signal',along:c.along,width:3,giveWayOffset:1,zigzagMarks:0});
+    location.crossings.push({id,roadId:road.id,kind:'signal',along:c.along,width:3,giveWayOffset:1,zigzagMarks:0,...(c.lights==='out'?{out:true as const}:{})});
     const lights=location.signals.reduce<Location['signals'][number]|null>((b,g)=>far(g)<LIGHTS&&(!b||far(g)<far(b))?g:b,null);
     if(c.lights==='alone'){
       const stops=(road.oneway?[1] as const:[1,-1] as const).map(dir=>({roadId:road.id,along:Math.max(.6,Math.min(long-.6,c.along-dir*LINE)),dir,line:true}));

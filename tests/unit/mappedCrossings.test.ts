@@ -1,6 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
 import {pointAtAlong} from '../../src/world/roadGeometry';
+import {oneStopLine} from '../../src/world/signalLines';
 
 const node=(m:string):Promise<any>=>import(/* @vite-ignore */ m);
 const raw=async(scene:string):Promise<Location>=>{
@@ -31,6 +32,23 @@ describe('signal crossings the map has near the end of a piece of road',()=>{
     expect(s.dir).toBe(1);
     expect(c.along-s.along).toBeGreaterThan(2);
     expect((b.x-a.x)*a.direction.x+(b.z-a.z)*a.direction.z).toBeGreaterThan(2);
+  });
+  const on=(l:Location,road:string)=>l.signals.flatMap(g=>g.stops.filter(s=>s.roadId===road).map(s=>s.along));
+  it('no stop line is made up on the way out, where a wide junction looks like one still to come (Melton Mowbray 1, Norman Way)',async()=>{
+    const l=parseLocation(await raw('melton-mowbray-route-1')),c=l.crossings.find(c=>c.id==='signal-3923436474')!;
+    oneStopLine(l);
+    expect(on(l,c.roadId)).toEqual([]);
+    const without=parseLocation(await raw('melton-mowbray-route-1'));
+    delete without.crossings.find(o=>o.id===c.id)!.out;
+    oneStopLine(without);
+    expect(on(without,c.roadId)).toHaveLength(1);
+  });
+  it('but a line the map has beyond a crossing is still drawn back to before it',async()=>{
+    const l=parseLocation(await raw('ashford-london-middlesex-route-1')),c=l.crossings.find(c=>c.id==='signal-3574226333')!;
+    expect(on(l,c.roadId).every(a=>a>c.along)).toBe(true);
+    c.out=true;
+    oneStopLine(l);
+    expect(on(l,c.roadId).map(a=>Math.round((c.along-a)*10)/10)).toEqual([3.5]);
   });
   it('is never there twice',async()=>{
     const once=parseLocation(await raw('gillingham-route-1')),twice=parseLocation(structuredClone(once));

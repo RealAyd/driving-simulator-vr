@@ -16,13 +16,14 @@ POINTS = {
     'barry-route-1': [4381103549], 'blackburn-with-darwen-route-1': [5010072446], 'chesterfield-route-2': [350356518],
     'tolworth-route-1': [8525519219], 'ashford-london-middlesex-route-1': [3574226336, 9939503863], 'enfield-innova-route-4': [13792417757],
     'loughborough-route-1': [760495542], 'wood-green-london-route-1': [12222789818], 'wood-green-london-route-2': [12959356306],
-    'ashfield-route-1': [8066478433], 'barrow-in-furness-route-1': [10157360538], 'bradford-thornbury-route-1': [12568504070],
+    'ashfield-route-1': [8066478433], 'barrow-in-furness-route-1': [10157360538, 13932512531], 'bradford-thornbury-route-1': [12568504070],
     'cardiff-llanishen-route-1': [10029906894], 'gloucester-route-1': [4837280985], 'melton-mowbray-route-1': [3923436474],
     'birmingham-garretts-green-route-1': [2397543671], 'birmingham-south-yardley-route-1': [1557236589], 'chadderton-route-1': [8621384579],
     'gillingham-route-1': [1024590601], 'nottingham-colwick-route-1': [3946882591], 'norwich-peachman-way-route-1': [685119359],
 }
 ALONE = {2397543671, 1557236589, 8621384579, 1024590601, 3946882591, 14073175127, 685119359}
-WITHIN, END = 32, 1.6
+# OUT: a one-way road that begins this near before its crossing (metres) begins at the junction: the crossing is on the way out.
+WITHIN, END, OUT = 32, 1.6, 10
 
 if len(sys.argv) < 2:
     sys.exit(__doc__)
@@ -83,7 +84,7 @@ out = json.load(open('content/crossings.json'))
 for s, (at, roads) in near.items():
     place, o, kx = scenes[s]
     there = {c['id'] for c in place['crossings']}
-    found = {}
+    found, oneway = {}, {r['id']: r.get('oneway') for r in roads}
     for r in roads:
         for n in ways.get(way(r['id']), {'n': []})['n']:
             t = nodes[n]['t']
@@ -93,13 +94,18 @@ for s, (at, roads) in near.items():
             along, off, long = on(r['centreline'], x, z)
             if off < 4 and any(math.hypot(x - a, z - b) < WITHIN for a, b in at) and long > 2 * END:
                 found.setdefault(n, []).append((along > 1, r['id'], along, long, x, z))
+    # (One for cyclists right beside the one for people on foot: one crossing here.)
+    foot = [v[0][4:] for n, v in found.items() if nodes[n]['t'].get('bicycle') == 'no'] + [
+        ((nodes[c[7:]]['p'][1] - o['lon']) * kx, -(nodes[c[7:]]['p'][0] - o['lat']) * 111320) for c in there if c[7:] in nodes and nodes[c[7:]]['t'].get('bicycle') == 'no']
     for n, places in found.items():
+        if nodes[n]['t'].get('bicycle') == 'designated' and any(math.hypot(places[0][4] - a, places[0][5] - b) < 12 for a, b in foot):
+            continue
         # (Where pieces meet at it: on the one that goes on from there, which all the traffic takes. One with lights of its own is on
         # the piece that comes to it: there is no room for its stop line on the other.)
         _, road, along, long, x, z = (max if int(n) in ALONE else min)(places)
         if road in out and out[road]['node'] != int(n) or any(c['roadId'] == road and abs(c['along'] - along) < 6 for c in place['crossings']):
             print('  not put:', s, n, road, round(along, 1))
             continue
-        out[road] = {'node': int(n), 'along': round(max(END, min(long - END, along)), 1), 'long': round(long, 1), **({'lights': 'alone'} if int(n) in ALONE else {})}
+        out[road] = {'node': int(n), 'along': round(max(END, min(long - END, along)), 1), 'long': round(long, 1), **({'lights': 'alone'} if int(n) in ALONE else {'lights': 'out'} if along < OUT and oneway[road] else {})}
         print(s, n, road, out[road], round(x, 1), round(z, 1))
 open('content/crossings.json', 'w').write('{\n' + ',\n'.join(f'  "{k}": {json.dumps(v)}' for k, v in out.items()) + '\n}\n')
