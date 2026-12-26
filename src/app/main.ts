@@ -193,6 +193,8 @@ import {ACTION_LOOK} from '../decision/actions';
 import {isAmber} from '../decision/amber';
 import {DecisionPanel} from '../ui/decisionPanel';
 import {RoomBehind} from '../decision/roomBehind';
+import {outOfSight,picturedAt} from '../decision/busy';
+import {BUSY_SETS} from '../decision/busySets';
 import {bareRound,frameQuestion,leaveOut,fromCar,inTheWay,lightsInTheWay,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
 import {gapLabel,type JudgedGap} from '../decision/gap';
 import {renderDecisionResults} from '../ui/decisionResults';
@@ -1210,11 +1212,13 @@ export async function boot():Promise<void>{
     // (A lollipop person outside a school, by day: in a free drive only, never in a set.)
     const patrols:SchoolPatrols|null=hasPatrols({freeDrive:driveKind(scenario.id)==='free drive',set:decisionStreets,day:conditions.time==='day'})?schoolPatrols(scene,place,{obstacles:staticObstacles,works:works.flatMap(w=>w.things),learner:learnerFootprint,traffic:()=>traffic,groundAt:(x,z)=>surfaceAt(place,x,z)?.height??0}):null;
     dynamicFootprints.push(...patrols?.footprints??[]);
+    const unseen=outOfSight(tall),pictured=picturedAt(tall,{halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*canvas.clientHeight/canvas.clientWidth)});
     const traffic:Traffic|null=place.streetParking>0?new Traffic(place,{count:level.traffic.cars+level.traffic.buses+level.traffic.cycles,buses:level.traffic.buses,cycles:level.traffic.cycles,busStops,
       parked:kerbCars.filter(c=>!('works' in c)),works,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],pace:()=>trafficPace(conditions),
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
-      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
+      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null,
+        ...(decisionAsked&&BUSY_SETS.has(decisionAsked.id)?{moments:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.moments():[],alike:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.alike():[],hidden:p=>unseen(vehicle.pose,p),pictured}:{})}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
       oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>[...patrols?.others()??[],...passers.filter(p=>p.present).map(p=>({id:p.id,speed:p.started?p.speed:0,...takesUp(p,true),

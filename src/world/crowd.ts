@@ -6,6 +6,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import type {StreetLayout} from './streetscape';
 import type {SignPlan} from './signage';
 import {nearBuildings} from './townscape';
+import {aheadAtQuestions} from './routeWays';
 import {onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,surfaceAt} from './roadGeometry';
 
 /**
@@ -250,12 +251,14 @@ const STRETCH={least:12,most:45,shops:20} as const;
 const CLEAR={crossing:8,way:8} as const;
 /** Two people side by side: how far apart. */
 const ABREAST=.62;
+/** At the questions of a busy set: people on every free stretch this near ahead (metres), and this many more round each. */
+const AHEAD=30,MORE=8;
 
 /**
  * People round each of a route's scenarios, so its streets are as busy as streets are: on their own, in twos, with a
  * child, or stopped to talk. As the rest: scenery on the pavements, never in the road, never assessed.
  */
-function* gather(location:Location,{at:places,clear}:NonNullable<Location['gather']>,people:Person[],free:(p:Vec2,margin?:number)=>boolean):Steps{
+function* gather(location:Location,{at:places,clear,busy}:NonNullable<Location['gather']>,people:Person[],free:(p:Vec2,margin?:number)=>boolean):Steps{
   const rand=random(77),dist=(p:Vec2,q:Vec2)=>Math.hypot(p.x-q.x,p.z-q.z);
   const crossings=location.crossings.map(c=>pointAtAlong(location.roads.find(r=>r.id===c.roadId)!,c.along));
   const crossed=new Spots(CLEAR.crossing,crossings),ways=new Boxes(clear.flatMap(way=>way.map((b,i)=>{const a=way[i-1]??b;return {a,b,x0:Math.min(a.x,b.x)-CLEAR.way,x1:Math.max(a.x,b.x)+CLEAR.way,z0:Math.min(a.z,b.z)-CLEAR.way,z1:Math.max(a.z,b.z)+CLEAR.way}})),25);
@@ -308,11 +311,14 @@ function* gather(location:Location,{at:places,clear}:NonNullable<Location['gathe
   }
   const middle=(s:Stretch)=>({x:(s.a.x+s.b.x)/2,z:(s.a.z+s.b.z)/2});
   const here=(p:Person)=>p.kind==='stander'?p:{x:(p.a.x+p.b.x)/2,z:(p.a.z+p.b.z)/2};
-  const add=(one:Person)=>people.push(one);
+  const add=(one:Person)=>people.push(one),ahead=aheadAtQuestions(location,AHEAD);
   for(const {at:place,want} of wanted){
     yield;
-    let left=want-people.filter(p=>dist(here(p),place)<GATHER).length;
-    const near=stretches.filter(s=>!s.taken&&dist(middle(s),place)<GATHER).map(s=>({s,k:rand()})).sort((p,q)=>p.k-q.k).map(x=>x.s);
+    let left=want+(busy?MORE:0)-people.filter(p=>dist(here(p),place)<GATHER).length;
+    // (Of a busy set, those ahead at a question first, each of them.)
+    const first=(s:Stretch)=>[s.a,middle(s),s.b].some(ahead);
+    if(busy)left=Math.max(left,stretches.filter(s=>!s.taken&&dist(middle(s),place)<GATHER&&first(s)).length);
+    const near=stretches.filter(s=>!s.taken&&dist(middle(s),place)<GATHER).map(s=>({s,k:rand()-(first(s)?1:0)})).sort((p,q)=>p.k-q.k).map(x=>x.s);
     for(const s of near){
       if(left<=0)break;
       if(s.taken)continue;

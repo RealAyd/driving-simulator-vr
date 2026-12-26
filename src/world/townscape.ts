@@ -7,7 +7,7 @@ import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
 import {polesOf} from './lightView';
 import {KERB_ROOM,roadWithin,zebraBeacons} from './zebraBeacons';
-import {CLEARED,inTheWay,withGateways} from './routeWays';
+import {CLEARED,aheadAtQuestions,busyRound,drivenAtQuestions,inTheWay,withGateways} from './routeWays';
 import {backFromKerb,areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
 import {inTheMiddle} from './dualCarriageway';
@@ -672,6 +672,7 @@ export function rollerDoors(length:number,height:number):{at:number[];wide:numbe
 /** What stands in the car parks and yards that a road sees: cars in the marked spaces, along the edges of a yard and
  * nose in to a works building between its doors, and a container in a large yard. At most CARS_A_SQUARE in each square
  * of SQUARE metres, none further from a road than SEEN; so many of a hundred spaces are taken. */
+const TAKEN_BUSY={parking:85,yard:62};
 const SQUARE=100,CARS_A_SQUARE=22,SEEN=60,TAKEN={parking:55,yard:34},EDGE=3.4,LARGE_YARD=1200,CONTAINER={length:6.06,width:2.44,back:14};
 /** Whether any of a container there (its middle, and the way it lies) is on a carriageway: all over it, not its middle line only. */
 const onCarriageway=(location:Location,c:Vec2,u:Vec2):boolean=>[-1,-.5,0,.5,1].some(a=>[-1,0,1].some(b=>{
@@ -683,6 +684,7 @@ function* fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,mar
     const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z),m=SEEN+roadHalfWidth(road);
     return {road,x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m};
   }),roadsBy=new Boxes(roads);
+  const busy=busyRound(location);
   const spaces:Array<Vec2&{heading:number;turn:number}>=[],near=(p:Vec2,list:readonly Vec2[],d:number)=>list.some(q=>Math.abs(q.x-p.x)<d&&Math.abs(q.z-p.z)<d);
   // (In no order: a car park filled from one end looks odd.)
   const add=(p:Vec2,heading:number)=>spaces.push({x:p.x,z:p.z,heading,turn:hash(`space-${p.x.toFixed(1)},${p.z.toFixed(1)}`)});
@@ -714,7 +716,7 @@ function* fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,mar
         }
       }
     }
-    for(const b of bays)if(hash(`bay-${b.x.toFixed(1)},${b.z.toFixed(1)}`)%100<TAKEN[area.kind]&&seen(b))add(b,b.heading);
+    for(const b of bays)if(hash(`bay-${b.x.toFixed(1)},${b.z.toFixed(1)}`)%100<(busy(b)?TAKEN_BUSY:TAKEN)[area.kind]&&seen(b))add(b,b.heading);
   }
   // Nose in to the works buildings, between the doors.
   for(const t of out.town?.buildings??[]){
@@ -738,7 +740,7 @@ function* fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,mar
   const standing=new Spots<KerbFootprint>(7,out.cars.map(standsOn));
   for(const [i,s] of spaces.entries()){
     const key=`${Math.floor(s.x/SQUARE)},${Math.floor(s.z/SQUARE)}`,here=count.get(key)??0;
-    if(here>=CARS_A_SQUARE)continue;
+    if(here>=CARS_A_SQUARE*(busy(s)?1.5:1))continue;
     yield;
     count.set(key,here+1);
     const h=hash(`park-car-${s.x.toFixed(1)},${s.z.toFixed(1)}`),model=models[h%models.length]!,size=parkedSize(CAR_MODELS[model]),heading=s.heading+(h%3===0?Math.PI:0);
@@ -787,7 +789,11 @@ const BEFORE_LINE=18;
  * before the first of them (Tottenham 2 went over the zebra .8 m past the middle). */
 const BEFORE_CROSSING=24;
 
+/** At the questions of a busy set a street the learner does not drive has a car at every free place at the kerb this near (metres), a painted middle line or
+ * not; it is this wide at least where it has one (metres). */
+const KERB_BUSY=48,KERB_LINED=5.4;
 function* parkAtKerbs(location:Location,out:StreetLayout):Steps{
+  const ahead=aheadAtQuestions(location,KERB_BUSY),driven=drivenAtQuestions(location),inWay=inTheWay(location);
   const sp=location.spawn.position;
   // (Each street's own run of chance, and the same draws for a place left empty: a change on one street moves no car on
   // another, nor on along its own.)
@@ -805,8 +811,12 @@ function* parkAtKerbs(location:Location,out:StreetLayout):Steps{
   const {markings}=yield* paintSteps(location),zigzags=new Spots(4,markings.flatMap(m=>m.kind==='zigzag'||m.kind==='school'?m.strokes.flatMap(({a,b})=>[a,b]):[]));
   for(const road of location.roads){
     yield;
-    if(road.oneway||road.lanes.count<2||road.markings.centre!=='none'||road.pavementWidth<=0)continue;
-    const half=roadHalfWidth(road);
+    if(road.oneway||road.lanes.count<2||road.pavementWidth<=0)continue;
+    const half=roadHalfWidth(road),lined=road.markings.centre!=='none';
+    if(lined&&(!location.gather?.busy||road.lanes.count>2||half*2<KERB_LINED))continue;
+    // (Nowhere more on a street the learner drives: they would narrow its way, or have those coming the other way out over the middle.)
+    const more=!!location.gather?.busy&&!driven(p=>sampleRoad(road,p.x,p.z).distance<half+1);
+    if(lined&&!more)continue;
     const length=road.centreline.slice(1).reduce((s,p,i)=>s+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
     // The side parked on: one per street, from its id (deterministic, varied from street to street).
     const parkedSide=[...road.id].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261)%2?1:-1;
@@ -817,10 +827,12 @@ function* parkAtKerbs(location:Location,out:StreetLayout):Steps{
         const size=parkedSize(CAR_MODELS[model]);
         const along=s+size.length/2;
         s+=size.length+1.2+(rand()<.3?4+rand()*8:0);
-        if(rand()>location.streetParking)continue;
+        const left=rand()>location.streetParking;
+        if(left&&!more)continue;
         const p=pointAtAlong(road,along);
         const lateral=half-size.width/2+.05;
         const c={x:p.x-p.direction.z*side*lateral,z:p.z+p.direction.x*side*lateral};
+        if((left||lined)&&(!ahead(c)||inWay(c,1.2,2.4)))continue;
         const ends=[-1,1].map(k=>pointAtAlong(road,along+k*(size.length/2+1)));
         const kerbOf=(q:{x:number;z:number;direction:Vec2})=>({x:q.x-q.direction.z*side*(half+.3),z:q.z+q.direction.x*side*(half+.3)});
         if(location.junctions.some(j=>Math.hypot(c.x-j.position.x,c.z-j.position.z)<j.radius+14))continue;

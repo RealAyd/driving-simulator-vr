@@ -58,3 +58,26 @@ export function takenAway(location:Pick<Location,'gather'|'kerbClear'>):(p:Vec2)
   const inWay=inTheWay(location);
   return p=>inWay(p,.35,1.15)||!!location.kerbClear?.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<CLEARED);
 }
+
+/** Whether a place is by a scenario of a set that is to look busier (gather.busy). */
+export function busyRound({gather}:Pick<Location,'gather'>):(p:Vec2)=>boolean{
+  const at=gather?.busy?gather.at:[];
+  return p=>at.some(q=>Math.abs(q.x-p.x)<BUSY_ROUND&&Math.abs(q.z-p.z)<BUSY_ROUND);
+}
+/** How near (metres, each way). */
+const BUSY_ROUND=85;
+
+/** Whether a place is ahead at one of a busy set's questions, near enough to be seen well: within `far` metres of where the car is then, to that side of it. */
+export function aheadAtQuestions({gather}:Pick<Location,'gather'>,far:number):(p:Vec2)=>boolean{
+  const looks=gather?.busy?gather.seen??[]:[];
+  return p=>looks.some(([car,at])=>{
+    const dx=p.x-car.x,dz=p.z-car.z,d=Math.hypot(dx,dz);if(d>far||d<1)return false;
+    const ax=at.x-car.x,az=at.z-car.z,l=Math.hypot(ax,az);
+    return l<1||(dx*ax+dz*az)/d/l>.35;
+  });
+}
+/** Whether a road is one the learner drives on at a question (gather.seen: from where the car is then to what it is about or where it ends). */
+export function drivenAtQuestions({gather}:Pick<Location,'gather'>):(on:(p:Vec2)=>boolean)=>boolean{
+  const at=[...(gather?.seen??[]).flat(),...(gather?.at??[])];
+  return on=>at.some(on);
+}

@@ -1,5 +1,6 @@
 import type {Location,Vec2} from '../contracts';
 import type {DecisionRoute,RouteActor} from './route';
+import {BUSY_SETS} from './busySets';
 
 /** Places on a route nearer together than this are one (metres). */
 const APART=30;
@@ -15,7 +16,7 @@ export function gatherRound(routes:readonly DecisionRoute[]):NonNullable<Locatio
   for(const r of routes)for(const p of r.through)add(p);
   const ways=(...kinds:Array<RouteActor['kind']>)=>routes.flatMap(r=>r.actors.filter(a=>kinds.includes(a.kind)).map(a=>a.path.map(p=>({x:p.x,z:p.z}))));
   const plain=({x,z}:Vec2)=>({x,z}),seen=routes.flatMap(r=>r.challenges.flatMap(c=>Object.values(c.place).flatMap(s=>[...(s.when?[s.when.at]:[]),c.endAt].map(p=>[plain(s.pause.at),plain(p)] as [Vec2,Vec2]))));
-  return {at,clear:ways('pedestrian'),driven:ways(undefined,'car'),seen};
+  return {at,clear:ways('pedestrian'),driven:ways(undefined,'car'),seen,...(routes.some(r=>BUSY_SETS.has(r.id))?{busy:true}:{})};
 }
 
 /** Every way of a scene's routes that ground must stay open for: where the learner starts and is told to go, and each road user's path. */
