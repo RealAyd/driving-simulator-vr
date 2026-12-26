@@ -1,5 +1,6 @@
 import type {Pose} from '../contracts';
 import type {ViewTarget} from '../input/keyboard';
+import {WORK,type WorkId,type WorkKind} from '../actors/vehicleKinds';
 
 /**
  * 360° observation: one press turns the driver's head through the checks that belong to the moment, and holds on anything
@@ -39,7 +40,9 @@ export function sweepFor(m:SweepMoment):ViewTarget[]{
   return ['interior',`${side}-door`];
 }
 
-export interface SweepUser{id:string;name:string;kind:'car'|'cyclist'|'pedestrian'|'motorbike'|'van'|'bus';pose:Pose;speed:number}
+export interface SweepUser{id:string;name:string;kind:'car'|'cyclist'|'pedestrian'|'motorbike'|'bus'|WorkKind;pose:Pose;speed:number}
+/** What one of the everyday traffic is called. */
+export const sweepKind=(c:{kind:'car'|'bus'|'cycle'|'motorbike'|WorkKind;as?:WorkId}):SweepUser['kind']=>c.as?WORK[c.as].kind:c.kind==='cycle'?'cyclist':c.kind;
 
 /** Where another road user is from the driver's seat (metres ahead and to the right). */
 function relative(learner:Pose,other:Pose):{ahead:number;right:number}{
@@ -76,7 +79,8 @@ const WHERE:Record<ViewTarget,string>={
   interior:'behind you','left-door':'in your left mirror','right-door':'in your right mirror',
   'left-shoulder':'in your left blind spot','right-shoulder':'in your right blind spot'
 };
-const NOUN:Record<SweepUser['kind'],string>={car:'A car',van:'A van',bus:'A bus',cyclist:'A cyclist',motorbike:'A motorbike',pedestrian:'Someone on foot'};
+const NOUN:Record<SweepUser['kind'],string>={car:'A car',van:'A van',lorry:'A lorry',bus:'A bus',cyclist:'A cyclist',motorbike:'A motorbike',pedestrian:'Someone on foot',
+  police:'A police car',ambulance:'An ambulance','fire-engine':'A fire engine'};
 
 /** What a look shows, in words ("A cyclist in your right blind spot"). */
 export const seenLine=(view:ViewTarget,user:SweepUser)=>`${NOUN[user.kind]} ${WHERE[view]}`;
