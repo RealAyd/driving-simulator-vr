@@ -378,8 +378,13 @@ export async function boot():Promise<void>{
     const done=()=>clock.hold('tour',false);
     if(!once)tutorial.start(DRIVE_TOUR,done);else if(!tutorial.startOnce('drive',DRIVE_TOUR,done))done();
   };
+  /** Opened by a link (deepLink.ts): until what it names is there, or is not to be had. */
+  let linked=deepLinkPath(location.search)!==null;
+  /** The home tour, once the home screen is really what is looked at (asked at each way to it): not behind a loading card, nor over what a
+   * link opens. */
+  const homeTour=()=>void setTimeout(()=>{if(session.state==='ready'&&!linked&&busyBox.hidden&&byId('home-main').offsetParent&&!tutorial.active)tutorial.startOnce('home',HOME_TOUR)},400);
   session.onChange(state=>{
-    if(state==='ready')setTimeout(()=>{if(session.state==='ready'&&!byId('home-main').hidden&&!byId('exercise-list').hidden)tutorial.startOnce('home',HOME_TOUR)},400);
+    if(state==='ready')homeTour();
     else if(state==='running')setTimeout(()=>driveTour(true),700);
     else tutorial.close();
   });
@@ -2550,7 +2555,8 @@ export async function boot():Promise<void>{
     byId('drills').hidden=mode!=='lesson';
     byId('decision-tests').hidden=!scenarios;
     byId('exercise-list').scrollIntoView({block:'start'});
-    if(mode)setTimeout(()=>{if(byId('place-list').hidden)return;if(byId('place-drive').hidden)tutorial.startOnce('scenarios',SCENARIOS_TOUR);else tutorial.startOnce('place',PLACE_TOUR)},300);
+    if(mode===null)homeTour();
+    else setTimeout(()=>{if(byId('place-list').hidden)return;if(byId('place-drive').hidden)tutorial.startOnce('scenarios',SCENARIOS_TOUR);else tutorial.startOnce('place',PLACE_TOUR)},300);
   };
   // ?scene=<id>: a scene built in advance (public/scenes/) opens once a mode is chosen, in that mode (the wide
   // Brentwood area, before it replaces the centre's own).
@@ -3146,6 +3152,7 @@ export async function boot():Promise<void>{
     showExercise(null);
     // (Opened from Home's Next up: back to Home.)
     if(['home-main','place-list','learn-pane','chapter-pane','drive-pane','me-pane'].every(id=>byId(id).hidden))showTab('home');
+    homeTour();
   };
   byId('exercise-back').addEventListener('click',leaveSheet);
 
@@ -4043,7 +4050,8 @@ export async function boot():Promise<void>{
       history.replaceState(null,'',`${location.pathname}${q.size?`?${q}`:''}${location.hash}`);
       const link=resolveDeepLink(path,SET_IDS,TEST_CENTRES.map(c=>c.name));
       // (Once the rest of the page is set up.)
-      if(link)setTimeout(()=>void openDeepLink(link,path.toLowerCase().split('/').filter(Boolean)[1]??''),0);
+      const over=()=>{linked=false;homeTour()};
+      if(link)setTimeout(()=>void openDeepLink(link,path.toLowerCase().split('/').filter(Boolean)[1]??'').finally(over),0);else over();
     }
   }
   /** Diagnostics: a top-down camera (or one looking at `target`) for layout review screenshots. */
