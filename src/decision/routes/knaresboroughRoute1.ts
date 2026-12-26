@@ -290,9 +290,10 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       starts:[{actor:'lights-pedestrian',at:p(-646.8,-307.2),delay:0}],
       lights:p(-744.8,-307.5),lightsAll:true,
       endAt:p(-733.1,-280.6),
-      // The lights, the crossing at the mouth of Wetherby Road (short of its stop line, where its traffic waits), and York
-      // Road on both sides of the junction.
-      quiet:[{x:-743,z:-307,radius:10},{x:-762,z:-304,radius:4},{x:-715,z:-306,radius:20},{x:-785,z:-307,radius:18}],
+      // The lights, the crossing at the mouth of Wetherby Road (short of its stop line, where its traffic waits), York Road on
+      // both sides of the junction, and its middle, where Chain Lane and Wetherby Road come in. (Left out, a car turning out of Chain
+      // Lane stood there, held short of the others, and the car stood behind it.)
+      quiet:[{x:-743,z:-307,radius:10},{x:-762,z:-304,radius:4},{x:-715,z:-306,radius:20},{x:-785,z:-307,radius:18},{x:-755,z:-307,radius:5},{x:-766,z:-307,radius:5}],
       place:{
         approach:{pause:{kind:'moving',at:p(-686.8,-306.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Wetherby Road lights on York Road at 30 mph.'},
         line:{pause:{kind:'stop',at:p(-739.8,-306.0)},lights:'red',when:{actor:'lights-pedestrian',at:p(-762.7,-303.6)},frame:{yaw:-20,pitch:30},state:'Stopped at the lights.'},
