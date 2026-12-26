@@ -200,17 +200,23 @@ export class RoadGround{
   }
 
   /** The paving at a crossing's end, level with the road: what no road takes of it, cut through raised grass, a kerb down both sides. */
-  private crossingEnd({road,ring,at}:CrossingEnd):void{
-    const y=road.surfaceHeight,top=y+road.kerbHeight,rings=this.clear(ring,{islands:true,between:true});
-    for(const r of rings)this.lay(r);
-    for(const s of inSquares(rings))this.put(road,{at:s.at,tarmac:[],parts:s.rings.map(ring=>({part:'pavement' as const,y:y+LEVEL,ring})),kerbs:[],whole:true});
-    // (Its sides are those that go out from the road: the first and the third edge.)
-    for(const [p,q] of [[ring[0]!,ring[1]!],[ring[2]!,ring[3]!]] as const){
-      const l=Math.hypot(q.x-p.x,q.z-p.z),n=Math.max(1,Math.round(l/.25)),to=(t:number):Vec2=>({x:p.x+(q.x-p.x)*t/n,z:p.z+(q.z-p.z)*t/n});
-      for(let k=0;k<n;k++){
-        const f=face(to(k),to(k+1),at,y,top),m=to(k+.5);
-        if(this.raised({x:m.x-f.out.x*BEHIND,z:m.z-f.out.z*BEHIND}))this.put(road,{at:m,tarmac:[],parts:[],kerbs:[f]});
-      }
+  private crossingEnd({road,rings:whole}:CrossingEnd):void{
+    const y=road.surfaceHeight,top=y+road.kerbHeight;
+    for(const ring of whole){
+      const rings=this.clear(ring,{islands:true,between:true});
+      for(const r of rings)this.lay(r);
+      for(const s of inSquares(rings))this.put(road,{at:s.at,tarmac:[],parts:s.rings.map(ring=>({part:'pavement' as const,y:y+LEVEL,ring})),kerbs:[],whole:true});
+    }
+    // (All round it, where the grass beside it is raised: where a piece goes on into the next, or into a road, no kerb is left.)
+    for(const ring of whole){
+      const at={x:ring.reduce((n,p)=>n+p.x,0)/ring.length,z:ring.reduce((n,p)=>n+p.z,0)/ring.length};
+      ring.forEach((p,i)=>{
+        const q=ring[(i+1)%ring.length]!,l=Math.hypot(q.x-p.x,q.z-p.z),n=Math.max(1,Math.round(l/.25)),to=(t:number):Vec2=>({x:p.x+(q.x-p.x)*t/n,z:p.z+(q.z-p.z)*t/n});
+        if(l>.02)for(let k=0;k<n;k++){
+          const f=face(to(k),to(k+1),at,y,top),m=to(k+.5);
+          if(this.raised({x:m.x-f.out.x*BEHIND,z:m.z-f.out.z*BEHIND}))this.put(road,{at:m,tarmac:[],parts:[],kerbs:[f]});
+        }
+      });
     }
   }
   /** Whether a central reservation is there: grass a kerb higher than the road. */
