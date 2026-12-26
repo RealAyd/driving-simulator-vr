@@ -444,7 +444,7 @@ const ROOM_BY=.65,ROOM_FROM=24,LEARNER_ASKEW=1.5,TUCK=.55;
 /** Meeting the learner, the two ways are compared this far ahead (metres); nearer than PASSING they cross, not pass. */
 const PASSING_FROM=30,PASSING=1.2,ROOM_EACH=.45;
 /** Waiting to turn right: clear of the learner's way by this much, looked at this far along it (metres). */
-const TURN_CLEAR=.35,TURN_SEES=90;
+const TURN_CLEAR=.35,TURN_SEES=130;
 /** One on the learner's way (metres to the side of it), so far ahead (metres), leads it. */
 const ON_WAY_SIDE=1.2,ON_WAY_FAR=80;
 /** Crossing the learner's way unmarked: looked for so far ahead (metres), for a learner due there so soon (seconds), the two ways at more than about 45 degrees. */
@@ -2719,9 +2719,9 @@ export class Traffic implements SimModule{
         const right=!mouth&&this.turnsRight(d);
         // (Where it waits: its nose not yet round into the way the learner's car will go: its turn begins short of the end of its lane.
         // Durham 2, the A690. In that way already (null), it goes on.)
-        // (On a street so narrow that it is as good as in that way all along: where its turn begins. Basingstoke 1, Sullivan Road.)
-        const short=right&&remaining<25&&planned?this.shortOf(d,planned,remaining):Infinity,begins=short===null?this.toTurn(d,remaining):0;
-        const toStop=Math.min(remaining-1.5,short??(begins>0?begins:Infinity));
+        // (On a street so narrow that it is as good as in that way all along: where its turn begins, or, past that, where it is: it crept
+        // on into the learner's lane as it waited. Basingstoke 1, Sullivan Road; Campbeltown 1, Kinloch Road.)
+        const short=right&&remaining<25&&planned?this.shortOf(d,planned,remaining):Infinity,toStop=Math.min(remaining-1.5,short??Math.max(0,this.toTurn(d,remaining)));
         if(right&&d.atLine==='going'&&!d.waved&&!d.slip&&short!==null&&toStop>car.speed*car.speed/(2*BRAKE)&&(this.oncomingComing(d,learner,COMING_ON)||planned&&this.meetsLearner(d,learner,planned,learner.speed*SAFE_GAP)))d.atLine=undefined;
         if(mouth&&d.atLine!=='going'){
           // (Careful: with its nose short of the main road's edge, wherever the line is drawn, never out into its lane.)
