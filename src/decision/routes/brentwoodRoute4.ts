@@ -51,7 +51,7 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'brentwood-4',
   title:'Brentwood: Eagle Way and Warley Gap',
   scene:'brentwood-route-4',
-  briefing:'Brentwood, Eagle Way and Warley Gap: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Brentwood, Eagle Way and Warley Gap: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:97.95,z:-563.29,headingDeg:161.99},
   // Junction Road south-east, Warley Hill south through The Drive mini-roundabout to the crossroads, Eagle Way east,
   // Clive Road south, Warley Gap west, Warley Road north-east, Warley Hill north, and Junction Road to the finish.

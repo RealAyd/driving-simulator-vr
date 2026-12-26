@@ -51,7 +51,7 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   id:'burton-on-trent-1',
   title:'Burton on Trent: Wellington Road and Parkway',
   scene:'burton-on-trent-route-1',
-  briefing:'Burton on Trent, Wellington Road and Parkway: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Burton on Trent, Wellington Road and Parkway: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:33.0,z:497.8,headingDeg:216.9},
   // The test centre's yard and its way out, the Wellington Park roundabout, Wellington Park to the Wellington Road lights,
   // Wellington Road north-east to the Shobnall Road roundabout, Shobnall Road west to the Parkway roundabout, Parkway
