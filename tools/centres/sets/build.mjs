@@ -64,6 +64,24 @@ const seen=new Map(),see=list=>list.forEach(q=>seen.set(q,(seen.get(q)??0)+1));
 const standsOf=set=>set.challenges.forEach(c=>{const f=familyOf(c),q=Object.values(c.place).at(-1).pause;if(STRAIGHTS.has(f))stood.push({f,at:{x:q[1],z:q[2]}})});
 const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')):[]),failed=new Map(),loopsDone=C.sets.map(roadsOf),log={centre:key,sets:[],ways:0};
 const done=new Set(C.sets.map(r=>num(r.id)));
+// A set without its notes (made on another machine): worked out again, from where its scenarios are. Not that it was driven: check.mjs does that anew.
+for(const f of fs.readdirSync(OUT)){
+  if(OUT==='content/sets'||!f.startsWith(`${key}-`)||!/-\d+\.json$/.test(f)||fs.existsSync(`${OUT}/${f}.keys`))continue;
+  const set=JSON.parse(fs.readFileSync(`${OUT}/${f}`,'utf8')),of={},mine=[];
+  const said=c=>JSON.stringify([c.like,c.names??{}]),plain=id=>id.replace(/-\d+(?=(-pull-up)?$)/,'');
+  for(const [i,c] of set.challenges.entries()){
+    // (Moving off goes with the pulling up before it.)
+    if(/-move-off$/.test(c.id)&&i&&of[set.challenges[i-1].id]){of[c.id]=of[set.challenges[i-1].id];continue}
+    const [,x,z]=Object.values(c.place).at(-1).pause;let best=null;
+    for(const v of surveys)for(const o of v.offers){
+      // (The same words too: a car from the right and one from the left are two scenarios of one place.)
+      if(plain(c.id)!==plain(o.id)||said(c)!==said(o.challenge))continue;const d=dist(v.W.at(o.stops.at(-1)),{x,z});if(d<4&&(!best||d<best.d))best={d,o}}
+    if(best){of[c.id]=best.o.key;if(!mine.some(o=>o.key===best.o.key))mine.push(best.o)}
+  }
+  const r=K.route(set);
+  fs.writeFileSync(`${OUT}/${f}.keys`,JSON.stringify({n:num(set.id),title:set.title,keys:mine.map(o=>o.key),families:mine.map(family),spots:mine.flatMap(spots),roads:[...roadsOf(r)],of,size:set.challenges.length,known:mine.filter(o=>o.known).length}));
+  say(`${set.id}: made before, ${Object.keys(of).length} of its ${set.challenges.length} scenarios found again`);
+}
 for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(x));k.families.forEach(f=>count(f));see(k.spots);standsOf(JSON.parse(fs.readFileSync(`${OUT}/${f}`,'utf8')));taken.add(k.title);loopsDone.push(new Set(k.roads))}
 // What failed before a restart is not tried anew: by the same map and the same code only, so what is mended has its scenarios back.
 const G=memory(OUT==='content/sets'?null:`${OUT}/given-up.json`,ofCode(C.scene),{failed,banned});
