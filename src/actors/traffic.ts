@@ -480,6 +480,8 @@ const NOT_COMING=6;
 /** One the learner waited for at a narrow place goes on through a junction kept clear for this long after (seconds). */
 const LET_OUT=6;
 
+/** Slower than this (m/s) a car waits in its lane for one coming the other way this near (metres), before it pulls out round anything. */
+const STANDS_OVER=1,OWN_COMES=25;
 /** A point on somebody's way, and the soonest they are there (seconds from now). `h`: only for who goes this way there (heading, within 60 degrees). */
 export interface TimedPoint{x:number;z:number;t:number;h?:number}
 
@@ -2992,6 +2994,9 @@ export class Traffic implements SimModule{
       // (On a turn, for a car parked just round it: over only as far as its wheels stay on the road.)
       const lane=d.leg.road?laneAt(d.leg,d.s):d.leg.lane;
       if(Math.abs(want-lane)>.05&&this.bending(d))want=lane+(want-lane)*([1,.75,.5,.25].find(k=>this.onRoad(d,lane+(want-lane)*k))??0);
+      // (Stood for one of a question's own coming the other way, it pulls out round what is parked once that is by: it went on over to the middle
+      // as it stood there, and that one drove into its side. Chippenham 1, Woodlands Road.)
+      if(want<d.lat&&car.speed<STANDS_OVER&&this.others.some(o=>o.speed>.5&&this.ownComes(d,o.pose,o.halfLength)))want=d.lat;
       // (As fast as its lane itself moves over, where a two-way road becomes a one-way street: behind it, its wheels were
       // over the kerb.)
       const over=d.leg.road&&dt>0&&d.leg.splitStart!==undefined&&d.s<(d.leg.easeStart??0)+2?Math.max(SIDEWAYS,Math.abs(laneAt(d.leg,d.s+car.speed*dt)-lane)/dt+LANE_CATCH):SIDEWAYS;
@@ -3289,6 +3294,11 @@ export class Traffic implements SimModule{
     car.speed=0;return true;
   }
 
+  /** Whether someone comes the other way, just ahead of it or beside it. */
+  private ownComes(d:Driver,pose:Pose,halfLength:number):boolean{
+    const h=d.car.pose.heading,dx=pose.position.x-d.car.pose.position.x,dz=pose.position.z-d.car.pose.position.z,on=dx*Math.sin(h)-dz*Math.cos(h);
+    return Math.cos(pose.heading-h)<-.7&&on>-(d.car.halfLength+halfLength)&&on<OWN_COMES&&Math.abs(dx*Math.cos(h)+dz*Math.sin(h))<4;
+  }
   /** Whether nothing stands close behind it, to ease back a little. */
   private roomBehind(d:Driver):boolean{
     const p=d.car.pose.position,h=d.car.pose.heading,fx=Math.sin(h),fz=-Math.cos(h),learner=this.options.learner().pose.position;

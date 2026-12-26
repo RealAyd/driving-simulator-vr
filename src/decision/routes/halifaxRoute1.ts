@@ -348,6 +348,7 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-543.9,-35.7),
       starts:[{actor:'mini-car',at:p(-543.9,-35.7),delay:0}],
       endAt:p(-534.5,52.9),
+      laneClear:true,
       quiet:[{x:-571,z:26,radius:16},{x:-559,z:1,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-554.7,-9.9)},frame:{yaw:0,pitch:22},state:'On Ryecroft Lane, the mini-roundabout ahead.'},
