@@ -57,7 +57,17 @@ describe('driven on past the end of a mock test',()=>{
       expect(r.metres,centre).toBeGreaterThan(205);
     }
   },120_000);
+  it('does not swerve for a way that begins beside its own (Swansea, East Bank Way; Maidstone, Loose Road)',async()=>{
+    for(const [centre,signal] of [['Swansea','right'],['Maidstone','off']] as const)expect((await driveOn(centre,1,signal,7,210)).bad,centre).toEqual([]);
+  },120_000);
   it('has stopped before the edge of the area where the road ends there (Halifax, Pellon New Road)',async()=>{
     expect((await driveOn('Halifax',3,'off',11.2,210)).bad).toEqual([]);
   },60_000);
+  it('keeps to its way on the bend out of a turning it signalled for (Doncaster, Thorne Road; Canterbury, St George\'s Roundabout)',async()=>{
+    for(const [centre,seed] of [['Doncaster',6],['Canterbury',1]] as const){
+      const r=await driveOn(centre,seed,'right',11.2,210);
+      expect(r.bad,centre).toEqual([]);
+      expect(r.metres,centre).toBeGreaterThan(205);
+    }
+  },120_000);
 });
