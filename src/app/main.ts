@@ -1249,14 +1249,14 @@ export async function boot():Promise<void>{
       signals:()=>trafficSignals?.stops??[],parked:kerbCars,
       say:text=>{examinerVoice.say(text,true);hud.setTask(text)},show:text=>hud.setTask(text),
       unsay:text=>{examinerVoice.unsay(text);if(byId('hud-task').textContent===text)hud.setTask(runtime?.examiner?.lastSaid??examiner?.lastSaid??'',false)},
-      reminders:level.reminders,pulledUp:()=>{carParked=true}}):null;
+      reminders:level.reminders,pulledUp:()=>{carParked=true},assisted:()=>steeringNow()==='assist',next:()=>examiner?.steps[examiner.index]?.at??null}):null;
     // The examiner tells the marking and the instructor about each direction.
     const listeners:ExaminerListener[]=[mockAssessor,instructor].filter((x):x is NonNullable<typeof x>=>!!x);
     const listener:ExaminerListener={
       direction:step=>{for(const l of listeners)l.direction?.(step)},done:(step,ok)=>{for(const l of listeners)l.done?.(step,ok)},
       pullUp:()=>{for(const l of listeners)l.pullUp?.()},pulledUp:()=>{carParked=true;for(const l of listeners)l.pulledUp?.()},
       tellMe:(q,ok,a)=>{for(const l of listeners)l.tellMe?.(q,ok,a)},showMe:q=>{for(const l of listeners)l.showMe?.(q);viewerShowMe={q,until:clock.time+60}},
-      manoeuvreStart:k=>{for(const l of listeners)l.manoeuvreStart?.(k)},manoeuvreDone:(k,f,n)=>{for(const l of listeners)l.manoeuvreDone?.(k,f,n)}};
+      manoeuvreStart:k=>{for(const l of listeners)l.manoeuvreStart?.(k)},manoeuvreDone:(k,f,n,skipped)=>{for(const l of listeners)l.manoeuvreDone?.(k,f,n,skipped)}};
     const lessonScore=(r:import('../test/route').Route)=>lesson?r.steps.reduce((n,st)=>n+lesson.score(st),0)+(lesson.routeScore?.(r,place)??0):0;
     const onlyManoeuvre=lesson?.id==='manoeuvres'?chosenManoeuvre:null;
     // (A manoeuvre on its own: only the move-off words are spoken, recorded like the manoeuvre's own requests; its
@@ -1274,7 +1274,8 @@ export async function boot():Promise<void>{
       // A lesson: its own route (the topic's junctions), the instructor's words, no vehicle safety questions.
       ...(lesson?{
         planner:(start,target,seed)=>planLesson(net,lesson,place,start,target,seed),
-        words:lessonWords!
+        words:lessonWords!,toTheEnd:!!lesson.routeScore&&!lesson.goal,
+        alone:s=>level.reminders&&s.kind==='roundabout'&&lesson.coaching.includes('roundabout')
       }:{tellMe:pick(TELL_ME,testSeed),showMe:pick(SHOW_ME,Math.floor(testSeed/7))}),
       askTellMe:q=>{
         hud.setTask(examiner!.lastSaid,false);

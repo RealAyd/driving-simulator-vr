@@ -54,7 +54,7 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Grantham (Somerby): Trent Road and Barrowby Road',
   scene:'grantham-somerby-route-3',
   briefing:'Grantham (Somerby), Trent Road and Barrowby Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:1925.6,z:642,headingDeg:178},
+  start:{x:1924.4,z:642,headingDeg:180},
   // The airfield's road and the old main gate, Somerby Hill, Bridge End Road, the London Road lights, Springfield Road,
   // the Harlaxton Road lights, Trent Road and its two mini-roundabouts, the Barrowby Gate junction, Barrowby Gate, the
   // Barrowby Road roundabout, Barrowby Road, the Asda roundabout, Barrowby Road, North Street, Broad Street, Brownlow

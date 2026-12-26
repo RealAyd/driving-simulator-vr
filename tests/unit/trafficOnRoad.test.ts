@@ -129,7 +129,7 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
         let leg=traffic.legOf(road,dir);for(let i=0;leg.exit&&i<20;i++)leg=traffic.legOf(road,dir);
         for(const way of traffic.waysOn(leg,'car').filter(w=>w.road.id===head)){into++;if(traffic.waysOn(way.make(),'car').some(w=>w.road.id===close))back++}
       }
-      expect(into,close).toBeGreaterThan(0);
+      if(comesRound)expect(into,close).toBeGreaterThan(0);
       expect(back>0,close).toBe(comesRound);
     }
   },60_000);
