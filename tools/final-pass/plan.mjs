@@ -16,7 +16,7 @@ function dataOf(ids){
 
 // (`watch` for the others: no checks, only what the screen says while a set opens on GitHub's machine; watch.spec.ts.)
 if(process.argv[5]==='watch'){
-  const cmd='cp "$RUNNER_TEMP/final-pass/watch.spec.ts" tests/browser/zz-watch.spec.ts && npx playwright test zz-watch';
+  const cmd=`cp "$RUNNER_TEMP/final-pass/${process.argv[3]||'watch'}.spec.ts" tests/browser/zz-watch.spec.ts && npx playwright test zz-watch`;
   console.log(JSON.stringify([{name:'watch',browser:true,run:[{tool:'watch',cmd}]}]));process.exit(0);
 }
 // (`try` for the others: a set's question with its `laneClear` and without, in more patterns, and its six checks. The routes as set:challenge.)
