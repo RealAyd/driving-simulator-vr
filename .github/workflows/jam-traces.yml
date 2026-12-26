@@ -1,0 +1,37 @@
+name: Jam traces
+on:
+  push:
+    branches: [claude/looks-light]
+    paths: ['tools/jams/run.txt']
+permissions:
+  contents: read
+concurrency:
+  group: jam-traces
+  cancel-in-progress: true
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools-tree}
+      - id: at
+        run: echo "commit=$(cat tools-tree/tools/jams/run.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with: {ref: '${{steps.at.outputs.commit}}', path: app}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci
+        working-directory: app
+      - working-directory: app
+        run: |
+          cp -r ../tools-tree/tools/jams tools/jams
+          sed -i 's/__driveTrace?.({t,car,/__driveTrace?.({t,car,lights:lights.stops,/' tests/unit/decisionDrive.ts
+          for k in 1 2 3 4; do node tools/jams/trace.mjs tools/jams/list.json $((${{matrix.part}}*4+k))/16 ../out & done; wait
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'traces-${{matrix.part}}', path: out, retention-days: 3}
