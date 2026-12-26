@@ -709,6 +709,8 @@ export class Traffic implements SimModule{
   /** Side-road ends with give way or STOP lines (as the road markings have them), by road and end. */
   /** The learner held up at lights or behind traffic (fixedUpdate): queued behind, not gone round. */
   private learnerQueued=false;
+  /** Only that the road round it is kept clear, no junction ahead: at the kerb there, it has pulled up. */
+  private learnerParks=false;
   private readonly mouths=new Map<string,{kind:'give-way'|'stop';/** (Both its pieces, where the map splits it there.) */main:readonly Road[];point:Vec2;lineAlong:number}>();
   private readonly sideRoads=new Map<Road,Array<{along:number;road:Road;dir:1|-1}>>();
   private readonly junctionPoints:Vec2[]=[];
@@ -2387,14 +2389,18 @@ export class Traffic implements SimModule{
     const lp0=learner.pose.position,lf={x:Math.sin(learner.pose.heading),z:-Math.cos(learner.pose.heading)};
     const ahead0=(x:number,z:number,reach:number,width:number)=>{const dx=x-lp0.x,dz=z-lp0.z,a=dx*lf.x+dz*lf.z;return a>0&&a<reach&&Math.abs(dx*lf.z-dz*lf.x)<width};
     const atRed=this.lights.some(st=>st.state!=='green'&&Math.cos(st.heading-learner.pose.heading)>.8&&ahead0(st.lane.x,st.lane.z,40,2.5));
-    this.learnerQueued=atRed
+    const junctionNext=()=>this.nodes.some(n=>n.junction&&ahead0(n.x,n.z,n.radius+15,6));
+    const held=atRed
       // (Not one driving off, having just come by it: the next one, on its way round too, would turn back in behind it.)
       ||this.drivers.some(o=>o.car.visible&&o.car.speed<1.5&&Math.cos(o.car.pose.heading-learner.pose.heading)>.7&&ahead0(o.car.pose.position.x,o.car.pose.position.z,15,1.8)&&!ahead0(o.car.pose.position.x,o.car.pose.position.z,2,1.8))
-      // (Or waiting its turn at a junction kept clear; or, careful, at any junction just ahead of it.)
-      ||this.inQuiet(lp0)
       // (Or its turn at roadworks.)
-      ||!!this.atWorks?.waits
-      ||!!this.options.careful&&this.nodes.some(n=>n.junction&&ahead0(n.x,n.z,n.radius+15,6));
+      ||!!this.atWorks?.waits;
+    // (Or waiting its turn at a junction kept clear; or, careful, at any junction just ahead of it.)
+    const kept=this.inQuiet(lp0);
+    this.learnerQueued=held||kept||!!this.options.careful&&junctionNext();
+    // (Pulled up at the kerb where the road is kept clear, no junction ahead of it, it waits for nobody: a bus come up behind it stood there,
+    // and the cyclist it was to see go by behind the bus. Basildon 1, Christopher Martin Road: 55 s.)
+    this.learnerParks=kept&&!held&&!!planned&&!junctionNext();
     if(!this.options.learnerWay)this.clearJam(learner,lf,atRed,dt);
     for(const [i,d] of this.drivers.entries()){
       const car=d.car;
@@ -2644,7 +2650,8 @@ export class Traffic implements SimModule{
       // (Driving itself on its planned way, it stands in the road only for what is ahead of it: queued behind, not gone
       // round, but where it has pulled up at the kerb.)
       // (Queued itself behind another, only for those going its way: one facing it is not behind it.)
-      const queuedBehind=this.learnerQueued&&!facingIdle||!!planned&&!!d.leg.road&&learnerAcross<roadHalfWidth(d.leg.road)-AT_KERB;
+      const atKerb=!!d.leg.road&&learnerAcross>=roadHalfWidth(d.leg.road)-AT_KERB;
+      const queuedBehind=this.learnerQueued&&!facingIdle&&!(this.learnerParks&&atKerb)||!!planned&&!!d.leg.road&&!atKerb;
       const canGoRound=(spare:number)=>!queuedBehind&&d.leg.road!==null&&learnerAcross>.05&&roundRight().room>=2*car.halfWidth+spare;
       // Room kept between this car's side and the learner's going by it (metres). Careful: no less than the 0.7 m the
       // careful check (above) keeps round a learner standing, which stopped one going by with less beside the learner,
