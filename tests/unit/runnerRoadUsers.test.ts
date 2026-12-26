@@ -291,6 +291,19 @@ describe('road users a question is about',()=>{
       expect(over,'as it comes to the crossing').toBeLessThan(1.5);
       expect(Math.abs(r.went-2.4)).toBeLessThan(1);
     });
+    it('is there as the car still comes on, the line close behind the question\'s point and one in front only just through (Wolverhampton 1, the Rookery Road lights: whether to stop was asked of a car that had)',()=>{
+      const last=c.stages.at(-1)!,{when:_w,lights:_l,...stands}=c.place[last.id]!;
+      for(const line_ of [116,121])for(const gap of [15,20,25,30]){
+        const over=[{x:8,z:-line_-6},{x:-8,z:-line_-6}],own=route.challenges[0]!;
+        const lights:DecisionRoute={...route,actors:[{...route.actors[0]!,path:over}],challenges:[{...own,stages:[first,last],place:{[first.id]:{...own.place[first.id]!,when:{actor:'zebra-pedestrian',at:{x:.6,z:-line_-6}}},[last.id]:{...stands,pause:{kind:'stop',at:at(-line_)}}},endAt:at(-300)}]};
+        const def=actorDefs(lights).find(d=>d.id==='zebra-pedestrian')!,walker=new PassingVehicle({...def,path:over} as PassingVehicleActorDef,null);
+        const r=drive(lights,line(at(0),at(-600),60),{'zebra-pedestrian':walker},first.id,60,t=>[lead(-20-gap-8*t,8)],()=>{if(walker.started)walker.fixedUpdate(1/60)});
+        const where=`the line at ${line_} m, one ${gap} m in front`;
+        expect(r.asked,where).toBe(true);
+        expect(r.speed,where).toBeGreaterThan(1.5);
+        expect(Math.abs(walker.travelled-7.4),where).toBeLessThan(1.2);
+      }
+    });
   });
 
   it("everyday traffic is asked to make way for the question's own only once it has stood for that long, whatever it stood for before (Glasgow Anniesland 1, Southbrae Drive)",()=>{

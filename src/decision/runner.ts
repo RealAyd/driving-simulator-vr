@@ -216,6 +216,9 @@ const LEAD_CLEAR=60;
 const FIRST_FROM=150,FIRST_SLOWEST=4.5,FIRST_PAST=2,FIRST_BESIDE=1.6;
 /** Over the last of it, this far before the question (metres), it goes as slowly as those do who queue there (m/s). */
 const FIRST_NEAR=60,FIRST_QUEUE=3;
+/** For someone on foot still on their way it goes slower yet where that brings it to its line rolling, not standing: no slower than this
+ * (m/s), and this far short of the line (metres) as they are there. */
+const FOOT_SLOWEST=2,FOOT_SHORT=2.5;
 /** The road user a question is about stands this long at the most (s) for one ahead of the car that stopped for them. */
 const LET_BY=12;
 /** What a question on the move is about is looked for this far on from its point (metres), and one in front that stands is taken to go
@@ -678,7 +681,12 @@ export class DecisionRunner{
         // (Nor sooner than one on wheels who let everyday traffic go first: they came to their place as the car already stood at its line,
         // and a question on the move was asked at a standstill. Brentwood 1, Chatham Way and Wilson's Corner.)
         if(this.stoodFor?.place===place&&this.stoodFor.for<=LET_BY){const left=this.wheelsLeft(place);if(left>0)v=lim(v,Math.max(FIRST_QUEUE,to/left),'one who let others go first')}
-        if(this.footHeld===place){const left=this.footLeft(place);if(left>0)v=lim(v,Math.max(FIRST_SLOWEST,to/left),'someone on foot')}
+        // (Past the question's point, or too near it for that: there as the car is nearly at its line. At 4.5 m/s it stood there first, and
+        // whether to stop was asked of a car that had: Wolverhampton 1, the Rookery Road lights.)
+        if(this.footHeld===place){
+          const left=this.footLeft(c,place,s),room=stop===null?Infinity:stop-s-FOOT_SHORT;
+          if(left>0)v=lim(v,Math.max(to/left,Math.min(FIRST_SLOWEST,Math.max(FOOT_SLOWEST,room/left))),'someone on foot');
+        }
       }
     }
     // Beside a bus people are getting on to: slowly.
@@ -1215,7 +1223,8 @@ export class DecisionRunner{
         // Andrew Street.)
         // (Nor at any line of theirs, where the first question about them is one on the move. Knaresborough 1, York Road.)
         const lines=ch===c?c.stages.map(q=>c.place[q.id]):[moment?.place],atLine=car.speed<.05&&lines.some(q=>q?.pause.kind==='stop'&&Math.abs(this.s(q.pause.at)-s)<=SHORT_FOR);
-        if(moment&&!atLine&&this.oneBetween(s,this.metAt(moment.place)))continue;
+        // (The car goes slower for them from now on: it was at its line as they came to their place.)
+        if(moment&&!atLine&&this.oneBetween(s,this.metAt(moment.place))){if(moment.place.pause.kind==='moving')this.footHeld=moment.place;continue}
         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
         const from=this.route.actors.find(a=>a.id===st.actor)?.path[0];
         const onStart=from&&!this.route.actors.find(a=>a.id===st.actor)?.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)):[];
@@ -1360,10 +1369,13 @@ export class DecisionRunner{
   private firstWait=0;
   /** The question on the move whose someone on foot waited for everyday traffic to be through. */
   private footHeld:StagePlace|null=null;
-  /** How long (s) the someone on foot a question waits for still needs to their point. */
-  private footLeft(place:StagePlace):number{
+  /** How long (s) the someone on foot a question waits for still needs to their point: not set off yet, from when the last of those in
+   * front is through. */
+  private footLeft(c:ChallengeDef,place:StagePlace,s:number):number{
     const x=place.when&&this.scene.actor(place.when.actor),def=this.route.actors.find(a=>a.id===place.when?.actor);
-    return x&&def?(this.mark(place)-x.travelled)/def.speed+(x.waitAtKerb&&x.kerb!=null?STEPPING_OUT:0):0;
+    if(!x||!def)return 0;
+    const wait=x.started?0:Math.max(0,...this.inFront(c,place,s).map(f=>f.clear));
+    return wait+(this.mark(place)-(x.started?x.travelled:0))/def.speed+(x.waitAtKerb&&x.kerb!=null?STEPPING_OUT:0);
   }
 
   /** The everyday traffic on the car's way between it and what a question on the move is about, and how long each will take to be past
