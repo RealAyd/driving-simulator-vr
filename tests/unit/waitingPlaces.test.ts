@@ -66,7 +66,7 @@ describe('the lights where the learner waits',()=>{
   },60_000);
   it('a slip road beside the road shows what the road shows (Kettering 2)',async()=>{
     const {place,c,stops}=await at('kettering-2','windmill-lights'),signals=new TrafficSignals(place);
-    signals.hold(c.lights!,'green');
+    signals.hold(c.lights!,'green',[],true);
     const here:LiveStop[]=stops(signals).filter(q=>q.same>.8&&q.off<9&&q.on<8).map(q=>q.stop);
     expect(here).toHaveLength(2);expect(here.map(q=>q.state)).toEqual(['green','green']);
   },60_000);

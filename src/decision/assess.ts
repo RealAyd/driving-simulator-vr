@@ -13,6 +13,9 @@
  * Anything pressed that no rule, neutral list or accepted sequence names is an unnecessary action (feedback only).
  */
 
+import {levelOf,MINORS_FAIL,MINORS_MOST,missedBy,missedMirrors} from './marks';
+import {asked} from './plainGreen';
+
 /** A fault level on this app's scale (minor, serious, dangerous), or feedback with no fault. */
 export type FaultLevel='minor'|'serious'|'dangerous'|'feedback';
 
@@ -63,13 +66,21 @@ export interface Stage{
 
 export interface ChallengeLogic{
   id:string;
+  title?:string;
+  turn?:'left'|'right';
+  /** Its traffic lights, if it is at any. */
+  lights?:unknown;
   stages:readonly Stage[];
+  /** Where each stage is: what its lights show, and whom it is about (route.ts). */
+  place?:Readonly<Record<string,{pause?:{kind:string};lights?:string;when?:unknown}>>;
 }
 
 export interface RecordedFault extends Fault{
   challengeId:string;stageId:string;ruleId:string;
   /** Position in the stage's sequence at which it was committed (null: judged at the end, an omission). */
   at:number|null;
+  /** The checks never made that it is about (marks.ts): one check missed counts once. */
+  missed?:readonly string[];
 }
 
 export interface StageVerdict{
@@ -86,6 +97,11 @@ export type ChallengeHistory=ReadonlyMap<string,readonly string[]>;
 
 const AFTER_A_WAIT=/\b(?:again|else|another|since you|while you|the pedestrian|the person|the cyclist|behind (?:it|the \w+ one))\b/;
 
+/** A look never made, where the words are for one made too early. */
+const firstLook=(f:Fault)=>({title:f.title.replace(/^Out-of-date look/,'No look'),
+  message:f.message.replace(/^Your last look (?:right|left) was before [^.]*\.\s*/,'').replace(/^Look (right|left) again/,'Look $1')
+    .replace('another car may be coming','a car may be coming').replace(' while you waited','')});
+
 /**
  * What going takes once the road user a wait is for has gone by (the looks, the signal to move off), as the stage after
  * the wait asks for it, where the stage that asks to wait does not: for going straight away, with nobody waited for. In
@@ -95,9 +111,7 @@ export function beforeGoing(wait:Stage,clear:Stage):Extract<StageRule,{kind:'req
   const asked=(anyOf:readonly string[])=>wait.rules.some(r=>r.kind==='required'&&r.when!=='wait'&&r.anyOf.every(a=>anyOf.includes(a)));
   return clear.rules.flatMap(r=>{
     if(r.kind!=='required'||r.when==='wait'||asked(r.anyOf))return [];
-    const title=r.fault.title.replace(/^Out-of-date look/,'No look');
-    const own=r.fault.message.replace(/^Your last look (?:right|left) was before [^.]*\.\s*/,'').replace(/^Look (right|left) again/,'Look $1')
-      .replace('another car may be coming','a car may be coming').replace(' while you waited','');
+    const {title,message:own}=firstLook(r.fault);
     // (Words that only fit after the wait, about the one waited for or a second look, give way to plain ones.)
     const message=!AFTER_A_WAIT.test(own)?own
       :/^No check/.test(title)?'Look where you are turning in before you go: someone may be crossing.'
@@ -118,15 +132,18 @@ export function assessStage(challenge:ChallengeLogic,stageId:string,sequence:rea
   const stage:Stage=gone&&found.safe==='wait'
     ?{...found,safe:'go',rules:[...found.rules.filter(r=>!(r.kind==='unsafe'&&r.action===found.go)),...after?beforeGoing(found,after):[]]}:found;
   const faults:RecordedFault[]=[];
-  const record=(rule:{id:string;fault:Fault},at:number|null)=>{
+  const broken:StageRule[]=[];
+  const record=(rule:StageRule|{id:string;fault:Fault},at:number|null)=>{
     if(faults.some(f=>f.ruleId===rule.id))return;
-    faults.push({...rule.fault,challengeId:challenge.id,stageId,ruleId:rule.id,at});
+    if('kind' in rule)broken.push(rule);
+    faults.push({...rule.fault,...'kind' in rule&&rule.kind==='required'&&!rule.anyOf.some(a=>pressed.has(a))?firstLook(rule.fault):{},...'kind' in rule?{level:levelOf({rule,challenge,stage,after:at===null?[]:judged.slice(at+1),done:pressed}),...missedBy(rule,judged)}:{},challengeId:challenge.id,stageId,ruleId:rule.id,at});
   };
   const earlier=new Set([...history].filter(([id])=>id!==stageId).flatMap(([,seq])=>seq));
   // The decision is the first of go and wait (the buttons lock once one is chosen; a second is ignored).
   const decidedAt=sequence.findIndex(a=>a===stage.go||a===stage.wait);
   const decision:'go'|'wait'|'none'=decidedAt<0?'none':sequence[decidedAt]===stage.go?'go':'wait';
   const judged=decidedAt<0?sequence:sequence.slice(0,decidedAt+1);
+  const pressed=new Set([...earlier,...judged]);
   const named=new Set<string>([...stage.neutral??[],...stage.accepted.flat(),stage.go??'',stage.wait??'']);
   for(const r of stage.rules)if('action' in r)named.add(r.action);
   const done=new Set<string>();
@@ -149,6 +166,7 @@ export function assessStage(challenge:ChallengeLogic,stageId:string,sequence:rea
     }
     if(r.kind==='hesitation'&&stage.safe==='go'&&decision!=='go')record(r,null);
   }
+  if(decision!=='none'||stage.safe==='approach')for(const r of missedMirrors(challenge,stage,asked(challenge).at(-1)?.id===stageId&&(history.size>0||challenge.stages[0]===found),broken,pressed))record(r,null);
   const intervened=decision==='go'&&stage.safe==='wait';
   const next=stage.safe==='approach'?stage.next.then??'done':decision==='go'&&!intervened?stage.next.go??'done'
     :stage.safe==='go'?stage.next.go??'done':stage.next.wait??'done';
@@ -158,13 +176,14 @@ export function assessStage(challenge:ChallengeLogic,stageId:string,sequence:rea
 const WORST:Record<FaultLevel,number>={feedback:0,minor:1,serious:2,dangerous:3};
 
 export interface DecisionResult{
-  /** The app's assessment (not a DVSA result): no serious or dangerous fault, and at most 15 minor ones. */
+  /** The app's assessment (not a DVSA result): every scenario passed, with no serious or dangerous fault and fewer than
+   * MINORS_FAIL minor ones, and no more than MINORS_MOST in all. */
   passed:boolean;
   minor:number;serious:number;dangerous:number;
   interventions:number;
   faults:RecordedFault[];
-  /** Per challenge: the worst fault level (null: none), in the order driven. */
-  challenges:{id:string;worst:FaultLevel|null}[];
+  /** Per challenge, in the order driven: the worst fault level (null: none), and whether it was passed. */
+  challenges:{id:string;worst:FaultLevel|null;passed:boolean}[];
 }
 
 /** The test so far: every fault recorded, in the order made, with the counts and the app's verdict. */
@@ -172,14 +191,15 @@ export function summarise(order:readonly string[],verdicts:readonly {challengeId
   const faults=verdicts.flatMap(v=>v.verdict.faults);
   const count=(l:FaultLevel)=>faults.filter(f=>f.level===l).length;
   const minor=count('minor'),serious=count('serious'),dangerous=count('dangerous');
+  const challenges=order.map(id=>{
+    const levels=faults.filter(f=>f.challengeId===id).map(f=>f.level),worst=levels.length?levels.reduce((a,b)=>WORST[b]>WORST[a]?b:a):null;
+    return {id,worst,passed:worst!=='serious'&&worst!=='dangerous'&&levels.filter(l=>l==='minor').length<MINORS_FAIL};
+  });
   return {
-    passed:serious===0&&dangerous===0&&minor<=15,minor,serious,dangerous,
+    passed:challenges.every(c=>c.passed)&&serious===0&&dangerous===0&&minor<=MINORS_MOST,minor,serious,dangerous,
     interventions:verdicts.filter(v=>v.verdict.intervened).length,
     faults,
-    challenges:order.map(id=>{
-      const levels=faults.filter(f=>f.challengeId===id).map(f=>f.level);
-      return {id,worst:levels.length?levels.reduce((a,b)=>WORST[b]>WORST[a]?b:a):null};
-    })
+    challenges
   };
 }
 

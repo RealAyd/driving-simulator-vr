@@ -14,7 +14,7 @@ const indexOf=(id:string)=>BRENTWOOD_ROUTE_1.challenges.findIndex(c=>c.id===id);
 /** Every pause of each route driven right, in order. */
 const PAUSES:Record<string,string[]>={
   'brentwood-1':['leave-test-centre/footway','leave-test-centre/line','leave-test-centre/clear',
-    'station-crossing/approach','station-crossing/clear',
+    'station-crossing/approach',
     'queens-road-roundabout/approach','queens-road-roundabout/clear',
     'chatham-mini/approach','chatham-mini/clear',
     'high-street-lights/approach','high-street-lights/clear',
@@ -29,11 +29,11 @@ const PAUSES:Record<string,string[]>={
     'kavanaghs-emerge/approach','kavanaghs-emerge/clear',
     'london-road-pull-up/approach','london-road-pull-up/stopped',
     'london-road-move-off/check','london-road-move-off/clear',
-    'brook-street-lights/approach','brook-street-lights/green','brook-street-lights/clear',
+    'brook-street-lights/approach','brook-street-lights/green',
     'eagle-way-crossroads/approach','eagle-way-crossroads/clear',
     'the-drive-mini/approach',
     'test-centre-entry/approach','test-centre-entry/clear'],
-  'chelmsford-1':['leave-test-centre/approach','leave-test-centre/green','leave-test-centre/clear',
+  'chelmsford-1':['leave-test-centre/approach','leave-test-centre/green',
     'westway-lights/approach',
     'britvic-roundabout/approach','britvic-roundabout/clear',
     'st-johns-right/approach','st-johns-right/clear',
