@@ -2,8 +2,8 @@ import {describe,expect,it} from 'vitest';
 
 /** What a round doubts by itself (tools/looks/marks.mjs). */
 interface Vehicle{id:string;halfWidth:number;halfLength:number}
-const {colourOf,inBetween,saidColour,waitsForOwner}=await import(/* @vite-ignore */ '../../tools/looks/marks.mjs' as string) as {
-  inBetween:(traffic:Vehicle[],front:number,to:number,on:(t:Vehicle)=>{s:number;d:number}|null)=>Vehicle[];saidColour:(t?:string)=>string|null;colourOf:(set:unknown,explain?:string)=>string|null;waitsForOwner:(c:unknown)=>boolean};
+const {astride,colourOf,inBetween,saidColour,signalGiven}=await import(/* @vite-ignore */ '../../tools/looks/marks.mjs' as string) as {
+  inBetween:(traffic:Vehicle[],front:number,to:number,on:(t:Vehicle)=>{s:number;d:number}|null)=>Vehicle[];saidColour:(t?:string)=>string|null;colourOf:(set:unknown,explain?:string)=>string|null;signalGiven:(c:unknown,stage:string)=>string|null;astride:(lateral:number,half:number,side:number,lanes:number,width:number)=>number};
 
 describe('what a round doubts',()=>{
   it('everyday traffic between the car and what is asked about: not behind the car, beyond it, or in the other lane',()=>{
@@ -16,6 +16,7 @@ describe('what a round doubts',()=>{
     expect(saidColour('At the stop line. The lights have turned green.')).toBe('green');
     expect(saidColour('On High Street, the crossing ahead.')).toBeNull();
     expect(saidColour('Waiting at Green Lane.')).toBeNull();
+    expect(saidColour('They have just changed to amber.')).toBe('amber');
   });
   it('where only the answer names it, or they are held at red for the question, that colour',()=>{
     const ahead={state:'On High Street, the crossing ahead.',pause:{kind:'moving'}};
@@ -24,10 +25,17 @@ describe('what a round doubts',()=>{
     expect(colourOf(ahead,'The lights were red, then the lights turned green.')).toBeNull();
     expect(colourOf(ahead,'Mirrors, then slow down.')).toBeNull();
   });
-  it('lights alone, red then green, wait for the owner; not with somebody crossing',()=>{
-    const c={lights:{x:0,z:0},starts:[] as unknown[],stages:[{id:'a',safe:'wait'},{id:'b',safe:'go'}],place:{a:{lights:'red'},b:{lights:'red'}}};
-    expect(waitsForOwner(c)).toBe(true);
-    expect(waitsForOwner({...c,starts:[{actor:'p'}]})).toBe(false);
-    expect(waitsForOwner({...c,lights:undefined})).toBe(false);
+  it('the signal a turn has on is the last one its answers before gave; ahead, none is looked for',()=>{
+    const stages=[{id:'approach',accepted:[['mirror-interior','mirror-left','signal-left','slow-down']]},{id:'line',accepted:[['give-way']]}];
+    expect(signalGiven({turn:'left',stages},'line')).toBe('left');
+    expect(signalGiven({turn:'left',stages},'approach')).toBeNull();
+    expect(signalGiven({stages},'line')).toBeNull();
+  });
+  it('over the line between two lanes going the same way, and not in the middle of either',()=>{
+    // (Two lanes of 3 m to the right of the kerb at 3 m left of the middle, a car .9 m each way.)
+    expect(astride(0,.9,3,2,3)).toBeCloseTo(.9);
+    expect(astride(-1.5,.9,3,2,3)).toBe(0);
+    expect(astride(1.5,.9,3,2,3)).toBe(0);
+    expect(astride(0,.9,3,1,3)).toBe(0);
   });
 });

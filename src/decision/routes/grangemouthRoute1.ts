@@ -503,7 +503,7 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(576.8,-636.6),delay:0}],
       endAt:p(519.2,-581.0),
       quietUntil:p(490.4,-553.3),
-      quiet:[{x:545,z:-605,radius:42}],
+      quiet:[{x:545,z:-605,radius:42},{x:563,z:-625,radius:42}],
       place:{
         check:{pause:{kind:'stop',at:p(544.7,-605.0)},when:{actor:'cyclist',at:p(558.6,-620.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},

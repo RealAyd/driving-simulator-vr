@@ -22,7 +22,8 @@ way (way 4626394), which meets the end of Smeaton Close 25 m north of the pin. E
 - **Departure**: along the service way to the end of Smeaton Close, 51.822297, -0.842685 (the car starts on the service
   way at 51.822141, -0.842943, by the car park), then right on to Smeaton Close.
 - **Return**: right from Brunel Road into Smeaton Close's arm (51.821256, -0.842747), along to the end of Smeaton Close and
-  left into the service way, finishing at 51.821988, -0.843183.
+  left into the service way, finishing at 51.821988, -0.843183. Route 1 ends at the service way's mouth, not up it:
+  everyday cars that come along the arm have no other way on, and stood parked at its end with the learner's behind them.
 
 Which bays DVSA uses (its notice: "park only in the bays indicated for DVSA use") and where the examiners wait are *to
 confirm on site*: no street-level imagery or instructor footage could be viewed from here.

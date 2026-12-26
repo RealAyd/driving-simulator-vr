@@ -56,7 +56,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'kings-lynn-1',
   title:'Kings Lynn: Queen Elizabeth Way and Gaywood',
   scene:'kings-lynn-route-1',
-  briefing:'Kings Lynn, Queen Elizabeth Way and Gaywood: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Kings Lynn, Queen Elizabeth Way and Gaywood: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-376,z:105.9,headingDeg:117},
   // Out of the test centre on to Rollesby Road, Oldmedow Road and Scania Way south, Greenyard Way to the Jubilee Roundabout, Queen Elizabeth Way north to Gayton Road, Gayton Road west through Gaywood, Lynn Road, Gaywood Road, Tennyson Avenue and Tennyson Road south, Goodwins Road, Vancouver Avenue, the South Gates Roundabout, Hardwick Road east, Hansa Road, Oldmedow Road, Rollesby Road and back in.
   through:pts([[-366,116],[-528,409],[-660,650],[-640,710],[-359,603],[365,548],[1027,26],[1266,-742],[805,-845],[372,-931],[-202,-1008],[-562,-1040],[-910,-1040],[-1049,-779],[-1089,-403],[-1216,13],[-1299,162],[-1551,269],[-1582,401],[-1366,633],[-1061,684],[-856,683],[-528,409],[-378,124],[-366,112],[-345,70]]),

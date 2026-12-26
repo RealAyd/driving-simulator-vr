@@ -53,7 +53,7 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'chadderton-1',
   title:'Chadderton: Greengate and Hollinwood Avenue',
   scene:'chadderton-route-1',
-  briefing:'Chadderton, Greengate and Hollinwood Avenue: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chadderton, Greengate and Hollinwood Avenue: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:72.85,z:146.31,headingDeg:30.22},
   // The way out of the test centre, Broadgate north and on into Grimshaw Lane, left on to Greengate, right into Mainway
   // East, round the Mainway roundabout and back, right on to Greengate, south through the Moston Road lights and under

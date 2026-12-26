@@ -49,7 +49,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
   id:'glasgow-baillieston-2',
   title:'Glasgow (Baillieston): Easterhouse and Westerhouse Road',
   scene:'glasgow-baillieston-route-2',
-  briefing:'Glasgow (Baillieston), Easterhouse and Westerhouse Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Glasgow (Baillieston), Easterhouse and Westerhouse Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:195.4,z:421.0,headingDeg:180},
   // Parkway Court, Springhill Parkway east to its roundabout and on to the Easterhouse Road lights, Easterhouse Road north
   // over the M8, Westerhouse Road west, Bogbain Road, Wardie Road, Baldinnie Road, Aberdalgie Road, Easterhouse Road back

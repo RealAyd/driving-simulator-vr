@@ -50,7 +50,7 @@ export const BRENTWOOD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'brentwood-3',
   title:'Brentwood: Weald Road and Western Road',
   scene:'brentwood-route-3',
-  briefing:'Brentwood, Weald Road and Western Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Brentwood, Weald Road and Western Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-202.63,z:642.44,headingDeg:341.99},
   // Junction Road north, Crescent Road east, Warley Hill and Kings Road north through the High Street lights, Weald Road to
   // the Western Road mini-roundabout, Western Road north, North Road east, Ongar Road south, William Hunter Way west, Western

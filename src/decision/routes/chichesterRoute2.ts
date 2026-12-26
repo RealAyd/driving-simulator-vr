@@ -55,7 +55,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'chichester-2',
   title:'Chichester: Westhampnett Road and Oving Road',
   scene:'chichester-route-2',
-  briefing:'Chichester, Westhampnett Road and Oving Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chichester, Westhampnett Road and Oving Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:1929.4,z:-835.47,headingDeg:352.38},
   // Out of the car park on to City Fields Way, Meadow Way south, Tangmere Road through Tangmere and south-west, Shopwhyke Road, Longacres Way north, the A27 west to the Portfield Roundabout, Portfield Way, Westhampnett Road south-west, St James' Road, Oving Road, the A27 north from the Oving Road lights, the A27 east to the Meadow Way roundabout, Meadow Way, City Fields Way, the way in and the aisle behind York House.
   through:pts([[1927,-870],[1856,-875],[1750,-718],[1478,-321],[849,249],[-625,776],[-821,678],[-770,366],[-678,153],[-973,299],[-1365,304],[-1606,361],[-1743,730],[-1437,875],[-1201,856],[-1193,463],[-229,-47],[550,-798],[729,-898],[1730,-1090],[1835,-906],[1856,-875],[1879,-846],[1836,-815]]),

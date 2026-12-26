@@ -50,7 +50,7 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
   id:'wolverhampton-2',
   title:'Wolverhampton: Parkfield Road and Birmingham New Road',
   scene:'wolverhampton-route-1',
-  briefing:'Wolverhampton, Parkfield Road and Birmingham New Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Wolverhampton, Parkfield Road and Birmingham New Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-388.41,z:55.54,headingDeg:93.44},
   // Out of the estate and left on to Spring Road, Manor Road north, left at the Parkfield Road lights, Parkfield Road west, left on to Birmingham New Road, south-east past the Walton Road lights, left at the Manor Road lights, Manor Road and Spring Road north and back into the estate.
   through:pts([[-286,0],[-298,-180],[-400,-268],[-900,-318],[-1150,-300],[-1268,-250],[-1268,-200],[-1232,-60],[-1073,230],[-700,750],[-440,912],[-268,1010],[-296,743],[-300,400],[-288,120],[-380,60]]),

@@ -61,7 +61,7 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
     return roundBuses(smoothed(place,drivable(place,inLaneAtLines(place,way,laneGates(place,route),beside),beside),route,beside),route);
   };
   // (Last of all, that nothing but the way out round what is parked is another: a longer way is sampled elsewhere, and turns far on came out otherwise.)
-  return holdsLane(route,past(vehicles),vehicles,past);
+  return holdsLane(place,route,past(vehicles),vehicles,past);
 }
 
 /** Which way the learner is told to go at a line or a roundabout: what its scenario's title says, which is what is marked. */

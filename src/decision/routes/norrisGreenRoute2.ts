@@ -53,7 +53,7 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   id:'norris-green-liverpool-2',
   title:'Norris Green: the Broadway roundabouts and Lorenzo Drive',
   scene:'norris-green-liverpool-route-2',
-  briefing:'Norris Green, the Broadway roundabouts and Lorenzo Drive: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Norris Green, the Broadway roundabouts and Lorenzo Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // On the test centre's way out, facing Falklands Approach.
   start:{x:-15.5,z:-163.4,headingDeg:139.4},
   // The way out to Falklands Approach, Parthenon Drive north-west and straight across Townsend Avenue, Parthenon Drive
