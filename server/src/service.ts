@@ -434,11 +434,9 @@ export class Service{
     if(!c||!winner)return {error:'not-found'};
     const key=`leader:${list.week}:${centre}`;
     const grant=async(accountId:string,reason:string,idempotencyKey:string,days=7)=>{
-      const r=await this.store.appendLedger({product:'simulator',accountId,type:'promo',sessionsDelta:0,amountPence:0,currency:'gbp',actor:'admin',by,reason,idempotencyKey});
-      if(r!=='ok')return false;
-      const a=await this.store.findAccount({id:accountId});
-      await this.store.updateAccount(accountId,{unlimitedUntil:passUntil(a?.unlimitedUntil,{days})});
-      return true;
+      const r=await this.store.appendLedger({product:'simulator',accountId,type:'promo',sessionsDelta:0,amountPence:0,currency:'gbp',actor:'admin',by,reason,idempotencyKey},
+        {pass:held=>passUntil(held,{days})});
+      return r==='ok';
     };
     let referrer:string|null=null;
     if(centre===UK){
@@ -601,15 +599,13 @@ export class Service{
         const packId=account.subscriptions?.find(s=>s.id===sub)?.pack;
         const pack=this.config.packs.find(p=>p.id===packId);
         const pi=typeof o['payment_intent']==='string'?o['payment_intent']:undefined;
-        const r=await this.store.appendLedger({product:'simulator',accountId:account.id,type:'purchase',sessionsDelta:0,amountPence:Number(o['amount_paid']??0),
-          currency:String(o['currency']??'gbp'),actor:'stripe',stripe:{event:event.id,...(pi?{paymentIntent:pi}:{})},reason:`${pack?.label??'Pass'} renewed`,
-          idempotencyKey:`invoice:${String(o['id'])}`});
-        if(r!=='ok')return;
         // The period paid for, from the invoice (weekly or monthly alike); the pack's own length if Stripe does not say.
         const lines=o['lines'] as {data?:Array<{period?:{end?:number}}>}|undefined;
         const end=Number(lines?.data?.[0]?.period?.end??0)*1000;
-        const until=end>Date.now()?new Date(Math.max(end+86400_000,account.unlimitedUntil?.getTime()??0)):passUntil(account.unlimitedUntil,pack?.unlimited??{monthly:true});
-        await this.store.updateAccount(account.id,{unlimitedUntil:until});
+        await this.store.appendLedger({product:'simulator',accountId:account.id,type:'purchase',sessionsDelta:0,amountPence:Number(o['amount_paid']??0),
+          currency:String(o['currency']??'gbp'),actor:'stripe',stripe:{event:event.id,...(pi?{paymentIntent:pi}:{})},reason:`${pack?.label??'Pass'} renewed`,
+          idempotencyKey:`invoice:${String(o['id'])}`},
+          {pass:held=>end>Date.now()?new Date(Math.max(end+86400_000,held?.getTime()??0)):passUntil(held,pack?.unlimited??{monthly:true})});
         return;
       }
       case 'charge.dispute.created':
@@ -631,7 +627,7 @@ export class Service{
     let sessions:Array<Record<string,unknown>>;
     try{sessions=await this.stripe.recentCheckouts(new Date(Date.now()-48*3600_000))}
     catch(e){console.error(`Stripe checkout lookup failed: ${e instanceof Error?e.message.slice(0,200):'error'}. Check the key can read Checkout Sessions.`);return {error:'unavailable'}}
-    const credited=new Set((await this.store.ledger({accountId})).map(e=>e.stripe?.checkoutSession).filter(Boolean));
+    const credited=new Set((await this.store.ledger({accountId})).filter(e=>e.moved!==false).map(e=>e.stripe?.checkoutSession).filter(Boolean));
     const email=a.email;
     let n=0;
     for(const o of sessions){
@@ -670,15 +666,14 @@ export class Service{
     // A Starter Pass is once per account: a second one grants nothing (its payment is refunded).
     const lost=pack.starter&&await this.store.claimStarter(account.id,sessionId)==='lost';
     // The payment itself (the money, and the pack's sessions).
-    const recorded=await this.store.appendLedger({product:'simulator',accountId:account.id,type:amount>0?'purchase':'promo',sessionsDelta:lost?0:pack.sessions,amountPence:amount,
-      currency,actor:'stripe',stripe,reason:pack.label,idempotencyKey:`checkout:${sessionId}`});
+    // An unlimited pass is time on the account (once per checkout, whichever of the webhook or the return from paying is first).
+    const {unlimited}=pack;
+    await this.store.appendLedger({product:'simulator',accountId:account.id,type:amount>0?'purchase':'promo',sessionsDelta:lost?0:pack.sessions,amountPence:amount,
+      currency,actor:'stripe',stripe,reason:pack.label,idempotencyKey:`checkout:${sessionId}`},unlimited&&!lost?{pass:held=>passUntil(held,unlimited)}:{});
     if(lost){await this.duplicateStarter(account.id,sessionId,pi,amount,currency);return}
-    // An unlimited pass: time on the account (once per checkout, whichever of the webhook or the return from paying is first).
-    if(pack.unlimited&&recorded==='ok'){
-      const sub=typeof o['subscription']==='string'?o['subscription']:undefined;
-      await this.store.updateAccount(account.id,{unlimitedUntil:passUntil(account.unlimitedUntil,pack.unlimited),
-        ...(sub?{subscriptions:[...(account.subscriptions??[]).filter(s=>s.id!==sub),{id:sub,pack:pack.id}]}:{})});
-    }
+    // The subscription a renewing pass renews by.
+    const sub=unlimited&&typeof o['subscription']==='string'?o['subscription']:null;
+    if(sub&&!account.subscriptions?.some(s=>s.id===sub))await this.store.updateAccount(account.id,{subscriptions:[...(account.subscriptions??[]),{id:sub,pack:pack.id}]});
     if(pack.starter){
       for(const pot of POTS){
         const n=pack.allowances?.[pot]??0;
