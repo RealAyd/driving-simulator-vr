@@ -95,7 +95,8 @@ export class PeopleWith{
 
   /** What this person has, made the first time they are seen. */
   private gearOf(f:WithFigure):Gear{
-    const had=this.gear.get(f.id);if(had?.thing===f.with)return had;
+    // (On from now: whoever is drawn after them in this picture may need a new thing, and only those that are off are let go.)
+    const had=this.gear.get(f.id);if(had?.thing===f.with){had.node.setEnabled(true);return had}
     // (The same name in another place is somebody else.)
     if(had)this.drop(f.id,had);
     if(this.gear.size>=KEPT)for(const [id,g] of this.gear)if(!g.node.isEnabled())this.drop(id,g);
