@@ -319,7 +319,8 @@ export const NOTTINGHAM_COLWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       starts:[{actor:'cyclist',at:p(-364,-123.5),delay:0}],
       endAt:p(-348.3,-56.4),
       selfCancel:false,
-      quiet:[{x:-348,z:-56,radius:36}],
+      // (As far as the bend beyond: ending just past it, a car came round with its front over the edge, drove on in, and stood face to face with the cyclist.)
+      quiet:[{x:-348,z:-56,radius:50}],
       place:{
         approach:{pause:{kind:'moving',at:p(-348.7,-81.5)},frame:{yaw:-15,pitch:28},state:'On Chaworth Road.'},
         stopped:{pause:{kind:'stop',at:p(-348.3,-56.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -375,7 +376,7 @@ export const NOTTINGHAM_COLWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       starts:[{actor:'cyclist',at:p(-364.8,-125.4),delay:0}],
       endAt:p(-350.7,-21.5),
       quietUntil:p(-368.3,13.6),
-      quiet:[{x:-348,z:-56,radius:42}],
+      quiet:[{x:-348,z:-56,radius:50}],
       place:{
         check:{pause:{kind:'stop',at:p(-348.3,-56.4)},when:{actor:'cyclist',at:p(-349.3,-78.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},

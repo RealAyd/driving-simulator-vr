@@ -49,7 +49,7 @@ export const BURY_ST_EDMUNDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   briefing:'Bury St Edmunds, Tayfen Road and Parkway: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-22,z:30.9,headingDeg:91.1},
   through:pts([[23,-80],[160,-370],[280,-430],[200,-296],[-70,-115],[-200,-25],[-249,390],[-267,340],[-140,190],[24,80],[24,-110],[-90,-105],[-205,-15],[-200,52]]),
-  shifts:[{from:p(-241.4,58.1),to:p(-249.2,78.6),left:.9}],
+  shifts:[{from:p(-241.4,58.1),to:p(-248.2,78.9),left:.9}],
   actors:[
     {id:'tayfen-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TAYFEN_CAR)},
     {id:'northgate-car',name:'grey car',colour:'#555b63',speed:9,path:pts(NORTHGATE_CAR)},
@@ -258,12 +258,12 @@ export const BURY_ST_EDMUNDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-229.3,35),
       starts:[{actor:'cyclist',at:p(-229.3,35),delay:0}],
-      endAt:p(-249.2,78.6),
+      endAt:p(-248.2,78.9),
       selfCancel:false,
       quiet:[{x:-247,z:72,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(-241.4,58.1)},frame:{yaw:-15,pitch:28},state:'On Parkway North.'},
-        stopped:{pause:{kind:'stop',at:p(-249.2,78.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        stopped:{pause:{kind:'stop',at:p(-248.2,78.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -312,7 +312,7 @@ export const BURY_ST_EDMUNDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       title:'Moving off',
       where:'Parkway North, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-249.2,78.6),
+      instructAt:p(-248.2,78.9),
       starts:[{actor:'cyclist',at:p(-233.9,43.9),delay:0}],
       endAt:p(-259,111.1),
       // (Kept until the King's Road roundabout's direction, with that roundabout's circles: traffic already on its way in
@@ -320,9 +320,9 @@ export const BURY_ST_EDMUNDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       quietUntil:p(-254.8,379),
       quiet:[{x:-249,z:80,radius:46},{x:-253,z:476,radius:12},{x:-227,z:472,radius:14},{x:-209,z:497,radius:20},{x:-263,z:532,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(-249.2,78.6)},when:{actor:'cyclist',at:p(-243.9,64.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-248.2,78.9)},when:{actor:'cyclist',at:p(-243.9,64.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-249.2,78.6)},when:{actor:'cyclist',at:p(-259.8,110)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-248.2,78.9)},when:{actor:'cyclist',at:p(-259.8,110)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
