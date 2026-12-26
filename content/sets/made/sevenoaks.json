@@ -1,0 +1,30 @@
+{
+ "centre": "sevenoaks",
+ "scene": "sevenoaks-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "sevenoaks-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "high-meeting [traffic] approach: car traffic-14 in front, 21 m on in its junction"
+     ]
+    }
+   ]
+  }
+ ],
+ "paused": [
+  {
+   "set": "sevenoaks-7",
+   "why": "paused: six sets for now"
+  }
+ ],
+ "minutes": 72,
+ "on": "d3b6ca0f5"
+}
