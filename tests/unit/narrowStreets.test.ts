@@ -102,3 +102,17 @@ describe('Everyday traffic on a scenario\'s streets (Oban 1)',()=>{
     expect([...inside]).toEqual([]);
   },180_000);
 });
+
+describe('A narrow place the learner waits at (Baldinnie Road, Glasgow Baillieston 2)',()=>{
+  it('is not filled again and again with traffic put on the road inside it: those in it come out, and the learner goes',async()=>{
+    // (Before, one was put there every 3 s, on its way to the learner: it stood for 734 s.)
+    const route=ALL_ROUTES.find(r=>r.id==='glasgow-baillieston-2')!,{place,kerb,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!;
+    const learner={pose:{position:{x:-71.1,y:0,z:-45.9},heading:130*Math.PI/180},speed:0},way={path,s:2457};
+    for(const seed of [1,2,3]){
+      const traffic=new Traffic(place,{count:30,buses:2,cycles:2,busStops:[],parked:[...kerb,...routeParking(route)],learner:()=>learner,seed,ways:()=>[],learnerWay:()=>way,oncoming:true,careful:true,motorbikes:false,range:180});
+      let free=0;
+      for(let n=0;n<60*60;n++){traffic.fixedUpdate(1/60);if(n>=20*60&&!traffic.learnerStop())free++}
+      expect(free/60,`seed ${seed}`).toBeGreaterThan(30);
+    }
+  },180_000);
+});
