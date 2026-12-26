@@ -64,6 +64,7 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(171.9,176.1),
       starts:[{actor:'west-car',at:p(158.1,85.6),delay:0}],
       endAt:p(112.3,11.8),
+      laneClear:true,
       quiet:[{x:147,z:3,radius:22},{x:179,z:-1,radius:16},{x:118,z:11,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(150.9,36.1)},frame:{yaw:0,pitch:22},state:'On Crown Close, Venture Way ahead.'},
