@@ -137,10 +137,13 @@ async function centre(k,w){
     const all=sets(),ask=all.filter(id=>!ready(id));
     if(!ask.length)break;
     const p=await run(w,log,'tools/centres/sets/put.mjs',dir);if(!p.ok)return `${k}: the sets could not be put in: ${p.text.slice(-400)}`;
-    const c=await run(w,log,'tools/centres/sets/check.mjs',...ask,'--drives',dir);
-    if(ask.some(id=>!fs.existsSync(path.join(w,'content/sets/results',`${id}.json`))))return `${k}: the checks stopped: ${c.text.slice(-400)}`;
     const kerb='src/decision/kerbClear.json',scene=read(path.join(dir,`${all[0]}.json`)).scene,was=JSON.parse(execFileSync('git',['-C',w,'show',`HEAD:${kerb}`],{encoding:'utf8',maxBuffer:1<<28}))[scene]??[];
     st.scene=scene;st.cars=(read(path.join(w,kerb))[scene]??[]).filter(p=>!was.some(q=>String(q)===String(p)));
+    // (Each set that is ready is kept as it comes: a run stopped in the middle goes on with the others.)
+    keep();
+    const there=id=>path.join(w,'content/sets/results',`${id}.json`),keepReady=()=>{for(const id of ask)try{const r=read(there(id));if(r.ready&&!ready(id))write(result(id),{...r,code})}catch{/* not there yet */}},each=setInterval(keepReady,20000);
+    const c=await run(w,log,'tools/centres/sets/check.mjs',...ask,'--drives',dir);clearInterval(each);
+    if(ask.some(id=>!fs.existsSync(path.join(w,'content/sets/results',`${id}.json`))))return `${k}: the checks stopped: ${c.text.slice(-400)}`;
     const ban=new Set(read(BAN));
     for(const id of ask){
       const r=read(path.join(w,'content/sets/results',`${id}.json`));fs.mkdirSync(path.join(dir,'results'),{recursive:true});
