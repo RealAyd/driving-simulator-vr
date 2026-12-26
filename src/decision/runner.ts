@@ -198,6 +198,8 @@ const GONE_NEAR=2.4,GONE_PAST=8;
 const MINI=9,MINI_NEAR=8;
 /** One that comes on towards the car after crossing its way has gone by once it is this far past it (metres, middle to middle). */
 const GONE_BY=4;
+/** One less than this in front of the learner's car (metres, middle to middle: its nose is past the learner's middle) is beside it. */
+const GONE_BESIDE=2.4;
 /** Gap kept behind a road user ahead on the path (metres, front to its middle). */
 const FOLLOW=7;
 /** The car stops at its line for someone crossing beyond it if its front is then at least this far (metres) from their middle. */
@@ -1708,7 +1710,9 @@ export class DecisionRunner{
         // learner's nose, and "nothing more was coming". Pembroke Dock 3, Military Road.)
         const at=place.pause.at,off=(i:number)=>Math.hypot(way[i]!.x-at.x,way[i]!.z-at.z),end=Math.min(v,way.length-1);
         let by=k;while(by<end&&off(by+1)<off(by))by++;
-        if(by>k)k=by+GONE_BY;
+        // (Beside it already, its nose past the learner's middle: that is gone by.)
+        const h=samples(this.path,Math.max(0,s-4),s+1),b=h[0]!,e=h.at(-1)!,l=Math.hypot(e.x-b.x,e.z-b.z)||1,q=way[Math.min(way.length-1,Math.round(k))]!;
+        if(by>k&&((q.x-at.x)*(e.x-b.x)+(q.z-at.z)*(e.z-b.z))/l>GONE_BESIDE)k=by+GONE_BY;
         v=Math.min(v,k);
       }
       // (Coming up behind on the car's own road it is in it from the start of its way: nothing to go by.)
