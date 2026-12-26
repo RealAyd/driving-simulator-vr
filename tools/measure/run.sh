@@ -4,7 +4,7 @@ export OUT=${OUT:-/tmp/measure}; mkdir -p "$OUT/drives" "$OUT/without"
 cp tools/measure/arrivals.ts.txt tests/unit/zz_arr.test.ts
 awk -v p="$1" -v n="$2" 'NR%n==p%n' tools/measure/sets.txt > /tmp/mine
 drive(){ # <folder> <set> <name> <test>
-  ROUTES=$2 timeout 2400 npx vitest run tests/unit/decisionDrive.centre.test.ts -t "$4" > "$OUT/$1/$2-$3.txt" 2>&1
+  STOOD=$OUT/stood-$1-$2-$3.jsonl ROUTES=$2 timeout 2400 npx vitest run --config tools/measure/vitest.config.ts tests/unit/decisionDrive.centre.test.ts -t "$4" > "$OUT/$1/$2-$3.txt" 2>&1
   grep -qE 'Tests +1 passed' "$OUT/$1/$2-$3.txt" && echo "PASS $2 $3" || echo "FAIL $2 $3"
 }
 one(){

@@ -18,9 +18,9 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 10
       matrix:
-        part: [1,2,3,4,5,6,7,8,9,10,11,12]
+        part: [1,2,3,4,5,6,7,8,9,10]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,7 +28,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: tools/measure/run.sh "$PART" 12
+      - run: tools/measure/run.sh "$PART" 10
         env:
           PART: ${{matrix.part}}
           OUT: /tmp/measure
