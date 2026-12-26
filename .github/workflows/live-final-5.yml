@@ -1,10 +1,10 @@
-name: Live final 4
+name: Live final 5
 
-# Every live set on the last form of the repair (three drives each, more where its two last mends act): one line a drive
+# The sets where the two last mends of the repair act, on its last form: one line a drive
 # ("FAIR new {...}"), nothing asserted. On this scratch branch only; it is deleted afterwards.
 on:
   push:
-    branches: [claude/live-final-4]
+    branches: [claude/live-final-5]
 
 permissions:
   contents: read
@@ -16,13 +16,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]
+        part: [1,2,3,4,5,6,7,8]
     name: live ${{ matrix.part }}
     steps:
       - uses: actions/checkout@v4
         with: {path: how, sparse-checkout: fair}
       - uses: actions/checkout@v4
-        with: {path: new, ref: 4bbf77f15c176f6bfea3df59fd1031c5477fbf34}
+        with: {path: new, ref: 6b36382c44f22e89a8e66e481ae5f674bb3e8699}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
