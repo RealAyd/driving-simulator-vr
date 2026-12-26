@@ -50,7 +50,7 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   id:'wolverhampton-1',
   title:'Wolverhampton: Coseley and Bilston',
   scene:'wolverhampton-route-1',
-  briefing:'Wolverhampton, Coseley and Bilston: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Wolverhampton, Coseley and Bilston: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-388.41,z:55.54,headingDeg:93.44},
   // Out of the estate and right on to Spring Road, Manor Road south, left on to Birmingham New Road, the Black Country Route east past Spring Vale, Coseley Road Island, Coseley Road, the Bilston roundabout, Millfields Road west, left at the Manor Road lights, Spring Road and back into the estate.
   through:pts([[-288,120],[-296,743],[-265,983],[-150,1125],[-40,1290],[200,1195],[600,915],[920,300],[915,125],[882,44],[700,25],[500,-10],[170,-94],[-200,-230],[-300,-150],[-288,40],[-380,60]]),

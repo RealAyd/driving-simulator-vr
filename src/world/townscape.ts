@@ -2,6 +2,7 @@ import {inWayOf} from './roadworks/place';
 import {placeWorks} from './roadworks/works';
 import {headingFromDirection,type Block,type Building,type Location,type Vec2} from '../contracts';
 import type {Palette,StreetLayout,Tree} from './streetscape';
+import {WORK} from '../actors/vehicleKinds';
 import {CAR_MODELS,PARKED_CAR_COLOURS,fewerParked,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
@@ -512,6 +513,16 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   const clear=location.kerbClear;
   if(clear?.length){
     const inWay=(p:Vec2)=>clear.some(c=>Math.hypot(c.x-p.x,c.z-p.z)<.5);
+    // (Those that stand somewhere else instead: along the same kerb, straight along it, facing as they did.)
+    const elsewhere=(p:Vec2)=>clear.find(c=>c.to&&Math.hypot(c.x-p.x,c.z-p.z)<.5)?.to;
+    const colliders=new Map(out.colliders.map(c=>[c.id,c]));
+    for(const car of out.cars){
+      const to=car.id.startsWith('kerb-car')?elsewhere(car):undefined;if(!to)continue;
+      const road=location.roads.reduce((a,b)=>sampleRoad(b,car.x,car.z).distance<sampleRoad(a,car.x,car.z).distance?b:a),d=sampleRoad(road,to.x,to.z).direction;
+      const h=headingFromDirection(d),turned=Math.cos(h-car.heading)<Math.cos(h+Math.PI-car.heading),block=colliders.get(car.id);
+      car.x=to.x;car.z=to.z;car.heading=turned?h+Math.PI:h;
+      if(block){block.position={x:to.x,z:to.z};block.headingDeg=car.heading*180/Math.PI}
+    }
     out.cars=out.cars.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c)));
     out.colliders=out.colliders.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c.position)));
   }
@@ -781,12 +792,12 @@ export function thinCarParks(layout:Pick<StreetLayout,'cars'|'colliders'>):void{
   layout.cars=cars;layout.colliders=layout.colliders.filter(c=>!gone.has(c.id));
 }
 /** A car parked at the kerb as other road users must pass it: where, which way, and its half-size (metres). */
-export interface KerbFootprint extends Vec2{heading:number;halfWidth:number;halfLength:number}
+export interface KerbFootprint extends Vec2{heading:number;halfWidth:number;halfLength:number;/** One taller than a car (a van), metres. */height?:number}
 /** The cars parked at the kerbs in a layout, with their drawn sizes. */
 export function kerbFootprints(layout:StreetLayout|null):KerbFootprint[]{
   return (layout?.cars??[]).filter(c=>c.id.startsWith('kerb-car')).map(c=>{
     const size=parkedSize(CAR_MODELS[c.model]);
-    return {x:c.x,z:c.z,heading:c.heading,halfWidth:size.width/2,halfLength:size.length/2};
+    return {x:c.x,z:c.z,heading:c.heading,halfWidth:size.width/2,halfLength:size.length/2,...(c.van?{height:WORK[c.van.as].height}:{})};
   });
 }
 

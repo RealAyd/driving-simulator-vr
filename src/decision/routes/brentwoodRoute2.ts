@@ -204,7 +204,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'pullup-van',at:p(-585.4,-448.6),delay:0}],
       endAt:p(-804.3,-338.6),
       selfCancel:false,
-      quiet:[{x:-719,z:-385,radius:26},{x:-790,z:-346,radius:40}],
+      quiet:[{x:-540,z:-471,radius:14},{x:-719,z:-385,radius:26},{x:-790,z:-346,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(-693,-395.6)},frame:{yaw:20,pitch:28},state:'On London Road, Westwood Avenue ahead on the left, a van behind.'},
         stopped:{pause:{kind:'stop',at:p(-804.3,-338.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

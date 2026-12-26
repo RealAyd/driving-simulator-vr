@@ -16,6 +16,9 @@ import {all,type Steps} from './steps';
  */
 const HEIGHT={wall:.72,hedge:1.05,fence:.9} as const;
 export const THICKNESS={wall:.22,hedge:.6,fence:.06} as const;
+/** One cut low (metres), and how far a place is from it. */
+const LOW=.4;
+const toLine=(p:Vec2,a:Vec2,b:Vec2)=>{const x=b.x-a.x,z=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*x+(p.z-a.z)*z)/(x*x+z*z||1)));return Math.hypot(a.x+x*t-p.x,a.z+z*t-p.z)};
 /** Shallowest and deepest front garden given one (metres from the front wall to the back of the pavement). */
 const SHALLOW=1.1,DEEP=16;
 const DRIVE_WIDTH=2.7,DRIVE_DEPTH=4.9,PATH=.5;
@@ -147,9 +150,11 @@ export function* gardenSteps(location:Location,fronts:readonly HomeFront[],out:S
       if(![start,mid,end].every(free)||[start,mid,end].some(p=>mapped(p)||between(p)))return;
       // (Nor across a street between those, its pavements too: a long row's front with a side road's end in it. Melton Mowbray, Jarvis Drive.)
       for(const [a,b] of partsOf(start,end,p=>!surfaceAt(location,p.x,p.z)).flatMap(([p,q])=>withGateways(p,q,inWay))){
-        out.strips.push({kind:style,a,b,height:HEIGHT[style],thickness:THICKNESS[style],y:t.y});
+        // (Cut low where it would hide someone the learner must see: kerbClear.ts.)
+        const height=location.kerbClear?.some(c=>toLine(c,a,b)<THICKNESS.hedge)?LOW:HEIGHT[style];
+        out.strips.push({kind:style,a,b,height,thickness:THICKNESS[style],y:t.y});
         out.colliders.push({id:`${t.id}-front-${out.strips.length}`,kind:'hedge',position:{x:(a.x+b.x)/2,z:(a.z+b.z)/2},headingDeg:headingFromDirection({x:b.x-a.x,z:b.z-a.z})*180/Math.PI,
-          size:{width:THICKNESS[style],depth:Math.hypot(b.x-a.x,b.z-a.z),height:HEIGHT[style]},occludes:false,shape:'box'});
+          size:{width:THICKNESS[style],depth:Math.hypot(b.x-a.x,b.z-a.z),height},occludes:false,shape:'box'});
       }
     };
     for(const [g0,g1] of gaps){piece(from,Math.min(len,g0));from=Math.max(from,g1)}

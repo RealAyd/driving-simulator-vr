@@ -5,8 +5,9 @@ import {pick} from './home';
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
 const TOURS=['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-scenarios','dp-tour-decision','dp-tour-scenario-view'];
 const open=async(page:Page,url='./?tiles=0',tours=[...TOURS,'dp-tour-drive'])=>{
-  // (A set is driven as far as its question, or to its end: over four minutes on one core without a graphics card.)
-  test.setTimeout(600_000);
+  // (A set is driven as far as its question, or to its end, and another opened: six and a half minutes on a good GitHub
+  // machine, eight and a half on one slow core.)
+  test.setTimeout(900_000);
   await page.addInitScript(keys=>{for(const k of keys)localStorage.setItem(k,'1')},tours);
   await page.goto(url);
   await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
@@ -71,20 +72,28 @@ test('G71: a question stays still, and stays in the picture, through the tour, a
 });
 
 test('G71: the next route does not arrive: it says so, and the old one is not left to be driven without its questions',async({page})=>{
+  const began=Date.now(),at=(what:string)=>console.log(`g71, ${what}: ${Math.round((Date.now()-began)/1000)} s`);
   // (Its last scenario only.)
   await open(page,'./?tiles=0&passed=1&go=scenario/salisbury-1/99');
+  // (Two routes built and one driven to its end: 380 to 420 s on GitHub's machines, and over 600 s on a slow one.)
+  test.setTimeout(900_000);
+  at('home');
   await start(page);
+  at('started');
   await answer(page,"D.session()==='finished'");
+  at('driven');
   await page.route('**/scenes/**',r=>r.abort());
   await page.click('#next-button');
   await expect(page.locator('#open-status')).toHaveText(/Could not build this area/,{timeout:30_000});
   await expect(page.locator('#open-status')).toBeInViewport();
   await expect(page.locator('#start-practice')).toBeHidden();
   // (Gone once a place opens.)
+  at('not arrived');
   await page.unroute('**/scenes/**');
   await read(page,"openDecision('salisbury-2')");
   await expect(page.locator('#start-practice')).toHaveText("I'm ready - Start",{timeout:240_000});
   await expect(page.locator('#open-status')).toBeEmpty();
+  at('the next one open');
 });
 
 test('G71: a link to a later scenario is for its own route only',async({page})=>{
