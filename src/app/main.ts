@@ -3723,6 +3723,8 @@ export async function boot():Promise<void>{
   const gapLabelEl=document.getElementById('gap-label')!;
   /** Kept this far in from the sides and the bottom, and below the buttons along the top (CSS pixels). */
   const GAP_EDGE=48,GAP_TOP=96;
+  /** Half how wide the label is, and how high, about. */
+  const GAP_HALF=36,GAP_HIGH=32;
   let gapShown:JudgedGap|null=null;
   const showGap=()=>{
     const g=decision&&runtime?.scenario.id===decision.scenarioId&&session.state==='running'&&!decisionPanel.asked?decision.runner.judged():null;
@@ -3744,6 +3746,13 @@ export async function boot():Promise<void>{
       const k=Math.min((w/2-GAP_EDGE)/Math.max(1,Math.abs(dx)),(h/2-GAP_TOP)/Math.max(1,Math.abs(dy)),behindCamera?Infinity:1);
       x=w/2+dx*k;y=Math.max(GAP_TOP,Math.min(h-GAP_EDGE,h/2+dy*k));
     }
+    // (Nor over the spoken line, at the top as well: under the road user then, or under the line where it is off the screen. Brentwood 1's lights.)
+    const line=byId('hud-task').hidden?null:byId('hud-task').getBoundingClientRect(),over=!!line&&line.height>0&&x+GAP_HALF>line.left&&x-GAP_HALF<line.right&&y-GAP_HIGH<line.bottom+4;
+    if(over){
+      const foot=off?null:Vector3.Project(new Vector3(at.x,groundAt(at.x,at.z),at.z),Matrix.IdentityReadOnly,scene.getTransformMatrix(),viewport);
+      y=Math.max(line.bottom+4,foot?foot.y*ratio+16:0)+GAP_HIGH;
+    }
+    gapLabelEl.classList.toggle('under',over&&!off);
     gapShown=g;
     gapLabelEl.textContent=off?`${x<w/2?'◂ ':''}${gapLabel(g.seconds)}${x<w/2?'':' ▸'}`:gapLabel(g.seconds);
     gapLabelEl.classList.toggle('off',off);
