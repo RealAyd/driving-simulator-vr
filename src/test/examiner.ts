@@ -48,17 +48,19 @@ const ROAD_AFTER=20;
 
 /**
  * A mock test's way: the longest of several with the least driven again, ending where there is road enough to pull up. Preview and
- * examiner must make the same choice, so all of it goes by the seed.
+ * examiner must make the same choice, so all of it goes by the seed. `room`: nothing is asked for within so far of the start (metres);
+ * where every way does, there is none (no steps, no legs).
  */
-export function planMock(net:RoadNetwork,pos:RoadPos,length:number,seed:number):Route{
+export function planMock(net:RoadNetwork,pos:RoadPos,length:number,seed:number,room=0):Route{
   let best:Route|null=null,most=-Infinity;
   for(let k=0;k<TRIES;k++){
     // (The usual mix first, no street again: in most towns that is a whole test.)
     const {route,score}=ended(net,net.plan(pos,length+NO_ROOM,seed+k*7919,{canTurn:legs=>canTurn(net,legs),...(k<4?{}:{again:true})}));
+    if(room>0&&!((route.steps[0]?.distance??0)>=room))continue;
     if(score>most){best=route;most=score}
     if(most>=length*GOOD)break;
   }
-  return best??net.plan(pos,length,seed);
+  return best??(room>0?{steps:[],legs:[],length:0}:net.plan(pos,length,seed));
 }
 /** A route up to where it is best ended, and what it is worth (metres). */
 function ended(net:RoadNetwork,route:Route):{route:Route;score:number}{
@@ -127,6 +129,12 @@ const QUICK_AFTER=40;
 const LAST_STRETCH=300,LONGER=4;
 /** Pulling up is asked for this far after the last turn (metres). */
 const PULL_UP_AFTER=60;
+/** A new direction after the request is heard for this long (s), and slowed down for from there to the speed of a turn (m/s, m/s²). */
+const HEARD=3,TURN_SPEED=4,TURN_BRAKING=2.5;
+/** New directions are looked for with this much road left beyond that (metres). */
+const TURNING_LEFT=40;
+/** Along a road, not across it: how nearly the car points its way (the cosine). */
+const ALONG=.8;
 
 
 export class Examiner implements SimModule{
@@ -202,11 +210,13 @@ export class Examiner implements SimModule{
   private say(text:string){this.lastSaid=text;this.options.say(text)}
   private key=(r:{name?:string|undefined;id:string})=>r.name??r.id;
 
-  private plan(length:number,seed:number):boolean{
+  /** `room`: only a way with a direction to give, the first no nearer than this (metres); without one, the way stays as it is. */
+  private plan(length:number,seed:number,room=0):boolean{
     const l=this.learner();
     const pos=this.net.locate(l.x,l.z,l.heading);
     if(!pos)return false;
-    const route=this.options.planner?this.options.planner(pos,length,seed):planMock(this.net,pos,length,seed);
+    const route=this.options.planner?this.options.planner(pos,length,seed):planMock(this.net,pos,length,seed,room);
+    if(room>0&&!((route.steps[0]?.distance??0)>=room))return false;
     this.tail=route.length-(route.steps.at(-1)?.distance??0);
     // (Nowhere to be sent from here: on along the road, for as far as it goes.)
     this.steps=route.steps;this.legs=route.legs.length?route.legs:onward(this.net,pos);this.planFrom=this.routeDone;
@@ -395,9 +405,12 @@ export class Examiner implements SimModule{
       }
       // Driven on well past the request (or towards the end of the road): new directions, then the request again
       // later, never left to drive on into a dead end or the edge of the area.
-      const runningOut=()=>{const p=this.net.locate(l.x,l.z,l.heading);return !!p&&this.net.roomAhead(p)<60};
-      if(this.pullUpAsked&&(this.sincePullUp>400||this.sincePullUp>120&&l.speed>3&&runningOut())){
-        if(this.plan(600,this.options.seed+this.steps.length+Math.round(this.time))&&this.steps.length>0){this.pullUpAsked=false;this.phase='driving';this.sinceDirection=0;return}
+      // (Only where the car is along a road: passing the mouth of a cul-de-sac, that was the nearest, and the new way turned off a few
+      // metres in front of a car at 28 mph. And while there is room to hear the direction and slow down for it.)
+      const room=l.speed*HEARD+Math.max(0,l.speed*l.speed-TURN_SPEED*TURN_SPEED)/(2*TURN_BRAKING),here=()=>{const p=this.net.locate(l.x,l.z,l.heading);return p&&(p.fit?.alignment??1)>ALONG?p:null};
+      const runningOut=()=>{const p=here();return !!p&&this.net.roomAhead(p)<Math.max(60,room+TURNING_LEFT)};
+      if(this.pullUpAsked&&(this.sincePullUp>400||this.sincePullUp>120&&l.speed>3&&runningOut())&&here()){
+        if(this.plan(600,this.options.seed+this.steps.length+Math.round(this.time),Math.max(1,room))){this.pullUpAsked=false;this.phase='driving';this.sinceDirection=0;return}
         this.sincePullUp=0;
       }
       if(this.pullUpAsked){
