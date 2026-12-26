@@ -1,3 +1,4 @@
+import {trafficIslandAt} from '../../src/world/trafficIslands';
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Road,type Vec2} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
@@ -338,6 +339,20 @@ describe('markings at junctions',()=>{
       expect(laid.flatMap(g=>g.kerbs).filter(k=>near(k.a)&&near(k.b)).length,scene).toBe(0);
     }
   },60_000);
+  it('a give way line follows the main road on past the end of a short piece of it, and does not run out into the road (Tolworth, Hollyfield Road)',async()=>{
+    const m=junctionMouths(await place('tolworth-route-1')).find(m=>m.id==='mouth-hollyfield-road-5405596-start')!,step=(m.span[1]-m.span[0])/(m.edge!.length-1);
+    expect(Math.min(...m.edge!)).toBeGreaterThan(-.5);
+    m.edge!.slice(1).forEach((b,i)=>expect(Math.abs(b-m.edge![i]!)/step,String(i)).toBeLessThan(1));
+  });
+  it('the pavement round a mini-roundabout is not laid over a traffic island that comes up to it (Cardiff, Fidlas Road)',async()=>{
+    const l=await place('cardiff-llanishen-route-2'),mini=l.junctions.find(j=>Math.hypot(j.position.x-284.5,j.position.z+767.2)<1)!,patches=new RoadGround(l).round(mini).patches;let grass=0;
+    for(let k=0;k<96;k++)for(const r of [.3,.9,1.5]){
+      const p={x:mini.position.x+Math.cos(k*Math.PI/48)*(mini.radius+r),z:mini.position.z+Math.sin(k*Math.PI/48)*(mini.radius+r)};
+      if(trafficIslandAt(l,p.x,p.z)?.part!=='grass'||surfaceAt(l,p.x,p.z)?.kind!=='island')continue;
+      grass++;expect(patches.some(q=>insidePolygon(p,q.ring)),JSON.stringify(p)).toBe(false);
+    }
+    expect(grass).toBeGreaterThan(10);expect(patches.length).toBeGreaterThan(10);
+  });
   it('no road\'s kerb stands on a roundabout\'s island it does not go through (Crawley, Brighton Road and Pease Pottage)',async()=>{
     const l=await place('crawley-route-1'),ground=new RoadGround(l),{islands}=layoutRoundabouts(l),by=islands.filter(i=>[{x:228,z:-619},{x:287,z:-321}].some(p=>i.outline.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<8)));
     expect(by.length).toBe(2);

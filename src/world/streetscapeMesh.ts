@@ -1,3 +1,4 @@
+import {DOOR_PORCH,PORCH_FROM,STORE_PORCH,entranceWidth} from './porches';
 import {packed} from './packed';
 import {Color3,Mesh,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import {itemId,lampId,NONE,rewrite,type LeftOut} from './leaveOut';
@@ -553,7 +554,6 @@ export function buildingGeometry(t:TownBuilding):Builders{
 const TALL=3;
 const isThin=(t:TownBuilding)=>t.height>=12&&t.height>1.5*Math.sqrt(areaOf(t.ring));
 /** How wide a way in is along a wall, and the name board over it (signage.ts), metres. */
-const entranceWidth=(len:number)=>Math.min(len-1,Math.max(5,Math.min(18,len*.45)));
 export const signWidth=(len:number)=>Math.min(len-1,len>12?Math.min(10,len*.5):4.5);
 
 /** A store's way in (a supermarket, a retail shed): the middle of the wall glazed, sliding doors in it, a canopy over it.
@@ -569,7 +569,7 @@ function storeFront(b:Builders,t:TownBuilding,P:(s:number,h:number,off?:number)=
     else b.detail.regionQuad(q(a,c,y0+.3,top,.07),paneView(shows,i),light,o);
   }
   for(let i=0;i<panes;i++)if(i!==door&&i!==door+1)b.lights.regionQuad(q(s0+i*pane+.05,s0+(i+1)*pane-.05,y0+.3,top,.076),paneView(shows,i),SHOP_LIT,o);
-  const c0=s0-.5,c1=s1+.5,low=top+.25,high=low+.28,out=1.8,trim=hex(t.fascia);
+  const c0=s0-STORE_PORCH.past,c1=s1+STORE_PORCH.past,low=y0+STORE_PORCH.low,high=low+STORE_PORCH.thick,out=STORE_PORCH.out,trim=hex(t.fascia);
   b.detail.flat(q(c0,c1,low,high,out),trim,o);
   b.detail.flat([P(c0,high,.05),P(c1,high,.05),P(c1,high,out),P(c0,high,out)],COLOURS.felt,[0,1,0]);
   b.detail.flat([P(c0,low,.05),P(c1,low,.05),P(c1,low,out),P(c0,low,out)],COLOURS.stone,[0,-1,0]);
@@ -578,8 +578,8 @@ function storeFront(b:Builders,t:TownBuilding,P:(s:number,h:number,off?:number)=
 const DOOR_GLASS:RGB=[.17,.2,.23];
 /** The way into offices, a school or a hall: a pair of glass doors in a frame, a flat canopy over them. */
 function wayIn(b:Builders,t:TownBuilding,P:(s:number,h:number,off?:number)=>V3,q:(s0:number,s1:number,h0:number,h1:number,off:number)=>[V3,V3,V3,V3],len:number,o:V3,along:V3):void{
-  const y0=t.y,m=len/2,trim=hex(t.fascia),low=y0+2.55,high=low+.22,out=1.25,c0=m-1.45,c1=m+1.45;
-  if(t.height<3)return;
+  const y0=t.y,m=len/2,trim=hex(t.fascia),low=y0+DOOR_PORCH.low,high=low+DOOR_PORCH.thick,out=DOOR_PORCH.out,c0=m-DOOR_PORCH.half,c1=m+DOOR_PORCH.half;
+  if(t.height<PORCH_FROM)return;
   b.detail.flat(q(m-1.05,m+1.05,y0,y0+2.4,.05),COLOURS['sheet-dark'],o);
   for(const s of [m-.96,m+.04])b.detail.flat(q(s,s+.92,y0+.05,y0+2.3,.07),DOOR_GLASS,o);
   b.detail.flat(q(m-.96,m+.96,y0+1,y0+1.06,.08),COLOURS.stone,o);
