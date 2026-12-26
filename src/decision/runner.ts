@@ -567,7 +567,7 @@ export class DecisionRunner{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
     this.stoodAt=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
-    this.standing.clear();this.standAt.clear();this.actorStand.clear();this.actorFrom.clear();
+    this.standing.clear();this.standAt.clear();this.actorStand.clear();this.stoodBehind.clear();this.actorFrom.clear();
   }
 
   /** Where the car starts: the route's start, or a little before the challenge practised. */
@@ -796,6 +796,8 @@ export class DecisionRunner{
   private shortAt:StagePlace|null=null;
   /** Seconds the car has stood so, a moment. */
   private readonly shortStand=new Map<StagePlace,number>();
+  /** Seconds the car has stood behind one of the route's own that is held for it. */
+  private readonly stoodBehind=new Map<string,number>();
   private paceFor(c:ChallengeDef,stage:string,s:number,speed:number):void{
     if(c.passed)return;
     // (A stage with no road user to wait for, as an approach: the next stage's, already on its way.)
@@ -818,6 +820,12 @@ export class DecisionRunner{
     // (And not while an earlier question of the same stop is still to come, of this challenge or the one before.)
     const now=place===c.place[stage]&&(this.released||c===this.route.challenges[this.challenge]);
     const arrived=now&&place.pause.kind==='stop'&&speed<.05&&(d<=AT_LINE||this.shortAt===place);
+    // (One coming up behind stays behind the learner's car until that is at its stop: with it held up on the way they rode on through it, stood
+    // in front to be on time for it, and each waited for the other for good. Chelmsford 1, Hamlet Road.)
+    if(def.kind!=='pedestrian'&&place.pause.kind==='stop'){
+      const car=this.scene.car(),o=x.pose.position,b=pointAt(x.path,x.travelled+1),e=pointAt(x.path,x.travelled),l=Math.hypot(b.x-e.x,b.z-e.z)||1,ux=(b.x-e.x)/l,uz=(b.z-e.z)/l;
+      x.behindLearner=!arrived&&left>0&&Math.sin(car.heading)*ux-Math.cos(car.heading)*uz>.5&&(car.x-o.x)*ux+(car.z-o.z)*uz>.3;
+    }
     // (A car nearly at its point with the learner's not yet there, held up behind traffic: it stands and waits, rather than passing
     // the moment depicted before the car arrives. At a line, until the car has stopped there: braking its last metres to
     // the line, it is not yet there, and a road user let on would be past its point by the time it is.)
@@ -842,7 +850,12 @@ export class DecisionRunner{
     }
     // (Nor someone on foot out in the road whom the car has waited for: on over to the pavement, not stood short of it.)
     const over=def.kind==='pedestrian'&&x.kerb===null&&c.stages.find(q=>c.place[q.id]===place)?.safe==='go';
-    if(left<hold&&!over&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
+    // (Nor one held there with the learner's car stood behind it, still well short of its stop: that waits for it to go on, it for the car to
+    // come. After a while it goes on: no other last resort looks at one held so.)
+    const waits=left<hold&&!over&&(place.pause.kind==='stop'?!arrived:d>3&&left>0),car=this.scene.car(),o=x.pose.position;
+    if(waits&&def.kind!=='pedestrian'&&speed<.05&&this.heldBy==='road user'&&Math.hypot(o.x-car.x,o.z-car.z)<FOLLOW+HALF_LENGTH+2&&(o.x-car.x)*Math.sin(car.heading)-(o.z-car.z)*Math.cos(car.heading)>HALF_LENGTH)this.stoodBehind.set(def.id,(this.stoodBehind.get(def.id)??0)+1/60);
+    if(waits&&(this.stoodBehind.get(def.id)??0)>WAIT_GIVE_UP){x.pace=null;return}
+    if(waits){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
     const v=Math.max(speed,2),brake=v*v/(2*BRAKING);
