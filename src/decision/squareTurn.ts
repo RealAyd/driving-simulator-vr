@@ -2,6 +2,7 @@ import type {Location,Vec2} from '../contracts';
 import type {KerbFootprint} from '../world/townscape';
 import {forwardFromHeading,rightFromHeading} from '../contracts';
 import {surfaceAt} from '../world/roadGeometry';
+import {drivable,Line,MOST} from '../test/drivable';
 import {placeRoutePoints} from './routePoints';
 import type {ChallengeDef,DecisionRoute,RouteActor} from './route';
 import {AT_END,openingAfter,shortOf,waitAt,Way,type Opening} from './stopLines';
@@ -19,6 +20,8 @@ const NEAR=3;
 const HALF=.875,LONG=2.05,MIDDLE=.15,KERB=.25,PARKED=.45,ROOM=.55;
 /** The curve's radius (metres; the tightest the car is planned round is 4.7), and the shorter ones tried after it. */
 const RADII=[5.6,5.2,4.8];
+/** Back on itself by more than this (radians, 100 degrees), a turn begins the sooner the wider it is: a shorter one first there. */
+const SHARP=1.745,SHARP_RADII=[5.1,5.6,4.8];
 /** Moved across to its line at this much for each metre, over this much of the way before the turn at most (metres). */
 const EASE=1/14,APPROACH=34;
 const STEP=.5;
@@ -57,7 +60,7 @@ function redrawn(place:Location,way:Way,o:Opening,users:readonly RouteActor[],pa
   };
   const wanted=Math.min(o.side-MIDDLE,oncoming(o,users)-ROOM)-HALF;
   const now=way.at(o.s-10),had=dot({x:now.x-o.at.x,z:now.z-o.at.z},right);
-  for(let across=Math.min(wanted,had);across<=wanted+.75;across+=.15)for(const radius of RADII){
+  for(let across=Math.min(wanted,had);across<=wanted+.75;across+=.15)for(const radius of turn>SHARP?SHARP_RADII:RADII){
     // Where the car's line and the way out meet, and the curve between them.
     const p=line(0,across),den=cross(o.dir,into),u=cross({x:end.x-p.x,z:end.z-p.z},into)/den,meet=line(u,across),t=radius*Math.tan(turn/2);
     const rest=dot({x:end.x-meet.x,z:end.z-meet.z},into);
@@ -81,6 +84,19 @@ function redrawn(place:Location,way:Way,o:Opening,users:readonly RouteActor[],pa
   return null;
 }
 
+/** So far either side of a turn, and so far before it where its opening is looked for (metres). */
+const BESIDE=30,BEFORE=12;
+/** The way round a turn at `s` as it will be driven: one too tight for the car is widened later (drivable.ts), and began its turn up to 2.7 m
+ * further back than it looked here. (Bredbury 1, Ashton Road; Bradford Thornbury 1, Nottingham Street.) */
+function asDriven(place:Location,way:Way,o:Opening,parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>):[Way,Opening]{
+  const from=Math.max(0,o.s-BESIDE),to=Math.min(way.length,o.s+BESIDE);let s=0;
+  const cut=[way.at(from),...way.path.filter((p,i)=>{if(i)s+=Math.hypot(p.x-way.path[i-1]!.x,p.z-way.path[i-1]!.z);return s>from+.05&&s<to-.05}),way.at(to)],line=new Line(cut);
+  let bent=false;for(let k=o.s-from-10;k<=o.s-from+10&&!bent;k+=.5)bent=line.turn(k)>MOST;
+  if(!bent)return [way,o];
+  const next=new Way(drivable(place,cut,parked));
+  return [next,openingAfter(place,next,Math.max(0,o.s-from-BEFORE))??{...o,s:o.s-from}];
+}
+
 /** The way with the right turns of a route's challenges squared up, where the car would otherwise wait well short of the opening. */
 export function squareTurns(place:Location,path:Vec2[],route:DecisionRoute,parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>=[]):Vec2[]{
   let now=path;
@@ -90,7 +106,7 @@ export function squareTurns(place:Location,path:Vec2[],route:DecisionRoute,parke
     if(!stage)continue;
     const way=new Way(now),s=placeRoutePoints(route,now).get(c.place[stage.id]!.pause.at)!,o=openingAfter(place,way,s);
     if(!o||s>o.s)continue;
-    const users=waitsFor(route,c),room=(w:Way,x:Opening)=>{const at=waitAt(w,[],x);return at===null?Infinity:Math.max(shortOf(w,at,x),0)};
+    const users=waitsFor(route,c),room=(w0:Way,x0:Opening)=>{const [w,x]=asDriven(place,w0,x0,parked),at=waitAt(w,[],x);return at===null?Infinity:Math.max(shortOf(w,at,x),0)};
     const tight=oncoming(o,users)-ROOM-HALF<lateralAt(way,o);
     if(room(way,o)<=NEAR&&!tight)continue;
     // (Where the road bends at the opening, the new way meets it at another angle: drawn once more, from there.)

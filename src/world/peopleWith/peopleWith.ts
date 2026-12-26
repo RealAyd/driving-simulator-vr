@@ -5,7 +5,7 @@ import {loadModel} from '../../assets/models';
 import {Color3,Matrix,Quaternion,StandardMaterial,TransformNode,Vector3,type Mesh,type Scene} from '../../engine/babylon';
 import {applyPose,groundAt} from '../../engine/babylonAdapter';
 import type {FigurePose} from '../crowd';
-import type {AnimatedPeople} from '../animatedPeople';
+import {easilySeen,hardToSee,type AnimatedPeople} from '../animatedPeople';
 import {Body} from './body';
 import {DogGait} from './dogGait';
 import {kept,lighter,wear} from './lighter';
@@ -134,8 +134,8 @@ export class PeopleWith{
     const ids=new Set(wanted.map(f=>f.id)),drawn=new Set<string>();
     for(const o of this.ones)if(o.owner&&!ids.has(o.owner))o.owner=null;
     for(const f of wanted){
-      const fit=this.ones.filter(o=>f.with!=='wheelchair'||SITS.test(o.url)),pick=fit[hash(f.id)%Math.max(1,fit.length)];
-      const one=fit.find(o=>o.owner===f.id)??(pick&&!pick.owner?pick:undefined)??fit.find(o=>!o.owner);
+      const fit=this.ones.filter(o=>f.with!=='wheelchair'||SITS.test(o.url)),faint=(o:One)=>f.priority&&hardToSee(o.url),pick=easilySeen(fit,hash(f.id),faint);
+      const one=fit.find(o=>o.owner===f.id)??(pick&&!pick.owner?pick:undefined)??fit.find(o=>!o.owner&&!faint(o))??fit.find(o=>!o.owner);
       if(!one)continue;
       one.owner=f.id;drawn.add(f.id);
       const far=Math.hypot(f.pose.x-eye.x,f.pose.z-eye.z)>FAR?1:0;

@@ -50,7 +50,7 @@ export const DURHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'durham-1',
   title:'Durham: Langley Moor and Brandon',
   scene:'durham-route-1',
-  briefing:'Durham, Langley Moor and Brandon: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Durham, Langley Moor and Brandon: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:885.1,z:613.4,headingDeg:267},
   // Whitfield Court, St. John's Road north, the A690 north-east through Langley Moor (High Street), Sleetburn Lane,
   // Brandon Lane west to its end, the road down to Sawmill Lane, Sawmill Lane, the A690 north-east, Browney Lane, and

@@ -53,7 +53,7 @@ export const SWINDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'swindon-1',
   title:'Swindon: Roughmoor Way and Tewkesbury Cross',
   scene:'swindon-route-1',
-  briefing:'Swindon, Roughmoor Way and Tewkesbury Cross: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Swindon, Roughmoor Way and Tewkesbury Cross: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-69.4,z:-856,headingDeg:0},
   // The test centre's car park, Fenn Close, Peatmoor Way west through the Century Road roundabout to the Roughmoor Way
   // roundabout, Roughmoor Way south through the signal crossing and the Middleleaze roundabout to the Tewkesbury Way

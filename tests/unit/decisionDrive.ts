@@ -183,7 +183,11 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         const dx=c.pose.position.x-car.position.x,dz=c.pose.position.z-car.position.z;
         const towards=-(Math.sin(c.pose.heading)*dx-Math.cos(c.pose.heading)*dz)>0;
         // (Within 45 m: what is in the picture; one far up the road is not.)
-        return dx*fx+dz*fz>-3&&Math.hypot(dx,dz)<45&&towards&&p.challenge.quiet.some(q=>Math.hypot(c.pose.position.x-q.x,c.pose.position.z-q.z)<q.radius);
+        if(!(dx*fx+dz*fz>-3&&Math.hypot(dx,dz)<45&&towards&&p.challenge.quiet.some(q=>Math.hypot(c.pose.position.x-q.x,c.pose.position.z-q.z)<q.radius)))return false;
+        // (And only where it is anything to the question: the third of a queue round a roundabout is not, nor one in the next street.)
+        const s=(runner as unknown as {carS():number}).carS(),who=p.place.when&&actors.get(p.place.when.actor);
+        return !!disturbs({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,way:background?.way(c.id)??[]},{x:car.position.x,z:car.position.z,heading:car.heading},samples(path,s,s+45),
+          who?.present&&who.started?{x:who.pose.position.x,z:who.pose.position.z,meets:metresToMeet(samples(path,s,s+20),who.path,who.travelled),speed:who.def.speed}:null);
       });
       pauses.push({signal:signals.at(-1)??'off',own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
         traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
@@ -290,6 +294,39 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   const final=Object.fromEntries([...actors].map(([id,a])=>[id,`(${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) ${a.started?'started':'waiting'} ${a.speed.toFixed(1)} m/s, pace ${a.pace===null?'-':a.pace.toFixed(2)}, travelled ${a.travelled.toFixed(1)}`]));
   const near=others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<60).map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)}) ${c.speed.toFixed(1)} ${background!.reasons().find(x=>x.id===c.id)?.why}`);
   return {caughtAtRed,hardestForLights,hardestAt,wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,saidAt,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
+}
+
+/** An everyday vehicle near a question: where it is, and the way it is about to drive. */
+export interface Nearby{x:number;z:number;heading:number;speed:number;halfWidth:number;halfLength:number;way:ReadonlyArray<{x:number;z:number}>}
+/** On the learner's road: this near the way it drives (metres), the lane for those coming the other way included, and a cyclist by its kerb. */
+const ON_ROAD=5;
+/** In the learner's lane: this near its way. */
+const IN_LANE=2;
+/** With nobody else to wait for, one is before the question if it comes into the learner's lane within this long (seconds), going at least this fast
+ * (m/s; one standing sets off). */
+const SOON=6,SETS_OFF=4;
+/** On the move: faster than this (m/s). */
+const MOVING=.5;
+/**
+ * Why an everyday vehicle in a circle kept quiet matters to the question, or null where it is nothing to it. It is on the learner's own
+ * road ahead (`way`, the learner's from where it stands); it comes into the learner's lane before the one asked about does (`who`, `meets`
+ * metres short of the learner's way), or soon where there is no such one; or it hides that one from the learner; or, on the move
+ * ahead of the learner, it is nearer than that one still to come, whichever is first in the lane: the eye goes to it.
+ */
+export function disturbs(c:Nearby,car:{x:number;z:number;heading:number},way:ReadonlyArray<{x:number;z:number}>,who:{x:number;z:number;meets:number|null;speed:number}|null):'on the road'|'comes first'|'hides'|'nearer'|null{
+  const near=(p:{x:number;z:number},d:number)=>way.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<d);
+  if(near(c,ON_ROAD))return 'on the road';
+  let run=0,last:{x:number;z:number}=c,comes=Infinity;
+  for(const p of c.way){run+=Math.hypot(p.x-last.x,p.z-last.z);last=p;if(near(p,IN_LANE)){comes=run/Math.max(c.speed,SETS_OFF);break}}
+  if(comes<(who&&who.meets!==null?who.meets/who.speed:SOON))return 'comes first';
+  if(!who)return null;
+  const fx=Math.sin(c.heading),fz=-Math.cos(c.heading);
+  if(Array.from({length:39},(_,i)=>(i+1)/40).some(k=>{
+    const x=car.x+(who.x-car.x)*k-c.x,z=car.z+(who.z-car.z)*k-c.z;
+    return Math.abs(x*fx+z*fz)<c.halfLength&&Math.abs(x*fz-z*fx)<c.halfWidth;
+  }))return 'hides';
+  const dx=c.x-car.x,dz=c.z-car.z;
+  return who.meets!==null&&c.speed>MOVING&&dx*Math.sin(car.heading)-dz*Math.cos(car.heading)>0&&Math.hypot(dx,dz)<Math.hypot(who.x-car.x,who.z-car.z)?'nearer':null;
 }
 
 /**

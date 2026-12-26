@@ -326,31 +326,43 @@ export async function boot():Promise<void>{
   /** The pictures of the street drawn so far; and until each mirror has had its turn since the `from`th (a second at most: none are
    * drawn in a hidden tab), so that a loading card never goes from in front of the place before. */
   let pictures=0;
-  const whole=async(from:number)=>{for(const end=performance.now()+1000;pictures-from<quality.mirrorUpdateInterval&&performance.now()<end;)await drawn()};
+  const whole=async(from:number,seen:(share:number)=>void)=>{for(const end=performance.now()+1000;pictures-from<quality.mirrorUpdateInterval&&performance.now()<end;){seen((pictures-from)/quality.mirrorUpdateInterval);await drawn()}};
+  /** The work is so much of the bar, the first pictures the rest: the first of all takes a slow phone seconds. It comes to 100% as the card goes. */
+  const TO_DRAW=92;
   /** Shows the loading screen (1–100%), lets the browser draw it, runs `work` (which reports as it goes), hides it. */
   const withLoading=async<T,>(text:string,work:(report:Report)=>T|Promise<T>):Promise<T>=>{
     busyText.textContent=text;busyStep.textContent='';busyBox.hidden=false;
     await report(1);
-    try{const result=await work(report);still.ask();const from=pictures;await report(100);await whole(from);return result}finally{busyBox.hidden=true}
+    try{
+      const result=await work((percent,step)=>report(percent*TO_DRAW/100,step));
+      still.ask();const from=pictures;await report(TO_DRAW);await whole(from,share=>void report(TO_DRAW+(100-TO_DRAW)*share));void report(100);
+      return result;
+    }finally{busyBox.hidden=true}
   };
   /** Above none while a place is being built: the last picture stays behind the loading screen (drawing half a street takes time from it). */
   let laying=0;
-  const paced=async<S extends [number,string],T>(steps:Generator<void|S,T,void>,stage?:(...of:S)=>Promise<void>):Promise<T>=>{
+  const paced=async<S extends [number,string?],T>(steps:Generator<void|S,T,void>,stage?:(...of:S)=>Promise<void>):Promise<T>=>{
     laying++;
     try{return await inStretches(steps,stage)}finally{laying--}
   };
   /** Builds a place with the loading screen's percent going from `from` to `to`. */
   let streetKitLoading:Promise<void>|null=null;
   let warmed:unknown=null;
+  /** Building it is so much of that; getting ready to draw it the rest (its materials' programs). */
+  const BUILT=.97;
   const loadLocation=async(id:string,rep:Report,from=0,to=100,set=false)=>{
     await streetKitLoading;
-    await paced(locationStages(id),(p,step)=>rep(from+(to-from)*p/100,step));
-    // (Whoever sees children over the road here is there from the start, not some seconds into the drive.)
-    if(!set&&conditions.time==='day')await patrolsReady(scene,place);
+    // (Whoever sees children over the road here is there from the start, not some seconds into the drive: only a free drive has them, and
+    // they are fetched as the streets are built. Another kind of drive opened first asks for them as a free drive starts.)
+    const here=locations.get(id),patrols=here&&!set&&driveMode==='free'&&conditions.time==='day'?patrolsReady(scene,here):null;
+    patrols?.catch(()=>{/* said below, once waited for */});
+    const built=warmed===world&&place.id===id?to:from+(to-from)*BUILT;
+    await paced(locationStages(id),(p,step)=>rep(from+(built-from)*p/100,step));
+    await patrols;
     // (The place's own only, and once: the car models' templates are never drawn as they stand.)
     if(warmed===world)return;
     laying++;
-    try{await warmUp(world.root.getChildMeshes())}finally{laying--}
+    try{await warmUp(world.root.getChildMeshes(),undefined,share=>void rep(built+(to-built)*share))}finally{laying--}
     warmed=world;
   };
   // ---- Tutorial: the home and driving tours, first time by themselves, and from the Tutorial buttons ----
@@ -563,7 +575,7 @@ export async function boot():Promise<void>{
   const mappedCentres=new Map<string,{request:import('../generator/area').AreaRequest;onMap:boolean}>();
   let builtFor:unknown=place.id,builds=0;
   /** Building a place, in stages: [percent done, what comes next] after each (the loading screen shows them). */
-  function* locationStages(id:string):Generator<void|[number,string],void,void>{
+  function* locationStages(id:string):Generator<void|[number,string?],void,void>{
     const wanted=openedFor.get(id)??id;
     // (The same again, as after "Try again": the streets stand.)
     if(place.id===id&&builtFor===wanted){locations.set(id,place);return}
@@ -589,7 +601,7 @@ export async function boot():Promise<void>{
     hud.setStatus('');
     showCredit();
     builtFor=wanted;builds++;
-    yield [100,'Ready'];
+    yield [100];
   }
   const useLocation=(id:string)=>{for(const _ of locationStages(id)){/* all at once */}};
   // Scenery models for the location; any that are unavailable leave the simple shapes in place.
@@ -3711,6 +3723,8 @@ export async function boot():Promise<void>{
   const gapLabelEl=document.getElementById('gap-label')!;
   /** Kept this far in from the sides and the bottom, and below the buttons along the top (CSS pixels). */
   const GAP_EDGE=48,GAP_TOP=96;
+  /** Half how wide the label is, and how high, about. */
+  const GAP_HALF=36,GAP_HIGH=32;
   let gapShown:JudgedGap|null=null;
   const showGap=()=>{
     const g=decision&&runtime?.scenario.id===decision.scenarioId&&session.state==='running'&&!decisionPanel.asked?decision.runner.judged():null;
@@ -3732,6 +3746,13 @@ export async function boot():Promise<void>{
       const k=Math.min((w/2-GAP_EDGE)/Math.max(1,Math.abs(dx)),(h/2-GAP_TOP)/Math.max(1,Math.abs(dy)),behindCamera?Infinity:1);
       x=w/2+dx*k;y=Math.max(GAP_TOP,Math.min(h-GAP_EDGE,h/2+dy*k));
     }
+    // (Nor over the spoken line, at the top as well: under the road user then, or under the line where it is off the screen. Brentwood 1's lights.)
+    const line=byId('hud-task').hidden?null:byId('hud-task').getBoundingClientRect(),over=!!line&&line.height>0&&x+GAP_HALF>line.left&&x-GAP_HALF<line.right&&y-GAP_HIGH<line.bottom+4;
+    if(over){
+      const foot=off?null:Vector3.Project(new Vector3(at.x,groundAt(at.x,at.z),at.z),Matrix.IdentityReadOnly,scene.getTransformMatrix(),viewport);
+      y=Math.max(line.bottom+4,foot?foot.y*ratio+16:0)+GAP_HIGH;
+    }
+    gapLabelEl.classList.toggle('under',over&&!off);
     gapShown=g;
     gapLabelEl.textContent=off?`${x<w/2?'◂ ':''}${gapLabel(g.seconds)}${x<w/2?'':' ▸'}`:gapLabel(g.seconds);
     gapLabelEl.classList.toggle('off',off);
@@ -4121,7 +4142,8 @@ export async function boot():Promise<void>{
     const alpha=session.state==='running'?clock.alpha:1;
     const flat=vehicle.interpolatedPose(alpha);
     applyPose(vehicleNode,flat);
-    if(session.state==='running')body.update(dt,vehicle.state.speed,flat.heading);else if(session.state!=='paused')body.reset();
+    // (By the drive's time, not the frame's: drawn slower than it catches up, braking looked half as hard, and dipped half as far.)
+    if(session.state==='running')body.update(clock.caughtUp(dt*simRate()),vehicle.state.speed,flat.heading);else if(session.state!=='paused')body.reset();
     const tilted=bodyToggle.checked&&!viewer.active&&!xr.active&&!overhead;
     vehicleNode.rotation.x=tilted?-body.pitch:0;vehicleNode.rotation.z=tilted?-body.roll:0;
     // The cameras and mirrors go where the car is drawn: on the ground.
