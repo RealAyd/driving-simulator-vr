@@ -31,4 +31,9 @@ describe('sitemap and robots',()=>{
       expect(robots).toContain(rule);
     expect(robots).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
   });
+  it('serves the key that IndexNow checks (tools/site/indexnow.mjs)',()=>{
+    const keys=readdirSync('public').filter(f=>/^[0-9a-f]{32}\.txt$/.test(f));
+    expect(keys.map(f=>`${readFileSync(`public/${f}`,'utf8')}.txt`)).toEqual(keys);
+    expect(keys.length).toBe(1);
+  });
 });
