@@ -145,12 +145,17 @@ export function nearBuildings(buildings:ReadonlyArray<{footprint:readonly Vec2[]
     const xs=b.footprint.map(q=>q.x),zs=b.footprint.map(q=>q.z);
     return {b,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)};
   });
-  const cells=new Map<string,typeof boxes>(),cell=(x:number,z:number)=>`${Math.floor(x/20)},${Math.floor(z/20)}`;
+  const cells=new Map<number,typeof boxes>(),cell=(i:number,j:number)=>i*65537+j,none:typeof boxes=[];
   for(const box of boxes)for(let cx=Math.floor((box.x0-2)/20);cx<=Math.floor((box.x1+2)/20);cx++)for(let cz=Math.floor((box.z0-2)/20);cz<=Math.floor((box.z1+2)/20);cz++){
-    const k=`${cx},${cz}`;(cells.get(k)??cells.set(k,[]).get(k)!).push(box);
+    const k=cell(cx,cz),list=cells.get(k);if(list)list.push(box);else cells.set(k,[box]);
   }
-  return (p,margin)=>(margin<=2?cells.get(cell(p.x,p.z))??[]:boxes).some(({b,x0,x1,z0,z1})=>p.x>x0-margin&&p.x<x1+margin&&p.z>z0-margin&&p.z<z1+margin
-    &&(insidePolygon(p,b.footprint)||distanceToOutline(p,b.footprint)<margin));
+  return (p,margin)=>{
+    const by=({b,x0,x1,z0,z1}:typeof boxes[number])=>p.x>x0-margin&&p.x<x1+margin&&p.z>z0-margin&&p.z<z1+margin&&(insidePolygon(p,b.footprint)||distanceToOutline(p,b.footprint)<margin);
+    // (Further than the squares hold them for: those of every square that far round.)
+    const more=Math.max(0,margin-2),i1=Math.floor((p.x+more)/20),j1=Math.floor((p.z+more)/20);
+    for(let i=Math.floor((p.x-more)/20);i<=i1;i++)for(let j=Math.floor((p.z-more)/20);j<=j1;j++)if((cells.get(cell(i,j))??none).some(by))return true;
+    return false;
+  };
 }
 
 function hash(s:string):number{
@@ -205,6 +210,11 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     const m=roadHalfWidth(road)+pave+HOME_GAP+1;
     return {road,length:roadLength(road),x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m};
   }),roadsBy=new Boxes(roadBoxes);
+  // (And by each piece of a road: the box of a long one has half the town in it.)
+  const roadPieces=new Boxes(roadBoxes.flatMap(of=>of.road.centreline.slice(1).map((q,i)=>{
+    const p=of.road.centreline[i]!,m=of.x1-Math.max(...of.road.centreline.map(c=>c.x));
+    return {of,x0:Math.min(p.x,q.x)-m,x1:Math.max(p.x,q.x)+m,z0:Math.min(p.z,q.z)-m,z1:Math.max(p.z,q.z)+m};
+  })));
   // Nor one whose walls stand on a carriageway (an outline mapped over the road's edge, or a road mapped too wide):
   // a wall in the lane would stop the car, and traffic, where nothing should.
   const intoRoad=(ring:readonly Vec2[])=>ring.some((a,i)=>{
@@ -247,7 +257,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     }
     const large=b.use==='shop'&&areaOf(b.footprint)>=STORE_AREA;
     const walls:TownWall[]=[],gaps:number[]=[],nearest:Array<Location['roads'][number]|undefined>=[],furthest=b.use==='residential'?HOME_GAP:hasWayIn(b)||large?STORE_GAP:b.use==='utility'?SHED_GAP:b.use==='shop'?SHOP_GAP:FACING_GAP,beyond=Math.max(0,furthest-HOME_GAP);
-    const own=boxAround(ring),near=roadsBy.over({x0:own.x0-beyond,x1:own.x1+beyond,z0:own.z0-beyond,z1:own.z1+beyond});
+    const own=boxAround(ring),near=roadPieces.over({x0:own.x0-beyond,x1:own.x1+beyond,z0:own.z0-beyond,z1:own.z1+beyond});
     for(let i=0;i<ring.length;i++){
       const a=ring[i]!,c=ring[(i+1)%ring.length]!;
       const len=Math.hypot(c.x-a.x,c.z-a.z);
@@ -258,8 +268,12 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
       // Faces a road: a carriageway is in front of this wall, with at most a small forecourt between the wall and
       // the back of the pavement (pavements are widened to the shop fronts where map data shows them).
       let roadGap=Infinity,onto:Location['roads'][number]|undefined;
-      for(const {road,length,x0,x1,z0,z1} of near){
-        if(mid.x<x0-beyond||mid.x>x1+beyond||mid.z<z0-beyond||mid.z>z1+beyond)continue;
+      let done:typeof roadBoxes[number]|null=null;
+      for(const {of,x0,x1,z0,z1} of near){
+        // (Each road once, by the first of its pieces that comes near.)
+        if(of===done||mid.x<x0-beyond||mid.x>x1+beyond||mid.z<z0-beyond||mid.z>z1+beyond)continue;
+        done=of;
+        const {road,length}=of;
         const s=sampleRoad(road,mid.x,mid.z);
         // Only a road that runs past the wall (not one that ends before it).
         if(s.along<=.01||s.along>=length-.01)continue;
