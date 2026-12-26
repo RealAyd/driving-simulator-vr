@@ -1,4 +1,4 @@
-Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 74 sheets, 25 routes looked at so far.
+Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 89 sheets, 30 routes looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -51,3 +51,12 @@ Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 74 sheets, 25 
 | car on the line | 1 | aylesbury-2 7 | coldharbour-move-off / check | The white van passes 2.6 m over the middle, nearly at the far kerb, 13 m before it reaches the car |
 | empty street | 1 | aylesbury-2 3, 4, 9, 11-14 | - | All four roundabouts with nobody but the one asked about |
 | empty street | 1 | norris-green-liverpool-2 9, 10 | - | City roundabout with one car |
+| words do not fit | 2 | speke-liverpool-1 2 | skyhawk-left / clear | "Look, then go", and a bus is passing 1.7 m over the middle, right before the car's nose |
+| car on the line | 1 | speke-liverpool-1 1 | skyhawk-left / approach | A car behind the bus is 1 m over the middle, close beside the white car asked about |
+| walks at the road | 1 | speke-liverpool-1 15 | skyhawk-right / approach | One of the crowd (walker-22) walks at Banks Road 5.5 m ahead, no crossing |
+| car on the line | 1 | newport-gwent-1 10 | avenue-pedestrian / held | Stopped 0.4 m over the middle of an unmarked road, the parked car well behind it |
+| indicator dark | 2 | sale-1 14 | poplar-right / clear | Signal right is on, no amber on its side; upright it is lit |
+| overlap | 1 | brodick-isle-of-arran-1 14 | shore-pedestrian / held | Two people walk 0.25 m in one another beside the car |
+| overlap | 1 | crawley-1 5 | bellevue-pull-up / approach | Two people 0.14 m in one another, far off |
+| empty street | 1 | crawley-1 4, 13, 14 | - | Three roundabouts nearly empty |
+| empty street | 1 | newport-gwent-1 1, 2, 16 | - | Works road with nobody about |
