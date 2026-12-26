@@ -1118,6 +1118,7 @@ export class DecisionRunner{
       // then, and went into it just ahead of the question's own. East Kilbride 1, West Mains; Chertsey 2, The Knoll.)
       const to=this.mark(place)+WAY_PAST,from=x.started?x.travelled+3:0;
       if(from-3>=to)continue;
+      const onMove=places.some(p=>p?.pause.kind==='moving'&&p.when?.actor===id);
       // (The question's own come to a stand behind everyday cars kept short of the circle, and the learner's car at its line for that one: asked
       // once, long before, or only the first of them, they were kept there still. From then on those on its way go through, one after
       // another. Belvedere 2, Brook Street, 73 s; Grangemouth 1, Earl's Road, 79 s, a cyclist from behind the car at the kerb.)
@@ -1130,8 +1131,9 @@ export class DecisionRunner{
         const nose=x.started&&!seen&&this.noseIn(q,def.id,samples(x.path,from,Math.min(to,x.travelled+NOSE_AHEAD)));
         if(!nose&&(this.sentOff.has(q.id)||!samples(x.path,from,to).some(p=>Math.hypot(p.x-q.x,p.z-q.z)<WAY_BESIDE)))continue;
         // (Short of a circle kept clear, with the question's own still a way off: on through it and gone by then. It stood right in front of
-        // that one otherwise, a cyclist behind it, and the car waited 50 s at the kerb: Chippenham 1, Bristol Road.)
-        if(q.why==='junction kept clear'&&x.started){
+        // that one otherwise, a cyclist behind it, and the car waited 50 s at the kerb: Chippenham 1, Bristol Road. Not with a question on the
+        // move about that one still to come: they were between it and the learner's car then. Brentwood 1, Queen's Road.)
+        if(q.why==='junction kept clear'&&x.started&&!onMove){
           const past=Math.max(0,...zones.map(z=>{const l=Math.hypot(q.x-z.x,q.z-z.z)-z.radius;return l>0&&l<KEPT_SHORT?l+2*z.radius:0}));
           if(past>0&&(this.mark(place)-x.travelled)/def.speed-past/GOES_THROUGH>SPARE_THROUGH){this.scene.waveOn?.(q.id);continue}
         }

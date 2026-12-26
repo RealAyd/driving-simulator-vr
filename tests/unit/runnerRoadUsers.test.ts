@@ -150,9 +150,9 @@ describe('road users a question is about',()=>{
   it('but goes on through it while the one asked about is still a long way off (Chippenham 1, Bristol Road: a cyclist stood behind it, and the car 50 s at the kerb)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
-    const waved=(off:number,x=30)=>{
+    const waved=(off:number,x=30,kind:'stop'|'moving'='stop')=>{
       const ids=new Set<string>(),path=[{x:off,z:-100},{x:-20,z:-100}],route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
-        challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-90)},when:{actor:'cyclist',at:{x:0,z:-100}}}},instructAt:at(-20),endAt:at(-150),quiet:[{x:0,z:-100,radius:20}],starts:[{actor:'cyclist',at:at(0),delay:0}]}]};
+        challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind,at:at(-90)},when:{actor:'cyclist',at:{x:0,z:-100}}}},instructAt:at(-20),endAt:at(-150),quiet:[{x:0,z:-100,radius:20}],starts:[{actor:'cyclist',at:at(0),delay:0}]}]};
       const cyclist={started:true,present:true,travelled:0,speed:0,path,pose:{position:{x:off,y:0,z:-100},heading:-Math.PI/2},setTiming:still,reset:still};
       drive(route,line(at(0),at(-400),40),{cyclist},go.id,3,()=>[{id:'traffic-1',x,z:-100,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why:'junction kept clear'}],undefined,undefined,undefined,id=>ids.add(id));
       return [...ids];
@@ -160,6 +160,7 @@ describe('road users a question is about',()=>{
     expect(waved(170)).toEqual(['traffic-1']);
     expect(waved(70),'the cyclist near').toEqual([]);
     expect(waved(170,10),'in it already').toEqual([]);
+    expect(waved(170,30,'moving'),'asked about on the move: it would be between that one and the car (Brentwood 1, Queen\'s Road)').toEqual([]);
   });
 
   it('someone on foot stays on the kerb while an everyday car is between them and the car (Chesterfield 1, Highfield Road: all three waited for good)',()=>{
