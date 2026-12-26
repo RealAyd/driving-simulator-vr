@@ -332,7 +332,7 @@ export function* worldSteps(scene:Scene,location:Location,quality:QualityProfile
   for(const m of roadPaint.markings){
     // (The lines at lights are drawn with the lights, but for a crossing's own; the bays' with the car park.)
     if(m.kind==='bay'||m.kind==='lights'&&!m.id.endsWith('-lines'))continue;
-    strokes(m,m.kind==='school'?yellow:m.kind==='crossing'?kerb:white,paint);
+    strokes(m,m.kind==='school'?yellow:white,paint);
     if(m.words)legend(m.words.text,m.words.text==='STOP'?'#f4f4f0':'#f2c21e',m.words.at,m.words.heading,m.y,m.words.width,m.words.height);
   }
 

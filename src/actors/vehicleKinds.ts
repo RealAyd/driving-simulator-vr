@@ -44,8 +44,12 @@ export const isBig=(kind:string)=>kind==='lorry'||kind==='ambulance'||kind==='fi
 export const TALL=2.2;
 export const isTall=(as:WorkId|undefined)=>!!as&&WORK[as].height>TALL;
 
-/** The one of about a car's size that goes in its place on a decision test's streets: a small van for any van, a police car. */
-export const carSized=(as:WorkId|undefined):WorkId|undefined=>as&&(WORK[as].kind==='van'?'van-small':as==='police-car'?as:undefined);
+/** The one of about a car's size that goes in its place on a decision test's streets: a small van for any van, a police car
+ * (`police` false: none). */
+export const carSized=(as:WorkId|undefined,police=true):WorkId|undefined=>as&&(WORK[as].kind==='van'?'van-small':as==='police-car'&&police?as:undefined);
+/** What works on a set's streets (Traffic's options): no police car, which is white, where one of the set's own is called by white or silver. */
+export const setWork=(set:{id:string;actors:readonly{name:string}[]}):{work:string;asCars:true;police:boolean}=>
+  ({work:set.id,asCars:true,police:!set.actors.some(a=>/^(white|silver)$/.test(colourOf(a.name)??''))});
 
 const hash=(s:string)=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);h^=h>>>15;h=Math.imul(h,2246822507);return (h^h>>>13)>>>0};
 /**

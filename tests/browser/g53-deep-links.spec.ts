@@ -17,9 +17,10 @@ test('the manoeuvres link opens the manoeuvres list',async({page})=>{
 });
 
 test('a scenario link opens that route ready to start',async({page})=>{
-  test.setTimeout(240_000);
+  // (110 to 196 s on GitHub's machines, 238 to 241 on a slow one.)
+  test.setTimeout(460_000);
   await page.goto('/?go=scenario/brentwood-1');
-  await expect(page.locator('#start-practice')).toHaveText("I'm ready - Start",{timeout:200_000});
+  await expect(page.locator('#start-practice')).toHaveText("I'm ready - Start",{timeout:400_000});
   await expect(page.locator('#exercise-detail')).toBeVisible();
 });
 

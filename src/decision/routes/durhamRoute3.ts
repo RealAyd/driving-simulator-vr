@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'nevilles-cross-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-102.2,-1802.1)},lights:'red',when:{actor:'nevilles-cross-pedestrian',at:p(-79.1,-1827.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Neville\'s Cross Bank, the crossing at the lights just ahead, at red.'}},
   'quarryheads-emerge':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1235.7,-1472.6)},when:{actor:'emerge-car',at:p(1274.8,-1480.0)},frame:{yaw:-10,pitch:40,shift:-4},
-    state:'Waiting at the crossroads to turn right on to South Road.'}},
+    state:'Waiting in the junction to turn right on to South Road. The lights are green.'}},
   // (At the line: the traffic coming down the A167 is in view only from the entry.)
   'cock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(205.8,282.2)},when:{actor:'cock-car',at:p(181,264.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Cock o\' the North roundabout.'}},
@@ -381,17 +381,18 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'quarryheads-emerge',
       turn:'right',
-      title:'Crossroads, right turn across oncoming traffic',
-      where:'The crossroads at the end of Quarryheads Lane, right on to South Road',
-      instruction:'At the crossroads, turn right, please.',
+      title:'Traffic lights, right turn across oncoming traffic',
+      where:'The lights at the end of Quarryheads Lane, right on to South Road',
+      instruction:'At the traffic lights, turn right, please.',
       instructAt:p(1147.4,-1443.8),
       starts:[{actor:'emerge-car',at:p(1147.4,-1443.8),delay:0}],
+      lights:p(1221.9,-1468.2),
       endAt:p(1228.6,-1435),
       quiet:[{x:1275,z:-1480,radius:14},{x:1240,z:-1470,radius:16},{x:1222,z:-1428,radius:24},{x:1253,z:-1496,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1204.4,-1462.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Quarryheads Lane.'},
-        centre:{pause:{kind:'stop',at:p(1235.7,-1472.6)},when:{actor:'emerge-car',at:p(1274.8,-1480.0)},frame:{yaw:-10,pitch:30},state:'Waiting at the crossroads to turn right on to South Road.'},
-        clear:{pause:{kind:'stop',at:p(1235.7,-1472.6)},when:{actor:'emerge-car',at:p(1216.9,-1463.2)},frame:{yaw:-10,pitch:30},state:'Still waiting at the crossroads to turn right on to South Road.'}
+        approach:{pause:{kind:'moving',at:p(1204.4,-1462.4)},frame:{yaw:0,pitch:22},state:'Approaching the South Road lights on green.'},
+        centre:{pause:{kind:'stop',at:p(1235.7,-1472.6)},when:{actor:'emerge-car',at:p(1274.8,-1480.0)},frame:{yaw:-10,pitch:30},state:'Waiting in the junction to turn right on to South Road.'},
+        clear:{pause:{kind:'stop',at:p(1235.7,-1472.6)},when:{actor:'emerge-car',at:p(1216.9,-1463.2)},frame:{yaw:-10,pitch:30},state:'Still waiting in the junction to turn right on to South Road. The lights are green.'}
       },
       stages:[
         {
