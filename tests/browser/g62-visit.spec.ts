@@ -66,3 +66,38 @@ test('G62: a set driven again and again leaves no pictures behind',async({page})
   // (What is loaded once, houses say, may come at any of them; what is left behind comes at every one.)
   expect(Math.min(...seen.slice(1).map((n,i)=>n-seen[i]!)),seen.join()).toBeLessThanOrEqual(0);
 });
+
+test('G62: a drive in a town, and its test centre\'s mock test, are themselves after a set of that centre',async({page})=>{
+  await page.evaluate(()=>localStorage.setItem('dp-centre',JSON.stringify({label:'Lanark test centre',lat:55.66301,lon:-3.74686,centre:'Lanark',testCentre:true})));
+  await page.reload();
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
+  await read(page,"openDecision('lanark-1')");
+  expect(await drive(page)).toMatchObject({decision:true});
+  await leave(page);
+  // (The town searched for by its name: a place with the same id as the set's.)
+  await read(page,"openScene('lanark-route-1','Lanark')");
+  expect(await drive(page)).toMatchObject({scenario:'area-lanark-free-drive',decision:false});
+  await leave(page);
+  if(await page.locator('#exercise-back').isVisible())await page.click('#exercise-back');
+  await page.click('[data-tab=drive]');
+  await page.locator('#drive-actions button',{hasText:'Mock test'}).first().click();
+  expect(await drive(page)).toMatchObject({scenario:'area-lanark-test-centre-mock-test',decision:false});
+  await leave(page);
+  // (And the set again after them.)
+  await read(page,"openDecision('lanark-1')");
+  expect(await drive(page)).toMatchObject({decision:true});
+});
+
+test('G62: a look round under way at a restart is over',async({page})=>{
+  await page.locator('[data-drive-mode=free]').click();
+  await page.locator('[data-exercise=goodmayes]').click();
+  await drive(page);
+  const look=page.locator('#look-around');
+  await expect.poll(()=>read(page,'simTime()'),{timeout:60_000}).toBeGreaterThan(3);
+  await look.dispatchEvent('pointerdown');
+  await expect(look).toHaveAttribute('aria-pressed','true');
+  await page.evaluate(()=>document.getElementById('restart-button')!.click());
+  await expect.poll(()=>read(page,'simTime()'),{timeout:60_000}).toBeLessThan(3);
+  await expect(look).toHaveAttribute('aria-pressed','false');
+  await expect(page.locator('#hud-view-label')).toHaveText('View: Forward');
+});
