@@ -186,6 +186,28 @@ describe('An everyday car on the learner\'s own route',()=>{
     expect(slowest,'it waited').toBeLessThan(1.5);
     expect(least).toBeGreaterThan(.25);
   },120_000);
+  // Cardigan 1, Aberystwyth Road into Feidr Henffordd: waiting for others there, the learner's car behind it, it stopped dead where its turn begins or half round
+  // it, in the lane of the one it waited for: neither moved, and the drive took four and a half minutes longer.
+  it('but waiting for others, with the learner behind it, it goes on to the end of its lane',async()=>{
+    const {place,parked,path,on}=await scene('cardigan-1');
+    // (Where the learner's way comes along the same lane, 70 m before the turn.)
+    let l=0,s=0;for(let i=1;i<path.length&&!s;i++){l+=Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z);if(Math.hypot(path[i]!.x-609,path[i]!.z+376)<4&&path[i]!.x>path[i-1]!.x)s=l-70}
+    expect(s).toBeGreaterThan(0);
+    for(const speed of [0,11.2]){
+      let me=s;
+      const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked,learner:()=>({pose:on(me),speed}),seed:4,ways:()=>[],learnerWay:()=>({path,s:me}),oncoming:true,careful:true,motorbikes:false,range:4000}),inside=traffic as unknown as Inside&{oncomingComing():boolean};
+      traffic.fixedUpdate(1/60);
+      inside.oncomingComing=()=>true;
+      const d=inside.drivers[0]!,road=(id:string)=>inside.location.roads.find(r=>r.id===id)!;
+      type L=Leg&{exit?:unknown};let leg:L;do leg=inside.legOf(road('aberystwyth-road-591087479'),-1,undefined,'car') as L;while(leg.exit);
+      const into=inside.legOf(road('feidr-henffordd-72491009'),-1,undefined,'car'),end=leg.lengths.at(-1)!;
+      Object.assign(d,{leg,next:null,upcoming:into,s:end-22,lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d);d.car.visible=true;d.car.speed=7;
+      // (The learner's car comes up behind it, or stands.)
+      for(let k=0;k<4.5*60;k++){me+=speed*Math.max(0,1-k/300)/60;traffic.fixedUpdate(1/60)}
+      expect(d.leg,'it waits').toBe(leg);
+      expect(end-(d.s as number),`from the end of its lane, the learner at ${speed} m/s`).toBeLessThan(4);
+    }
+  },120_000);
   // Campbeltown 1, Kinloch Road into the Esplanade: the learner's car still 100 m off, it stopped with its nose in the learner's lane and crept further in, and the learner stopped for it.
   it('and with the learner still well off, out of the learner\'s lane',async()=>{
     const {place,path,nearest,on}=await scene('campbeltown-1'),turn=nearest({x:27.5,z:37.9});let most=Infinity;
@@ -204,6 +226,29 @@ describe('An everyday car on the learner\'s own route',()=>{
       for(let k=-10;k<8;k++){const w=on(turn+k);most=Math.min(most,gapBetween({x:w.position.x,z:w.position.z,heading:w.heading,halfWidth:.9,halfLength:.5},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}))}
     }
     expect(most).toBeGreaterThan(.1);
+  },120_000);
+  // Telford 1, Hortonwood 30: it swung out round a parked car across the question's own car coming, and the two stood against each other.
+  it('stays behind a parked car until a question\'s own car coming the other way is by',async()=>{
+    const {place,parked,nearest,on,path}=await scene('telford-1'),s=nearest({x:23.3,z:4.3});let least=Infinity,by=0;
+    const cases=[[4,20],[4,26],[6,26],[6,34],[9,34],[9,44]] as const;
+    for(const [speed,off] of cases){
+      const own={id:'hortonwood-30-car',pose:{position:{x:-11.5-off,y:0,z:10.9},heading:Math.PI/2},speed,halfLength:2.2,halfWidth:.9,ahead:()=>[]};
+      const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked,learner:()=>({pose:on(s),speed:0}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),others:()=>[own],oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as Inside;
+      traffic.fixedUpdate(1/60);
+      const d=inside.drivers[0]!,road=inside.location.roads.find(r=>r.id==='hortonwood-30-55517212')!;
+      const put=(leg:Leg,at:number)=>{Object.assign(d,{leg,next:null,upcoming:undefined,s:at,lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d)};
+      let from:[Leg,number]|undefined;
+      for(const dir of [1,-1] as const){const leg=inside.legOf(road,dir,undefined,'car');for(let at=0;at<leg.lengths.at(-1)!;at+=.5){put(leg,at);const {position:p,heading}=d.car.pose;if(Math.sin(heading)<-.9&&Math.abs(p.x-3)<.3)from=[leg,at]}}
+      expect(from).toBeDefined();put(...from!);d.car.visible=true;d.car.speed=0;
+      for(let k=0;k<25*60;k++){
+        own.pose.position.x+=speed/60;traffic.fixedUpdate(1/60);
+        const {pose,halfWidth,halfLength}=d.car;
+        least=Math.min(least,gapBetween({x:own.pose.position.x,z:own.pose.position.z,heading:own.pose.heading,halfWidth:.9,halfLength:2.2},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}));
+      }
+      if(d.car.pose.position.x<-20)by++;
+    }
+    expect(least).toBeGreaterThan(.25);
+    expect(by,'and then goes on').toBe(cases.length);
   },120_000);
   it('leads it on round a turn, not stopping there for the junction kept clear',async()=>{
     const {route,place,path,nearest,on}=await scene('knaresborough-1'),quiet=route.challenges.find(c=>c.id==='york-road-lights')!.quiet,s=nearest({x:-706,z:-306.3}),turn=nearest({x:-758.4,z:-302.7});
