@@ -472,7 +472,8 @@ export const ULLAPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-184.3,60.8),
       starts:[{actor:'castle-right-car',at:p(-184.3,60.8),delay:0}],
       endAt:p(-61.3,122.2),
-      quiet:[{x:-89,z:74,radius:18},{x:-71,z:105,radius:14}],
+      // The junction, and the last of Castle Terrace: too narrow to meet anyone on (pushed back along it, they stood in the junction at the question).
+      quiet:[{x:-89,z:74,radius:18},{x:-71,z:105,radius:14},{x:-125,z:71,radius:24},{x:-168,z:65,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-107.2,72.2)},frame:{yaw:0,pitch:22},state:'On Castle Terrace, Quay Street ahead.'},
         line:{pause:{kind:'stop',at:p(-89.3,73.7)},when:{actor:'castle-right-car',at:p(-71.1,105.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
