@@ -1,6 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths,zigzagsAt,zigzagsOf} from '../world/junctionControls';
 import {roadHalfWidth,sampleRoad} from '../world/roadGeometry';
+import {lightZigzags} from '../world/signalLines';
 import type {LiveStop} from '../world/trafficSignals';
 
 /**
@@ -34,6 +35,9 @@ export function stopPlace(location:Location,x:number,z:number,heading:number):St
   return {road:best.road,kerbGap:half+right-HALF_WIDTH,rightSide:!best.road.oneway&&right>.5};
 }
 
+const pointsOf=new WeakMap<Location['roads'],Vec2[]>();
+/** The same, worked out once for a place whose roads stand. */
+export function junctionsOf(location:Location):Vec2[]{let p=pointsOf.get(location.roads);if(!p)pointsOf.set(location.roads,p=junctionPoints(location));return p}
 /** Whether a car stands at lights that hold it: a line just ahead on its side of the road, not at green. */
 export function atRedLight(stops:readonly LiveStop[],x:number,z:number,heading:number):boolean{
   return stops.some(s=>{
@@ -53,6 +57,15 @@ export function junctionPoints(location:Location):Vec2[]{
   }
   return out;
 }
+
+/** Whether stopping there would be allowed and safe, as judged below: clear of junctions, zig-zags and bus stops. */
+export const safeToStop=(location:Location,x:number,z:number,heading:number):boolean=>
+  !judgePullUp(location,junctionsOf(location),[],x,z,heading).some(f=>f.key==='junction'||f.key==='zig-zags'||f.key==='crossing'||f.key==='bus-stop');
+
+/** This near the middle of a zig-zag mark the car is on it or beside it (metres). */
+const ON_ZIGZAG=2.6;
+const zigzagKnown=new WeakMap<Location['signals'],Vec2[]>();
+const lightMarks=(location:Location):Vec2[]=>{let z=zigzagKnown.get(location.signals);if(!z)zigzagKnown.set(location.signals,z=lightZigzags(location).flatMap(w=>w.marks.map(({a,b})=>({x:(a.x+b.x)/2,z:(a.z+b.z)/2}))));return z};
 
 export interface PullUpFault{key:string;severity:'minor'|'serious';text:string}
 
@@ -76,6 +89,9 @@ export function judgePullUp(location:Location,junctions:Vec2[],parked:Vec2[],x:n
       :{key:'crossing',severity:'serious',text:`Normal stops: stopped on the crossing on ${name}, where people have to cross.`});
     break;
   }
+  // At lights in mid-road where the map has no crossing: as painted.
+  if(!out.some(f=>f.key==='zig-zags')&&lightMarks(location).some(m=>Math.hypot(m.x-x,m.z-z)<ON_ZIGZAG))
+    out.push({key:'zig-zags',severity:'serious',text:`Normal stops: stopped on the zig-zag lines of the signal crossing on ${name} (an offence; it hides people crossing).`});
   const fwd={x:Math.sin(heading),z:-Math.cos(heading)};
   for(const f of location.furniture){
     if(f.kind!=='bus-stop')continue;

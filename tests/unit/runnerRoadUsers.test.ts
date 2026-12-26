@@ -564,6 +564,22 @@ describe('road users a question is about',()=>{
     expect(run.asked).toBe(true);
   });
 
+  it('someone crossing the road the car comes back along sets off, whatever is on the way between (Kettering 1, Pytchley Road: the car stood at the crossing for good)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const ask=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[ask.id]!,path=[{x:10,z:-108},{x:-4,z:-108}];
+    // (Out, round, and back the other way on the far side of the road, nearer to where they step out.)
+    const way=[...line(at(0),at(-300),30),...line({x:7,z:-300},{x:7,z:0},30)];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'walker',name:'person',colour:'#15803d',speed:1.4,kind:'pedestrian',waits:true,path}],
+      challenges:[{...first,stages:[ask],place:{[ask.id]:{...place,pause:{kind:'moving',at:at(-80)},when:{actor:'walker',at:{x:6,z:-108}}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'walker',at:at(-60),delay:0}]}]};
+    const drives=(z:number)=>{
+      const walker=new PassingVehicle({...actorDefs(route)[0] as PassingVehicleActorDef,delaySeconds:1e9});let was=0;
+      const run=drive(route,way,{walker},ask.id,30,now=>{walker.fixedUpdate(now-was);was=now;return [{id:'traffic-1',x:0,z,heading:0,speed:0,halfWidth:.9,halfLength:2.2,why:''}]});
+      return {started:walker.started,asked:run.asked};
+    };
+    expect(drives(-250),'one far beyond them').toEqual({started:true,asked:true});
+    expect(drives(-100).started,'one between the car and them').toBe(false);
+  });
+
   it('the second car waited for at a line comes when the first has gone by (Isleworth 1, Fleming Way: both came at once)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='isleworth-fleming-way-1')!,c=from.challenges[0]!,due:Record<string,number>={};
     const user=(id:string,mark:P)=>{

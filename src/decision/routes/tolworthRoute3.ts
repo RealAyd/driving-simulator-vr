@@ -54,7 +54,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Tolworth (London): King Charles\' Road and Berrylands Road',
   scene:'tolworth-route-3',
   briefing:'Tolworth (London), King Charles\' Road and Berrylands Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:0,z:0,headingDeg:115},
+  start:{x:1.3,z:-2.9,headingDeg:115},
   // Sage Yard, Douglas Road, Ewell Road west, Hollyfield Road, King Charles' Road north, Berrylands Road, Ewell Road south
   // and east, and Douglas Road.
   through:pts([[54,-37],[-82,-101],[-152,-174],[-12,-268],[136,-312],[3,-715],[-110,-1012],[-218,-1009],[-313,-1022],[-339,-811],[-311,-617],[-230,-298],[-141,-144],[-82,-101],[54,-37],[30,60]]),

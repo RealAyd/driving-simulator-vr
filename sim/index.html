@@ -92,7 +92,7 @@ html[data-theme="light"] .screen .briefing-box{background:#fffbeb;border-color:#
 html[data-theme="light"] .screen .briefing-box h2{color:#b45309}
 html[data-theme="light"] .screen .briefing-box p{color:#1e293b!important}
 html[data-theme="light"] .screen .warn,html[data-theme="light"] .screen .notes li.improve,html[data-theme="light"] .screen .tilt-state .bad{color:#b45309!important}
-html[data-theme="light"] .screen .tilt-state .ok,html[data-theme="light"] #results-title.verdict-pass{color:#15803d}
+html[data-theme="light"] .screen .notes li:not(.improve,.info,.notes-head,.notes-more),html[data-theme="light"] .screen .tilt-state .ok,html[data-theme="light"] #results-title.verdict-pass{color:#15803d}
 html[data-theme="light"] #results-title.verdict-fail{color:#b91c1c}
 html[data-theme="light"] .screen .controller-table .live.on,html[data-theme="light"] .screen .controller-table .tested{color:#15803d}
 html[data-theme="light"] .screen .saved-box.ok{color:#166534;background:rgba(22,163,74,.08);border-color:#16a34a}
@@ -372,7 +372,7 @@ html[data-theme="light"] .ways-dialog{background:#fff}
 #hud button{border-radius:11px;padding:0 9px;font-size:12px;font-weight:600;line-height:1.1;min-height:40px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:var(--ink)}
 #hud button:active{background:rgba(255,255,255,.16)}
 #hud-status{position:absolute;left:var(--sl);bottom:calc(var(--sb) + 100px);font-size:11px;color:var(--soft);background:var(--panel);border-radius:8px;padding:3px 8px}
-body.phone #hud-status{display:none}
+#hud-status:empty,body.phone #hud-status{display:none}
 #hud-credit{position:absolute;left:50%;top:1px;transform:translateX(-50%);font-size:9px;color:#e2e8f0;opacity:.7;text-shadow:0 0 3px #000;white-space:nowrap}
 #hud-tip{position:absolute;left:50%;top:calc(var(--st) + 56px);transform:translateX(-50%);width:max-content;max-width:min(520px,calc(100vw - 2 * (var(--sr) + 215px)));display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;background:rgba(10,15,28,.82);border:1px solid var(--accent);border-radius:14px;padding:8px 8px 8px 14px}
 #hud-tip span{flex:1}
