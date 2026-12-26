@@ -23,8 +23,6 @@ POINTS = {
 }
 ALONE = {2397543671, 1557236589, 8621384579, 1024590601, 3946882591, 14073175127, 685119359}
 # OUT: a one-way road that begins this near before its crossing (metres) begins at the junction: the crossing is on the way out.
-# Moved along its road, so that its studs are not on those of the road's other half, which lies a little over it (metres).
-AT = {7579090528: 10.2}  # Wood Green, Bounds Green Road
 WITHIN, END, OUT = 32, 1.6, 10
 
 if len(sys.argv) < 2:
@@ -108,6 +106,6 @@ for s, (at, roads) in near.items():
         if road in out and out[road]['node'] != int(n) or any(c['roadId'] == road and abs(c['along'] - along) < 6 for c in place['crossings']):
             print('  not put:', s, n, road, round(along, 1))
             continue
-        out[road] = {'node': int(n), 'along': AT.get(int(n), round(max(END, min(long - END, along)), 1)), 'long': round(long, 1), **({'lights': 'alone'} if int(n) in ALONE else {'lights': 'out'} if along < OUT and oneway[road] else {})}
+        out[road] = {'node': int(n), 'along': round(max(END, min(long - END, along)), 1), 'long': round(long, 1), **({'lights': 'alone'} if int(n) in ALONE else {'lights': 'out'} if along < OUT and oneway[road] else {})}
         print(s, n, road, out[road], round(x, 1), round(z, 1))
 open('content/crossings.json', 'w').write('{\n' + ',\n'.join(f'  "{k}": {json.dumps(v)}' for k, v in out.items()) + '\n}\n')
