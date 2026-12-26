@@ -36,6 +36,8 @@ const COMING=150;
 const BACK_CLEAR=5;
 /** Shorter than this along the learner's way (metres) is not a narrow place. */
 const LEAST=3;
+/** Put on the road nearer than this to a narrow place (metres), one is too near to stop short of it. */
+const TOO_NEAR=40;
 /** Let in, but standing short of it this long (seconds) for something else: the turn passes. */
 const LAPSE=3;
 /** Standing in one this long (seconds), a road user is not coming out just now. */
@@ -50,7 +52,7 @@ const WORKS_NEAR=52;
 const HALF_LENGTH=2.2,QUEUED=6.9;
 
 type Dir=1|-1;
-interface Entry{dir:Dir;seen:number;still:number}
+interface Entry{dir:Dir;seen:number;still:number;/** Making room in it, not coming through. */gives?:boolean|undefined}
 interface Place{
   /** Who is in it, or on the way in with its turn: the way each goes. */
   readonly on:Map<string,Entry>;
@@ -84,6 +86,8 @@ export interface Mover{id:string;halfLength:number;speed:number;ways:readonly St
   worksOnly?:boolean;
   /** In a junction now, between roads. */
   crossing?:boolean;
+  /** Backing to make room, or stood aside in it to let another by: nobody waits for it to come through. */
+  gives?:boolean;
   /** The nearest standing or slow one ahead going the same way: how far its back is from this one's middle, and how many
    * go that way before it. */
   queue?:()=>{back:number;count:number};
@@ -309,10 +313,19 @@ export class NarrowPlaces{
     return this.closed.some(p=>{const e=p.on.get(id);return !!e&&e.dir<0&&e.seen>=this.tick-1&&this.at+HALF_LENGTH<=p.learner!.line+1});
   }
 
+  /** Whether one put on a road here, going this way, would be in a narrow place the learner waits at or is coming to, or too near to stop short of it. */
+  closedAt(road:Road,dir:Dir,p:Vec2):boolean{
+    if(!this.closed.length)return false;
+    const own=this.on(road).filter(q=>this.closed.includes(q.place)&&dir!==q.way);
+    if(!own.length)return false;
+    const {along}=sampleRoad(road,p.x,p.z);
+    return own.some(q=>dir>0?along<q.to&&along>q.from-TOO_NEAR:along>q.from&&along<q.to+TOO_NEAR);
+  }
+
   private first(p:Place,dir:Dir,but='',still=Infinity):string|null{
     for(const [id,e] of p.on){
       if(e.seen<this.tick-1){p.on.delete(id);continue}
-      if(e.dir===dir&&id!==but&&e.still<still)return id;
+      if(e.dir===dir&&id!==but&&!e.gives&&e.still<still)return id;
     }
     return null;
   }
@@ -345,7 +358,7 @@ export class NarrowPlaces{
     for(let i=0;i<ahead.length;i++){
       const a=ahead[i]!,p=a.part.place,mine=p.on.get(m.id),held=mine&&mine.seen>=this.tick-1&&mine.dir===a.dir?mine:undefined;
       if(a.line<-.4&&!(held&&a.start-m.halfLength>1.5)){
-        p.on.set(m.id,{dir:a.dir,seen:this.tick,still:m.speed<.3?(mine?.still??0)+this.dt:0});p.waits.delete(m.id);
+        p.on.set(m.id,{dir:a.dir,seen:this.tick,still:m.speed<.3?(mine?.still??0)+this.dt:0,gives:m.gives});p.waits.delete(m.id);
         going=true;places.push(p);out=Math.max(out,a.end);continue;
       }
       p.coming?.set(m.id,{dir:a.dir,seen:this.tick,time:a.line/Math.max(m.speed,1)});
@@ -366,8 +379,10 @@ export class NarrowPlaces{
       const who=this.refused(m,chain,time,ahead[i+chain.length]);
       if(who!==null){
         // (With no room beyond it, it is not in line for a turn.)
-        if(who==='queue')p.waits.delete(m.id);
-        else p.waits.set(m.id,{dir:a.dir,seen:this.tick,time:a.line<4&&m.speed<1?time+this.dt:time});
+        // (In line at each of them, not at the first alone: the way back of the learner's own trip past the same parked car came first, and
+        // those coming, who take turns at the other, never knew it waited. Plymouth 1: 60 s.)
+        for(const c of chain)if(who==='queue')c.part.place.waits.delete(m.id);
+        else c.part.place.waits.set(m.id,{dir:c.dir,seen:this.tick,time:a.line<4&&m.speed<1?time+this.dt:time});
         return {room:Math.max(0,a.line),who,going,out,places};
       }
       for(const c of chain){c.part.place.on.set(m.id,{dir:c.dir,seen:this.tick,still:0});c.part.place.waits.delete(m.id);places.push(c.part.place);out=Math.max(out,c.end)}

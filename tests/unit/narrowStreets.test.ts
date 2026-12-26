@@ -55,6 +55,25 @@ describe('Taking turns past parked cars (Lynn Road, Oban)',()=>{
     expect(places.turn(on('b',-1,18)).going).toBe(true);
   });
 
+  it('one waiting its turn gets it, though the learner comes back by the same parked car later on (Plymouth 1: one after another came through for 60 s)',()=>{
+    const road={id:'r',kind:'residential',lanes:{count:2,width:3},pavementWidth:1.8,oneway:false,centreline:Array.from({length:41},(_,i)=>({x:0,z:-5*i}))} as unknown as Road;
+    const path=[...Array.from({length:201},(_,i)=>({x:-1.5,z:-i})),...Array.from({length:201},(_,i)=>({x:1.5,z:-200+i}))];
+    const street=new NarrowPlaces([road],[{x:-2.1,z:-100,heading:0,halfWidth:.9,halfLength:2.2}]),step=()=>street.step({path,s:-60,speed:0},.1);
+    const by=(id:string,dir:1|-1,at:number,speed=0):Mover=>({id,halfLength:2.2,speed,ways:[{road,dir,at,end:dir>0?200:0,off:0}]});
+    // One in it, coming; the one that waits for it, up at its line; and after a while another that would follow the first through.
+    let next='';
+    for(let k=0;k<100;k++){step();street.turn(by('a',-1,100,1));street.turn(by('b',1,86));if(k>90)next=street.turn(by('c',-1,115,1)).who}
+    expect(next).toBe('b');
+  });
+
+  it('one in it that backs, or stands aside, to make room is not waited for (Plymouth 1: the room it made went to nobody)',()=>{
+    reset();places.step(null,1/60);
+    expect(places.turn(on('a',1,0)).going).toBe(true);
+    expect(places.turn(on('b',-1,18)).who).toBe('a');
+    places.step(null,1/60);places.turn(on('a',1,0,0,{gives:true}));
+    expect(places.turn(on('b',-1,18)).going).toBe(true);
+  });
+
   it('nobody goes in to stand beside the parked car: not with red lights, or a queue, just beyond it',()=>{
     reset();places.step(null,1/60);
     expect(places.turn(on('a',-1,16,0,{stopAt:()=>16+5})).who).toBe('queue');
@@ -100,5 +119,19 @@ describe('Everyday traffic on a scenario\'s streets (Oban 1)',()=>{
       }
     }
     expect([...inside]).toEqual([]);
+  },180_000);
+});
+
+describe('A narrow place the learner waits at (Baldinnie Road, Glasgow Baillieston 2)',()=>{
+  it('is not filled again and again with traffic put on the road inside it: those in it come out, and the learner goes',async()=>{
+    // (Before, one was put there every 3 s, on its way to the learner: it stood for 734 s.)
+    const route=ALL_ROUTES.find(r=>r.id==='glasgow-baillieston-2')!,{place,kerb,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!;
+    const learner={pose:{position:{x:-71.1,y:0,z:-45.9},heading:130*Math.PI/180},speed:0},way={path,s:2457};
+    for(const seed of [1,2,3]){
+      const traffic=new Traffic(place,{count:30,buses:2,cycles:2,busStops:[],parked:[...kerb,...routeParking(route)],learner:()=>learner,seed,ways:()=>[],learnerWay:()=>way,oncoming:true,careful:true,motorbikes:false,range:180});
+      let free=0;
+      for(let n=0;n<60*60;n++){traffic.fixedUpdate(1/60);if(n>=20*60&&!traffic.learnerStop())free++}
+      expect(free/60,`seed ${seed}`).toBeGreaterThan(30);
+    }
   },180_000);
 });
