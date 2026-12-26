@@ -106,7 +106,8 @@ async function centre(k,w){
       for(const s of read(path.join(dir,`${k}.log.json`)).sets)if(!s.made)st.left.push({set:s.id,why:'nothing the streets have left makes another set',room:s.why,tries:s.tries.length});
       st.built=true;keep();
     }
-    const all=sets(),ask=all.filter(id=>!fs.existsSync(result(id)));
+    // (A result counts for the app it was made on: moved to a later commit, the centre's sets are checked again.)
+    const all=sets(),code=execFileSync('git',['-C',w,'rev-parse','HEAD:src'],{encoding:'utf8'}).trim(),ask=all.filter(id=>!fs.existsSync(result(id))||read(result(id)).code!==code);
     if(ask.length){
       const p=await run(w,log,'tools/centres/sets/put.mjs',dir);if(!p.ok)return `${k}: the sets could not be put in: ${p.text.slice(-400)}`;
       const c=await run(w,log,'tools/centres/sets/check.mjs',...ask,'--drives',dir);
@@ -116,7 +117,7 @@ async function centre(k,w){
       const again=[],ban=new Set(read(BAN));
       for(const id of ask){
         const r=read(path.join(w,'content/sets/results',`${id}.json`));fs.mkdirSync(path.join(dir,'results'),{recursive:true});
-        if(r.ready){write(result(id),r);continue}
+        if(r.ready){write(result(id),{...r,code});continue}
         // Taken out, and the scenarios its faults name with it.
         const faults=Object.entries(r).filter(([,v])=>v?.fail).map(([check,v])=>({check,what:v.fail.slice(0,3)})),keys=read(path.join(dir,`${id}.json.keys`)),said=JSON.stringify(faults);
         for(const [c,key] of Object.entries(keys.of))if(new RegExp(`(?<![\\w-])${c}(?![\\w-])`).test(said))ban.add(key);
