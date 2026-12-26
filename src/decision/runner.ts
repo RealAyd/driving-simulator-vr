@@ -206,6 +206,9 @@ const WAVE_AFTER=8;
 const NOSE_IN=1,NOSE_AHEAD=24;
 /** A background road user stood this long (seconds) blocked by a route's road user turns off. */
 const ACTOR_KNOT=8;
+/** And the next in the queue this long after the first, until the road user goes on at this speed (m/s). Eight seconds for each of six cars
+ * had the learner at the kerb for 86 to 110 s, waiting for a cyclist: Grangemouth 1. */
+const NEXT_KNOT=2,OUT_OF_KNOT=3;
 /** One of the route's own no faster than this (m/s), and no further on than this (metres), is standing. */
 const ACTOR_CREEP=.5;
 /** How far short of a moment on the move (m) a background car standing in its junction ahead of the car turns off. */
@@ -556,7 +559,7 @@ export class DecisionRunner{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
     this.stoodAt=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
-    this.standing.clear();this.standAt.clear();this.actorStand.clear();this.actorFrom.clear();
+    this.standing.clear();this.standAt.clear();this.actorStand.clear();this.actorFrom.clear();this.knotted.clear();
   }
 
   /** Where the car starts: the route's start, or a little before the challenge practised. */
@@ -595,7 +598,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.firstWait=0;this.footHeld=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.redWaited=0;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.firstWait=0;this.footHeld=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.redWaited=0;this.amberFor=0;this.started.clear();this.actorStand.clear();this.knotted.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
@@ -928,6 +931,8 @@ export class DecisionRunner{
   private readonly actorStand=new Map<string,number>();
   /** How far along its way each was as it came to a stand (metres). */
   private readonly actorFrom=new Map<string,number>();
+  /** Whom of the queue ahead of it was sent on last, for each still behind the rest of it (NEXT_KNOT). */
+  private readonly knotted=new Map<string,readonly string[]>();
   /** Seconds stood on the way back, short of the end (BACK_STAND). */
   private backStand=0;
   /** Backing up to here (path metres) to make room, or null. */
@@ -1144,11 +1149,12 @@ export class DecisionRunner{
     // rather than the test standing for good. (Not one the runner holds short of its point, nor one at its path's end.)
     for(const a of this.route.actors){
       const x=this.scene.actor(a.id);
+      if((x?.speed??0)>OUT_OF_KNOT)this.knotted.delete(a.id);
       // (One that creeps up a few centimetres now and then is stood all the same: Guildford 1, Old Farm Road, 375 s.)
       if(!x?.started||x.present===false||x.pace===0||(x.speed??1)>ACTOR_CREEP||x.travelled>=along(x.path,x.path.at(-1)!)-1){this.actorStand.delete(a.id);this.actorFrom.delete(a.id);continue}
       if(x.travelled>(this.actorFrom.get(a.id)??-Infinity)+ACTOR_CREEP){this.actorFrom.set(a.id,x.travelled);this.actorStand.delete(a.id)}
       const t=(this.actorStand.get(a.id)??0)+1/60;this.actorStand.set(a.id,t);
-      if(t<ACTOR_KNOT)continue;
+      if(t<(this.knotted.has(a.id)?NEXT_KNOT:ACTOR_KNOT))continue;
       const p=x.pose.position,i=Math.max(1,x.path.findIndex((_,k)=>k>0&&along(x.path,x.path[k]!)>x.travelled)),u=x.path[i]!,v=x.path[i-1]!;
       const dl=Math.hypot(u.x-v.x,u.z-v.z)||1,dx=(u.x-v.x)/dl,dz=(u.z-v.z)/dl;
       // (Any of it, from tail to nose: a bus whose middle had passed stood with its tail across the way of one, and the car behind that
@@ -1156,8 +1162,11 @@ export class DecisionRunner{
       const ahead=(this.scene.traffic?.()??[]).filter(q=>q.speed<.5&&Math.hypot(q.x-p.x,q.z-p.z)<12&&(q.x-p.x)*dx+(q.z-p.z)*dz+Math.abs(Math.sin(q.heading)*dx-Math.cos(q.heading)*dz)*(q.halfLength??0)>0);
       // (The one at the head of the queue, which holds the others; at red lights, the one just ahead.)
       const all=this.scene.traffic?.()??[],heads=ahead.map(q=>{const head=this.queueOf(q.id).at(-1)!;return all.find(o=>o.id===head)?.why==='lights'?q.id:head});
+      // (The same one again only after as long as at first.)
+      const sent=this.knotted.get(a.id);
+      if(t<ACTOR_KNOT&&heads.every(id=>sent?.includes(id)))continue;
       for(const id of new Set(heads))this.makeWay(id,a.id);
-      if(ahead.length)this.actorStand.set(a.id,0);
+      if(ahead.length){this.actorStand.set(a.id,0);this.knotted.set(a.id,heads)}
     }
     const car=this.scene.car(),s=this.carS();
     // Paced: the road user the stage in hand waits for, and that of the next challenge's first stage (already on its
