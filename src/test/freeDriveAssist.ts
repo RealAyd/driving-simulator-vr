@@ -87,11 +87,15 @@ export class FreeDriveAssist{
     const turning=onPath&&this.assist.length-along>TURN_AHEAD&&[4,8,12].some(d=>Math.abs(this.assist.turnBetween(along-TURN_BEHIND,along+d))>TURNING);
     const changed=signal!==this.signal;
     if(signal!==this.signal&&!turning){this.signal=signal;this.spent=false}
-    else if(this.turnAt!==null&&along>this.turnAt+15){this.spent=true;this.turnAt=null}
-    // (Nor is a way running short worked out again there: from halfway round, the new one left the turn half made too.)
-    else if(onPath&&(turning||this.assist.length-along>60))return;
-    // (Nor every frame where a way soon ends: only once the car has gone a little further, never while it stands there.)
-    else if(onPath&&this.from&&Math.hypot(this.from.x-x,this.from.z-z)<AGAIN)return;
+    else{
+      // (The way goes straight on from there as it is: worked out again just past the turning, on the bend out of it or still on the
+      // roundabout, the car swung round for another road, over the kerb.)
+      if(this.turnAt!==null&&along>this.turnAt+15){this.spent=true;this.turnAt=null}
+      // (Nor is a way running short worked out again there: from halfway round, the new one left the turn half made too.)
+      if(onPath&&(turning||this.assist.length-along>60))return;
+      // (Nor every frame where a way soon ends: only once the car has gone a little further, never while it stands there.)
+      if(onPath&&this.from&&Math.hypot(this.from.x-x,this.from.z-z)<AGAIN)return;
+    }
     this.from={x,z};
     const turn=this.signal==='off'||this.spent?null:this.signal;
     // From where the car is; at the very end of a road (the map has the street carry on as another road that the
@@ -232,7 +236,7 @@ const CARRIES_ON=.5;
 /** The way ahead is worked out again no sooner than this much further on (metres). */
 const AGAIN=2;
 /** A way that begins this far from the car begins somewhere else (metres). */
-const AWAY=10;
+const AWAY=2;
 /** A way sets off across the car's where its first few metres go this far off the car's heading (the cosine, about 15°). */
 const ACROSS=.966,FIRST_METRES=3;
 const setsOffAcross=(heading:number,path:readonly Vec2[]):boolean=>{
