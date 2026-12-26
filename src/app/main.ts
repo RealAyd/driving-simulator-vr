@@ -100,7 +100,7 @@ import {RouteSummary} from '../assessment/routeSummary';
 import {ViewPracticeSummary} from '../assessment/viewPractice';
 import {STEERING_RATIO,buildCockpit} from '../cockpit/cockpitModel';
 import {ALL_MIRRORS,Mirror} from '../cockpit/mirror';
-import {lookDone,sweepFor,sweepPlan,type SweepUser} from '../cockpit/lookAround';
+import {lookDone,sweepFor,sweepKind,sweepPlan,type SweepUser} from '../cockpit/lookAround';
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
 import {DriverHead,SHOULDER_POINTS} from '../cockpit/seat';
 import {warmUp} from '../engine/warm';
@@ -1120,7 +1120,7 @@ export async function boot():Promise<void>{
     return [
       ...r.passers.filter(p=>p.present).map(p=>({id:p.id,name:p.def.name??p.id,kind:p.def.body,pose:p.pose,speed:p.speed})),
       ...(r.follower?[{id:r.follower.id,name:'car',kind:'car' as const,pose:r.follower.pose,speed:0}]:[]),
-      ...(r.traffic?.cars.filter(c=>c.visible).map(c=>({id:c.id,name:'car',kind:'car' as const,pose:c.pose,speed:c.speed}))??[])
+      ...(r.traffic?.cars.filter(c=>c.visible).map(c=>({id:c.id,name:c.as??c.kind,kind:sweepKind(c),pose:c.pose,speed:c.speed}))??[])
     ];
   };
   const lookAround=()=>{
