@@ -1,4 +1,4 @@
-Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 168 sheets, all looked at.
+Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 171 sheets, all looked at.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -101,5 +101,6 @@ Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 168 sheets, al
 | subject too small | 1 | mallaig-1 9 | east-bay-zebra / approach | The pedestrian is tiny at a white house's corner, and the car is seen from the side |
 | empty street | 1 | huntly-1 6 | - | Works road with nobody |
 | light not to be read | 2 | preston-2 5 | pedders-crossing / approach | A large red light faces the car close on its right, its line painted across the lane beside only, and the car drives by it at 25 mph: which light is the car's cannot be told |
-| never asked | 3 | peterhead-1 7 on | - | The app crashes, two times of two: "reading 'thing'" of undefined in `PeopleWith.turnWheels`. `gearOf` lets go of the gear of someone drawn in the same step once 14 are kept (`KEPT`): any long drive on any route. The 16 questions taken in three pieces came, and look right |
+| never asked | 3 | peterhead-1 7 on | - | The app crashes, two times of two: "reading 'thing'" of undefined in `PeopleWith.turnWheels`. `gearOf` lets go of the gear of someone drawn in the same step once 14 are kept (`KEPT`): any long drive on any route. Mended in 522636007: taken whole there, all 16 come and look right |
 | empty street | 1 | peterhead-1 3, 4 | - | Roundabout with one car |
+| subject covered | 1 | peterhead-1 13 | south-right-2 / approach | On 522636007, on its side: a lamp post stands before the red car asked about |
