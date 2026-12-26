@@ -204,8 +204,8 @@ let base=o.base??'http://localhost:4173';
   }
   const {marker}=await import('./marks.mjs'),M=await marker(),waiting=ids.filter(id=>!(o.keep&&existsSync(join(out,`${id}.jsonl`))));let bad=0;
   for(const id of ids)if(!M.route(id)){console.log(`no route ${id}: ${M.ids.filter(x=>x.startsWith(id.split('-')[0])).join(' ')||'see src/decision/routes'}`);bad=1;if(waiting.includes(id))waiting.splice(waiting.indexOf(id),1)}
-  // (What is new in this version first: roadworks, a bus to go round, lights that change as they are asked about.)
-  const fresh=id=>{const r=M.route(id);return r.works||r.challenges.some(c=>c.passes||Object.values(c.place).some(p=>/amber|green/.test(p.lights??'')))?0:1};waiting.sort((a,b)=>fresh(a)-fresh(b));
+  // (What is new in this version first: roadworks, a bus to go round, lights that change as they are asked about; those of --last at the end.)
+  const last=String(o.last??'').split(','),fresh=id=>{const r=M.route(id);return last.includes(id)?2:r.works||r.challenges.some(c=>c.passes||Object.values(c.place).some(p=>/amber|green/.test(p.lights??'')))?0:1};waiting.sort((a,b)=>fresh(a)-fresh(b));
   const open=()=>chromium.launch({executablePath:process.env.PW_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--hide-scrollbars','--mute-audio']});
   const one=async id=>{
     const began=Date.now(),folder=join(out,id);rmSync(folder,{recursive:true,force:true});mkdirSync(folder,{recursive:true});

@@ -222,7 +222,7 @@ A touch phone held upright is asked to be turned and the drive waits, so on a ph
 
 ## Second Change: What Stands in the Picture
 
-25 December 2026. Before: `claude/realism` at `af64549e`. Ten pairs of pictures: branch `claude/looks-framing-pictures-2`.
+25 December 2026. Before: `claude/realism` at `af64549e`. Ten pairs of pictures: on a private page.
 
 |  | Upright before | after | On its side before | after |
 | --- | ---: | ---: | ---: | ---: |
@@ -281,7 +281,7 @@ The questions worse by more than .15 (178 by the last table), most of them drawn
 
 ## First Change
 
-25 December 2026. Before: `claude/realism` at `38d0927`. Ten pairs of pictures: branch `claude/looks-framing-pictures`.
+25 December 2026. Before: `claude/realism` at `38d0927`. Ten pairs of pictures: on a private page.
 
 |  | Upright before | after | On its side before | after |
 | --- | ---: | ---: | ---: | ---: |

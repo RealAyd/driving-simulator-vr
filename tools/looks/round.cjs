@@ -1,6 +1,6 @@
 // One helper's share of looking at every question again: `--part 3/8` of all the routes (the held ones too), each question on the phone on
 // its side and upright, on sheets of six, and the doubtful ones first. What to do with them: README.md, "A Round".
-//   node tools/looks/round.cjs --commit <id> --part 3/8 --out <folder> [--routes id,id] [--side=3] [--conditions=night] [--seed=1]
+//   node tools/looks/round.cjs --commit <id> --part 3/8 --out <folder> [--routes id,id] [--last id,id] [--side=3] [--conditions=night] [--seed=1]
 //   node tools/looks/round.cjs --join <part-1.md> <part-2.md> ... > all.md   (the helpers' findings, by cause)
 // Run again with the same folder it carries on where it stopped. It takes the app of --commit (without it: the last one here), with these tools (a copy of the tree in
 // <folder>/app, built there once): merging or building here meanwhile changes nothing.
@@ -51,7 +51,7 @@ say(`${commit}: ${share.length} routes, ${share.length-left().length} already ta
   const base=`http://localhost:${port}`;for(let i=0;i<60&&!await fetch(base).then(r=>r.ok,()=>false);i++)await new Promise(r=>setTimeout(r,500));
   const env={...process.env,NODE_PATH:process.env.NODE_PATH||execFileSync('npm',['root','-g'],{encoding:'utf8'}).trim(),...(process.env.PW_CHROMIUM||!existsSync('/opt/pw-browsers/chromium')?{}:{PW_CHROMIUM:'/opt/pw-browsers/chromium'})};
   let taking=null;process.on('exit',()=>taking?.kill('SIGTERM'));
-  const take=(ids,side)=>new Promise(r=>{taking=spawn('node',['tools/looks/questions.cjs',ids.join(','),'--out',out,'--phone=both','--keep',`--side=${side}`,`--base=${base}`,...['conditions','seed','quality'].filter(k=>o[k]).map(k=>`--${k}=${o[k]}`)],{cwd:app,stdio:'inherit',env});taking.on('exit',c=>{taking=null;r(c)})});
+  const take=(ids,side)=>new Promise(r=>{taking=spawn('node',['tools/looks/questions.cjs',ids.join(','),'--out',out,'--phone=both','--keep',`--side=${side}`,`--base=${base}`,...['conditions','seed','quality','last'].filter(k=>o[k]).map(k=>`--${k}=${o[k]}`)],{cwd:app,stdio:'inherit',env});taking.on('exit',c=>{taking=null;r(c)})});
   const t0=Date.now(),before=left().length;
   await take(share,+o.side||3);
   // (A page that ran out of memory, say: by itself.)
