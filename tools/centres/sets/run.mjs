@@ -145,8 +145,8 @@ async function centre(k,w){
     for(const id of ask){
       const r=read(path.join(w,'content/sets/results',`${id}.json`));fs.mkdirSync(path.join(dir,'results'),{recursive:true});
       if(r.ready){write(result(id),{...r,code});continue}
-      // Taken out, and the scenarios its faults name with it.
-      const faults=Object.entries(r).filter(([,v])=>v?.fail).map(([check,v])=>({check,what:v.fail.slice(0,3)})),keys=read(path.join(dir,`${id}.json.keys`)),said=JSON.stringify(faults);
+      // Taken out, and the scenarios its faults name with it. (Not one of an older builder's sets too small in the picture: this one asks nearer by.)
+      const faults=Object.entries(r).filter(([,v])=>v?.fail).map(([check,v])=>({check,what:v.fail.slice(0,3)})),keys=read(path.join(dir,`${id}.json.keys`)),said=JSON.stringify(faults.map(f=>({...f,what:keys.drives?f.what:f.what.filter(x=>!/\[picture\]/.test(x))})));
       for(const [c,key] of Object.entries(keys.of))if(new RegExp(`(?<![\\w-])${c}(?![\\w-])`).test(said))ban.add(key);
       fs.mkdirSync(path.join(dir,'failed'),{recursive:true});for(const f of [`${id}.json`,`${id}.json.keys`])fs.renameSync(path.join(dir,f),path.join(dir,'failed',`${f}.${st.builds}`));
       // (What it had is free again, so the streets may have room for another.)

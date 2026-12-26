@@ -65,7 +65,11 @@ export function offers(E,C,W,X){
     if(C.F.cross.some(k=>{const o=W.near(k,Math.max(0,s-4),s+4);return o&&o.d<3.5&&Math.abs(o.s-s)<3.9}))return why(name,'would wait on a crossing'),false;
     return true;
   };
+  /** One road left for another at this junction: a turn, or the road goes on by another name. */
+  const parts=q=>q.turns||q.from.road.name!==q.to.road.name;
   const add=o=>{
+    // (It waits at the turn the words name, not at the junction before it: Sheffield Handsworth, Tannery Street for Meetinghouse Lane.)
+    if(o.turnAt!==undefined&&W.moves.some(q=>q.s<o.turnAt-1&&q.s>o.stops.at(-1)-2&&parts(q))){why(o.id,'another turn between where it waits and its own');return}
     // (The road a question says the car is on is the one it is on as it is asked, not the one of the crossing or the van ahead: some change their
     // names in between. Sunderland, North Hylton Road and Washington Road.)
     for(const [i,p] of Object.values(o.challenge.place).entries()){const on=/^On (.+?)[,.]/.exec(p.state)?.[1],s=o.stops[i];if(on&&s!==undefined&&on!==the(nameOf(W.road(s))??'')){why(on,`another name (${nameOf(W.road(s))}) where it is asked`);return}}
@@ -142,7 +146,7 @@ export function offers(E,C,W,X){
     const endsAtCentre=centre(B);
     if(!theirs&&!endsAtCentre||!goesOn){why(tag,'the map does not say who gives way');continue}
     // (Where it starts to bend, seen from where it waits.)
-    const back=dir==='right'?SHORT:4.5;let stop=m.s-32;while(stop<m.s&&Math.abs(wrap(W.head(stop+back)-W.head(stop)))<12)stop+=.5;
+    const back=dir==='right'?SHORT:4.5;let stop=Math.max(m.s-32,...W.moves.filter(q=>q.s<m.s-1&&parts(q)).map(q=>q.s+6));while(stop<m.s&&Math.abs(wrap(W.head(stop+back)-W.head(stop)))<12)stop+=.5;
     const end=endsAtCentre?m.s+14:ends(m,30);if(stop<8||end===null||!enough(end)||!stands(stop,tag)||!laneRight(stop,dir))continue;
     // Said after the roads on that side before it, or as the second.
     const same=sides(0,m.s-9).filter(q=>q.side===dir&&q.s>m.s-140&&q.road!==m.to.road.id).map(q=>q.s).sort((a,b)=>b-a);
