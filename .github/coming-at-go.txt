@@ -1,1 +1,1 @@
-02c802e2e55360de2bc5f4b61689b4533b7a846c patterns 4 and 14, marks and all
+6c4725f83, on 6d143cbdd: patterns 4 and 14, marks and all, eight machines
