@@ -1,7 +1,8 @@
-Part 4 of 8, ff872499: 52 routes, 154 sheets, all looked at; the doubtful ones a second time still to do.
+Part 4 of 8, ff872499: 52 routes, 759 questions, all looked at (154 route sheets, the 19 doubtful ones, 2 of retakes). castle-douglas-1 b736-right and grantham-somerby-4 sandon-lights come later than the tool's 150 s (160 s and 244 s) and were taken again with --longest=500.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
+| subject covered | 3 | halifax-1 15 | stretchgate-pedestrian / approach | "Someone was stepping off the kerb ahead": the pedestrian, 60 m ahead on the road, is behind the orange parked car, only the top of the head over its roof, side-on and upright alike: the learner cannot see who to stop for |
 | words do not fit | 3 | belvedere-london-2 2 | leave-test-centre / clear | "Go: Woolwich Road was clear", and an everyday silver car is passing at 18 mph in the lane the learner turns into, 3 m behind and 5 m to the right |
 | car on the line | 2 | west-wickham-london-4 5 | station-lights / approach | The car drives astride the line where the two lanes begin before the lights |
 | car on the line | 2 | herne-bay-2 9 | kea-meeting / approach | The car is on the right half of the road, 1.3 m over the middle, with the oncoming car in view and the parked cars still well ahead: the answer is to hold back |
@@ -10,6 +11,8 @@ Part 4 of 8, ff872499: 52 routes, 154 sheets, all looked at; the doubtful ones a
 | car on the line | 2 | warwick-wedgenock-house-1 10 | wedgnock-lights / approach | The car drives astride the broken line between the two lanes up to the lights |
 | signs and lines | 2 | ballymena-1 7 | larne-road-crossing / green | A second, much thicker white line slants across the car's lane just behind it, at the lights of a crossing |
 | subject covered | 2 | morden-london-2 10 | churston-mini / approach | Seen from the side, a house stands before the mini-roundabout itself, and the green car is small behind it with other cars |
+| subject covered | 2 | barra-1 5 | horgh-pedestrian / approach | The bus stop sign stands over the head and shoulders of the pedestrian to stop for, 48 m ahead |
+| subject covered | 2 | chippenham-1 1 | bumpers-way-pedestrian / approach | The pedestrian to stop for, in dark clothes, stands right in front of a dark green parked car 57 m ahead and hardly shows against it |
 | torn or floating | 2 | cardiff-llanishen-2 3, 4 | fidlas-mini / approach, clear | Jagged triangles of pavement and grass cut into one another along the verge beside the car |
 | car at its line | 1 | llanelli-1 3, 4 | goffa-mini / approach, clear | The car stands 2.3 m short of the mini-roundabout's give way line |
 | car on the line | 1 | morden-london-2 1 to 3 | leave-test-centre / line, left, clear | Half a metre over the middle of the narrow way out (no line is painted there) |
@@ -30,6 +33,7 @@ Part 4 of 8, ff872499: 52 routes, 154 sheets, all looked at; the doubtful ones a
 | empty street | 1 | castle-douglas-1 | 3, 4, 5, 6 of 16 | Nobody on foot and no traffic but who is asked about |
 | indicator dark | 1 | wolverhampton-2 5; brentwood-4 10; gillingham-2 2, 10; cardiff-llanishen-2 10 | pull-ups / stopped, and clear | The signal is on but dark on the side picture; lit on the upright one a moment later, so the lamp works: the dark half of its flash |
 | indicator dark | 1 | ballachulish-1 14; slough-london-1 2; featherstone-1 10 | a82-right, station-right, farmbrook-right / clear | Dark on the side picture, lit on the upright one: the dark half of its flash |
+| light not to be read | 1 | grantham-somerby-4 1 | sandon-lights / approach | The red light is small against a red brick wall; it can be read at full size |
 | odd walker | 1 | birmingham-kingstanding-4 13 | kingstanding-lights / approach | One plain blocky figure stands among the full ones on the right |
 | subject covered | 1 | pembroke-dock-4 13 | laws-mini / clear | "Look both ways again": the road from the right is half hidden by the corner house |
 | subject covered | 1 | grantham-somerby-4 13 | cold-harbour-emerge / approach | A lamp post stands across the white car asked about |
