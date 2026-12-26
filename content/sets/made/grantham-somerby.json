@@ -5,7 +5,12 @@
  "made": 6,
  "sevens": 0,
  "cars": [],
- "left": [],
+ "left": [
+  {
+   "set": "grantham-somerby-7",
+   "why": "looked at: the car pulls up on the yellow SCHOOL KEEP CLEAR zig-zags on Sandon Road (sandon-pull-up, sandon-move-off)"
+  }
+ ],
  "again": [],
  "minutes": 35,
  "on": "56402d056"
