@@ -73,7 +73,8 @@ async function shoot(browser,id,place,folder){
     c.drawing=true;await c.step(STILL);c.drawing=false;
     // (Indicators flash: on to where the learner's and everyone else's (3 half flashes a second, actorVisuals.ts) are both lit, and still are one step on.)
     const side=window.__drivingPractice.vehicle().indicator,lamp=side==='off'?null:document.querySelector(`#hud-ind-${side}`);
-    for(let i=0,lit=0;i<400;i++){lit=!lamp?1:lamp.classList.contains('lit')?lit+1:0;if(lit>0&&lit<11&&performance.now()/1000*3%2<.6)break;await c.step(16)}
+    // (Its lit half counted from where it begins: found already lit, it may be about to go out. The two keep other time: they are lit together within 13 s.)
+    for(let i=0,lit=lamp?NaN:1;i<900;i++){if(lamp)lit=lamp.classList.contains('lit')?lit+1:0;if(lit>0&&lit<11&&performance.now()/1000*3%2<.6)break;await c.step(16)}
     c.drawing=true;await c.step(STILL);c.drawing=false;
   },STILL);
   /** The screen turned: not gone on from until the app has heard of it (its canvas is cleared then: a picture drawn before would be blank). */

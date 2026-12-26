@@ -44,7 +44,7 @@ The owner's three remarks:
 
 Then:
 
-4. **Indicators that are on are lit**: the learner's (its signal is written over the picture), and whoever turns or pulls out. Pictures are taken in the lit half of the flash: one that is dark is a fault. At an `approach` the learner's is off until the answer gives it.
+4. **Indicators that are on are lit**: the learner's (its signal is written over the picture), and whoever turns or pulls out. In the app the learner's lamp flashes while a question stands still, 0.35 s lit and 0.35 s dark. The tool takes its picture in the lit half, so one that is dark is a fault (until 26 December 2026 it could miss that half: a dark lamp in an older picture says nothing). At an `approach` the learner's is off until the answer gives it.
 5. **The street is busy**: some people, some traffic. A town street with nobody is a fault; a country lane is not.
 6. **Nothing covers what the question is about**: a post, sign, tree, vehicle, person, the car itself or the panel; nor is it a speck, or one of several alike.
 7. **The words and the answer** fit what is seen: the colour, the kind, which side, what it is doing; "clear" and nobody comes; the lights the colour said.
