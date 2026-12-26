@@ -67,6 +67,9 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    marking is written once, in `sets.md`. Someone other than the builder reads them. `node tools/centres/word_checks.mjs
    <ids|all>` looks for what reviewers kept finding by hand (its header lists the kinds): settle every line, or say why it is right.
    `node tools/centres/done_words.mjs` writes what a question shows once part of its direction is done (`src/decision/doneWords.ts`).
+   `node tools/centres/traffic_all.mjs all --out <file> --part 1/4` drives 30 vehicles for 5 minutes at every scene and counts
+   turns on the spot, jumps, long stands, overlaps, wrong way and wheels off the road; `--sum <files> --than <older files>`: the
+   worst places, before and after.
    `node tools/centres/said_late.mjs <ids|all> --out <dir>` drives a route and lists directions that end under 5 s before their
    question; `node tools/centres/said_earlier.mjs <dir>`, once all are driven, writes how much sooner each is said
    (`src/decision/sayEarlier.ts`). `node tools/centres/passed_names.mjs <ids|all>` lists words that name what is behind the car.
@@ -80,3 +83,13 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
 8. **Docs.** `content/packs/<slug>/ROUTES.md` and `HOW_WE_BUILT_IT.md`, with step 4's numbers. Sources stay in the
    repository (evidence files, ROUTES.md): nothing public names them (`public/legal/credits.html` has map and DVSA
    credits only).
+
+## A mock test on a bigger map
+
+A centre's own map (`public/centres`, 700 m square) can be too small for a mock test. `content/centreMaps.json` says which of its
+sets' scenes its mock test and free drive are on instead, and where they start (`src/generator/centreMaps.ts`); lessons stay on its own.
+`node tools/centres/centre_maps.mjs --short` lists centres still short; `… centre_maps.mjs "<name>" --out <file>`, then
+`--merge <file>`, works one out. After changing one of those scenes, or how a mock test is planned: `centreMaps.test.ts`.
+Then drive it whole: `MOCK="<name>" SEEDS=1,2,3 … vitest.stress.config.ts tests/stress/mockTests.test.ts`. Left on their own maps on
+purpose: Norwich (Peachman Way) and Lairg (on the sets' scenes the car and an oncoming one stood face to face in a narrow street, Palgrave
+Road and Laundry Road, on every seed of six) and Nottingham (Colwick) (its nearest start for a whole test is half a kilometre off).

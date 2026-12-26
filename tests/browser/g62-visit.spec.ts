@@ -80,7 +80,7 @@ test('G62: a drive in a town, and its test centre\'s mock test, are themselves a
   await leave(page);
   if(await page.locator('#exercise-back').isVisible())await page.click('#exercise-back');
   await page.click('[data-tab=drive]');
-  await page.locator('#drive-actions button',{hasText:'Mock test'}).first().click();
+  await page.locator('#drive-actions .learn-row',{hasText:'Mock test'}).first().click();
   expect(await drive(page)).toMatchObject({scenario:'area-lanark-test-centre-mock-test',decision:false});
   await leave(page);
   // (And the set again after them.)
@@ -89,8 +89,7 @@ test('G62: a drive in a town, and its test centre\'s mock test, are themselves a
 });
 
 test('G62: a look round under way at a restart is over',async({page})=>{
-  await page.locator('[data-drive-mode=free]').click();
-  await page.locator('[data-exercise=goodmayes]').click();
+  await pick(page,'goodmayes','free');
   await drive(page);
   const look=page.locator('#look-around');
   await expect.poll(()=>read(page,'simTime()'),{timeout:60_000}).toBeGreaterThan(3);
