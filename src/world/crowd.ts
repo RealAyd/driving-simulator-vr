@@ -226,9 +226,14 @@ export function* crowdSteps(location:Location,layout:StreetLayout|null,signs:Sig
   if(location.gather)yield* gather(location,location.gather,people,(p,margin=.45)=>onPavement(p,margin)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.4));
   yield;
   // Some of them with a pram, a dog, a wheelchair or a cane (peopleWith/): where all of it has room.
-  const paved=(x:number,z:number)=>surfaceAt(location,x,z)?.kind==='pavement',solid=location.blocks.map(b=>({pose:{position:{x:b.position.x,y:0,z:b.position.z},heading:b.headingDeg*Math.PI/180},w:b.size.width/2,d:b.size.depth/2,far:Math.hypot(b.size.width,b.size.depth)/2+1}));
+  const paved=(x:number,z:number)=>surfaceAt(location,x,z)?.kind==='pavement',
+    // (By where they stand: a town has thousands of parked cars, and this is asked at every step of every way tried.)
+    solid=new Boxes(location.blocks.map(b=>{
+      const {x,z}=b.position,far=Math.hypot(b.size.width,b.size.depth)/2+1;
+      return {pose:{position:{x,y:0,z},heading:b.headingDeg*Math.PI/180},w:b.size.width/2,d:b.size.depth/2,far,x0:x-far,x1:x+far,z0:z-far,z1:z+far};
+    }),10);
   giveThings(people,(p,r)=>onPavement(p)&&paved(p.x+r,p.z)&&paved(p.x-r,p.z)&&paved(p.x,p.z+r)&&paved(p.x,p.z-r)&&!blocked(p,r+.02)&&!inShelter(p,r)&&!nearBuilding(p,r+.05)
-    &&!solid.some(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<b.far&&pointToBox(p.x,p.z,b.pose,b.w,b.d)<r));
+    &&!solid.at(p).some(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<b.far&&pointToBox(p.x,p.z,b.pose,b.w,b.d)<r));
   return people;
 }
 

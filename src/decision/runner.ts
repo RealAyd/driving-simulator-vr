@@ -1826,6 +1826,14 @@ export class DecisionRunner{
   }
   /** Whether a moment is one of a challenge whose lane joined is kept clear (route.ts, laneClear). */
   private joins(place:StagePlace):boolean{return this.route.challenges.some(c=>!!c.laneClear&&Object.values(c.place).includes(place))}
+  /** The road users on wheels of the scenario in hand and the next, as the words call them (Traffic.alike). */
+  alike():ReadonlyArray<{kind:'car'|'bus'|'cycle'|'motorbike';colour:ColourName|null}>{
+    if(this.phase==='finished')return [];
+    return this.route.challenges.slice(this.challenge,this.challenge+(this.only===null?2:1)).flatMap(c=>c.starts).flatMap(n=>{
+      const a=this.route.actors.find(x=>x.id===n.actor);
+      return !a||a.kind==='pedestrian'?[]:[{kind:a.kind==='cyclist'?'cycle' as const:a.kind??'car',colour:colourOf(a.name)}];
+    });
+  }
   /**
    * The questions soon to come in the scenario in hand, for everyday traffic to be in the picture at them (Traffic.moments): each with
    * the seconds until it comes, where the car will be, and whoever or whatever it is about.

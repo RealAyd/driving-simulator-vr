@@ -104,7 +104,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
   const unseen=outOfSight(tallThings(place,layout)),pictured=picturedAt(tallThings(place,layout),{halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*390/844)});
   const background:Traffic|null=traffic>0?new Traffic(place,{count:traffic,buses:2,cycles:2,busStops,parked:[...kerb,...routeParking(route)],works,learner:()=>({pose:learner().pose,speed:car.speed}),signals:()=>lights.stops,...(seed===undefined?{}:{seed}),
-    keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],named:()=>runner?.named()??[],learnerWay:()=>runner?.way()??null,...(BUSY_SETS.has(written.id)?{moments:()=>runner?.moments()??[],hidden:(p:{x:number;z:number})=>unseen(learner().pose,p),pictured}:{}),oncoming:true,careful:true,motorbikes:false,range:180,offLimits:startRoads(place,route),
+    keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],named:()=>runner?.named()??[],learnerWay:()=>runner?.way()??null,...(BUSY_SETS.has(written.id)?{moments:()=>runner?.moments()??[],alike:()=>runner?.alike()??[],hidden:(p:{x:number;z:number})=>unseen(learner().pose,p),pictured}:{}),oncoming:true,careful:true,motorbikes:false,range:180,offLimits:startRoads(place,route),
     others:()=>[...actors.values()].filter(a=>a.present).map(a=>({id:a.id,pose:a.pose,speed:a.started?a.speed:0,halfLength:a.size.halfLength,halfWidth:a.size.halfWidth,
       wants:a.wants?{step:a.wants,for:a.wanting}:null,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
@@ -297,8 +297,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
 
 /**
  * What is wrong with where a pause's road user is, if anything. It is at its point; or, the car standing at a line, one
- * that had to be waited for is out of the car's way already (it is asked about as soon as it has gone by, not once it is far
- * off), and one to wait for is still coming, with a second at least to judge it. But one from the left at a mini-roundabout goes first only
+ * that had to be waited for is out of the car's way already (short of its point or well past it: "go" is not asked while somebody
+ * else still comes near, and it drives on meanwhile), and one to wait for is still coming, with a second at least to judge it. But one from the left at a mini-roundabout goes first only
  * for being on it already, and it is less than a second across: that one has its front on it, is not yet in the car's way, and the car
  * stands at its line (the scene stands still while it is judged).
  */
@@ -308,8 +308,9 @@ export function misplaced(p:Awaited<ReturnType<typeof drive>>['pauses'][number])
     :`${p.at.challenge.id}/${p.at.stage.id}: ${w.actor} from the left, its front ${u.onMini.toFixed(1)} m from the mini-roundabout, ${u.meets?.toFixed(1)??'never'} m short of the car's way, the car ${u.atLine?'':'not '}at its line`;
   if(!w||!u||u.off<2)return null;
   const who=`${p.at.challenge.id}/${p.at.stage.id}: ${w.actor} ${u.off.toFixed(0)} m from its point`;
-  if(p.at.place.pause.kind!=='stop'||u.left<0)return who;
+  if(p.at.place.pause.kind!=='stop')return who;
   if(p.at.stage.safe==='go')return u.meets===null?null:`${who}, not yet out of the car's way`;
+  if(u.left<0)return who;
   return u.meets!==null&&u.meets>=u.speed?null:`${who}, already in the car's way or not coming`;
 }
 

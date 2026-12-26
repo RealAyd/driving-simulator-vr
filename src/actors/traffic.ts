@@ -562,6 +562,9 @@ export interface TrafficOptions{
    * going by where it is seen and meets nobody (`cast`). Each with the seconds until it comes, the learner's place then, and
    * whoever it is about, never to be stood before. */
   moments?:()=>readonly Moment[];
+  /** The road users on wheels of the scenario in hand and the next, as they are called: nobody who could be taken for one of them comes in, and those
+   * out of sight are painted another colour or taken away. */
+  alike?:()=>ReadonlyArray<{kind:TrafficCar['kind'];colour:ColourName|null}>;
   /** How high a car there would be in the picture at a question (a share of it); 0: not seen, or before whoever it is about. */
   pictured?:(m:Moment,p:Vec2,heading:number)=>number;
   /** Whether a place is behind buildings from where the drive is looked at now: there traffic may come in though it is ahead. */
@@ -1650,10 +1653,12 @@ export class Traffic implements SimModule{
 
   /** Everyday cars the learner cannot see take a colour that no decision in hand names a car by. */
   private repaint(learner:{pose:Pose}):void{
-    const named=this.options.named?.()??[];
+    // (Just put somewhere, nobody has been looked at yet.)
+    const cut=!!this.options.alike&&this.time<this.cutUntil,alike=this.options.alike?.()??[],named=[...this.options.named?.()??[],...alike.flatMap(l=>l.kind==='car'&&l.colour?[l.colour]:[])];
+    if(alike.some(l=>l.kind!=='car'))for(const d of this.drivers)if(d.car.kind!=='car'&&d.car.visible&&this.takenFor(d.car)&&(cut||!this.seen(d.car.pose.position,learner)&&!this.inView(d.car.pose.position,learner))){d.car.visible=false;d.rail=undefined}
     if(!named.length)return;
     for(const [i,{car}] of this.drivers.entries()){
-      if(car.kind!=='car'||car.visible&&this.seen(car.pose.position,learner))continue;
+      if(car.kind!=='car'||car.visible&&!cut&&this.seen(car.pose.position,learner))continue;
       if(!TAKEN_FOR[car.colour as typeof COLOURS[number]]?.some(n=>named.includes(n)))continue;
       const free=COLOURS.filter(c=>!TAKEN_FOR[c].some(n=>named.includes(n)));
       if(free.length)car.colour=free[i%free.length]!;
@@ -1690,7 +1695,7 @@ export class Traffic implements SimModule{
       for(let k=0;k<(cut?CAST_TRIES*4:CAST_TRIES)&&have<CAST;k++){
         // (Those near enough to be more than a speck first.)
         const places=beside.length&&k%4<2?beside:near.length&&(k%4<3||few>=CAST_SMALL)?near:few<CAST_SMALL?small:[];if(!places.length)break;
-        const idle=this.drivers.flatMap((d,i)=>d.car.visible?[]:[i]);if(!idle.length)return;
+        const idle=this.drivers.flatMap((d,i)=>d.car.visible||this.takenFor(d.car)?[]:[i]);if(!idle.length)return;
         const to=places[Math.floor(this.rand()*places.length)]!,may=idle.filter(i=>this.roadsFor(this.drivers[i]!.car.kind,[to.road]).includes(to.road)&&(this.drivers[i]!.car.kind!=='bus'||busRoad(to.road)));
         if(!may.length)continue;
         const pick=may[Math.floor(this.rand()*may.length)]!,rail=to.line||this.drivers.some(d=>d.car.visible&&d.rail?.key===m.key&&Math.hypot(d.rail.at.x-this.lineOf(to).x,d.rail.at.z-this.lineOf(to).z)<RAIL_APART)?null:this.railTo(this.drivers[pick]!,to,m,learner,cut);
@@ -1709,6 +1714,10 @@ export class Traffic implements SimModule{
       }
     }
   }
+  /** Whether one could be taken for somebody of the scenario in hand or the next. */
+  private takenFor(car:TrafficCar):boolean{
+    return !!this.options.alike?.().some(l=>l.kind===car.kind&&(car.kind!=='car'||!l.colour||!!TAKEN_FOR[car.colour as typeof COLOURS[number]]?.includes(l.colour)));
+  }
   /** Brings in some that wait at a line of their own at the question's place, on other ways in, while the learner cannot see there yet. */
   private castWaiting(m:Moment,learner:{pose:Pose},cut:boolean,want:number):number{
     let made=0;if(want<=0)return 0;
@@ -1716,7 +1725,7 @@ export class Traffic implements SimModule{
       ...this.lights.flatMap(st=>{const road=this.location.roads.find(r=>this.nearBox(r,st.lane,4)&&sampleRoad(r,st.lane.x,st.lane.z).distance<roadHalfWidth(r)&&Math.abs(Math.sin(st.heading)*sampleRoad(r,st.lane.x,st.lane.z).direction.x-Math.cos(st.heading)*sampleRoad(r,st.lane.x,st.lane.z).direction.z)>.8);if(!road||st.state==='green')return [];const q=sampleRoad(road,st.lane.x,st.lane.z).direction;return [{road,dir:(Math.sin(st.heading)*q.x-Math.cos(st.heading)*q.z>0?1:-1) as 1|-1,point:st.lane}]})]
       .filter(l=>l.road&&!this.privateWay(l.road)&&Math.hypot(l.point.x-m.car.x,l.point.z-m.car.z)<CAST_FAR);
     for(let k=0;k<6&&made<want&&lines.length;k++){
-      const l=lines[Math.floor(this.rand()*lines.length)]!,i=this.drivers.findIndex(d=>!d.car.visible&&d.car.kind==='car');if(i<0)return made;
+      const l=lines[Math.floor(this.rand()*lines.length)]!,i=this.drivers.findIndex(d=>!d.car.visible&&d.car.kind==='car'&&!this.takenFor(d.car));if(i<0)return made;
       const d=this.drivers[i]!,car=d.car,leg=this.legOf(l.road!,l.dir,undefined,car.kind),length=leg.lengths.at(-1)!;
       if(leg.exit||length<14)continue;
       const line=this.toOwnLine(leg,Math.max(0,length-60),car);if(!line)continue;
@@ -2440,7 +2449,7 @@ export class Traffic implements SimModule{
       ||!!this.options.careful&&this.nodes.some(n=>n.junction&&ahead0(n.x,n.z,n.radius+15,6));
     for(const [i,d] of this.drivers.entries()){
       const car=d.car;
-      if(!car.visible){if(this.rand()<.02)this.drivers[i]=this.spawn(d,i);continue}
+      if(!car.visible){if(this.rand()<.02&&(car.kind==='car'||!this.takenFor(car)))this.drivers[i]=this.spawn(d,i);continue}
       if(d.rail&&this.onRail(d,dt,learner))continue;
       const pos=car.pose.position,fwd={x:Math.sin(car.pose.heading),z:-Math.cos(car.pose.heading)};
       // (In a circle, however it came to be there: waved on into one, or leading the learner, it was never looked at again, and one
