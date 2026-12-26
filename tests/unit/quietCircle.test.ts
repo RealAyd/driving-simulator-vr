@@ -3,7 +3,7 @@ import {disturbs,type Nearby} from './decisionDrive';
 
 /** The drives' check that nobody else is in a question's picture (decisionDrive.ts, disturbs): the learner at (0, 0), its way up the road. */
 describe('an everyday vehicle in a circle kept quiet',()=>{
-  const car={x:0,z:0},way=Array.from({length:45},(_,i)=>({x:0,z:-i})),line=(x:number,z:number,dx:number,dz:number,n=30)=>Array.from({length:n},(_,i)=>({x:x+dx*i,z:z+dz*i}));
+  const car={x:0,z:0,heading:0},way=Array.from({length:45},(_,i)=>({x:0,z:-i})),line=(x:number,z:number,dx:number,dz:number,n=30)=>Array.from({length:n},(_,i)=>({x:x+dx*i,z:z+dz*i}));
   const one=(o:Partial<Nearby>):Nearby=>({x:0,z:-20,heading:Math.PI,speed:5,halfWidth:.95,halfLength:2.2,way:[],...o});
   // (The one asked about: coming from the right along the road ahead, 16 m short of the learner's way, two seconds off.)
   const who={x:18,z:-10,meets:16,speed:8};
@@ -26,6 +26,16 @@ describe('an everyday vehicle in a circle kept quiet',()=>{
   it('counts between the learner and the one asked about, hiding it',()=>{
     expect(disturbs(one({x:9,z:-5,heading:0,speed:0,way:line(9,-5,0,1)}),car,way,who)).toBe('hides');
     expect(disturbs(one({x:9,z:5,heading:0,speed:0,way:line(9,5,0,1)}),car,way,who)).toBeNull();
+  });
+  it('counts on the move ahead, nearer than the one still to come, though it is later in the lane',()=>{
+    // (Colchester 2, Blackheath: across the learner's front from the left, with the black car on its way from the right.)
+    const across=one({x:-8,z:-3,heading:.2,speed:7.5,way:line(-8,-3,.2,-1)});
+    expect(disturbs(across,car,way,who)).toBe('nearer');
+    expect(disturbs({...across,speed:0},car,way,who)).toBeNull();
+    expect(disturbs({...across,z:3},car,way,who)).toBeNull();
+    expect(disturbs({...across,x:-30},car,way,who)).toBeNull();
+    // (The one asked about has gone by: "go".)
+    expect(disturbs(across,car,way,{...who,meets:null})).toBeNull();
   });
   it('does not count in the next street, or giving way on a roundabout off the learner\'s way',()=>{
     expect(disturbs(one({x:-17,z:-12,speed:8,way:line(-17,-12,0,1)}),car,way,null)).toBeNull();
