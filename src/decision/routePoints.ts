@@ -13,23 +13,6 @@ const BEFORE_LAST_END=60;
 /** A challenge's end may be this far short of its last pause (metres). */
 const END_SHORT=4;
 
-/** Someone on foot asked about is no further back than this from where the car is asked (metres). */
-const BEHIND_PAUSE=10;
-
-/** Path metres of the point nearest p, from `from` to `to` along it. */
-function nearestBetween(path:readonly Vec2[],p:Vec2,from:number,to:number):number{
-  let best=Infinity,at=from,s=0;
-  for(let i=1;i<path.length&&s<=to;i++){
-    const a=path[i-1]!,b=path[i]!,dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1;
-    if(s+l>=from){
-      const t=Math.max(Math.max(0,(from-s)/l),Math.min(1,(to-s)/l,((p.x-a.x)*dx+(p.z-a.z)*dz)/l/l)),d=Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z);
-      if(d<best){best=d;at=s+t*l}
-    }
-    s+=l;
-  }
-  return at;
-}
-
 /** Path metres of the point nearest p, of every pass within SAME_ROAD of the nearest, the first at or after `from`. */
 export function placeOnPath(path:readonly Vec2[],p:Vec2,from=-Infinity):number{
   const near:{s:number;d:number}[]=[];
@@ -76,13 +59,6 @@ export function placeRoutePoints(route:DecisionRoute,path:readonly Vec2[]):Map<V
     put(c.endAt,last-END_SHORT);
     put(c.quietUntil,at.get(c.endAt)!-BEFORE_LAST_END);
     lastEnd=at.get(c.endAt)!;
-    // Who a question waits for, on foot, on the pass it is asked on. Taken as the nearest of all, someone about to cross from the far side
-    // was put where the car comes back along that road, 1,900 m on: everyday traffic anywhere on the way there kept them at the kerb, and
-    // the car waited for them for good (Kettering 1, Pytchley Road; Pontefract 1, Colorado Way).
-    for(const pl of Object.values(c.place))if(pl.when&&!at.has(pl.when.at)&&route.actors.find(a=>a.id===pl.when!.actor)?.kind==='pedestrian'){
-      const s=at.get(pl.pause.at)!;
-      at.set(pl.when.at,nearestBetween(path,pl.when.at,s-BEHIND_PAUSE,Math.max(s,last,lastEnd)));
-    }
   }
   return at;
 }
