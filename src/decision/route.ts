@@ -1,3 +1,4 @@
+import type {Thing} from '../world/peopleWith/things';
 import type {Vec2} from '../contracts';
 import type {WrittenWorks} from '../world/roadworks/works';
 import type {ChallengeLogic} from './assess';
@@ -34,6 +35,9 @@ export interface RouteActor{
   /** A car (the default), someone on a bicycle or a motorbike, a person on foot walking the path, or a bus: standing at its stop where its
    * path starts, people getting on, for the car to go round (`passes`). */
   kind?:'car'|'cyclist'|'pedestrian'|'motorbike'|'bus';
+  /** On foot: with a pram, a dog, a wheelchair or a white cane, at the pace that goes with it (`speed` is then not used), and as
+   * much further back from the kerb as it reaches: src/world/peopleWith/README.md. */
+  with?:Thing;
   /** Brakes for the learner's car when it is in the way (a car following it). */
   yields?:boolean;
   /** Stays parked at the end of its path (turned into a car park) rather than turning off out of sight. */

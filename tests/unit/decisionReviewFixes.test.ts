@@ -15,7 +15,7 @@ describe('review fixes',()=>{
     expect(merged.stages[0]!.rules.find(r=>r.id==='horn')!.fault.level).toBe('serious');
   });
 
-  it('moving off, one check never made: serious for the interior mirror and the blind spot on the side it goes to, else a driving fault',()=>{
+  it('moving off, one check never made: serious for the interior mirror, and the door mirror and blind spot on the side it goes to, else a driving fault',()=>{
     let checked=0;
     for(const route of DECISION_ROUTES)for(const c of route.challenges){
       if(!/-move-off$/.test(c.id))continue;
@@ -25,7 +25,7 @@ describe('review fixes',()=>{
           const seq=st.accepted[0]!.filter(a=>a!==n);
           worst.push(...assessStage(c,st.id,seq,history).faults.map(f=>f.level));history.set(st.id,seq);
         }
-        expect(worst.includes('serious'),`${route.id}/${c.id} without ${n}`).toBe(n==='mirror-interior'||n===`blind-spot-${c.turn}`);
+        expect(worst.includes('serious'),`${route.id}/${c.id} without ${n}`).toBe(n==='mirror-interior'||n===`mirror-${c.turn}`||n===`blind-spot-${c.turn}`);
         expect(worst,`${route.id}/${c.id} without ${n}`).not.toContain('dangerous');
         checked++;
       }

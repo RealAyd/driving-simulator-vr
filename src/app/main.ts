@@ -27,6 +27,8 @@ import {preloadPhotos} from '../world/photoTextures';
 import {VehicleLights,findLamps,type LampLayout,stillLamps} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE,BUS_TALL} from '../actors/bus';
 import {appearance,crowdSteps,personPose,type Person} from '../world/crowd';
+import {isWith} from '../world/peopleWith/way';
+import {GOES} from '../world/peopleWith/things';
 import {drivingView} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
 import {edgeStrips,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
@@ -142,6 +144,9 @@ import {isTemporary,lightsFor} from '../world/roadworks/lights';
 import {inWayOf,pickWorks,seededRandom,standingOn} from '../world/roadworks/place';
 import {placeWorks,worksFootprints,type Works} from '../world/roadworks/works';
 import {lookFirst} from '../actors/stepOut';
+import {takesUp} from '../world/peopleWith/takesUp';
+import {PeopleWith} from '../world/peopleWith/peopleWith';
+import {schoolPatrols,type SchoolPatrols} from '../world/peopleWith/schoolPatrols';
 import {buildSignalLights,type LightPole} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
 import {loneTrees,plantTrees,woodFloors,type Woodland} from '../world/trees';
@@ -613,7 +618,7 @@ export async function boot():Promise<void>{
   /** The posts and bollards on the road itself (traffic islands), which a decision test's way keeps clear of. */
   let furniture:ReturnType<typeof streetFurniture>=[];
   let people!:PeopleRenderer;
-  let animatedPeople:AnimatedPeople|null=null,cyclistModels:CyclistModels|null=null;
+  let animatedPeople:AnimatedPeople|null=null,peopleWith:PeopleWith|null=null,cyclistModels:CyclistModels|null=null;
   /** Street furniture models (asset Batch A); null until loaded. */
   let streetModels:StreetModels|null=null;
   /** Terraced house models (the owner's pack); null until loaded. `?houses=drawn` keeps the drawn houses. */
@@ -692,8 +697,8 @@ export async function boot():Promise<void>{
     // Background people on the pavements (scenery: no colliders, never in the road, never assessed).
     crowd=yield* crowdSteps(place,layout,signPlan);
     people=new PeopleRenderer(scene,world.root);
-    people.animated=animatedPeople;
-    for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
+    people.animated=animatedPeople;people.things=peopleWith;
+    for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),...(isWith(p)?{with:p.with}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
       visible:()=>!leftOut.has(personId(p.id))&&(p.kind!=='stander'||(boarding?.visible(p.id)??true))});
     yield;
     const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders,...(sea?seaColliders(sea):[])];
@@ -1140,7 +1145,7 @@ export async function boot():Promise<void>{
     if(follower){
       dynamicFootprints.push({id:follower.id,shape:()=>({kind:'box',pose:follower.pose,halfWidth:FOLLOWER_HALF_WIDTH,halfLength:FOLLOWER_HALF_LENGTH})});
     }
-    for(const p of passers)dynamicFootprints.push({id:p.id,shape:()=>({kind:'box',pose:p.pose,...p.size}),active:()=>p.present});
+    for(const p of passers)dynamicFootprints.push({id:p.id,shape:()=>({kind:'box',...takesUp(p)}),active:()=>p.present});
     // The route and the vehicle safety questions come from one number (?routeSeed= repeats them).
     const testSeed=mockPreview&&mockPreview.scenario===scenario?mockPreview.seed:routeSeed??Math.floor(Math.random()*1e9);
     mockPreview=null;
@@ -1172,6 +1177,9 @@ export async function boot():Promise<void>{
     const decisionStreets=onDecisionPlace(scenario);
     const level=decisionStreets?{...DIFFICULTIES[difficulty],traffic:DECISION_TRAFFIC}:DIFFICULTIES[difficulty];
     const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
+    // (A lollipop person outside a school, by day: in a free drive only.)
+    const patrols:SchoolPatrols|null=driveKind(scenario.id)==='free drive'&&conditions.time==='day'?schoolPatrols(scene,place,{obstacles:staticObstacles,works:works.flatMap(w=>w.things),learner:learnerFootprint,traffic:()=>traffic,groundAt:(x,z)=>surfaceAt(place,x,z)?.height??0}):null;
+    dynamicFootprints.push(...patrols?.footprints??[]);
     const traffic:Traffic|null=place.streetParking>0?new Traffic(place,{count:level.traffic.cars+level.traffic.buses+level.traffic.cycles,buses:level.traffic.buses,cycles:level.traffic.cycles,busStops,
       parked:kerbCars.filter(c=>!('works' in c)),works,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
@@ -1179,10 +1187,10 @@ export async function boot():Promise<void>{
       ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
       oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
-      others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
+      others:()=>[...patrols?.others()??[],...passers.filter(p=>p.present).map(p=>({id:p.id,speed:p.started?p.speed:0,...takesUp(p,true),
       wants:p.wants?{step:p.wants,for:p.wanting}:null,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
-      ahead:()=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(Math.max(10,p.speed*5))}))}):null;
+      ahead:()=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(Math.max(10,p.speed*5))}))]}):null;
     boarding=traffic&&level.traffic.buses>0?new BusStopBoarding(busStops,crowd.filter(p=>p.kind==='stander')):null;
     // (The stop level with its front, on its left: the one across the road may be nearer, and people came over the road to get on.)
     const stopOf=({position:p,heading:h}:Pose,half:number)=>{
@@ -1199,7 +1207,7 @@ export async function boot():Promise<void>{
     const groundAt=(x:number,z:number)=>surfaceAt(place,x,z)?.height??0;
     const figures=[...(pedestrian?[pedestrianFigure(pedestrian,groundAt)]:[]),
       // (Road users on foot that walk a path: a decision test's pedestrians.)
-      ...passers.filter(p=>p.def.body==='pedestrian').map((p,i)=>walkerFigure(p,appearance(i*17+11),groundAt))];
+      ...passers.filter(p=>p.def.body==='pedestrian').map((p,i)=>walkerFigure(p,appearance(i*17+11),groundAt)),...patrols?.figures??[]];
     for(const f of figures)people.add(f);
     // Road users' lamps: brake lamps from their speed (simulation time), head and tail lamps after dark and in rain.
     const lamps=(speed:()=>number)=>({time:flashTime,speed,simTime:()=>clock.time,lightsOn:roadLightsOn});
@@ -1373,7 +1381,7 @@ export async function boot():Promise<void>{
       reset:()=>{carControls.reset();hideQuestion();controlsPanel.open(false);viewerTellMe=null;viewerShowMe=null},dispose(){}};
     const modules:SimModule[]=[
       controlsModule,...(trafficSignals?[trafficSignals]:[]),...(instructor?[instructor]:[]),
-      ...(pedestrian?[pedestrian]:[]),...(follower?[follower]:[]),...passers,...buses,...(traffic?[traffic]:[]),
+      ...(pedestrian?[pedestrian]:[]),...(follower?[follower]:[]),...passers,...patrols?.modules??[],...buses,...(traffic?[traffic]:[]),
       zones,runner,observation,...(examiner?[examiner]:[]),...(mockAssessor?[mockAssessor]:[]),...(assessor?[assessor]:[]),...(practice?[practice]:[]),...(route?[route]:[]),...(movingOff?[movingOff]:[])
     ];
     const names=Object.fromEntries(passers.map(p=>[p.id,p.name]));
@@ -1420,12 +1428,12 @@ export async function boot():Promise<void>{
       },
       current:()=>mockAssessor?mockAssessor.current:assessor?assessor.current:movingOff?movingOff.current:[],
       renderVisuals(){
-        for(const v of visuals)v.update();signalLights?.update();roadworks?.update(clock.time);
+        for(const v of visuals)v.update();signalLights?.update();roadworks?.update(clock.time);patrols?.draw(clock.time,scene.activeCamera?.globalPosition??vehicle.pose.position);
         if(traffic)boarding?.update(clock.time,[...traffic.atStops(),...ownBuses()],p=>traffic.canSee(p));
       },
       dispose(){
         boarding=null;
-        for(const v of visuals)v.dispose();
+        for(const v of visuals)v.dispose();patrols?.dispose();
         signalLights?.dispose();roadworks?.dispose();
         for(const f of figures)people.remove(f.id);
         guide?.dispose();
@@ -3600,7 +3608,7 @@ export async function boot():Promise<void>{
     else if(panel.left<w/2)free.left=2*panel.right/w-1;
     else free.right=2*panel.left/w-1;
     // (And who and what stands about: people, the cars parked and passing, the route's own.)
-    const standing=[...crowd.map(p=>({...personPose(p,clock.time),out:personId(p.id),halfWidth:.25,halfLength:.25,height:1.75})),...kerbCars.map(c=>({...c,height:1.5})),
+    const standing=[...crowd.map(p=>({...personPose(p,clock.time),out:personId(p.id),...(isWith(p)?{halfWidth:GOES[p.with].half,halfLength:GOES[p.with].ahead}:{halfWidth:.25,halfLength:.25}),height:1.75})),...kerbCars.map(c=>({...c,height:1.5})),
       ...(runtime?.traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength,height:c.kind==='bus'?BUS_TALL:1.6})),
       ...(runtime?.buses??[]).filter(b=>b.visible).map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfLength:BUS_SIZE.halfLength,height:BUS_TALL})),
       ...(runtime?.passers??[]).filter(p=>p.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:p.def.body==='bus'?BUS_TALL:1.65}))];
@@ -4318,7 +4326,7 @@ export async function boot():Promise<void>{
         builds:scenery.map(s=>({...s.timing}))};
     },
     /** Diagnostics: background people (where each is at the current simulated time) and the figures drawn. */
-    people:()=>({drawn:people.ids(),animated:[...people.animatedIds],animatedModelsLoaded:!!animatedPeople,animatedAt:animatedPeople?.drawn()??[],modelHeights:animatedPeople?[...animatedPeople.modelHeights]:[],animatedHeights:animatedPeople?.drawnHeights()??[],crowd:crowd.map(p=>({id:p.id,kind:p.kind,...personPose(p,clock.time)}))}),
+    people:()=>({drawn:people.ids(),animated:[...people.animatedIds],animatedModelsLoaded:!!animatedPeople,animatedAt:animatedPeople?.drawn()??[],withThings:peopleWith?.drawn()??[],modelHeights:animatedPeople?[...animatedPeople.modelHeights]:[],animatedHeights:animatedPeople?.drawnHeights()??[],crowd:crowd.map(p=>({id:p.id,kind:p.kind,...personPose(p,clock.time)}))}),
     /** The location label as shown. */
     place:()=>lastPlace,
     scenario:()=>runtime?.scenario.id??null,
@@ -4530,6 +4538,9 @@ export async function boot():Promise<void>{
 
   session.to('ready');
   // Animated people: after the home screen is up (on a slow connection they would hold everything else up).
-  void AnimatedPeople.load(scene,Math.random,new URLSearchParams(location.search).get('people')?.split(',')).then(a=>{animatedPeople=a;if(people)people.animated=a});
+  void AnimatedPeople.load(scene,Math.random,new URLSearchParams(location.search).get('people')?.split(',')).then(async a=>{
+    animatedPeople=a;if(people)people.animated=a;
+    if(a){peopleWith=await PeopleWith.load(scene,a);if(people)people.things=peopleWith}
+  });
   void CyclistModels.load(scene).then(m=>{cyclistModels=m;if(m)showCredit()});
 }

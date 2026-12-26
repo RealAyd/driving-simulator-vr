@@ -76,6 +76,8 @@ describe('how much each slip counts',()=>{
     const of=(at:string[])=>summarise(['1','2'],at.map((c,i)=>({challengeId:c,verdict:{decision:'go',intervened:false,next:'done',faults:[fault(`r${i}`,c)]}})));
     expect(of(['1','1','1']).passed).toBe(true);
     expect(of(['1','1','1','2','2','2'])).toMatchObject({passed:true,minor:6});
+    const spread=(n:number)=>summarise(['1','2','3','4','5','6'],Array.from({length:n},(_,i)=>({challengeId:String(1+i%6),verdict:{decision:'go',intervened:false,next:'done',faults:[fault(`r${i}`,String(1+i%6))]}}))).passed;
+    expect([spread(15),spread(16)],'fifteen in the whole drive at most').toEqual([true,false]);
     expect(of(['1','1','1','1'])).toMatchObject({passed:false,serious:0,challenges:[{id:'1',worst:'minor',passed:false},{id:'2',passed:true}]});
   });
 });

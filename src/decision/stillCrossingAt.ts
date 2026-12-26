@@ -33,7 +33,6 @@ export const STILL_CROSSING:ReadonlyMap<string,readonly [number,number,boolean?]
   ['cardigan-1/north-crossing-2',[139.7,-107.1,true]],
   ['carlisle-1/newtown-crossing',[31.6,-102.8,true]],
   ['carmarthen-1/spilman-crossing',[-586.7,469.8,true]],
-  ['chadderton-2/eaves-crossing',[511.3,-19.8]],
   ['chelmsford-3/forest-crossing',[-964.2,272.1,true]],
   ['chelmsford-3/victoria-crossing',[786.2,-439.9,true]],
   ['chelmsford-4/van-diemans-crossing',[1007.4,-86.3,true]],
