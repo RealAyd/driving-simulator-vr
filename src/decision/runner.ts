@@ -1661,7 +1661,7 @@ export class DecisionRunner{
       if(Math.hypot(car.x-q.x,car.z-q.z)<=NEARER_CAR)continue;
       if(Number.isNaN(free))free=at;
       if(hold&&held<HELD_S&&free-at>def.speed*HELD_BACK){this.held.set(key,held+1/60);return null}
-      if(traffic.every(o=>{const d=Math.hypot(o.x-q.x,o.z-q.z);return d>NEARER_CLEAR||d>PASSING_CLEAR&&this.passesBy(o,x.path,at)}))return at;
+      if(traffic.every(o=>{const d=Math.hypot(o.x-q.x,o.z-q.z);return d>NEARER_CLEAR||d>PASSING_CLEAR&&(this.passesBy(o,x.path,at)||def.kind!=='pedestrian'&&this.waitsBehind(o,x.path,at))}))return at;
     }
     return def.kind!=='pedestrian'&&car.speed>DRIVING_ON&&Math.hypot(car.x-from.x,car.z-from.z)<NEARER_CAR?null:0;
   }
@@ -1673,6 +1673,13 @@ export class DecisionRunner{
     for(let d=Math.max(0,at-NEARER_CLEAR*1.5);d<=at+NEARER_CLEAR*1.5;d++){const p=pointAt(path,d),off=Math.hypot(p.x-o.x,p.z-o.z);if(off<near){near=off;on=d}}
     const a=pointAt(path,Math.max(0,on-1)),b=pointAt(path,on+1),l=Math.hypot(b.x-a.x,b.z-a.z);
     return near>=OWN_LANE&&l>0&&((b.x-a.x)*Math.sin(o.heading)-(b.z-a.z)*Math.cos(o.heading))/l<-.8;
+  }
+  /** Whether an everyday car near a spot along a road user's way (metres) stands behind it, waiting for a junction to be clear or for one that
+   * does. (The queue kept off a question at the kerb sent the cyclist back to the start of their way, 120 m, and held them up on it: 21 to
+   * 28 s at the kerb on 30 routes. Wellingborough 1, Queensway; Rugby 1, Addison Road.) */
+  private waitsBehind(o:{x:number;z:number;speed:number;why?:string},path:readonly Vec2[],at:number):boolean{
+    const q=pointAt(path,at),b=pointAt(path,at+1),l=Math.hypot(b.x-q.x,b.z-q.z)||1,d=Math.hypot(o.x-q.x,o.z-q.z);
+    return (o.speed<CLEARING_SPEED||o.why==='junction kept clear')&&((o.x-q.x)*(b.x-q.x)+(o.z-q.z)*(b.z-q.z))/l<-.7*d;
   }
   /** Whether an everyday car is so near where a road user's way begins that the two would touch (START_ROOM metres). */
   private besideStart(o:{x:number;z:number;heading:number;halfWidth?:number;halfLength?:number},path:readonly Vec2[]):boolean{
