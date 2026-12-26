@@ -447,15 +447,26 @@ export function sameLine(a:JunctionMouth,b:JunctionMouth):boolean{
   return p.every((e,i)=>Math.hypot(e.x-q[i]!.x,e.z-q[i]!.z)<ONE_LINE&&e.dir.x*q[i]!.dir.x+e.dir.z*q[i]!.dir.z>.9);
 }
 const ONE_LINE=1.5;
+/** The main road's edge across a mouth turns no more than this from one place to the next (30 degrees, as a cosine). */
+const SPIKE=Math.cos(Math.PI/6);
 
 /** The line as it is painted, `row` metres back from the main road's edge, from one side of the lane to the other:
- * marks `mark` metres long with `gap` between them (none: one line all the way). */
-export function mouthLine(m:JunctionMouth,row:number,mark:number,gap:number):Array<[Vec2,Vec2]>{
+ * marks `mark` metres long with `gap` between them (none: one line all the way). `even`: past places where it turns back on itself, measured
+ * along a side road that bends just before its end (Brentwood, Crescent Road: a spike out of the line). */
+export function mouthLine(m:JunctionMouth,row:number,mark:number,gap:number,even=false):Array<[Vec2,Vec2]>{
   const [from,to]=m.span,a=from+.1,b=to-.1,n=m.edge?.length?EDGE_STEPS:1,line:Vec2[]=[];
   for(let k=0;k<=n;k++){
     const p=mouthLinePoint(m,0,a+(b-a)*k/n),last=line.at(-1);
     // (Points no closer than most of a metre: enough to follow a roundabout's edge.)
     if(!last||k===n||Math.hypot(p.x-last.x,p.z-last.z)>.8)line.push(p);
+  }
+  while(even&&line.length>2){
+    const turns=line.map((p,i)=>{
+      const u=line[i-1],v=line[i+1];if(!u||!v)return 1;
+      const ax=p.x-u.x,az=p.z-u.z,bx=v.x-p.x,bz=v.z-p.z;return (ax*bx+az*bz)/(Math.hypot(ax,az)*Math.hypot(bx,bz)||1);
+    }),most=Math.min(...turns);
+    if(most>SPIKE)break;
+    line.splice(turns.indexOf(most),1);
   }
   // (Its rows apart square to the line, not along the road.)
   const moved=line.map((p,i)=>{

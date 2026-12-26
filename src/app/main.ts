@@ -4095,7 +4095,8 @@ export async function boot():Promise<void>{
     const alpha=session.state==='running'?clock.alpha:1;
     const flat=vehicle.interpolatedPose(alpha);
     applyPose(vehicleNode,flat);
-    if(session.state==='running')body.update(dt,vehicle.state.speed,flat.heading);else if(session.state!=='paused')body.reset();
+    // (By the drive's time, not the frame's: drawn slower than it catches up, braking looked half as hard, and dipped half as far.)
+    if(session.state==='running')body.update(clock.caughtUp(dt*simRate()),vehicle.state.speed,flat.heading);else if(session.state!=='paused')body.reset();
     const tilted=bodyToggle.checked&&!viewer.active&&!xr.active&&!overhead;
     vehicleNode.rotation.x=tilted?-body.pitch:0;vehicleNode.rotation.z=tilted?-body.roll:0;
     // The cameras and mirrors go where the car is drawn: on the ground.
