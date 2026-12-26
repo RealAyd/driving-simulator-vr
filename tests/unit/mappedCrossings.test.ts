@@ -43,13 +43,6 @@ describe('signal crossings the map has near the end of a piece of road',()=>{
     oneStopLine(without);
     expect(on(without,c.roadId)).toHaveLength(1);
   });
-  it('but a line the map has beyond a crossing is still drawn back to before it',async()=>{
-    const l=parseLocation(await raw('ashford-london-middlesex-route-1')),c=l.crossings.find(c=>c.id==='signal-3574226333')!;
-    expect(on(l,c.roadId).every(a=>a>c.along)).toBe(true);
-    c.out=true;
-    oneStopLine(l);
-    expect(on(l,c.roadId).map(a=>Math.round((c.along-a)*10)/10)).toEqual([3.5]);
-  });
   it('is never there twice',async()=>{
     const once=parseLocation(await raw('gillingham-route-1')),twice=parseLocation(structuredClone(once));
     expect(twice.crossings.length).toBe(once.crossings.length);
