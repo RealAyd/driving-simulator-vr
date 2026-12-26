@@ -1,6 +1,7 @@
 import type {Location,Road,Seconds,SignalGroup,SimModule} from '../contracts';
 import {pointAtAlong,roadHalfWidth} from './roadGeometry';
 import {dividerOf} from './roadLanes';
+import type {TemporaryLights} from './roadworks/lights';
 
 /**
  * Traffic lights that run: each set (a junction, or a crossing) cycles through its stages in the UK sequence,
@@ -62,11 +63,15 @@ interface Segment{until:number;stage:number;aspect:Aspect}
 export class TrafficSignals implements SimModule{
   readonly id='traffic-signals';
   readonly stops:LiveStop[]=[];
-  private readonly sets:Array<{group:SignalGroup;offset:number;cycle:number;segments:Segment[];stages:number[];stops:LiveStop[]}>=[];
+  private readonly sets:Array<{group:SignalGroup;offset:number;cycle:number;segments:Segment[];stages:number[];stops:LiveStop[];
+    /** At roadworks: held at the end of a red for all while somebody is still between the lines, and for how long now (seconds). */
+    waits?:TemporaryLights;held?:number;from?:number}>=[];
   private time=0;
 
-  constructor(location:Location){
-    location.signals.forEach((group,g)=>{
+  /** `temporary`: the lights of roadworks, each end a stage of its own. */
+  constructor(location:Location,temporary:readonly TemporaryLights[]=[]){
+    [...location.signals,...temporary.map(t=>t.group)].forEach((group,g)=>{
+      const works=temporary.find(t=>t.group===group);
       const live:LiveStop[]=[];
       group.stops.forEach((s,i)=>{
         const road=location.roads.find(r=>r.id===s.roadId);
@@ -100,20 +105,21 @@ export class TrafficSignals implements SimModule{
         const left=split[j]!;split[j]=split[i]!;
         if(!split.includes(left)){axes.splice(left,1);split.forEach((k,n)=>{if(k>left)split[n]=k-1})}
       }
+      if(works){axes.length=live.length;live.forEach((_,i)=>{split[i]=i})}
       const stages=split;
       const segments:Segment[]=[];
       let t=0;
       const push=(dur:number,stage:number,aspect:Aspect)=>{t+=dur;segments.push({until:t,stage,aspect})};
       const people=group.kind==='crossing'||group.crossings.length>0?PEOPLE[group.kind]:0;
-      const green=axes.length>2?Math.max(MIN_GREEN,(CYCLE_MOST-people)/axes.length-(RED_AMBER+AMBER+ALL_RED)):GREEN[group.kind];
+      const green=works?works.green:axes.length>2?Math.max(MIN_GREEN,(CYCLE_MOST-people)/axes.length-(RED_AMBER+AMBER+ALL_RED)):GREEN[group.kind];
       for(let k=0;k<axes.length;k++){
-        push(RED_AMBER,k,'red-amber');push(green,k,'green');push(AMBER,k,'amber');push(ALL_RED,-1,'red');
+        push(RED_AMBER,k,'red-amber');push(green,k,'green');push(AMBER,k,'amber');push(works?.allRed??ALL_RED,-1,'red');
       }
       // People crossing: everyone waits.
       if(group.kind==='crossing'||group.crossings.length>0)push(PEOPLE[group.kind],-1,'red');
       // Each set at its own point in the cycle (fixed per set, so an attempt can be repeated).
       const offset=(g*37.3)%t;
-      this.sets.push({group,offset,cycle:t,segments,stages,stops:live});
+      this.sets.push({group,offset,cycle:t,segments,stages,stops:live,...(works?{waits:works,held:0,from:offset}:{})});
       this.stops.push(...live);
     });
     this.update(0,true);
@@ -133,13 +139,14 @@ export class TrafficSignals implements SimModule{
     this.held.clear();
     // (Red: every stop of the set red, as while people cross. All green: no one crossing anywhere in it.)
     const own=at&&this.nearest(at);
-    if(own)this.held.set(own.set,[aspect==='red'?-1:aspect==='all-green'?ALL_GREEN:own.stage]);
+    if(own)this.held.set(own.set,[aspect==='red'?-1:aspect==='all-green'&&!this.sets[own.set]!.waits?ALL_GREEN:own.stage]);
     for(const p of others){
       const b=this.nearest(p),green=b&&this.held.get(b.set);
       if(b&&!green)this.held.set(b.set,[b.stage]);
       // (Coming the other way as the car waits to turn right, on a road not quite in line with the car's, it stood at red:
       // Grantham 2, Springfield Road.)
-      else if(b&&green&&own&&b.set===own.set&&aspect==='green'&&Math.cos(b.heading-own.heading)<FACING)green.push(b.stage);
+      // (Not at roadworks: the two ends face each other, and share the one lane between them.)
+      else if(b&&green&&own&&b.set===own.set&&!this.sets[b.set]!.waits&&aspect==='green'&&Math.cos(b.heading-own.heading)<FACING)green.push(b.stage);
     }
     this.update(0,now);
   }
@@ -162,7 +169,7 @@ export class TrafficSignals implements SimModule{
       const green=this.held.get(k),t=(this.time+set.offset)%set.cycle,at=Math.max(0,set.segments.findIndex(s=>t<s.until)),seg=set.segments[at]!;
       const want=set.stops.map((_,i):Aspect=>green?green.includes(ALL_GREEN)||green.includes(set.stages[i]!)?'green':'red':seg.stage===set.stages[i]?seg.aspect:'red');
       set.stops.forEach((stop,i)=>{
-        const to=jump?want[i]!:this.change(set.stops,want,i,(this.shown.get(stop)??0)+dt,green?Infinity:seg.until-t);
+        const to=jump?want[i]!:this.change(set.stops,want,i,(this.shown.get(stop)??0)+dt,green?Infinity:seg.until-t,!set.waits||this.through(set.waits,set.stops,stop,!!green));
         this.shown.set(stop,jump?green?0:t-(set.segments[at-1]?.until??0):to===stop.state?(this.shown.get(stop)??0)+dt:0);
         stop.state=to;
       });
@@ -170,21 +177,45 @@ export class TrafficSignals implements SimModule{
   }
 
   /**
+   * At roadworks, whether one end may turn from red: the other has been at red as long as it takes to drive through, and, taken in hand for a
+   * question, nobody is between the lines still (waited for no longer than the works' own plan waits).
+   */
+  private through(works:TemporaryLights,stops:readonly LiveStop[],stop:LiveStop,held:boolean):boolean{
+    if(stop.state!=='red')return true;
+    return stops.every(o=>{
+      if(o===stop)return true;
+      const red=o.state==='red'?this.shown.get(o)??0:-1;
+      return red>=works.allRed-.05&&(!held||red>=works.allRed+works.most||!works.busy());
+    });
+  }
+
+  /**
    * What a stop shows next, on its way to what its set wants of it. A set taken in hand for a question, or let go again, wants something
    * else from one moment to the next: from green it goes to amber, then red, and from red to red and amber, then green, each for as long
    * as at any lights, and to red and amber only once every way in that is to stop is at red. `left`: how long it is wanted so (seconds).
+   * `through`: the way is clear for it (roadworks).
    */
-  private change(stops:readonly LiveStop[],want:readonly Aspect[],i:number,shown:number,left:number):Aspect{
+  private change(stops:readonly LiveStop[],want:readonly Aspect[],i:number,shown:number,left:number,through:boolean):Aspect{
     const state=stops[i]!.state,to=want[i]!;
     // (A hair's breadth, so that a set left to itself keeps to its plan to the step.)
     if(state==='green')return to==='green'?'green':'amber';
     if(state==='amber')return shown>=AMBER-1e-6?'red':'amber';
     if(state==='red-amber')return shown>=RED_AMBER-1e-6?'green':'red-amber';
     if(to!=='red-amber'&&!(to==='green'&&left>=RED_AMBER+MIN_GREEN))return 'red';
-    return stops.some((o,k)=>want[k]!=='green'&&want[k]!=='red-amber'&&o.state!=='red')?'red':'red-amber';
+    return !through||stops.some((o,k)=>want[k]!=='green'&&want[k]!=='red-amber'&&o.state!=='red')?'red':'red-amber';
   }
 
-  fixedUpdate(dt:Seconds):void{this.time+=dt;this.update(dt)}
-  reset():void{this.time=0;this.update(0,true)}
+  fixedUpdate(dt:Seconds):void{
+    this.time+=dt;
+    for(const set of this.sets){
+      if(!set.waits)continue;
+      // (The last moment of a red for all lasts until the way through is clear.)
+      const t=(this.time+set.offset)%set.cycle,seg=set.segments.find(s=>t<s.until)??set.segments.at(-1)!;
+      if(seg.stage>=0)set.held=0;
+      else if(seg.until-t<=dt*1.5&&set.held!<set.waits.most&&set.waits.busy()){set.offset-=dt;set.held!+=dt}
+    }
+    this.update(dt);
+  }
+  reset():void{this.time=0;for(const set of this.sets)if(set.waits){set.held=0;set.offset=set.from!}this.update(0,true)}
   dispose():void{}
 }

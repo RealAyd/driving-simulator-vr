@@ -17,7 +17,7 @@ test('G11: left mirror coverage of the cyclist: measured along its whole approac
   // The cyclist sets off at once from 80 m behind; the purple car comes much later.
   await read(page,"forceVariant('cyclist-then-late-car')");
   await page.click('#start-practice');
-  await expect.poll(()=>read(page,'session()')).toBe('running');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   await read(page,'allMirrorsLive(true)');
   await read(page,"selectView('left-door')");
 

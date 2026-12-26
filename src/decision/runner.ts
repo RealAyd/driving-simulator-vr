@@ -810,7 +810,7 @@ export class DecisionRunner{
     // for the learner's, for good. Chesterfield 1, Highfield Road; South Yardley 1, Pierce Avenue.)
     // (On the move they set off as the last of those in front will be through by the time they are there. Setting off only once it was,
     // they were still on their way as the car stood at its line, and it was asked about them there: Wolverhampton 1, Letchworth 1.)
-    const between=onPavement&&!arrived&&this.oneBetween(s,this.s(place.when.at)),moving=between&&place.pause.kind==='moving'&&place===c.place[this.stage],front=moving?this.inFront(c,place,s):[];
+    const between=onPavement&&!arrived&&this.oneBetween(s,this.metAt(place)),moving=between&&place.pause.kind==='moving'&&place===c.place[this.stage],front=moving?this.inFront(c,place,s):[];
     if(moving)this.footHeld=place;
     if(between&&!(front.length&&front.every(f=>!f.stands&&f.clear+FIRST_SPARE<=left/def.speed))){
       if(kerb!==null)x.waitAtKerb=true;else x.pace=0;
@@ -844,7 +844,7 @@ export class DecisionRunner{
     // (With everyday traffic ahead of the car they let it go by first, from the kerb, while there is time: in the road it stopped for
     // them, the car behind it, and they stood there for the car.)
     if(def.kind==='pedestrian'&&place.pause.kind==='moving'&&(left<STAND_AT_POINT||onPavement)){
-      if(this.trafficBetween(s,place.when.at)?onPavement&&eta>left/def.speed+STEP_OFF:left<STAND_AT_POINT&&left<def.speed*least*(eta-(x.kerb===null?SOON:0))){x.pace=0;return}
+      if(this.trafficBetween(s,place)?onPavement&&eta>left/def.speed+STEP_OFF:left<STAND_AT_POINT&&left<def.speed*least*(eta-(x.kerb===null?SOON:0))){x.pace=0;return}
     }
     // (No faster than it can stop from within HOLD_SHORT, should it be held there: a fast road user eased to its
     // least would slide past its point, and the moment would be lost.)
@@ -894,11 +894,24 @@ export class DecisionRunner{
     const all=this.scene.traffic?.()??[],atRed=(id:string)=>all.find(o=>o.id===this.queueOf(id).at(-1))?.why==='lights';
     return all.some(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE)&&!atRed(q.id));
   }
+  /** Where on its way the car comes to whoever a moment is about (path metres), from where it is asked on. (The nearest of the whole
+   * way was on the way back, over the same crossing: any car on the 1.9 km between kept them at the kerb, and the learner's at the
+   * line, for good. Kettering 1, Pytchley Road; Pontefract 1, Colorado Way.) */
+  private metAt(place:StagePlace):number{
+    let at=this.mets.get(place);
+    if(at===undefined){
+      const from=this.s(place.pause.at),p=place.when!.at;let near=Infinity;at=from;
+      samples(this.path,from,from+FIRST_REACH).forEach((q,i)=>{const d=Math.hypot(q.x-p.x,q.z-p.z);if(d<near){near=d;at=from+i}});
+      this.mets.set(place,at);
+    }
+    return at;
+  }
+  private readonly mets=new Map<StagePlace,number>();
   /** Whether any everyday traffic is on the car's way between it and here. */
-  private trafficBetween(s:number,p:Vec2):boolean{
-    const car=this.scene.car(),far=Math.hypot(p.x-car.x,p.z-car.z),near=(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-car.x,q.z-car.z)<far+2);
+  private trafficBetween(s:number,place:StagePlace):boolean{
+    const p=place.when!.at,car=this.scene.car(),far=Math.hypot(p.x-car.x,p.z-car.z),near=(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-car.x,q.z-car.z)<far+2);
     if(!near.length)return false;
-    const way=samples(this.path,s+HALF_LENGTH,this.s(p));
+    const way=samples(this.path,s+HALF_LENGTH,this.metAt(place));
     return near.some(q=>way.some(w=>Math.hypot(w.x-q.x,w.z-q.z)<ON_WAY));
   }
 
@@ -1184,7 +1197,7 @@ export class DecisionRunner{
         // (Not once the car stands at its line for them: a queue beyond it kept them, and the car, there for good. Castle Douglas 1, St
         // Andrew Street.)
         const atLine=moment?.place.pause.kind==='stop'&&car.speed<.05&&this.s(moment.place.pause.at)-s<=SHORT_FOR;
-        if(moment&&!atLine&&this.oneBetween(s,this.s(moment.place.when!.at)))continue;
+        if(moment&&!atLine&&this.oneBetween(s,this.metAt(moment.place)))continue;
         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
         const from=this.route.actors.find(a=>a.id===st.actor)?.path[0];
         const onStart=from&&!this.route.actors.find(a=>a.id===st.actor)?.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)):[];
