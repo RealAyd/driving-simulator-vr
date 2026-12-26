@@ -51,6 +51,8 @@ test('G71: a question stays still, and stays in the picture, through the tour, a
   await read(page,"openDecision('brentwood-2')");
   await start(page);
   await answer(page,'d?.step');
+  // (Nothing to say: no status line behind the question's buttons.)
+  await expect(page.locator('#hud-status')).toBeHidden();
   await page.click('#hud-tutorial');
   await page.click('.tour-skip');
   expect.soft(await moves(page)).toBe(false);
