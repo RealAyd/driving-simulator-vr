@@ -251,7 +251,12 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     lay({id:`${z.id}-zigzag`,kind:'zigzag',level:z.level,y:road.surfaceHeight+.008,strokes:laid.clear(Array.from({length:n},(_,k)=>strokes(k)).flat(),z.level,.03,.5)});
     for(const m of z.marks)if(m.mark<n)(bare.get(m.roadId)??bare.set(m.roadId,[]).get(m.roadId)!).push([m.along-1.3,m.along+1.3]);
   }
-  for(const {m,over} of blocked)if(!gone.has(m)&&!over.some(p=>laid.under(p,m.level,GAP).size))lay(m);
+  // (Nor a triangle between a crossing's zigzags, on none of them: only the crossing's own marks are there.)
+  const inZigzags=(m:Marking)=>m.kind==='triangle'&&[...bare].some(([id,spans])=>{
+    const road=roads.get(id)!;
+    return road.level===m.level&&m.ground!.some(p=>{const s=sampleRoad(road,p.x,p.z);return s.distance<roadHalfWidth(road)&&spans.some(([a,b])=>s.along>a&&s.along<b)});
+  });
+  for(const {m,over} of blocked)if(!gone.has(m)&&!inZigzags(m)&&!over.some(p=>laid.under(p,m.level,GAP).size))lay(m);
   yield;
   for(const f of schoolFrontages(location)){
     yield;
