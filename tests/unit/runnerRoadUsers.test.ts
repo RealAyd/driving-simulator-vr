@@ -665,6 +665,7 @@ describe('road users a question is about',()=>{
     expect(none).toBeLessThan(-39);
     expect(offAt({right:3.5,heading:Math.PI/2}),'going by the other way').toBeCloseTo(none,0);
     expect(offAt({right:0,heading:-Math.PI/2}),'in its own lane').not.toBeCloseTo(none,0);
+    expect(offAt({right:2.05,heading:Math.PI/2}),'going by with no room between them (Nuneaton 1: a bus)').not.toBeCloseTo(none,0);
   });
 
   it('one whose way begins beside the car sets off once the car has driven on (Upton 2, Ford Road: 7 m from it)',()=>{

@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {GLANCE,HELD,inView,lookDone,sweepFor,sweepPlan,type SweepMoment,type SweepUser} from '../../src/cockpit/lookAround';
+import {GLANCE,HELD,inView,lookDone,sweepFor,sweepKind,sweepPlan,type SweepMoment,type SweepUser} from '../../src/cockpit/lookAround';
 import {ALL_MIRRORS} from '../../src/cockpit/mirror';
 import {ObservationTracker} from '../../src/cockpit/observation';
 import {DriverHead,RHD_SEAT,SHOULDER_POINTS} from '../../src/cockpit/seat';
@@ -24,6 +24,13 @@ describe('360° observation',()=>{
     expect(sweepFor({speed:0,reversing:false,parked:false,indicator:'right'})).toEqual(['interior','right-door']);
     expect(sweepFor({speed:0,reversing:false,parked:false,indicator:'off',turn:'left'})).toEqual(['interior','left-door']);
     expect(sweepFor({speed:0,reversing:true,parked:false,indicator:'off'})).toEqual(['left-shoulder','left-door','interior','right-door','right-shoulder']);
+  });
+  it('calls each of the everyday traffic what it is',()=>{
+    const said=(c:Parameters<typeof sweepKind>[0])=>sweepPlan(['interior'],me,[user(sweepKind(c),0,20)])[0]!.line;
+    expect([{kind:'car'},{kind:'cycle'},{kind:'motorbike'},{kind:'bus'},{kind:'van',as:'van-large'},{kind:'lorry',as:'lorry-tipper'},{kind:'police',as:'police-car'},{kind:'ambulance',as:'ambulance'},{kind:'fire-engine',as:'fire-engine'}].map(c=>said(c as never)))
+      .toEqual(['A car','A cyclist','A motorbike','A bus','A van','A lorry','A police car','An ambulance','A fire engine'].map(n=>`${n} behind you`));
+    // (On a set's streets a small van drives as a car: a van all the same.)
+    expect(said({kind:'car',as:'van-small'})).toBe('A van behind you');
   });
   it('knows what each view shows',()=>{
     expect(inView('interior',me,at(0,20))).toBe(true);
