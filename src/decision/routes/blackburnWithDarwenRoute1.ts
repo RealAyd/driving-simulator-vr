@@ -441,7 +441,7 @@ export const BLACKBURN_WITH_DARWEN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       place:{
         approach:{pause:{kind:'moving',at:p(29.9,-128.5)},when:{actor:'commercial-return-pedestrian',at:p(33.3,-85.8)},frame:{yaw:0,pitch:28},
           state:'On Commercial Road.'},
-        held:{pause:{kind:'stop',at:p(29.6,-103.8)},when:{actor:'commercial-return-pedestrian',at:p(27.6,-85.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(31.1,-103.9)},when:{actor:'commercial-return-pedestrian',at:p(27.6,-85.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

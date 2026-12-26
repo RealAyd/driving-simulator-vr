@@ -199,12 +199,6 @@ describe('a junction as the manual draws it (Traffic Signs Manual, chapter 3, fi
       }
     }
   });
-  it('a line does not run on round its corner across the mouth of a side road just there (Abergavenny, Holywell Road at Fosterville Crescent)',async()=>{
-    const l=await place('abergavenny-route-1'),own=l.roads.find(r=>r.id==='holywell-road-53027189')!,side=l.roads.find(r=>r.id==='fosterville-crescent-113944521')!;
-    const line=new RoadPaint(l).markings.find(m=>m.id===`mouth-${own.id}-end-line`)!,off=(r:typeof own,p:{x:number;z:number})=>sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r);
-    expect(line.strokes.length).toBeGreaterThan(4);
-    for(const {a,b} of line.strokes){const p={x:(a.x+b.x)/2,z:(a.z+b.z)/2};expect(off(own,p)>.3&&off(side,p)<0).toBe(false)}
-  });
   it('no triangle between a crossing\'s zigzags, and still one before other lines (Belvedere, Nuxley Road; Luton)',async()=>{
     for(const [scene,ids] of [['belvedere-london-route-1',['mouth-nuxley-road-34140317-end','mouth-albert-road-263005741-end']],['luton-route-1',['mouth-alma-street-52031540-end']]] as const){
       const l=await place(scene),paint=new RoadPaint(l);
@@ -214,5 +208,11 @@ describe('a junction as the manual draws it (Traffic Signs Manual, chapter 3, fi
       }
       expect(kinds(paint,'triangle').length).toBeGreaterThan(kinds(paint,'line').length*.6);
     }
+  });
+  it('a line does not run on round its corner across the mouth of a side road just there (Abergavenny, Holywell Road at Fosterville Crescent)',async()=>{
+    const l=await place('abergavenny-route-1'),own=l.roads.find(r=>r.id==='holywell-road-53027189')!,side=l.roads.find(r=>r.id==='fosterville-crescent-113944521')!;
+    const line=new RoadPaint(l).markings.find(m=>m.id===`mouth-${own.id}-end-line`)!,off=(r:typeof own,p:{x:number;z:number})=>sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r);
+    expect(line.strokes.length).toBeGreaterThan(4);
+    for(const {a,b} of line.strokes){const p={x:(a.x+b.x)/2,z:(a.z+b.z)/2};expect(off(own,p)>.3&&off(side,p)<0).toBe(false)}
   });
 });

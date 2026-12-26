@@ -35,7 +35,9 @@ describe('Everyday traffic round parked cars (Antiville Road, Larne)',()=>{
 
 describe("Everyday traffic behind a parked car, one of a question's own coming the other way (Woodlands Road, Chippenham)",()=>{
   it('waits in its lane until that one is by, and pulls out then (stood there, it went on over to the middle, and was driven into)',async()=>{
-    const route=ALL_ROUTES.find(r=>r.id==='chippenham-1')!,{place,kerb}=await loadScene(route),parked=[...kerb,...routeParking(route)];
+    const route=ALL_ROUTES.find(r=>r.id==='chippenham-1')!,{place,kerb}=await loadScene(route);
+    // (Its own parked car: the street's have been moved along the kerb since.)
+    const parked=[...kerb,...routeParking(route),{x:796.3,z:575.5,heading:Math.PI+.07,halfWidth:.9,halfLength:2.2}];
     const learner={pose:{position:{x:790,y:0,z:422},heading:1},speed:9};
     let t=0;const own=()=>({id:'woodlands-car',pose:{position:{x:793.4+.12*t,y:0,z:568-8*t},heading:.1},speed:8,halfLength:2.2,halfWidth:.9,ahead:()=>[]});
     const traffic=new Traffic(place,{count:1,buses:0,cycles:0,busStops:[],parked,learner:()=>learner,seed:1,ways:()=>[],learnerWay:()=>null,oncoming:true,careful:true,motorbikes:false,range:400,others:()=>t<3?[own()]:[]});

@@ -127,7 +127,7 @@ export const BURGESS_HILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quietUntil:p(-239.0,34.0),
       quiet:[{x:178,z:153,radius:26},{x:-250,z:14,radius:34},{x:-276,z:-35,radius:34},{x:-300,z:-86,radius:34},{x:-321,z:-150,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(168.3,96.1)},when:{actor:'charles-pedestrian',at:p(179.6,153.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(169.5,95.9)},when:{actor:'charles-pedestrian',at:p(179.6,153.0)},frame:{yaw:0,pitch:28},
           state:'On Charles Avenue.'},
         held:{pause:{kind:'stop',at:p(176.3,137.3)},when:{actor:'charles-pedestrian',at:p(172.7,154.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
