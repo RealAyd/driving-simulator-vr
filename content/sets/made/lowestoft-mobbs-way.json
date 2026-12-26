@@ -1,0 +1,20 @@
+{
+ "centre": "lowestoft-mobbs-way",
+ "scene": "lowestoft-mobbs-way-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "lowestoft-mobbs-way-4",
+   "why": "measured: hall-pedestrian [picture] approach: 20 pixels high on a phone, under 24"
+  },
+  {
+   "set": "lowestoft-mobbs-way-5",
+   "why": "measured: somerleyton-pedestrian [picture] approach: 20 pixels high on a phone, under 24"
+  }
+ ],
+ "minutes": 100,
+ "on": "d865492cc"
+}
