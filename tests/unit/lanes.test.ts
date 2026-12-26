@@ -181,6 +181,12 @@ describe('the way at a line and past what is parked',()=>{
     expect(least,'from the middle of what is parked').toBeGreaterThan(2.3);
     expect(turn,'the sharpest it turns on the way out').toBeLessThan(.3);
   },60_000);
+  // Before: out of the right turn over the end of the side road's middle line, 1.2 m for 4 m (Alness 1), .5 m for 4 m (Hull 1).
+  for(const [id,x,z] of [['alness-1',811.4,-631.9],['hull-1',-534.7,586.5]] as const)it(`turns right into a side road on its own half (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),line=new Line(decisionPath(place,route,keepClear)!);
+    let near=0,most=0;for(let s=1;s<line.length-1;s+=.25){const p=line.at(s);if(Math.hypot(p.x-x,p.z-z)<1.5){near++;most=Math.max(most,overMiddle(place,p,line.dir(s)))}}
+    expect(near).toBeGreaterThan(0);expect(most).toBeLessThan(.3);
+  },60_000);
   // Before: still coming back in, .10 and .04 m from the middle of the road where it stopped, 15 to 19 m past a parked car.
   for(const [id,challenge,stage] of [['chelmsford-2','primrose-emerge','line'],['isle-of-skye-portree-1','home-farm-pedestrian','held']] as const)it(`is back in its lane at a stop past what is parked (${id})`,async()=>{
     const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
