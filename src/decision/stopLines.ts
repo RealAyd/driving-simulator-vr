@@ -146,7 +146,7 @@ export function linesOn(place:Location,way:Way):LineOnWay[]{
     if(!len)return;
     const cx=Math.floor(a.x/C),cz=Math.floor(a.z/C),reach=1+Math.ceil(len/C);
     for(let x=cx-reach;x<=cx+reach;x++)for(let z=cz-reach;z<=cz+reach;z++)for(const l of cells.get(`${x},${z}`)??[]){
-      if((dx*l.dir.x+dz*l.dir.z)/len<(front?SAME_WAY_FRONT:SAME_WAY)||front&&(l.kind!=='give-way'&&l.kind!=='stop'||out.some(o=>o.line===l)))continue;
+      if((dx*l.dir.x+dz*l.dir.z)/len<(front?SAME_WAY_FRONT:SAME_WAY)||front&&(l.kind!=='give-way'&&l.kind!=='stop'&&l.kind!=='mini'||out.some(o=>o.line===l)))continue;
       const p=short(l,a),q=short(l,b);
       if(p.short<=0||q.short>0)continue;
       const t=p.short/(p.short-q.short),left=p.left+(q.left-p.left)*t;
@@ -157,7 +157,7 @@ export function linesOn(place:Location,way:Way):LineOnWay[]{
   let s=0;
   for(let i=1;i<path.length;i++){crossed(path[i-1]!,path[i]!,s,false);s+=Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z)}
   // (Turning sharp left the car's middle is round before the line at the end of its road, and only its front goes over it, where
-  // the line runs on round the kerb.)
+  // the line runs on round the kerb. Nor over a mini-roundabout's line, where it turns left just at it: Llanelli 1, Heol Goffa.)
   for(let q=0,a=way.front(0)[1]!;q+STRIDE<=way.length;q+=STRIDE){const b=way.front(q+STRIDE)[1]!;crossed(a,b,q+FRONT,true);a=b}
   for(const r of ringWays(place,path))if(!out.some(o=>o.line.kind==='give-way'&&Math.abs(o.s-r.on)<TOGETHER)){
     const p=way.at(r.on);
