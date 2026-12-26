@@ -260,4 +260,25 @@ describe('An everyday car on the learner\'s own route',()=>{
     expect(gap).toBeGreaterThan(1);
     expect(d.car.pose.position.z,'on past it').toBeLessThan(712);
   },120_000);
+  // It swung wide, stopped half way round, and the learner's car came into its side.
+  it.each([['airdrie-1','rochsolloch-road-55461871','deedes-street-13865695',{x:-910,z:610},[14,22,30,38]],['stoke-on-trent-cobridge-1','elder-road-449259130','leek-new-road-50072439',{x:286,z:266},[38,46]],['bletchley-2','findlay-way-496702878','findlay-way-38905920',{x:598,z:-21},[22,30,38,46]]] as const)(
+    'a bus waits before it swings out by the learner\'s car coming the other way, and goes on once that is by (%s)',async(id,road,into,at,offs)=>{
+    const {place,parked,path,nearest,on}=await scene(id),turn=nearest(at);
+    for(const off of offs){
+      let s=turn-off,gap=Infinity;
+      const traffic=new Traffic(place,{count:1,buses:1,cycles:0,parked,learner:()=>({pose:on(s),speed:8}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as Inside;
+      traffic.fixedUpdate(1/60);
+      const d=inside.drivers[0]!,lane=(q:string)=>inside.location.roads.find(r=>r.id===q)!;
+      const leg=[1,-1].map(dir=>inside.legOf(lane(road),dir as 1|-1,undefined,'bus') as Leg&{points:Array<{x:number;z:number}>}).find(l=>Math.hypot(l.points.at(-1)!.x-at.x,l.points.at(-1)!.z-at.z)<4)!;
+      const next=[1,-1].map(dir=>inside.legOf(lane(into),dir as 1|-1,undefined,'bus') as Leg&{points:Array<{x:number;z:number}>}).find(l=>Math.hypot(l.points[0]!.x-at.x,l.points[0]!.z-at.z)<4)!;
+      Object.assign(d,{leg,next:null,upcoming:next,s:leg.lengths.at(-1)!-24,lat:leg.lane,bend:undefined,backing:undefined,yieldTo:undefined,waited:0});inside.place(d);d.car.visible=true;d.car.speed=6;
+      for(let k=0;k<20*60;k++){
+        s+=8/60;traffic.fixedUpdate(1/60);
+        const me=on(s),{pose,halfWidth,halfLength}=d.car;
+        gap=Math.min(gap,gapBetween({x:me.position.x,z:me.position.z,heading:me.heading,halfWidth:.9,halfLength:2.15},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}));
+      }
+      expect(gap,`${off} m off`).toBeGreaterThan(.25);
+      expect(d.leg,'on round the turn').not.toBe(leg);
+    }
+  },120_000);
 });
