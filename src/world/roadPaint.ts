@@ -1,6 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {bayLines} from './carPark';
-import {junctionMouths,mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
+import {lightZigzags} from './signalLines';
+import {junctionMouths,mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,sameLine,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
 import {dividerOf,lanesOn} from './roadLanes';
 import {insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts,splitterMarks,splitterOutline} from './roundaboutLayout';
@@ -119,6 +120,12 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     for(const side of [-1,1])for(const l of row(.3))strokes.push(across(l,l+.6,side*edge,.2));
     lay({id:c.id,kind:'zebra',level,y,strokes:laid.clear(strokes,level,.05,.3),ground});
   }
+  // Lights in mid-road where the map has no crossing: its studs.
+  for(const g of location.signals)for(const [i,c] of (g.studs??[]).entries()){
+    const road=roads.get(c.roadId)!,half=roadHalfWidth(road),p=pointAtAlong(road,c.along),d=p.direction,strokes:Stroke[]=[],id=`${g.id}-studs-${i}`;
+    for(const e of [-1,1])for(let l=-half+.3;l<half;l+=.8)strokes.push({a:{x:p.x-d.z*(l-.06)+d.x*e*c.width/2,z:p.z+d.x*(l-.06)+d.z*e*c.width/2},b:{x:p.x-d.z*(l+.06)+d.x*e*c.width/2,z:p.z+d.x*(l+.06)+d.z*e*c.width/2},width:.12});
+    lay({id,kind:'crossing',level:road.level,y:road.surfaceHeight+.008,strokes:laid.clear(strokes,road.level,.03,.1),ground:box(p,d,c.width/2,half)});
+  }
   for(const g of location.signals)for(const [i,s] of g.stops.entries()){
     const road=roads.get(s.roadId);if(!s.line||!road)continue;
     const p=pointAtAlong(road,s.along),half=roadHalfWidth(road),l={x:p.direction.z*s.dir,z:-p.direction.x*s.dir},from=road.oneway?-half:dividerOf(road)*s.dir;
@@ -151,12 +158,14 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     if(there)lay({id:`${id}-line`,kind:'line',level,y,strokes:left});
     return there;
   };
+  const painted:JunctionMouth[]=[];
   for(const m of [...mouths].sort((a,b)=>+b.signed-+a.signed||roadHalfWidth(b.road)-roadHalfWidth(a.road))){
-    if(m.edge?.length===0)continue;
+    if(m.edge?.length===0||painted.some(o=>sameLine(o,m)))continue;
     yield;
     const [from,to]=mouthLane(m),y=m.road.surfaceHeight+.013,level=m.road.level;
     if(m.kind==='stop'){
       if(!line(m.id,level,y,mouthLine(m,.15,1,0).map(([a,b])=>({a,b,width:.3}))))continue;
+      painted.push(m);
       const middle=(from+to)/2,at=mouthPoint(m,4.5+mouthLineBack(m,middle),middle),width=Math.min(2.2,to-from-.4),height=2.8;
       whole.push({id:`${m.id}-words`,kind:'words',level,y:y+.001,strokes:[],ground:box(at,at.dir,height/2,width/2),words:{text:'STOP',at,heading:headingOf(mouthPoint(m,0,0).dir),width,height}});
       continue;
@@ -164,6 +173,7 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     // Two rows of broken lines across the lane, along the edge of the road it gives way to, then in each lane the
     // triangle a few metres back, its point towards the driver approaching (diagrams 1003 and 1023).
     if(!line(m.id,level,y,[.1,.55].flatMap(row=>mouthLine(m,row,.6,.3)).map(([a,b])=>({a,b,width:.2}))))continue;
+    painted.push(m);
     if(!m.short)mouthTriangles(location,m).forEach(([p,q,r],i)=>whole.push({id:`${m.id}-triangle-${i}`,kind:'triangle',level,y,strokes:([[p,q],[p,r],[q,r]] as const).map(([a,b])=>({a,b,width:.12})),ground:[p,q,r]}));
   }
   yield;
@@ -185,6 +195,14 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     }
     for(const {road:id,from,to} of under(n))(bare.get(id)??bare.set(id,[]).get(id)!).push([from,to]);
     lay({id:`${c.id}-zigzag-${side}`,kind:'zigzag',level,y:road.surfaceHeight+.008,strokes:laid.clear(Array.from({length:n},(_,k)=>strokes(k)).flat(),level,.03,.5)});
+  }
+  // At lights in mid-road where the map has no crossing, on the way to each line, as far as there is room.
+  for(const z of lightZigzags(location)){
+    const strokes=(k:number)=>z.marks.filter(m=>m.mark===k).map(({a,b})=>({a,b,width:.1})),road=roads.get(z.stop.roadId)!;
+    let n=0;while(strokes(n).length&&!strokes(n).some(s=>along(s.a,s.b).some(p=>[...laid.under(p,z.level,GAP)].some(m=>m.id!==z.id))))n++;
+    if(n<LEAST_ZIGZAGS)continue;
+    lay({id:`${z.id}-zigzag`,kind:'zigzag',level:z.level,y:road.surfaceHeight+.008,strokes:laid.clear(Array.from({length:n},(_,k)=>strokes(k)).flat(),z.level,.03,.5)});
+    for(const m of z.marks)if(m.mark<n)(bare.get(m.roadId)??bare.set(m.roadId,[]).get(m.roadId)!).push([m.along-1.3,m.along+1.3]);
   }
   for(const {m,over} of blocked)if(!gone.has(m)&&!over.some(p=>laid.under(p,m.level,GAP).size))lay(m);
   yield;

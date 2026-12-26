@@ -1,11 +1,11 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {clipToSquare,convexPieces} from './polygons';
-import {layoutRoundabouts,type Island} from './roundaboutLayout';
-import {closedEnds,openMouths} from './roadEnds';
+import {carParksOn,layoutRoundabouts,type Island} from './roundaboutLayout';
+import {closedEnds,stubEnds,openMouths} from './roadEnds';
 import {filledSlivers,kerbCorners,taperedKerbs,type KerbCorner} from './kerbCorners';
 import type {KerbTaper} from './kerbTapers';
 import {levelStrips,trafficIslands,type TrafficIsland} from './trafficIslands';
-import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth,roundMini} from './roadGeometry';
+import {insidePolygon,nearRoad,pavementWidthAt,reservationAt,roadHalfWidth,roundMini} from './roadGeometry';
 
 /**
  * What the roads are made of on the ground, as flat pieces and kerb faces (pure data; buildWorld.ts makes the meshes).
@@ -167,7 +167,7 @@ export class RoadGround{
     }
     // Mini-roundabouts are drawn as discs (buildWorld.ts): pavements stop at them.
     for(const j of location.junctions)this.lay(Array.from({length:48},(_,k)=>({x:j.position.x+Math.cos(k*Math.PI/24)*j.radius,z:j.position.z+Math.sin(k*Math.PI/24)*j.radius})));
-    const closed=new Map(closedEnds(location).map(e=>[e.end,e.road])),mouths=new Map(openMouths(location).map(e=>[e.end,e.road]));
+    const closed=new Map([...closedEnds(location),...stubEnds(location)].map(e=>[e.end,e.road])),mouths=new Map(openMouths(location).map(e=>[e.end,e.road]));
     for(const {at,arms:all} of nodes.values()){
       // A street closed off at its end: the tarmac, its kerb and the pavement go round in half a circle.
       const only=all.length===1?all[0]!:null;
@@ -196,11 +196,23 @@ export class RoadGround{
     }
   }
 
-  /** A roundabout's island, without what a road through its middle covers: its top (`high` above the road) and its kerb. */
+  /** A roundabout's island, without what a road through its middle covers: its top (`high` above the road) and its kerb. A car park of its
+   * own is left free, with a kerb round that. */
   island({outline,centre,y,through}:Island,high:number):GroundPieces{
     const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],turn=Math.sign(area(outline))||1,next=(i:number)=>outline[(i+1)%outline.length]!;
+    const parks=carParksOn(this.location,outline),free=parks.flatMap(p=>convexPieces(p)).map(r=>{const ring=area(r)<0?[...r].reverse():r,xs=ring.map(p=>p.x),zs=ring.map(p=>p.z);
+      return {ring,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),asked:0}});
     for(const ring of islandPieces(outline,centre))
-      if(area(ring)>1e-4)for(const r of this.clear(ring,{only:through}))patches.push({part:'grass',ring:r,y:y+high});
+      if(area(ring)>1e-4)for(const whole of this.clear(ring,{only:through}))for(const r of free.length?without(whole,free):[whole])patches.push({part:'grass',ring:r,y:y+high});
+    for(const park of parks)park.forEach((p,i)=>{
+      const q=park[(i+1)%park.length]!,l=Math.hypot(q.x-p.x,q.z-p.z),n=Math.max(1,Math.ceil(l/PIECE)),turn=Math.sign(area(park))||1;
+      if(l<1e-3)return;
+      for(let k=0;k<n;k++){
+        const at=(t:number)=>({x:p.x+(q.x-p.x)*t/n,z:p.z+(q.z-p.z)*t/n}),a=at(k),b=at(k+1);
+        // (Grass outside the car park, the face seen from in it.)
+        if([a,b].every(v=>insidePolygon(v,outline)))kerbs.push(face(a,b,{x:a.x+(q.z-p.z)*turn,z:a.z-(q.x-p.x)*turn},y,y+high));
+      }
+    });
     outline.forEach((p,i)=>{
       const q=next(i);
       if(Math.hypot(q.x-p.x,q.z-p.z)<1e-3)return;

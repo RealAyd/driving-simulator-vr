@@ -22,7 +22,7 @@ const SHEET_WIDTH=2048;
  */
 const SHEET_MAX_HEIGHT=4096;
 /** Pixels per metre for each kind of face. */
-const DENSITY={'street-name':240,'mini-roundabout':213,'bus-flag':280,fascia:110,'name-board':90,cross:200,hanging:220,stop:200,'give-way':200,'speed-limit':213,school:200,'roundabout-ahead':200,'keep-left':213,chevrons:160} as const;
+const DENSITY={'street-name':240,'mini-roundabout':213,'bus-flag':280,fascia:110,'name-board':90,cross:200,hanging:220,stop:200,'give-way':200,'speed-limit':213,school:200,'roundabout-ahead':200,'keep-left':213,'no-entry':213,'one-way':200,chevrons:160} as const;
 
 interface Entry{key:string;w:number;h:number;draw:(ctx:CanvasRenderingContext2D,w:number,h:number)=>void;x?:number;y?:number}
 
@@ -245,6 +245,23 @@ function drawKeepLeft(ctx:CanvasRenderingContext2D,w:number,h:number){
   ctx.beginPath();ctx.moveTo(-head,L-head);ctx.lineTo(head,L-head);ctx.lineTo(0,L+head*.15);ctx.closePath();ctx.fill();
   ctx.restore();
 }
+/** No entry (diagram 616): a white bar across a red disc. */
+function drawNoEntry(ctx:CanvasRenderingContext2D,w:number,h:number){
+  const c=w/2,R=w/2;
+  ctx.fillStyle='#e8e8e8';ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(c,c,R-1,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#c8102e';ctx.beginPath();ctx.arc(c,c,R*.95,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#fff';ctx.fillRect(c-R*.72,h/2-R*.16,R*1.44,R*.32);
+}
+/** One-way traffic (diagram 652): a white arrow pointing up on a blue board with a white edge. */
+function drawOneWay(ctx:CanvasRenderingContext2D,w:number,h:number){
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#0b4ea2';ctx.fillRect(w*.04,w*.04,w*.92,h-w*.08);
+  ctx.fillStyle='#fff';
+  const c=w/2,t=w*.095,head=w*.27;
+  ctx.fillRect(c-t,h*.36,2*t,h*.5);
+  ctx.beginPath();ctx.moveTo(c,h*.12);ctx.lineTo(c+head,h*.12+head*1.15);ctx.lineTo(c-head,h*.12+head*1.15);ctx.closePath();ctx.fill();
+}
 /** Chevrons on a roundabout's island (diagram 515): black chevrons pointing left (the way round) on white. */
 function drawChevrons(ctx:CanvasRenderingContext2D,w:number,h:number){
   ctx.fillStyle='#fbfbf7';ctx.fillRect(0,0,w,h);
@@ -313,6 +330,8 @@ function faceEntry(face:SignFace,panel:SignPanel):Entry{
     case 'school':return {key:'school',w:172,h:172,draw:drawSchool};
     case 'roundabout-ahead':return {key:'roundabout-ahead',w:172,h:172,draw:drawRoundaboutAhead};
     case 'keep-left':return {key:'keep-left',w:96,h:96,draw:drawKeepLeft};
+    case 'no-entry':return {key:'no-entry',w:128,h:128,draw:drawNoEntry};
+    case 'one-way':return {key:'one-way',w:Math.round(panel.width*d),h:Math.round(panel.height*d),draw:drawOneWay};
     case 'chevrons':return {key:`chevrons:${panel.width}`,w:Math.round(panel.width*d),h:Math.round(panel.height*d),draw:drawChevrons};
   }
 }

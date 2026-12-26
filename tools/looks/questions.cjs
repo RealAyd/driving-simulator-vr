@@ -1,7 +1,7 @@
 // A picture of every question of a Scenarios route at the moment it is asked, on sheets to be looked at, and what the app
 // knew at that moment as a line of JSON each. How to run it and what to look for: README.md.
 //   NODE_PATH=$(npm root -g) node tools/looks/questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario,scenario]
-//     [--phone=side|both] [--keep] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0] [--longest=150] [--conditions=night]
+//     [--phone=side|both] [--keep] [--plain] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0] [--longest=150] [--conditions=night]
 const {chromium}=require('playwright');const {spawn}=require('child_process');
 const {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync,readdirSync}=require('fs');const {join,resolve}=require('path');
 const o={},ids=[];
@@ -32,7 +32,7 @@ const instant=()=>{
     actors:d.passersDetail().map(p=>({id:p.id,present:there.has(p.id),started:p.started,x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,speed:p.speed})),
     traffic:d.traffic().filter(t=>t.visible&&near(t.pose.position)).map(t=>({id:t.id,kind:kinds.get(t.id)??'car',x:t.pose.position.x,z:t.pose.position.z,heading:t.pose.heading,speed:t.speed,why:t.why})),
     crowd:d.people().crowd.filter(near).map(p=>({id:p.id,kind:p.id.startsWith('talking')?'talking':p.kind,x:p.x,z:p.z,heading:p.heading,walking:!!p.walking,speed:p.walking?1.3:0})),
-    lights:d.signals().length,
+    lights:d.signals().length,states:d.signals().map(q=>({id:q.id,state:q.state})),
     camera:{...c,halfAcross:Math.tan(q.shot?.halfAcross??95/2*Math.PI/180),wide:canvas.clientWidth,high:canvas.clientHeight},panelTop:panel.width>canvas.clientWidth*.6?panel.top:canvas.clientHeight,panel:[Math.round(panel.left),Math.round(panel.right)]};
 };
 
@@ -95,10 +95,12 @@ async function shoot(browser,id,place,folder){
     drawn+=Date.now()-t;
   };
   const stuck=[];
-  for(const [c,again] of (function*(){for(const c of about){yield [c,false];if(stuck.at(-1)===c)yield [c,true]}})()){
+  // (Lights alone: not taken until the owner has settled them. --plain takes them.)
+  const resting=new Set(o.plain?[]:place.waiting);
+  for(const [c,again] of (function*(){for(const c of about){if(resting.has(c)){rows.push({route:id,scenario:c,question:'waits for the owner',waits:true,marks:[]});continue}yield [c,false];if(stuck.at(-1)===c)yield [c,true]}})()){
     const from=rows.length;
     await run(c=>{window.__pilot.on=false;window.__drivingPractice.decisionPractise(c)},c);
-    let stages=0,time=0,by='';const want=place.def.challenges.find(x=>x.id===c).stages.length;
+    let stages=0,time=0,by='';const want=place.asked[c];
     while(time<LONGEST*1000){
       // (Many steps to one call: up to where a question comes, or the scenario is over.)
       const got=await run(async([step,n])=>{const d=window.__drivingPractice;for(let i=0;i<n;i++){const q=d.decision();if(q.state==='paused'||q.state==='finished'||d.session()!=='running')return [q.state,i];await window.__clock.step(step)}return ['drive',n]},[STEP,50]);
@@ -159,7 +161,7 @@ async function pairs(browser,rows,each,name,title,wide){
   await page.context().close();return files;
 }
 /** How doubtful each kind of mark makes a question; those not here count one. (`faces-road`: the commonest, and one cause.) */
-const WEIGH={'never-asked':9,'subject-missing':8,'subject-hidden':6,'subject-out':6,'subject-under-panel':6,'learner-under-panel':6,'learner-off-road':6,'in-building':5,'still-crossing':5,'learner-past-line':4,'learner-middle':4,'learner-kerb':4,'learner-hatching':4,
+const WEIGH={'never-asked':9,'light-colour':8,'traffic-between':7,'light-unseen':5,'subject-missing':8,'subject-hidden':6,'subject-out':6,'subject-under-panel':6,'learner-under-panel':6,'learner-off-road':6,'in-building':5,'still-crossing':5,'learner-past-line':4,'learner-middle':4,'learner-kerb':4,'learner-hatching':4,
   overlap:4,'vehicle-off-road':4,'subject-small':3,'learner-short':3,'crosses-anywhere':3,'on-road':3,'vehicle-kerb':2,'stood-still':2,'faces-road':.3};
 /** What the numbers find doubtful in a question, in words. (What only the shape of the picture costs is left to the eye: the road turned into, the car a little small.) */
 const QUIET=/road turned into|under a tenth of the width|sky line|post over 4%|cut open|under 12 px/;
@@ -169,8 +171,8 @@ const doubt=r=>r.marks.reduce((n,m)=>n+(m.kind==='crosses-anywhere'&&r.users?.so
 const taken=()=>readdirSync(out).filter(f=>f.endsWith('.jsonl')).sort().flatMap(f=>readFileSync(join(out,f),'utf8').trim().split('\n').filter(Boolean).map((l,i)=>({...JSON.parse(l),n:i+1})));
 /** The most doubtful questions of the folder: a table, and (`browser`) their pictures large, three to a sheet. */
 async function doubtful(browser){
-  const all=taken().map(r=>({...r,score:doubt(r)})),list=all.filter(r=>r.score>=1).sort((a,b)=>b.score-a.score);
-  writeFileSync(join(out,'doubtful.md'),`# Doubtful by the Numbers, Worst First\n\n${list.length} of ${all.length} questions, ${new Set(all.map(r=>r.route)).size} routes. The first ${Math.min(list.length,LARGE)} are large on \`doubtful-sheet-1.jpg\` and on.\n\n| | Route, question | Scenario / stage | Why | Picture |\n| ---: | --- | --- | --- | --- |\n${list.map(r=>`| ${r.score.toFixed(1)} | ${r.route} ${r.n} | ${r.scenario} / ${r.stage??r.question} | ${(doubts(r).join('; ')||faults(r).join('; ')||`the picture's shape: ${r.numbers.bad}`).replace(/\|/g,'/')} | ${r.file?`${r.route}/${r.file}`:''} |`).join('\n')}\n`);
+  const every=taken(),resting=every.filter(r=>r.waits),all=every.filter(r=>!r.waits).map(r=>({...r,score:doubt(r)})),list=all.filter(r=>r.score>=1).sort((a,b)=>b.score-a.score);
+  writeFileSync(join(out,'doubtful.md'),`# Doubtful by the Numbers, Worst First\n\n${list.length} of ${all.length} questions, ${new Set(all.map(r=>r.route)).size} routes. The first ${Math.min(list.length,LARGE)} are large on \`doubtful-sheet-1.jpg\` and on.\n\n| | Route, question | Scenario / stage | Why | Picture |\n| ---: | --- | --- | --- | --- |\n${list.map(r=>`| ${r.score.toFixed(1)} | ${r.route} ${r.n} | ${r.scenario} / ${r.stage??r.question} | ${(doubts(r).join('; ')||faults(r).join('; ')||`the picture's shape: ${r.numbers.bad}`).replace(/\|/g,'/')} | ${r.file?`${r.route}/${r.file}`:''} |`).join('\n')}\n${resting.length?`\n## Waits for the Owner\n\nLights alone, red and then green, nobody about: not taken, nothing to look at (\`--plain\` takes them). ${resting.length}: ${resting.map(r=>`${r.route} ${r.scenario}`).join(', ')}.\n`:''}`);
   if(!browser)return;
   for(const f of readdirSync(out))if(/^doubtful-sheet-\d+\.jpg$/.test(f))rmSync(join(out,f));
   await pairs(browser,list.slice(0,LARGE).filter(r=>r.file),3,k=>`doubtful-sheet-${k}.jpg`,k=>`Doubtful, worst first: sheet ${k}`,1100);
@@ -193,7 +195,7 @@ let base=o.base??'http://localhost:4173';
     server=spawn('npx',['vite','preview','--config','sim/vite.config.ts','--port','4173','--strictPort'],{stdio:'ignore',detached:true});
     for(let i=0;i<60&&!await fetch(base).then(r=>r.ok,()=>false);i++)await sleep(500);
   }
-  const {marker}=await import('./marks.mjs'),M=await marker(),waiting=ids.filter(id=>!(o.keep&&existsSync(join(out,`${id}.jsonl`))));let bad=0;
+  const {marker,waitsForOwner}=await import('./marks.mjs'),M=await marker(),waiting=ids.filter(id=>!(o.keep&&existsSync(join(out,`${id}.jsonl`))));let bad=0;
   for(const id of ids)if(!M.route(id)){console.log(`no route ${id}: ${M.ids.filter(x=>x.startsWith(id.split('-')[0])).join(' ')||'see src/decision/routes'}`);bad=1;if(waiting.includes(id))waiting.splice(waiting.indexOf(id),1)}
   const open=()=>chromium.launch({executablePath:process.env.PW_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--hide-scrollbars','--mute-audio']});
   const one=async id=>{
@@ -201,7 +203,7 @@ let base=o.base??'http://localhost:4173';
     // (A browser each: a place's memory is all given back.)
     const browser=await open();
     try{
-      const rows=await shoot(browser,id,{def:M.route(id),line:await M.place(id)},folder),made=await sheets(browser,id,rows,folder);
+      const rows=await shoot(browser,id,{def:M.route(id),line:await M.place(id),asked:Object.fromEntries(M.route(id).challenges.map(c=>[c.id,M.asked(c).length])),waiting:M.route(id).challenges.filter(waitsForOwner).map(c=>c.id)},folder),made=await sheets(browser,id,rows,folder);
       // (Last: a route with its line file is done, --keep.)
       writeFileSync(join(out,`${id}.jsonl`),rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
       list();if(BOTH)await doubtful(null);

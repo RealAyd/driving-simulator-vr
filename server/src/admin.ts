@@ -107,11 +107,8 @@ export class Admin{
     if(!a)return {error:'not-found'};
     const label=period==='life'?'Unlimited for life':period==='end'?'Unlimited ended':`Unlimited for ${DAYS[period]} days`;
     const r=await this.store.appendLedger({product:'simulator',accountId,type:'adjustment',sessionsDelta:0,amountPence:0,currency:'gbp',
-      actor:'admin',by,reason:`${label}: ${reason}`,idempotencyKey:`unlimited:${requestId}`});
-    if(r==='ok'){
-      const until=period==='life'?LIFETIME:period==='end'?new Date():passUntil(a.unlimitedUntil,{days:DAYS[period]!});
-      await this.store.updateAccount(accountId,{unlimitedUntil:until});
-    }
+      actor:'admin',by,reason:`${label}: ${reason}`,idempotencyKey:`unlimited:${requestId}`},
+      {pass:held=>period==='life'?LIFETIME:period==='end'?new Date():passUntil(held,{days:DAYS[period]!})});
     const now=(await this.store.findAccount({id:accountId}))!.unlimitedUntil;
     return {result:r==='ok'?'ok':'duplicate',unlimitedUntil:now&&now.getTime()>Date.now()?now.toISOString():null};
   }
@@ -139,9 +136,8 @@ export class Admin{
       if(apply){
         const r=await this.store.appendLedger({product:'simulator',accountId:a.id,type:'adjustment',sessionsDelta:0,amountPence:0,currency:'gbp',actor:'admin',by,
           reason:`Outage credit: ${minutes} minutes (${from.toISOString().slice(0,16)}Z to ${to.toISOString().slice(0,16)}Z)`,
-          idempotencyKey:`outage:${from.toISOString()}:${to.toISOString()}:${a.id}`});
+          idempotencyKey:`outage:${from.toISOString()}:${to.toISOString()}:${a.id}`},{pass:held=>new Date(Math.max(held?.getTime()??0,now)+lost)});
         result=r==='ok'?'ok':'duplicate';
-        if(r==='ok')await this.store.updateAccount(a.id,{unlimitedUntil:newUntil});
       }
       accounts.push({id:a.id,email:a.email,minutes,until:until.toISOString(),newUntil:newUntil.toISOString(),...(result?{result}:{})});
     }

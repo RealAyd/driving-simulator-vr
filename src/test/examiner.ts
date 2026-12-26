@@ -1,6 +1,9 @@
 import type {EventSink,Seconds,SimModule} from '../contracts';
 import {RoadNetwork,type RoadPos,type Route,type RouteLeg,type RouteStep} from './route';
 import {stopPlace} from './pullUp';
+import {pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
+import {canTurn} from './canTurn';
+import {standsAtLine} from '../assessment/giveWayLines';
 import {isTellMeAnswer,type ShowMeQuestion,type TellMeQuestion} from './vehicleChecks';
 import {Manoeuvre,isBayPark,type ManoeuvreFault,type ManoeuvreInput,type ManoeuvreKind} from './manoeuvres';
 
@@ -13,7 +16,9 @@ import {Manoeuvre,isBayPark,type ManoeuvreFault,type ManoeuvreInput,type Manoeuv
 
 export interface ExaminerLearner{x:number;z:number;heading:number;speed:number;
   /** Traffic stopped close in front (queueing, not pulling up). */
-  blocked?:boolean}
+  blocked?:boolean;
+  /** Stopped at a red light: waiting, not pulling up. */
+  atLights?:boolean}
 /** Told about each direction and how it went (the mock test assessor scores the manoeuvres). */
 export interface ExaminerListener{
   direction?(step:RouteStep):void;
@@ -25,17 +30,75 @@ export interface ExaminerListener{
   tellMe?(question:TellMeQuestion,correct:boolean,answer:string):void;
   /** The show me question was asked (while driving). */
   showMe?(question:ShowMeQuestion):void;
-  /** A manoeuvre (or the emergency stop) was asked for, and how it went once finished. */
+  /** A manoeuvre (or the emergency stop) was asked for, and how it went once finished (`skipped`: not done, no place for it
+   * or driven past it). */
   manoeuvreStart?(kind:ManoeuvreKind):void;
-  manoeuvreDone?(kind:ManoeuvreKind,faults:readonly ManoeuvreFault[],notes:readonly string[]):void;
+  manoeuvreDone?(kind:ManoeuvreKind,faults:readonly ManoeuvreFault[],notes:readonly string[],skipped?:boolean):void;
 }
 
-/** Preview and examiner must make the same choice on roads with few turns. */
+/** So many routes are looked at for a mock test (a small area has few good ones); one that scores this near its length is taken. */
+const TRIES=24,GOOD=.9;
+/** Metres driven for the first time count whole, the second time this much; more often than that, against the route. */
+const SECOND=.4,MORE=-.5,PIECE=10;
+/** After the last direction the road carries on at least this far with no turn (metres): room to be asked to pull up, and to do it.
+ * Without it a route counts this much less; so far on the way is planned. */
+const PULL_UP_ROOM=175,NO_ROOM=400,ONWARD=320;
+/** The last direction has at least this much road after it (metres). */
+const ROAD_AFTER=20;
+
+/**
+ * A mock test's way: the longest of several with the least driven again, ending where there is road enough to pull up. Preview and
+ * examiner must make the same choice, so all of it goes by the seed.
+ */
 export function planMock(net:RoadNetwork,pos:RoadPos,length:number,seed:number):Route{
-  const route=net.plan(pos,length,seed);
-  return route.steps.length<length/600
-    ?net.planFor(pos,length,seed,r=>r.steps.length+r.length/length,8):route;
+  let best:Route|null=null,most=-Infinity;
+  for(let k=0;k<TRIES;k++){
+    // (The usual mix first, no street again: in most towns that is a whole test.)
+    const {route,score}=ended(net,net.plan(pos,length+NO_ROOM,seed+k*7919,{canTurn:legs=>canTurn(net,legs),...(k<4?{}:{again:true})}));
+    if(score>most){best=route;most=score}
+    if(most>=length*GOOD)break;
+  }
+  return best??net.plan(pos,length,seed);
 }
+/** A route up to where it is best ended, and what it is worth (metres). */
+function ended(net:RoadNetwork,route:Route):{route:Route;score:number}{
+  const driven=new Map<string,number>(),worth:number[]=[],ends:number[]=[];
+  let sum=0,so=0;
+  for(const l of route.legs){
+    const from=Math.min(l.from,l.to),to=Math.max(l.from,l.to);
+    for(let p=Math.floor(from/PIECE);p*PIECE<to;p++){
+      const key=`${l.road.id}|${p}`,n=driven.get(key)??0,m=Math.min(to,(p+1)*PIECE)-Math.max(from,p*PIECE);
+      driven.set(key,n+1);sum+=m*(n===0?1:n===1?SECOND:MORE);
+    }
+    ends.push(so+=to-from);worth.push(sum);
+  }
+  let best:{route:Route;score:number}={route,score:route.length>0?-NO_ROOM:-Infinity};
+  route.steps.forEach((s,i)=>{
+    const leg=ends.findIndex(e=>Math.abs(e-s.distance)<.5),next=route.legs[leg+1];
+    if(leg<0||!next)return;
+    const legs=onward(net,{road:next.road,dir:next.dir,along:next.from});
+    // (Not with a turn into a road of a few metres: with no way beyond it the car drove past, to the end of the close, and stood there.)
+    if(lengthOf(legs)<ROAD_AFTER)return;
+    const score=worth[leg]!-(roomToPullUp(legs)?0:NO_ROOM);
+    if(score>best.score)best={route:{steps:route.steps.slice(0,i+1),legs:[...route.legs.slice(0,leg+1),...legs],length:s.distance},score};
+  });
+  return best;
+}
+const lengthOf=(legs:readonly RouteLeg[])=>legs.reduce((n,l)=>n+Math.abs(l.to-l.from),0),roomToPullUp=(legs:readonly RouteLeg[])=>lengthOf(legs)>=PULL_UP_ROOM;
+/** Whether a route ends where there is road enough to be asked to pull up, and to do it. */
+export const endsWithRoom=(net:RoadNetwork,route:Route):boolean=>{const l=route.legs.at(-1);return !!l&&roomToPullUp(onward(net,{road:l.road,dir:l.dir,along:l.from}))};
+/** On along the road, short of its end where it leads nowhere (the barrier at the edge of the area, a hedge), and short of where it
+ * turns: nobody is told of a turn after the last direction. */
+function onward(net:RoadNetwork,pos:RoadPos):RouteLeg[]{
+  const {legs,ends}=net.wayAhead(pos,null,ONWARD),turn=legs.findIndex((l,i)=>i>0&&turned(legs[i-1]!,l)>.6),on=turn<0?legs:legs.slice(0,turn),last=on.at(-1);
+  return turn<0&&!ends||!last?on:[...on.slice(0,-1),{...last,to:last.to-last.dir*Math.min(SHORT_OF_END,Math.abs(last.to-last.from)/2)}];
+}
+const SHORT_OF_END=14;
+/** How much the way turns from one leg to the next (radians). */
+const turned=(a:RouteLeg,b:RouteLeg)=>{
+  const p=pointAtAlong(a.road,a.to).direction,q=pointAtAlong(b.road,b.from).direction,d=(p.x*q.x+p.z*q.z)*a.dir*b.dir;
+  return Math.acos(Math.max(-1,Math.min(1,d)));
+};
 
 export const TELL_ME_INTRO='Before we start, I\'m going to ask you a vehicle safety question.';
 export const BRIEFING='This is your mock driving test. Please follow the road ahead, unless traffic signs direct you otherwise or I ask you to turn. I\'ll give you directions in good time. Move off when you\'re ready.';
@@ -47,10 +110,24 @@ export const REDIRECT='That\'s fine, I\'ll give you new directions.';
 const ANNOUNCE=70;
 /** A manoeuvre is asked for only this far (metres) from the next junction on the route: room to do it. */
 const QUIET=90;
+/** The manoeuvre asked for instead of one the streets have no place for. */
+const OTHER:Partial<Record<ManoeuvreKind,ManoeuvreKind>>={'parallel-park':'pull-up-right','pull-up-right':'parallel-park'};
+/** A link after a junction: the road that begins within this far of it is still where that turn leads (metres). */
+const LINK=45;
+/** Standing this long at the kerb behind stopped traffic is having pulled up there, not queueing (s). */
+const QUEUE=30;
+/** And this long at a give way line, waiting for whoever is coming. */
+const AT_LINE=15;
 /** A junction this close after the one just announced (metres along the route) is announced with it. */
 const CLOSE_AFTER=90;
 /** A junction this close after another: the learner is through the first one sooner (and may be into this one). */
 const QUICK_AFTER=40;
+
+/** After the last manoeuvre of a lesson on them (metres), and how often its route is made longer for one with no room yet. */
+const LAST_STRETCH=300,LONGER=4;
+/** Pulling up is asked for this far after the last turn (metres). */
+const PULL_UP_AFTER=60;
+
 
 export class Examiner implements SimModule{
   readonly id='examiner';
@@ -64,6 +141,14 @@ export class Examiner implements SimModule{
   /** The manoeuvre being done (phase 'manoeuvre'). */
   manoeuvre:Manoeuvre|null=null;
   private manoeuvresDone=0;
+  /** Asked for without being done (driven past, no straight for the emergency stop), and times the route was made longer for
+   * one still to ask for. */
+  private tries=0;
+  private longer=0;
+  /** Metres of the route after its last direction. */
+  private tail=0;
+  /** When a place for the next manoeuvre was last looked for. */
+  private placeTried=0;
   /** The last thing said (the Task button repeats it). */
   lastSaid='';
   private time=0;
@@ -76,6 +161,8 @@ export class Examiner implements SimModule{
   private lastRedirect=-Infinity;
   private stoppedFor=0;
   private sincePullUp=0;
+  /** The metres of the test done before the way now followed was planned. */
+  private planFrom=0;
   private routeDone=0;
   private pullUpAsked=false;
   private tellMeAsked=false;
@@ -96,6 +183,11 @@ export class Examiner implements SimModule{
     planner?:(start:RoadPos,target:number,seed:number)=>Route;
     /** What is said to begin, to ask for the pull-up, and at the end (an instructor's words on a lesson). */
     words?:{briefing?:string;pullUp?:string;end?:string};
+    /** A junction to be told on its own, not with the one close after it (how to signal there is said with it). */
+    alone?:(step:RouteStep)=>boolean;
+    /** Driven to the route's end before the pull-up, not only to its last direction (what the lesson is about may be on the
+     * road after it). */
+    toTheEnd?:boolean;
     /** Manoeuvres to ask for, in order, spread over the drive (manoeuvres.ts), and what they need from the car. */
     manoeuvres?:readonly ManoeuvreKind[];
     manoeuvreInput?:Omit<ManoeuvreInput,'say'>;
@@ -115,15 +207,17 @@ export class Examiner implements SimModule{
     const pos=this.net.locate(l.x,l.z,l.heading);
     if(!pos)return false;
     const route=this.options.planner?this.options.planner(pos,length,seed):planMock(this.net,pos,length,seed);
-    this.steps=route.steps;this.legs=route.legs;
+    this.tail=route.length-(route.steps.at(-1)?.distance??0);
+    // (Nowhere to be sent from here: on along the road, for as far as it goes.)
+    this.steps=route.steps;this.legs=route.legs.length?route.legs:onward(this.net,pos);this.planFrom=this.routeDone;
     this.index=0;this.toldAhead=-1;this.spoken=false;this.near=false;this.offRoute=0;this.closest=Infinity;
     this.options.onPlan?.();
     return true;
   }
 
   reset():void{
-    this.time=0;this.phase=this.options.tellMe?'tell-me':'briefing';this.stoppedFor=0;this.sincePullUp=0;this.routeDone=0;this.lastSaid='';this.pullUpAsked=false;
-    this.tellMeAsked=false;this.showMeAsked=false;this.sinceDirection=0;this.lastRedirect=-Infinity;this.manoeuvre=null;this.manoeuvresDone=0;
+    this.time=0;this.planFrom=0;this.phase=this.options.tellMe?'tell-me':'briefing';this.stoppedFor=0;this.sincePullUp=0;this.routeDone=0;this.lastSaid='';this.pullUpAsked=false;
+    this.tellMeAsked=false;this.showMeAsked=false;this.sinceDirection=0;this.lastRedirect=-Infinity;this.manoeuvre=null;this.manoeuvresDone=0;this.tries=0;this.longer=0;this.placeTried=0;
     this.plan(this.options.target,this.options.seed);
   }
 
@@ -133,6 +227,19 @@ export class Examiner implements SimModule{
     if(this.phase!=='tell-me'||!q)return;
     this.options.listener?.tellMe?.(q,isTellMeAnswer(q,answer),answer);
     this.phase='briefing';this.time=0;
+  }
+
+  /** Standing at the line at the end of a road: giving way, not pulling up there. */
+  private atLine(l:ExaminerLearner):boolean{return this.stoppedFor<=AT_LINE&&standsAtLine(this.net.location,l)}
+
+  /** Whether a road is one the way goes on to just after a junction (into a short link first, the road beyond it is where the car soon is). */
+  private goesOnto(step:RouteStep,pos:RoadPos):boolean{
+    let so=0;
+    for(const l of this.legs){
+      if(so>step.distance-.5&&so<step.distance+LINK&&l.road===pos.road&&l.dir===pos.dir)return true;
+      so+=Math.abs(l.to-l.from);
+    }
+    return false;
   }
 
   /** Say the current direction (or the last thing said) again. */
@@ -162,14 +269,18 @@ export class Examiner implements SimModule{
         this.manoeuvre=null;
         const only=!!this.options.manoeuvresOnly;
         // (A bay park with no free bay: nothing else to try in the car park, so the drive ends.)
-        if(only&&m.skipped){if(isBayPark(m.kind)){this.phase='stopping';this.time=0;this.say(this.endWords)}else{this.phase='driving';this.sinceDirection=0}return}
-        this.manoeuvresDone++;
-        this.options.listener?.manoeuvreDone?.(m.kind,m.faults,m.notes);
-        this.options.events.emit('examiner.manoeuvre',{kind:m.kind,done:true,faults:m.faults.length});
+        if(only&&m.skipped&&isBayPark(m.kind)){this.phase='stopping';this.time=0;this.say(this.endWords);return}
+        // Not done, on a lesson: asked for again further on (once more, on a lesson with others to come).
+        const again=m.skipped&&!!this.options.words&&(only||++this.tries<2);
+        if(!again){this.manoeuvresDone++;this.tries=0}
+        this.options.listener?.manoeuvreDone?.(m.kind,m.faults,m.notes,m.skipped);
+        this.options.events.emit('examiner.manoeuvre',{kind:m.kind,done:!m.skipped,faults:m.faults.length});
         if(only&&this.manoeuvresDone>=(this.options.manoeuvres?.length??0)){this.phase='stopping';this.time=0;this.say(this.endWords);return}
         // On from here: the rest of the route planned from where the car now is.
         this.phase='driving';this.sinceDirection=0;
-        this.plan(Math.max(600,this.options.target-this.routeDone),this.options.seed+101*this.manoeuvresDone);
+        // (A lesson on them, all done: a last short stretch.)
+        const all=!!this.options.words&&this.manoeuvresDone>=(this.options.manoeuvres?.length??0);
+        this.plan(all?LAST_STRETCH:Math.max(600,this.options.target-this.routeDone),this.options.seed+101*this.manoeuvresDone+13*this.tries);
       }
       return;
     }
@@ -185,11 +296,14 @@ export class Examiner implements SimModule{
       // (A bay park on its own: asked for at once, from a standstill in the car park's aisle.)
       const atOnce=!!next&&!!this.options.manoeuvresOnly&&isBayPark(next);
       if(next&&input&&(atOnce||(this.options.manoeuvresOnly||this.index>=Math.max(1,share))&&this.sinceDirection>3&&l.speed>3&&!this.spoken&&(!step||Math.hypot(l.x-step.at.x,l.z-step.at.z)>QUIET))){
-        this.manoeuvre=new Manoeuvre(next,{...input,say:text=>this.say(text)});
-        this.phase='manoeuvre';
-        this.options.listener?.manoeuvreStart?.(next);
-        this.options.events.emit('examiner.manoeuvre',{kind:next,done:false});
-        return;
+        const kind=atOnce?next:this.manoeuvreHere(next,input,l);
+        if(kind){
+          this.manoeuvre=new Manoeuvre(kind,{...input,say:text=>this.say(text)});
+          this.phase='manoeuvre';
+          this.options.listener?.manoeuvreStart?.(kind);
+          this.options.events.emit('examiner.manoeuvre',{kind,done:false});
+          return;
+        }
       }
       // The show me question: once, after the first manoeuvre, on a quiet stretch (moving, nothing to do for a while).
       const q=this.options.showMe;
@@ -199,6 +313,8 @@ export class Examiner implements SimModule{
         this.options.events.emit('examiner.question',{kind:'show-me',id:q.id});
         this.options.listener?.showMe?.(q);
       }
+      // A manoeuvre of the lesson still to ask for (nowhere had room for it): further on for a place that has.
+      if(!step&&next&&this.options.words&&this.longer<LONGER){this.longer++;this.plan(600,this.options.seed+59*this.longer);if(this.steps.length)return}
       if(!step){this.phase='pull-up';this.sincePullUp=0;return}
       // (From the ring's edge at a roundabout bigger than a mini: its middle is tens of metres from where cars go.)
       const ring=step.kind==='roundabout'?this.net.location.junctions.find(j=>j.id.startsWith('ring-')&&Math.hypot(j.position.x-step.at.x,j.position.z-step.at.z)<2):undefined;
@@ -209,7 +325,7 @@ export class Examiner implements SimModule{
         // The next junction straight after this one (too close to be told after this turn in good time): both at
         // once, as examiners do ("Take the next road on the left, then at the end of the road, turn right").
         const after=this.steps[this.index+1];
-        if(after&&after.distance-step.distance<CLOSE_AFTER){
+        if(after&&after.distance-step.distance<CLOSE_AFTER&&!this.options.alone?.(step)){
           this.say(`${step.say} ${/^Then /.test(after.say)?after.say:`Then ${after.say[0]!.toLowerCase()}${after.say.slice(1)}`}`);
           this.toldAhead=this.index+1;
         }else this.say(step.say);
@@ -228,13 +344,15 @@ export class Examiner implements SimModule{
         // On the road asked for, and along it (not crossing near it, or off the end of the map beside it); or
         // already into the next one close after it.
         const along=(pos.fit?.alignment??1)>.7&&(pos.fit?.distance??0)<8;
-        const followed=along&&(this.key(pos.road)===this.key(step.to.road)||quick&&this.key(pos.road)===this.key(after!.to.road));
+        const followed=along&&(this.key(pos.road)===this.key(step.to.road)||this.goesOnto(step,pos)||quick&&this.key(pos.road)===this.key(after!.to.road));
         // Still crossing (the far carriageway of a dual carriageway, turning right) or on a short link in the
         // junction (a slip or a stub between carriageways, often unnamed): not decided until it is along a road
         // proper, or well past.
-        if(!followed&&(!along||!pos.road.name||this.net.length(pos.road)<40)&&d<this.closest+60)return;
+        // (Nor where the road asked for has not yet parted from the one the car seems to be on: a fork, "bear right".)
+        const together=sampleRoad(step.to.road,l.x,l.z).distance<roadHalfWidth(step.to.road)+1;
+        if(!followed&&(!along||!pos.road.name||this.net.length(pos.road)<40||together)&&d<this.closest+60)return;
         this.options.listener?.done?.(step,followed);
-        this.routeDone=Math.max(this.routeDone,step.distance);
+        this.routeDone=this.planFrom+step.distance;
         if(followed){
           this.index++;this.spoken=false;this.near=false;this.offRoute=0;this.closest=Infinity;
           // Already told (with the last one): it counts as given now, without saying it again.
@@ -245,7 +363,7 @@ export class Examiner implements SimModule{
             this.options.listener?.direction?.(next);
             // And the one after it, if that is close too (three junctions in a row): told now.
             const after=this.steps[this.index+1];
-            if(after&&after.distance-next.distance<CLOSE_AFTER){
+            if(after&&after.distance-next.distance<CLOSE_AFTER&&!this.options.alone?.(next)){
               this.say(/^Then /.test(after.say)?after.say:`Then ${after.say[0]!.toLowerCase()}${after.say.slice(1)}`);
               this.toldAhead=this.index+1;
             }
@@ -269,7 +387,7 @@ export class Examiner implements SimModule{
       // Some distance after the last turn, then the request (sooner if the road ahead ends: never driven into a
       // dead end or off the edge of the map to find a place).
       const pos=this.pullUpAsked?null:this.net.locate(l.x,l.z,l.heading);
-      if((this.sincePullUp>60||!!pos&&this.net.roomAhead(pos)<120)&&!this.pullUpAsked){
+      if((this.sincePullUp>Math.max(PULL_UP_AFTER,this.options.toTheEnd?this.tail:0)||!!pos&&this.net.roomAhead(pos)<120)&&!this.pullUpAsked){
         this.pullUpAsked=true;
         this.say(this.pullUpWords);
         this.options.events.emit('examiner.direction',{text:this.pullUpWords,turn:'pull-up'});
@@ -283,12 +401,12 @@ export class Examiner implements SimModule{
         this.sincePullUp=0;
       }
       if(this.pullUpAsked){
-        this.stoppedFor=l.speed<.3?this.stoppedFor+dt:0;
+        this.stoppedFor=l.speed<.3&&!l.atLights?this.stoppedFor+dt:0;
         // Stopped at the side of the road; or stopped a while out in the road with nothing in front (a poor
         // place, but it is where the learner chose). Waiting in a queue is not pulling up.
         const place=stopPlace(this.net.location,l.x,l.z,l.heading);
         const atSide=!!place&&!place.rightSide&&place.kerbGap<1.6;
-        if(this.stoppedFor>2&&(atSide||this.stoppedFor>6&&!l.blocked)){
+        if(this.stoppedFor>(atSide?l.blocked?QUEUE:this.atLine(l)?AT_LINE:2:6)&&(atSide||!l.blocked)){
           this.phase='stopping';this.time=0;
           this.options.listener?.pulledUp?.();
           this.say(this.endWords);
@@ -299,9 +417,23 @@ export class Examiner implements SimModule{
     if(this.phase==='stopping'&&this.time>2.5){this.phase='finished';this.options.onComplete()}
   }
 
+  /**
+   * The manoeuvre to ask for here, if there is a place for it just ahead (asked a few times a second; null: not yet, drive on). A
+   * test has one of the parallel park and pulling up on the right: once two thirds of the way round with nowhere for the one
+   * chosen, whichever the street has room for. (A lesson asks for its own.)
+   */
+  private manoeuvreHere(kind:ManoeuvreKind,input:Omit<ManoeuvreInput,'say'>,l:ExaminerLearner):ManoeuvreKind|null{
+    if(this.time-this.placeTried<.3)return null;
+    this.placeTried=this.time;
+    const can=(k:ManoeuvreKind)=>Manoeuvre.canAsk(k,input.location,input.parked,l);
+    if(can(kind))return kind;
+    const other=this.options.words?undefined:OTHER[kind];
+    return other&&this.index>=this.steps.length*2/3&&can(other)?other:null;
+  }
+
   private redirect(step:RouteStep){
     this.options.events.emit('examiner.redirected',{expected:step.to.road.name??step.to.road.id});
-    const remaining=Math.max(700,this.options.target-this.routeDone);
+    const remaining=Math.max(300,this.options.target-this.routeDone);
     // "That's fine…" once in a while; new directions soon after the last just give the next direction.
     const reassure=this.time-this.lastRedirect>60;
     this.lastRedirect=this.time;

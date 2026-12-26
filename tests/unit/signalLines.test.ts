@@ -59,6 +59,38 @@ describe('one stop line for each way in at lights',()=>{
 });
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
+describe('lights in mid-road where the map has no crossing',()=>{
+  const bare=(stops:Array<[number,1|-1]>)=>{const l=street(stops,80,'crossing');l.crossings=[];l.signals[0]!.crossings=[];oneStopLine(l);return l};
+  const painted=(l:Location,kind:string)=>new RoadPaint(l).markings.filter(m=>m.kind===kind&&m.strokes.length);
+  it('have the studs between the two ways\' lines, and zig-zags on the way to each',()=>{
+    const l=bare([[76,1],[84,-1]]),[studs]=l.signals[0]!.studs!;
+    expect(studs!.along).toBeCloseTo(80);expect(lines(l).map(q=>q.x).sort()).toEqual([76,84]);
+    expect(painted(l,'crossing')).toHaveLength(1);
+    const xs=painted(l,'zigzag').flatMap(m=>m.strokes.flatMap(q=>[q.a.x,q.b.x]));
+    expect(xs.length).toBeGreaterThan(0);
+    // (Outside the lines, 8 m of them each way.)
+    expect(xs.every(x=>x<76&&x>67||x>84&&x<93)).toBe(true);
+  });
+  it('both ways\' lights at one point: the lines are drawn back to make room; doing it again changes nothing',()=>{
+    const l=bare([[80,1],[80,-1]]);
+    expect(lines(l).sort((a,b)=>a.x-b.x)).toEqual([{x:76.5,east:1},{x:83.5,east:-1}]);
+    const was=JSON.stringify(l.signals);oneStopLine(l);expect(JSON.stringify(l.signals)).toBe(was);
+  });
+  it('at the end of the road: the line with road behind it goes back for both, and nothing is painted on another',()=>{
+    const l=bare([[1,-1]]),[a,b]=lines(l).map(q=>q.x).sort((p,q)=>p-q);
+    expect(b!-a!).toBeCloseTo(7);expect(overlaps(new RoadPaint(l).all())).toEqual([]);
+  });
+  it('none where the map has a zebra there',()=>{
+    const l=street([[76,1],[84,-1]],80,'crossing');l.crossings[0]!.kind='zebra';l.signals[0]!.crossings=[];oneStopLine(l);
+    expect(l.signals.every(g=>!g.studs)).toBe(true);
+  });
+  it('one way only: beyond its line',()=>{
+    const l=bare([[80,1]]);l.signals[0]!.studs!.forEach(c=>expect(c.along).toBeGreaterThan(80));
+    expect(painted(l,'crossing').length).toBeGreaterThan(0);
+  });
+  it('a crossing at a junction\'s lights has no zig-zags',()=>{const l=street([[70,1]],80);oneStopLine(l);expect(painted(l,'zigzag')).toHaveLength(0)});
+});
+
 describe('in the scenes',()=>{
   it.each(['upton-route-1','st-albans-route-1','forfar-route-1','glasgow-baillieston-route-1','worksop-route-1'])('%s: no way in has two lines, and nobody waits on a crossing',async id=>{
     const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');

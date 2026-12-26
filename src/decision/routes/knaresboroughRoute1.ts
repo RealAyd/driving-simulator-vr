@@ -288,7 +288,8 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       instructAt:p(-646.8,-307.2),
       // (Set going as the car comes along York Road, so they are crossing as the car arrives, whatever held it up.)
       starts:[{actor:'lights-pedestrian',at:p(-646.8,-307.2),delay:0}],
-      lights:p(-744.8,-307.5),lightsAll:true,
+      // (Not all of them green together: the way out of the tight left turn is across Wetherby Road's lane, whose traffic had green too.)
+      lights:p(-744.8,-307.5),
       endAt:p(-733.1,-280.6),
       // The lights, the crossing at the mouth of Wetherby Road (short of its stop line, where its traffic waits), and York
       // Road on both sides of the junction.
@@ -474,7 +475,7 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
         approach:{pause:{kind:'moving',at:p(-437.1,239.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Grimbald Bridge lights.'},
         line:{pause:{kind:'stop',at:p(-415.9,259.3)},lights:'red',when:{actor:'bridge-car',at:p(-398.8,280.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(-415.9,259.3)},lights:'red',when:{actor:'bridge-car',at:p(-433.6,247.1)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-415.9,259.3)},lights:'red',when:{actor:'bridge-car',at:p(-424.7,255.2)},frame:{yaw:0,pitch:30},
           state:'Still at the lights.'}
       },
       stages:[

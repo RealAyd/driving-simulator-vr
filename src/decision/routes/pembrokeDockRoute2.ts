@@ -174,11 +174,11 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
     {from:p(-529.99,460.51),to:p(-504.74,454),left:-1},
     // Into and out of the Pier Road roundabout from Western Way, and out of the Pembroke Ferry roundabout on to Waterloo
     // Road: kept in from the splitter islands' bollards on the right.
-    {from:p(76.8,54.78),to:p(100.72,55.64),left:.8},{from:p(711.17,-476.17),to:p(710.91,-459.34),left:.8},
-    {from:p(99.89,62.69),to:p(73.68,57.11),left:.6},
+    
+    
     // Coming back along London Road into the Pier Road roundabout: taken wider before the left kink at the entry, which
     // the car cut on to the pavement.
-    {from:p(105.3,70.6),to:p(100,64.5),left:-.6},
+    
     // Pulled in to the kerb on Waterloo Road, short of Shropshire Road (no cars parked along it in the scene).
     {from:p(740.8,-333.7),to:p(746.7,-310.5),left:0.8}],
   actors:[
@@ -201,7 +201,8 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       where:'Admiralty Way at the mini-roundabout, left into Meyrick Owen Way',
       instruction:'At the mini-roundabout, turn left, please.',
       instructAt:p(-775.72,236.72),
-      starts:[{actor:'whites-car',at:p(-775.72,236.72),delay:0}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'whites-car',at:p(-786.2,278.3),delay:0}],
       endAt:p(-761.19,333.29),
       // The mini-roundabout, Whites Farm Way to the right, where the red car comes from, and Melville Terrace, where it goes.
       quiet:[{x:-800,z:326,radius:16},{x:-840,z:314,radius:30},{x:-808,z:360,radius:22},{x:-770,z:332,radius:18}],

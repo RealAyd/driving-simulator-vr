@@ -83,7 +83,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       // (The brown car set going as the car comes to the edge of the road (started nearer, so it comes along as the car
       // stops there): set going earlier, it came on unpaced while the car waited at the footway for the pedestrian, the
       // moment's road user then, and had gone by before the car reached the edge of the road.)
-      starts:[{actor:'tc-pedestrian',at:p(-71.8,-616.6),delay:0},{actor:'tc-car',at:p(-54.6,-592.2),delay:0}],
+      starts:[{actor:'tc-pedestrian',at:p(-71.8,-616.6),delay:0},{actor:'tc-car',at:p(-56.9,-595.4),delay:0}],
       endAt:p(-65.3,-573.8),
       // The way out, Winn Gardens both ways, and Middlewood Road where the brown car turns in.
       quiet:[{x:-52,z:-588,radius:26},{x:-82,z:-566,radius:24},{x:-120,z:-595,radius:30}],
@@ -290,7 +290,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       where:'Wadsley Lane, past Braemore Road',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-86,262.3),
-      starts:[{actor:'wadsley-car',at:p(-216.2,303.4),delay:0}],
+      starts:[{actor:'wadsley-car',at:p(-86,262.3),delay:0}],
       endAt:p(8.3,271.5),
       selfCancel:false,
       quiet:[{x:0,z:271,radius:34}],
@@ -347,7 +347,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(8.3,271.5),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'wadsley-car',at:p(-216.2,303.4),delay:0}],
+      starts:[{actor:'wadsley-car',at:p(-86,262.3),delay:0}],
       endAt:p(53,276.5),
       // (Kept quiet on to Marlcliffe Road and Dunella Road, where the grey car turns off: one pulling out there would
       // meet the car face to face.)

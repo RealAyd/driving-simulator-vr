@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Stone Bridge roundabout.'}},
   'nevilles-cross-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-102.2,-1802.1)},lights:'red',when:{actor:'nevilles-cross-pedestrian',at:p(-79.1,-1827.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Neville\'s Cross Bank, the crossing at the lights just ahead, at red.'}},
-  'quarryheads-emerge':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1236.4,-1470.2)},when:{actor:'emerge-car',at:p(1274.8,-1480.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'quarryheads-emerge':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1235.7,-1472.6)},when:{actor:'emerge-car',at:p(1274.8,-1480.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting at the crossroads to turn right on to South Road.'}},
   // (At the line: the traffic coming down the A167 is in view only from the entry.)
   'cock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(205.8,282.2)},when:{actor:'cock-car',at:p(181,264.2)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -59,7 +59,8 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-1148.5,663.7],[-1304.8,461.9],[-1347.8,91.9],[-870.8,-604.1],[-269,-1519],[48,-1883],[452,-2072],[592,-2048],[746,-1735],
     [1012,-1408],[1108,-1145],[628,-461],[307,95],[340.1,1525.9],[369.1,2075.9],[-47,2243],[-1314,1409],[-1112.8,1087.9]]),
   // Pulled in to the kerb on Quarry Heads Lane, between Pimlico and the Quarryheads Lane roundabout (no cars parked).
-  shifts:[{from:p(804.6,-1624.7),to:p(812.3,-1606.3),left:.6},{from:p(-440.9,-1258.1),to:p(-437.1,-1299.2),left:.9},
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(804.6,-1624.7),to:p(812.3,-1606.3),left:.6},
     // (Waiting at the end of Quarryheads Lane: room for the car that turns in beside it.)
     {from:p(1228.6,-1467.9),to:p(1236.6,-1470.3),left:.3}],
   actors:[
@@ -389,8 +390,8 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:1275,z:-1480,radius:14},{x:1240,z:-1470,radius:16},{x:1222,z:-1428,radius:24},{x:1253,z:-1496,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(1204.4,-1462.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Quarryheads Lane.'},
-        centre:{pause:{kind:'stop',at:p(1236.4,-1470.2)},when:{actor:'emerge-car',at:p(1274.8,-1480.0)},frame:{yaw:-10,pitch:30},state:'Waiting at the crossroads to turn right on to South Road.'},
-        clear:{pause:{kind:'stop',at:p(1236.4,-1470.2)},when:{actor:'emerge-car',at:p(1216.9,-1463.2)},frame:{yaw:-10,pitch:30},state:'Still waiting at the crossroads to turn right on to South Road.'}
+        centre:{pause:{kind:'stop',at:p(1235.7,-1472.6)},when:{actor:'emerge-car',at:p(1274.8,-1480.0)},frame:{yaw:-10,pitch:30},state:'Waiting at the crossroads to turn right on to South Road.'},
+        clear:{pause:{kind:'stop',at:p(1235.7,-1472.6)},when:{actor:'emerge-car',at:p(1216.9,-1463.2)},frame:{yaw:-10,pitch:30},state:'Still waiting at the crossroads to turn right on to South Road.'}
       },
       stages:[
         {
@@ -413,13 +414,13 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The blue car was coming along Stockton Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The blue car was coming towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the blue car coming along Stockton Road towards you has priority over you turning right.'
+          explain:'Wait: the blue car coming towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

@@ -299,5 +299,6 @@
   {"centre": "ballater", "colours": ["#f59e0b"]},
   {"centre": "ullapool", "colours": ["#38bdf8"]},
   {"centre": "duns", "colours": ["#facc15"]},
-  {"centre": "campbeltown", "colours": ["#34d399"]}
+  {"centre": "campbeltown", "colours": ["#34d399"]},
+  {"centre": "paisley", "colours": ["#34d399"]}
 ]

@@ -39,7 +39,7 @@ export const LEIGHTON_BUZZARD_STANBRIDGE_ROAD_ROUTE_1:DecisionRoute=withTurnButt
   briefing:'Leighton Buzzard: Leighton Road and Stanbridge Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-30,z:-94.5,headingDeg:270},
   through:pts([[-90,0],[-300,25],[-650,-110],[-900,-150],[-1012,-80],[-900,-150],[-650,-110],[-300,25],[-90,0],[-40,-90]]),
-  shifts:[{from:p(-884.3,2.6),to:p(-882.2,-9.2),left:-0.75},{from:p(-525.6,-14.8),to:p(-537.7,-13.9),left:0.7},{from:p(-769,-163.4),to:p(-759.1,-163.7),left:0.35},{from:p(-741.7,-162.1),to:p(-731.3,-159.4),left:1},{from:p(-537.9,-21.3),to:p(-525.6,-17.4),left:-0.4},{from:p(-442.5,-4.3),to:p(-409.8,0.1),left:.5}],
+  shifts:[{from:p(-884.3,2.6),to:p(-882.2,-9.2),left:-0.75},{from:p(-442.5,-4.3),to:p(-409.8,0.1),left:.5}],
   actors:[
     {id:'leighton-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEIGHTON_CAR)},
     {id:'leighton-road-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(LEIGHTON_ROAD_PEDESTRIAN)},

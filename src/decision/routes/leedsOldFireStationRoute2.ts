@@ -57,7 +57,8 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
   // back west, right at the Gipton Approach lights, and Gipton Approach to the car park.
   through:pts([[-496.6,388.9],[-401.6,323.9],[-201.6,143.9],[-40,330],[150,320],[700,10],[300,250],[-150,478],[-501.6,415.9],[-521.6,393.9]]),
   // Out of the car park clear of the kerb tip between its way out and the gap across (as route 1). Kept out from the island tip turning right at the end of Gipton Approach (the car crossed it), and clear of the street-name post turning right off York Road into it. Pulled in to the kerb on York Road.
-  shifts:[{from:p(-492,395.1),to:p(-487.3,396.6),left:1.5},{from:p(-126,80),to:p(-110.8,88.1),left:0.8},{from:p(-543.4,487.7),to:p(-548,480.6),left:1},{from:p(244.1,262.1),to:p(265.5,249.0),left:.5}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-492,395.1),to:p(-487.3,396.6),left:1.5},{from:p(-126,80),to:p(-110.8,88.1),left:0.8},{from:p(244.1,262.1),to:p(265.5,249.0),left:.5}],
   actors:[
     // Behind the car along York Road, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

@@ -1,7 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,nearRoad,roadsNear,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
-import {dividerOf} from './roadLanes';
+import {dividerOf,lanesOn} from './roadLanes';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
 import {all,type Steps} from './steps';
 
@@ -24,6 +24,8 @@ export interface JunctionMouth{
   main:Road;
   /** The main road's other piece, where the map splits it at this junction (a new speed limit, a new name). */
   main2?:Road;
+  /** It goes over the main road here, to come out on another just beyond (`main2`): the line is before the first. */
+  crosses?:true;
   /** The road's last piece is too short for the triangle before the line (and for traffic to stop on). */
   short?:true;
   kind:'give-way'|'stop';
@@ -265,6 +267,10 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
         if(ba===null||bc===null)continue;
         skew=(bc-ba)/(c-a);back=ba-skew*a;
       }
+      // The near half of a dual carriageway, say, crossed with no room for a car between it and the road it comes out on: the line is
+      // before that one, not alone out in the middle of the road.
+      const over=ring?.roads.has(main)?null:crossedBefore(location,road,atEnd,atEnd?len-back:back,[main,main2,piece,whole?.on]);
+      if(over){back=(atEnd?len-over.along:over.along)+roadHalfWidth(over.road)+.5;main2=main;main=over.road}
       // (On the last piece, where it is long enough for the line; otherwise on the one before.)
       const short=own<12&&back<own-1;
       if(back>len-(short||told?1:6)||whole&&!short&&whole.on.oneway!==piece.oneway)continue;
@@ -274,10 +280,31 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       // (`road` runs the way of the last piece, that piece at its junction end; the one before may run the other way.)
       const lineAlong=on?(end2?on.rest+own-back:back-own):atEnd?own-back:back;
       out.push({id:`mouth-${piece.id}-${atEnd?'end':'start'}`,road:on?on.on:piece,atEnd:end2,dir:end2?1:-1,lineAlong,main,
-        ...(main2?{main2}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(edge?{edge}:{}),span});
+        ...(main2?{main2}:{}),...(over?{crosses:true as const}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(edge?{edge}:{}),span});
     }
   }
   return oneGivesWay(out,armsOf,new Set(location.giveWay?.filter(g=>g.to.length).map(g=>`mouth-${g.road}-${g.atEnd?'end':'start'}`)));
+}
+
+/** Room for a car to stand between a road it has crossed and its line (metres). */
+const STANDS=6;
+/** The first road that another goes over just before its line, with no room to stand after it: and how far along it is crossed. */
+export function crossedBefore(location:Location,road:Road,atEnd:boolean,line:number,not:readonly (Road|undefined)[]):{road:Road;along:number}|null{
+  const dir=atEnd?1:-1,long=roadLength(road),at=pointAtAlong(road,line);
+  let first:{road:Road;along:number}|null=null;
+  for(const o of location.roads){
+    if(o===road||not.includes(o)||o.level!==road.level||!nearRoad(o,at.x,at.z,roadHalfWidth(o)+STANDS+2))continue;
+    const half=roadHalfWidth(o);
+    for(let b=0;b<half+STANDS&&line-dir*b>0&&line-dir*b<long;b+=.5){
+      const a=pointAtAlong(road,line-dir*b),n=pointAtAlong(road,line-dir*(b+.5)),s=sampleRoad(o,a.x,a.z),t=sampleRoad(o,n.x,n.z);
+      // (Its other side from one step to the next, square enough across it, and not where either only begins or ends.)
+      if(s.lateral*t.lateral>0||s.distance>.6||Math.abs(s.direction.x*a.direction.x+s.direction.z*a.direction.z)>ALONGSIDE||s.along<1||s.along>roadLength(o)-1)continue;
+      const along=line-dir*(b+.25);
+      if(!first||(first.along-along)*dir>0)first={road:o,along};
+      break;
+    }
+  }
+  return first;
 }
 
 /** The street itself, going straight on past the end of a slip road that joins it (its end a few metres from a cut in the street on the
@@ -381,6 +408,16 @@ export function mouthLinePoint(m:JunctionMouth,row:number,left:number):Vec2&{dir
   return mouthPoint(m,row+mouthLineBack(m,left),left);
 }
 
+/** Whether two mouths' lines are one line to a driver: the map brings two pieces of road to the same place, one over the other. Painted
+ * once, and marked once. (Traffic keeps both: each is the end of its own piece.) */
+export function sameLine(a:JunctionMouth,b:JunctionMouth):boolean{
+  if(a.road.level!==b.road.level)return false;
+  // (From kerb to kerb: one that only begins at the same place is a line of its own.)
+  const ends=(m:JunctionMouth)=>mouthLane(m).map(left=>mouthLinePoint(m,0,left)),p=ends(a),q=ends(b);
+  return p.every((e,i)=>Math.hypot(e.x-q[i]!.x,e.z-q[i]!.z)<ONE_LINE&&e.dir.x*q[i]!.dir.x+e.dir.z*q[i]!.dir.z>.9);
+}
+const ONE_LINE=1.5;
+
 /** The line as it is painted, `row` metres back from the main road's edge, from one side of the lane to the other:
  * marks `mark` metres long with `gap` between them (none: one line all the way). */
 export function mouthLine(m:JunctionMouth,row:number,mark:number,gap:number):Array<[Vec2,Vec2]>{
@@ -452,6 +489,8 @@ const ZIGZAG_CLEAR=1;
 /** On each side of a crossing: eight marks, each this long (metres), as on a real one (Traffic Signs Manual, chapter 6). They start this
  * far beyond the middle of its line, which is at most so far from the crossing's. */
 const ZIGZAGS=8,ZIGZAG=2,PAST_LINE=.3,LINE_AT=12;
+/** A side road opens at a kerb where there is still road this far beyond the line along it (metres). */
+const BY_KERB=1.2;
 type Crossing=Location['crossings'][number];
 /** How many zigzags a crossing has on each side, where nothing comes first: a zebra (the number it is mapped with is only what its own piece
  * of road had room for), and one with lights of its own, always have them. None where a junction's lights stop the traffic. */
@@ -495,7 +534,10 @@ export function zigzagsAt(location:Location,crossing:Crossing,side:1|-1,mouths:r
   // (None in the middle where a roundabout's splitter island is painted.)
   const splitters=layoutRoundabouts(location).splitters;
   const split=({road,along}:{road:Road;along:number})=>splitters.some(p=>p.road===road&&along>Math.min(p.noseAlong,p.tailAlong)-1&&along<Math.max(p.noseAlong,p.tailAlong)+1);
-  const rows=(road:Road)=>{const half=roadHalfWidth(road);return [-half+.35,...road.oneway?Array.from({length:road.lanes.count-1},(_,k)=>-half+(k+1)*road.lanes.width):[-dividerOf(road)],half-.35]};
+  // (On a road with two lanes or more one way, between those too, as the lane line there is bare: where every piece has the same lanes.)
+  const between=(road:Road)=>([1,-1] as const).flatMap(d=>Array.from({length:Math.max(0,lanesOn(road,d)-1)},(_,k)=>-d*(roadHalfWidth(road)-(k+1)*road.lanes.width)));
+  const laned=way.every(w=>between(w.road).length===between(way[0]!.road).length);
+  const rows=(road:Road)=>{const half=roadHalfWidth(road),inner=road.oneway?Array.from({length:road.lanes.count-1},(_,k)=>-half+(k+1)*road.lanes.width):[-dividerOf(road),...laned?between(road):[]];return [-half+.35,...inner.sort((a,b)=>a-b),half-.35]};
   const last=rows(way[0]!.road).length-1;
   // (Left to right going on along the crossing's own road: a piece the map has the other way round is taken from its other side.)
   const point=({road,along,way:w}:ReturnType<typeof at>,row:number,off:number):Vec2=>{
@@ -506,12 +548,14 @@ export function zigzagsAt(location:Location,crossing:Crossing,side:1|-1,mouths:r
     const d=from+m*ZIGZAG,ends=[at(d),at(d+ZIGZAG)] as const,middle=at(d+ZIGZAG/2);
     // (Ended before the line where this road gives way, and where it ends.)
     if(d+ZIGZAG>way.at(-1)!.to||ends.some(e=>mouths.some(o=>o.road===e.road&&e.along*o.dir>o.lineAlong*o.dir-Math.max(0,...o.edge??[])-ZIGZAG_CLEAR)))break;
+    // Interrupted at a kerb where a side road opens there, and in the middle only where one does on both sides (a side road's own end lies
+    // over the whole of this road: all the lines stopped for it. Tottenham, White Hart Lane).
+    const open=[[0,-BY_KERB],[last,BY_KERB]].map(([row,out])=>{const p=point(middle,row!,out!);return onOtherCarriageway(location,p.x,p.z,ids,.3)});
     for(let row=0;row<=last;row++){
       const inside=row>0&&row<last,w=inside?.15:.25;
       if(inside&&split(middle))continue;
       const a=point(ends[0],row,m%2?w:-w),b=point(ends[1],row,m%2?-w:w);
-      // Interrupted where a side road meets the kerb.
-      if(!onOtherCarriageway(location,(a.x+b.x)/2,(a.z+b.z)/2,ids,.3))marks.push({mark:m,a,b});
+      if(!(row===0?open[0]:row===last?open[1]:open[0]&&open[1]))marks.push({mark:m,a,b});
     }
   }
   const over=(n:number)=>n?way.filter(w=>w.from<from+n*ZIGZAG).map(w=>{const e=w.start+w.way*(Math.min(w.to,from+n*ZIGZAG+.5)-w.from);return {road:w.road.id,from:Math.min(w.start,e),to:Math.max(w.start,e)}}):[];
