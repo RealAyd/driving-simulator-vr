@@ -22,7 +22,7 @@ const FOR_TWO=4.5;
 /** Room for a car coming the other way beside the learner's (metres): its width, and a little each side. */
 const BESIDE_LEARNER=2.6;
 /** Two narrow stretches closer than this (metres) are one: there is no room between them to wait and be passed. */
-const BETWEEN=18,BETWEEN_ON_WAY=14;
+const BETWEEN=18;
 /** Waiting this far short (metres, its front): for one coming out past a car parked on its own side, which has to pull back
  * in first; and otherwise, with room to pull out itself. */
 const LINE_OUT=9,LINE=5,LINE_LEARNER=6,SHORT_OF_JUNCTION=6;
@@ -228,7 +228,7 @@ export class NarrowPlaces{
     const end=()=>{if(from>=0)spans.push([from,to]);from=-1};
     for(const [i,p] of all.entries()){
       if(!p.tight)continue;
-      if(from>=0&&i-to>=BETWEEN_ON_WAY)end();
+      if(from>=0&&i-to>=BETWEEN)end();
       if(from<0)from=i;
       to=i;
     }
