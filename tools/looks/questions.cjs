@@ -100,7 +100,7 @@ async function shoot(browser,id,place,folder){
   for(const [c,again] of (function*(){for(const c of about){if(resting.has(c)){rows.push({route:id,scenario:c,question:'waits for the owner',waits:true,marks:[]});continue}yield [c,false];if(stuck.at(-1)===c)yield [c,true]}})()){
     const from=rows.length;
     await run(c=>{window.__pilot.on=false;window.__drivingPractice.decisionPractise(c)},c);
-    let stages=0,time=0,by='';const want=place.def.challenges.find(x=>x.id===c).stages.length;
+    let stages=0,time=0,by='';const want=place.asked[c];
     while(time<LONGEST*1000){
       // (Many steps to one call: up to where a question comes, or the scenario is over.)
       const got=await run(async([step,n])=>{const d=window.__drivingPractice;for(let i=0;i<n;i++){const q=d.decision();if(q.state==='paused'||q.state==='finished'||d.session()!=='running')return [q.state,i];await window.__clock.step(step)}return ['drive',n]},[STEP,50]);
@@ -203,7 +203,7 @@ let base=o.base??'http://localhost:4173';
     // (A browser each: a place's memory is all given back.)
     const browser=await open();
     try{
-      const rows=await shoot(browser,id,{def:M.route(id),line:await M.place(id),waiting:M.route(id).challenges.filter(waitsForOwner).map(c=>c.id)},folder),made=await sheets(browser,id,rows,folder);
+      const rows=await shoot(browser,id,{def:M.route(id),line:await M.place(id),asked:Object.fromEntries(M.route(id).challenges.map(c=>[c.id,M.asked(c).length])),waiting:M.route(id).challenges.filter(waitsForOwner).map(c=>c.id)},folder),made=await sheets(browser,id,rows,folder);
       // (Last: a route with its line file is done, --keep.)
       writeFileSync(join(out,`${id}.jsonl`),rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
       list();if(BOTH)await doubtful(null);

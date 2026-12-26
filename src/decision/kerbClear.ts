@@ -16,11 +16,13 @@ import data from './kerbClear.json';
  * kirkcaldy-route-1 (-600.6, 550.9) and (-605.8, 552.8), which hid the pedestrian stepping out in Miller Street.
  * Where a parked car a few metres off had the car standing out over the middle at a line, at a pull-up or for someone crossing
  * (25 December 2026): huddersfield-route-1 (79.2, -272.8); birmingham-kingstanding-route-3 (-792.1, -766.5);
- * cambridge-brookmount-court-route-1 (-558.9, -215.4); chesterfield-route-2 (141.7, 142), (139.4, 147);
+ * cambridge-brookmount-court-route-1 (-558.9, -215.4), (-551.8, -228.3); chesterfield-route-2 (141.7, 142), (139.4, 147);
  * norwich-peachman-way-route-1 (161.9, 907.6), (116.2, 940.3); stevenage-route-2 (433, -225.6), (422.2, -228.2), (-492.8, -192.3);
  * heckmondwike-route-1 (321.3, 9.6), (299.8, 13.3); larne-route-1 (-90, -231.4), (-85.1, -241.6); ludlow-route-1 (-412, 90.4);
  * abergavenny-route-1 (146.4, 467.1); ullapool-route-1 (-283.1, 369.7), (-289.4, 349.3), (-293.2, 337.8);
  * newton-abbot-route-1 (17.2, 288.1), (-14.6, -275.7); huntly-route-1 (134.1, -73.2), (129.7, -64.3), (-140.2, -96.4).
+ * Beside an island's hatching or a car waiting to turn, which the car went over, or too near, to pass them: exeter-route-1 (152.2, 34.3);
+ * wood-green-london-route-1 (415.3, -103.8); erith-london-route-1 (-122.5, 751.5), (-117.6, 753.5).
  * Near a pull-up, where the car stood with its front or back out from the kerb because of them (pullUpKerb.test.ts):
  * birmingham-kings-heath-route-1 (220.5, 60.4); tunbridge-wells-route-1 (170.6, 152.2);
  * dunfermline-vine-route-1 (-716.2, 241.4); chelmsford-route-2 (-721.6, -1028.2); telford-route-1 (605.8, 20.8);

@@ -1,5 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {DECISION_ROUTES,HELD_ROUTES,RULED_ROUTES,setStatus} from '../../src/decision/routes';
+import {withStillCrossing} from '../../src/decision/stillCrossing';
 import {ROUTE_CENTRE} from '../../src/decision/routeCentres';
 import {withOwnerRules} from '../../src/decision/ownerRules';
 import type {DecisionRoute} from '../../src/decision/route';
@@ -41,8 +42,8 @@ function differences(a:unknown,b:unknown,at='',out:string[]=[]):string[]{
 describe('scenario sets as data',()=>{
   it('every TypeScript route comes back from the files the app fetches just as it was written, positions within 0.05 m',async()=>{
     const {loader,asked}=server();
-    expect(RULED_ROUTES.length).toBe(412);
-    for(const r of RULED_ROUTES){
+    expect(RULED_ROUTES.length).toBe(413);
+    for(const r of RULED_ROUTES.map(withStillCrossing)){
       const entry=ALL_SETS.find(s=>s.id===r.id)!;
       expect(differences(r,await loader.route(entry)),r.id).toEqual([]);
     }

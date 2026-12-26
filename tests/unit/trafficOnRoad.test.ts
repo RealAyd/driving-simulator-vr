@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {openFreeDrive} from './freeDrivePlace';
 import {auditTraffic} from '../stress/freeDriveAudit';
-import {parseLocation} from '../../src/contracts';
+import {parseLocation,type Location} from '../../src/contracts';
 import {surfaceAt} from '../../src/world/roadGeometry';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {RoadNetwork} from '../../src/test/route';
@@ -134,6 +134,36 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     }
   },60_000);
 
+  // Before, each of these jumped .8 to 3.5 m: moving over at the end of a one-way road for a two-way one it was not going to take
+  // (Swansea, Rothesay); its way on chosen too late for a wide curve, and so by none (Scarborough); a bus with one turn hard on
+  // another, its front axle still going by the last (Newton Abbot, Tolworth). Or turned on the spot, into a corner too sharp (Newtownards).
+  for(const [centre,seconds] of [['Swansea',50],['Rothesay',47],['Scarborough',22],['Newton Abbot',76],['Tolworth (London)',26],['Newtownards',88]] as const)it(`nobody jumps from one road to the next (${centre})`,async()=>{
+    const {faults}=auditTraffic(await openFreeDrive(centre),1,seconds);
+    expect(faults.filter(f=>f.what==='a car jumps'||f.what==='a car turns on the spot').map(f=>f.where)).toEqual([]);
+  },60_000);
+
+  // Before: the road it was turning into closed for a question, a car half round the corner chose another, and jumped to it
+  // (15 times in one drive of Macclesfield 1).
+  it('a car already in a turn goes on round it when that road is closed for a question',()=>{
+    const loc=parseLocation(goodmayesJson),sp=loc.spawn.position;
+    prepareRoundabouts(loc);
+    const learner={pose:{position:{x:sp.x,y:0,z:sp.z},heading:0},speed:0};
+    let closed:Array<{x:number;z:number;radius:number}>=[],turns=0;
+    const traffic=new Traffic(loc,{count:20,buses:0,cycles:0,parked:[],learner:()=>learner,seed:1,keepClear:()=>closed});
+    const inside=traffic as unknown as {drivers:Array<{car:{id:string;visible:boolean;speed:number;pose:{position:{x:number;z:number}}};leg:object;upcoming?:{points:Array<{x:number;z:number}>;road:object|null}|null}>;bending(d:object):object|null};
+    const jumps:string[]=[],seen=new Set<object>();
+    for(let t=0;t<120;t+=1/30){
+      const d=inside.drivers.find(d=>d.car.visible&&d.upcoming?.road&&inside.bending(d));
+      closed=d?[{...d.upcoming!.points.at(-1)!,radius:5}]:[];
+      if(d&&!seen.has(d.leg)){seen.add(d.leg);turns++}
+      const was=new Map(inside.drivers.filter(d=>d.car.visible).map(d=>[d,{...d.car.pose.position}]));
+      traffic.fixedUpdate(1/30);
+      for(const [d,p] of was){const q=d.car.pose.position,far=Math.hypot(q.x-p.x,q.z-p.z);if(d.car.visible&&far<20&&far>d.car.speed/30+.5)jumps.push(`${d.car.id} ${far.toFixed(1)} m at ${t.toFixed(1)} s`)}
+    }
+    expect(turns).toBeGreaterThan(10);
+    expect(jumps).toEqual([]);
+  },60_000);
+
   // Before: a car turned off into the 4 m of Ingles Mews on the map and parked there, its back across Christchurch Road, with
   // the learner behind it for the rest of the drive.
   it('no car turns off into a dead end too short to stand in (Folkestone, Ingles Mews)',async()=>{
@@ -143,6 +173,70 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     const road=loc.roads.find(r=>r.id==='christchurch-road-42867609')!,into=new Set<string>();
     for(const dir of [1,-1] as const)for(let i=0;i<200;i++){const exit=traffic.legOf(road,dir).exit;if(exit)into.add(exit.road.id)}
     expect([...into]).not.toContain('ingles-mews-763447279');
+  },60_000);
+
+  // Every turn from one road into another, as it is driven. Before: seven in these two places took its wheels over the
+  // kerb (moving over to its lane in a two-way road while still in the one-way street before it, half as wide; or cutting a
+  // corner), or swung it round on the spot.
+  it('turns are driven in curves with the wheels on the road, all over a town (St Helens, Aberdeen South)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    type Leg={road:{id:string};exit?:unknown;lengths:number[]};
+    let turns=0;const bad:string[]=[];
+    for(const scene of ['st-helens-liverpool-routes','aberdeen-south-cove-route-1']){
+      const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location);
+      prepareRoundabouts(loc);
+      const traffic=new Traffic(loc,{count:1,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {
+        drivers:Array<{car:object}>;roadNodes:Map<Location['roads'][number],unknown>;legOf(road:object,dir:1|-1):Leg;waysOn(leg:Leg,kind:string):Array<{make():Leg}>;bendOf(d:object):{off:number}|null};
+      const car={...traffic.drivers[0]!.car,kind:'car'};
+      for(const road of traffic.roadNodes.keys())for(const dir of road.oneway?[1] as const:[1,-1] as const){
+        let leg=traffic.legOf(road,dir);for(let i=0;leg.exit&&i<20;i++)leg=traffic.legOf(road,dir);
+        if(leg.exit||leg.lengths.at(-1)!<12)continue;
+        for(const way of traffic.waysOn(leg,'car')){
+          const to=way.make(),bend=traffic.bendOf({leg,upcoming:to,car,s:0,lat:0});
+          if(!bend)continue;
+          turns++;
+          if(bend.off>3)bad.push(`${road.id} -> ${to.road.id}: ${bend.off}`);
+        }
+      }
+    }
+    expect(turns).toBeGreaterThan(900);
+    expect(bad.length,bad.join(', ')).toBeLessThan(4);
+  },120_000);
+
+  // Before: Queen Street, drawn 6 m on past its junction, had a second one there with the same road: cars turned round through
+  // the two, on the spot. And cars drove over the pavement into Gasworks Lane, which ends 5 m from the road they were on.
+  it('a road is come on to only where it meets the one a car is on (Crewe, Ashford)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    type Leg={exit?:{road:{id:string}}};
+    const load=(scene:string)=>{
+      const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location);
+      prepareRoundabouts(loc);
+      const traffic=new Traffic(loc,{count:0,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {probe(road:object,dir:1|-1):Leg;waysOn(leg:Leg,kind:string):Array<{road:{id:string}}>;legOf(road:object,dir:1|-1):Leg;choice(leg:Leg,kind:string,learner:object):{road:{id:string};dir:number}|null};
+      return {traffic,road:(id:string)=>loc.roads.find(r=>r.id===id)!};
+    };
+    // (Off Hall O'Shaw Street into the stub past its junction, and back into it at once: never. Along Queen Street, into it: as drivers do.)
+    const crewe=load('crewe-route-1'),shaw=crewe.road('hall-o-shaw-street-563656077'),queen=crewe.road('queen-street-126945131'),took=new Set<string>();
+    for(let i=0;i<200;i++){const on=crewe.traffic.choice(crewe.traffic.probe(shaw,1),'car',{pose:{position:{x:0,y:0,z:0},heading:0}});if(on)took.add(`${on.road.id} ${on.dir}`)}
+    expect([...took]).toEqual([`${queen.id} 1`]);
+    const ashford=load('ashford-kent-route-1'),into=new Set<string>();
+    for(let i=0;i<200;i++){const exit=ashford.traffic.legOf(ashford.road('elwick-road-29322180'),1).exit;if(exit)into.add(exit.road.id)}
+    expect([...into]).not.toContain('gasworks-lane-4522343');
+  },60_000);
+
+  // Before: cars went on to the single-track part of Wilton Hill from both ends, met in the middle, and stood there for good.
+  it('nobody goes on to a short single-track stretch with someone coming along it (Hawick, Wilton Hill)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/scenes/hawick-route-1.json.gz')).toString()).location);
+    prepareRoundabouts(loc);
+    type Driver={car:{visible:boolean;parked?:boolean;pose:{position:{x:number;y:number;z:number};heading:number}};leg:object;s:number;lat:number};
+    const traffic=new Traffic(loc,{count:2,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {drivers:Driver[];probe(road:object,dir:1|-1):object;place(d:Driver):void;throughSingle(d:Driver,road:object):Driver|undefined};
+    const road=(id:string)=>loc.roads.find(r=>r.id===id)!,[me,them]=traffic.drivers as [Driver,Driver],narrow=road('wilton-hill-297088722');
+    me.leg=traffic.probe(road('wilton-hill-782866883'),-1);me.s=1;
+    // (On the far piece of it, coming this way; then going away.)
+    for(const [dir,who] of [[1,them],[-1,undefined]] as const){
+      them.leg=traffic.probe(road('wilton-hill-130469427'),dir);them.s=10;them.lat=0;them.car.visible=true;them.car.parked=false;traffic.place(them);
+      expect(traffic.throughSingle(me,narrow)).toBe(who);
+    }
   },60_000);
 });
 

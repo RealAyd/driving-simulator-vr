@@ -83,6 +83,8 @@ const coat=doc.createPrimitive().setMaterial(doc.createMaterial('patrol_coat').s
   .setAttribute('JOINTS_0',acc('VEC4',new Uint8Array(who))).setAttribute('WEIGHTS_0',acc('VEC4',new Float32Array(how)));
 body.setIndices(acc('SCALAR',new Uint16Array(kept)));mesh.addPrimitive(coat);
 for(const p of mesh.listPrimitives())if(p!==coat)p.setAttribute('COLOR_0',null);
+// (His own names: he is not one of those on the pavements.)
+for(const m of root.listMaterials())m.setName(m.getName().replace(/^m\d+_/,'patrol_'));
 await doc.transform(reorder({encoder:MeshoptEncoder,target:'size'}),quantize({pattern:/^(POSITION|NORMAL|TEXCOORD_0|WEIGHTS_0)$/}));
 doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.FILTER});
 const bytes=await io.writeBinary(doc);writeFileSync(join(DIR,'patrol.glb'),bytes);

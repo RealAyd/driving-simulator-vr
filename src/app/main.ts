@@ -38,6 +38,11 @@ import {AnimatedPeople} from '../world/animatedPeople';
 import {BusStopBoarding} from '../world/boarding';
 import {Weather,conditionsFrom,conditionsFromName,conditionsName,type Conditions} from '../world/weather';
 import {installNightLight} from '../world/nightLight';
+import {conditionsForDrive,falls,roadLampsOn,startsWith,trafficPace} from '../world/weatherChoice';
+import {installWetAndWhite} from '../world/wetAndWhite';
+import {ExtraWeather} from '../world/extraWeather';
+import {sunAhead} from '../world/lowSun';
+import type {OnRoad} from '../world/falling';
 import type {Lamp} from '../world/streetscape';
 import {junctionMouths,mouthPoint} from '../world/junctionControls';
 import {signageSteps,type SignPlan} from '../world/signage';
@@ -72,6 +77,7 @@ import goodmayesMockTestJson from '../../content/scenarios/goodmayes-mock-test.j
 import goodmayesLessonJson from '../../content/scenarios/goodmayes-lesson.json';
 import {DriverBody} from '../cockpit/driverBody';
 import {buildArea} from '../generator/area';
+import {centreMap} from '../generator/centreMaps';
 import {placeToGeo,type Geo} from '../preview/geo';
 import {initStreetPhoto} from '../ui/streetPhoto';
 import {centreRequest,setUpAreaSearch,setUpCentreBrowser,TEST_CENTRES} from '../ui/areaSearch';
@@ -146,7 +152,7 @@ import {placeWorks,worksFootprints,type Works} from '../world/roadworks/works';
 import {lookFirst} from '../actors/stepOut';
 import {takesUp} from '../world/peopleWith/takesUp';
 import {PeopleWith} from '../world/peopleWith/peopleWith';
-import {schoolPatrols,type SchoolPatrols} from '../world/peopleWith/schoolPatrols';
+import {hasPatrols,patrolsReady,schoolPatrols,type SchoolPatrols} from '../world/peopleWith/schoolPatrols';
 import {buildSignalLights,type LightPole} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
 import {loneTrees,plantTrees,woodFloors,type Woodland} from '../world/trees';
@@ -184,6 +190,7 @@ import {FIRST_EXITS} from '../decision/firstExits';
 import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
 import {ACTION_LOOK} from '../decision/actions';
+import {isAmber} from '../decision/amber';
 import {DecisionPanel} from '../ui/decisionPanel';
 import {RoomBehind} from '../decision/roomBehind';
 import {bareRound,frameQuestion,leaveOut,fromCar,inTheWay,lightsInTheWay,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
@@ -329,9 +336,11 @@ export async function boot():Promise<void>{
   /** Builds a place with the loading screen's percent going from `from` to `to`. */
   let streetKitLoading:Promise<void>|null=null;
   let warmed:unknown=null;
-  const loadLocation=async(id:string,rep:Report,from=0,to=100)=>{
+  const loadLocation=async(id:string,rep:Report,from=0,to=100,set=false)=>{
     await streetKitLoading;
     await paced(locationStages(id),(p,step)=>rep(from+(to-from)*p/100,step));
+    // (Whoever sees children over the road here is there from the start, not some seconds into the drive.)
+    if(!set&&conditions.time==='day')await patrolsReady(scene,place);
     // (The place's own only, and once: the car models' templates are never drawn as they stand.)
     if(warmed===world)return;
     laying++;
@@ -434,7 +443,7 @@ export async function boot():Promise<void>{
     setSharpness(sharpness.level);
   };
 
-  installNightLight();
+  installNightLight();installWetAndWhite();
   const scene=new Scene(engine);
   configureScene(scene);
   // Day or night, dry or rain: from the address (?time=night, ?weather=rain), else the driver's own choice, else by day
@@ -453,8 +462,12 @@ export async function boot():Promise<void>{
   let weatherAt=LONDON;
   let liveWeather=false;
   /** The Settings choice: Live while the weather is followed. */
-  const showConditions=()=>{for(const r of document.querySelectorAll<HTMLInputElement>('input[name="conditions"]'))r.checked=r.value===(followsWeather()?'live':conditionsName(conditions))};
-  let conditions:Conditions=askedConditions??(followsWeather()?{time:'day',rain:false}:conditionsFromName(savedConditions()));
+  const showConditions=()=>{for(const r of document.querySelectorAll<HTMLInputElement>('input[name="conditions"]'))r.checked=r.value===(followsWeather()?'live':conditionsName(chosenConditions))};
+  /** What the driver chose (or the weather outside), and what this drive is driven in (weatherChoice.ts `conditionsForDrive`). */
+  let chosenConditions:Conditions=askedConditions??(followsWeather()?{time:'day',rain:false}:conditionsFromName(savedConditions()));
+  let conditions=chosenConditions,driveKindNow:{mock:boolean;asks:boolean;seed:number}|null=null;
+  const settleConditions=()=>{conditions=driveKindNow?conditionsForDrive(chosenConditions,{...driveKindNow,follows:followsWeather(),exact:!!askedConditions}):chosenConditions;applyConditions()};
+  session.onChange(state=>{if(state==='ready'&&driveKindNow){driveKindNow=null;settleConditions();showCredit()}});
   let streetLamps:readonly Lamp[]=[];
   /** What can stand between the camera and a road user (decision/framing.ts). */
   let tall:readonly Tall[]=[];
@@ -468,12 +481,15 @@ export async function boot():Promise<void>{
   let lightPoles:readonly LightPole[]=[];
   let lights:ReturnType<typeof buildSignalLights>|null=null;
   let conditionsCar:TransformNode|null=null;
+  let extraWeather:ExtraWeather|null=null;
   const applyConditions=()=>{
     // (While starting up there is no car yet, nor the rest of this: applied once it is there.)
     if(!conditionsCar)return;
-    weather.apply(conditions,streetLamps);still.ask();
-    // (Changed to dark part-way through a drive: the headlights come on, as they are at the start of one.)
-    if(conditions.time!=='day'&&runtime)carControls.switchOn('dipped');
+    // (A low sun is ahead of the car as the drive starts, and stays there.)
+    if(conditions.air==='low-sun')weather.lowSun=sunAhead(vehicle.state.heading);
+    weather.apply(conditions,streetLamps);extraWeather?.apply(conditions,place,vehicle.state.position,weather.lowSun);still.ask();
+    // (Changed part-way through a drive: the headlights and wipers come on, as they are at the start of one.)
+    if(runtime){carControls.switchOn('wipers',falls(conditions));for(const c of startsWith(conditions))carControls.switchOn(c)}
   };
   /** By day; rain from the forecast for this hour there (dry when it cannot be had). */
   const followWeather=async(at:{lat:number;lon:number})=>{
@@ -483,11 +499,11 @@ export async function boot():Promise<void>{
       .then(r=>r.ok?r.json() as Promise<{rain?:boolean}>:null).then(r=>r?{rain:!!r.rain}:null).catch(()=>null);
     if(!followsWeather()||weatherAt!==at)return;
     liveWeather=!!rain;
-    conditions={time:'day',rain:!!rain?.rain};
-    applyConditions();showConditions();showCredit();
+    chosenConditions={time:'day',rain:!!rain?.rain};
+    settleConditions();showConditions();showCredit();
   };
-  /** Other road users drive with their lights on after dark and in rain. */
-  const roadLightsOn=()=>conditions.time!=='day'||conditions.rain;
+  /** Other road users drive with their lights on after dark and in rain, fog and snow. */
+  const roadLightsOn=()=>roadLampsOn(conditions);
   /** The places there are so far: the small streets, and each map once it is fetched (ownPlaces.ts) or built (openArea). */
   const locations=new Map([locationJson,movingOffLocationJson].map(raw=>{const l=ownPlace(raw);return [l.id,l] as const}));
   /** Real ground heights where a place has them (content/terrain); the world is laid on them once dressed. */
@@ -534,6 +550,8 @@ export async function boot():Promise<void>{
   /** What each place was last opened for (the scenario set driven there, or its map), and what the streets standing were built for:
    * every set of a test centre has the same place id, and each has streets, signs and parked cars of its own. */
   const openedFor=new Map<string,unknown>();
+  /** The test centres opened that have a bigger map (generator/centreMaps.ts), by place, and whether they stand on it now. */
+  const mappedCentres=new Map<string,{request:import('../generator/area').AreaRequest;onMap:boolean}>();
   let builtFor:unknown=place.id,builds=0;
   /** Building a place, in stages: [percent done, what comes next] after each (the loading screen shows them). */
   function* locationStages(id:string):Generator<void|[number,string],void,void>{
@@ -583,6 +601,8 @@ export async function boot():Promise<void>{
   let signPlan:SignPlan={panels:[],shelters:[],canopies:[],colliders:[]};
   let signage:BuiltSignage|null=null;
   let crowd:Person[]=[];
+  /** A decision test's own bus is got on to as the learner comes this near it (metres): seen from behind it, not over before. */
+  const GETS_ON=34;
   /** People at bus stops getting on the background buses (this drive's). */
   let boarding:BusStopBoarding|null=null;
   /** Cars parked at the kerb (generated areas): background traffic passes them. */
@@ -694,7 +714,7 @@ export async function boot():Promise<void>{
     // Background people on the pavements (scenery: no colliders, never in the road, never assessed).
     crowd=yield* crowdSteps(place,layout,signPlan);
     people=new PeopleRenderer(scene,world.root);
-    people.animated=animatedPeople;people.things=peopleWith;
+    people.animated=animatedPeople;peopleWith?.forget();people.things=peopleWith;
     for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),...(isWith(p)?{with:p.with}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
       visible:()=>!leftOut.has(personId(p.id))&&(p.kind!=='stander'||(boarding?.visible(p.id)??true))});
     yield;
@@ -717,7 +737,7 @@ export async function boot():Promise<void>{
     const osm=place.sources.some(source=>source.licence.includes('ODbL'));
     // The test car set's models are CC BY 4.0: their authors are credited while they are on screen.
     const cars=vehicleCredit();
-    const met=liveWeather&&followsWeather()?'weather: MET Norway (CC BY 4.0)':'';
+    const met=liveWeather&&followsWeather()&&conditions===chosenConditions?'weather: MET Norway (CC BY 4.0)':'';
     byId('hud-credit').hidden=!osm&&!terrain&&!cars&&!met&&!cyclistModels;
     // Terrain data (AWS Terrain Tiles: SRTM, EU-DEM/Copernicus and others) asks for attribution too.
     byId('hud-credit').textContent=[osm?'Map data © OpenStreetMap contributors (ODbL) · area-inspired, not an official test route':'',terrain?'terrain: AWS Terrain Tiles (Mapzen; SRTM, Copernicus)':'',cars,cyclistModels?CYCLIST_CREDIT:'',met].filter(Boolean).join(' · ');
@@ -926,7 +946,6 @@ export async function boot():Promise<void>{
     if(id==='horn')sound.horn();
   };
   const controlsPanel=new CarControlsPanel(carControls,pressControl);
-  let wiperPhase=0;
   // Safari starts audio only from a completed tap (touchend, pointerup, click) or a key, not from pointerdown.
   for(const type of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(type,()=>{void sound.unlock().then(()=>music.set({tapped:true}));examinerVoice.unlock()},{capture:true});
   let soundActive=false;
@@ -940,7 +959,6 @@ export async function boot():Promise<void>{
 
   // ---- Cockpit, mirrors, camera ----
   const vehicleNode=new TransformNode('learner-car',scene);
-  conditionsCar=vehicleNode;applyConditions();
   const head=new DriverHead();
   const cockpit=buildCockpit(scene,vehicleNode,head.seat);
   shadows?.castOnlyUnder(cockpit.root);
@@ -963,6 +981,21 @@ export async function boot():Promise<void>{
   seatNode.parent=vehicleNode;
   seatNode.position.set(head.seat.eye.x,head.seat.eye.y,head.seat.eye.z);
   const mirrors=ALL_MIRRORS.map(spec=>new Mirror(scene,vehicleNode,cockpit.root,spec,quality,head.seat.eye));
+  extraWeather=new ExtraWeather(scene,quality,cockpit.root,mirrors.filter(m=>m.spec.id!=='interior').map(m=>({glass:m.glass,width:m.spec.width,height:m.spec.height})));
+  /** The vehicles about, for their spray and their lamps in fog. */
+  const onTheRoad=():OnRoad[]=>{
+    const lamps=roadLightsOn(),r=runtime,on=(p:Pose,speed:number,halfLength:number,halfWidth:number,tall:number,own=false):OnRoad=>
+      ({x:p.position.x,y:groundAt(p.position.x,p.position.z),z:p.position.z,heading:p.heading,speed,halfLength,halfWidth,tall,lamps,own});
+    return [on(vehicle.pose,vehicle.state.speed,vehicle.halfLength,vehicle.halfWidth,1.5,true),
+      ...(r?.traffic?.cars??[]).filter(c=>c.visible&&c.kind!=='cycle').map(c=>on(c.pose,c.speed,c.halfLength,c.halfWidth,c.kind==='bus'?3:1.5)),
+      ...(r?.follower?[on(r.follower.pose,r.follower.speed,FOLLOWER_HALF_LENGTH,.9,1.5)]:[]),
+      ...(r?.passers??[]).filter(p=>p.present&&p.def.body!=='pedestrian'&&p.def.body!=='cyclist').map(p=>on(p.pose,p.started?p.speed:0,p.size.halfLength,p.size.halfWidth,p.size.halfLength>4?3:1.5)),
+      ...(r?.buses??[]).filter(b=>b.visible).map(b=>on(b.pose,b.speed,BUS_SIZE.halfLength,BUS_SIZE.halfWidth,3))];
+  };
+  /** The other lamps lit about: the traffic lights', and the street's after dark. */
+  const lampsAbout=()=>[...(lights?.lit(camera.position.x,camera.position.z,250)??[]).map(l=>({x:l.x,y:l.y,z:l.z,r:l.colour[0]!,g:l.colour[1]!,b:l.colour[2]!,strength:.6,size:.55})),
+    ...(conditions.time==='day'?[]:streetLamps).filter(l=>Math.hypot(l.x-camera.position.x,l.z-camera.position.z)<200).map(l=>({x:l.x+Math.sin(l.heading)*.8,y:groundAt(l.x,l.z)+l.y+5.7,z:l.z-Math.cos(l.heading)*.8,r:1,g:.86,b:.64,strength:.6,size:2.4}))];
+  conditionsCar=vehicleNode;applyConditions();
   // The learner's own car as seen from behind (hidden from the driver's seat), made once its model has loaded.
   let learnerBody:TransformNode|null=null;
   // L plates, front and back: this is the learner's car.
@@ -1174,11 +1207,11 @@ export async function boot():Promise<void>{
     const decisionStreets=onDecisionPlace(scenario);
     const level=decisionStreets?{...DIFFICULTIES[difficulty],traffic:DECISION_TRAFFIC}:DIFFICULTIES[difficulty];
     const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
-    // (A lollipop person outside a school, by day: in a free drive only.)
-    const patrols:SchoolPatrols|null=driveKind(scenario.id)==='free drive'&&conditions.time==='day'?schoolPatrols(scene,place,{obstacles:staticObstacles,works:works.flatMap(w=>w.things),learner:learnerFootprint,traffic:()=>traffic,groundAt:(x,z)=>surfaceAt(place,x,z)?.height??0}):null;
+    // (A lollipop person outside a school, by day: in a free drive only, never in a set.)
+    const patrols:SchoolPatrols|null=hasPatrols({freeDrive:driveKind(scenario.id)==='free drive',set:decisionStreets,day:conditions.time==='day'})?schoolPatrols(scene,place,{obstacles:staticObstacles,works:works.flatMap(w=>w.things),learner:learnerFootprint,traffic:()=>traffic,groundAt:(x,z)=>surfaceAt(place,x,z)?.height??0}):null;
     dynamicFootprints.push(...patrols?.footprints??[]);
     const traffic:Traffic|null=place.streetParking>0?new Traffic(place,{count:level.traffic.cars+level.traffic.buses+level.traffic.cycles,buses:level.traffic.buses,cycles:level.traffic.cycles,busStops,
-      parked:kerbCars.filter(c=>!('works' in c)),works,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],
+      parked:kerbCars.filter(c=>!('works' in c)),works,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],pace:()=>trafficPace(conditions),
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
       ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
@@ -1189,6 +1222,14 @@ export async function boot():Promise<void>{
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
       ahead:()=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(Math.max(10,p.speed*5))}))]}):null;
     boarding=traffic&&level.traffic.buses>0?new BusStopBoarding(busStops,crowd.filter(p=>p.kind==='stander')):null;
+    // (The stop level with its front, on its left: the one across the road may be nearer, and people came over the road to get on.)
+    const stopOf=({position:p,heading:h}:Pose,half:number)=>{
+      let best=-1,least=12;
+      busStops.forEach((q,k)=>{const dx=q.x-p.x-Math.sin(h)*half,dz=q.z-p.z+Math.cos(h)*half,d=Math.hypot(dx,dz);if(d<least&&dx*Math.cos(h)+dz*Math.sin(h)<0){least=d;best=k}});
+      return best;
+    };
+    const ownBuses=()=>passers.filter(p=>p.def.body==='bus'&&p.present&&!p.started&&Math.hypot(p.pose.position.x-vehicle.state.position.x,p.pose.position.z-vehicle.state.position.z)<GETS_ON)
+      .map(p=>({stop:stopOf(p.pose,p.size.halfLength),pose:p.pose,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth}));
     for(const c of traffic?.cars??[])dynamicFootprints.push({id:c.id,shape:()=>({kind:'box',pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength}),active:()=>c.visible});
     // Background buses: solid road users that slow for the learner; never assessed.
     const buses=scenario.buses.map(d=>new Bus(d,place,learnerFootprint));
@@ -1211,7 +1252,9 @@ export async function boot():Promise<void>{
         :vehicleVisual(scene,c.id,()=>c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
 
       ...(follower?[vehicleVisual(scene,follower.id,follower.def.colour,()=>follower.pose,'car',()=>true,carModel,2*FOLLOWER_HALF_LENGTH,{side:()=>'off',...lamps(()=>follower.speed)})]:[]),
-      ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:p.def.body==='motorbike'?[motorbikeVisual(scene,p.id,()=>p.pose,()=>p.present&&drawn(p.pose),packModels.motorbike)]:p.def.body==='cyclist'?[cyclistVisual(scene,p.id,p.def.colour,()=>p.pose,()=>p.present&&drawn(p.pose),()=>cyclistModels,()=>vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,'cyclist',()=>p.present&&drawn(p.pose)))]:[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present&&drawn(p.pose),routeCarModel(p.def.name,i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),
+      ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:p.def.body==='motorbike'?[motorbikeVisual(scene,p.id,()=>p.pose,()=>p.present&&drawn(p.pose),packModels.motorbike)]:p.def.body==='cyclist'?[cyclistVisual(scene,p.id,p.def.colour,()=>p.pose,()=>p.present&&drawn(p.pose),()=>cyclistModels,()=>vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,'cyclist',()=>p.present&&drawn(p.pose)))]:p.def.body==='bus'
+        ?[busVisual(scene,{id:p.id,get pose(){return p.pose},get visible(){return p.present&&drawn(p.pose)},get indicating(){return p.indicating},def:{colour:p.def.colour}},BUS_SIZE,lamps(()=>p.started?p.speed:0),busModels.double)]
+        :[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present&&drawn(p.pose),routeCarModel(p.def.name,i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),
       ...buses.map(b=>busVisual(scene,b,BUS_SIZE,{...lamps(()=>b.speed),time:()=>clock.time},busModels[b.def.deck]))
     ];
     // Route guidance on the road is optional: off for an independent attempt, on while learning the controls.
@@ -1416,7 +1459,7 @@ export async function boot():Promise<void>{
       current:()=>mockAssessor?mockAssessor.current:assessor?assessor.current:movingOff?movingOff.current:[],
       renderVisuals(){
         for(const v of visuals)v.update();signalLights?.update();roadworks?.update(clock.time);patrols?.draw(clock.time,scene.activeCamera?.globalPosition??vehicle.pose.position);
-        if(traffic)boarding?.update(clock.time,traffic.atStops(),p=>traffic.canSee(p));
+        if(traffic)boarding?.update(clock.time,[...traffic.atStops(),...ownBuses()],p=>traffic.canSee(p));
       },
       dispose(){
         boarding=null;
@@ -1454,6 +1497,8 @@ export async function boot():Promise<void>{
   let forcedVariant:string|null=null;
   const clearHeldButtons=()=>{for(const b of document.querySelectorAll('[data-hold].held'))b.classList.remove('held')};
   const resetAttempt=()=>{
+    // (A look round begun before a restart is over: its time was the old clock's.)
+    endSweep(false);
     input.clear();
     clearHeldButtons();
     buttonSteer.reset();
@@ -1469,8 +1514,8 @@ export async function boot():Promise<void>{
     carParked=true;
     setGear(false);
     for(const m of runtime?.modules??[])m.reset();
-    // After dark the drive starts with dipped headlights on (switched off and on with Controls).
-    if(conditions.time!=='day')carControls.switchOn('dipped');
+    // After dark and in fog the drive starts with dipped headlights on, in rain with the wipers (switched off and on with Controls).
+    for(const c of startsWith(conditions))carControls.switchOn(c);
     head.recentre();
     heldBy=null;
     heldView=null;
@@ -2342,9 +2387,9 @@ export async function boot():Promise<void>{
       try{localStorage.removeItem(CONDITIONS_KEY)}catch{/* nothing kept */}
       void followWeather(weatherAt);return;
     }
-    conditions=conditionsFromName(r.value);
+    chosenConditions=conditionsFromName(r.value);
     try{localStorage.setItem(CONDITIONS_KEY,r.value)}catch{/* this visit only */}
-    applyConditions();showCredit();
+    settleConditions();showCredit();
   });
   showConditions();
   // Choosing tilt only shows the panel; access is asked by the Enable tilt button.
@@ -2737,10 +2782,11 @@ export async function boot():Promise<void>{
     button.addEventListener('click',()=>showExercise(button.dataset.exercise!));
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-run]'))b.addEventListener('click',()=>{
     if(!shownKey)return;
-    const back=byId('exercise-back').textContent;
+    const back=byId('exercise-back').textContent,centre=mappedCentres.get(shownKey);
     driveMode=b.dataset['run'] as typeof driveMode;
-    showExercise(shownKey);
-    byId('exercise-back').textContent=back;
+    // (A lesson there is on other streets than the mock test and the free drive.)
+    if(centre&&centre.onMap===(driveMode==='lesson'))void openArea(centre.request).then(id=>{if(id)byId('exercise-back').textContent=back});
+    else{showExercise(shownKey);byId('exercise-back').textContent=back}
   });
   // ---- Drive: the learner's test centre (kept on this device), then its mock test, free drive and Scenarios ----
   const centreName=(r:import('../generator/area').AreaRequest)=>r.centre??r.label.replace(/ test centre$/,'');
@@ -3072,31 +3118,34 @@ export async function boot():Promise<void>{
     // (The Google backdrop belongs to one Scenarios route: gone when any place is opened, put back by openDecision.)
     backdrop?.dispose();backdrop=null;hideTilesCredit();
     try{
+      // (Lessons are on the centre's own streets; a mock test or a free drive on a bigger map where those are too few.)
+      const map=request.scene||driveMode==='lesson'?undefined:centreMap(request.centre);
       // One loading screen: the map data and the streets (the first half), then the place itself.
       const onScene=request.scene?sets.onScene(request.scene):null;
       onScene?.catch(()=>{/* said below, with the map's own */});
       return await withLoading(request.label?`Building the streets round ${request.label}…`:'Building the streets…',async rep=>{
-        const b=await buildArea(request,(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
+        const b=await buildArea({...request,...(map?{map}:{})},(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
         const routes=onScene?await onScene:[];
-        await paced(finishSteps(l,{scene:request.scene,routes,sea:b.sea}));
+        await paced(finishSteps(l,{scene:request.scene,routes,sea:b.sea,passing:!!request.scene||b.onMap}));
         if(b.sea)seas.set(l.id,b.sea);else seas.delete(l.id);
         if(!request.scene)await paced(clearSteps(l));
         locations.set(l.id,l);
         // (Staged for no set, as the picture tools do: always built.)
-        openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene,request.lat,request.lon])));
+        openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene??(b.onMap?map!.scene:undefined),request.lat,request.lon])));
+        if(centreMap(request.centre))mappedCentres.set(l.id,{request,onMap:b.onMap});else mappedCentres.delete(l.id);
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);
         scenarios.set(lessonScenario.id,lessonScenario);
         // (A staged scene, a decision test's: its own exercise whichever card it was opened from.)
         EXERCISES[l.id]=request.stage?{scenario:sc.id}:{scenario:sc.id,test:mockTest.id,lesson:lessonScenario.id};
-        await loadLocation(l.id,rep,50,100);
+        await loadLocation(l.id,rep,50,100,!!request.set);
         // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
         const begin=(await request.stage)?.start?.position;
         // (A prebuilt scene gives its origin in its description.)
         const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(l.description??'');
         const origin=b.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
-        if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin);refreshStreetPhoto()}
+        if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):b.onMap?{lat:request.lat,lon:request.lon}:origin);refreshStreetPhoto()}
         events.emit('area.built',{locationId:l.id,label:request.label||l.name,lat:request.lat,lon:request.lon,summary:b.summary});
         areaStatus.textContent='';
         // (The car put at its start before the card goes: the place is never seen from where the last one's car stood.)
@@ -3154,6 +3203,8 @@ export async function boot():Promise<void>{
     if(!session.to('running'))return;
     visits.drive('start',scenarioId,{kind:visitDrive});
     resetAttempt();
+    driveKindNow={mock:scenario.rubricId==='mock-test',asks:!!decision,seed:routeSeed??Math.floor(Math.random()*1e9)};
+    settleConditions();showCredit();
     byId('paused-title').textContent=scenario.title;
     clock.resume();
     events.emit('session.started',{locationId:place.id,scenarioId,quality:quality.id,conditions:conditionsName(conditions),variant:runtime.variant?.id??null,guidance:!!scenario.guide&&showGuide,
@@ -3178,7 +3229,7 @@ export async function boot():Promise<void>{
     const sc=scenarios.get(id);
     if(placeLoading){const waiting=placeLoading;await waiting;return startShowing(id)}
     if(sc&&(locations.get(sc.locationId)?.streetParking??0)>0)await withLoading('Starting…',async rep=>{
-      await loadLocation(sc.locationId,rep,0,40);
+      await loadLocation(sc.locationId,rep,0,40,onDecisionPlace(sc));
       await rep(45,'Traffic, people, lights and your route');
       await startSettled(id);
     });
@@ -3598,7 +3649,7 @@ export async function boot():Promise<void>{
     const standing=[...crowd.map(p=>({...personPose(p,clock.time),out:personId(p.id),...(isWith(p)?{halfWidth:GOES[p.with].half,halfLength:GOES[p.with].ahead}:{halfWidth:.25,halfLength:.25}),height:1.75})),...kerbCars.map(c=>({...c,height:1.5})),
       ...(runtime?.traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength,height:c.kind==='bus'?BUS_TALL:1.6})),
       ...(runtime?.buses??[]).filter(b=>b.visible).map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfLength:BUS_SIZE.halfLength,height:BUS_TALL})),
-      ...(runtime?.passers??[]).filter(p=>p.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:1.65}))];
+      ...(runtime?.passers??[]).filter(p=>p.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:p.def.body==='bus'?BUS_TALL:1.65}))];
     const seen=fromCar(vehicle.state,s,[...tall,...lightsInTheWay(lightPoles),...inTheWay(standing)]);
     const lens={halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*h/w)},at=frameQuestion(frame,seen.subject,free,lens,seen.tall,bareRound(place,vehicle.state));
     shotOut=at?leaveOut(at,seen.subject,free,lens,seen.tall):NONE;
@@ -3615,6 +3666,8 @@ export async function boot():Promise<void>{
   const driveView=()=>{forwardView();setBehind(decisionBehind);if(decisionBehind)aimCamera(0,null)};
   /** The picture while the lane and signal are chosen: from above and behind, the approach's lanes in view. */
   const COMMIT_FRAME:Frame={yaw:0,pitch:58,high:35};
+  /** The camera behind the car as the driver looks right and left before going on by itself (degrees). */
+  const LOOK_ROUND=38;
   let lookTimer=0;
   /** The decision panel put away, with its picture and the look it was holding. */
   const clearDecisionPanel=()=>{clearTimeout(lookTimer);decisionFrame=null;decisionPanel.hide()};
@@ -3672,7 +3725,9 @@ export async function boot():Promise<void>{
     const spots=at?at.challenge.place[at.stage.id]?.spots??[]:[];
     while(spotPins.length<spots.length){const el=document.createElement('div');el.className='spot-pin';el.textContent=String.fromCharCode(65+spotPins.length);spotPinsEl.appendChild(el);spotPins.push(el)}
     // (The instruction is on the panel too: its line along the top would cover the far places.)
-    if(document.body.classList.contains('spots')!==spots.length>0)document.body.classList.toggle('spots',spots.length>0);
+    // (And lights far off that have just changed: upright, it was over the very lamp.)
+    const clearTop=spots.length>0||isAmber(at?.challenge.place[at.stage.id]?.lights);
+    if(document.body.classList.contains('spots')!==clearTop)document.body.classList.toggle('spots',clearTop);
     const viewport=spots.length?camera.viewport.toGlobal(engine.getRenderWidth(),engine.getRenderHeight()):null,ratio=canvas.clientWidth/engine.getRenderWidth();
     spotPins.forEach((el,i)=>{
       const s=spots[i];
@@ -3690,7 +3745,8 @@ export async function boot():Promise<void>{
     gap:()=>decision?.runner.lastGap??null,
     continue:()=>decision?.runner.continue(),
     commitFor:at=>{
-      if(!decision||at.challenge.stages[0]?.id!==at.stage.id)return null;
+      // (Lights changed too late to stop: the car is signalling already, and there is no plan left to make.)
+      if(!decision||at.challenge.stages[0]?.id!==at.stage.id||at.place.lights==='late-amber')return null;
       const first=at.challenge.place[at.challenge.stages[0]!.id]!.pause.at;
       const taken=laneTaken(place,decision.route,at.challenge),lanes=at.challenge.lanes??approachLanes(place,decision.runner.path,first);
       // (In a lane between two, by the map's arrows: neither the left nor the right is the answer, so it is not asked.)
@@ -3728,6 +3784,13 @@ export async function boot():Promise<void>{
       const now=vehicle.indicators.state;
       if(side==='off'){if(now!=='off')vehicle.toggleIndicator(now,clock.time)}
       else if(now!==side)vehicle.toggleIndicator(side,clock.time);
+    },
+    // (From behind the car the camera swings that way; from the seat the head turns, as at a question.)
+    look:side=>{
+      if(!decision)return;
+      if(!side)driveView();
+      else if(behind)aimCamera(side==='right'?LOOK_ROUND:-LOOK_ROUND,null);
+      else head.hold(head.aimAt({x:side==='right'?6:-6,y:1.1,z:-2.5}));
     },
     say:text=>{examinerVoice.say(text,true);hud.setTask(text)},
     freeze:on=>{
@@ -4114,8 +4177,8 @@ export async function boot():Promise<void>{
     // (The menus are dark glass over the street, still behind them; rain is only drawn falling where the street itself is looked at.)
     const covered=!busyBox.hidden,open=!covered&&(startScreen.hidden||startScreen.classList.contains('sheet'));
     // (Held still for a question, a drive is a still picture too, but for the lamps that flash.)
-    const held=session.state==='running'&&!!decision?.frozen&&!conditions.rain;
-    const moving=session.state==='running'&&!held||viewer.active||xr.active||!!frameCost||!!showcase||conditions.rain&&open;
+    const held=session.state==='running'&&!!decision?.frozen&&!falls(conditions);
+    const moving=session.state==='running'&&!held||viewer.active||xr.active||!!frameCost||!!showcase||falls(conditions)&&open;
     const seenFrom=moving?'':viewKey(),draw=moving||still.due(performance.now(),seenFrom,covered,held);
     if(draw)frameNo++;
     rearCamera.update(pose,frameNo);
@@ -4143,9 +4206,9 @@ export async function boot():Promise<void>{
     cockpit.setWheel(drawnWheel.turn);
     if(driverBody&&!behind)driverBody.update(cockpit.grips());
     cockpit.setInstruments(Math.round(Math.abs(vehicle.state.speed)*2.237),vehicle.indicators.state,signalLit());
-    // Wipers: a sweep up and back every 1.2 s while wiping, finishing the sweep to park.
-    if(carControls.wiping.front||wiperPhase>0){wiperPhase+=dt/1.2;if(!carControls.wiping.front&&wiperPhase%1<dt/1.2)wiperPhase=0}
-    cockpit.setWipers(1.75*(.5-.5*Math.cos(2*Math.PI*wiperPhase)));
+    // The wipers, and what the weather brings besides the light (extraWeather.ts).
+    cockpit.setWipers(extraWeather!.update({dt,time:performance.now()/1000,camera:camera.position,eye:head.eyeWorld(flat),car:{...vehicle.state.position,speed:vehicle.state.speed},
+      wipers:{on:carControls.isOn('wipers'),washing:carControls.isOn('front-wash')},vehicles:onTheRoad,lamps:lampsAbout,tall}));
     controlsPanel.update();
     if(session.state==='ready'){
       if(wheelPreview.style.transform!==wheelTurn)wheelPreview.style.transform=wheelTurn;
@@ -4479,7 +4542,9 @@ export async function boot():Promise<void>{
     fps:()=>fps(),
     /** Day or night, dry or rain: what is shown, and a change (day, night, rain, night-rain, dusk). */
     conditions:()=>conditionsName(weather.current),
-    setConditions:(name:string)=>{conditions=conditionsFromName(name);showConditions();applyConditions();return conditionsName(conditions)},
+    setConditions:(name:string)=>{chosenConditions=conditions=conditionsFromName(name);showConditions();applyConditions();return conditionsName(conditions)},
+    /** Diagnostics: what the weather has besides the light, and the wipers (sweeps so far, and their angle). */
+    extraWeather:()=>({parts:extraWeather!.parts,sweeps:extraWeather!.wipers.count,angle:extraWeather!.wipers.angle,on:carControls.onNow}),
     /** Diagnostics: the assisted steering's path near the car, and the collider boxes near it. */
     assistNear:(r=30)=>{const v=vehicle.state.position;return {path:runtime?.assist?.near(v.x,v.z,r)??[],colliders:staticObstacles.near(v.x,v.z,r).map(b=>({id:b.id,x:+b.cx.toFixed(2),z:+b.cz.toFixed(2)})),surfaces:(runtime?.assist?.near(v.x,v.z,r)??[]).map(p=>surfaceAt(place,p.x,p.z)?.kind??'none')}},
     /** Diagnostics: the light and haze now. */

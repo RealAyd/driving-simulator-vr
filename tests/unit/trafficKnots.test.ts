@@ -3,6 +3,7 @@ import {loadScene} from './decisionDrive';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {parseLocation,type Location} from '../../src/contracts';
 import {Traffic} from '../../src/actors/traffic';
+import {centralReservations} from '../../src/world/dualCarriageway';
 import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 import goodmayesJson from '../../content/locations/goodmayes.json';
@@ -93,6 +94,99 @@ describe('a side road off a road that goes straight on',()=>{
     }
   },120_000);
 });
+
+/**
+ * Two tangled on a roundabout, where nobody can back: both were let by each other at once, and drove off side by side, one inside
+ * the other (Cookstown, Darlington, Belvedere: 8 to 14 seconds).
+ */
+describe('two tangled on a roundabout',()=>{
+  it('the one in front slips by, and the other stands until it is clear',()=>{
+    const loc=parseLocation(goodmayesJson);prepareRoundabouts(loc);
+    type Driver={car:{id:string;visible:boolean;speed:number;halfLength:number;halfWidth:number;pose:{position:{x:number;y:number;z:number};heading:number}};leg:object;s:number;lat:number;slip?:number;stay?:{for:Driver}};
+    const traffic=new Traffic(loc,{count:2,parked:[],learner:()=>({pose:{position:{x:900,y:0,z:900},heading:0},speed:0}),seed:1}) as unknown as {drivers:Driver[];slipBy(d:Driver,o:Driver):void};
+    const [back,front]=traffic.drivers as [Driver,Driver],way=[{x:0,z:0},{x:0,z:-30},{x:0,z:-60}];
+    for(const [d,s] of [[back,10],[front,13]] as const){
+      d.leg={points:way,lengths:[0,30,60],road:null,dir:1,cruise:5,lane:0,endNode:-1};d.s=s;d.lat=0;d.car.visible=true;d.car.speed=0;
+      d.car.pose={position:{x:d===back?0:1.5,y:0,z:-s},heading:0};
+    }
+    traffic.slipBy(back,front);
+    expect(front.slip).toBeGreaterThan(0);
+    expect(back.slip??0).toBe(0);
+    expect(back.stay?.for).toBe(front);
+    // Asked by the other in its turn: not both.
+    traffic.slipBy(front,back);
+    expect(back.slip??0).toBe(0);
+    expect(front.stay).toBeUndefined();
+  });
+});
+
+/**
+ * Found by the measure of every place (tools/centres/traffic_all.mjs): a road that ends a few metres on, at the edge of the
+ * area, in the learner's sight. The cars that took it stood there, the next ones behind them, back across the junction, and the
+ * whole roundabout with them (Exeter, Alphinbrook Road; Bridgend, Quarella Road). And at Blackpool a bus backed for cars on the
+ * other side of a dual carriageway, which it could never meet.
+ */
+describe('a junction beside the edge of the area',()=>{
+  type Leg={road:{id:string}|null;lengths:number[]};
+  type Driver={car:{id:string;visible:boolean;speed:number;kind:string;halfLength:number;pose:{position:{x:number;y:number;z:number};heading:number}};leg:Leg;next?:Leg|null;upcoming?:Leg|null|undefined;s:number;lat:number;why?:string};
+  type Inside={drivers:Driver[];legOf(r:object,dir:1|-1,at:undefined,kind:string):Leg;place(d:Driver):void;fixedUpdate(dt:number):void;apart(a:Driver,b:Driver):boolean;choose():Leg|null};
+  const at=async(id:string,learner:{x:number;z:number})=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${id}.json.gz`)).toString()).location);
+    prepareRoundabouts(loc);centralReservations(loc);
+    const traffic=new Traffic(loc,{count:2,parked:[],learner:()=>({pose:{position:{x:learner.x,y:0,z:learner.z},heading:0},speed:0}),seed:1}) as unknown as Inside;
+    const put=(d:Driver,road:string,fromEnd:number)=>{
+      d.leg=traffic.legOf(loc.roads.find(r=>r.id===road)!,1,undefined,'car');d.next=null;d.upcoming=undefined;d.car.visible=true;d.car.speed=0;d.lat=0;
+      d.s=d.leg.lengths.at(-1)!-fromEnd;traffic.place(d);
+    };
+    return {traffic,put};
+  };
+  it('one stands short of the junction, not across it, while there is no room behind another at the edge',async()=>{
+    const {traffic,put}=await at('bridgend-route-1',{x:512,z:-318}),[first,second]=traffic.drivers as [Driver,Driver];
+    put(first,'quarella-road-1243848700',12);put(second,'quarella-road-24201036',18);
+    // (As if it were the only way on.)
+    traffic.choose=()=>first.leg;
+    for(let t=0;t<25;t+=1/30)traffic.fixedUpdate(1/30);
+    expect(first.why).toBe('dead end');
+    expect(second.car.visible).toBe(true);
+    expect(second.leg.road?.id).toBe('quarella-road-24201036');
+    // (Nose short of the junction, and up to it.)
+    const left=second.leg.lengths.at(-1)!-second.s-second.car.halfLength;
+    expect(left).toBeGreaterThan(2);expect(left).toBeLessThan(12);
+  });
+  it('nobody gives way to the other side of a dual carriageway',async()=>{
+    const {traffic,put}=await at('blackpool-route-1',{x:-550,z:-125}),[a,b]=traffic.drivers as [Driver,Driver];
+    put(a,'squires-gate-lane-1362954241',14.2);put(b,'squires-gate-lane-622882830',12.6);
+    expect(traffic.apart(a,b)).toBe(true);
+    // On the one road, it is ahead of it.
+    put(a,'squires-gate-lane-622882830',30);
+    expect(traffic.apart(a,b)).toBe(false);
+  });
+});
+
+/**
+ * Burton upon Trent: going round side by side, the inner one stood to let the other by before it moved out to its exit, and the
+ * other stood "behind" it: both for good, and the roundabout with them.
+ */
+it('one let by on a roundabout by a car in the next lane, and that car, both get away',async()=>{
+  type Leg={road:{id:string}|null;ring?:unknown;lengths:number[]};
+  type Driver={car:{id:string;visible:boolean;speed:number;pose:{position:{x:number;z:number}}};leg:Leg;next?:Leg|null;upcoming?:Leg|null|undefined;s:number;lat:number;waited:number};
+  const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+  const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/scenes/burton-on-trent-route-2.json.gz')).toString()).location);
+  prepareRoundabouts(loc);centralReservations(loc);
+  const traffic=new Traffic(loc,{count:2,parked:[],learner:()=>({pose:{position:{x:-150,y:0,z:-330},heading:0},speed:0}),seed:1}) as unknown as
+    {drivers:Driver[];roadNodes:Map<(typeof loc.roads)[number],unknown>;legOf(r:object,dir:1|-1,at:undefined,kind:string):Leg;connector(a:Leg,b:Leg):Leg;place(d:Driver):void;fixedUpdate(dt:number):void};
+  const leg=(id:string,dir:1|-1=1)=>traffic.legOf(loc.roads.find(r=>r.id===id)!,dir,undefined,'car');
+  const [inner,outer]=traffic.drivers as [Driver,Driver];
+  const put=(d:Driver,from:Leg,to:Leg,s:number)=>{Object.assign(d,{leg:traffic.connector(from,to),next:to,upcoming:undefined,s,lat:0,waited:0});d.car.visible=true;d.car.speed=0;traffic.place(d)};
+  const out=leg('unclassified-24385099');
+  const from=[...traffic.roadNodes.keys()].flatMap(r=>(r.oneway?[1] as const:[1,-1] as const).map(k=>leg(r.id,k))).find(l=>{const c=traffic.connector(l,out);return !!c.ring&&Math.abs(c.lengths.at(-1)!-162)<.2})!;
+  expect(from,'the way round').toBeTruthy();
+  put(inner,leg('a5121-4353011'),leg('a5121-4796225'),138.4);put(outer,from,out,113.4);
+  const two=[inner,outer],at=two.map(d=>({...d.car.pose.position})),gone=[false,false];
+  for(let t=0;t<30;t+=1/30){traffic.fixedUpdate(1/30);two.forEach((d,i)=>{const p=d.car.pose.position;gone[i]||=Math.hypot(p.x-at[i]!.x,p.z-at[i]!.z)>8})}
+  expect(gone).toEqual([true,true]);
+},60_000);
 
 // Macclesfield 1: neither had found a way on until it was at the junction, there set across on to the curve of its turn, and each put
 // back at every step for touching the other, for good.

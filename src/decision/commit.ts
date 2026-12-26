@@ -89,7 +89,7 @@ export function judgeCommit(c:Commit,answer:CommitAnswer):CommitVerdict{
     const reason=commitReason(c);
     if(right.signal==='none')faults.push({level:'minor',heading:'Signals - correctly',title:'A signal for a turn you are not making',
       message:`${reason} A signal now tells others you are turning.`});
-    else if(answer.signal==='none')faults.push({level:'minor',heading:'Signals - necessary',title:`No ${right.signal} signal`,
+    else if(answer.signal==='none')faults.push({level:'serious',heading:'Signals - necessary',title:`No ${right.signal} signal`,
       message:`${reason} Others need to know where you are going.`});
     else faults.push({level:'serious',heading:'Signals - correctly',title:'A signal for the wrong way',
       message:`${reason} A ${answer.signal} signal tells everyone you are going the other way.`});

@@ -85,9 +85,11 @@ export function roundaboutRings(location:Location):Ring[]{
   // came, as it was, often went out along an exit of the same name and back by the way in: a shape that is not round.)
   // Those the map names first, by their own pieces only.
   const rings:Ring[]=[],used=new Set<Road>();
-  for(const [loops,mapped] of [[shortestLoops(named),true],[shortestLoops(oneway),false]] as const)for(const {roads:chain} of loops){
+  for(const [loops,tagged] of [[shortestLoops(named),true],[shortestLoops(oneway),false]] as const)for(const {roads:chain} of loops){
     if(chain.some(r=>used.has(r)))continue;
     const total=chain.reduce((n,r)=>n+length(r),0);
+    // (Or most of the way round it is called one: the Green Man in Wanstead, the Hardwick in King's Lynn, long and square.)
+    const mapped=tagged||chain.reduce((n,r)=>n+(/roundabout/i.test(r.name??'')?length(r):0),0)>total/2;
     if(total<20||total>LONGEST)continue;
     // The middle and radius weighted by length (the map's points bunch on the bends).
     const points=chain.flatMap(r=>r.centreline),segments=chain.flatMap(r=>r.centreline.slice(1).map((p,i)=>{
