@@ -16,11 +16,10 @@ export const KINDS={
 };
 
 /**
- * Kinds no set is given for now, and why. The app's everyday traffic stops behind the parked van for the car the question is about, and
- * stands between it and the learner (Worksop 10, Goodmayes 3): back in once the runner keeps it out of there and those sets drive well.
+ * Kinds no set is given for now, and why.
  * The motorbike at roadworks: as the car may go, the camera turns aside after it and shows no roadworks (Brentwood, Mascalls Lane).
  */
-export const HELD=new Set(['meeting','works-motorbike']);
+export const HELD=new Set(['works-motorbike']);
 
 const LIKE={
   'emerge-left':'islay-island-1/main-left','emerge-right':'brentwood-3/crescent-emerge','emerge-right-left':'hendon-london-1/church-end-emerge',
