@@ -195,6 +195,8 @@ const SEEN_FROM=200;
 const SETTING_OFF=2.5;
 /** On the car's way: within this of it (metres, middle to middle); and gone by, this far on from there (metres). */
 const GONE_NEAR=2.4,GONE_PAST=8;
+/** One that comes on towards the car after crossing its way has gone by once it is this far past it (metres, middle to middle). */
+const GONE_BY=4;
 /** Gap kept behind a road user ahead on the path (metres, front to its middle). */
 const FOLLOW=7;
 /** The car stops at its line for someone crossing beyond it if its front is then at least this far (metres) from their middle. */
@@ -1710,6 +1712,11 @@ export class DecisionRunner{
         // (Nor sooner than its way is off the car's by the gap shown too: round a roundabout beside the car's own way it still counted
         // as coming, and was asked about as gone. Bishopbriggs 1, Crosshill Road.)
         let k=past;while(k<v&&metresToMeet(ahead,way,k)!==null)k++;
+        // (Nor with it still coming on towards the car, to go by beside it: off the way across to the side road, it was 7 m in front of the
+        // learner's nose, and "nothing more was coming". Pembroke Dock 3, Military Road.)
+        const at=place.pause.at,off=(i:number)=>Math.hypot(way[i]!.x-at.x,way[i]!.z-at.z),end=Math.min(v,way.length-1);
+        let by=k;while(by<end&&off(by+1)<off(by))by++;
+        if(by>k)k=by+GONE_BY;
         v=Math.min(v,k);
       }
       // (Coming up behind on the car's own road it is in it from the start of its way: nothing to go by.)
