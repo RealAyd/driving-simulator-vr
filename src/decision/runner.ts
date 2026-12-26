@@ -11,6 +11,7 @@ import {counted} from './marks';
 import {plainGreen} from './plainGreen';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import type {Subject} from './framing';
+import {eyeOf,hiddenShare,SEEN_FROM as EYES} from './hiddenBy';
 import {colourOf,type ColourName} from '../actors/colourNames';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {ringGiveWay} from './ringGiveWay';
@@ -335,6 +336,11 @@ const END_WAIT=30;
 const PACE_LEAST=.4,PACE_MARGIN=.6;
 /** The road user a stage waits for stands this far (metres) short of its point until the car is there. */
 const HOLD_SHORT=4;
+/** And held for this long at the most (seconds) while everyday traffic hides more than this share of them, this far short (metres): room to
+ * stop, and for whoever is in between to go on. */
+const HIDDEN_WAIT=12,HIDDEN=.5,HIDDEN_SHORT=12,HIDDEN_CLEAR=1;
+/** Looked at from this far short of the line (metres): in time to stand where they are held. */
+const HIDDEN_FROM=30;
 /** Someone on foot the stage waits for stands this far (metres) short of their point until the car is there. */
 const HOLD_ON_FOOT=.8;
 /** For a car on the move, someone on foot there too early stands no further short of it than this (metres): near enough for the
@@ -602,7 +608,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.firstWait=0;this.footHeld=null;this.stoodFor=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.redWaited=0;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.firstWait=0;this.footHeld=null;this.stoodFor=null;this.clearFor=Infinity;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.redWaited=0;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
@@ -813,7 +819,8 @@ export class DecisionRunner{
     if(short>SHORT_STAND)this.shortAt=place;
     // (And not while an earlier question of the same stop is still to come, of this challenge or the one before.)
     const now=place===c.place[stage]&&(this.released||c===this.route.challenges[this.challenge]);
-    const arrived=now&&place.pause.kind==='stop'&&speed<.05&&(d<=AT_LINE||this.shortAt===place);
+    const hidden=now&&this.hiddenYet(c,place,def,x,d,speed,left<hold);
+    const arrived=now&&place.pause.kind==='stop'&&speed<.05&&(d<=AT_LINE||this.shortAt===place)&&!hidden;
     // (A car nearly at its point with the learner's not yet there, held up behind traffic: it stands and waits, rather than passing
     // the moment depicted before the car arrives. At a line, until the car has stopped there: braking its last metres to
     // the line, it is not yet there, and a road user let on would be past its point by the time it is.)
@@ -838,7 +845,7 @@ export class DecisionRunner{
     }
     // (Nor someone on foot out in the road whom the car has waited for: on over to the pavement, not stood short of it.)
     const over=def.kind==='pedestrian'&&x.kerb===null&&c.stages.find(q=>c.place[q.id]===place)?.safe==='go';
-    if(left<hold&&!over&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
+    if(left<(hidden?HIDDEN_SHORT:hold)&&!over&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
     const v=Math.max(speed,2),brake=v*v/(2*BRAKING);
@@ -869,7 +876,34 @@ export class DecisionRunner{
     x.pace=Math.max(Math.min(def.speed*least,PACE_HOLDABLE),Math.min(def.speed,left/(eta+(place.pause.kind==='moving'?0:PACE_MARGIN)+1e-3)));
     // (The car stood just short of its line, for traffic already on the roundabout: how long is unknown, so the road user slows to stand
     // where it is held. Timed as if the car were rolling up, it came on at full speed and was past its point: Hendon 2, Grantham Somerby 1.)
-    if(hold===HOLD_SHORT&&place.pause.kind==='stop'&&speed<.5){const most=Math.sqrt(2*EASE*Math.max(0,left-hold));x.pace=most<.3?0:Math.min(x.pace,most)}
+    // (Nor is it known how long whoever hides them takes to be through.)
+    if(hold===HOLD_SHORT&&place.pause.kind==='stop'&&(speed<.5||hidden)){const most=Math.sqrt(2*EASE*Math.max(0,left-(hidden?HIDDEN_SHORT:hold)));x.pace=most<.3?0:Math.min(x.pace,most)}
+  }
+
+  /** Seconds the car has stood at a line with the one its question is about held back, everyday traffic hiding them (Infinity: let go). */
+  private readonly hiddenFor=new Map<StagePlace,number>();
+  /** Seconds since any of it was last in the way of that. */
+  private clearFor=Infinity;
+  /** Whether everyday traffic ahead would hide whoever the car is to wait for at its line as they come to their point: a car turning right
+   * in front of it stood across the junction, and "wait" was the answer for one the learner could not see (Pembroke Dock 3, Military
+   * Road). Held back from as the car comes up to its line, they let it through; for HIDDEN_WAIT at the most. (`near`: once let go this
+   * near, they come on.) */
+  private hiddenYet(c:ChallengeDef,place:StagePlace,def:DecisionRoute['actors'][number],x:RunnerActor,d:number,speed:number,near:boolean):boolean{
+    const held=this.hiddenFor.get(place)??0;
+    if(held>HIDDEN_WAIT||d>HIDDEN_FROM||place.pause.kind!=='stop'||def.kind==='pedestrian'||c.stages.find(q=>c.place[q.id]===place)?.safe!=='wait')return false;
+    // (As seen from the line.)
+    const s=this.s(place.pause.at),line=this.assist.pointAt(s),back=this.assist.pointAt(s-1),car={x:line.x,z:line.z,heading:Math.atan2(line.x-back.x,-(line.z-back.z))};
+    const fx=Math.sin(car.heading),fz=-Math.cos(car.heading),mark=this.mark(place),at=pointAt(x.path,mark),from=pointAt(x.path,Math.max(0,mark-1)),far=Math.hypot(at.x-car.x,at.z-car.z);
+    const between=(this.scene.traffic?.()??[]).filter(q=>(q.x-car.x)*fx+(q.z-car.z)*fz>HALF_LENGTH&&Math.hypot(q.x-car.x,q.z-car.z)<far+CAR_HALF)
+      .map(q=>({...q,halfWidth:q.halfWidth??HALF_WIDTH,halfLength:q.halfLength??CAR_HALF}));
+    const who={...at,heading:Math.atan2(at.x-from.x,-(at.z-from.z)),...def.kind==='cyclist'?{halfWidth:.3,halfLength:.9}:{halfWidth:HALF_WIDTH,halfLength:HALF_LENGTH}};
+    // (Or stops for them there: it would stand in their way, and they in front of it, each waiting for the other. And let go only once
+    // it has been so for HIDDEN_CLEAR: one still turning is now in between, now not.)
+    const inTheWay=between.some(q=>q.why?.includes(`crossing ${def.id}`))||Object.values(EYES).some(e=>hiddenShare(eyeOf(car,e),who,between)>HIDDEN);
+    this.clearFor=inTheWay?0:this.clearFor+1/60;
+    if(this.clearFor>HIDDEN_CLEAR){if(near&&d<=AT_LINE)this.hiddenFor.set(place,Infinity);return false}
+    if(speed<.05)this.hiddenFor.set(place,held+1/60);
+    return true;
   }
 
   /**

@@ -1,4 +1,4 @@
-import {expect,it} from 'vitest';
+import {describe,expect,it} from 'vitest';
 import {DECISION_ROUTES} from '../../src/decision/routes/index';
 import type {DecisionRoute} from '../../src/decision/route';
 import {DecisionRunner,type RunnerScene} from '../../src/decision/runner';
@@ -92,4 +92,33 @@ it('nor at a roundabout still busy, where the car waits at its own line, not a s
   expect(r.asked).toBe(true);
   expect(Math.abs(r.z+140)).toBeLessThan(1.2);
   expect(Math.abs(ring.travelled-28)).toBeLessThan(2);
+});
+
+describe('whoever a question at a line is about is held back while everyday traffic hides them (Pembroke Dock 3, Military Road: a car turning right in front stood across the junction)',()=>{
+  // (Coming the other way in its own lane; its point 25 m past the car's line.)
+  const mark={x:3.5,z:-165},hides={x:2,z:-152,heading:1.2};
+  const run=(goes:number,as:object=hides)=>{
+    const oncoming=user([{x:3.5,z:-300},{x:3.5,z:0}],9,0),wait={...last,safe:'wait'};
+    const route=straight({[last.id]:{pause:{kind:'stop',at:at(-140)},when:{actor:'oncoming',at:mark}}},{stages:[wait]},[{...from.actors.find(a=>a.kind!=='pedestrian')!,id:'oncoming',speed:9,path:oncoming.path,waits:undefined}]);
+    let stood=Infinity;
+    const r=drive(route,last.id,{who:oncoming,traffic:(t,car)=>{if(stood===Infinity&&car.speed<.05&&car.position.z<-138)stood=t;return t<stood+goes?[{id:'traffic-1',...as}]:[]}});
+    return {...r,after:r.t-stood,past:oncoming.travelled-135};
+  };
+  const clear=run(0);
+  it('until it is through',()=>{
+    const r=run(6);
+    expect(clear.asked&&r.asked).toBe(true);
+    expect(r.after,'asked with nobody in between').toBeGreaterThan(6);
+    expect(r.past,'at its point').toBeLessThan(2);
+  });
+  it('and while one stops for them, though it hides nobody: each waited for the other',()=>{
+    const beside={x:-6,z:-152,heading:1.2};
+    expect(run(6,{...beside,why:'crossing oncoming'}).after).toBeGreaterThan(6);
+    expect(run(6,beside).after,'any other there is no matter').toBeLessThan(3);
+  });
+  it('and not for good',()=>{
+    const r=run(1e9);
+    expect(r.asked).toBe(true);
+    expect(r.after).toBeLessThan(clear.after+18);
+  });
 });
