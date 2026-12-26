@@ -121,7 +121,8 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Pulled in to the kerb on South Eden Park Road (no cars parked along it in the scene: room for the cyclist to pass).
   // And kept left of the splitter island's bollard leaving the Wickham Road roundabout on to High Street (the line
   // passed 1.6 m from it, and the car touched it).
-  shifts:[{from:p(-238.4,-281.3),to:p(-267.2,-313.2),left:0.6},{from:p(-550.9,339.3),to:p(-545.9,344.8),left:.6}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-238.4,-281.3),to:p(-267.2,-313.2),left:0.6}],
   actors:[
     {id:'leave-test-centre-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GLEBE_PEDESTRIAN)},
     {id:'high-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HIGH_CAR)},
@@ -277,8 +278,8 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:100,z:95,radius:26},{x:80,z:72,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(116.9,136.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the station lights.'},
-        line:{pause:{kind:'stop',at:p(108.1,118.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(108.1,118.6)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(106.6,119.4)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(106.6,119.4)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
       stages:redLights({road:'Station Road',into:'Beckenham Road',danger:'Red Lodge Road and Ravenswood Crescent'})
     },

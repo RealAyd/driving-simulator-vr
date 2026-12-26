@@ -191,11 +191,14 @@ export function mapWorldUVs(mesh:Mesh,kind:SurfaceKind):void{
 }
 
 const c3=(r:number,g:number,b:number)=>new Color3(r,g,b);
-export type SkyKind='day'|'rain'|'dusk'|'dusk-rain'|'night'|'night-rain';
+export type SkyKind='day'|'rain'|'fog'|'low-sun'|'snow'|'dusk'|'dusk-rain'|'night'|'night-rain';
 /** A bright day with fair-weather cloud; full grey cloud for rain; the last light in the west; a town's sky at night. */
 export const SKIES:Record<SkyKind,SkyLook>={
   day:{horizon:c3(.83,.875,.905),zenith:c3(.4,.6,.84),cloud:c3(.965,.965,.97),shade:c3(.74,.765,.8),cover:.55,top:1.1},
   rain:{horizon:c3(.755,.775,.795),zenith:c3(.62,.645,.675),cloud:c3(.77,.785,.8),shade:c3(.56,.585,.615),cover:1,top:1.4},
+  fog:{horizon:c3(.765,.78,.79),zenith:c3(.79,.8,.81),cloud:c3(.785,.798,.808),shade:c3(.77,.782,.792),cover:1,top:1.4},
+  'low-sun':{horizon:c3(.86,.83,.78),zenith:c3(.4,.55,.75),cloud:c3(.93,.88,.82),shade:c3(.7,.69,.71),cover:.3,top:1.1},
+  snow:{horizon:c3(.775,.79,.81),zenith:c3(.68,.7,.725),cloud:c3(.79,.8,.82),shade:c3(.66,.68,.71),cover:1,top:1.4},
   dusk:{horizon:c3(.79,.69,.65),zenith:c3(.235,.315,.5),cloud:c3(.72,.59,.58),shade:c3(.46,.435,.52),cover:.52,top:1.1,band:{colour:c3(.93,.7,.52),strength:.75,height:.16}},
   'dusk-rain':{horizon:c3(.47,.485,.53),zenith:c3(.27,.295,.36),cloud:c3(.44,.455,.505),shade:c3(.26,.28,.345),cover:1,top:1.4},
   night:{horizon:c3(.155,.145,.15),zenith:c3(.028,.04,.078),cloud:c3(.125,.118,.12),shade:c3(.075,.075,.09),cover:.52,top:1.1,band:{colour:c3(.26,.205,.155),strength:.6,height:.1}},
@@ -244,6 +247,9 @@ export function buildSky(scene:Scene):Mesh{
   showAsIs(m);
   m.backFaceCulling=false;
   m.fogEnabled=false;
+  // Behind everything, however far. (It is drawn before the place. The ground gives way in depth to what lies on it, the more the flatter
+  // it is seen: from some 200 m on it came to lie behind the dome, and far houses stood over a white strip.)
+  m.disableDepthWrite=true;
   sky.material=m;
   setSky(scene,'day');
   sky.isPickable=false;

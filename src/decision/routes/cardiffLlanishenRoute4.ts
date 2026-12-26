@@ -33,7 +33,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the buildings on the corner hide Parc Tŷ Glas to the right until there.)
   'lambourne-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(845,406.2)},when:{actor:'parc-car',at:p(875.8,396.7)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the give way line at the end of Lambourne Crescent.'}},
-  'morrisons-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(163.6,122.9)},when:{actor:'ring-car',at:p(158.5,115.2)},frame:{yaw:-50,pitch:40,shift:-4},
+  'morrisons-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(163,122.5)},when:{actor:'ring-car',at:p(158.5,115.2)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Morrisons roundabout.'}},
   'thornhill-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(157.7,-196.6)},when:{actor:'zebra-pedestrian',at:p(161.4,-218.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Thornhill Road, the zebra crossing just ahead.'}},
@@ -58,7 +58,7 @@ export const CARDIFF_LLANISHEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeA
   // Glas Road, Ashbourn Way, Malvern Drive, Parc Tŷ Glas and Lambourne Crescent to the finish.
   through:pts([[780,397],[692,194],[656,-80],[334,-40],[139,0],[104,-417],[-200,-357],[-874,-68],[-600,300],[-364,415],[67,170],[270,49],[454,86],[552,332],[631,426],[740,396],[850,420]]),
   // 1 m left into the Morrisons roundabout from Tŷ Glas Road (as planned, the line ran over the keep-left bollard at the island's nose); and pulled in to the kerb on Heol y Deri (room for the cyclist to pass).
-  shifts:[{from:p(172.9,119.7),to:p(164.3,124.7),left:1},{from:p(-660.9,214.3),to:p(-644.9,237.3),left:.5}],
+  shifts:[{from:p(-660.9,214.3),to:p(-644.9,237.3),left:.5}],
   actors:[
     {id:'parc-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PARC_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:7,path:pts(RING_CAR)},
@@ -151,8 +151,8 @@ export const CARDIFF_LLANISHEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:155,z:124,radius:14},{x:148,z:80,radius:18},{x:164,z:165,radius:16},{x:185,z:108,radius:14},{x:167,z:190,radius:14},{x:172,z:215,radius:22},{x:178,z:252,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(182.6,111.2)},frame:{yaw:0,pitch:22},state:'On Tŷ Glas Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(163.6,122.9)},when:{actor:'ring-car',at:p(158.5,115.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(163.6,122.9)},when:{actor:'ring-car',at:p(164.6,164.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(163,122.5)},when:{actor:'ring-car',at:p(158.5,115.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(163,122.5)},when:{actor:'ring-car',at:p(164.6,164.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

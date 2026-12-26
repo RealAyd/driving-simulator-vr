@@ -71,8 +71,8 @@ export const KENDAL_OXENHOLME_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       quiet:[{x:-238,z:-115,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-198.7,-87.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Oxenholme Road.'},
-        line:{pause:{kind:'stop',at:p(-215.7,-99.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-215.7,-99.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-214.8,-101.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-214.8,-101.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

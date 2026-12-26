@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Egerton Road.'}},
   'tulketh-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(310.6,-462.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Blackpool Road lights. They are red.'}},
-  'blackpool-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-267.5,-506.5)},lights:'red',when:{actor:'blackpool-pedestrian',at:p(-300.2,-503)},frame:{yaw:0,pitch:52,shift:-6},
+  'blackpool-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-267.6,-502.3)},lights:'red',when:{actor:'blackpool-pedestrian',at:p(-300.2,-503)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Blackpool Road. The lights are red.'}}
 };
 
@@ -406,7 +406,7 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:-300,z:-502,radius:22},{x:-272,z:-506,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-267.5,-506.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
+        approach:{pause:{kind:'moving',at:p(-267.6,-502.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-292.4,-502.2)},lights:'red',when:{actor:'blackpool-pedestrian',at:p(-300.25,-504)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-292.4,-502.2)},lights:'red',when:{actor:'blackpool-pedestrian',at:p(-300.1,-498.6)},frame:{yaw:0,pitch:30},

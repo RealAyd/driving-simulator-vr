@@ -32,6 +32,19 @@ test('G74: a place\'s map comes when its exercise is opened; without a connectio
   await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
 });
 
+test('G74: everything a place and a drive are drawn with compiles',async({page})=>{
+  const said:string[]=[];
+  page.on('console',m=>{if(/compil|SHADER ERROR/i.test(m.text()))said.push(m.text().slice(0,200))});
+  await home(page);
+  // (With everyday traffic about: its cars are copies of one model each.)
+  await read(page,"openScene('fraserburgh-route-1','')");
+  await page.click('#start-practice');
+  await expect.poll(()=>read(page,'session()'),{timeout:90_000}).toBe('running');
+  const t=await read(page,'simTime()');
+  await expect.poll(()=>read(page,'simTime()'),{timeout:60_000}).toBeGreaterThan(t+1);
+  expect(said).toEqual([]);
+});
+
 test('G74: on a phone, the car-park cars that are not drawn are not in the way',async({page})=>{
   await home(page,'&quality=phone');
   const r=await page.evaluate(async()=>{

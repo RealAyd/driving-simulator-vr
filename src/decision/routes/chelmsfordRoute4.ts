@@ -32,11 +32,11 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   'southborough-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-212.9,-125.2)},lights:'red',when:{actor:'southborough-pedestrian',at:p(-192.6,-145.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On New London Road, the signal crossing just ahead, at red.'}},
-  'odeon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(655.7,-485.8)},when:{actor:'odeon-car',at:p(654.3,-474)},frame:{yaw:-60,pitch:40,shift:-4},
+  'odeon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(655.8,-489.5)},when:{actor:'odeon-car',at:p(654.3,-474)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Odeon Roundabout.'}},
   'van-diemans-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(1021.9,-102)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(1010.8,-84.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Van Dieman\'s Road, the signal crossing just ahead, at red.'}},
-  'princes-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(799.2,189.2)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'princes-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(802.8,190.7)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Princes Road roundabout.'}},
   'princes-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(378.3,430)},lights:'red',when:{actor:'princes-pedestrian',at:p(350.6,444.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Princes Road, the signal crossing just ahead, at red.'}},
@@ -56,7 +56,8 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Westway, Waterhouse Lane and Cromar Way.
   through:pts([[-891,-470],[-935,-270],[-958,-117],[-606,-81],[-292,-2],[-36,-278],[210,-485],[576,-530],[665,-487],[793,-400],[1000,-199],[972,-7],[870,135],[718,232],[209,476],[-240,418],[-577,392],[-803,402],[-1046,424],[-974,-140],[-935,-280],[-891,-480],[-726,-506],[-549,-409]]),
   // 1.6 m left round the small roundabout at Parkinson Drive on Writtle Road (as planned, the car cut over the corner of its island); pulled in to the kerb on Writtle Road (room for the cyclist to pass); and 1.8 m out from the Army & Navy's island (in the right-hand lane the line ran over the chevron posts on the island's edge).
-  shifts:[{from:p(-657.1,-100.9),to:p(-634.6,-104.8),left:1.6},{from:p(-614.8,-85.5),to:p(-588.1,-77.3),left:.5},{from:p(1059.7,-175.6),to:p(1066,-111.6),left:1.8}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-614.8,-85.5),to:p(-588.1,-77.3),left:.5}],
   actors:[
     // Along Writtle Road from behind the car at the kerb, past it, and on east.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -258,8 +259,8 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:681.6,z:-457.2,radius:38},{x:760,z:-410,radius:22},{x:720,z:-545,radius:18},{x:630,z:-500,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(634.5,-491.1)},frame:{yaw:0,pitch:22},state:'On Parkway, the Odeon Roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(655.7,-485.8)},when:{actor:'odeon-car',at:p(654.3,-474)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(655.7,-485.8)},when:{actor:'odeon-car',at:p(691.5,-510.4)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(655.8,-489.5)},when:{actor:'odeon-car',at:p(654.3,-474)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(655.8,-489.5)},when:{actor:'odeon-car',at:p(691.5,-510.4)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -391,8 +392,8 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:778.7,z:200.3,radius:24},{x:755,z:160,radius:16},{x:815,z:245,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(811.5,171)},frame:{yaw:0,pitch:22},state:'On Princes Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(799.2,189.2)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(799.2,189.2)},when:{actor:'princes-car',at:p(809.6,226.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(802.8,190.7)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(802.8,190.7)},when:{actor:'princes-car',at:p(809.6,226.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

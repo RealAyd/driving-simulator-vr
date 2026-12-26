@@ -55,7 +55,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:-376,z:105.9,headingDeg:117},
   // Out of the test centre on to Rollesby Road, Oldmedow Road west, Hansa Road south, Hardwick Road west to the South Gates Roundabout, Vancouver Avenue, Goodwins Road, Tennyson Road and Tennyson Avenue north, Gaywood Road and Lynn Road east, Gayton Road east, Queen Elizabeth Way south to the Jubilee Roundabout, Greenyard Way, Scania Way, Oldmedow Road, Rollesby Road and back in.
   through:pts([[-366,116],[-528,409],[-762,669],[-954,647],[-1041,749],[-1181,791],[-1401,590],[-1539,265],[-1263,149],[-1221,-18],[-1089,-403],[-1049,-779],[-910,-1040],[-562,-1040],[-202,-1008],[372,-931],[805,-845],[1027,26],[365,548],[-359,603],[-640,710],[-660,650],[-528,409],[-378,124],[-366,112],[-345,70]]),
-  shifts:[{from:p(-1673.8,377.4),to:p(-1695.2,356.4),left:1.8},{from:p(-1686.1,338.4),to:p(-1674.2,334.5),left:-1.2},{from:p(-1233.1,-146.7),to:p(-1231.4,-166.6),left:0.5}],
+  shifts:[{from:p(-1233.1,-146.7),to:p(-1231.4,-166.6),left:0.5}],
   actors:[
     {id:'hansa-car',name:'silver car',colour:'#cbd5e1',speed:8,path:pts(HANSA_CAR)},
     {id:'hansa-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1050.9,845.9],[-1051.4,845.6],[-1053,844.7],[-1055.6,843.2],[-1057.3,842.2],[-1058.8,841.3],[-1060.4,840.4]])},
@@ -145,8 +145,8 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1054,z:844,radius:16},{x:-1037,z:809,radius:18},{x:-1075,z:856,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1036.2,806.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Hardwick Road lights on Hansa Road.'},
-        line:{pause:{kind:'stop',at:p(-1049.1,834.3)},lights:'red',when:{actor:'hansa-pedestrian',at:p(-1053.0,844.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-1049.1,834.3)},lights:'red',when:{actor:'hansa-pedestrian',at:p(-1058.8,841.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-1050.3,833.7)},lights:'red',when:{actor:'hansa-pedestrian',at:p(-1053.0,844.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-1050.3,833.7)},lights:'red',when:{actor:'hansa-pedestrian',at:p(-1058.8,841.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {

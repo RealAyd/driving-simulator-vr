@@ -38,7 +38,7 @@ export const NORWICH_PEACHMAN_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
   briefing:'Norwich (Peachman Way): Cranley Road, Broadland Way and Peachman Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-345,z:70,headingDeg:178},
   through:pts([[-186.0,106.4],[-48.4,372.8],[24.0,745.0],[148.4,917.5],[375.4,750.0],[306.0,673.6],[226.4,620.0],[77.5,582.5],[-211.7,645.6],[-404.6,395.6],[-368.6,227.8],[-351.6,40.0]]),
-  shifts:[{from:p(-58.4,310.9),to:p(-54.7,335.6),left:.5},{from:p(370.3,680.7),to:p(354.6,671.5),left:-.6}],
+  shifts:[{from:p(-58.4,310.9),to:p(-54.7,335.6),left:.5}],
   actors:[
     {id:'cranley-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CRANLEY_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -311,9 +311,9 @@ export const NORWICH_PEACHMAN_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       endAt:p(67.6,584.4),
       quiet:[{x:106,z:572,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(141.2,558.8)},when:{actor:'poppy-pedestrian',at:p(106.1,573.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(141.9,560.5)},when:{actor:'poppy-pedestrian',at:p(106.1,573.5)},frame:{yaw:0,pitch:28},
           state:'On Poppy Way.'},
-        held:{pause:{kind:'stop',at:p(120.6,566.5)},when:{actor:'poppy-pedestrian',at:p(103.8,566.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(121.2,568.2)},when:{actor:'poppy-pedestrian',at:p(103.8,566.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

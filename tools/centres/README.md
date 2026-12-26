@@ -31,8 +31,12 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
 
 6. **Ways.** Each prints what is wrong; `PART=1/4` splits it, `OUT=<file>` writes it down, `all` takes every route:
    `node tools/centres/car_line.mjs <ids>` (the learner's whole car in its lane; the planner sees to it, `src/decision/inLane.ts`),
+   `node tools/centres/lanes.mjs <ids>` (the lane it is in at each line, of two or more: `src/world/roadLanes.ts`; the map's lanes and arrows
+   are in `content/roadLanes.json`: run `lane_tags.py` after making a scene),
    the same as it is really driven: `DRIVEN=<ids> OUT=<folder> … drivenLine.test.ts`, then `car_line.mjs <ids> --driven <folder>`
    (the car cuts inside a corner planned too tight for it: `src/test/drivable.ts`),
+   `node tools/centres/reds_seen.mjs <ids|all>` (lights it would go through at red: none),
+   `node tools/centres/needless_shifts.mjs <ids|all>` (a route's `shifts` its lane has made needless; `--mend` takes them out),
    `node tools/centres/over_at_line.mjs <ids|all>` (where it waits over the middle, or astride two lanes),
    `WAYS=<ids> npx vitest run tests/unit/vehicleWays.test.ts` (no wheel off the road), `KERB=<ids> … kerbClear.test.ts`
    (parked cars clear of everyone), `SOLID=<ids> … solidWays.test.ts` (no wall, tree or post in anyone's way),
@@ -47,6 +51,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    road it waits to turn right into. `STOPS=all PART=1/4 … stopLines.test.ts` checks every route.
    `node tools/centres/buses.mjs [ids] [--places 54] [--seconds 600] [--part 1/3] [--where]`: how long the traffic's buses are
    over a kerb, or in something solid, at a question of each route.
+   `node tools/centres/step_out.mjs [ids] [--patterns 4,14] [--every 10] [--part 1/3] [--where]`: whether people look before
+   they step into the road: what was coming that could not stop for them, lights not red, and standing about in the road.
    `node tools/centres/standing.mjs <scenes|all> --list`: odd things standing about (garden fence on paving, water up to a
    pavement or a wall, paths over paving, thin towers of flats).
 
@@ -60,6 +66,9 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    marking is written once, in `sets.md`. Someone other than the builder reads them. `node tools/centres/word_checks.mjs
    <ids|all>` looks for what reviewers kept finding by hand (its header lists the kinds): settle every line, or say why it is right.
    `node tools/centres/done_words.mjs` writes what a question shows once part of its direction is done (`src/decision/doneWords.ts`).
+   `node tools/centres/traffic_all.mjs all --out <file> --part 1/4` drives 30 vehicles for 5 minutes at every scene and counts
+   turns on the spot, jumps, long stands, overlaps, wrong way and wheels off the road; `--sum <files> --than <older files>`: the
+   worst places, before and after.
    `node tools/centres/said_late.mjs <ids|all> --out <dir>` drives a route and lists directions that end under 5 s before their
    question; `node tools/centres/said_earlier.mjs <dir>`, once all are driven, writes how much sooner each is said
    (`src/decision/sayEarlier.ts`). `node tools/centres/passed_names.mjs <ids|all>` lists words that name what is behind the car.
@@ -73,3 +82,13 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
 8. **Docs.** `content/packs/<slug>/ROUTES.md` and `HOW_WE_BUILT_IT.md`, with step 4's numbers. Sources stay in the
    repository (evidence files, ROUTES.md): nothing public names them (`public/legal/credits.html` has map and DVSA
    credits only).
+
+## A mock test on a bigger map
+
+A centre's own map (`public/centres`, 700 m square) can be too small for a mock test. `content/centreMaps.json` says which of its
+sets' scenes its mock test and free drive are on instead, and where they start (`src/generator/centreMaps.ts`); lessons stay on its own.
+`node tools/centres/centre_maps.mjs --short` lists centres still short; `… centre_maps.mjs "<name>" --out <file>`, then
+`--merge <file>`, works one out. After changing one of those scenes, or how a mock test is planned: `centreMaps.test.ts`.
+Then drive it whole: `MOCK="<name>" SEEDS=1,2,3 … vitest.stress.config.ts tests/stress/mockTests.test.ts`. Left on their own maps on
+purpose: Norwich (Peachman Way) and Lairg (on the sets' scenes the car and an oncoming one stood face to face in a narrow street, Palgrave
+Road and Laundry Road, on every seed of six) and Nottingham (Colwick) (its nearest start for a whole test is half a kilometre off).

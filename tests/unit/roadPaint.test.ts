@@ -76,10 +76,31 @@ describe('a give way line is only where traffic gives way',()=>{
 });
 
 describe('at lights',()=>{
-  it('no give way line or triangle just past the lights that hold the junction (Swansea, Fabian Way); one stays past a crossing\'s, on the way to a roundabout (Gillingham, Sovereign Boulevard)',async()=>{
+  it('no give way line or triangle just past the lights that hold the junction (Swansea, Fabian Way), nor where both ways in have just been let on by them (Gillingham, Sovereign Boulevard; Leeds, Thorpe Park), nor on a way across inside it (Rugby, Lawford Road)',async()=>{
     expect(lines(await place('swansea-route-1'),'fabian-way-846740177')).toEqual([]);
-    expect(lines(await place('gillingham-route-2'),'sovereign-boulevard-4373760')).toHaveLength(1);
+    expect(lines(await place('gillingham-route-2'),'sovereign-boulevard-4373760')).toEqual([]);
+    expect(lines(await place('leeds-colton-mill-route-1'),'thorpe-park-link-road-535997646')).toEqual([]);
+    expect(lines(await place('rugby-route-1'),'western-relief-road-624469571')).toEqual([]);
+  },30_000);
+  it('one stays where a slip road past the lights joins another road on its own, or comes to a roundabout (Enfield, Bullsmoor Lane; Gosforth; Newport; High Wycombe, John Hall Way; Derby, Raynesway)',async()=>{
+    for(const [scene,road] of [['enfield-innova-route-3','bullsmoor-lane-23735244'],['gosforth-route-1','secondary-link-638752975'],['newport-isle-of-wight-route-1','unclassified-888274668'],['high-wycombe-route-1','john-hall-way-1084336318'],['derby-alvaston-route-1','raynesway-457945701']] as const)
+      expect(lines(await place(scene),road),road).toHaveLength(1);
+  },30_000);
+  it('the street itself does not give way to a slip road that joins it (Middlesbrough, Cargo Fleet Lane; Scarborough, Seamer Road)',async()=>{
+    const l=await place('middlesbrough-route-1');
+    expect([...lines(l,'cargo-fleet-lane-56444780'),...lines(l,'cargo-fleet-lane-1326306009')]).toEqual([]);
+    expect(lines(l,'unclassified-865700889')).toHaveLength(1);
+    expect(lines(await place('scarborough-route-1'),'seamer-road-1381067140')).toEqual([]);
   });
+  it('no lights where whoever stops still stands in the junction the lights before let them into; the first ones on each way in stay (Grantham, Manthorpe Road; Sheffield, Middlewood Road; Bromley, College Road)',async()=>{
+    const near=(l:Location,x:number,z:number)=>l.signals.flatMap(g=>g.stops).filter(s=>{const p=pointAtAlong(l.roads.find(r=>r.id===s.roadId)!,s.along);return Math.hypot(p.x-x,p.z-z)<2.5}).length;
+    const grantham=await place('grantham-somerby-route-3'),sheffield=await place('sheffield-middlewood-road-route-1'),bromley=await place('bromley-london-route-1');
+    expect([near(grantham,28.9,-1412.1),near(grantham,29.3,-1419.1),near(sheffield,484.8,325.2),near(bromley,-393.3,661.8),near(bromley,-645.8,673.8)]).toEqual([0,0,0,0,0]);
+    expect([near(grantham,32,-1445),near(grantham,27,-1395),near(sheffield,486,333),near(bromley,-394,651)]).toEqual([1,1,1,1]);
+    // (Two halves of one road are no slip roads: Sale, School Road; Grantham, Barrowby Road, a slip road's end ahead.)
+    expect(near(await place('sale-route-1'),-16,-630.4)).toBe(0);
+    const g2=await place('grantham-somerby-route-2');expect([near(g2,-1165.4,-1315.6),near(g2,-1175,-1309)]).toEqual([0,1]);
+  },30_000);
   it('a two-way road\'s lights stop the traffic going in, not the traffic coming out (Wolverhampton, Manor Road, Millfields Road)',async()=>{
     const l=await place('wolverhampton-route-1'),ways=(road:string,set:string)=>l.signals.find(g=>g.id===set)!.stops.filter(s=>s.roadId===road).map(s=>s.dir);
     expect(ways('manor-road-638579038','signals-8')).toEqual([1]);

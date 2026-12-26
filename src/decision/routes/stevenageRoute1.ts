@@ -89,7 +89,7 @@ export const STEVENAGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'When you\'re ready, drive out of the test centre and turn left, please.',
       instructAt:p(105.2,104.0),
       // (Set going as the car moves off, so it comes up Primett Road as the car reaches the end.)
-      starts:[{actor:'primett-car',at:p(105.2,104.0),delay:0}],
+      starts:[{actor:'primett-car',at:p(105.2,104),delay:0}],
       endAt:p(115.8,92.4),
       // The end of the way out, Primett Road to the right, where the white car comes from, and to the left, where it goes.
       quiet:[{x:115,z:113,radius:14},{x:128,z:148,radius:26},{x:114,z:88,radius:20}],

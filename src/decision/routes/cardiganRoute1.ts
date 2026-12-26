@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'aberystwyth-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(623.3,-372.5)},when:{actor:'aberystwyth-right-car',at:p(648.7,-393.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Feidr Henffordd, at the edge of Aberystwyth Road.'}},
-  'a487-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(887.3,-486.7)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'a487-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(886.8,-484.8)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Aberystwyth Road. They are red.'}},
   'pont-y-cleifion-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(336.3,243.9)},when:{actor:'pont-y-cleifion-roundabout-car',at:p(311.5,252.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -49,7 +49,7 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Cardigan: Aberystwyth Road and North Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:13.4,z:-6.8,headingDeg:148},
   through:pts([[31,20],[140,0],[270,-62],[318,-88],[355,-109],[434,-154],[583,-241],[645,-344],[633,-387],[665,-403],[718,-432],[788,-469],[859,-488],[889,-485],[917,-479],[877,-370],[757,-221],[620,-58],[432,133],[188,257],[5,252],[-91,217],[-157,169],[-123,96],[-78,27],[-29,-13],[134,-106],[338,-215],[509,-318],[633,-387],[665,-403],[684,-427],[665,-403],[633,-387],[509,-318],[338,-215],[134,-106],[10,-12]]),
-  shifts:[{from:p(905.0,-482.4),to:p(911.0,-481.9),left:-2.9},{from:p(43.0,38.9),to:p(48.9,45.4),left:-0.7},{from:p(666.5,-306.8),to:p(667.1,-310.1),left:-0.5},{from:p(-162.2,192.3),to:p(-163.3,190.1),left:0.5},{from:p(-146.8,143.0),to:p(-139.9,126.4),left:0.5},{from:p(-1.3,-29.9),to:p(-0.9,-27.5),left:0},{from:p(167.7,259.8),to:p(142.8,262.2),left:0.5}],
+  shifts:[{from:p(43.0,38.9),to:p(48.9,45.4),left:-0.7},{from:p(666.5,-306.8),to:p(667.1,-310.1),left:-0.5},{from:p(-162.2,192.3),to:p(-163.3,190.1),left:0.5},{from:p(-146.8,143.0),to:p(-139.9,126.4),left:0.5},{from:p(-1.3,-29.9),to:p(-0.9,-27.5),left:0},{from:p(167.7,259.8),to:p(142.8,262.2),left:0.5}],
   actors:[
     {id:'aberystwyth-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ABERYSTWYTH_RIGHT_CAR)},
     {id:'pont-y-cleifion-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(PONT_Y_CLEIFION_ROUNDABOUT_CAR)},
@@ -135,9 +135,9 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(935.0,-453.5),
       quiet:[{x:923,z:-466,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(887.3,-486.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Aberystwyth Road.'},
-        line:{pause:{kind:'stop',at:p(907.7,-479.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(907.7,-479.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(886.8,-484.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Aberystwyth Road.'},
+        line:{pause:{kind:'stop',at:p(907.6,-479)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(907.6,-479)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

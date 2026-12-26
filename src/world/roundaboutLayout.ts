@@ -3,6 +3,8 @@ import {clearOfRoad,insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth}
 import {layIslands,offRing,ringIslands} from './roundaboutIslands';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
 import {takenAway} from './routeWays';
+import {dividerOf} from './roadLanes';
+import {convexPieces,sharedArea} from './polygons';
 
 /**
  * How a roundabout bigger than a mini is built (pure data; buildWorld.ts and signage.ts draw it): a raised central
@@ -25,6 +27,8 @@ export interface Splitter{id:string;road:Road;
   noseAlong:number;tailAlong:number;
   /** Its widest, at the nose (metres across). */
   width:number;
+  /** Where its middle is, between the two ways: metres left of the road's middle, the way the road is drawn. */
+  off:number;
   /** The direction of travel into the roundabout along the road (+1: the road's own direction). */
   inward:1|-1;
   y:number}
@@ -73,8 +77,9 @@ export function layoutRoundabouts(location:Location):RoundaboutLayout{
         if(width<.5)continue;
         const noseAlong=atEnd?L-edge-.5:edge+.5,tailAlong=atEnd?noseAlong-SPLITTER_LENGTH:noseAlong+SPLITTER_LENGTH;
         const id=`splitter-${i}-${road.id}-${atEnd?'end':'start'}`,b=pointAtAlong(road,atEnd?noseAlong-.6:noseAlong+.6);
-        out.splitters.push({id,road,noseAlong,tailAlong,width,inward:atEnd?1:-1,y:road.surfaceHeight});
-        out.bollards.push({id:`${id}-bollard`,at:{x:b.x,z:b.z},travel:{x:b.direction.x*(atEnd?1:-1),z:b.direction.z*(atEnd?1:-1)},y:road.surfaceHeight,road});
+        const off=dividerOf(road);
+        out.splitters.push({id,road,noseAlong,tailAlong,width,off,inward:atEnd?1:-1,y:road.surfaceHeight});
+        out.bollards.push({id:`${id}-bollard`,at:{x:b.x+b.direction.z*off,z:b.z-b.direction.x*off},travel:{x:b.direction.x*(atEnd?1:-1),z:b.direction.z*(atEnd?1:-1)},y:road.surfaceHeight,road});
       }
     }
     // Ways in and out mapped apart (one-way roads, the island between them): a bollard at the island's nose.
@@ -119,12 +124,22 @@ export function layoutRoundabouts(location:Location):RoundaboutLayout{
   return out;
 }
 
+/** A car park this big on a roundabout's island (square metres) is there: it is no grass, and cars stand on it. (A smaller overlap is a car
+ * park mapped over the road and its island.) */
+const PARK_ON_ISLAND=1000;
+/** The car parks inside a roundabout (Farnborough 2, Hendon 1, Lichfield). */
+export function carParksOn(location:Location,outline:readonly Vec2[]):readonly Vec2[][]{
+  const xs=outline.map(p=>p.x),zs=outline.map(p=>p.z),x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs),island=convexPieces(outline);
+  return location.areas.filter(a=>a.kind==='parking'&&a.polygon.some(p=>p.x>x0)&&a.polygon.some(p=>p.x<x1)&&a.polygon.some(p=>p.z>z0)&&a.polygon.some(p=>p.z<z1)
+    &&sharedArea(convexPieces(a.polygon),island)>=PARK_ON_ISLAND).map(a=>a.polygon);
+}
+
 /** The splitter's outline (a long, thin triangle on the road's centre line: wide at the nose, nothing at the tail). */
 export function splitterOutline(s:Splitter,steps=8):Vec2[]{
   const left:Vec2[]=[],right:Vec2[]=[];
   for(let k=0;k<=steps;k++){
     const t=k/steps,along=s.noseAlong+(s.tailAlong-s.noseAlong)*t,w=s.width/2*(1-t);
-    const p=pointAtAlong(s.road,along),rx=-p.direction.z,rz=p.direction.x;
+    const c=pointAtAlong(s.road,along),rx=-c.direction.z,rz=c.direction.x,p={x:c.x-rx*s.off,z:c.z-rz*s.off};
     left.push({x:p.x-rx*w,z:p.z-rz*w});right.push({x:p.x+rx*w,z:p.z+rz*w});
   }
   return [...left,...right.reverse()];
@@ -134,7 +149,7 @@ export function splitterOutline(s:Splitter,steps=8):Vec2[]{
  * short stripes slanting across between them where there is room (each painted once, clear of the others). */
 export function splitterMarks(s:Splitter):Array<{a:Vec2;b:Vec2;width:number}>{
   const EDGE=.1,STRIPE=.15,EVERY=1.6,length=Math.abs(s.tailAlong-s.noseAlong),way=Math.sign(s.tailAlong-s.noseAlong),out:Array<{a:Vec2;b:Vec2;width:number}>=[];
-  const half=(d:number)=>s.width/2*(1-d/length),at=(d:number,off:number):Vec2=>{const p=pointAtAlong(s.road,s.noseAlong+way*d);return {x:p.x-p.direction.z*off,z:p.z+p.direction.x*off}};
+  const half=(d:number)=>s.width/2*(1-d/length),at=(d:number,off:number):Vec2=>{const p=pointAtAlong(s.road,s.noseAlong+way*d);return {x:p.x-p.direction.z*(off-s.off),z:p.z+p.direction.x*(off-s.off)}};
   // (As far as two edges have a gap between them as wide as a line; then one, down the middle.)
   const two=length*(1-3*EDGE/s.width),n=Math.max(1,Math.ceil(two/2));
   for(let k=0;k<n;k++)for(const side of [-1,1]){const d=two*k/n,e=two*(k+1)/n;out.push({a:at(d,side*(half(d)-EDGE/2)),b:at(e,side*(half(e)-EDGE/2)),width:EDGE})}

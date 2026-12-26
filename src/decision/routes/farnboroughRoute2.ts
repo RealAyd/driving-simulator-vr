@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'pinehurst-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(628.8,-810.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of Pinehurst Roundabout.'}},
   // (At the line: the island's trees hide the traffic coming round from Westmead until there.)
-  'sulzers-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(253.7,-793.4)},when:{actor:'sulzers-car',at:p(244.7,-813)},frame:{yaw:-50,pitch:40,shift:-4},
+  'sulzers-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(254.6,-790.8)},when:{actor:'sulzers-car',at:p(248.1,-813.4)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of Sulzers Roundabout.'}},
   // (At the line: the island hides the traffic coming round from Arrow Road until there.)
   'meadowgate-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-589.9,-269.6)},when:{actor:'meadowgate-car',at:p(-607.3,-277.8)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -72,13 +72,14 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // stops in its lane, as on Leicester's Little Glen Road.)
   // Eased away from the car parked at the left kerb before the Aerospace Boulevard roundabout (back in before the way
   // in), as on route 1.
-  shifts:[{from:p(409.4,767.8),to:p(393.2,809.8),left:1.2},{from:p(-415,903.6),to:p(-401,902.5),left:-.6},
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-415,903.6),to:p(-401,902.5),left:-.6},
     // (Clear of the bollard at the start of the roundabout's splitter island, out and back, as on route 1.)
-    {from:p(-381,900.8),to:p(-378.7,900.1),left:.3},{from:p(-358.9,882.8),to:p(-345,885.5),left:-1.5},
+    {from:p(-381,900.8),to:p(-378.7,900.1),left:.3},
     // (Off the kerb on the right where Elles Road narrows to one lane south-west of Sulzers Roundabout.)
-    {from:p(82,-683),to:p(72,-672),left:.8},{from:p(-673.1,-517.7),to:p(-673.7,-521.8),left:-1.5},{from:p(-373.2,910.7),to:p(-375.3,907.7),left:-1.3},{from:p(-380,903.4),to:p(-390.5,904.5),left:.6},
+    {from:p(82,-683),to:p(72,-672),left:.8},{from:p(-673.1,-517.7),to:p(-673.7,-521.8),left:-1.5},{from:p(-380,903.4),to:p(-390.5,904.5),left:.6},
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
-    {from:p(-376.5,894.5),to:p(-376,892.3),left:-1.2},
+    
     // In to the kerb for the stop: room for the cyclist to go by.
     {from:p(-762,-713.4),to:p(-754.9,-714.5),left:.3}],
   actors:[
@@ -247,8 +248,8 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:249,z:-792,radius:12},{x:244,z:-812,radius:14},{x:229,z:-843,radius:16},{x:190,z:-762,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(278.9,-796)},frame:{yaw:0,pitch:22},state:'On Meudon Avenue, Sulzers Roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(253.7,-793.4)},when:{actor:'sulzers-car',at:p(244.7,-813)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(253.7,-793.4)},when:{actor:'sulzers-car',at:p(234.8,-779.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(254.6,-790.8)},when:{actor:'sulzers-car',at:p(248.1,-813.4)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(254.6,-790.8)},when:{actor:'sulzers-car',at:p(237.6,-777.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

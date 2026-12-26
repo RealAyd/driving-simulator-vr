@@ -1,14 +1,15 @@
 import {challengesFor} from '../../tools/centres/challengeCount.mjs';
+import {everyButtonPasses} from './everyButton';
 import {describe,expect,it} from 'vitest';
 import {assessStage} from '../../src/decision/assess';
 import {decisionPath} from '../../src/decision/plan';
 import {TURN_BUTTONS} from '../../src/decision/turnButtons';
 import {withPassedTraffic} from '../../src/decision/passing';
 import type {DecisionRoute} from '../../src/decision/route';
-import {withStops} from '../../src/decision/stopLines';
 import {BACK_TO_CENTRE,JAM_AFTER,TO_NEXT} from '../../src/decision/runner';
 import {routesWanted} from './routesWanted';
-import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
+import {asDriven as asTheApp,drive,loadScene,segDistance,misplaced} from './decisionDrive';
+import {asked} from '../../src/decision/plainGreen';
 
 /**
  * Any centre's decision routes, checked and driven headless as the pilots were: the authoring rules, the planned way
@@ -30,11 +31,10 @@ const ROUTES:DecisionRoute[]=routesWanted(env('ROUTES'),centre).map(r=>PASSED?wi
 const driven=new Map<string,Promise<DecisionRoute>>();
 const asDriven=(r:DecisionRoute)=>{
   let v=driven.get(r.id);
-  if(!v){v=PASSED?Promise.resolve(r):loadScene(r).then(({place,keepClear})=>{const path=decisionPath(place,r,keepClear);return withPassedTraffic(withStops(place,r,path),()=>1,path)});driven.set(r.id,v)}
+  if(!v){v=PASSED?Promise.resolve(r):asTheApp(r);driven.set(r.id,v)}
   return v;
 };
 
-const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 type Run=Awaited<ReturnType<typeof drive>>;
 const keyOf=(p:Run['pauses'][number])=>`${p.at.challenge.id}/${p.at.stage.id}`;
 
@@ -63,7 +63,7 @@ const NOTHING_TO_SKIP=new Set(['oxford-cowley-1','middlesbrough-1']);
           history.set(st.id,st.accepted[0]!);
         }
         // Pressing every button never passes.
-        expect(c.stages.flatMap(st=>levels(assessStage(c,st.id,st.buttons))).some(l=>l==='serious'||l==='dangerous'),c.id).toBe(true);
+        expect(everyButtonPasses(c),c.id).toBe(false);
       }
     });
     it(`${route.id}: plans a way through the route on the scene's roads, clear of the cars parked at the kerbs`,async()=>{
@@ -82,7 +82,7 @@ const NOTHING_TO_SKIP=new Set(['oxford-cowley-1','middlesbrough-1']);
 function drivenRight(r:Run,route:DecisionRoute,end:{x:number;z:number}){
   expect(r.result?.passed).toBe(true);
   expect(r.result?.faults).toEqual([]);
-  expect(r.pauses.map(keyOf)).toEqual(route.challenges.flatMap(c=>c.stages.map(st=>`${c.id}/${st.id}`)));
+  expect(r.pauses.map(keyOf)).toEqual(route.challenges.flatMap(c=>asked(c).map(st=>`${c.id}/${st.id}`)));
   for(const p of r.pauses){
     const key=keyOf(p);
     if(p.at.place.pause.kind==='stop')expect(p.car.speed,key).toBeLessThan(.06);

@@ -55,7 +55,7 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Woking Road's splitter on the way in. The first exit, a tight corner off the ring: kept 0.6 m right on the way off (the car's
   // body crossed the pavement's edge on the inside of the exit; more, and it touches the bollard on Woodlands Road's
   // splitter; begun sooner, the bollard on Woking Road's).
-  shifts:[{from:p(-279.2,-280.2),to:p(-280.3,-274.3),left:.5},{from:p(-268.2,-258.5),to:p(-263.2,-255.9),left:-.6},
+  shifts:[{from:p(-268.2,-258.5),to:p(-263.2,-255.9),left:-.6},
     // Pulled in to the kerb on Old Farm Road (no cars parked on that side there: room for the cyclist to pass).
     {from:p(-23.6,62.5),to:p(-46,73.5),left:.5},
     // Waiting to turn right into the test centre: kept 0.5 m left (Moorfield Road is 6 m wide; the black car coming the
@@ -250,13 +250,13 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The grey car coming along Slyfield Green towards you, going straight on over the crossroads, was a few seconds away, and turning right you give way to it. The examiner had to stop the car.'}},
+              message:'The grey car coming towards you, going straight on over the crossroads, was a few seconds away, and turning right you give way to it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the grey car coming along Slyfield Green towards you, going straight on, has priority over you turning right.'
+          explain:'Wait: the grey car coming towards you, going straight on, has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

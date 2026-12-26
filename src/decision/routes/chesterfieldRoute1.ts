@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the buildings on the corner hide Lockoford Lane until there.)
-  'sheffield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(333.6,-203.8)},when:{actor:'ring-car',at:p(351.1,-216.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sheffield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(331.9,-203.3)},when:{actor:'ring-car',at:p(351.1,-216.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Sheffield Road roundabout.'}},
   'highfield-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-220.3,-339.4)},lights:'red',when:{actor:'highfield-pedestrian',at:p(-259.86,-328.19)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Highfield Lane. The lights are red.'}},
@@ -139,8 +139,8 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:348,z:-226,radius:16},{x:378,z:-235,radius:22},{x:340,z:-262,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(343,-177.8)},frame:{yaw:0,pitch:22},state:'Approaching the Sheffield Road roundabout.'},
-        line:{pause:{kind:'stop',at:p(333.6,-203.8)},when:{actor:'ring-car',at:p(351.1,-216.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(333.6,-203.8)},when:{actor:'ring-car',at:p(333.4,-242)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(331.9,-203.3)},when:{actor:'ring-car',at:p(351.1,-216.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(331.9,-203.3)},when:{actor:'ring-car',at:p(333.4,-242)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -512,7 +512,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'Turn right into the test centre, please.',
       instructAt:p(522.7,353.2),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(506.9,431.6),delay:0}],
+      starts:[{actor:'oncoming-car',at:p(518.7,374.3),delay:0}],
       endAt:p(483.7,460.3),
       // The mouth of Approach Road, Sheffield Road to the south, where the grey car comes from, and Old Sycamore Place
       // opposite.

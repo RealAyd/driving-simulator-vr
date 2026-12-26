@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'crosshill-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-311.9,97.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Crosshill Road. They are red.'}},
-  'cadder-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-731.7,363.6)},when:{actor:'cadder-roundabout-car',at:p(-746.4,344.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'cadder-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-732.5,362.8)},when:{actor:'cadder-roundabout-car',at:p(-746.4,344.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'torrance-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-353.1,-397.7)},when:{actor:'torrance-roundabout-car',at:p(-330.7,-401.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
@@ -430,8 +430,8 @@ export const BISHOPBRIGGS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:-752,z:367,radius:20},{x:-719,z:351,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-711.0,345.0)},frame:{yaw:0,pitch:22},state:'On Crosshill Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-731.7,363.6)},when:{actor:'cadder-roundabout-car',at:p(-746.4,344.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-731.7,363.6)},when:{actor:'cadder-roundabout-car',at:p(-744.7,382.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-732.5,362.8)},when:{actor:'cadder-roundabout-car',at:p(-746.4,344.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-732.5,362.8)},when:{actor:'cadder-roundabout-car',at:p(-744.7,382.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -30,3 +30,9 @@ export async function openMenu(page:Page):Promise<void>{
 export async function openSettings(page:Page):Promise<void>{
   if(!(await page.locator('#drive-settings').evaluate(d=>(d as HTMLDetailsElement).open)))await page.click('#drive-settings > summary');
 }
+
+/** Waits until the drive just started can be driven: under way, and the loading card (over every button) gone. */
+export async function driving(page:Page):Promise<void>{
+  await expect.poll(()=>page.evaluate(()=>(window as any).__drivingPractice.session()),{timeout:120_000}).toBe('running');
+  await expect(page.locator('#busy')).toBeHidden({timeout:120_000});
+}

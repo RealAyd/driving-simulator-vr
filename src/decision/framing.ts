@@ -1,7 +1,7 @@
 import {degToRad,type Location,type Pose,type Vec2,type Vec3} from '../contracts';
 import {groundKindAt} from '../world/ground';
 import {insidePolygon} from '../world/roadGeometry';
-import {itemId,lampId,lightId,treeId} from '../world/leaveOut';
+import {itemId,lampId,lightId,signId,treeId} from '../world/leaveOut';
 import type {SignPlan} from '../world/signage';
 import type {StreetLayout} from '../world/streetscape';
 import {kindOf,loneTrees,woodOf} from '../world/trees';
@@ -34,9 +34,11 @@ export interface Tall{x:number;z:number;halfWidth:number;halfDepth:number;headin
   leaves?:boolean;
   /** What it may be left out of the picture as (world/leaveOut.ts): a tree, a lamp post, a pole, someone of the crowd. */
   out?:string;
-  /** The same of a traffic light, which goes only where every head on its pole (`faces`: which way each shows, unit vectors) has its back to
-   * the camera. */
+  /** The same of a traffic light or a road sign, which goes only where every head on its pole, or the sign (`faces`: which way each shows, unit
+   * vectors), has its back to the camera. */
   back?:string;faces?:readonly Vec2[];
+  /** A road sign or a name plate, or its post. */
+  sign?:boolean;
   /** A GIVE WAY or STOP sign: which way it faces. */
   says?:Vec2;
   /** A flat roof: its outline, from its middle and along its own heading (the sizes are those round it). */
@@ -93,9 +95,12 @@ export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<S
     // (And the arm with the lamp, out over the road: Aberfeldy 1, Taybridge Drive, its end right at the lens.)
     ...(layout?.lamps??[]).flatMap((l,i)=>[{out:lampId(i),x:l.x,z:l.z,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true},
       {out:lampId(i),x:l.x+Math.sin(l.heading)*.55,z:l.z-Math.cos(l.heading)*.55,halfWidth:.15,halfDepth:.6,heading:l.heading,height:6.05,from:5.75,small:true}]),
-    ...(signs?.panels??[]).filter(p=>p.posts.length).flatMap(p=>[
-      {x:p.x,z:p.z,halfWidth:p.width/2,halfDepth:.08,heading:Math.atan2(p.normal.x,-p.normal.z),height:p.y+p.height/2,from:p.y-p.height/2,small:true,...(p.shape==='triangle-down'||p.shape==='octagon'?{says:p.normal}:{})},
-      ...p.posts.map(q=>({x:q.x,z:q.z,halfWidth:.08,halfDepth:.08,heading:0,height:q.height,from:0,thin:true}))]),
+    ...(signs?.panels??[]).filter(p=>p.posts.length).flatMap(p=>{
+      // (A name plate, or a bus stop's flag, reads from either side: it has no back.)
+      const back={sign:true,...(p.twoSided?{}:{back:signId(p.id),faces:[p.normal]})};
+      return [{...back,x:p.x,z:p.z,halfWidth:p.width/2,halfDepth:.08,heading:Math.atan2(p.normal.x,-p.normal.z),height:p.y+p.height/2,from:p.y-p.height/2,small:true,...(p.shape==='triangle-down'||p.shape==='octagon'?{says:p.normal}:{})},
+        ...p.posts.map(q=>({...back,x:q.x,z:q.z,halfWidth:.08,halfDepth:.08,heading:0,height:q.height,from:0,thin:true}))];
+    }),
     ...(signs?.shelters??[]).map(b=>({x:b.x,z:b.z,halfWidth:b.length/2,halfDepth:b.depth/2,heading:Math.atan2(b.axis.z,b.axis.x),height:b.height,from:0,small:true}))
   ];
 }
@@ -165,6 +170,9 @@ const CAR={halfWidth:.95,halfLength:2.25,height:1.8};
 /** Where something is looked for before it: its sides from end to end, at the sills and at the windows. (To its very corners: Morden 2, a
  * street's name over the back bumper.) */
 const BODY:readonly Vec3[]=[...[-1,1].flatMap(x=>[-2,-1,0,1,2].flatMap(z=>[.45,1.25].map(y=>({x:x*.75,y,z})))),...[-1,1].flatMap(x=>[-1,1].flatMap(z=>[.15,.4,.75].map(y=>({x:x*.85,y,z:z*2.2}))))];
+/** The same all round the car, a quarter of a metre apart: a post is slim enough to stand over the boot between two of those (Knaresborough 2).
+ * For what is left out, asked once; not for every camera tried. */
+const OUTLINE:readonly Vec3[]=[.15,.45,.75,1.25].flatMap(y=>[...[-.85,.85].flatMap(x=>Array.from({length:19},(_,i)=>({x,y,z:(i-9)*.245}))),...[-2.2,2.2].flatMap(z=>[-.6,-.35,-.1,.1,.35,.6].map(x=>({x,y,z})))]);
 /** The car is no wider in the picture than this (of its whole width, 2) without cost: the picture is of the road ahead of it. */
 const CAR_WIDE=.46,CAR_WIDE_COST=9;
 /** And no narrower than this (of the whole width), or it is hard to find: what half of it costs. */
@@ -174,8 +182,9 @@ const BESIDE=.03;
 /** What covers the learner's car (a share of it): a name plate, a person, a van; a post covers less than it spoils. The least price is
  * for any of it at all. */
 const COVERED={any:4,each:14,most:10,wall:24},POST_OVER={any:1,each:7,most:3.5};
-/** The same of whoever is asked about: by a house, a garden wall, a plate or someone, a post (besides what their middle hidden costs). */
-const USER_OVER={house:4,wall:8,plate:7,post:5};
+/** The same of whoever is asked about: by a house, a garden wall, a plate or someone, a post (besides what their middle hidden costs); and
+ * for a plate or someone over more than `from` of them at all (Brentwood 1, Wilson's Corner: a street's name over the red car's bonnet). */
+const USER_OVER={house:7,corner:10,wall:8,plate:7,post:5,from:.08,any:1,ends:3};
 /** A light whose colour the question says, not to be seen in the picture. */
 const TOLD_COST=6;
 /** It is seen from the side the car comes from: this far round from square on at most (a cosine). */
@@ -321,9 +330,14 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const small=close.filter(t=>t.small&&!t.out&&Math.hypot(t.x,t.z)>1&&Math.hypot(t.x-at.x,t.z-at.z)>(subject.up?.6:1));
   // (Its sides and its foot: a name plate over half a car leaves little of it.)
   const covered:Vec3[]=[-1,0,1].flatMap(k=>[.12,.5,.88].map(h=>({x:at.x-at.z/far*wide*.5*k,y:foot+(top-foot)*h,z:at.z+at.x/far*wide*.5*k})));
+  // (All of a car asked about, from end to end, where what stands there is known.)
+  const him=subject.up?undefined:tall.find(t=>t.small&&!t.sign&&!t.out&&t.halfDepth>1&&Math.hypot(t.x-at.x,t.z-at.z)<=1&&Math.hypot(t.x,t.z)>1),hisReach=him?Math.max(wide,him.reach):wide;
+  const sides:readonly Vec3[]=him?[-1,1].flatMap(i=>[-1,-.5,0,.5,1].flatMap(j=>[.3,.8,1.3].map(y=>{const u=i*him.halfWidth*.9,v=j*him.halfDepth*.95;return {x:him.x+u*him.c-v*him.s,y,z:him.z+u*him.s+v*him.c}}))):[];
   const body=BODY;
   // (The sign the car waits at.)
   const signs=close.filter(t=>t.says&&Math.hypot(t.x,t.z)<SIGN_BY).map(t=>({t,by:close.filter(o=>o!==t&&(o.small||o.thin)&&!o.out&&Math.hypot(o.x-t.x,o.z-t.z)>.6)}));
+  /** Those that stay in a picture taken from there: a light's or a sign's back is left out where it is in the way. */
+  const staying=(e:Vec3,list:Box[])=>list.some(t=>t.back)?list.filter(t=>!t.back||!turnedAway(e,t)):list;
   const share=(e:Vec3,points:readonly Vec3[],by:readonly Box[])=>by.length?points.filter(p=>hidden(e,p,by)).length/points.length:0;
   /** Those of `list` that stand between the camera and what is within `r` of a point, or over it. */
   const before=(e:Vec3,p:Vec2,r:number,list:readonly Box[])=>{
@@ -349,20 +363,24 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(car.filter((p,i)=>i%2===0&&hidden(e,{...p,y:.5},solid)).length>1||hidden(e,{x:0,y:1.2,z:0},solid))return Infinity;
     let c=0;
     // (Half behind the corner house is no better seen than behind it.)
-    const house=before(e,at,wide,solid),posts=before(e,CAR_AT,3,thin),plates=before(e,CAR_AT,3,small);
+    const house=before(e,at,hisReach,solid),posts=staying(e,before(e,CAR_AT,3,thin)),plates=staying(e,before(e,CAR_AT,3,small));
     let over=0;
     if(hidden(e,middle,house))over+=4;
-    over+=share(e,covered,house)*USER_OVER.house;
+    if(house.length)over+=share(e,covered,house)*USER_OVER.house+(sides.length?share(e,sides,house)*USER_OVER.corner:0);
     if(walls.length)over+=share(e,covered,before(e,at,wide,walls))*USER_OVER.wall;
     // (The corner of a house or its roof over the back of the car, or a garden wall.)
     c+=share(e,body,before(e,CAR_AT,3,[...solid,...walls]))*COVERED.wall;
     if(turned&&hidden(e,{...turned,y:1},solid))c+=1.5;
     for(const {t,by} of signs)if((e.x-t.x)*t.says!.x+(e.z-t.z)*t.says!.z>0)c+=share(e,[-.6,0,.6].map(k=>({x:t.x+Math.cos(t.heading)*t.halfWidth*k,y:(t.from+t.height)/2,z:t.z+Math.sin(t.heading)*t.halfWidth*k})),by)*SIGN_COST;
     // Signs, people and vehicles: not before the car or the one asked about, nor right in front of the camera. And posts.
-    const plate=share(e,body,plates),post=posts.length?share(e,body,posts):0,whoBy=before(e,at,wide,small),whoPost=before(e,at,wide,thin);
+    const plate=share(e,body,plates),post=posts.length?share(e,body,posts):0,whoBy=staying(e,before(e,at,hisReach,small)),whoPost=staying(e,before(e,at,wide,thin));
     if(plate)c+=Math.min(COVERED.most,COVERED.any+plate*COVERED.each);
     if(post)c+=Math.min(POST_OVER.most,POST_OVER.any+post*POST_OVER.each);
-    if(whoBy.length)over+=(hidden(e,middle,whoBy)?2.5:0)+share(e,covered,whoBy)*USER_OVER.plate;
+    if(whoBy.length){
+      over+=(hidden(e,middle,whoBy)?2.5:0)+share(e,covered,whoBy)*USER_OVER.plate;
+      const ends=sides.length?share(e,sides,whoBy):0;
+      if(ends>USER_OVER.from)over+=USER_OVER.any+ends*USER_OVER.ends;
+    }
     if(whoPost.length)over+=(hidden(e,middle,whoPost)?1.5:0)+share(e,covered,whoPost)*USER_OVER.post;
     // (The lamp itself, its own pole and head aside, and what is left out of the picture: `leaveOut`.)
     for(const p of others)if(p.told&&(e.z-p.z<FACED*Math.hypot(e.x-p.x,e.z-p.z)||hidden(e,p,aside(p))))c+=TOLD_COST;
@@ -470,12 +488,16 @@ function cameras(up:boolean,high:number):Camera[]{
 const ON_ROAD=2,TAKES={crown:.06,person:.03,post:.018,trunk:.03},OUT_RAYS=[30,16] as const;
 /** Nearer the camera than this (metres) it is cut open by the near plane (app/nearPlane.ts) or as good as on the lens, whatever it hides. */
 const CUT_BY=2.4;
-/** The back of a traffic light: left out this near the camera (metres), or where it takes this much of the picture. */
+/** The back of a traffic light or a sign: left out this near the camera (metres), or where it takes this much of the picture; and wherever it is over the
+ * car or the one asked about (Knaresborough 2, York Road). */
 const LIGHT_BACK={near:6,takes:.02};
 /** Whether any lamps on a traffic light's pole can be read from the camera: not from behind, nor from nearly beside or above, under their hoods
  * (Brentwood 1, the High Street: two heads back to back right under the camera). */
 export const showsLamps=(e:Vec3,t:Pick<Tall,'x'|'z'|'faces'>):boolean=>(t.faces??[]).some(f=>(f.x*(e.x-t.x)+f.z*(e.z-t.z))/(Math.hypot(e.x-t.x,e.y-LAMPS_AT,e.z-t.z)||1)>LAMPS_SEEN);
 const LAMPS_AT=2.55,LAMPS_SEEN=.42;
+/** Whether a light or a sign has only its back to the camera (a sign: or its edge), and so nothing to say in the picture. */
+export const turnedAway=(e:Vec3,t:Pick<Tall,'x'|'z'|'faces'|'sign'>):boolean=>!!t.faces?.length&&(t.sign?t.faces.every(f=>f.x*(e.x-t.x)+f.z*(e.z-t.z)<=SIGN_SEEN*Math.hypot(e.x-t.x,e.z-t.z)):!showsLamps(e,t));
+const SIGN_SEEN=.1;
 /** From the camera to the nearest of something (metres). */
 const distanceTo=(e:Vec3,t:Tall)=>Math.hypot(Math.max(0,Math.hypot(t.x-e.x,t.z-e.z)-Math.max(t.halfWidth,t.halfDepth)),Math.max(0,t.from-e.y,e.y-t.height));
 /**
@@ -485,21 +507,21 @@ const distanceTo=(e:Vec3,t:Tall)=>Math.hypot(Math.max(0,Math.hypot(t.x-e.x,t.z-e
 export function leaveOut(shot:Shot,subject:Subject,free:Free,usual:Lens,tall:readonly Tall[]):Set<string>{
   const e=shotEye(shot),lens=lensOf(shot,usual),on=viewFrom(e,shot.look,lens),{at,meets}=subject,[foot,top]=subject.up??[.1,1.6],far=Math.hypot(at.x,at.z)||1,wide=subject.up?.3:.7,car=Math.hypot(e.x,e.z);
   const boxes=tall.map(boxOf),may=boxes.filter(t=>t.out),out=new Set<string>();
-  const body=BODY;
   const user:Vec3[]=[-1,0,1].flatMap(k=>[.12,.5,.88].map(h=>({x:at.x-at.z/far*wide*k,y:foot+(top-foot)*h,z:at.z+at.x/far*wide*k})));
   // (And a light whose colour the question says.)
   const lamps:Vec3[]=(subject.also??[]).filter(p=>p.told).map(p=>({x:p.x,y:p.y,z:p.z})).filter(p=>inside(on(p),free));
   const road:Vec3[]=meets?[0,.17,.33,.5,.67,.83].map(k=>({x:at.x+(meets.x-at.x)*k,y:.6,z:at.z+(meets.z-at.z)*k})).filter(p=>inside(on(p),free)):[];
+  const covers=(t:Box)=>[...OUTLINE,...user,...lamps].some(p=>hidden(e,p,[t]));
   // (Nobody at the very place asked about: it may be them.)
   for(const t of may){
     if(out.has(t.out!)||t.small&&Math.hypot(t.x-at.x,t.z-at.z)<1)continue;
-    if(distanceTo(e,t)<CUT_BY||[...body,...user,...lamps].some(p=>hidden(e,p,[t]))||road.filter(p=>hidden(e,p,[t])).length>=(t.thin?ON_ROAD:1))out.add(t.out!);
+    if(distanceTo(e,t)<CUT_BY||covers(t)||road.filter(p=>hidden(e,p,[t])).length>=(t.thin?ON_ROAD:1))out.add(t.out!);
   }
-  // (Never one asked about, nor one that shows its lamps.)
-  const backs=boxes.filter(t=>t.back&&Math.hypot(t.x-at.x,t.z-at.z)>1&&Math.hypot(t.x-e.x,t.z-e.z)<car&&!showsLamps(e,t));
-  for(const t of backs)if(distanceTo(e,t)<LIGHT_BACK.near)out.add(t.back!);
+  // (Never one asked about, nor one that shows its lamps or its face.)
+  const backs=boxes.filter(t=>t.back&&Math.hypot(t.x-at.x,t.z-at.z)>1&&turnedAway(e,t));
+  for(const t of backs)if(distanceTo(e,t)<LIGHT_BACK.near||covers(t))out.add(t.back!);
   const near=may.filter(t=>!out.has(t.out!)&&Math.hypot(t.x-e.x,t.z-e.z)<car);
-  if(!near.length&&!backs.length)return out;
+  if(!near.length&&!backs.some(t=>!out.has(t.back!)&&Math.hypot(t.x-e.x,t.z-e.z)<car))return out;
   const tanX=Math.tan(lens.halfAcross),tanY=Math.tan(lens.halfUp);
   for(const t of near)if(t.thin&&t.halfWidth*2/(Math.hypot(t.x-e.x,t.z-e.z)*tanX*(free.right-free.left))>(t.halfWidth>.2?TAKES.trunk:TAKES.post)&&POST_AT.some(y=>y<=t.height&&inside(on({x:t.x,y,z:t.z}),free)))out.add(t.out!);
   // How much of the free part each takes, in front of everything else.

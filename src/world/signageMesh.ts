@@ -1,8 +1,10 @@
+import {NONE,rewrite,signId,type LeftOut} from './leaveOut';
 import {Color3,DynamicTexture,StandardMaterial,Texture,type Mesh,type Scene,type TransformNode} from '../engine/babylon';
 import {box,flatFace,Geometry,prism,type RGB,type V3} from './streetscapeMesh';
 import type {Region} from './sceneryTextures';
 import {CANOPY_FASCIA,PUMP_ALONG,PUMP_APART,type Canopy,type Shelter,type SignFace,type SignPanel,type SignPlan} from './signage';
 import {hex} from './streetscapeMesh';
+import type {Steps} from './steps';
 
 /**
  * Draws a sign plan: every face is lettered at load time onto one shared
@@ -20,7 +22,7 @@ const SHEET_WIDTH=2048;
  */
 const SHEET_MAX_HEIGHT=4096;
 /** Pixels per metre for each kind of face. */
-const DENSITY={'street-name':240,'mini-roundabout':213,'bus-flag':280,fascia:110,'name-board':90,cross:200,hanging:220,stop:200,'give-way':200,'speed-limit':213,school:200,'roundabout-ahead':200,'keep-left':213,chevrons:160} as const;
+const DENSITY={'street-name':240,'mini-roundabout':213,'bus-flag':280,fascia:110,'name-board':90,cross:200,hanging:220,stop:200,'give-way':200,'speed-limit':213,school:200,'roundabout-ahead':200,'keep-left':213,'no-entry':213,'one-way':200,chevrons:160} as const;
 
 interface Entry{key:string;w:number;h:number;draw:(ctx:CanvasRenderingContext2D,w:number,h:number)=>void;x?:number;y?:number}
 
@@ -51,18 +53,21 @@ class FaceSheet{
     const e=this.entries.get(key)!;
     return {u0:(e.x!+.5)/this.width,u1:(e.x!+e.w-.5)/this.width,v0:1-(e.y!+e.h-.5)/this.height,v1:1-(e.y!+.5)/this.height};
   }
-  texture(scene:Scene):DynamicTexture{
+  *texture(scene:Scene):Steps<DynamicTexture>{
     const tex=new DynamicTexture('signage-sheet',{width:this.width,height:this.height},scene,true);
     const ctx=tex.getContext() as unknown as CanvasRenderingContext2D;
     ctx.clearRect(0,0,this.width,this.height);
     for(const e of this.entries.values()){
+      yield;
       ctx.save();
       ctx.translate(e.x!,e.y!);
       ctx.beginPath();ctx.rect(0,0,e.w,e.h);ctx.clip();
       e.draw(ctx,e.w,e.h);
       ctx.restore();
     }
+    yield;
     tex.update(true);
+    yield;
     tex.wrapU=tex.wrapV=Texture.CLAMP_ADDRESSMODE;
     tex.anisotropicFilteringLevel=4;
     return tex;
@@ -240,6 +245,23 @@ function drawKeepLeft(ctx:CanvasRenderingContext2D,w:number,h:number){
   ctx.beginPath();ctx.moveTo(-head,L-head);ctx.lineTo(head,L-head);ctx.lineTo(0,L+head*.15);ctx.closePath();ctx.fill();
   ctx.restore();
 }
+/** No entry (diagram 616): a white bar across a red disc. */
+function drawNoEntry(ctx:CanvasRenderingContext2D,w:number,h:number){
+  const c=w/2,R=w/2;
+  ctx.fillStyle='#e8e8e8';ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(c,c,R-1,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#c8102e';ctx.beginPath();ctx.arc(c,c,R*.95,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#fff';ctx.fillRect(c-R*.72,h/2-R*.16,R*1.44,R*.32);
+}
+/** One-way traffic (diagram 652): a white arrow pointing up on a blue board with a white edge. */
+function drawOneWay(ctx:CanvasRenderingContext2D,w:number,h:number){
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#0b4ea2';ctx.fillRect(w*.04,w*.04,w*.92,h-w*.08);
+  ctx.fillStyle='#fff';
+  const c=w/2,t=w*.095,head=w*.27;
+  ctx.fillRect(c-t,h*.36,2*t,h*.5);
+  ctx.beginPath();ctx.moveTo(c,h*.12);ctx.lineTo(c+head,h*.12+head*1.15);ctx.lineTo(c-head,h*.12+head*1.15);ctx.closePath();ctx.fill();
+}
 /** Chevrons on a roundabout's island (diagram 515): black chevrons pointing left (the way round) on white. */
 function drawChevrons(ctx:CanvasRenderingContext2D,w:number,h:number){
   ctx.fillStyle='#fbfbf7';ctx.fillRect(0,0,w,h);
@@ -308,6 +330,8 @@ function faceEntry(face:SignFace,panel:SignPanel):Entry{
     case 'school':return {key:'school',w:172,h:172,draw:drawSchool};
     case 'roundabout-ahead':return {key:'roundabout-ahead',w:172,h:172,draw:drawRoundaboutAhead};
     case 'keep-left':return {key:'keep-left',w:96,h:96,draw:drawKeepLeft};
+    case 'no-entry':return {key:'no-entry',w:128,h:128,draw:drawNoEntry};
+    case 'one-way':return {key:'one-way',w:Math.round(panel.width*d),h:Math.round(panel.height*d),draw:drawOneWay};
     case 'chevrons':return {key:`chevrons:${panel.width}`,w:Math.round(panel.width*d),h:Math.round(panel.height*d),draw:drawChevrons};
   }
 }
@@ -420,6 +444,8 @@ function drawCanopy(g:Geometry,c:Canopy):void{
 export interface BuiltSignage{mesh:Mesh|null;faces:number;sheet:{width:number;height:number;scale?:number};
   /** Signs on buildings, one mesh per scenery section (keyed as `section` gave): shown only while the section's buildings are. */
   sections:Map<string,Mesh>;
+  /** Signs on posts not drawn for a while, by `signId`, each with its posts. */
+  leaveOut(out:LeftOut):void;
   dispose():void}
 
 /**
@@ -427,11 +453,12 @@ export interface BuiltSignage{mesh:Mesh|null;faces:number;sheet:{width:number;he
  * or null: those panels are drawn per section, so that in a large area (buildings built near the car only) a shop's
  * name never hangs in the air where its building is not built.
  */
-export function buildSignage(scene:Scene,plan:SignPlan,parent:TransformNode,section:(panel:SignPanel)=>string|null=()=>null):BuiltSignage{
-  if(plan.panels.length===0&&plan.shelters.length===0&&plan.canopies.length===0)return {mesh:null,faces:0,sheet:{width:0,height:0},sections:new Map(),dispose(){}};
+export function* signageMeshSteps(scene:Scene,plan:SignPlan,parent:TransformNode,section:(panel:SignPanel)=>string|null=()=>null):Steps<BuiltSignage>{
+  if(plan.panels.length===0&&plan.shelters.length===0&&plan.canopies.length===0)return {mesh:null,faces:0,sheet:{width:0,height:0},sections:new Map(),leaveOut(){},dispose(){}};
   const sheet=new FaceSheet();
   // Fascias are as wide as their lettering (within the shopfront).
   for(const p of plan.panels){
+    yield;
     if(p.face.kind!=='fascia'&&p.face.kind!=='name-board')continue;
     const full=p.face.kind==='fascia'&&!!p.face.full,scale=full?.7:p.face.kind==='fascia'?.6:.62;
     if(full)p.height=.6;
@@ -443,20 +470,23 @@ export function buildSignage(scene:Scene,plan:SignPlan,parent:TransformNode,sect
   const keys=plan.panels.map(p=>sheet.add(faceEntry(p.face,p)));
   sheet.add({key:'white',w:6,h:6,draw:(ctx,w,h)=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}});
   sheet.pack();
+  yield;
   const white=sheet.region('white');
   const whiteUV:[number,number]=[(white.u0+white.u1)/2,(white.v0+white.v1)/2];
-  const main=new Geometry(whiteUV),bySection=new Map<string,Geometry>();
+  const main=new Geometry(whiteUV),bySection=new Map<string,Geometry>(),standing=new Map<string,{at:number;count:number}>();
   plan.panels.forEach((p,i)=>{
-    const key=section(p),g=key===null?main:bySection.get(key)??bySection.set(key,new Geometry(whiteUV)).get(key)!;
+    const key=section(p),g=key===null?main:bySection.get(key)??bySection.set(key,new Geometry(whiteUV)).get(key)!,at=g.positions.length;
     drawPanel(g,p,sheet.region(keys[i]!));
     for(const q of p.posts)prism(g,q.x,q.z,q.y,q.height,q.radius,q.radius,POST,6);
     if(p.bracket)drawBracket(g,p);
+    if(g===main&&p.posts.length)standing.set(signId(p.id),{at,count:g.positions.length-at});
   });
   const g=main;
+  yield;
   for(const s of plan.shelters)drawShelter(g,s);
   for(const c of plan.canopies)drawCanopy(g,c);
   const material=new StandardMaterial('signage',scene);
-  material.diffuseTexture=sheet.texture(scene);
+  material.diffuseTexture=yield* sheet.texture(scene);
   material.specularColor=new Color3(.05,.05,.05);
   // Signs are retroreflective and lit: a little self-illumination keeps lettering legible in shade.
   material.emissiveColor=new Color3(.14,.14,.14);
@@ -467,7 +497,11 @@ export function buildSignage(scene:Scene,plan:SignPlan,parent:TransformNode,sect
   const mesh=g.mesh('signage',scene,material,parent);
   const sections=new Map<string,Mesh>();
   for(const [key,sg] of bySection){const m=sg.mesh(`signage-${key}`,scene,material,parent);if(m)sections.set(key,m)}
+  let away:LeftOut=NONE;
+  // (Its place is read from the mesh as it lies now: laid on the hills after it was made.)
+  const show=(id:string,on:boolean)=>{const p=standing.get(id),all=p&&mesh?.getVerticesData('position');if(p&&all&&mesh)rewrite(mesh,'position',p.at,on?Float32Array.from(all.slice(p.at,p.at+p.count)):new Float32Array(p.count).fill(-50))};
   return {mesh,faces:plan.panels.length,sheet:{width:sheet.width,height:sheet.height,scale:sheet.scale},sections,
+    leaveOut(out){for(const id of away)if(!out.has(id))show(id,true);for(const id of out)if(!away.has(id))show(id,false);away=out},
     dispose(){mesh?.dispose();for(const m of sections.values())m.dispose();material.diffuseTexture?.dispose();material.dispose()}};
 }
 

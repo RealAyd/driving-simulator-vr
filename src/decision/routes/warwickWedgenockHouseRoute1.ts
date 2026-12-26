@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Rothwell Road, at the edge of Wedgnock Lane.'}},
   'saltisford-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(298.3,434.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Saltisford. They are red.'}},
-  'wedgnock-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-245.8,100.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'wedgnock-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-245.9,101.4)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Birmingham Road. They are red.'}},
   'rothwell-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-147.2,-476.6)},when:{actor:'oncoming-car',at:p(-151.7,-516.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Rothwell Road.'}}
@@ -45,7 +45,7 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
   briefing:'Warwick (Wedgenock House): Wedgnock Lane and Cape Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-15,z:-514.4,headingDeg:260},
   through:pts([[-128.4,-400.3],[31.9,-219.3],[368.0,50.7],[512.5,399.3],[289.1,428.3],[132.0,310.2],[15.0,206.3],[-136.7,126.5],[-250.0,103.5],[-289.0,70.0],[-251.3,-76.9],[-122.6,-351.7],[-83.0,-505.6],[-50.0,-511.5]]),
-  shifts:[{from:p(-286.7,98.6),to:p(-291.3,97.6),left:.6},{from:p(438.6,174),to:p(445.7,198),left:.5}],
+  shifts:[{from:p(438.6,174),to:p(445.7,198),left:.5}],
   actors:[
     {id:'wedgnock-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WEDGNOCK_CAR)},
     {id:'cape-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CAPE_PEDESTRIAN)},
@@ -347,7 +347,7 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       endAt:p(-292.4,75.2),
       quiet:[{x:-294,z:90,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-245.8,100.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Birmingham Road.'},
+        approach:{pause:{kind:'moving',at:p(-245.9,101.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Birmingham Road.'},
         line:{pause:{kind:'stop',at:p(-266.2,99.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-266.2,99.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
