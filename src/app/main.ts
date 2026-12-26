@@ -599,8 +599,10 @@ export async function boot():Promise<void>{
   // ---- Learner car (single movement owner) with optional steering assistance ----
   let runtime:ExerciseRuntime|null=null;
   // ---- Decision mock test: the car drives itself and the learner decides at each challenge (src/decision) ----
-  /** The route chosen (its scene being built or built), and the place that scene became. */
-  let decisionAsked:DecisionRoute|null=null,decisionLocation:string|null=null;
+  /** The route chosen (its scene being built or built), and the place it was opened on: the place itself, not its id (every set
+   * of a test centre has the same id, and so has its town, searched for by name: a drive there was driven as that set). */
+  let decisionAsked:DecisionRoute|null=null,decisionPlace:typeof place|null=null;
+  const onDecisionPlace=(sc:{locationId:string})=>!!decisionAsked&&!!decisionPlace&&locations.get(sc.locationId)===decisionPlace;
   let reviewHref='',reviewIsReview=false;
   const reviewMemory={get:(k:string)=>{try{return localStorage.getItem(k)}catch{return null}},set:(k:string,v:string)=>{try{localStorage.setItem(k,v)}catch{/* this visit only */}}};
   /** The decision test being driven: its runner, a challenge being practised (null: the whole test), whether the
@@ -936,7 +938,7 @@ export async function boot():Promise<void>{
     for(const pole of signalLights?.poles??[])dynamicFootprints.push({id:pole.id,shape:()=>({kind:'circle',x:pole.x,z:pole.z,radius:.1})});
     // Background traffic on generated areas' roads: solid, never assessed.
     // (A decision test's streets are busier: the car drives itself, and the traffic is what is to be read.)
-    const decisionStreets=!!decisionAsked&&scenario.locationId===decisionLocation;
+    const decisionStreets=onDecisionPlace(scenario);
     const level=decisionStreets?{...DIFFICULTIES[difficulty],traffic:DECISION_TRAFFIC}:DIFFICULTIES[difficulty];
     const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
     const traffic=place.streetParking>0?new Traffic(place,{count:level.traffic.cars+level.traffic.buses+level.traffic.cycles,buses:level.traffic.buses,cycles:level.traffic.cycles,busStops,
@@ -989,7 +991,7 @@ export async function boot():Promise<void>{
     const mock=(scenario.rubricId==='mock-test'||!!lesson)&&!familiarisation;
     // The examiner speaks on a mock test, the instructor in a lesson.
     // (And on a decision test: it is a mock test, the examiner's directions.)
-    const decisionDrive=!!decisionAsked&&scenario.locationId===decisionLocation;
+    const decisionDrive=onDecisionPlace(scenario);
     examinerVoice.use(mock&&!lesson||decisionDrive?EXAMINER_CLIPS:INSTRUCTOR_CLIPS);
     const mockAssessor=mock?new MockTestAssessor({location:place,events,now:()=>clock.time,
       learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed,indicator:vehicle.indicators.state,surface:vehicle.surfaceKind}),
@@ -1216,6 +1218,8 @@ export async function boot():Promise<void>{
   let forcedVariant:string|null=null;
   const clearHeldButtons=()=>{for(const b of document.querySelectorAll('[data-hold].held'))b.classList.remove('held')};
   const resetAttempt=()=>{
+    // (A look round begun before a restart is over: its time was the old clock's.)
+    endSweep(false);
     input.clear();
     clearHeldButtons();
     buttonSteer.reset();
@@ -2435,7 +2439,7 @@ export async function boot():Promise<void>{
         const k=sceneScale(origin.lat),centre={x:(at.lon-origin.lon)*111320*Math.cos(origin.lat*Math.PI/180),z:(origin.lat-at.lat)*111320};
         const rel=(p:{x:number;z:number})=>({x:(p.x-centre.x)/k.x,z:(p.z-centre.z)/k.z});
         const begin=sc.start?.position??spawnOf(place).position;
-        const route=decisionAsked&&sc.locationId===decisionLocation?decisionPath(place,decisionAsked,[...kerbCars,...furniture]):null;
+        const route=decisionAsked&&onDecisionPlace(sc)?decisionPath(place,decisionAsked,[...kerbCars,...furniture]):null;
         marks={start:rel(begin),...(route?{path:route.map(rel)}:{})};
       }
       placeView.show(at,marks);
@@ -2836,7 +2840,7 @@ export async function boot():Promise<void>{
     useLocation(scenario.locationId);
     // A decision test on this place: the way it drives is planned first (the steering assistance and the off-route
     // check follow it).
-    const asked=decisionAsked&&scenario.locationId===decisionLocation?decisionAsked:null;
+    const asked=decisionAsked&&onDecisionPlace(scenario)?decisionAsked:null;
     const path=asked?(stagedPath?.route===asked&&stagedPath.location===place?stagedPath.path:decisionPath(place,asked,[...kerbCars,...furniture])):null;
     stagedPath=null;
     if(asked)decisionJunctions=junctionDiscs(place);
@@ -3469,7 +3473,7 @@ export async function boot():Promise<void>{
       const name=routeCentre(route.id);
       if(name){lastPreview.set(name,route.id);renderDashboard()}
     }
-    if(id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
+    if(id){decisionAsked=route;decisionPlace=locations.get(id)??null;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
     if(id&&id===place.id)void illustrations.show(route.title,()=>{
       const path=decisionPath(place,route,[...kerbCars,...furniture]);
       if(path)stagedPath={route,location:place,path};
