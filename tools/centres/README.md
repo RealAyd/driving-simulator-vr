@@ -79,3 +79,13 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
 8. **Docs.** `content/packs/<slug>/ROUTES.md` and `HOW_WE_BUILT_IT.md`, with step 4's numbers. Sources stay in the
    repository (evidence files, ROUTES.md): nothing public names them (`public/legal/credits.html` has map and DVSA
    credits only).
+
+## A mock test on a bigger map
+
+A centre's own map (`public/centres`, 700 m square) can be too small for a mock test. `content/centreMaps.json` says which of its
+sets' scenes its mock test and free drive are on instead, and where they start (`src/generator/centreMaps.ts`); lessons stay on its own.
+`node tools/centres/centre_maps.mjs --short` lists centres still short; `… centre_maps.mjs "<name>" --out <file>`, then
+`--merge <file>`, works one out. After changing one of those scenes, or how a mock test is planned: `centreMaps.test.ts`.
+Then drive it whole: `MOCK="<name>" SEEDS=1,2,3 … vitest.stress.config.ts tests/stress/mockTests.test.ts`. Left on their own maps on
+purpose: Norwich (Peachman Way) and Lairg (on the sets' scenes the car and an oncoming one stood face to face in a narrow street, Palgrave
+Road and Laundry Road, on every seed of six) and Nottingham (Colwick) (its nearest start for a whole test is half a kilometre off).
