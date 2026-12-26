@@ -67,9 +67,11 @@ for(const id of ids){
   {const r=all('tools/centres/said_late.mjs',...ids,'--out',shared('late'),'--again','--under',String(HEARD)),l=lines(r.text,id).filter(x=>!/"(?:Follow the road|Move off|Drive on)/.test(x));note('said_late',r.ok&&!l.length&&fs.existsSync(`${shared('late')}/${id}.json`),l)}
   // Driven.
   {const r=test('decisionDrive.alone',{ALONE:id});note('alone',r.ok,wrong(r.text))}
-  const BUILT=!QUIET&&DRIVES&&drove(id);
-  if(QUIET||BUILT){const r=run('npx',['vitest','run','tests/unit/decisionDrive.centre.test.ts','--reporter=default','-t','as authored|drives the right answers'],{ROUTES:id});note('drive without traffic',r.ok&&/3 passed/.test(r.text),wrong(r.text));if(BUILT)note('drives',true)}
-  else{const r=test('decisionDrive.centre',{ROUTES:id});note('drives',r.ok&&/6 passed/.test(r.text),wrong(r.text));fs.writeFileSync(tmp('drives.txt'),r.text)}
+  // (Not driven by the builder on this code: driven here as it does, which ends at the first thing wrong; and not at all where a check that takes seconds has failed.)
+  if(!QUIET&&Object.values(out).some(v=>v?.fail))out.not_driven=true;
+  else if(QUIET||DRIVES&&drove(id)){if(!QUIET)note('drives',true)}
+  else{const r=node('--max-old-space-size=2500','tools/centres/sets/drives.mjs',`content/sets/${id}.json`),l=r.text.split('\n').filter(x=>x.startsWith('WRONG ')).map(x=>x.slice(6));note('drives',r.ok&&!l.length,l.length?l:wrong(r.text));fs.writeFileSync(tmp('drives.txt'),r.text)}
+  {const r=run('npx',['vitest','run','tests/unit/decisionDrive.centre.test.ts','--reporter=default','-t','as authored|drives the right answers'],{ROUTES:id});note('drive without traffic',r.ok&&/3 passed/.test(r.text),wrong(r.text))}
   const checks=Object.entries(out).filter(([,v])=>v==='pass'||v?.fail),ready=checks.every(([,v])=>v==='pass');
   if(!QUIET)fs.writeFileSync(`content/sets/results/${id}.json`,JSON.stringify({id,ready,...out,minutes:+((Date.now()-at)/60000).toFixed(1)},null,1)+'\n');
   console.log(`${id}: ${ready?QUIET?'nothing wrong without traffic':'READY':`not ready: ${checks.filter(([,v])=>v!=='pass').map(([k,v])=>`${k}: ${v.fail.slice(0,2).join(' | ').slice(0,300)}`).join('; ')}`} (${((Date.now()-at)/60000).toFixed(1)} min)`);

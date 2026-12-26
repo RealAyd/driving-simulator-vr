@@ -139,17 +139,18 @@ for(const n of wanted){
     v.tried=(v.tried??0)+1;
     const W=v.W,chosen=best.b.l,out=(keys,faults)=>{const set=apart.get(v.no)??new Set();keys.forEach(k=>{set.add(k);G.fail(k,how)});apart.set(v.no,set);tries.push({way:v.no,size:best.size,faults})};
     const title=titleOf(C,W,taken),set=writeSet(C,W,chosen,{id,title}),named=chosen.flatMap(o=>o.also?[o,o]:[o]),keyOf=c=>{const i=set.challenges.findIndex(q=>q.id===c);return i<0?null:named[i].key};
+    const took=[],drive=async(route,q)=>{const at=Date.now(),l=await driven(K,route,q);took.push(`${q} ${Math.round((Date.now()-at)/1000)} s`);return l};
     let faults=[],how=null,high={};
     try{
       const route=K.route(set),m=await onTheMap(K,route);faults=m.faults;
       if(!faults.length)faults=lines(K,route,m);
-      if(!faults.length){K.sizes=[];faults=await driven(K,route,'plain');high=Object.fromEntries(K.sizes.map(s=>[`${s.id}/${s.stage}`,s.high]))}
-      if(!faults.length)faults=await driven(K,route,'alone');
-      if(TRAFFIC)for(const q of DRIVES)if(!faults.length)faults=await driven(K,route,how=q);
+      if(!faults.length){K.sizes=[];faults=await drive(route,'plain');high=Object.fromEntries(K.sizes.map(s=>[`${s.id}/${s.stage}`,s.high]))}
+      if(!faults.length)faults=await drive(route,'alone');
+      if(TRAFFIC)for(const q of DRIVES)if(!faults.length)faults=await drive(route,how=q);
     }catch(e){faults=[{challenge:null,check:'made',text:String(e.message).slice(0,200)}]}
-    if(!faults.length){good={set,chosen,W,v,size:best.size,title,high};break}
+    if(!faults.length){good={set,chosen,W,v,size:best.size,title,high,took};break}
     fs.mkdirSync(`${OUT}/failed`,{recursive:true});fs.writeFileSync(`${OUT}/failed/${id}-try${t+1}.json`,pretty(set));
-    say(`${id} try ${t+1} (way ${v.no}, ${Math.round(W.length)} m): ${faults.slice(0,4).map(f=>`${f.challenge??'-'} [${f.check}] ${f.text}`).join(' | ').slice(0,420)}`);
+    say(`${id} try ${t+1} (way ${v.no}, ${Math.round(W.length)} m${took.length?`; ${took.join(', ')}`:''}): ${faults.slice(0,4).map(f=>`${f.challenge??'-'} [${f.check}] ${f.text}`).join(' | ').slice(0,420)}`);
     // (Off the road, over a line or into something where the way itself goes: that corner, or that stretch the same way, is
     // not driven again; every other way that has it goes too.)
     // (First, though: the shift the centre's published route has at that place, where it has one.)
@@ -181,9 +182,9 @@ for(const n of wanted){
   }
   const secs=Math.round((Date.now()-start)/1000);
   if(!good){const why=limits(apart);say(`${id}: NOT MADE after ${tries.length} tries, ${secs} s; ways with room ${JSON.stringify(why)}`);log.sets.push({id,made:false,why,tries,secs});continue}
-  const {set,chosen,W,title,high}=good,low=Object.entries(high).filter(([,h])=>h<LOW);standsOf(set);taken.add(title);chosen.forEach(o=>{used.add(o.key);count(family(o));see(spots(o))});const roads=W.round.legs.map(l=>`${l.road.id}|${l.dir}`);loopsDone.push(new Set(roads));
+  const {set,chosen,W,title,high,took}=good,low=Object.entries(high).filter(([,h])=>h<LOW);standsOf(set);taken.add(title);chosen.forEach(o=>{used.add(o.key);count(family(o));see(spots(o))});const roads=W.round.legs.map(l=>`${l.road.id}|${l.dir}`);loopsDone.push(new Set(roads));
   fs.writeFileSync(`${OUT}/${id}.json`,pretty(set));fs.writeFileSync(`${OUT}/${id}.json.keys`,JSON.stringify({n,...(TRAFFIC?{drives:mark(set)}:{}),title,keys:chosen.map(o=>o.key),families:chosen.map(family),spots:chosen.flatMap(spots),roads,of:Object.fromEntries(set.challenges.map((c,i)=>[c.id,chosen.flatMap(o=>o.also?[o.key,o.key]:[o.key])[i]])),high,size:good.size,known:chosen.filter(o=>o.known).length}));
-  say(`${id} MADE: ${title}, ${good.size} scenarios, ${(W.length/1000).toFixed(1)} km, ${Math.round(W.round.share*100)}% known, ${chosen.filter(o=>o.known).length} at known junctions; ${chosen.map(o=>o.kind).join(', ')}; ${tries.length} failed tries, ${secs} s`);
+  say(`${id} MADE: ${title}, ${good.size} scenarios, ${(W.length/1000).toFixed(1)} km, ${Math.round(W.round.share*100)}% known, ${chosen.filter(o=>o.known).length} at known junctions; ${chosen.map(o=>o.kind).join(', ')}; ${tries.length} failed tries, ${secs} s; its drives: ${took.join(', ')}`);
   if(low.length)say(`  small in the picture: ${low.map(([k,h])=>`${k} ${h}`).join(', ')}`);
   log.sets.push({id,made:true,high,...(apartBy===CLOSER?{closer:CLOSER}:{}),size:good.size,length:Math.round(W.length),share:+W.round.share.toFixed(2),kinds:chosen.map(o=>o.kind),tries,secs});
 }

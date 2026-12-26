@@ -2,6 +2,8 @@
 // made. First where the car stands and is driven (stand_clear.mjs: seconds; what fails there is not driven), then two drives a set with everyday traffic, by the same rules as every drive (judge.mjs); nothing about a set is changed.
 //
 //   node tools/centres/sets/again.mjs [centres] [--part 1/3] [--how 14,4]
+//   node tools/centres/sets/again.mjs [centres] --list 20      drives nothing: the sets in that many parts of about equal length, a line each, as
+//                                                              ROUTES=<ids>: what tests/unit/decisionDrive.centre.test.ts is given, on other machines
 //
 // What each drive found goes into the set's result (content/sets/results/<id>.json, `again`: the commit, and `ready` false where one
 // fails). Stopped, it carries on: a set driven on this commit already is left. The last lines name those that no longer pass.
@@ -12,8 +14,14 @@ import {judgeKit,driven} from './judge.mjs';
 import {standClear} from '../stand_clear.mjs';
 
 const args=process.argv.slice(2),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]},[part,of]=opt('part','1/1').split('/').map(Number),HOW=opt('how','14,4').split(',');
-const DIR='content/sets/results',commit=execFileSync('git',['log','-1','--format=%h','--','src'],{encoding:'utf8'}).trim(),made=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+const LIST=+opt('list',0),DIR='content/sets/results',commit=execFileSync('git',['log','-1','--format=%h','--','src'],{encoding:'utf8'}).trim(),made=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const ids=fs.readdirSync(DIR).filter(f=>f.endsWith('.json')).map(f=>f.slice(0,-5)).filter(id=>fs.existsSync(`content/sets/${id}.json`)&&(!args.length||args.includes(id.replace(/-\d+$/,'')))).filter((_,i)=>i%of===part-1);
+if(LIST){
+  const parts=Array.from({length:LIST},()=>({ids:[],km:0}));
+  for(const {id,km} of ids.map(id=>({id,km:made(`${DIR}/${id}.json`).km??6})).sort((a,b)=>b.km-a.km||(a.id<b.id?-1:1))){const p=parts.reduce((a,b)=>b.km<a.km?b:a);p.ids.push(id);p.km+=km}
+  for(const p of parts)if(p.ids.length)console.log(`ROUTES=${p.ids.join(',')}`);
+  process.exit(0);
+}
 const E=await setEngine(),K=await judgeKit(E),bad=[];
 for(const id of ids){
   const file=`${DIR}/${id}.json`,r=made(file);
