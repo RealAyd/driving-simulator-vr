@@ -503,8 +503,8 @@ const DECIDES=45;
 /** A long one keeps its body this clear of the learner's car as it swings (metres), looked at this far along its own way, with the learner's car this near
  * (metres). It swings where its body turns this much from its road (radians), at about this speed (m/s); the two meet there within so long of each other
  * (seconds: the learner's car ahead of it, or after it). It waits this far short of where it swings, this clear of
- * the learner's way, or stays where it is, clear of that by a hand (metres). */
-const SWING_CLEAR=.5,SWING_SEES=26,SWING_NEAR=90,SWING_TURN=.07,SWING_SPEED=3.5,SWING_BEFORE=5,SWING_AFTER=3,SWING_SHORT=1.5,SWING_WAITS=.3,SWING_STAYS=.1;
+ * the learner's way, or stays where it is, clear of that by a hand (metres). With the learner stood there this long (seconds) it goes by this near (metres). */
+const SWING_CLEAR=.5,SWING_SEES=26,SWING_NEAR=90,SWING_TURN=.07,SWING_SPEED=3.5,SWING_BEFORE=5,SWING_AFTER=3,SWING_SHORT=1.5,SWING_WAITS=.3,SWING_STAYS=.1,SWING_STOOD=3,SWING_BY=.2;
 /** The learner's way comes by a turn within this far ahead of its car, and this near it (metres). */
 const MEETS=110,BY_TURN=6;
 /** A car waiting to come out of a side road keeps its nose this far short of the main road's edge (metres). */
@@ -2886,7 +2886,7 @@ export class Traffic implements SimModule{
       if(planned&&isLong(car.kind)&&!d.waved&&!d.slip&&(d.swings??0)<MOUTH_WAIT){
         // (Looking there may lay out its way round a roundabout, a lane picked by chance: as it was, where there is nothing to wait for.)
         const seed=this.seed,via=d.via,after=d.after,swing=this.swingsInto(d,learner,planned);
-        if(!swing){this.seed=seed;d.via=via;d.after=after;d.swings=0}
+        if(!swing){this.seed=seed;d.via=via;d.after=after;if(!(Math.abs(learner.speed)<.3&&(d.swings??0)>SWING_STOOD))d.swings=0}
         else if(swing.on+SWING_SHORT>=car.speed*car.speed/(2*BRAKE)){target=Math.min(target,Math.sqrt(2*LINE_DECEL*swing.on));if(car.speed<.2)d.swings=(d.swings??0)+dt;if(swing.on<2)why=swing.for==='learner'?'learner':`waiting for ${swing.for}`}
       }
       // The end of a road: slow for the turn; at a mini-roundabout or a T-junction, give way to anyone nearer to it.
@@ -3735,9 +3735,12 @@ export class Traffic implements SimModule{
       const f=this.onWay(d,d.s+k+reach,beside),b=this.onWay(d,d.s+k-reach,beside);
       return {id:d.car.id,cx:(f.x+b.x)/2,cz:(f.z+b.z)/2,heading:Math.atan2(f.x-b.x,b.z-f.z),halfW:halfWidth-SWING_CLEAR+clear,halfD:halfLength};
     };
+    // (The learner stood there a while, waiting for this one as like as not: it goes, if it goes by them at all. Each waited for the other, 20 s:
+    // Fraserburgh 1, South Yardley 1.)
+    const wide=Math.abs(learner.speed)<.3&&(d.swings??0)>SWING_STOOD?SWING_BY:SWING_CLEAR;
     let turns=-1,here=false;
     for(let k=0;k<=SWING_SEES;k+=turns<0?.5:1){
-      const me=body(k,SWING_CLEAR);
+      const me=body(k,wide);
       if(turns<0){if(Math.abs(Math.atan2(Math.sin(me.heading-h0),Math.cos(me.heading-h0)))<=SWING_TURN)continue;turns=k}
       const t=k/SWING_SPEED,hit=theirs.find(o=>(o.at===undefined||o.at>t-SWING_BEFORE&&o.at<t+SWING_AFTER)&&Math.cos(o.heading-me.heading)<-.3&&boxesOverlap(me,o));
       if(!hit)continue;
