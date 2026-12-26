@@ -3,7 +3,7 @@ import {parseLocation,type Location} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
 import {hasMiddle,junctionMouths,mouthLane,mouthLinePoint,schoolFrontages} from '../../src/world/junctionControls';
 import {lanesOn} from '../../src/world/roadLanes';
-import {pointAtAlong,roadHalfWidth} from '../../src/world/roadGeometry';
+import {pointAtAlong,roadHalfWidth,surfaceAt} from '../../src/world/roadGeometry';
 import {RoadPaint,onStroke,overlaps,type PaintKind} from '../../src/world/roadPaint';
 import {prepareRoundabouts,roundaboutRings} from '../../src/world/roundabouts';
 import {oneStopLine} from '../../src/world/signalLines';
@@ -154,6 +154,28 @@ describe('a junction as the manual draws it (Traffic Signs Manual, chapter 3, fi
     for(const g of rings){
       const round=g.line.slice(1).reduce((n,p,i)=>n+gap(p,g.line[i]!),0),painted=[...g.roads].filter(r=>lanesOn(r,1)>1).reduce((n,r)=>n+paint.laneLines(r).strokes.reduce((m,{a,b})=>m+gap(a,b),0),0);
       if([...g.roads].every(r=>lanesOn(r,1)===2))expect(painted/round).toBeGreaterThan(.6);
+    }
+  });
+  const turn=(p:{a:{x:number;z:number};b:{x:number;z:number}},q:typeof p)=>{const t=Math.atan2(p.b.z-p.a.z,p.b.x-p.a.x)-Math.atan2(q.b.z-q.a.z,q.b.x-q.a.x);return Math.abs(Math.atan2(Math.sin(t),Math.cos(t)))*180/Math.PI};
+  it('the edge across a mouth has no spike in it where the side road bends just before its end (Brentwood, Grantham, Aberdeen)',async()=>{
+    for(const [scene,id] of [['brentwood-routes','mouth-crescent-road-147241450-end-edge'],['grantham-somerby-route-2','mouth-houghton-road-518530610-end-edge'],['aberdeen-north-route-1','mouth-north-donside-road-6247498-start-edge']] as const){
+      const edge=new RoadPaint(await place(scene)).markings.find(m=>m.id===id)!;
+      expect(edge.strokes.length,id).toBeGreaterThan(4);
+      expect(Math.max(...edge.strokes.slice(1).map((s,i)=>turn(edge.strokes[i]!,s))),id).toBeLessThan(35);
+    }
+  });
+  it('nor any of it on the pavement (Kettering, Waverley Road; Perth, Gilsay Place)',async()=>{
+    for(const [scene,id] of [['kettering-route-2','mouth-waverley-road-92097348-start-edge'],['perth-arran-road-route-1','mouth-gilsay-place-1312082841-start-edge']] as const){
+      const l=await place(scene),edge=new RoadPaint(l).markings.find(m=>m.id===id)!;
+      expect(edge.strokes.length,id).toBeGreaterThan(2);
+      for(const {a,b} of edge.strokes)expect(surfaceAt(l,(a.x+b.x)/2,(a.z+b.z)/2)?.kind,id).toBe('carriageway');
+    }
+  });
+  it('no mark goes round a sharp corner: its longer straight part is painted (Swindon, the test centre; Skipton)',async()=>{
+    for(const [scene,id] of [['swindon-route-1','driving-test-centre-167486314'],['skipton-route-1','unclassified-82211217']] as const){
+      const l=await place(scene),{strokes}=new RoadPaint(l).laneLines(l.roads.find(r=>r.id===id)!);
+      expect(strokes.length,id).toBeGreaterThan(4);
+      for(const [i,s] of strokes.slice(1).entries())if(Math.min(...[strokes[i]!.a,strokes[i]!.b].flatMap(p=>[gap(p,s.a),gap(p,s.b)]))<.15)expect(Math.min(turn(strokes[i]!,s),180-turn(strokes[i]!,s)),id).toBeLessThan(30);
     }
   });
 });
