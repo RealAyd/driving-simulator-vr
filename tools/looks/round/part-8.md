@@ -1,4 +1,4 @@
-Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 116 sheets, 39 routes looked at so far.
+Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 125 sheets, 42 routes looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -78,3 +78,11 @@ Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 116 sheets, 39
 | empty street | 1 | enniskillen-1 1, 2, 8, 11, 15, 16 | - | Three roundabouts with one car each |
 | empty street | 1 | bolton-manchester-1 7, 9, 10 | - | Orlando Street with nobody |
 | empty street | 1 | basildon-1 4 | - | Mini-roundabout with nobody |
+| words do not fit | 2 | erith-london-1 3 | anderson-roundabout / approach | "The white car was close": an everyday orange car comes round first, right before the learner's car, and the white one is behind it; a name plate lies across the orange one |
+| subject covered | 1 | erith-london-1 3 | anderson-roundabout / approach | Upright only: the learner's car partly covered by the name plate and posts |
+| subject too small | 1 | erith-london-1 8 | picardy-crossing / approach | "The crossing just ahead": the pedestrian is 46 m off to the right, tiny, before a pale wall; the lights are plain |
+| indicator dark | 2 | bury-st-edmunds-1 4 | station-hill-right / clear | Signal right is on, no amber on its side; upright it is lit |
+| subject covered | 1 | bury-st-edmunds-1 6 | tayfen-roundabout / clear | "Look right again": a blank house wall fills the free part, the roundabout is under the panel |
+| overlap | 1 | coventry-1 15 | stephenson-roundabout / clear | Two people 0.17 m in one another, far off |
+| empty street | 1 | erith-london-1 5, 6, 14 | - | Roundabout with nobody |
+| empty street | 1 | bury-st-edmunds-1 1, 2, 13, 14 | - | Mini-roundabout and roundabout with one car |
