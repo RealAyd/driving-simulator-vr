@@ -1,14 +1,15 @@
 // Where a scenario has the learner's car, a parked van or somebody crossing as no examiner would have it: the car's side near the middle line
 // where it is not turning right (begun to go out round something it is to wait behind); stopped at the kerb on or by a school's KEEP CLEAR
 // or a crossing's zigzags, or waiting on them where the wait could be elsewhere; and someone on a crossing that is not drawn there, or that ends on no pavement.
-// Where it waits at a turn is on the road the words turn out of.
+// Where it waits at a turn is on the road the words turn out of. Nobody steps off the kerb close to a crossing.
 //
 //   node tools/centres/stand_clear.mjs <route ids, or files of sets: content/sets/unchecked/*.json> [--list]
 //
 // A line a place, and at the end the sets with one (--list: only these, one a line). Nothing else printed: well.
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
-import {cumOf,at,r1} from './draft/lib.mjs';
+import {cumOf,at,project,r1} from './draft/lib.mjs';
+import {OFF_CROSSING} from './sets/number.mjs';
 import {overKit} from './over_at_line.mjs';
 
 /** Half the learner's car across and along; its side is to be this far from the middle line (metres), or, in a lane too narrow for that,
@@ -75,6 +76,13 @@ export function standClear(K,r,{place},path){
     const [half,long]=PARKED[p.kind==='van'?'van':'car'],k=on(p.x,p.z,(p.headingDeg??0)*Math.PI/180,half,long);if(!k)continue;
     const near=app.challenges.map(c=>({c,d:Math.min(...Object.values(c.place).map(v=>Math.hypot(v.pause.at.x-p.x,v.pause.at.z-p.z)))})).sort((a,b)=>a.d-b.d)[0];
     out.push({challenge:near?.c.id??null,check:'parked',text:`a parked ${p.kind??'car'} on, or within ${ROOM} m of, ${NAME[k.kind]} p(${r1(p.x)},${r1(p.z)})`});
+  }
+  // (Nobody steps off the kerb near a crossing on the road the learner is on: they would cross there.)
+  for(const c of app.challenges)if(/stepping out/i.test(c.title)){
+    const st=c.stages.find(s=>c.place[s.id].when),a=st&&r.actors.find(a=>a.id===c.place[st.id].when.actor);if(!a)continue;
+    const p=a.path[a.path.length>>1],s=project(path,cum,p).s;let best=null;
+    for(const m of all)if(m.kind==='crossing'||m.kind==='zebra')for(const {a:u,b:v} of m.strokes){const x={x:(u.x+v.x)/2,z:(u.z+v.z)/2},d=Math.hypot(x.x-p.x,x.z-p.z);if(d>=OFF_CROSSING||best&&d>=best)continue;const n=project(path,cum,x);if(n.d<4&&Math.abs(n.s-s)<OFF_CROSSING)best=d}
+    if(best!==null)out.push({challenge:c.id,check:'near a crossing',text:`they step off the kerb ${Math.round(best)} m from a crossing on that road p(${r1(p.x)},${r1(p.z)})`});
   }
   // (Someone at a roundabout "coming towards you": out of a road that is ahead, not from the right.)
   for(const c of app.challenges){
