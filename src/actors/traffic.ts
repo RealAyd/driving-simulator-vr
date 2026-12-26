@@ -2441,6 +2441,9 @@ export class Traffic implements SimModule{
         return at;
       });
       if(planned&&car.kind==='cycle')this.leadLong(d,learner,planned,dt);
+      // (Beside the learner's car already, there is no more room to make: it stands, on its side, for that one to go by. Backing again, it
+      // came out from beside a parked car to .32 m from the learner's: Hastings Ore 1, Preston 1.)
+      if(d.backing?.for==='learner'&&this.besideLearner(d,learner)){d.backing=undefined;d.yieldTo={for:'learner',waited:0,madeDo:true};car.speed=0}
       if(d.backing){this.backUp(d,learner,dt);continue}
       // What is ahead in this car's path (a box 3.8 m wide, 40 m long): traffic going the same way, and the learner.
       let gap=Infinity;
@@ -3099,7 +3102,8 @@ export class Traffic implements SimModule{
       if(car.kind==='bus'){
         const followed=!!this.options.careful&&this.leadsLearner(car.pose,learner);
         if(followed)d.dwell=0;
-        if(d.dwell>0){d.dwell-=dt;target=0}
+        // (People get on and off: not one tucked in for the learner to go close by.)
+        if(d.dwell>0){d.dwell-=dt;target=0;if(why==='letting learner by')why='at its stop'}
         else for(const [k,stop] of (this.options.busStops??[]).entries()){
           if(d.served.has(k))continue;
           const dx=stop.x-pos.x,dz=stop.z-pos.z,along=dx*fwd.x+dz*fwd.z,left=dx*fwd.z-dz*fwd.x;
@@ -3916,6 +3920,11 @@ export class Traffic implements SimModule{
     });
   }
 
+  /** Whether the learner's car, coming the other way, is alongside, or within a metre of it: past its nose, not nose to nose. */
+  private besideLearner(d:Driver,learner:{pose:Pose}):boolean{
+    const p=d.car.pose.position,h=d.car.pose.heading,dx=learner.pose.position.x-p.x,dz=learner.pose.position.z-p.z;
+    return Math.cos(learner.pose.heading-h)<-.8&&Math.abs(dx*Math.sin(h)-dz*Math.cos(h))<d.car.halfLength+2.15+1&&Math.abs(dx*Math.cos(h)+dz*Math.sin(h))>d.car.halfWidth+.9;
+  }
   /**
    * Backing up out of the way of one met face to face where neither could get by (a narrow street, parked cars):
    * slowly back along its way until there is a clear stretch of kerb beside it to tuck in to, with room in front for
