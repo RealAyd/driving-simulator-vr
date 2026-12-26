@@ -5,7 +5,7 @@ import {BRENTWOOD_ROUTE_2} from '../../src/decision/routes/brentwoodRoute2';
 import {CHELMSFORD_ROUTE_1} from '../../src/decision/routes/chelmsfordRoute1';
 import {CHELMSFORD_ROUTE_2} from '../../src/decision/routes/chelmsfordRoute2';
 import type {DecisionRoute} from '../../src/decision/route';
-import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
+import {asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
 
 /** A Brentwood 1 challenge's place in the route (practised on its own), by id: the route gains challenges. */
@@ -14,7 +14,7 @@ const indexOf=(id:string)=>BRENTWOOD_ROUTE_1.challenges.findIndex(c=>c.id===id);
 /** Every pause of each route driven right, in order. */
 const PAUSES:Record<string,string[]>={
   'brentwood-1':['leave-test-centre/footway','leave-test-centre/line','leave-test-centre/clear',
-    'station-crossing/approach','station-crossing/clear',
+    'station-crossing/approach',
     'queens-road-roundabout/approach','queens-road-roundabout/clear',
     'chatham-mini/approach','chatham-mini/clear',
     'high-street-lights/approach','high-street-lights/clear',
@@ -29,11 +29,11 @@ const PAUSES:Record<string,string[]>={
     'kavanaghs-emerge/approach','kavanaghs-emerge/clear',
     'london-road-pull-up/approach','london-road-pull-up/stopped',
     'london-road-move-off/check','london-road-move-off/clear',
-    'brook-street-lights/approach','brook-street-lights/green','brook-street-lights/clear',
+    'brook-street-lights/approach','brook-street-lights/green',
     'eagle-way-crossroads/approach','eagle-way-crossroads/clear',
     'the-drive-mini/approach',
     'test-centre-entry/approach','test-centre-entry/clear'],
-  'chelmsford-1':['leave-test-centre/approach','leave-test-centre/green','leave-test-centre/clear',
+  'chelmsford-1':['leave-test-centre/approach','leave-test-centre/green',
     'westway-lights/approach',
     'britvic-roundabout/approach','britvic-roundabout/clear',
     'st-johns-right/approach','st-johns-right/clear',
@@ -110,7 +110,7 @@ describe('decision routes, driven',()=>{
       for(const a of route.actors)expect(near(a.path),a.id).toEqual([]);
     },60_000);
     it(`${route.id}: drives the right answers to a pass: each pause where it should be, the traffic as depicted, nothing hit`,async()=>{
-      const r=await drive({},null,0,undefined,route);
+      const r=await drive({},null,0,undefined,await asDriven(route));
       expect(r.result?.passed).toBe(true);
       expect(r.result?.faults).toEqual([]);
       expect(r.pauses.map(keyOf)).toEqual(PAUSES[route.id]);
@@ -129,7 +129,7 @@ describe('decision routes, driven',()=>{
     },900_000);
   }
   it('holds the car when the learner pulls out of the test centre in front of the brown car, records it, and asks again',async()=>{
-    const r=await drive({'leave-test-centre/line':['look-right','signal-left','go']},0);
+    const r=await drive({'leave-test-centre/line':['look-right','signal-left','go']},0,0,undefined,await asDriven(BRENTWOOD_ROUTE_1));
     expect(r.result?.dangerous).toBe(1);
     expect(r.result?.interventions).toBe(1);
     expect(r.result?.passed).toBe(false);
@@ -139,7 +139,7 @@ describe('decision routes, driven',()=>{
     expect(r.closest).toBeGreaterThan(3);
   },120_000);
   it('holds the car behind the van when the learner tries to squeeze past into the oncoming car',async()=>{
-    const r=await drive({'queens-road-meeting/approach':['mirror-interior','go']},indexOf('queens-road-meeting'));
+    const r=await drive({'queens-road-meeting/approach':['mirror-interior','go']},indexOf('queens-road-meeting'),0,undefined,await asDriven(BRENTWOOD_ROUTE_1));
     expect(r.result?.interventions).toBe(1);
     expect(r.result?.dangerous).toBe(1);
     expect(r.pauses.map(p=>p.at.stage.id)).toEqual(['approach','held']);
@@ -147,7 +147,7 @@ describe('decision routes, driven',()=>{
     expect(r.closest).toBeGreaterThan(2.2);
   },120_000);
   it('practises one challenge on its own, from a little before it, and pulls up just past it',async()=>{
-    const r=await drive({'rose-valley-move-off/clear':['mirror-right','blind-spot-right','give-way']},indexOf('rose-valley-move-off'));
+    const r=await drive({'rose-valley-move-off/clear':['mirror-right','blind-spot-right','give-way']},indexOf('rose-valley-move-off'),0,undefined,await asDriven(BRENTWOOD_ROUTE_1));
     expect(r.result?.practice).toBe(true);
     expect(r.pauses.map(keyOf)).toEqual(['rose-valley-move-off/check','rose-valley-move-off/clear']);
     expect(r.result?.faults.map(f=>f.ruleId)).toEqual(['hesitation']);
@@ -155,17 +155,18 @@ describe('decision routes, driven',()=>{
     expect(Math.hypot(r.car.position.x-790.7,r.car.position.z+573.6)).toBeLessThan(45);
   },120_000);
   it('route 2: waits on green at the Brook Street lights when there is no space to complete the turn',async()=>{
-    const r=await drive({'brook-street-lights/green':['look-left','go']},4,0,undefined,BRENTWOOD_ROUTE_2);
+    const r=await drive({'brook-street-lights/green':['look-left','go']},4,0,undefined,await asDriven(BRENTWOOD_ROUTE_2));
     expect(r.result?.interventions).toBe(1);
     expect(r.result?.faults.map(f=>[f.ruleId,f.level])).toEqual([['no-space','serious']]);
-    expect(r.pauses.map(p=>p.at.stage.id)).toEqual(['approach','green','clear']);
+    // (Held; once the brown car is out of the way the car goes by itself, as in PAUSES: nothing more is asked at these lights.)
+    expect(r.pauses.map(p=>p.at.stage.id)).toEqual(['approach','green']);
     expect(r.closest).toBeGreaterThan(3);
   },120_000);
 });
 
 describe('decision routes with Skip ahead pressed whenever it is offered',()=>{
   for(const route of ROUTES)it(`${route.id}: every challenge still comes, as depicted, with traffic about; the drive is shorter`,async()=>{
-    const r=await drive({},null,30,4,route,true);
+    const r=await drive({},null,30,4,await asDriven(route),true);
     console.log(`${route.id} with skips: ${r.skips} skips, ${Math.round(r.driven)} s driven`);
     expect(r.skips).toBeGreaterThan(1);
     expect(r.result?.passed).toBe(true);
@@ -186,7 +187,7 @@ describe('decision routes with background traffic',()=>{
   // Several patterns of traffic (each seed brings the cars in differently).
   for(const route of ROUTES)for(const seed of [4,14]){
     it(`${route.id}: drives the right answers to a pass as depicted, with traffic about (pattern ${seed})`,async()=>{
-      const r=await drive({},null,30,seed,route);
+      const r=await drive({},null,30,seed,await asDriven(route));
       console.log(`${route.id} pattern ${seed}: ${r.nearby.toFixed(1)} road users within 100 m on average, ${r.ahead.toFixed(1)} of them ahead; quiet ${JSON.stringify(r.pauses.map(p=>p.quiet))}; met ${r.metWho}; closest ${r.closestTraffic.toFixed(2)} ${r.closestTrafficWho}; stand ${r.longestStand.toFixed(1)} ${r.standAt}`);
       expect(r.result?.passed).toBe(true);
       expect(r.result?.faults).toEqual([]);

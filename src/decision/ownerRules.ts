@@ -9,6 +9,8 @@ import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
 /**
  * The owner's rules for how a decision is asked, applied to every route (tests/unit/decision.test.ts walks them all):
  *
+ * - At red lights one thing is asked, to stop (plainGreen.ts); at half the crossings the lights turn green with someone still on the
+ *   way over, and that is the one question (stillCrossing.ts).
  * - At traffic lights: "Stop" and "Continue" (lightsWording), not "Give way" and "Go".
  * - A red light at a pedestrian crossing, going straight on: the interior mirror, then stop. Stopping is the giving
  *   way, to the light and to whoever crosses, so the wait reads "Stop" and slowing down first is not asked. On green:
@@ -20,7 +22,7 @@ import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
  * - Moving off always takes every mirror and both blind spots, across from the kerb side after the interior mirror
  *   (the owner, 16 December 2026). From the left kerb: interior mirror, left mirror, left blind spot, right blind spot,
  *   right mirror; from the right, the other way round. Missing one before going, or taking them out of order, is a
- *   minor fault, also where a route marked it serious once the road is clear (the owner, 21 December 2026).
+ *   minor fault here; how much each slip counts in the end is marks.ts, for every set (the owner, 25 December 2026).
  * - Pulling up: stopping past or at a junction is asked only where the car passes a side road on the left on its way
  *   to the stop (the owner, 18 December 2026: Bredbury 1, Stockport Road East, has none).
  * - The answer says where someone on foot is (onFoot.ts, from the map): "was across" only once they are off the road, "had passed

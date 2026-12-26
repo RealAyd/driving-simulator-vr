@@ -62,7 +62,7 @@ describe('give ways whose traffic has sometimes already passed',()=>{
     const wrong:string[]=[];let n=0;
     for(const r of DECISION_ROUTES)for(const c of withPassedTraffic(r,()=>0).challenges){
       if(!c.passed)continue;
-      const was=r.challenges.find(x=>x.id===c.id)!,{wait,clear}=passingStage(was)!,s=c.stages.find(x=>x.id===wait.id)!,at=`${r.id}:${c.id}`;n++;
+      const was=r.challenges.find(x=>x.id===c.id)!,{wait,clear}=was.passes?{wait:was.stages[0]!,clear:was.stages[1]!}:passingStage(was)!,s=c.stages.find(x=>x.id===wait.id)!,at=`${r.id}:${c.id}`;n++;
       const need=clear.rules.flatMap(x=>x.kind==='required'&&x.when!=='wait'?[x.anyOf]:[]);
       const bare=assessStage(c,s.id,[s.go!]).faults;
       for(const anyOf of need)if(!s.rules.some(x=>x.kind==='required'&&x.anyOf.every(a=>anyOf.includes(a))&&bare.some(f=>f.ruleId===x.id)))wrong.push(`${at}: going without ${anyOf.join('/')} is not marked`);
