@@ -1,4 +1,4 @@
-Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 140 sheets, 47 routes looked at so far.
+Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 149 sheets, 50 routes looked at so far.
 
 | Cause | How bad | Route, question | Scenario / stage | What is wrong |
 | --- | ---: | --- | --- | --- |
@@ -95,3 +95,8 @@ Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 140 sheets, 47
 | empty street | 1 | pinner-london-1 9, 10 | - | Mini-roundabout with one car |
 | empty street | 1 | atherton-manchester-1 6-9 | - | Two roundabouts with one car each |
 | empty street | 1 | orkney-1 11, 13, 14 | - | School road and roundabout with nobody |
+| indicator dark | 2 | huntly-1 14 | scott-right / clear | Signal right is on, the right rear lamp shows red only on its side; upright it is lit |
+| indicator dark | 2 | callander-1 13 | bracklinn-right / clear | Signal right is on, the right rear lamp shows red only, on its side; upright no lamp shows either |
+| indicator dark | 1 | huntly-1 2 | market-right / clear | Signal right, the camera on the car's left: no lit lamp to be seen on its side |
+| subject too small | 1 | mallaig-1 9 | east-bay-zebra / approach | The pedestrian is tiny at a white house's corner, and the car is seen from the side |
+| empty street | 1 | huntly-1 6 | - | Works road with nobody |
