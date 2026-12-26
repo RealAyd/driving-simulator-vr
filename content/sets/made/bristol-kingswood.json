@@ -1,0 +1,39 @@
+{
+ "centre": "bristol-kingswood",
+ "scene": "bristol-kingswood-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "bristol-kingswood-3",
+   "why": "taken out after it was made: looked at: said to be waiting in the junction, but stands behind the stop line at green"
+  },
+  {
+   "set": "bristol-kingswood-7",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "solidWays",
+     "what": [
+      "× bristol-kingswood-7 4523ms",
+      "AssertionError: expected [ Array(1) ] to deeply equal []"
+     ]
+    }
+   ]
+  }
+ ],
+ "paused": [
+  {
+   "set": "bristol-kingswood-7",
+   "why": "paused: six sets for now"
+  },
+  {
+   "set": "bristol-kingswood-8",
+   "why": "paused: six sets for now"
+  }
+ ],
+ "minutes": 147,
+ "on": "71ab21c95"
+}
