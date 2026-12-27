@@ -56,6 +56,8 @@ export interface RunnerActor{
   waitAtKerb?:boolean;
   /** Its moments over and the learner's car in front, going its way: stops behind it. */
   behindLearner?:boolean;
+  /** Held, it does not keep the way ahead of it from everyday traffic. */
+  letsCross?:boolean;
   /** At lights, there: they step out only while the traffic has red. */
   readonly crossesAtLights?:boolean;
   /** Seen waiting at the start of its path before it moves (set while its challenge is in hand). */
@@ -273,6 +275,8 @@ const PAST_OWN_LIGHTS=15;
 const OVER_LINE=3;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
 const WAIT_GIVE_UP=8;
+/** An everyday car stood this long (s), this near (metres, past its own half length) the way of one held for the learner, up to this far ahead of it, stands off it. */
+const CROSS_STOOD=3,CROSS_NEAR=2,CROSS_AHEAD=16;
 /** The learner's car slower than this (m/s) short of its line is held up there. One waiting for it at a roundabout's line stands this far
  * short of the circle (metres). */
 const HELD_UP=.5,SHORT_OF_RING=1;
@@ -623,7 +627,7 @@ export class DecisionRunner{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
     this.stoodAt=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
-    this.standing.clear();this.standAt.clear();this.actorStand.clear();this.stoodBehind.clear();this.atRing.clear();this.actorFrom.clear();
+    this.standing.clear();this.standAt.clear();this.actorStand.clear();this.stoodBehind.clear();this.crossFor.clear();this.atRing.clear();this.actorFrom.clear();
   }
 
   /** Where the car starts: the route's start, or a little before the challenge practised. */
@@ -884,6 +888,15 @@ export class DecisionRunner{
   private readonly shortStand=new Map<StagePlace,number>();
   /** Seconds the car has stood behind one of the route's own that is held for it. */
   private readonly stoodBehind=new Map<string,number>();
+  /** How long (s) the everyday traffic may still cross in front of one of the route's own that stands held. */
+  private readonly crossFor=new Map<string,number>();
+  /** Whether the learner's car is held up behind everyday traffic while one of that stands off the way ahead of this one, held for the
+   * learner's: each waited for the next until one was taken off the road (Bradford Heaton 1, Toller Lane: 100 s). */
+  private standsOff(x:RunnerActor):boolean{
+    if((x.speed??0)>=.05||!/traffic-\d/.test(this.heldBy))return false;
+    const ahead=samples(x.path,x.travelled,x.travelled+CROSS_AHEAD);
+    return (this.scene.traffic?.()??[]).some(q=>q.speed<.3&&/^kept off/.test(q.why??'')&&(this.standing.get(q.id)??0)>CROSS_STOOD&&ahead.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<CROSS_NEAR+(q.halfLength??CAR_HALF)));
+  }
   private paceFor(c:ChallengeDef,stage:string,s:number,speed:number):void{
     if(c.passed)return;
     // (A stage with no road user to wait for, as an approach: the next stage's, already on its way.)
@@ -1318,11 +1331,18 @@ export class DecisionRunner{
     const car=this.scene.car(),s=this.carS();
     // Paced: the road user the stage in hand waits for, and that of the next challenge's first stage (already on its
     // way while this one finishes).
-    for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x&&'pace' in x)x.pace=null;if(x&&'waitAtKerb' in x)x.waitAtKerb=false}
+    for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x&&'pace' in x)x.pace=null;if(x&&'waitAtKerb' in x)x.waitAtKerb=false;if(x&&'letsCross' in x)x.letsCross=false}
     if(!this.ending){
       const c=this.route.challenges[this.challenge];
       if(c&&!this.released)this.paceFor(c,this.stage,s,car.speed);
       for(const n of this.inHand())if(this.route.challenges.indexOf(n)>this.challenge)this.paceFor(n,n.stages[0]!.id,s,car.speed);
+      for(const a of this.route.actors){
+        const x=a.kind==='pedestrian'?undefined:this.scene.actor(a.id);
+        if(!x?.started||x.pace!==0||!('letsCross' in x))continue;
+        if(car.speed<.5&&this.standsOff(x))this.crossFor.set(a.id,LET_BY);
+        const left=this.crossFor.get(a.id)??0;
+        if(left>0){this.crossFor.set(a.id,left-1/60);x.letsCross=true}
+      }
     }
     this.behindTraffic();
     this.showWaiting();
