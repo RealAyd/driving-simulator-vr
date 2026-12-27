@@ -1,5 +1,5 @@
 commit 0363edca7ce6ffcf13c59361d2eb2d2791fafaf2
-before 7cd563feb23bfc764c512deac166cb4e224052d2
-only ^browser
-machines 8
-note the browser suite on the first joined head of the next version, what is red asked of the live one too
+routes tips@11c54fd1286832952120e2f8e21a94a918da2a45
+others watch
+machines 1
+note the control tip and the home tour, second by second, before and after the mend
