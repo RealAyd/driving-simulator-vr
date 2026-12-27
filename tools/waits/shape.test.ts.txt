@@ -1,0 +1,26 @@
+import {it} from 'vitest';
+import {routesWanted} from './routesWanted';
+import {asDriven,loadScene} from './decisionDrive';
+import {sampleRoad,roadHalfWidth} from '../../src/world/roadGeometry';
+import {routeParking} from '../../src/decision/plan';
+it('shape',async()=>{
+  const env=(globalThis as any).process.env,fs=await import('node:fs' as string);
+  const L=JSON.parse(fs.readFileSync(env.PAIRS,'utf8')),by=new Map<string,any[]>();for(const o of L)by.set(o.r,[...(by.get(o.r)??[]),o]);
+  for(const [r,l] of by){
+    const route=await asDriven(routesWanted(r)[0]!),{place,kerb}=await loadScene(route),parked=[...kerb,...routeParking(route)] as any[];
+    const drive=place.roads.filter((d:any)=>d.centreline.length>1);
+    // Junctions: an end of a road on another one (not merely the next piece of the same road: two ends meeting alone).
+    const ends=drive.flatMap((d:any)=>[d.centreline[0],d.centreline.at(-1)].map((p:any)=>({d,p})));
+    const nodes=ends.filter(e=>{const on=drive.filter(o=>o!==e.d&&sampleRoad(o,e.p.x,e.p.z).distance<1.5);const mid=on.some(o=>![o.centreline[0]!,o.centreline.at(-1)!].some((q:any)=>Math.hypot(q.x-e.p.x,q.z-e.p.z)<2));return mid||on.length>=2}).map(e=>e.p);
+    for(const o of l){
+      const a={x:o.L[0],z:o.L[1]},b={x:o.xp[0],z:o.xp[1]},m={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
+      const near=drive.map((d:any)=>({d,q:sampleRoad(d,m.x,m.z).distance})).sort((x,y)=>x.q-y.q)[0]!;
+      o.width=+(2*roadHalfWidth(near.d)).toFixed(1);o.oneway=!!(near.d as any).oneway;o.road=(near.d as any).name;
+      o.junction=+Math.min(...nodes.map((p:any)=>Math.min(Math.hypot(p.x-a.x,p.z-a.z),Math.hypot(p.x-b.x,p.z-b.z),Math.hypot(p.x-m.x,p.z-m.z)))).toFixed(1);
+      const seg=(p:any)=>{const dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l2));return Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t)};
+      const P=parked.filter(p=>Math.hypot(p.x-m.x,p.z-m.z)<40).map(p=>({x:+p.x.toFixed(1),z:+p.z.toFixed(1),d:+seg(p).toFixed(1)})).sort((x,y)=>x.d-y.d);
+      o.park=P[0]??null;
+    }
+  }
+  fs.writeFileSync(env.PAIRS.replace('.json','2.json'),JSON.stringify(L));
+},600000);
