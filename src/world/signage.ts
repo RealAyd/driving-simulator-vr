@@ -275,6 +275,9 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   // where it was.)
   const wasLit=new Spots<Vec2>(4,lamps.map(l=>l.first??l)),wereStops=stops.map(s=>s.first??s);
   const wereViews=location.signals.length?lightViews(location,planSignalPoles(new TrafficSignals(location).stops,(x,z)=>onRoad(location,x,z))):[];
+  /** Whether a plate or one of its posts is before a near light for a good part of the way in, in any lane, or before a far one from the line. */
+  const plateHides=(c:Vec2,posts:readonly Vec2[],normal:Vec2,width:number)=>views.some(v=>Math.hypot(v.light.x-c.x,v.light.z-c.z)<45&&
+    (hides(v,{...c,half:width/2,from:PLATE_BOTTOM,to:PLATE_BOTTOM+PLATE_HEIGHT,normal})>(v.lanes?GOES_BY:0)||hidesInALane(v,{...c,half:width/2,from:PLATE_BOTTOM,to:PLATE_BOTTOM+PLATE_HEIGHT,normal})||posts.some(p=>hidesInALane(v,{...p,half:.035,from:0,to:PLATE_BOTTOM+PLATE_HEIGHT,normal:{x:Math.sin(v.stop.heading),z:-Math.cos(v.stop.heading)}}))));
   const placed=new Set<string>();
   for(const e of ends){
     yield;
@@ -283,7 +286,8 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
     const width=Math.min(2.6,Math.max(1.3,text.length*.13+.4));
     const half=roadHalfWidth(e.road);
     // (Clear of what stands behind the pavement first, a shop's or a house's door may be there; then wherever there is room.)
-    search:for(const room of [1.5,.5])for(const back of PLATE_BACK)for(const side of [-1,1])for(const off of PLATE_OFF){
+    // (First where it hides no light, as they stand now or stood; then none as they stand now; then none as they stood.)
+    search:for(const [now,then] of views.length?[[true,true],[true,false],[false,true]]:[[false,false]])for(const room of [1.5,.5])for(const back of PLATE_BACK)for(const side of [-1,1])for(const off of PLATE_OFF){
       const d=e.clearFrom+width/2+back;
       const s=sampleRoad(e.road,e.at.x+e.into.x*d,e.at.z+e.into.z*d);
       const pw=pavementWidthAt(e.road,s.along,side);
@@ -293,7 +297,8 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
       const p=pointAtAlong(e.road,s.along);
       const c={x:p.x-p.direction.z*side*lateral,z:p.z+p.direction.x*side*lateral};
       const ends2=[-1,1].map(k=>({x:c.x+e.into.x*k*(width/2-.08),z:c.z+e.into.z*k*(width/2-.08)}));
-      if(![c,...ends2].every(p=>onPavement(p)&&offRoad(p,.4)&&clearOfBuildings(p,room)&&clearOfFurniture(p,1,wasLit,wereStops))||hidesLight(c,left(e.into),width,PLATE_BOTTOM,PLATE_BOTTOM+PLATE_HEIGHT,wereViews))continue;
+      if(![c,...ends2].every(p=>onPavement(p)&&offRoad(p,.4)&&clearOfBuildings(p,room)&&clearOfFurniture(p,1,wasLit,wereStops))||
+        then&&hidesLight(c,left(e.into),width,PLATE_BOTTOM,PLATE_BOTTOM+PLATE_HEIGHT,wereViews)||now&&plateHides(c,ends2,left(e.into),width))continue;
       const y=height(c);
       plan.panels.push({id:`street-name-${plan.panels.length}`,face:{kind:'street-name',text},x:c.x,y:y+PLATE_BOTTOM+PLATE_HEIGHT/2,z:c.z,
         normal:left(e.into),width,height:PLATE_HEIGHT,twoSided:true,round:false,
