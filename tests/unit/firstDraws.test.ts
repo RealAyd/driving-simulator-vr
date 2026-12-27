@@ -9,9 +9,9 @@ const run=(first:FirstDraws<Thing>,chip:{left:number;drawn:string[][];early:bool
   for(let i=0;i<frames&&first.on;i++){chip.left--;first.step(()=>{asked++;return shown});if(first.on)shares.push(at.share)}
   expect(asked).toBe(1);expect(first.on).toBe(false);expect(chip.early).toBe(false);expect(shares).toEqual([...shares].sort((a,b)=>a-b));
 };
-const chipOf=(frames:number)=>{const c={left:0,drawn:[] as string[][],early:false,draw(few:readonly Thing[]){if(c.left>0)c.early=true;c.drawn.push(few.map(t=>(t as Thing&{name:string}).name));c.left=frames},finished:()=>c.left<=0};return c};
+const chipOf=(frames:number)=>{const c={left:0,drawn:[] as string[][],early:false,draw(few:readonly Thing[]){c.drawn.push(few.map(t=>(t as Thing&{name:string}).name));c.left=Math.max(0,c.left)+frames;if(c.left>2*frames)c.early=true},waiting:()=>frames?Math.max(0,Math.ceil(c.left/frames)):0};return c};
 
-it('draws the smallest thing of each program the picture shows, once, the next when the chip is done',()=>{
+it('draws the smallest thing of each program the picture shows, once, never more than two waiting at the chip',()=>{
   const chip=chipOf(3),first=new FirstDraws<Thing>(chip);
   run(first,chip,[thing('town',1,9000),thing('kerb',1,30),thing('tree',2,60),thing('late',3,10,4),thing('car',4,500)]);
   expect(chip.drawn.flat().sort()).toEqual(['car','kerb','late','tree']);
