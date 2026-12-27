@@ -1,5 +1,5 @@
-commit 7cd563feb23bfc764c512deac166cb4e224052d2
-before 9ac40ee65648a2fd3ad06aedf5c6d0364891b855
+commit 0363edca7ce6ffcf13c59361d2eb2d2791fafaf2
+before 7cd563feb23bfc764c512deac166cb4e224052d2
 only ^browser
-machines 11
-note the browser suite on the release with the sets by test centre
+machines 8
+note the browser suite on the first joined head of the next version, what is red asked of the live one too
