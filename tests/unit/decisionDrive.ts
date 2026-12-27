@@ -28,6 +28,9 @@ import landmarks from '../../content/landmarks.json';
 import {giveLanes} from '../../src/world/roadLanes';
 import roadLanes from '../../content/roadLanes.json';
 import {TrafficSignals} from '../../src/world/trafficSignals';
+import {outOfSight,picturedAt} from '../../src/decision/busy';
+import {BUSY_SETS} from '../../src/decision/busySets';
+import {tallThings} from '../../src/decision/framing';
 import {lightsFor} from '../../src/world/roadworks/lights';
 import {placeWorks,worksFootprints} from '../../src/world/roadworks/works';
 import {layoutStreetscape} from '../../src/world/streetscape';
@@ -89,7 +92,7 @@ const CAR_FRONT=2.2;
 
 /** `skip`: Skip ahead pressed whenever it is offered (as the app does it: the car put there at a standstill, traffic brought in again). */
 export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false){
-  const {place,kerb,keepClear,obstacles,works}=await loadScene(written);
+  const {place,layout,signs,kerb,keepClear,obstacles,works}=await loadScene(written);
   const path=decisionPath(place,written,keepClear)!;
   // (Standing at its lines, as the app has it: nothing more to do where the caller has done it.)
   const route=withStops(place,written,path);
@@ -100,8 +103,9 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   const lights=new TrafficSignals(place,works.filter(w=>w.lights).map(w=>lightsFor(w,()=>background?.inWorks(w)??false)));
   let runner!:DecisionRunner;
   const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
+  const seenThere=tallThings(place,layout,signs),unseen=outOfSight(seenThere),pictured=picturedAt(seenThere,{halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*390/844)});
   const background:Traffic|null=traffic>0?new Traffic(place,{count:traffic,buses:2,cycles:2,busStops,parked:[...kerb,...routeParking(route)],works,learner:()=>({pose:learner().pose,speed:car.speed}),signals:()=>lights.stops,...(seed===undefined?{}:{seed}),
-    keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],named:()=>runner?.named()??[],learnerWay:()=>runner?.way()??null,oncoming:true,careful:true,motorbikes:false,...setWork(written),range:180,offLimits:startRoads(place,route),
+    keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],named:()=>runner?.named()??[],learnerWay:()=>runner?.way()??null,...(BUSY_SETS.has(written.id)?{moments:()=>runner?.moments()??[],alike:()=>runner?.alike()??[],hidden:(p:{x:number;z:number})=>unseen(learner().pose,p),pictured}:{}),oncoming:true,careful:true,motorbikes:false,...setWork(written),range:180,offLimits:startRoads(place,route),
     others:()=>[...actors.values()].filter(a=>a.present).map(a=>({id:a.id,pose:a.pose,speed:a.started?a.speed:0,halfLength:a.size.halfLength,halfWidth:a.size.halfWidth,
       wants:a.wants?{step:a.wants,for:a.wanting}:null,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
@@ -165,7 +169,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     retire:(id,inView,by)=>{background?.retire(id,inView,by);retired.push(id)},
     signals:()=>lights.stops,
     canStand:at=>!obstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
-    holdLights:(at,aspect,others)=>lights.hold(at,aspect,others),
+    holdLights:(at,aspect,others,red)=>lights.hold(at,aspect,others,false,red),
     setSignal:s=>signals.push(s),say:t=>{said.push(t);saidAt.push({text:t,t:driven,x:car.position.x,z:car.position.z,speed:car.speed})},freeze:on=>{frozen=on},
     paused:p=>{
       if(!p)return;
