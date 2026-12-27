@@ -1,0 +1,49 @@
+name: Questions on the move
+
+# Every set driven whole in patterns 4 and 14: how fast the car is at each question on the move, what held it, and each car waved on
+# (tests/unit/onTheMove.test.ts). Started by a change to .github/on-the-move.txt on this branch. Nothing is deployed or written.
+on:
+  push:
+    branches: [claude/review-fixes-a-b]
+    paths: ['.github/on-the-move.txt']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: on-the-move
+  cancel-in-progress: true
+
+jobs:
+  drives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        machine: [1,2,3,4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: |
+          mkdir out
+          for p in 1 2 3 4; do
+            part=$(( (MACHINE-1)*4+p ))
+            MOVING=all SEEDS=4,14 PART=$part/16 OUT=out/$part.txt npx vitest run tests/unit/onTheMove.test.ts --testTimeout=36000000 > out/$part.log 2>&1 &
+          done
+          wait
+          grep -h "Tests " out/*.log
+          cat out/*.txt | grep -c '^= '
+        env:
+          MACHINE: ${{matrix.machine}}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: on-the-move-${{matrix.machine}}
+          path: out
+          retention-days: 3
