@@ -5,7 +5,7 @@
   "description": "Driving Practice judgement simulator rebuild (TypeScript, Vite, Babylon.js). The legacy A-Frame app stays in /index.html.",
   "scripts": {
     "dev": "vite --config sim/vite.config.ts",
-    "build": "npm run typecheck && npm run sets:check && vite build --config sim/vite.config.ts",
+    "build": "npm run typecheck && npm run sets:check && vite build --config sim/vite.config.ts && node tools/routes/shapes.mjs",
     "sets": "node tools/routes/sets.mjs",
     "sets:check": "node tools/routes/sets.mjs --check",
     "preview": "vite preview --config sim/vite.config.ts --port 4173 --strictPort",
