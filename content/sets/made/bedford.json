@@ -1,0 +1,64 @@
+{
+ "centre": "bedford",
+ "scene": "bedford-route-1",
+ "had": 2,
+ "made": 4,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "bedford-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "plover-right [traffic] approach: traffic-15 (210, -504) in its junction"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "bedford-4",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "- [traffic] stands 47 s: 219.7 s (436.4, -142.5) held by narrow (traffic-6)"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "bedford-5",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "kestrel-right [traffic] approach: traffic-29 (392, -298) in its junction"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "bedford-7",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "kestrel-right [traffic] stands 47 s: 853.4 s (225.0, -287.6) held by narrow (traffic-28): car at (248.6, -191.0) heading 67, "
+     ]
+    }
+   ]
+  },
+  {
+   "set": "bedford-6",
+   "why": "taken out after it was made: looked at: two people stepping out one after the other on Manton Lane"
+  }
+ ],
+ "minutes": 258,
+ "on": "71ab21c95"
+}
