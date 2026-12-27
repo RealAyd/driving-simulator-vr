@@ -431,6 +431,8 @@ const turnBetween=(a:Vec2,b:Vec2)=>Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z);
 const sideOf=(turn:number):'left'|'right'|'off'=>turn>SIGNAL_TURN?'right':turn<-SIGNAL_TURN?'left':'off';
 /** How long a road user waved on by the learner goes on without waiting for it (seconds). */
 const WAVED_SECONDS=6;
+/** A road leads on to one whose middle is no further from its end than this (metres). */
+const LEADS_ON=7;
 /** How far ahead (metres) a car sees a junction kept clear, to wait short of it. */
 const QUIET_LOOKAHEAD=50;
 /** One going the learner's way within this far ahead of it (metres), out of its sight, turns off this far before a junction kept clear. */
@@ -763,6 +765,17 @@ export class Traffic implements SimModule{
       const main=[a.road,b.road];let back=0;
       while(back<length-6&&main.some(r=>{const p=pointAtAlong(e.road,e.dir>0?length-back:back);return sampleRoad(r,p.x,p.z).distance<roadHalfWidth(r)+.5}))back+=.5;
       this.mouths.set(`${e.road.id}|${e.dir>0?1:0}`,{kind:'give-way',main,point:e.dir>0?e.road.centreline.at(-1)!:e.road.centreline[0]!,lineAlong:e.dir>0?length-back:back});
+    }
+    // A road that ends a little short of the side of the one it leads on to, too far off it for a line to be drawn: cars gave way to nobody there,
+    // and one that came alongside drove into the learner's car (Farnborough 2, Farnborough Road). They wait at its end as at any side road's.
+    for(const road of location.roads)for(const dir of road.centreline.length<2?[]:this.waysAlong(road)){
+      const key=`${road.id}|${dir>0?1:0}`,k=this.roadNodes.get(road)![dir>0?1:0];
+      if(this.mouths.has(key)||this.nodes[k]!.junction||this.ends[k]!.some(e=>e.road!==road)||this.lit(road,dir))continue;
+      const end=dir>0?road.centreline.at(-1)!:road.centreline[0]!,length=roadLength(road);
+      const beside=location.roads.filter(r=>r!==road&&r.level===road.level&&this.nearBox(r,end,LEADS_ON)).map(r=>({r,at:sampleRoad(r,end.x,end.z)}))
+        .filter(({r,at})=>at.distance<=LEADS_ON&&at.along>=3&&at.along<=roadLength(r)-3&&!this.beyond(r,road,end)&&!this.runsPast(r,road,end)&&!this.goesBy(r,road,dir>0?-1:1,end));
+      if(!beside.length||beside.some(({r,at})=>at.distance<=roadHalfWidth(r)+1.5))continue;
+      this.mouths.set(key,{kind:'give-way',main:beside.map(b=>b.r),point:end,lineAlong:dir>0?length:0});
     }
     this.narrow=new NarrowPlaces(location.roads,options.parked,this.works);
     this.reset();
