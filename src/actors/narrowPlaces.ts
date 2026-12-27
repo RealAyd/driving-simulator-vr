@@ -36,6 +36,8 @@ const COMING=150;
 const BACK_CLEAR=5;
 /** Shorter than this along the learner's way (metres) is not a narrow place. */
 const LEAST=3;
+/** The learner's front this near its line (metres), it stands at a narrow place; one whose line is this near past it is the next. */
+const AT_IT=3,NEXT_ON=30;
 /** Put on the road nearer than this to a narrow place (metres), one is too near to stop short of it. */
 const TOO_NEAR=40;
 /** Let in, but standing short of it this long (seconds) for something else: the turn passes. */
@@ -293,6 +295,11 @@ export class NarrowPlaces{
       // (Standing well short of it for something else, as lights: not coming.)
       return !(this.still>LAPSE&&l.line-front>8);
     });
+    // (Standing at one for somebody in it, the next close after it too: it filled up meanwhile, and the learner stood there again for all of those. Nuneaton 1, Countess Road.)
+    if(learner.speed<1)for(const [i,p] of this.own.entries()){
+      const next=this.own[i+1],l=p.learner!;
+      if(next&&this.closed.includes(p)&&Math.abs(l.line-this.at-HALF_LENGTH)<AT_IT&&this.first(p,-1,'',STUCK)&&next.learner!.line-l.to<NEXT_ON&&!this.closed.includes(next))this.closed.push(next);
+    }
   }
   /** Where the learner is to wait for those in a narrow place ahead of it (metres along its way, its front), and for whom. */
   learnerStop():{at:number;who:string}|null{
