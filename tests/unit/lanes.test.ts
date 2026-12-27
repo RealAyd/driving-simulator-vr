@@ -130,11 +130,11 @@ describe('the other cars',()=>{
   it('stand and drive in the lane for where they go next',async()=>{
     // (Swindon: roundabouts with two and three lanes in. The learner stands at Tewkesbury Cross's line.)
     const {place}=await roadsOf('swindon-1');
-    // (Twenty patterns of traffic, 40 minutes: about nine in a hundred are between two lanes, changing over, and in one pattern alone it is from 2 to
-    // 17: whatever changes how the traffic falls took a single one over the limit.)
+    // (Four patterns of traffic, counted together: one alone says little. Over twenty, two in a hundred are between two lanes; nine were, when a car could
+    // come in near the end of a road in the wrong one.)
     const at={x:-82.8,y:0,z:881.1},seen={middle:0,between:0},lanes=new Set<number>();
     type Driven={car:{visible:boolean;pose:{position:{x:number;z:number}}};s:number;lat:number;leg:{road:Location['roads'][number]|null;dir:1|-1;lengths:number[];lane:number;laneFor?:unknown};upcoming?:unknown};
-    for(let seed=1;seed<=20;seed++){
+    for(let seed=1;seed<=4;seed++){
       const lights=new TrafficSignals(place),traffic=new Traffic(place,{count:24,buses:0,cycles:0,parked:[],learner:()=>({pose:{position:at,heading:128*Math.PI/180},speed:0}),signals:()=>lights.stops,range:180,seed} as ConstructorParameters<typeof Traffic>[1]);
       traffic.reset();
       const drivers=()=>(traffic as unknown as {drivers:Driven[]}).drivers;
@@ -151,10 +151,10 @@ describe('the other cars',()=>{
         }
       }
     }
-    expect(seen.middle).toBeGreaterThan(1000);
-    expect(seen.between/(seen.middle+seen.between)).toBeLessThan(.1);
+    expect(seen.middle).toBeGreaterThan(200);
+    expect(seen.between/(seen.middle+seen.between)).toBeLessThan(.05);
     expect(lanes.size).toBeGreaterThan(1);
-  },900_000);
+  },300_000);
 });
 
 describe('the way at a line and past what is parked',()=>{

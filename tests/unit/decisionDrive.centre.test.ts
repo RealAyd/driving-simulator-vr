@@ -122,12 +122,20 @@ async function endOf(route:DecisionRoute){
   return path[0]!;
 }
 
+/** ASKED=<file>: a line for each question of each drive, how fast the car goes as it comes and what holds it (nothing is judged by it). */
+async function writeAsked(route:string,drive:string,r:Run){
+  const file=env('ASKED');if(!file)return;
+  const {appendFileSync}=await import(/* @vite-ignore */ 'node:fs' as string);
+  appendFileSync(file,r.pauses.map(p=>JSON.stringify({route,drive,question:`${p.at.challenge.id}/${p.at.stage.id}`,kind:p.at.place.pause.kind,when:!!p.at.place.when,lights:p.at.place.lights,t:+p.t.toFixed(1),speed:+p.car.speed.toFixed(2),held:p.held})+'\n').join(''));
+}
+
 (ROUTES.length?describe:describe.skip)(`decision routes${centre?` for ${centre}`:''}: driven`,()=>{
   for(const authored of ROUTES){
     const id=authored.id;
     it(`${id}: drives the right answers to a pass, each pause as depicted, nothing hit`,async()=>{
       const route=await asDriven(authored);
       const r=await drive({},null,0,undefined,route);
+      await writeAsked(route.id,'alone',r);
       drivenRight(r,route,await endOf(route));
       expect(r.said.filter(t=>t!==TO_NEXT&&t!==BACK_TO_CENTRE)).toEqual(route.challenges.map(c=>c.instruction));
     },1_800_000);
@@ -135,12 +143,14 @@ async function endOf(route:DecisionRoute){
       const route=await asDriven(authored);
       const r=await drive({},null,30,seed,route);
       console.log(`${route.id} pattern ${seed}: closest traffic ${r.closestTraffic.toFixed(2)} ${r.closestTrafficWho}; stand ${r.longestStand.toFixed(1)} ${r.standAt}`);
+      await writeAsked(route.id,`pattern ${seed}`,r);
       drivenRight(r,route,await endOf(route));
       trafficRight(r);
     },2_400_000);
     it(`${id}: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted`,async()=>{
       const route=await asDriven(authored);
       const r=await drive({},null,30,4,route,true);
+      await writeAsked(route.id,'skip',r);
       console.log(`${route.id} with skips: ${r.skips} skips, ${Math.round(r.driven)} s driven`);
       if(NOTHING_TO_SKIP.has(route.id))expect(r.skips).toBe(0);else expect(r.skips).toBeGreaterThan(0);
       drivenRight(r,route,await endOf(route));
