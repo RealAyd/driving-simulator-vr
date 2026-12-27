@@ -26,6 +26,7 @@ it.each([
 // (Its place was looked for with the lights where they stood before some made way for a crossing.)
 it.each([
   ['goodmayes-london-1',430.47,251.39,[[451.22,243.9],[464.91,240.85]]],
+  ['hendon-london-2',-662.92,674.01,[[-638.91,695.82],[-637.35,697.77]]],
   ['canterbury-1',40.94,-291.28,[[29.44,-269.89]]],
 ] as [string,number,number,[number,number][]][])('no street\'s name before a light where it stands now: %s',async(route,x,z,eyes)=>{
   expect((await between(route,x,z,eyes)).hidden).toEqual([]);

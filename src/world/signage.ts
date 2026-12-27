@@ -275,9 +275,13 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   // where it was.)
   const wasLit=new Spots<Vec2>(4,lamps.map(l=>l.first??l)),wereStops=stops.map(s=>s.first??s);
   const wereViews=location.signals.length?lightViews(location,planSignalPoles(new TrafficSignals(location).stops,(x,z)=>onRoad(location,x,z))):[];
-  /** Whether a plate or one of its posts is before a near light for a good part of the way in, in any lane, or before a far one from the line. */
-  const plateHides=(c:Vec2,posts:readonly Vec2[],normal:Vec2,width:number)=>views.some(v=>Math.hypot(v.light.x-c.x,v.light.z-c.z)<45&&
-    (hides(v,{...c,half:width/2,from:PLATE_BOTTOM,to:PLATE_BOTTOM+PLATE_HEIGHT,normal})>(v.lanes?GOES_BY:0)||hidesInALane(v,{...c,half:width/2,from:PLATE_BOTTOM,to:PLATE_BOTTOM+PLATE_HEIGHT,normal})||posts.some(p=>hidesInALane(v,{...p,half:.035,from:0,to:PLATE_BOTTOM+PLATE_HEIGHT,normal:{x:Math.sin(v.stop.heading),z:-Math.cos(v.stop.heading)}}))));
+  /** Whether a plate, its two posts counted with it, is before a near light for a good part of the way in, in any lane, or before a far one from the line. */
+  const plateHides=(c:Vec2,posts:readonly Vec2[],normal:Vec2,width:number)=>views.some(v=>{
+    if(Math.hypot(v.light.x-c.x,v.light.z-c.z)>=45)return false;
+    const to=PLATE_BOTTOM+PLATE_HEIGHT,facing={x:Math.sin(v.stop.heading),z:-Math.cos(v.stop.heading)};
+    const parts=[{...c,half:width/2,from:PLATE_BOTTOM,to,normal},...posts.map(p=>({...p,half:.035,from:0,to,normal:facing}))];
+    return (v.lanes?[v.eyes,...v.lanes]:[v.eyes]).some(eyes=>eyes.filter(e=>parts.some(u=>hides({...v,eyes:[e]},u))).length>(v.lanes?GOES_BY:0));
+  });
   const placed=new Set<string>();
   for(const e of ends){
     yield;
