@@ -4,7 +4,8 @@ import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {centralReservations} from '../../src/world/dualCarriageway';
 import {crossingEnds} from '../../src/world/crossingEnds';
 import {RoadGround} from '../../src/world/roadGround';
-import {insidePolygon,onRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {layoutRoundabouts} from '../../src/world/roundaboutLayout';
+import {ISLAND_KERB,insidePolygon,onRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {trafficIslandAt} from '../../src/world/trafficIslands';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
@@ -58,3 +59,11 @@ it('a crossing that comes on to a traffic island\'s grass is paved there, as hig
     expect(paved,scene).toBeGreaterThan(5);expect(grass,scene).toBeGreaterThan(5);
   }
 },120_000);
+
+it('so is one that comes on to a roundabout\'s own middle (Barnsley)',async()=>{
+  const l=await place('barnsley-route-1'),end=crossingEnds(l).find(e=>e.id==='signal-11033532961'&&e.raised&&!trafficIslandAt(l,e.at.x,e.at.z))!;
+  expect(end).toBeDefined();
+  expect(surfaceAt(l,end.at.x,end.at.z)?.kind).toBe('island');
+  const ground=new RoadGround(l),on=layoutRoundabouts(l).islands.flatMap(i=>ground.island(i,ISLAND_KERB).patches).filter(p=>insidePolygon(end.at,p.ring));
+  expect(on.map(p=>p.part)).toEqual(['pavement']);
+},60_000);

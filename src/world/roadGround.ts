@@ -132,6 +132,8 @@ export class RoadGround{
   /** Each joint is laid with one of the roads that meet there. */
   private readonly joints=new Map<Road,Joint[]>();
   private asked=0;
+  /** The paving on islands' grass where crossings come on to it, as high as the grass. */
+  private paving:readonly Tarmac[]=[];
   /** The roundabouts' islands, in pieces: a road that comes to one, and its pavement, stop at its kerb. */
   private readonly islands:Array<{x0:number;x1:number;z0:number;z1:number;through:ReadonlySet<Road>;pieces:Array<Tarmac&{through:ReadonlySet<Road>}>}>=[];
 
@@ -166,8 +168,9 @@ export class RoadGround{
       for(const ring of rings)this.lay(ring,road);
       this.put(road,{at,tarmac:[],parts:rings.map(ring=>({part:'tarmac' as const,y:road.surfaceHeight,ring})),kerbs:[]});
     }
-    const ends=crossingEnds(location),paved=ends.filter(e=>e.raised).flatMap(e=>e.rings.map(ring=>({ring,...box(ring),asked:0})));
-    for(const i of trafficIslands(location))this.trafficIsland(i,paved);
+    const ends=crossingEnds(location);
+    this.paving=ends.filter(e=>e.raised).flatMap(e=>e.rings.map(ring=>({ring,...box(ring),asked:0})));
+    for(const i of trafficIslands(location))this.trafficIsland(i);
     for(const {at,ring,road} of filledSlivers(location)){
       this.lay(ring);
       const j:Joint={at,tarmac:ring,parts:[],kerbs:[]},list=this.joints.get(road);if(list)list.push(j);else this.joints.set(road,[j]);
@@ -240,7 +243,7 @@ export class RoadGround{
     const parks=carParksOn(this.location,outline),free=parks.flatMap(p=>convexPieces(p)).map(r=>{const ring=area(r)<0?[...r].reverse():r,xs=ring.map(p=>p.x),zs=ring.map(p=>p.z);
       return {ring,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),asked:0}});
     for(const ring of islandPieces(outline,centre))
-      if(area(ring)>1e-4)for(const whole of this.clear(ring,{only:through}))for(const r of free.length?without(whole,free):[whole])patches.push({part:'grass',ring:r,y:y+high});
+      if(area(ring)>1e-4)for(const whole of this.clear(ring,{only:through}))for(const r of free.length?without(whole,free):[whole])patches.push(...this.slabs(r,y+high));
     for(const park of parks)park.forEach((p,i)=>{
       const q=park[(i+1)%park.length]!,l=Math.hypot(q.x-p.x,q.z-p.z),n=Math.max(1,Math.ceil(l/PIECE)),turn=Math.sign(area(park))||1;
       if(l<1e-3)return;
@@ -282,19 +285,20 @@ export class RoadGround{
     return {at,tarmac:[],parts:[...tarmac.map(ring=>({part:'tarmac' as const,y,ring})),...pavement.map(ring=>({part:'pavement' as const,y:top,ring}))],kerbs:kerbs.map(k=>face(k.a,k.b,k.from,y,top))};
   }
 
-  /** The top of a traffic island: what the roads round it leave of it, `paved` where crossings come on to its grass. */
-  private trafficIsland({road,pieces,part}:TrafficIsland,paved:readonly Tarmac[]):void{
+  /** The top of a traffic island: what the roads round it leave of it, paved where crossings come on to its grass. */
+  private trafficIsland({road,pieces,part}:TrafficIsland):void{
     const top=road.surfaceHeight+road.kerbHeight;
     for(const ring of pieces)this.lay(ring,undefined,this.between,part==='grass');
-    for(const {at,rings} of inSquares(pieces)){
-      const parts=rings.flatMap(ring=>{
-        const here=part==='grass'?paved.filter(p=>!apart(p.ring,ring)&&!apart(ring,p.ring)):[];
-        // (Each paving takes its own of what those before it left.)
-        const slabs=here.flatMap((p,i)=>without(common(ring,p.ring),here.slice(0,i)));
-        return [...without(ring,here).map(ring=>({part,y:top,ring})),...slabs.filter(r=>r.length>2&&area(r)>.002).map(ring=>({part:'pavement' as const,y:top,ring}))];
-      });
-      this.put(road,{at,tarmac:[],parts,kerbs:[],island:true});
-    }
+    for(const {at,rings} of inSquares(pieces))
+      this.put(road,{at,tarmac:[],parts:rings.flatMap(ring=>part==='grass'?this.slabs(ring,top):[{part,y:top,ring}]),kerbs:[],island:true});
+  }
+  /** A piece of an island's grass, with the paving that lies in it. */
+  private slabs(ring:Vec2[],y:number):GroundPatch[]{
+    const here=this.paving.filter(p=>!apart(p.ring,ring)&&!apart(ring,p.ring));
+    if(!here.length)return [{part:'grass',ring,y}];
+    // (Each paving takes its own of what those before it left.)
+    const paved=here.flatMap((p,i)=>without(common(ring,p.ring),here.slice(0,i))).filter(r=>r.length>2&&area(r)>.002);
+    return [...without(ring,here).map(ring=>({part:'grass' as const,ring,y})),...paved.map(ring=>({part:'pavement' as const,ring,y}))];
   }
 
   private near(j:Location['junctions'][number],p:Vec2):boolean{return Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius}

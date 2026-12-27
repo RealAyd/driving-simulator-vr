@@ -1,13 +1,12 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,pointAtAlong,roadHalfWidth,surfaceAt} from './roadGeometry';
-import {trafficIslandAt} from './trafficIslands';
 
 /**
  * The paving at the ends of a crossing that has none: most are in the middle of a dual carriageway, where people went over bare
  * grass from one half to the other. Paved as wide as the crossing and level with the road, through the raised grass of a central
  * reservation, as the Traffic Signs Manual has a refuge (chapter 6, 11.5.3): on to the next road or paving, or a landing where there
  * is only grass. Where the other half's crossing lies further along, the way goes aside to it between the two roads (a staggered
- * refuge), and not straight on to where nobody crosses. On a traffic island's grass it is paved the same way, but as high as the
+ * refuge), and not straight on to where nobody crosses. On the grass of a traffic island, or of a roundabout's middle, it is paved the same way, but as high as the
  * grass, behind the same kerb: people walk there at that height. Drawn only (roadGround.ts): `surfaceAt`, by which people and cars go,
  * knows nothing of it.
  */
@@ -15,7 +14,7 @@ export interface CrossingEnd{id:string;road:Road;side:1|-1;at:Vec2;
   /** The paving, in pieces with no inside corners, the first at the crossing's own end; what a road or an island takes of it is cut
    * off where it is laid. */
   rings:Vec2[][];
-  /** On a traffic island: as high as its grass. */
+  /** On a traffic island or a roundabout's: as high as its grass. */
   raised:boolean;
   /** The crossing of the other half its way goes aside to. */
   to?:string}
@@ -56,7 +55,7 @@ export function crossingEnds(location:Location):readonly CrossingEnd[]{
     let by:{areas:Location['areas'];built:Vec2[][]}|null=null;
     return (q:Vec2):Under=>{
       const s=surfaceAt(location,q.x,q.z);
-      if(s)return s.kind==='carriageway'?'road':s.kind==='island'&&trafficIslandAt(location,q.x,q.z)?'grass':'foot';
+      if(s)return s.kind==='carriageway'?'road':s.kind==='island'?'grass':'foot';
       by??={areas:location.areas.filter(a=>near(a.polygon,p,far)),built:location.buildings.map(b=>b.footprint).filter(f=>near(f,p,far))};
       const on=by.areas.filter(a=>insidePolygon(q,a.polygon));
       return on.some(a=>PAVED.has(a.kind))?'foot':on.some(a=>!OPEN.has(a.kind))||by.built.some(f=>insidePolygon(q,f))?'other':'grass';
@@ -73,7 +72,7 @@ export function crossingEnds(location:Location):readonly CrossingEnd[]{
       // As far as the ground is grass, along its middle and both its sides; and a little on, under the next kerb or to be cut by the next road.
       const reach=(on:number)=>{for(let o=EVERY;o<=WIDEST;o+=EVERY){const u=under(at(o,on));if(u!=='grass')return {o,u}}return null};
       const ways=[-c.width/2,0,c.width/2].map(reach),over=ways[1],deep=over&&over.u!=='other'?Math.max(...ways.map(w=>w&&w.u!=='other'?w.o:0)):Math.min(LANDING,...ways.map(w=>w?.u==='other'?w.o-EVERY:LANDING));
-      const o=at(FOOT[0]),raised=!!trafficIslandAt(location,o.x,o.z);
+      const o=at(FOOT[0]),raised=surfaceAt(location,o.x,o.z)?.kind==='island';
       if(deep>=EVERY)ends.push({c,road,side,d,at,deep,meets:over?.u==='road'||raised,raised});
     }
   }
@@ -82,7 +81,7 @@ export function crossingEnds(location:Location):readonly CrossingEnd[]{
     const faced=e.meets?opposite(e,ends):null,other=faced&&faced.on>ASIDE.from?faced.end:null,under=looker(e.at(0),ASIDE.to+WIDEST);
     // (Straight over a traffic island only where it is narrow, or the other half's crossing is there; else a landing, and a way from it.)
     const deep=e.raised&&e.deep>OVER&&!(faced&&!other)?LANDING:e.deep;
-    const way=other&&aside(e,other,under)||(e.raised&&deep<e.deep?over({...e,deep},ends,under):null);
+    const way=other&&aside(e,other,under)||(e.raised&&deep<=LANDING?over({...e,deep},ends,under):null);
     return {id:e.c.id,road:e.road,side:e.side,at:e.at(Math.min(deep,way?way.own:deep)/2),rings:way?[box(way.own),...way.rings]:[box(deep)],raised:e.raised,...(way?{to:way.to.c.id}:{})};
   });
   known.set(location.roads,{crossings:location.crossings,areas:location.areas,all});
