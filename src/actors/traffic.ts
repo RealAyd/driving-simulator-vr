@@ -127,8 +127,6 @@ interface Driver{
   faceOff?:number;
   /** Waiting behind a parked car (or the learner standing) for traffic coming the other way to pass. */
   heldBack?:boolean;
-  /** Waited behind a parked car for a question's own car so long (seconds). */
-  forOwn?:number;
   /** Tucked in to the kerb to let a stopped learner through a narrow gap (until the learner has gone by). */
   squeezing?:boolean;
   /** Driving on out of a tangle with this car (ignoring it until clear of it). */
@@ -476,10 +474,6 @@ const ON_WAY_SIDE=1.2,ON_WAY_FAR=80;
 const CROSS_FROM=40,CROSS_SOON=5,CROSS_ANGLE=.7;
 /** What an everyday car needs over its own width to go between the learner's and one parked (metres). */
 const BETWEEN=.35;
-/** Behind a parked car for a question's own car due there so soon (seconds). */
-const DUE_BY=3;
-/** But no longer than this in all (seconds): one that stood itself, for the queue behind the waiting car, was waited for for good (Preston 2, 50 s). */
-const FOR_OWN=10;
 /** Lights at amber that were seen at green no longer ago than this (seconds) have only just changed. */
 const SAW_CHANGE=1;
 /** One leading the learner is no further to the side than this (metres), and this much more for each metre ahead (a bend). */
@@ -534,8 +528,6 @@ const LET_OUT=6;
 
 /** Slower than this (m/s) a car waits in its lane for one coming the other way this near (metres), before it pulls out round anything. */
 const STANDS_OVER=1,OWN_COMES=25;
-/** Over from its lane by more than this it is out; a question's own car so far off is coming; behind those standing it stops this short (metres). */
-const OUT=.6,OWN_FAR=80,BEHIND_THEM=2;
 /** A point on somebody's way, and the soonest they are there (seconds from now). `h`: only for who goes this way there (heading, within 60 degrees). */
 export interface TimedPoint{x:number;z:number;t:number;h?:number}
 
@@ -3170,7 +3162,7 @@ export class Traffic implements SimModule{
         if(!pass||along<pass.along)pass={q,along,left,isLearner,qHalfLength};
         if(isLearner)learnerToPass={along,left};
       }
-      if(!pass){d.heldBack=false;d.forOwn=0}
+      if(!pass)d.heldBack=false;
       if(pass){
         const {q,along,left,isLearner,qHalfLength}=pass;
         // Not yet out, and someone coming: wait behind it until they have passed. Once out alongside it, carry on
@@ -3188,15 +3180,6 @@ export class Traffic implements SimModule{
         // (Nor with the learner's car beside it, or just past it, and no room between the two: it went by through the van. Guildford 1, Old Farm Road.)
         if(planned&&!isLearner&&along>qHalfLength+car.halfLength&&Math.cos(learner.pose.heading-car.pose.heading)<-.5&&learnerAlong>0&&Math.abs(learnerAlong-along)<qHalfLength+2.15+car.halfLength
           &&d.lat+left-((q as Partial<KerbFootprint>).halfWidth??.9)-learnerAcross-learnerHalf<2*car.halfWidth+BETWEEN)d.heldBack=true;
-        // (Nor with a question's own car there or coming the other way, until it is by this one: it swung out across it, and stood against it. Telford 1, Hortonwood 30.
-        // For one on the move: one that stands is not waited for.)
-        const due=planned&&!isLearner&&along>qHalfLength+car.halfLength&&this.others.some(o=>{
-          const dx=o.pose.position.x-pos.x,dz=o.pose.position.z-pos.z,on=dx*fwd.x+dz*fwd.z;
-          return (o.speed>.5||!!d.forOwn)&&Math.cos(o.pose.heading-car.pose.heading)<-.5&&on>-o.halfLength-car.halfLength&&on<along+qHalfLength+o.halfLength+car.halfLength+o.speed*DUE_BY
-            &&left-((q as Partial<KerbFootprint>).halfWidth??.9)-(dx*fwd.z-dz*fwd.x)-(o.halfWidth??.9)<2*car.halfWidth+BETWEEN;
-        });
-        d.forOwn=due?(d.forOwn??0)+dt:0;
-        if(due&&d.forOwn<FOR_OWN)d.heldBack=true;
         if(d.heldBack){target=Math.min(target,Math.max(0,(along-qHalfLength-car.halfLength-2.5)*.5));car.speed=Math.min(car.speed,target+.5);if(target<.5&&!why)why='held back'}
         else if(!isLearner){
           // Out far enough to clear its side (its own width, not a typical car's) with a little room.
@@ -3209,14 +3192,6 @@ export class Traffic implements SimModule{
         // Out round the learner: well clear of it, as far as the road (and anything parked on the far side) allows.
         if(!d.heldBack&&learnerToPass)
           want=Math.min(want,roundAt);
-      }
-      // (Out over the middle, not on past those that stand in its lane while a question's own car comes: in behind them. It stood beside them, nowhere to go in, and that
-      // one could not get by. Preston 2, Chain Caul Way; Enfield Innova 1, Solar Way.)
-      if(planned&&d.leg.road&&d.lat<d.leg.lane-OUT&&car.speed>.3&&this.others.some(o=>o.speed>.5&&this.ownComes(d,o.pose,o.halfLength,OWN_FAR)))for(const o of this.drivers){
-        if(o===d||!o.car.visible||o.car.speed>.3)continue;
-        const dx=o.car.pose.position.x-pos.x,dz=o.car.pose.position.z-pos.z,on=dx*fwd.x+dz*fwd.z,gap=on-o.car.halfLength-car.halfLength;
-        if(on<0||on>40||Math.cos(o.car.pose.heading-car.pose.heading)<.9||d.lat+dx*fwd.z-dz*fwd.x<d.leg.lane-OUT||gap<Math.max(1,car.speed**2/(2*BRAKE)))continue;
-        want=Math.max(want,d.leg.lane);target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,gap-BEHIND_THEM)));
       }
       // Tucked in for a car coming out past parked cars (not while alongside a parked car on this side).
       const besideParked=!!pass&&!pass.isLearner&&pass.along<pass.qHalfLength+car.halfLength+1;
@@ -3629,9 +3604,9 @@ export class Traffic implements SimModule{
   }
 
   /** Whether someone comes the other way, just ahead of it or beside it. */
-  private ownComes(d:Driver,pose:Pose,halfLength:number,far=OWN_COMES):boolean{
+  private ownComes(d:Driver,pose:Pose,halfLength:number):boolean{
     const h=d.car.pose.heading,dx=pose.position.x-d.car.pose.position.x,dz=pose.position.z-d.car.pose.position.z,on=dx*Math.sin(h)-dz*Math.cos(h);
-    return Math.cos(pose.heading-h)<-.7&&on>-(d.car.halfLength+halfLength)&&on<far&&Math.abs(dx*Math.cos(h)+dz*Math.sin(h))<4;
+    return Math.cos(pose.heading-h)<-.7&&on>-(d.car.halfLength+halfLength)&&on<OWN_COMES&&Math.abs(dx*Math.cos(h)+dz*Math.sin(h))<4;
   }
   /** Whether nothing stands close behind it, to ease back a little. */
   private roomBehind(d:Driver):boolean{
