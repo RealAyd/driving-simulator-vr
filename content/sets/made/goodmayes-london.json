@@ -2,10 +2,15 @@
  "centre": "goodmayes-london",
  "scene": "goodmayes-london-route-1",
  "had": 1,
- "made": 5,
+ "made": 4,
  "sevens": 0,
  "cars": [],
- "left": [],
+ "left": [
+  {
+   "set": "goodmayes-london-9",
+   "why": "looked at: somebody steps off the kerb 40 m from a crossing on that road"
+  }
+ ],
  "minutes": 105,
- "on": "d30910b59"
+ "on": "71ab21c95"
 }

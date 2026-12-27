@@ -77,6 +77,11 @@ export function standClear(K,r,{place},path){
     const near=app.challenges.map(c=>({c,d:Math.min(...Object.values(c.place).map(v=>Math.hypot(v.pause.at.x-p.x,v.pause.at.z-p.z)))})).sort((a,b)=>a.d-b.d)[0];
     out.push({challenge:near?.c.id??null,check:'parked',text:`a parked ${p.kind??'car'} on, or within ${ROOM} m of, ${NAME[k.kind]} p(${r1(p.x)},${r1(p.z)})`});
   }
+  // (Said to wait in the junction, it is past the line there.)
+  for(const c of app.challenges)for(const st of c.stages){
+    const q=c.place[st.id];if(q.pause.kind!=='stop'||!/waiting in the junction/i.test(q.state))continue;
+    const s=points.get(q.pause.at),l=K.over.linesOn(place,way).find(l=>l.s>s+LONG&&l.s<s+8);if(l){out.push({challenge:c.id,check:'behind the line',text:`${st.id}: "in the junction", but the line is ${(l.s-s-LONG).toFixed(1)} m in front of the car`});break}
+  }
   // (Nobody steps off the kerb near a crossing on the road the learner is on: they would cross there.)
   for(const c of app.challenges)if(/stepping out/i.test(c.title)){
     const st=c.stages.find(s=>c.place[s.id].when),a=st&&r.actors.find(a=>a.id===c.place[st.id].when.actor);if(!a)continue;
@@ -86,11 +91,14 @@ export function standClear(K,r,{place},path){
   }
   // (Someone at a roundabout "coming towards you": out of a road that is ahead, not from the right.)
   for(const c of app.challenges){
-    const st=c.stages.find(s=>/coming towards you was turning right/.test(s.explain));if(!st||!/roundabout/i.test(c.title))continue;
+    const st=c.stages.find(s=>/coming towards you was turning right|coming round from your right/.test(s.explain));if(!st||!/roundabout/i.test(c.title))continue;
     const q=c.place[st.id],a=r.actors.find(a=>a.id===q.when?.actor);if(!a)continue;
     const w=q.when.at,ac=cumOf(a.path);let i=0;a.path.forEach((p,k)=>{if(Math.hypot(p.x-w.x,p.z-w.z)<Math.hypot(a.path[i].x-w.x,a.path[i].z-w.z))i=k});
     const p=at(a.path,ac,Math.max(1,ac[i]-14)),f=way.dir(points.get(q.pause.at)),off=Math.acos(Math.max(-1,Math.min(1,-(p.dx*f.x+p.dz*f.z))))*180/Math.PI;
-    if(off>40)out.push({challenge:c.id,check:'words',text:`${st.id}: "coming towards you", out of a road ${Math.round(off)} degrees off straight ahead`});
+    // (Out of the road the learner goes on by, going ahead: that is ahead, however it bends. Round a large one it does come from the right.)
+    const end=project(path,cum,c.endAt).s,theirs=/ahead/i.test(c.title)&&a.path.slice(0,i).some(q=>{const n=project(path,cum,q);return n.d<4.5&&n.s>end-8});
+    if(/from your right/.test(st.explain)){if(theirs&&/^mini/i.test(c.title))out.push({challenge:c.id,check:'words',text:`${st.id}: "coming round from your right", out of the road the learner goes on by`});continue}
+    if(off>40&&!theirs)out.push({challenge:c.id,check:'words',text:`${st.id}: "coming towards you", out of a road ${Math.round(off)} degrees off straight ahead`});
   }
   // (Someone the words have on a crossing: at lights, a zebra, a signal crossing; and over the end of a side road.)
   for(const c of app.challenges){
