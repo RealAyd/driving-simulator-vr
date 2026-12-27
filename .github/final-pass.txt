@@ -1,5 +1,5 @@
-commit 0363edca7ce6ffcf13c59361d2eb2d2791fafaf2
-routes tips@11c54fd1286832952120e2f8e21a94a918da2a45
-others watch
-machines 1
-note the control tip and the home tour, second by second, before and after the mend
+commit e723000523fc9d5a816d24c3fdaecc4034463b8c
+live 7cd563feb23bfc764c512deac166cb4e224052d2
+others p14
+machines 8
+note early round on the next version: every set in pattern 14
