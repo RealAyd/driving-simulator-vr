@@ -21,6 +21,7 @@ import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import type {DecisionRoute} from '../../src/decision/route';
 import {actorDefs} from '../../src/decision/actors';
 import {Traffic} from '../../src/actors/traffic';
+import {setWork} from '../../src/actors/vehicleKinds';
 import {lookFirst} from '../../src/actors/stepOut';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import landmarks from '../../content/landmarks.json';
@@ -102,7 +103,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   let runner!:DecisionRunner;
   const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
   const background:Traffic|null=traffic>0?new Traffic(place,{count:traffic,buses:2,cycles:2,busStops,parked:[...kerb,...routeParking(route)],works,learner:()=>({pose:learner().pose,speed:car.speed}),signals:()=>lights.stops,...(seed===undefined?{}:{seed}),
-    keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],named:()=>runner?.named()??[],learnerWay:()=>runner?.way()??null,oncoming:true,careful:true,motorbikes:false,work:written.id,asCars:true,range:180,offLimits:startRoads(place,route),
+    keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],named:()=>runner?.named()??[],learnerWay:()=>runner?.way()??null,oncoming:true,careful:true,motorbikes:false,...setWork(written),range:180,offLimits:startRoads(place,route),
     others:()=>[...actors.values()].filter(a=>a.present).map(a=>({id:a.id,pose:a.pose,speed:a.started?a.speed:0,halfLength:a.size.halfLength,halfWidth:a.size.halfWidth,
       wants:a.wants?{step:a.wants,for:a.wanting}:null,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
@@ -166,7 +167,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     retire:(id,inView,by)=>{background?.retire(id,inView,by);retired.push(id)},
     signals:()=>lights.stops,
     canStand:at=>!obstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
-    holdLights:(at,aspect,others)=>lights.hold(at,aspect,others),
+    holdLights:(at,aspect,others,red)=>lights.hold(at,aspect,others,false,red),
     setSignal:s=>signals.push(s),say:t=>{said.push(t);saidAt.push({text:t,t:driven,x:car.position.x,z:car.position.z,speed:car.speed})},freeze:on=>{frozen=on},
     paused:p=>{
       if(!p)return;

@@ -49,7 +49,8 @@ export const STRANRAER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Stranraer: Cairnryan Road and London Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-229.4,z:-373.6,headingDeg:82},
   through:pts([[-140.2,-351.2],[200.7,-408.5],[470.1,-350.3],[250,-140.7],[-50,-121.9],[-312.2,60],[-308.1,350],[-401.2,320.4],[-542.3,-19],[-618,-198.8],[-614.4,-320.1],[-599.9,-394.6],[-450.8,-343.5],[-264.1,-367.2]]),
-  shifts:[{from:p(95.4,-362.3),to:p(117.9,-373.1),left:0.5}],
+  // (In its lane up to where the road parts into two halves ahead: it went over to the middle line before it.)
+  shifts:[{from:p(-594.2,-141.4),to:p(-596,-146.1),left:.8},{from:p(95.4,-362.3),to:p(117.9,-373.1),left:0.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ladies-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LADIES_RIGHT_CAR)},

@@ -61,3 +61,7 @@ The marking is either:
 Do not write marking text by hand when one that fits exists: shared text costs a phone nothing more.
 
 `npm run sets` stops with the reason when a set names a road user, a challenge or a name that is not there, or a stage has no place.
+
+## The drawings
+
+`npm run build` ends with `shapes.mjs`: the way of every set as a small drawing (`shape.ts`), worked out from the set's points and its scene's roads into `dist-sim/routes/shapes.json.gz`. The app shows it in Test Route Scenarios, on Home and on Drive (`src/ui/routeIllustration.ts`); the larger one before a drive is drawn from the scene itself. A new set needs nothing for this. The build fails for a set that cannot be drawn. The drawings are never committed: the ways are ours, and the repository is public.

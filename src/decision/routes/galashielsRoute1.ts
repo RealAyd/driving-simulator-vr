@@ -964,9 +964,9 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
       endAt:p(32.1,26.1),
       quiet:[{x:78,z:52,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(109.3,71.9)},when:{actor:'currie-pedestrian',at:p(74.6,42.6)},frame:{yaw:0,pitch:28,shift:-4},state:'On Currie Road.'},
+        approach:{pause:{kind:'moving',at:p(110.3,70.2)},when:{actor:'currie-pedestrian',at:p(74.6,42.6)},frame:{yaw:0,pitch:28,shift:-4},state:'On Currie Road.'},
         held:{
-          pause:{kind:'stop',at:p(84.4,55.3)},
+          pause:{kind:'stop',at:p(85,54.1)},
           when:{actor:'currie-pedestrian',at:p(68.4,52.8)},
           frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'

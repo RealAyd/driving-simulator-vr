@@ -79,6 +79,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx vite build --config sim/vite.config.ts
+      - run: node tools/routes/shapes.mjs
       - run: npx playwright install --with-deps chromium
       - if: matrix.part.tests
         run: npx playwright test ${{matrix.part.tests}}

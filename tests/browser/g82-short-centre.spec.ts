@@ -9,14 +9,15 @@ const keys=()=>{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','d
 const MAPS=/\/(scenes|centres)\/([a-z0-9-]+)\.json\.gz$/;
 
 test('G82: a mock test at a centre with a small map is a whole one, on its bigger map; a lesson there is on its own streets',async({page})=>{
-  test.setTimeout(300_000);
+  // (The first place opens in 87 to 111 s on GitHub's machines, in 129 to 144 on a slow one; three are opened.)
+  test.setTimeout(900_000);
   const errors:string[]=[],asked:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>{const m=MAPS.exec(new URL(r.url()).pathname);if(m&&!r.url().includes('/sea/'))asked.push(`${m[1]}/${m[2]}`)});
   await page.addInitScript(keys);
   await page.goto('./?go=test/chester&tiles=0&routeSeed=1');
-  await expect(page.locator('#exercise-title')).toHaveText('Chester test centre (mock test)',{timeout:120_000});
-  await expect(page.locator('#busy')).toBeHidden({timeout:60_000});
+  await expect(page.locator('#exercise-title')).toHaveText('Chester test centre (mock test)',{timeout:300_000});
+  await expect(page.locator('#busy')).toBeHidden({timeout:200_000});
   expect(asked).toEqual(['scenes/chester-route-1']);
   expect(await read(page,'location()')).toBe('area-chester-test-centre');
   const start=(await read(page,'vehicle()')).position;
@@ -25,13 +26,13 @@ test('G82: a mock test at a centre with a small map is a whole one, on its bigge
   await expect(page.locator('#exercise-title')).toHaveText('Chester test centre (free drive)');
   expect(asked).toHaveLength(1);
   await page.click('[data-run=lesson]');
-  await expect(page.locator('#exercise-title')).toHaveText('Chester test centre (lesson)',{timeout:60_000});
-  await expect(page.locator('#busy')).toBeHidden({timeout:60_000});
+  await expect(page.locator('#exercise-title')).toHaveText('Chester test centre (lesson)',{timeout:200_000});
+  await expect(page.locator('#busy')).toBeHidden({timeout:200_000});
   expect(asked).toEqual(['scenes/chester-route-1','centres/chester']);
   await expect(page.locator('#exercise-back')).toHaveText('← Drive');
   await page.click('[data-run=test]');
-  await expect(page.locator('#exercise-title')).toHaveText('Chester test centre (mock test)',{timeout:60_000});
-  await expect(page.locator('#busy')).toBeHidden({timeout:60_000});
+  await expect(page.locator('#exercise-title')).toHaveText('Chester test centre (mock test)',{timeout:200_000});
+  await expect(page.locator('#busy')).toBeHidden({timeout:200_000});
   expect(asked.at(-1)).toBe('scenes/chester-route-1');
   expect((await read(page,'vehicle()')).position).toEqual(start);
   await page.click('#start-practice');
@@ -42,16 +43,16 @@ test('G82: a mock test at a centre with a small map is a whole one, on its bigge
 });
 
 test('G82: where the bigger map does not come, the centre opens on its own, and on the bigger one once it does',async({page})=>{
-  test.setTimeout(180_000);
+  test.setTimeout(600_000);
   await page.addInitScript(keys);
   await page.route('**/scenes/**',r=>r.abort());
   await page.goto('./?go=drive/chester&tiles=0&routeSeed=1');
-  await expect(page.locator('#exercise-title')).toHaveText('Chester test centre (free drive)',{timeout:120_000});
+  await expect(page.locator('#exercise-title')).toHaveText('Chester test centre (free drive)',{timeout:300_000});
   // (The connection back, the same again is on the bigger one.)
   await page.unroute('**/scenes/**');
   await page.click('#exercise-back');
   await page.click('#drive-actions .learn-row:has-text("Mock test")');
-  await expect(page.locator('#exercise-title')).toHaveText('Chester test centre (mock test)',{timeout:60_000});
+  await expect(page.locator('#exercise-title')).toHaveText('Chester test centre (mock test)',{timeout:200_000});
   await page.click('#start-practice');
   await driving(page);
   expect((await read(page,'examiner()')).steps.length).toBeGreaterThanOrEqual(5);
