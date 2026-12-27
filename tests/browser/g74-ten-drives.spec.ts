@@ -57,6 +57,8 @@ test('G74: ten drives in a visit: each its own, and nothing adds up',async({page
       await leave();await page.click('#retry-button');
       await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
     }
+    // (The two people at a free drive's roadworks are a file of their own, there a moment after the street: counted or not by chance.)
+    await expect.poll(()=>page.evaluate(()=>{const D=(window as any).__drivingPractice;return !D.works().length||!!D.stillScene().scene.getTransformNodeByName('actor-roadworks-1')}),{timeout:60_000}).toBe(true);
     const now=await page.evaluate(()=>{
       const D=(window as any).__drivingPractice,{scene}=D.stillScene(),w=window as any,d=D.decision(),p=D.vehicle().position;
       // (Materials by name, the numbers of the copies left out.)
