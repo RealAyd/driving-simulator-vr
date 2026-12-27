@@ -131,3 +131,26 @@ describe('A narrow place the learner waits at (Baldinnie Road, Glasgow Bailliest
     }
   },180_000);
 });
+
+describe('Two narrow places close after each other on the learner\'s way (Beaumont Road and Countess Road, Nuneaton 1)',()=>{
+  // The second filled up while the learner stood at the first: then it stood there again, for eight cars one after another (50 s).
+  it('while the learner stands at the first for one in it, nobody new goes into the second; with nobody in the first, they do',async()=>{
+    const route=ALL_ROUTES.find(r=>r.id==='nuneaton-1')!,{place,kerb,keepClear}=await loadScene(route),roads=drivingView(place).roads,path=decisionPath(place,route,keepClear)!;
+    const places=new NarrowPlaces(roads,[...kerb,...routeParking(route)]);
+    places.step({path,s:0,speed:0},1/60);
+    type Part={place:object;from:number;to:number;way:1|-1};
+    const inside=places as unknown as {own:Array<{learner:{line:number;to:number}}>;on(r:Road):Part[]};
+    const k=inside.own.findIndex((p,i)=>{const next=inside.own[i+1];return !!next&&next.learner.line-p.learner.to<30&&next.learner.line-p.learner.line>24}),[first,second]=[inside.own[k]!,inside.own[k+1]!];
+    /** One coming the learner's way through a place, its middle `short` metres before it (below 0: in it). */
+    const comes=(id:string,p:object,short:number,speed:number):Mover=>{
+      const road=roads.find(r=>inside.on(r).some(q=>q.place===p))!,q=inside.on(road).find(q=>q.place===p)!,dir=-q.way as 1|-1;
+      return {id,halfLength:2.2,speed,ways:[{road,dir,at:dir>0?q.from-short:q.to+short,end:dir>0?1e4:-1e4,off:0}]};
+    };
+    const at=(taken:boolean)=>{
+      for(let i=0;i<4;i++){places.step({path,s:first.learner.line-2.2,speed:0},1/60);if(taken)places.turn(comes('a',first,-2,2))}
+      return places.turn(comes('b',second,14,4));
+    };
+    expect(at(true).who).toBe('learner');
+    expect(at(false).going).toBe(true);
+  },60_000);
+});

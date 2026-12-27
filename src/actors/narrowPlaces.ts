@@ -295,10 +295,10 @@ export class NarrowPlaces{
       // (Standing well short of it for something else, as lights: not coming.)
       return !(this.still>LAPSE&&l.line-front>8);
     });
-    // (Standing at one, the next close after it too: it filled up meanwhile, and the learner stood there again for all of those. Nuneaton 1, Countess Road.)
+    // (Standing at one for somebody in it, the next close after it too: it filled up meanwhile, and the learner stood there again for all of those. Nuneaton 1, Countess Road.)
     if(learner.speed<1)for(const [i,p] of this.own.entries()){
       const next=this.own[i+1],l=p.learner!;
-      if(next&&this.closed.includes(p)&&Math.abs(l.line-this.at-HALF_LENGTH)<AT_IT&&next.learner!.line-l.to<NEXT_ON&&!this.closed.includes(next))this.closed.push(next);
+      if(next&&this.closed.includes(p)&&Math.abs(l.line-this.at-HALF_LENGTH)<AT_IT&&this.first(p,-1,'',STUCK)&&next.learner!.line-l.to<NEXT_ON&&!this.closed.includes(next))this.closed.push(next);
     }
   }
   /** Where the learner is to wait for those in a narrow place ahead of it (metres along its way, its front), and for whom. */
