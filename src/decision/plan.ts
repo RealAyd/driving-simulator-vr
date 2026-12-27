@@ -203,7 +203,7 @@ export function routeParking(route:DecisionRoute):KerbFootprint[]{
 }
 
 /** How far the way is searched for (metres driven). */
-const PLAN_REACH=12000;
+export const PLAN_REACH=12000;
 
 /** The junctions the car gives way at as it drives through (mini-roundabouts and roundabouts), as discs: a
  * roundabout's reaches the outer edge of its circulating carriageway, and has its lanes with it (`ring`). */
