@@ -1,0 +1,36 @@
+{
+ "centre": "lichfield",
+ "scene": "lichfield-route-1",
+ "had": 1,
+ "made": 3,
+ "sevens": 0,
+ "cars": [
+  [
+   -348.9,
+   180.7
+  ]
+ ],
+ "left": [
+  {
+   "set": "lichfield-4",
+   "why": "its last scenario is one of lichfield-3 again: the same give way line at the Sainte Foy Avenue roundabout, the same car, turning right by the next exit. Kept in content/sets/unchecked until that scenario is changed."
+  },
+  {
+   "set": "lichfield-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 5,
+    "out": 62,
+    "as_is": 0,
+    "none_known": 1,
+    "any_distance": 0,
+    "repeats": 4,
+    "two_shared": 0,
+    "faulty": 0
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 127,
+ "on": "9fd217e1f"
+}
