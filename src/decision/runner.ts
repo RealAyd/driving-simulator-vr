@@ -311,6 +311,8 @@ const CAR_HALF=2.3;
 const STREAM_CLEAR=10;
 /** And on the way, held as long (seconds) at a narrow place: Goodmayes 1, 106 s there. */
 const STREAM_LONG=15;
+/** Or anywhere, by so many going by one after another: at a mini-roundabout, from the side that gives way to it, 65 s (Shrewsbury 1). */
+const STREAM_OF=4;
 /** How far round the car that spot reaches (metres). */
 const STREAM_RADIUS=24;
 /** Still held this long (seconds), the car backs up this far (metres) to make room; again after as long, this often. */
@@ -373,6 +375,8 @@ const END_WAIT=30;
 const PACE_LEAST=.4,PACE_MARGIN=.6;
 /** The road user a stage waits for stands this far (metres) short of its point until the car is there. */
 const HOLD_SHORT=4;
+/** Slower than this (m/s) for traffic, coming up to its line, the car may stand short of it. */
+const SLOWED=4.5;
 /** Someone on foot the stage waits for stands this far (metres) short of their point until the car is there. */
 const HOLD_ON_FOOT=.8;
 /** For a car on the move, someone on foot there too early stands no further short of it than this (metres): near enough for the
@@ -982,7 +986,9 @@ export class DecisionRunner{
     }
     // (The car stood just short of its line, for traffic already on the roundabout: how long is unknown, so the road user slows to stand
     // where it is held. Timed as if the car were rolling up, it came on at full speed and was past its point: Hendon 2, Grantham Somerby 1.)
-    if(hold===HOLD_SHORT&&place.pause.kind==='stop'&&speed<.5){const most=Math.sqrt(2*EASE*Math.max(0,left-hold));x.pace=most<.3?0:Math.min(x.pace,most)}
+    // (And from when it slows for them: begun only once the car stood, a road user at full speed slid past where it is held. Dumbarton 1,
+    // the end of Main Street: 2 m past its point.)
+    if(hold===HOLD_SHORT&&place.pause.kind==='stop'&&(speed<.5||speed<SLOWED&&d>AT_LINE&&this.heldBy.startsWith('traffic '))){const most=Math.sqrt(2*EASE*Math.max(0,left-hold));x.pace=most<.3?0:Math.min(x.pace,most)}
   }
 
   /** Seconds the road user of a moment has stood at the line of a roundabout for the learner's car, held up. */
@@ -1130,7 +1136,8 @@ export class DecisionRunner{
   private nowhereFrom=-Infinity;
   /** Long held at a narrow place by one coming through after another: the next ones wait for the car. */
   private stream=false;
-  private moved():void{this.jam.over();this.stream=false;this.backs=0;this.atRed=0;this.wavedOn.clear()}
+  private readonly streamed=new Set<string>();
+  private moved():void{this.jam.over();this.stream=false;this.streamed.clear();this.backs=0;this.atRed=0;this.wavedOn.clear()}
 
   /**
    * Held by everyday traffic a long while: ever stronger ways out, so the test never stands still for good. Counted from
@@ -1151,7 +1158,9 @@ export class DecisionRunner{
     for(let k=0;k<6;k++){const why=find(ahead)?.why??'';if(why==='lights'){this.atRed+=1/60;if(this.atRed>JAM_AFTER-RETIRE_AGAIN+this.jam.asked*RETIRE_AGAIN){this.jam.asked++;this.makeWay(ahead)}return}const next=/^behind (\S+)$/.exec(why)?.[1];if(!next)break;ahead=next}
     this.jam.stood+=1/60;
     if(!held)return;
-    if(this.jam.stood>STREAM_LONG&&this.heldBy.startsWith('narrow '))this.stream=true;
+    // (On the move, going by: not those it stands face to face with.)
+    if((find(held)?.speed??0)>.5)this.streamed.add(held);
+    if(this.jam.stood>STREAM_LONG&&(this.heldBy.startsWith('narrow ')||this.streamed.size>=STREAM_OF))this.stream=true;
     const why=find(held)?.why??'',forCar=why.includes('learner');
     // One waiting in turn for the car is waved on. (Or short of a junction kept clear for it, the car behind: it goes on ahead of the
     // car. Each waited for the other, 25 s: Gillingham 2, Twydall Lane.)
@@ -1403,6 +1412,12 @@ export class DecisionRunner{
     // junction (waiting there, as often for the route's own road user the moment is about, which is timed to meet the
     // car, so it would not go before the moment came): it turns off, so the car comes to the moment on the move and
     // first in line, as depicted. (Brentwood 1, King Edward Road: the car came to it at a crawl behind one.)
+    // (One standing clear of the junction for the car, yet in its way, goes on: each waited for the other, whoever is on foot crossed meanwhile,
+    // and "slow down" was asked of a car stood still 30 s, nobody on the crossing. Heysham 1, Middleton Way.)
+    if(pause.kind==='moving'&&this.s(pause.at)-s<FIRST_FROM){
+      const stood=(this.scene.traffic?.()??[]).filter(q=>q.speed<.3&&q.why==='junction kept clear');
+      if(stood.length)for(const f of this.inFront(c,place,s))if(stood.some(q=>q.id===f.id))this.scene.waveOn?.(f.id);
+    }
     if(pause.kind==='moving'&&!there){
       const fx=Math.sin(car.heading),fz=-Math.cos(car.heading),to=this.s(pause.at)-s;
       if(to<LEAD_CLEAR)for(const q of this.scene.traffic?.()??[]){

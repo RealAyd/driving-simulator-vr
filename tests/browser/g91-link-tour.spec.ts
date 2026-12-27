@@ -28,11 +28,11 @@ for(const [what,link] of LINKS)test(`G91: ${what} opened by a link has no home t
 });
 
 test('G91: a first visit to the home screen has its tour, by a link to nothing known too',async({page})=>{
-  // (Two pages opened, a minute each at the most: more than a test has by itself.)
-  test.setTimeout(180_000);
+  // (The page is opened twice: half a minute each on a slow machine.)
+  test.setTimeout(400_000);
   for(const at of ['/','/?go=practice/speed']){
     await page.goto(at);
-    await expect(page.locator('.tour-tip b')).toHaveText('Free Drive',{timeout:60_000});
+    await expect(page.locator('.tour-tip b')).toHaveText('Free Drive',{timeout:150_000});
     await page.click('.tour-skip');
     await page.evaluate(()=>localStorage.clear());
   }

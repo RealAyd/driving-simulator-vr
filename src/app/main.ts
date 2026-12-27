@@ -2495,8 +2495,8 @@ export async function boot():Promise<void>{
   const showTip=(tries=0)=>{
     // (Not in a decision test nor while watching: the car drives itself and no control is used.)
     if(session.state!=='running'||decision||watching)return;
-    // Not under the loading card: on a slow machine its 12 seconds were over before the drive was seen.
-    if(!busyBox.hidden){tipTimer=window.setTimeout(()=>showTip(tries),500);return}
+    // (Nor behind the loading screen: its seconds would be up on a slow phone before it could be read.)
+    if(!busyBox.hidden){tipTimer=window.setTimeout(()=>showTip(tries),200);return}
     // Not over the tour (it shows every control) or a Tell me question: after it, or not at all.
     if(tutorial.active||!byId('hud-question').hidden){if(tries<20)tipTimer=window.setTimeout(()=>showTip(tries+1),1500);return}
     const input=tipInput();
