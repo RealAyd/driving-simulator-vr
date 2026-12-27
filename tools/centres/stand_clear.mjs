@@ -77,6 +77,11 @@ export function standClear(K,r,{place},path){
     const near=app.challenges.map(c=>({c,d:Math.min(...Object.values(c.place).map(v=>Math.hypot(v.pause.at.x-p.x,v.pause.at.z-p.z)))})).sort((a,b)=>a.d-b.d)[0];
     out.push({challenge:near?.c.id??null,check:'parked',text:`a parked ${p.kind??'car'} on, or within ${ROOM} m of, ${NAME[k.kind]} p(${r1(p.x)},${r1(p.z)})`});
   }
+  // (Said to wait in the junction, it is past the line there.)
+  for(const c of app.challenges)for(const st of c.stages){
+    const q=c.place[st.id];if(q.pause.kind!=='stop'||!/waiting in the junction/i.test(q.state))continue;
+    const s=points.get(q.pause.at),l=K.over.linesOn(place,way).find(l=>l.s>s+LONG&&l.s<s+8);if(l){out.push({challenge:c.id,check:'behind the line',text:`${st.id}: "in the junction", but the line is ${(l.s-s-LONG).toFixed(1)} m in front of the car`});break}
+  }
   // (Nobody steps off the kerb near a crossing on the road the learner is on: they would cross there.)
   for(const c of app.challenges)if(/stepping out/i.test(c.title)){
     const st=c.stages.find(s=>c.place[s.id].when),a=st&&r.actors.find(a=>a.id===c.place[st.id].when.actor);if(!a)continue;

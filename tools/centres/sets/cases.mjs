@@ -11,6 +11,7 @@ import {standClear} from '../stand_clear.mjs';
 const WANT={'cases/sheffield-handsworth-4':['meetinghouse-right-walker'],'cases/sheffield-handsworth-5':['meetinghouse-left-walker'],'cases/edinburgh-currie-3':['palmer-left-walker'],
   'cases/nottingham-colwick-3':['victoria-pedestrian near a crossing'],'cases/nottingham-colwick-6':['victoria-pedestrian near a crossing'],
   'cases/hendon-london-4':['brent-mini words'],
+  'cases/bristol-kingswood-3':['broad-lights behind the line'],
   'cases/lanark-3':['st-leonard-lights near the middle'],
   'brentwood-1':[],'brentwood-2':[],'loughborough-1':[],'loughborough-2':[],'grantham-somerby-4':[]};
 const E=await setEngine(),K=await judgeKit(E),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts');let bad=0;

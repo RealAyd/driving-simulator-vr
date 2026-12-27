@@ -10,6 +10,8 @@ import {away,armsAt,drive,half,nameOf,pt,r1,wrap} from './ways.mjs';
 
 /** The car's middle this far short of a give way line, its nose just behind it (metres). */
 const LINE=2.9;
+/** From the middle of the learner's car to its nose, and how far past the line that is where it waits in a junction, at least (metres). */
+const NOSE=2.15,PAST=.5;
 /** Said this long before the question where the road allows (seconds at its limit), and at least HEARD: the words take about four,
  * and are to be over some time before it (said_late.mjs). */
 const EARLY=9,HEARD=5;
@@ -250,7 +252,9 @@ export function offers(E,C,W,X){
       if(dir==='right'&&facing){ // on green, for the car coming the other way
         const J={x:m.at.x,z:m.at.z},arms=armsAt(C,J,m.from.road.level).map(a=>({...a,rel:wrap(a.out-W.head(s-3))})),inn=arms.filter(a=>Math.abs(a.rel)<40&&a.canIn)[0],outn=arms.filter(a=>Math.abs(a.rel)>140&&a.canOut)[0],opposite=nameOf(inn?.road);
         let wait=m.s-30;while(wait<m.s&&Math.abs(wrap(W.head(wait+SHORT)-W.head(wait)))<12)wait+=.5;
-        if(!inn||!outn||!opposite||wait<s-7){why(tag,'nobody can come the other way');continue}
+        if(!inn||!outn||!opposite){why(tag,'nobody can come the other way');continue}
+        // (Waiting in the junction it is past the line, not behind it: in a small one the turn begins too soon for that.)
+        if(wait+NOSE<s+PAST){why(tag,'no room to wait past the line');continue}
         const [who,colour]=nextCar(),path=drive(E,C,inn,outn,115,90);if(!path||!stands(wait,tag))continue;
         const t=timed(path,9,wait,AWAY.across,{reach:m.s-wait+8,clear:8});if(!t||roadOf(t.wait)!==opposite)continue;
         const said2=say(Math.min(wait,ask+15),Math.max(0,...before.map(q=>q+16)));if(said2===null)continue;
