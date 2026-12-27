@@ -1,0 +1,24 @@
+{
+ "centre": "monmouth",
+ "scene": "monmouth-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "monmouth-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "said_late",
+     "what": [
+      "monmouth-2/rockfield-pull-up\t1 s left\tsaid 4.7 s before, at p(-1004.4,206.8) 10 m/s; words 3.7 s\t111.8 s after the last question\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 100,
+ "on": "71ab21c95"
+}
