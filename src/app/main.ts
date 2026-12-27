@@ -2,6 +2,7 @@ import {goneTown,saveCentre,savedCentre} from './savedCentre';
 import {NotArrived,OWN_PLACES,fetchOwnPlace,ownPlace,ownPlaceName} from './ownPlaces';
 import {nearPlane} from './nearPlane';
 import {reviewAsk,markReviewed} from './reviewPrompt';
+import {noticeOf} from '../decision/notice';
 import {withPassedTraffic} from '../decision/passing';
 import {withStops} from '../decision/stopLines';
 import {withStepsOff} from '../decision/onFootAt';
@@ -187,7 +188,7 @@ import {AdaptiveScale,settleLevel} from '../engine/renderScale';
 import {StillPicture} from '../engine/stillPicture';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
-import {findSet,listedSets,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
+import {findSet,listedCentres,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
 import {SetLoader} from '../decision/sets/load';
 import {easeWheel} from '../cockpit/wheelSmoothing';
 import {approachLanes,decisionPath,junctionDiscs,laneTaken,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
@@ -199,6 +200,8 @@ import {ACTION_LOOK} from '../decision/actions';
 import {isAmber} from '../decision/amber';
 import {DecisionPanel} from '../ui/decisionPanel';
 import {RoomBehind} from '../decision/roomBehind';
+import {outOfSight,picturedAt} from '../decision/busy';
+import {BUSY_SETS} from '../decision/busySets';
 import {bareRound,frameQuestion,leaveOut,fromCar,inTheWay,lightsInTheWay,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
 import {gapLabel,type JudgedGap} from '../decision/gap';
 import {renderDecisionResults} from '../ui/decisionResults';
@@ -377,8 +380,13 @@ export async function boot():Promise<void>{
     const done=()=>clock.hold('tour',false);
     if(!once)tutorial.start(DRIVE_TOUR,done);else if(!tutorial.startOnce('drive',DRIVE_TOUR,done))done();
   };
+  /** Opened by a link (deepLink.ts): until what it names is there, or is not to be had. */
+  let linked=deepLinkPath(location.search)!==null;
+  /** The home tour, once the home screen is really what is looked at (asked at each way to it): not behind a loading card, nor over what a
+   * link opens. */
+  const homeTour=()=>void setTimeout(()=>{if(session.state==='ready'&&!linked&&busyBox.hidden&&byId('home-main').offsetParent&&!tutorial.active)tutorial.startOnce('home',HOME_TOUR)},400);
   session.onChange(state=>{
-    if(state==='ready')setTimeout(()=>{if(session.state==='ready'&&!byId('home-main').hidden&&!byId('exercise-list').hidden)tutorial.startOnce('home',HOME_TOUR)},400);
+    if(state==='ready')homeTour();
     else if(state==='running')setTimeout(()=>driveTour(true),700);
     else tutorial.close();
   });
@@ -740,7 +748,7 @@ export async function boot():Promise<void>{
     crowd=yield* crowdSteps(place,layout,signPlan);
     people=new PeopleRenderer(scene,world.root);
     people.animated=animatedPeople;peopleWith?.forget();people.things=peopleWith;
-    for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),...(isWith(p)?{with:p.with}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
+    for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),...(p.kind==='walker'&&p.extra?{extra:true}:{}),...(isWith(p)?{with:p.with}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
       visible:()=>!leftOut.has(personId(p.id))&&(p.kind!=='stander'||(boarding?.visible(p.id)??true))});
     yield;
     const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders,...(sea?seaColliders(sea):[])];
@@ -1245,11 +1253,13 @@ export async function boot():Promise<void>{
     // (A lollipop person outside a school, by day: in a free drive only, never in a set.)
     const patrols:SchoolPatrols|null=hasPatrols({freeDrive:driveKind(scenario.id)==='free drive',set:decisionStreets,day:conditions.time==='day'})?schoolPatrols(scene,place,{obstacles:staticObstacles,works:works.flatMap(w=>w.things),learner:learnerFootprint,traffic:()=>traffic,groundAt:(x,z)=>surfaceAt(place,x,z)?.height??0}):null;
     dynamicFootprints.push(...patrols?.footprints??[]);
+    const unseen=outOfSight(tall),pictured=picturedAt(tall,{halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*canvas.clientHeight/canvas.clientWidth)});
     const traffic:Traffic|null=place.streetParking>0?new Traffic(place,{count:level.traffic.cars+level.traffic.buses+level.traffic.cycles,buses:level.traffic.buses,cycles:level.traffic.cycles,busStops,
       parked:kerbCars.filter(c=>!('works' in c)),works,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],pace:()=>trafficPace(conditions),
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
-      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
+      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null,
+        ...(decisionAsked&&BUSY_SETS.has(decisionAsked.id)?{moments:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.moments():[],alike:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.alike():[],hidden:p=>unseen(vehicle.pose,p),pictured}:{})}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
       oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,
       // (A set has the same vans and lorries every time; a free drive, its own.)
@@ -2505,7 +2515,7 @@ export async function boot():Promise<void>{
 
   // ---- Exercises: menu, settings and briefing, then Start practice ----
   /** `test`: the mock test at the same place (chosen on the home screen with Mock test / Free drive). */
-  const EXERCISES:Record<string,{scenario:string;intro?:string;test?:string;lesson?:string}>={
+  const EXERCISES:Record<string,{scenario:string;intro?:string;test?:string;lesson?:string;/** A scenario set's: all its start card says but its name (the Tutorial has the rest). */notice?:string}>={
     brentwood:{scenario:'brentwood-guided-traversal'},
     'kings-road':{scenario:'brentwood-kings-road-zebra'},
     goodmayes:{scenario:'goodmayes-free-drive',test:'goodmayes-mock-test',lesson:'goodmayes-lesson'},
@@ -2519,15 +2529,20 @@ export async function boot():Promise<void>{
   // to drive it (any test centre or postcode), with the level.
   let driveMode:'test'|'free'|'lesson'='free';
   const PLACE_TITLE={free:'Free Drive',lesson:'Guided Practice',test:'Mock Tests'} as const;
-  /** Scenarios' buttons, made the first time it is shown (there are thousands of sets). */
+  /** Scenarios' buttons under their test centres, made the first time it is shown (there are hundreds of sets). */
   const listDecisions=()=>{
     const list=byId('decision-list');
     if(list.childElementCount)return;
-    list.append(...listedSets().map(set=>{
-      const b=document.createElement('button');b.className='choice';b.type='button';b.dataset['decisionRoute']=set.id;b.style.setProperty('--c',set.colour);
-      b.innerHTML=`<span class="ico">${DECISION_ICON}</span><span class="txt"><b></b></span>`;
-      b.querySelector('b')!.textContent=set.name;
-      return b;
+    list.append(...listedCentres().map(({name,sets},i)=>{
+      const centre=document.createElement('section'),heading=document.createElement('h2');
+      heading.id=`decision-centre-${i}`;heading.textContent=name;centre.setAttribute('aria-labelledby',heading.id);
+      centre.append(heading,...sets.map(set=>{
+        const b=document.createElement('button');b.className='choice';b.type='button';b.dataset['decisionRoute']=set.id;b.style.setProperty('--c',set.colour);
+        b.innerHTML=`<span class="ico">${DECISION_ICON}</span><span class="txt"><b></b></span>`;
+        b.querySelector('b')!.textContent=`Route ${set.number}`;b.setAttribute('aria-label',set.name);
+        return b;
+      }));
+      return centre;
     }));
     illustrations.watch();
   };
@@ -2544,7 +2559,8 @@ export async function boot():Promise<void>{
     byId('drills').hidden=mode!=='lesson';
     byId('decision-tests').hidden=!scenarios;
     byId('exercise-list').scrollIntoView({block:'start'});
-    if(mode)setTimeout(()=>{if(byId('place-list').hidden)return;if(byId('place-drive').hidden)tutorial.startOnce('scenarios',SCENARIOS_TOUR);else tutorial.startOnce('place',PLACE_TOUR)},300);
+    if(mode===null)homeTour();
+    else setTimeout(()=>{if(byId('place-list').hidden)return;if(byId('place-drive').hidden)tutorial.startOnce('scenarios',SCENARIOS_TOUR);else tutorial.startOnce('place',PLACE_TOUR)},300);
   };
   // ?scene=<id>: a scene built in advance (public/scenes/) opens once a mode is chosen, in that mode (the wide
   // Brentwood area, before it replaces the centre's own).
@@ -2662,16 +2678,15 @@ export async function boot():Promise<void>{
   /** A place being built behind the loading screen (Start waits for it). */
   let placeLoading:Promise<void>|null=null;
   const previewMock=(scenario:Scenario)=>{
-    if(scenario.rubricId!=='mock-test'||scenario.locationId!==place.id)return;
-    void illustrations.show('Planned mock test route at '+place.name,()=>{
-      const net=new RoadNetwork(place);
-      const {position,heading}=vehicle.state;
-      const pos=net.locate(position.x,position.z,heading);
-      const seed=routeSeed??Math.floor(Math.random()*1e9);
-      mockPreview={scenario,seed};
-      const plan=pos&&planMock(net,pos,DIFFICULTIES[difficulty].mockMetres,seed);
-      return {path:plan?lanesOf(plan.legs):null,roads:place.roads};
-    });
+    // (To those who look after the site, on staging: a learner is not shown the way of a mock test before it.)
+    if(scenario.rubricId!=='mock-test'||scenario.locationId!==place.id||!document.body.classList.contains('staging-admin'))return;
+    const net=new RoadNetwork(place);
+    const {position,heading}=vehicle.state;
+    const pos=net.locate(position.x,position.z,heading);
+    const seed=routeSeed??Math.floor(Math.random()*1e9);
+    mockPreview={scenario,seed};
+    const plan=pos&&planMock(net,pos,DIFFICULTIES[difficulty].mockMetres,seed);
+    illustrations.show('Planned mock test route at '+place.name,{path:plan?lanesOf(plan.legs):null,roads:place.roads});
   };
   /** Shows the scene of an exercise behind its settings, with the car at its start. */
   const preview=async(scenario:Scenario)=>{
@@ -2767,10 +2782,14 @@ export async function boot():Promise<void>{
       b.hidden=!runs.includes(b.dataset['run'] as typeof runs[number]);
       b.setAttribute('aria-pressed',String(b.dataset['run']===driveMode));
     }
+    // (Emptied, not only hidden: the start button is described by it.)
+    const notice=byId('set-notice');notice.textContent=entry?.notice??'';notice.hidden=!entry?.notice;
+    document.querySelector<HTMLElement>('.brief-links')!.hidden=!!entry?.notice;
     if(!chosen)return;
     const scenario=scenarios.get(chosen.scenario)!;
     byId('exercise-title').textContent=scenario.title;
     renderBriefing(byId('exercise-briefing'),scenario.briefing);
+    if(entry?.notice)byId('exercise-briefing').hidden=true;
     if(lessons){
       // Lessons done are ticked; the next one stands out.
       const done=lessonsDone(),next=LESSONS.find(l=>!done.includes(l.id));
@@ -3137,6 +3156,7 @@ export async function boot():Promise<void>{
     showExercise(null);
     // (Opened from Home's Next up: back to Home.)
     if(['home-main','place-list','learn-pane','chapter-pane','drive-pane','me-pane'].every(id=>byId(id).hidden))showTab('home');
+    homeTour();
   };
   byId('exercise-back').addEventListener('click',leaveSheet);
 
@@ -3178,7 +3198,7 @@ export async function boot():Promise<void>{
         scenarios.set(mockTest.id,mockTest);
         scenarios.set(lessonScenario.id,lessonScenario);
         // (A staged scene, a decision test's: its own exercise whichever card it was opened from.)
-        EXERCISES[l.id]=request.stage?{scenario:sc.id}:{scenario:sc.id,test:mockTest.id,lesson:lessonScenario.id};
+        EXERCISES[l.id]=request.stage?{scenario:sc.id,...(request.set?{notice:noticeOf(sc.briefing)}:{})}:{scenario:sc.id,test:mockTest.id,lesson:lessonScenario.id};
         await loadLocation(l.id,rep,50,100,!!request.set);
         // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
         const begin=(await request.stage)?.start?.position;
@@ -3979,7 +3999,7 @@ export async function boot():Promise<void>{
     // (The start button as the Driving Practice app words it.)
     if(id&&id===place.id){lastPreview.set(set.centre,set.id);renderDashboard()}
     if(route&&id){decisionAsked=route;decisionPlace=locations.get(id)??null;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
-    if(route&&id===place.id)void illustrations.show(route.title,()=>({path:wayOf(route),roads:place.roads}));
+    if(route&&id===place.id)illustrations.show(route.title,{path:wayOf(route),roads:place.roads});
     showStartFrom(route);
     if(route&&tilesWanted)startBackdrop(route).catch(e=>console.warn('[Driving Practice] no 3D map behind the streets:',e));
     return route;
@@ -3988,9 +4008,13 @@ export async function boot():Promise<void>{
   {const query=byId<HTMLInputElement>('decision-query'),none=byId('decision-none');
     query.addEventListener('input',()=>{
       const words=query.value.toLowerCase().split(/\s+/).filter(Boolean);let shown=0;
-      for(const b of document.querySelectorAll<HTMLButtonElement>('[data-decision-route]')){
-        const label=(b.textContent??'').toLowerCase(),hit=words.every(w=>label.includes(w));
-        b.hidden=!hit;if(hit)shown++;
+      for(const centre of byId('decision-list').children as HTMLCollectionOf<HTMLElement>){
+        let here=0;
+        for(const b of centre.querySelectorAll<HTMLButtonElement>('[data-decision-route]')){
+          const label=(b.ariaLabel??'').toLowerCase(),hit=words.every(w=>label.includes(w));
+          b.hidden=!hit;if(hit)here++;
+        }
+        centre.hidden=!here;shown+=here;
       }
       none.hidden=shown>0;
     });}
@@ -4030,7 +4054,8 @@ export async function boot():Promise<void>{
       history.replaceState(null,'',`${location.pathname}${q.size?`?${q}`:''}${location.hash}`);
       const link=resolveDeepLink(path,SET_IDS,TEST_CENTRES.map(c=>c.name));
       // (Once the rest of the page is set up.)
-      if(link)setTimeout(()=>void openDeepLink(link,path.toLowerCase().split('/').filter(Boolean)[1]??''),0);
+      const over=()=>{linked=false;homeTour()};
+      if(link)setTimeout(()=>void openDeepLink(link,path.toLowerCase().split('/').filter(Boolean)[1]??'').finally(over),0);else over();
     }
   }
   /** Diagnostics: a top-down camera (or one looking at `target`) for layout review screenshots. */

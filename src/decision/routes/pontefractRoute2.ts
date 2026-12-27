@@ -374,7 +374,7 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(150.0,-160.0),
       quiet:[{x:49,z:-258,radius:36},{x:21,z:-300,radius:16},{x:5,z:-257,radius:16},{x:90,z:-222,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1.8,-256.9)},frame:{yaw:-15,pitch:30,shift:-2},
+        approach:{pause:{kind:'moving',at:p(-2,-257.9)},frame:{yaw:-15,pitch:30,shift:-2},
           state:'On Thunderhead Ridge at the roundabout. Nothing is coming round.'}
       },
       stages:[
