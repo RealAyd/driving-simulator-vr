@@ -189,7 +189,7 @@ import {AdaptiveScale,settleLevel} from '../engine/renderScale';
 import {StillPicture} from '../engine/stillPicture';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
-import {findSet,listedSets,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
+import {findSet,listedCentres,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
 import {SetLoader} from '../decision/sets/load';
 import {easeWheel} from '../cockpit/wheelSmoothing';
 import {approachLanes,decisionPath,junctionDiscs,laneTaken,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
@@ -2533,15 +2533,20 @@ export async function boot():Promise<void>{
   // to drive it (any test centre or postcode), with the level.
   let driveMode:'test'|'free'|'lesson'='free';
   const PLACE_TITLE={free:'Free Drive',lesson:'Guided Practice',test:'Mock Tests'} as const;
-  /** Scenarios' buttons, made the first time it is shown (there are thousands of sets). */
+  /** Scenarios' buttons under their test centres, made the first time it is shown (there are hundreds of sets). */
   const listDecisions=()=>{
     const list=byId('decision-list');
     if(list.childElementCount)return;
-    list.append(...listedSets().map(set=>{
-      const b=document.createElement('button');b.className='choice';b.type='button';b.dataset['decisionRoute']=set.id;b.style.setProperty('--c',set.colour);
-      b.innerHTML=`<span class="ico">${DECISION_ICON}</span><span class="txt"><b></b></span>`;
-      b.querySelector('b')!.textContent=set.name;
-      return b;
+    list.append(...listedCentres().map(({name,sets},i)=>{
+      const centre=document.createElement('section'),heading=document.createElement('h2');
+      heading.id=`decision-centre-${i}`;heading.textContent=name;centre.setAttribute('aria-labelledby',heading.id);
+      centre.append(heading,...sets.map(set=>{
+        const b=document.createElement('button');b.className='choice';b.type='button';b.dataset['decisionRoute']=set.id;b.style.setProperty('--c',set.colour);
+        b.innerHTML=`<span class="ico">${DECISION_ICON}</span><span class="txt"><b></b></span>`;
+        b.querySelector('b')!.textContent=`Route ${set.number}`;b.setAttribute('aria-label',set.name);
+        return b;
+      }));
+      return centre;
     }));
     illustrations.watch();
   };
@@ -2677,16 +2682,15 @@ export async function boot():Promise<void>{
   /** A place being built behind the loading screen (Start waits for it). */
   let placeLoading:Promise<void>|null=null;
   const previewMock=(scenario:Scenario)=>{
-    if(scenario.rubricId!=='mock-test'||scenario.locationId!==place.id)return;
-    void illustrations.show('Planned mock test route at '+place.name,()=>{
-      const net=new RoadNetwork(place);
-      const {position,heading}=vehicle.state;
-      const pos=net.locate(position.x,position.z,heading);
-      const seed=routeSeed??Math.floor(Math.random()*1e9);
-      mockPreview={scenario,seed};
-      const plan=pos&&planMock(net,pos,DIFFICULTIES[difficulty].mockMetres,seed);
-      return {path:plan?lanesOf(plan.legs):null,roads:place.roads};
-    });
+    // (To those who look after the site, on staging: a learner is not shown the way of a mock test before it.)
+    if(scenario.rubricId!=='mock-test'||scenario.locationId!==place.id||!document.body.classList.contains('staging-admin'))return;
+    const net=new RoadNetwork(place);
+    const {position,heading}=vehicle.state;
+    const pos=net.locate(position.x,position.z,heading);
+    const seed=routeSeed??Math.floor(Math.random()*1e9);
+    mockPreview={scenario,seed};
+    const plan=pos&&planMock(net,pos,DIFFICULTIES[difficulty].mockMetres,seed);
+    illustrations.show('Planned mock test route at '+place.name,{path:plan?lanesOf(plan.legs):null,roads:place.roads});
   };
   /** Shows the scene of an exercise behind its settings, with the car at its start. */
   const preview=async(scenario:Scenario)=>{
@@ -3999,7 +4003,7 @@ export async function boot():Promise<void>{
     // (The start button as the Driving Practice app words it.)
     if(id&&id===place.id){lastPreview.set(set.centre,set.id);renderDashboard()}
     if(route&&id){decisionAsked=route;decisionPlace=locations.get(id)??null;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
-    if(route&&id===place.id)void illustrations.show(route.title,()=>({path:wayOf(route),roads:place.roads}));
+    if(route&&id===place.id)illustrations.show(route.title,{path:wayOf(route),roads:place.roads});
     showStartFrom(route);
     if(route&&tilesWanted)startBackdrop(route).catch(e=>console.warn('[Driving Practice] no 3D map behind the streets:',e));
     return route;
@@ -4008,9 +4012,13 @@ export async function boot():Promise<void>{
   {const query=byId<HTMLInputElement>('decision-query'),none=byId('decision-none');
     query.addEventListener('input',()=>{
       const words=query.value.toLowerCase().split(/\s+/).filter(Boolean);let shown=0;
-      for(const b of document.querySelectorAll<HTMLButtonElement>('[data-decision-route]')){
-        const label=(b.textContent??'').toLowerCase(),hit=words.every(w=>label.includes(w));
-        b.hidden=!hit;if(hit)shown++;
+      for(const centre of byId('decision-list').children as HTMLCollectionOf<HTMLElement>){
+        let here=0;
+        for(const b of centre.querySelectorAll<HTMLButtonElement>('[data-decision-route]')){
+          const label=(b.ariaLabel??'').toLowerCase(),hit=words.every(w=>label.includes(w));
+          b.hidden=!hit;if(hit)here++;
+        }
+        centre.hidden=!here;shown+=here;
       }
       none.hidden=shown>0;
     });}
