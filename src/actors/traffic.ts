@@ -3031,10 +3031,6 @@ export class Traffic implements SimModule{
         if(!mouth&&!node?.junction&&Math.abs(turnOn)>SIGNAL_TURN&&!d.waved&&!d.slip&&d.waited<MOUTH_WAIT){
           const turn=this.bendOf(d),short=turn?remaining-turn.before*.6-.3:0,by=turn&&short>car.speed*car.speed/(2*BRAKE)?this.comingOut(d,turn,d.upcoming!):null;
           if(by){target=Math.min(target,short*.6);if(short<4)why=`waiting for ${by.car.id}`}
-          // (Nor in behind one that waits just inside, with no room to stand clear of the junction: it stopped across the way of those the
-          // first one waited for. Morden 1, Elm Road; Winchester 1, St Cross.)
-          const full=!by&&turn&&short>car.speed*car.speed/(2*BRAKE)?this.noRoomIn(d,turn):null;
-          if(full){target=Math.min(target,short*.6);if(short<4)why=`behind ${full}`}
         }
       }
       // Another road across this one part-way along: not out on to it with no room beyond. (They followed each other into the gap between
@@ -4113,17 +4109,6 @@ export class Traffic implements SimModule{
     return list;
   }
   private readonly crossed=new Map<Road,ReadonlyArray<{along:number;half:number}>>();
-
-  /** Who stands, or is about to at a narrow place, so near inside the road this car turns into that it could not stand clear of the junction behind it. */
-  private noRoomIn(d:Driver,turn:Bend):string|null{
-    const into=d.bend!.to,start=into.endAlong!-into.dir*into.lengths.at(-1)!;let least=turn.after+2*d.car.halfLength+BEHIND_STOOD,by:string|null=null;
-    for(const o of this.drivers){
-      if(o===d||!o.car.visible||o.car.parked||o.leg.road!==into.road||o.leg.dir!==into.dir||this.waitsOn(o,d.car.id))continue;
-      const on=into.dir*(o.leg.endAlong!-start)-o.leg.lengths.at(-1)!+o.s,back=on-o.car.halfLength+(o.car.speed<ON_THE_MOVE?0:o.turn?.room??Infinity);
-      if(on>0&&back<least){least=back;by=o.car.id}
-    }
-    return by;
-  }
 
   /** One coming out of the road this car turns into that it would drive into there, on its way round. */
   private comingOut(d:Driver,turn:Bend,into:Leg):Driver|null{

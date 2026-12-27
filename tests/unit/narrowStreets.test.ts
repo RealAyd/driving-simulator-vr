@@ -55,21 +55,6 @@ describe('Taking turns past parked cars (Lynn Road, Oban)',()=>{
     expect(places.turn(on('b',-1,18)).going).toBe(true);
   });
 
-  it('one that comes out of a side road part way along it waits at the end of that for one already in it, and goes once that is out',()=>{
-    // (Before: in it already, wherever it was, and nobody ever held it. Durham 2, St John's Road: 50 s.)
-    reset();places.step(null,1/60);
-    // (On the road beside the parked car, 4 m from where it is; the end of its own road 2.5 m off.)
-    const joins=():Mover=>({id:'b',halfLength:2.2,speed:0,ways:[{road,dir:-1,at:parkedAt+1,end:-1000,off:4,mouth:2.5}]});
-    places.turn(on('a',1,4));
-    const wait=places.turn(joins());
-    expect(wait.going).toBe(false);
-    expect(wait.who).toBe('a');
-    expect(wait.room).toBeCloseTo(2.5-2.2);
-    places.step(null,1/60);places.turn(on('a',1,-12));
-    places.step(null,1/60);places.step(null,1/60);
-    expect(places.turn(joins()).going).toBe(true);
-  });
-
   it('nobody goes in to stand beside the parked car: not with red lights, or a queue, just beyond it',()=>{
     reset();places.step(null,1/60);
     expect(places.turn(on('a',-1,16,0,{stopAt:()=>16+5})).who).toBe('queue');

@@ -36,8 +36,6 @@ const COMING=150;
 const BACK_CLEAR=5;
 /** Shorter than this along the learner's way (metres) is not a narrow place. */
 const LEAST=3;
-/** The learner's front this near its line (metres), it stands at a narrow place; one whose line is this near past it is the next. */
-const AT_IT=3,NEXT_ON=30;
 /** Put on the road nearer than this to a narrow place (metres), one is too near to stop short of it. */
 const TOO_NEAR=40;
 /** Let in, but standing short of it this long (seconds) for something else: the turn passes. */
@@ -295,11 +293,6 @@ export class NarrowPlaces{
       // (Standing well short of it for something else, as lights: not coming.)
       return !(this.still>LAPSE&&l.line-front>8);
     });
-    // (Standing at one, the next close after it too: it filled up meanwhile, and the learner stood there again for all of those. Nuneaton 1, Countess Road.)
-    if(learner.speed<1)for(const [i,p] of this.own.entries()){
-      const next=this.own[i+1],l=p.learner!;
-      if(next&&this.closed.includes(p)&&Math.abs(l.line-this.at-HALF_LENGTH)<AT_IT&&next.learner!.line-l.to<NEXT_ON&&!this.closed.includes(next))this.closed.push(next);
-    }
   }
   /** Where the learner is to wait for those in a narrow place ahead of it (metres along its way, its front), and for whom. */
   learnerStop():{at:number;who:string}|null{
@@ -352,9 +345,6 @@ export class NarrowPlaces{
       let line=start-(w.dir>0?part.before:part.after)-m.halfLength;
       // (Its wait is off this road, before it, or with its back still in the junction: at the end of the one before.)
       if(w.mouth!==undefined&&w.mouth>=0&&line<w.off+m.halfLength+BACK_CLEAR||w.mouth!==undefined&&line<w.off)line=Math.min(line+m.halfLength,w.mouth)-m.halfLength;
-      // (Joining this road part way along it: at the end of its own, where it can still wait. Its line lay behind it, and it was taken for in already.
-      // Durham 2, St John's Road from St John's Court.)
-      if(w.mouth!==undefined&&w.mouth>=0&&start<w.off)line=w.mouth-m.halfLength;
       // (One that runs on from this road into the next is one place still.)
       const same=ahead?.find(a=>a.part.place===part.place&&a.dir===dir);
       if(same){same.line=Math.min(same.line,line);same.start=Math.min(same.start,start);same.end=Math.max(same.end,end)}
