@@ -20,19 +20,23 @@ it('the lane the learner joins is kept clear of who goes along it, not of the ot
   expect(meets(way(1,0))).toBe('meets');
 },60_000);
 
-it('one goes over to the next lane once nobody is beside it there, nor a question\'s own about to be (Paisley 1, Pegasus Avenue: it went over into one coming up at twice its speed)',()=>{
+it('one goes over to the next lane once nobody is beside it there, nor the learner or a question\'s own about to be (Paisley 1, Pegasus Avenue: it went over into one coming up at twice its speed)',()=>{
   const road={lanes:{count:4,width:3},oneway:false,centreline:[{x:0,z:0},{x:0,z:-100}]};
   /** In the outer of its two lanes, 4.5 m left of the middle, going north at 5 m/s; the other in the inner one, this far behind it (metres, middle to middle). */
-  const goesOver=(behind:number,speed:number,aside=3)=>{
+  const over=(who:'own'|'learner')=>(behind:number,speed:number,aside=3)=>{
     const leg={road,dir:1,lane:4.5,lengths:[0,100],points:[{x:0,z:0},{x:0,z:-100}],laneFor:undefined as unknown};
     const d={leg,lat:4.5,s:30,upcoming:{},car:{kind:'car',halfLength:2.2,halfWidth:.95,speed:5,pose:{position:{x:-4.5,y:0,z:-30},heading:0}}};
-    (Traffic.prototype as unknown as {takeLane(this:object,d:object,learner:object):void}).takeLane.call({bendOf:()=>undefined,laneTo:()=>1.5,drivers:[],others:[{id:'own',halfLength:2.2,speed,pose:{position:{x:-4.5+aside,y:0,z:-30+behind},heading:0}}]},d,{pose:{position:{x:900,y:0,z:900},heading:0}});
+    const it={id:'own',halfLength:2.2,speed,pose:{position:{x:-4.5+aside,y:0,z:-30+behind},heading:0}};
+    (Traffic.prototype as unknown as {takeLane(this:object,d:object,learner:object):void}).takeLane.call({bendOf:()=>undefined,laneTo:()=>1.5,drivers:[],others:who==='own'?[it]:[]},d,who==='learner'?it:{pose:{position:{x:900,y:0,z:900},heading:0},speed:0});
     return leg.lane===1.5;
   };
-  expect(goesOver(5,5),'beside it').toBe(false);
-  expect(goesOver(10.3,10),'coming up fast').toBe(false);
-  expect(goesOver(10.3,5),'behind it, no faster').toBe(true);
-  expect(goesOver(30,10),'far behind').toBe(true);
-  expect(goesOver(-10.3,10),'ahead of it').toBe(true);
-  expect(goesOver(10.3,10,0),'in its own lane').toBe(true);
+  for(const who of ['own','learner'] as const){
+    const goesOver=over(who);
+    expect(goesOver(5,5),`${who}: beside it`).toBe(false);
+    expect(goesOver(10.3,10),`${who}: coming up fast`).toBe(false);
+    expect(goesOver(10.3,5),'behind it, no faster').toBe(true);
+    expect(goesOver(30,10),'far behind').toBe(true);
+    expect(goesOver(-10.3,10),'ahead of it').toBe(true);
+    expect(goesOver(10.3,10,0),'in its own lane').toBe(true);
+  }
 });
