@@ -1,5 +1,5 @@
 commit 3e4ef888a1b7e563e78a1cf6d1b7884a467d41f3
-routes hendon-london-3,monmouth-5
+routes bedford-1,bedford-2,bedford-3,bedford-4,bedford-5,bedford-6,plymouth-1,macclesfield-1
 others sets3
-machines 1
+machines 3
 note the mended sets, every pattern
