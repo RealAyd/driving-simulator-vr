@@ -48,8 +48,8 @@ export const LEEDS_COLTON_MILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   start:{x:540,z:163,headingDeg:203},
   through:pts([[485,292],[425,412],[343,331],[320,225],[336,115],[350,64],[201,-150],[36,-243],[-187,-395],[-288,-290],[-435,12],[-379,216],[-60,333],[142,310],[353,350],[425,412],[485,292],[540,163]]),
   shifts:[{from:p(-381.9,-127.0),to:p(-388.3,-102.9),left:0.5}],
-  // (The way in to the School Lane mini-roundabout: a bus ahead of the learner's stood on it, in the way of the question's own car.)
-  clear:[{x:-99,z:339,radius:24,from:p(-411.5,-31.6),to:p(-69.3,333)},{x:-138,z:334,radius:20,from:p(-411.5,-31.6),to:p(-69.3,333)}],
+  // (The corner of Penlands Crescent and Colton Lane, where two lines of cars stood, each waiting for the other. The way in to the School Lane mini-roundabout: a bus ahead of the learner's stood on it, in the way of the question's own car.)
+  clear:[{x:-351,z:-202,radius:24,from:p(-187,-395),to:p(-371.6,-170.8)},{x:-99,z:339,radius:24,from:p(-411.5,-31.6),to:p(-69.3,333)},{x:-138,z:334,radius:20,from:p(-411.5,-31.6),to:p(-69.3,333)}],
   actors:[
     {id:'stile-hill-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(STILE_HILL_ROUNDABOUT_CAR)},
     {id:'skyliner-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(SKYLINER_ROUNDABOUT_CAR)},
