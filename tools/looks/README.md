@@ -94,6 +94,8 @@ Is an everyday car in the way where the answer is to go? Over all the sets in th
 node tools/looks/atgo.mjs <folder>
 ```
 
+With `--own`: the question's own road users in place of everyday traffic (to 40 m, but for the one it is about).
+
 | In the folder | |
 | --- | --- |
 | `<route>-sheet-1.jpg` ... | The questions in order, six a sheet: scenario and stage, what the examiner says, the picture down to where the question's panel begins, the right answer (green), what was marked by numbers (red). The road user the question is about is ringed |

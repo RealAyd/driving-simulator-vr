@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 // @ts-expect-error a tool, in plain JavaScript
-import {driver,gone,inTheWay,touch} from '../../tools/looks/atgo.mjs';
+import {driver,follower,gone,inTheWay,touch} from '../../tools/looks/atgo.mjs';
 import * as roadGeometry from '../../src/world/roadGeometry';
 
 interface V{id:string;kind:string;x:number;z:number;heading:number;speed:number;why?:string}
@@ -38,6 +38,11 @@ describe('everyday traffic in the way at a question to go at (tools/looks/atgo.m
     const against={...street,centreline:[{x:100,z:0},{x:50,z:0}],oneway:true};
     expect(driver([link,against],roadGeometry)({...v,z:0},2,[]).x).toBeCloseTo(50,1);
     expect(other({...v,why:'behind traffic-2'},5,[{id:'traffic-2',kind:'car',x:48,z:-1.5,heading:EAST,speed:0}]).x).toBeCloseTo(42,1);
+  });
+  it('drives a question\'s own road user on along its path, and has it gone from the path\'s end',()=>{
+    const other=follower([{x:0,z:0},{x:50,z:0},{x:50,z:50}]),v={x:40,z:.5,heading:EAST,speed:10};
+    expect(other(v,2)).toMatchObject({x:50,heading:Math.PI});expect(other(v,2).z).toBeCloseTo(10,1);
+    expect(other(v,7)).toBeNull();
   });
   it('knows two bodies near one another, and how far a learner gets',()=>{
     expect(touch({x:0,z:0,heading:0,halfWidth:1,halfLength:2},{x:2.3,z:0,heading:0,halfWidth:1,halfLength:2})).toBe(false);
