@@ -4236,5 +4236,60 @@
    "priory-pedestrian",
    "monnow-meeting"
   ]
+ },
+ "hendon-london-3": {
+  "share": 0.72,
+  "known": 2,
+  "challenges": [
+   "greyhound-hill-zebra",
+   "aerodrome-pedestrian"
+  ]
+ },
+ "hendon-london-4": {
+  "share": 0.7,
+  "known": 2,
+  "challenges": [
+   "newark-right-walker",
+   "aerodrome-pull-up"
+  ]
+ },
+ "hendon-london-5": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "greyhound-hill-pull-up",
+   "parson-lights"
+  ]
+ },
+ "hendon-london-6": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "aerodrome-move-off",
+   "aerodrome-pedestrian"
+  ]
+ },
+ "gloucester-2": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "bristol-pedestrian",
+   "falcon-roundabout"
+  ]
+ },
+ "gloucester-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "olympus-park-lights",
+   "falcon-roundabout"
+  ]
+ },
+ "gloucester-4": {
+  "share": 0.54,
+  "known": 1,
+  "challenges": [
+   "bristol-pull-up"
+  ]
  }
 }
