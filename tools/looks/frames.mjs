@@ -37,7 +37,7 @@ for(const written of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id
   const ways=(pl,s)=>{
     const C=Math.cos(car.heading),D=Math.sin(car.heading),own=p=>{const x=p.x-car.x,z=p.z-car.z;return {x:+(x*C+z*D).toFixed(1),z:+(-x*D+z*C).toFixed(1)}};
     const ahead=every(path,s,s+40).map(own),who=pl.when&&r.actors.find(a=>a.id===pl.when.actor),way=who&&who.kind!=='pedestrian'?every(who.path,0,1e4).map(own):[],met=way.findIndex(p=>ahead.some(q=>Math.hypot(p.x-q.x,p.z-q.z)<2));
-    return {ahead,...(met>0?{comes:way.slice(Math.max(0,met-30),met+1)}:{})};
+    return {ahead,...(met>0?{comes:way.slice(Math.max(0,met-40),met+1)}:{})};
   };
   r.challenges.forEach((c,ci)=>{for(const st of c.stages){
     const pl=c.place[st.id],met=come?.get(`${c.id}/${st.id}`);if(come&&!met){console.log(`${r.id} ${c.id}/${st.id}: never asked`);continue}
@@ -58,7 +58,9 @@ for(const written of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id
     const seen=F.fromCar({position:{x:car.x,y:0,z:car.z},heading:car.heading},subject,[...fixed,...F.inTheWay([...actors.values()].filter(a=>a.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,...p.size,height:1.65})))]);
     const bare=F.bareRound(P,{position:{x:car.x,y:0,z:car.z},heading:car.heading});
     const scene={subject:seen.subject,tall:seen.tall,ground:groundRound(S.place,car,surfaceAt,insidePolygon)};
-    if(keep)kept.push({route:r.id,scenario:c.id,stage:st.id,safe:st.safe,...(/^moving off/i.test(c.title)?{off:true}:{}),...ways(pl,s),gone:!!gone,frame:pl.frame,...(pl.panel?{panel:pl.panel}:{}),subject:seen.subject,tall:seen.tall,ground:scene.ground.cells});
+    // (For parked.mjs: the parked cars further off than `fromCar` looks, in its frame.)
+    const C=Math.cos(car.heading),D=Math.sin(car.heading),far=[...S.kerb,...routeParking(r)].flatMap(c=>{const x=c.x-car.x,z=c.z-car.z,d=Math.hypot(x,z);return d<45||d>80?[]:F.inTheWay([{...c,x:x*C+z*D,z:-x*D+z*C,heading:c.heading-car.heading,height:1.5}])});
+    if(keep)kept.push({route:r.id,scenario:c.id,stage:st.id,safe:st.safe,...(/^moving off/i.test(c.title)?{off:true}:{}),...ways(pl,s),gone:!!gone,frame:pl.frame,...(pl.panel?{panel:pl.panel}:{}),subject:seen.subject,tall:seen.tall,far,ground:scene.ground.cells});
     for(const [name,{w,h,free}] of Object.entries(screens(pl.panel))){
       if(only&&only!==name)continue;
       const usual=lens(w,h),t0=performance.now(),shot=F.frameQuestion(pl.frame,seen.subject,free,usual,seen.tall,bare),ms=Math.round(performance.now()-t0),use=shot??F.ownShot(pl.frame),l=F.lensOf(use,usual),e=F.shotEye(use),at=seen.subject.at,[lo,hi]=seen.subject.up??[.1,1.6];
