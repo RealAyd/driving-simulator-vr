@@ -50,8 +50,8 @@ it('x',async()=>{
   if(stand&&stand.s>=3)stands.push(stand);
   const ask=(what:string,f:()=>void)=>{try{f()}catch(e){wrong.push(`${what}: ${String((e as Error).message).replace(/\u001b\[[0-9;]*m/g,'').replace(/\s+/g,' ').slice(0,260)}`)}};
   ask('driven',()=>drivenRight(r,route,end));
-  ask('in the junction',()=>expect(r.pauses.flatMap(p=>p.quiet.map(q=>`${keyOf(p)} ${q}`))).toEqual([]));
-  ask('touches',()=>expect(r.metWho).toEqual([]));
+  ask('in the junction',()=>expect(r.pauses.flatMap(p=>p.quiet.map(q=>`${keyOf(p)} ${p.t.toFixed(1)} s ${q}`)).join('; ')).toBe(''));
+  ask('touches',()=>expect(r.metWho.join('; ')).toBe(''));
   ask('near',()=>expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25));
   ask('stands',()=>expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2));
   // (All of it asked once more as the test itself does: nothing it has may be missing here.)
