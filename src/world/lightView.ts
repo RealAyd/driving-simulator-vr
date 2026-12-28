@@ -1,6 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {pointAtAlong,roadHalfWidth,roadsNear,onRoad,surfaceAt} from './roadGeometry';
-import {SEAT,planSignalPoles,type SetApart,type SignalPolePlan} from './signalLights';
+import {pointAtAlong,roadHalfWidth,roadsNear,onRoad,sampleRoad,surfaceAt} from './roadGeometry';
+import {SEAT,SHOWS,planSignalPoles,type LightWays,type SignalPolePlan} from './signalLights';
 import {onCrossing} from './zebraBeacons';
 import {TrafficSignals,type LiveStop} from './trafficSignals';
 
@@ -76,7 +76,7 @@ const POLE_MOVES={to:1.5,step:.25,least:8};
  * driver saw there was the other's (Isleworth 1, Kingsley Road). The one of the two that has the least to move does, to where neither is before the other,
  * nor before or behind any light it was not.
  */
-export const setApart=(location:Location):SetApart=>(primaries,stands)=>{
+const setApart=(location:Location):LightWays['apart']=>(primaries,stands)=>{
   const lanes=new Map<LiveStop,Vec2[][]>(),near=(p:{stop:LiveStop})=>{let l=lanes.get(p.stop);if(!l)lanes.set(p.stop,l=wayIn(location,p.stop,true).lanes);return l};
   type Light=(typeof primaries)[number];
   /** From how many places, in the lane with the most, `b` stands before `a`. */
@@ -93,11 +93,85 @@ export const setApart=(location:Location):SetApart=>(primaries,stands)=>{
     if(best){best.p.x=best.x;best.p.z=best.z}
   }
 };
+/** Every place a driver has the light ahead of them from, and which way they go there: in each lane, from the line back to 40 m before it along every road that
+ * leads into it, those they turn in from too. */
+function placesBefore(location:Location,stop:LiveStop):Array<{x:number;z:number;dir:Vec2}>{
+  const out:Array<{x:number;z:number;dir:Vec2}>=[];
+  const back=(road:Road,dir:1|-1,s0:number,from:number,first:number)=>{
+    const room=dir>0?s0:lengthOf(road)-s0,half=roadHalfWidth(road),inner=road.oneway?-half:0,count=Math.max(1,Math.round((half-inner)/road.lanes.width)),wide=(half-inner)/count;
+    let d=first;
+    for(;d<=TO&&d-from<=room;d+=EVERY){
+      const p=pointAtAlong(road,s0-dir*(d-from)),go={x:p.direction.x*dir,z:p.direction.z*dir};
+      for(let k=0;k<count;k++){const left=half-wide*(k+.5)-SEAT.right;out.push({x:p.x+go.z*left,z:p.z-go.x*left,dir:go})}
+    }
+    if(d>TO)return;
+    const end=dir>0?road.centreline[0]!:road.centreline.at(-1)!,here=pointAtAlong(road,dir>0?0:lengthOf(road)).direction;
+    // (A road it parts from half way along it leads into it as well as one that ends there.)
+    for(const r of roadsNear(location.roads,end.x,end.z))if(r!==road){
+      const at=sampleRoad(r,end.x,end.z);
+      if(at.distance>(at.along>1&&at.along<lengthOf(r)-1?roadHalfWidth(r):.5))continue;
+      for(const way of r.oneway?[1] as const:[1,-1] as const){
+        const go=at.direction;
+        if((way>0?at.along:lengthOf(r)-at.along)>.5&&(go.x*here.x+go.z*here.z)*dir*way>TURN_BACK)back(r,way,at.along,from+room,d);
+      }
+    }
+  };
+  back(stop.road,stop.dir,stop.along,0,SEAT.back);
+  return out;
+}
+/** The same on one way driven (a set's own), each time it comes to a stop line: as it turns, which no road shows. `stood`: about where it stands at the line. */
+function placesOn(way:readonly Vec2[],stop:LiveStop):Array<{x:number;z:number;dir:Vec2;stood:boolean}>{
+  const out:Array<{x:number;z:number;dir:Vec2;stood:boolean}>=[],fx=Math.sin(stop.heading),fz=-Math.cos(stop.heading),{x,z}=stop.lane;
+  for(let i=1;i<way.length;i++){
+    const a=way[i-1]!,b=way[i]!,ax=x-a.x,az=z-a.z;
+    if(Math.abs(ax)>40||Math.abs(az)>40)continue;
+    const long=Math.hypot(b.x-a.x,b.z-a.z);if(!long)continue;
+    const ux=(b.x-a.x)/long,uz=(b.z-a.z)/long,on=ax*ux+az*uz;
+    if(on<-.5||on>long+.5||Math.abs(ax*uz-az*ux)>stop.reach+.3||ux*fx+uz*fz<.7)continue;
+    // Back along it from the line, to the driver's eye and on.
+    let k=i,left=Math.max(0,Math.min(long,on));
+    for(let d=0,next=0;next<=TO+SEAT.back+EVERY;next+=EVERY/2){
+      let p=way[k]!,q=way[k-1]!,l=Math.hypot(p.x-q.x,p.z-q.z);
+      while(next-d>left&&k>1){d+=left;k--;p=way[k]!;q=way[k-1]!;l=left=Math.hypot(p.x-q.x,p.z-q.z)}
+      if(next-d>left)break;
+      const t=l?(left-(next-d))/l:0,dir={x:(p.x-q.x)/(l||1),z:(p.z-q.z)/(l||1)};
+      out.push({x:q.x+(p.x-q.x)*t-dir.z*SEAT.right,z:q.z+(p.z-q.z)*t+dir.x*SEAT.right,dir,stood:next>=STOOD.from&&next<STOOD.to});
+    }
+  }
+  return out;
+}
+/** Stopped at a line, the driver's eye is this far before it (metres). */
+const STOOD={from:2.2,to:6};
+/** Two roads less in line than this (a cosine) are no way from one into the other: a turn right back. */
+const TURN_BACK=-.5;
+/** As far to the side as a driver has a light in view (a tangent: 50 degrees). */
+const IN_SIGHT=1.19;
+/** Seen from this little further round too: a car turning in is not quite in its lane. */
+const ROUND_MORE=.08;
+/**
+ * Lets a light be seen from further round than SHOWS where its own road would lose sight of it: from each place before it where one of its two is in view, the one
+ * that faces there most. `way`: the one a set drives, and nobody
+ * else there looks at them (the traffic goes by what they are).
+ */
+const shown=(location:Location,way?:readonly Vec2[]):LightWays['shown']=>plan=>{
+  const far=new Map(plan.secondaries.map(p=>[p.stop,p]));
+  for(const near of plan.primaries){
+    const {stop}=near,own=[near,far.get(stop)].filter(p=>!!p),fx=Math.sin(stop.heading),fz=-Math.cos(stop.heading);
+    for(const e of way?placesOn(way,stop):placesBefore(location,stop)){
+      const seen=own.map(p=>{const x=p.x-e.x,z=p.z-e.z;return {p,ahead:x*e.dir.x+z*e.dir.z,side:Math.abs(x*e.dir.z-z*e.dir.x),faces:(x*fx+z*fz)/(Math.hypot(x,z)||1)}});
+      // (Both, stopped at the line, one just behind them too: a question's picture, from behind the car, may have room for the near one alone.)
+      if('stood' in e&&e.stood)for(const {p,faces} of seen)p.shows=Math.min(p.shows??SHOWS,faces-ROUND_MORE);
+      const [first,...rest]=seen.filter(q=>q.ahead>0&&q.faces>0&&q.side<=q.ahead*IN_SIGHT),best=rest.reduce((a,b)=>b.faces>a!.faces?b:a,first);
+      if(best&&best.faces<(best.p.shows??SHOWS)+.01&&rest.concat(first!).every(q=>q.faces<(q.p.shows??SHOWS)+.01))best.p.shows=best.faces-ROUND_MORE;
+    }
+  }
+};
+export const lightWays=(location:Location,way?:readonly Vec2[]):LightWays=>({apart:setApart(location),shown:shown(location,way)});
 const plans=new WeakMap<Location['roads'],SignalPolePlan>();
 /** Where a place's lights stand (once a place: its signals are settled before it is built). */
 export function polesOf(location:Location):SignalPolePlan{
   let p=plans.get(location.roads);
-  if(!p)plans.set(location.roads,p=planSignalPoles(new TrafficSignals(location).stops,(x,z)=>onRoad(location,x,z),onCrossing(location),setApart(location)));
+  if(!p)plans.set(location.roads,p=planSignalPoles(new TrafficSignals(location).stops,(x,z)=>onRoad(location,x,z),onCrossing(location),lightWays(location)));
   return p;
 }
 /** From how many of the places a lamp is hidden by it. */

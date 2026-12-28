@@ -353,6 +353,13 @@ describe('markings at junctions',()=>{
     }
     expect(grass).toBeGreaterThan(10);expect(patches.length).toBeGreaterThan(10);
   });
+  it('a large place drawn in squares has all of its ground: an island\'s top too, where it reaches further than the road it is laid with (Ashfield, the A38)',async()=>{
+    const l=await place('ashfield-route-1'),ground=new RoadGround(l),k=(v:number)=>Math.floor(v/300);
+    for(const road of l.roads){
+      const b=ground.squares(road,300),drawn=ground.of(road,(x,z)=>k(x)>=b.i0&&k(x)<=b.i1&&k(z)>=b.j0&&k(z)<=b.j1).patches.length;
+      expect(drawn,road.id).toBe(ground.of(road).patches.length);
+    }
+  },60_000);
   it('no road\'s kerb stands on a roundabout\'s island it does not go through (Crawley, Brighton Road and Pease Pottage)',async()=>{
     const l=await place('crawley-route-1'),ground=new RoadGround(l),{islands}=layoutRoundabouts(l),by=islands.filter(i=>[{x:228,z:-619},{x:287,z:-321}].some(p=>i.outline.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<8)));
     expect(by.length).toBe(2);
