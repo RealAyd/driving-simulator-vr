@@ -137,9 +137,9 @@ describe('green with someone still on the crossing',()=>{
 });
 
 describe('the car\'s way round a stopped bus',()=>{
-  it('a metre and more beside it all along, out well before, never near the far kerb, back in its lane after',async()=>{
-    const {place,keepClear}=await loadScene(trial),bare={...trial,challenges:trial.challenges.map(({passes:_,...c})=>c)},way=decisionPath(place,trial,keepClear)!,lane=decisionPath(place,bare,keepClear)!;
-    const {at:bus,dir}=standing(trial.actors.find(a=>a.kind==='bus')!),right={x:-dir.z,z:dir.x};
+  it.each(ALL_ROUTES.filter(r=>r.challenges.some(c=>c.passes)).map(r=>[r.id,r] as const))('%s: a metre and more beside it all along, out well before, never near the far kerb, back in its lane after',async(_,trial)=>{
+    const c=trial.challenges.find(c=>c.passes)!,{place,keepClear}=await loadScene(trial),bare={...trial,challenges:trial.challenges.map(({passes:_,...c})=>c)},way=decisionPath(place,trial,keepClear)!,lane=decisionPath(place,bare,keepClear)!;
+    const {at:bus,dir}=standing(trial.actors.find(a=>a.id===c.passes)!),right={x:-dir.z,z:dir.x};
     const from=(p:{x:number;z:number})=>({on:(p.x-bus.x)*dir.x+(p.z-bus.z)*dir.z,off:(p.x-bus.x)*right.x+(p.z-bus.z)*right.z});
     const near=way.map((p,i)=>({p,i,...from(p)})).filter(q=>Math.abs(q.on)<60&&Math.abs(q.off)<8);
     expect(near.length).toBeGreaterThan(20);
@@ -159,7 +159,7 @@ describe('the car\'s way round a stopped bus',()=>{
     const off=(p:{x:number;z:number})=>Math.min(...lane.slice(1).map((b,i)=>{const a=lane[i]!,dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));return Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z)}));
     for(const q of near)if(q.on>24||q.on<-24)expect(off(q.p),`at ${q.on.toFixed(1)}`).toBeLessThan(.05);
     // Held back, a car's length and more behind it.
-    const c=trial.challenges.find(c=>c.passes)!,hold=from(c.place['clear']!.pause.at);
+    const hold=from(c.place['clear']!.pause.at);
     expect(-hold.on-5.75-2.15).toBeGreaterThan(4.3);
   },60_000);
   it('with someone coming: hold back, then pass; with nobody: pass at once, and to wait is a hesitation',async()=>{
@@ -194,13 +194,23 @@ describe('the car\'s way round a stopped bus',()=>{
   });
 });
 
-describe('the trial is one set',()=>{
-  it('no other set has an amber question or a bus',()=>{
+describe('where these questions are asked',()=>{
+  it('amber: in the one set on trial; a bus: only one the question is about, with someone coming the other way',()=>{
+    let buses=0;
     for(const r of ALL_ROUTES){
-      if(r===trial)continue;
-      expect(r.actors.some(a=>a.kind==='bus'),r.id).toBe(false);
-      for(const c of r.challenges){expect(c.passes,r.id).toBeUndefined();for(const p of Object.values(c.place))expect([undefined,'red','green'],`${r.id} ${c.id}`).toContain(p.lights)}
+      for(const a of r.actors)if(a.kind==='bus')expect(r.challenges.some(c=>c.passes===a.id),`${r.id} ${a.id}`).toBe(true);
+      for(const c of r.challenges){
+        if(c.passes){
+          buses++;
+          expect(r.actors.find(a=>a.id===c.passes)?.kind,`${r.id} ${c.id}`).toBe('bus');
+          expect(c.stages.map(s=>s.safe),`${r.id} ${c.id}`).toEqual(['wait','go']);
+          const other=c.place['coming']!.when!.actor;
+          expect(other,`${r.id} ${c.id}`).not.toBe(c.passes);expect(c.place['clear']!.when!.actor,`${r.id} ${c.id}`).toBe(other);
+        }
+        if(r!==trial)for(const p of Object.values(c.place))expect([undefined,'red','green'],`${r.id} ${c.id}`).toContain(p.lights);
+      }
     }
+    expect(buses).toBeGreaterThan(1);
   });
 });
 
