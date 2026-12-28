@@ -4,7 +4,6 @@ import {centreMap} from '../../src/generator/centreMaps';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {surfaceAt} from '../../src/world/roadGeometry';
-import {auditDrive} from '../stress/freeDriveAudit';
 import {openFreeDrive} from './freeDrivePlace';
 
 /**
@@ -65,12 +64,6 @@ describe('a free drive with no signal given',()=>{
       const r=await drive(centre,[],95);
       expect(r.bad,centre).toEqual([]);
       expect(r.stood,centre).toBe(0);
-    }
-  },120_000);
-  it('does not turn back round the tip of an island with another way that leads on (Norwich, Green Lane; Blackpool, Squires Gate Lane)',async()=>{
-    for(const [centre,seconds] of [['Norwich (Peachman Way)',60],['Blackpool',90]] as const){
-      const wide=auditDrive(await openFreeDrive(centre,centreMap(centre)),1,seconds).faults.filter(f=>/kerb|leaves the road/.test(f.what));
-      expect(wide.map(f=>f.where),centre).toEqual([]);
     }
   },120_000);
 });

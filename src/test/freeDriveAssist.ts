@@ -205,7 +205,6 @@ export class FreeDriveAssist{
     // there instead of running wide off the road.
     const avoid=new Set<string>();
     let turnAt:number|null=null,ends=false,path:Vec2[]=[],legs:RouteLeg[]=[],tight:number|null=null,furthest=-1;
-    let round:{path:Vec2[];legs:RouteLeg[];turnAt:number|null;ends:boolean;tight:number|null}|null=null;
     for(let tries=0;tries<OTHER_WAYS;tries++){
       const way=this.net.wayAhead(pos,turn,undefined,undefined,Math.max(0,Math.max(0,speed*speed-TURN_SPEED*TURN_SPEED)/(2*TURN_BRAKING)-room),avoid,true);
       const onRoad=(x:number,z:number)=>surfaceAt(this.net.location,x,z)?.kind==='carriageway';
@@ -214,28 +213,23 @@ export class FreeDriveAssist{
       const led=before.length?Math.max(0,nearest(all,pointAtAlong(pos.road,pos.along),leadOf(before))-ROUNDED):0,line=all.slice(led);
       // (Also where it goes off nearly back the way the car came at its very start: at the tip of that island.)
       const bad=line.length<2?null:!led&&turnsBack(heading,line)?0:tooTight(line);
-      // (One that turns back round the tip of an island is driven wide, over the kerb: kept, but another that leads on with no such turn is
-      // taken instead, if there is one. Norwich, Green Lane.)
-      const back=turn===null&&bad===null&&!way.ends?backRound(line):null;
-      if(back!==null)round??={path:all,legs:along,turnAt:way.turnAt,ends:way.ends,tight:null};
       // The one that goes furthest before the car must stop (the first of those that lead on).
-      const goes=back!==null?-1:bad===0?SOME_WAY:bad!==null?pathLength(line.slice(0,bad+1)):way.ends?pathLength(line):Infinity;
+      const goes=bad===0?SOME_WAY:bad!==null?pathLength(line.slice(0,bad+1)):way.ends?pathLength(line):Infinity;
       if(goes>furthest){furthest=goes;({turnAt,ends}=way);path=all;legs=along;tight=bad===null?null:bad+led}
       // (The turning signalled is the driver's own choice; a bend before it, or with none to take, is not: signalling left off a
       // roundabout, the car stood for good before a hairpin back round its island. Chichester, The Street.)
-      if(bad===null&&!way.ends&&back===null||way.turnAt!==null&&(bad===null||way.turnAt-TURN_AT<pathLength(line.slice(0,bad+1))))break;
+      if(bad===null&&!way.ends||way.turnAt!==null&&(bad===null||way.turnAt-TURN_AT<pathLength(line.slice(0,bad+1))))break;
       // The turn that bends there: the leg beginning nearest to it.
       let into:RouteLeg|null=null,near=TURN_AT;
       // (Or, where it only ends, the road it ends in: another that leads on, if there is one.)
-      const turned=bad??back;
-      if(turned===null)into=way.legs.length>1?way.legs.at(-1)!:null;
-      else for(const leg of way.legs.slice(1)){const p=pointAtAlong(leg.road,leg.from),d=Math.hypot(p.x-line[turned]!.x,p.z-line[turned]!.z);if(d<near){near=d;into=leg}}
+      if(bad===null)into=way.legs.length>1?way.legs.at(-1)!:null;
+      else for(const leg of way.legs.slice(1)){const p=pointAtAlong(leg.road,leg.from),d=Math.hypot(p.x-line[bad]!.x,p.z-line[bad]!.z);if(d<near){near=d;into=leg}}
       // (Taken again for want of another: none is left there, so another way at the junction before. Hydebank, Hospital Road.)
       for(let k=into?way.legs.indexOf(into):0;into&&avoid.has(wayKey(into));)into=--k>0?way.legs[k]!:null;
       if(!into)break;
       avoid.add(wayKey(into));
     }
-    return round&&(ends||tight!==null||furthest<Infinity)?round:{path,legs,turnAt,ends,tight};
+    return {path,legs,turnAt,ends,tight};
   }
   private planned=false;
   /** The signal given where the way it asks for could not be taken, and where that was. */
@@ -362,20 +356,6 @@ function tooTight(path:readonly Vec2[]):number|null{
   }
   return null;
 }
-/** The point (its index) round which a path turns back, by more than ROUND_TIP radians within TIP_SPAN metres; null: none. */
-function backRound(path:readonly Vec2[]):number|null{
-  const along=[0],turned=[0];
-  for(let i=1;i<path.length;i++){
-    const a=path[i-1]!,b=path[i]!,c=path[i+1]??b;along.push(along[i-1]!+Math.hypot(b.x-a.x,b.z-a.z));
-    const d=c===b?0:Math.atan2(c.x-b.x,-(c.z-b.z))-Math.atan2(b.x-a.x,-(b.z-a.z));turned.push(turned[i-1]!+Math.atan2(Math.sin(d),Math.cos(d)));
-  }
-  for(let i=1,j=1;j<path.length;j++){
-    while(along[j]!-along[i]!>TIP_SPAN)i++;
-    for(let k=i;k<j;k++)if(Math.abs(turned[j]!-turned[k-1]!)>ROUND_TIP)return Math.round((k+j)/2);
-  }
-  return null;
-}
-const ROUND_TIP=2.1,TIP_SPAN=16;
 /** Whether a path sets off more than BACK radians round from the way the car points, over its first metres. */
 function turnsBack(heading:number,path:readonly Vec2[]):boolean{
   const a=path[0]!,b=path.find(p=>Math.hypot(p.x-a.x,p.z-a.z)>=4)??path.at(-1)!,d=Math.atan2(b.x-a.x,-(b.z-a.z))-heading;
