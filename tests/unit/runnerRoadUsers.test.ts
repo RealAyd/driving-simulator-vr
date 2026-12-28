@@ -328,6 +328,35 @@ describe('road users a question is about',()=>{
         expect(r.off,`${on} m/s`).toBeLessThan(2);
       }
     });
+    /** Two in the junction stop each other for `held` seconds with the one in front of the learner behind them, at z = -130; the car the question
+     * is about, near its point by then, comes across at z = -150. */
+    const stuck=(held:number)=>{
+      const own={...from.actors[0]!,id:'own-car',kind:'car' as const,speed:9,path:[{x:120,z:-150},{x:-60,z:-150}]},first=route.challenges[0]!;
+      const about:DecisionRoute={...route,actors:[own],challenges:[{...first,place:{...first.place,[near]:{...first.place[near]!,when:{actor:'own-car',at:{x:40,z:-150}}}},starts:[{actor:'own-car',at:at(-20),delay:0}]}]};
+      const def=actorDefs(about).find(d=>d.id==='own-car') as PassingVehicleActorDef,car=new PassingVehicle({...def,delaySeconds:1e9});
+      let z=-60,was=0,stood=0;
+      const ahead=(t:number)=>{
+        const dt=t-was;was=t;car.fixedUpdate(dt);
+        const stops=z<=-130&&stood<held;
+        if(stops)stood+=dt;else z-=(z>-130?8:5)*dt;
+        return [{id:'traffic-1',x:0,z,heading:0,speed:stops?0:5,halfWidth:.9,halfLength:2.2,why:stops?'behind traffic-2':''}];
+      };
+      const r=drive(about,line(at(0),at(-600),60),{'own-car':car},near,90,ahead,undefined,undefined,c.stages.at(-1)!.accepted[0] as string[]);
+      return {...r,front:z,off:Math.abs(car.pose.position.x-40)};
+    };
+    it('the question about a car waits for one held up in the junction, that car at its place meanwhile (Isleworth 1, Twickenham Road: asked past the line, 10 m behind it)',()=>{
+      const r=stuck(12);
+      expect(r.asked).toBe(true);
+      expect(r.front-2.2,'through the junction').toBeLessThan(-150);
+      expect(r.speed,'on the move').toBeGreaterThan(1.5);
+      expect(r.z,'short of the line').toBeGreaterThan(-140);
+      expect(r.off,'the one it is about still at its place').toBeLessThan(3);
+    });
+    it('and comes all the same where that one does not move',()=>{
+      const r=stuck(1e3);
+      expect(r.asked).toBe(true);
+      expect(r.t).toBeLessThan(45);
+    });
     it('no matter where the car is asked to pull up',()=>{
       const pullUp:DecisionRoute={...route,challenges:[{...route.challenges[0]!,stages:[{...stages[0]!,safe:'approach'},stages[1]!]}]};
       expect(ask(bus,0,pullUp).t).toBeLessThan(ask(bus).t-5);

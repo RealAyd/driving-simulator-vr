@@ -248,6 +248,10 @@ const FOOT_SLOWEST=2,FOOT_SHORT=2.5;
 const STANDS_NEAR=8;
 /** The road user a question is about stands this long at the most (s) for one ahead of the car that stopped for them. */
 const LET_BY=12;
+/** At its place on the move with everyday traffic still between it and whoever the question is about, the car comes on no faster than this (m/s). */
+const FIRST_ROLL=1.8;
+/** And the question waits for them this long at the most (seconds): two that stop each other in the junction, one behind them, are 15 s about it. */
+const THROUGH_BY=20;
 /** What a question on the move is about is looked for this far on from its point (metres), and one in front that stands is taken to go
  * on at this (m/s). */
 const FIRST_REACH=90,FIRST_GOES=3;
@@ -750,13 +754,14 @@ export class DecisionRunner{
         const to=this.s(place.pause.at)-s;
         // (A question about a car or a van does not wait: at 4.5 m/s the car came up behind a queue at the mini-roundabout, and was asked with
         // one of it 25 m in front. Brentwood 2, The Drive.)
-        if(to<FIRST_FROM)for(const f of this.inFront(c,place,s))v=lim(v,Math.max(to<FIRST_NEAR?FIRST_QUEUE:FIRST_SLOWEST,to/(f.clear+(place.lights==='red'?AMBER:0))),`behind ${f.id}`);
+        if(to<FIRST_FROM)for(const f of this.inFront(c,place,s))v=lim(v,Math.max(to<FIRST_NEAR?f.stands&&this.stoodFor?.place===place?FIRST_ROLL:FIRST_QUEUE:FIRST_SLOWEST,to/(f.clear+(place.lights==='red'?AMBER:0))),`behind ${f.id}`);
         // (Its lights at amber still: red by the time the car is there.)
         if(to>0&&place.lights==='red'&&this.amberFor>0)v=lim(v,Math.max(FIRST_SLOWEST,to/Math.max(.1,AMBER-this.amberFor)),'amber');
         // (Someone on foot who waited for it is still on their way: the car is there no sooner than they are.)
         // (Nor sooner than one on wheels who let everyday traffic go first: they came to their place as the car already stood at its line,
         // and a question on the move was asked at a standstill. Brentwood 1, Chatham Way and Wilson's Corner.)
-        if(this.stoodFor?.place===place&&this.stoodFor.for<=LET_BY){const left=this.wheelsLeft(place);if(left>0)v=lim(v,Math.max(FIRST_QUEUE,to/left),'one who let others go first')}
+        if(this.stoodFor?.place===place&&this.stoodFor.gone<=.5&&this.stoodFor.for<=this.stoodFor.most&&to<=0)v=lim(v,FIRST_ROLL,'one still in front');
+        if(this.stoodFor?.place===place&&this.stoodFor.for<=this.stoodFor.most){const left=this.wheelsLeft(place);if(left>0)v=lim(v,Math.max(FIRST_QUEUE,to/left),'one who let others go first')}
         // (Past the question's point, or too near it for that: there as the car is nearly at its line. At 4.5 m/s it stood there first, and
         // whether to stop was asked of a car that had: Wolverhampton 1, the Rookery Road lights.)
         if(this.footHeld===place){
@@ -1489,7 +1494,7 @@ export class DecisionRunner{
   }
   private readonly abouts=new Map<StagePlace,number|null>();
   /** Everyday traffic just ahead of the car that stopped for whoever a question on the move is about, and since when (s). */
-  private stoodFor:{place:StagePlace;who:string;for:number;gone:number;off:boolean}|null=null;
+  private stoodFor:{place:StagePlace;who:string;for:number;most:number;gone:number;off:boolean}|null=null;
   /** Whether the road user a question is about, on wheels, lets one just ahead of the car go first: that one stopped for them, and they,
    * eased to be there as the car is, were as slow as it takes. It stood in front of the car, which came late or never to its place, and
    * they gave up waiting and were gone (Brentwood 1, Crown Street). Until it is through, a while at the most. */
@@ -1500,11 +1505,14 @@ export class DecisionRunner{
     let by=this.stoodFor?.place===place?this.stoodFor:null;
     if(by)by.gone=front.some(f=>f.id===by!.who)?0:by.gone+1/60;
     if(!by||by.gone>.5){
-      const who=front.find(f=>this.scene.traffic?.()?.find(q=>q.id===f.id)?.why?.includes(`crossing ${id}`));
+      // (Or that will not be through by the time the car is there, with whoever it is about at their point, or as near it as it takes them to
+      // stop: they stand there, and the question comes once the way between is clear. Isleworth 1, Twickenham Road; Morden 2, Churston Drive.)
+      const x=this.scene.actor(id),near=!!x&&this.mark(place)-x.travelled<=HOLD_SHORT+(x.speed??0)**2/(2*EASE),there=Math.max(0,this.s(place.pause.at)-s)/Math.max(FIRST_QUEUE,this.scene.car().speed);
+      const crosses=front.find(f=>this.scene.traffic?.()?.find(q=>q.id===f.id)?.why?.includes(`crossing ${id}`)),who=crosses??(near?front.find(f=>f.clear>there):undefined);
       if(!who)return false;
-      by=this.stoodFor={place,who:who.id,for:by?.for??0,gone:0,off:false};
+      by=this.stoodFor={place,who:who.id,for:by?.for??0,most:Math.max(by?.most??0,crosses?LET_BY:THROUGH_BY),gone:0,off:false};
     }
-    if(by.for>LET_BY)return false;
+    if(by.for>by.most)return false;
     // (They set off as the last of those in front will be through by the time they are there, as someone on foot does; and stand again only
     // for one that stops again.)
     const stands=front.some(f=>f.stands),left=this.wheelsLeft(place);
@@ -1552,7 +1560,7 @@ export class DecisionRunner{
   }
   /** Whether a question on the move can come a little later: it names nobody, or somebody on foot (who waits at the kerb), or one who
    * stands for whoever is ahead of the car (letsBy). */
-  private canWait(place:StagePlace):boolean{return !place.when||this.stoodFor?.place===place&&this.stoodFor.gone<=.5&&this.stoodFor.for<=LET_BY||this.route.actors.find(a=>a.id===place.when!.actor)?.kind==='pedestrian'}
+  private canWait(place:StagePlace):boolean{return !place.when||this.stoodFor?.place===place&&this.stoodFor.gone<=.5&&this.stoodFor.for<=this.stoodFor.most||this.route.actors.find(a=>a.id===place.when!.actor)?.kind==='pedestrian'}
 
   /**
    * Everyday traffic standing at its own red light or give way line, or in a queue behind one that does, as the learner sees at any
