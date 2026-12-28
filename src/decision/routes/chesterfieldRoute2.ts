@@ -51,7 +51,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Approach Road, Sheffield Road south, the Holywell Cross mini-roundabout, Holywell Street, Saltergate west, St
   // Margaret's Drive, Cross Street, Queen Street, Newbold Road, the mini-roundabout again, and Sheffield Road north
   // into Approach Road.
-  through:pts([[521,-100],[470,200],[530,440],[600,570],[400,563],[200,535],[110,220],[250,205],[472,250],[521,-100],[495,-227.4]]),
+  through:pts([[521,-100],[470,200],[400,563],[200,535],[110,220],[250,205],[472,250],[521,-100],[495,-227.4]]),
   shifts:[{from:p(486,571.3),to:p(479,570.7),left:0.3,ease:8},
     // Off Holywell Street right on to Saltergate, kept off the kerb on the inside of the turn.
     {from:p(586.1,554.4),to:p(592.1,567.3),left:1},

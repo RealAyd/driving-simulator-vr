@@ -3,7 +3,7 @@ import {parseLocation,type Location} from '../../src/contracts';
 import {decisionPath,routeBlocks} from '../../src/decision/plan';
 import {shifted} from '../../src/decision/shifts';
 import {placeRoutePoints} from '../../src/decision/routePoints';
-import {AUTHORED_ROUTES} from '../../src/decision/routes';
+import {ALL_ROUTES,AUTHORED_ROUTES} from '../../src/decision/routes';
 import {Way,behind,lineFor,linesOn,onWalk,openingAfter,shortOf,withStops} from '../../src/decision/stopLines';
 import {centralReservations} from '../../src/world/dualCarriageway';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
@@ -15,7 +15,7 @@ import {TrafficSignals,type LiveStop} from '../../src/world/trafficSignals';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
 async function at(id:string,challenge:string){
-  const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs'),route=AUTHORED_ROUTES.find(r=>r.id===id)!;
+  const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs'),route=(AUTHORED_ROUTES.find(r=>r.id===id)??ALL_ROUTES.find(r=>r.id===id))!;
   const place:Location=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   place.blocks.push(...routeBlocks(route));prepareRoundabouts(place);centralReservations(place);oneStopLine(place);settleSpawn(place);
   const path=decisionPath(place,route)!,way=new Way(path),app=withStops(place,route,path),c=app.challenges.find(q=>q.id===challenge)!,points=placeRoutePoints(app,path);
@@ -65,9 +65,10 @@ describe('the lights where the learner waits',()=>{
     expect(stops(new TrafficSignals(place)).filter(q=>q.same>.9&&q.on<8&&q.off<2.5)).toHaveLength(1);
   },60_000);
   it('a slip road beside the road shows what the road shows (Kettering 2)',async()=>{
-    const {place,c,stops}=await at('kettering-2','windmill-lights'),signals=new TrafficSignals(place);
-    signals.hold(c.lights!,'green',[],true);
-    const here:LiveStop[]=stops(signals).filter(q=>q.same>.8&&q.off<9&&q.on<8).map(q=>q.stop);
+    // (The line on Barton Road, coming to Windmill Avenue; no set waits there now.)
+    const {place}=await at('kettering-2','london-road-crossing'),signals=new TrafficSignals(place),p={x:546,z:-298.3},dir={x:.947,z:.321};
+    signals.hold({x:548.3,z:-293.8},'green',[],true);
+    const here:LiveStop[]=signals.stops.filter(q=>{const x=q.lane.x-p.x,z=q.lane.z-p.z,on=x*dir.x+z*dir.z;return Math.sin(q.heading)*dir.x-Math.cos(q.heading)*dir.z>.8&&on>-2&&on<8&&Math.abs(x*dir.z-z*dir.x)<9});
     expect(here).toHaveLength(2);expect(here.map(q=>q.state)).toEqual(['green','green']);
   },60_000);
 });
