@@ -597,5 +597,8 @@
   "kings-hedges-road-1327899765": {"node": 2313205030, "along": 18.3, "long": 25.8},
   "milton-road-1327899781": {"node": 12285718346, "along": 2.6, "long": 22.4},
   "green-end-road-1327899795": {"node": 2313205037, "along": 3.2, "long": 22.4},
-  "cowley-road-49061985": {"node": 21260520, "along": 1.6, "long": 13.4}
+  "cowley-road-49061985": {"node": 21260520, "along": 1.6, "long": 13.4},
+  "longport-116500357": {"node": 26132968, "along": 1.6, "long": 37.9, "lights": "alone"},
+  "longport-116500382": {"node": 1313173413, "along": 1.6, "long": 98.2, "lights": "alone"},
+  "broad-street-1209369586": {"node": 21638517, "along": 1.6, "long": 84.1, "lights": "alone"}
 }
