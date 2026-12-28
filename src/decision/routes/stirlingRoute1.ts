@@ -50,6 +50,8 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:45.4,z:17.2,headingDeg:200},
   through:pts([[23.9,77.9],[-1,156.2],[-31.7,253.2],[-66.9,417.8],[-62.5,560.4],[-112.3,640],[-166.5,698.4],[-89,712],[-52.4,596.4],[-66.9,417.8],[-31.7,253.2],[-1,156.2],[26,70.8],[59.9,-68.8],[59.8,-208.7],[61.1,-339],[97.2,-458.9],[166.7,-505.1],[257,-478],[240,-466.1],[166.7,-505.1],[97.2,-458.9],[61.1,-339],[60,-200],[58,-75]]),
   shifts:[{from:p(-62.9,349.9),to:p(-57.8,325.5),left:0.5}],
+  // (The junction the car goes through twice between the two sets of lights: everyday cars stood locked there, and the car behind them, seven minutes.)
+  clear:[{x:335,z:-545,radius:48,from:p(209.1,-488.9),to:p(266,-480)}],
   actors:[
     {id:'clifford-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(CLIFFORD_MINI_CAR)},
     {id:'lennox-right-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(LENNOX_RIGHT_CAR)},
