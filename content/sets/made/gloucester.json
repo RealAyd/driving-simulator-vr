@@ -1,0 +1,42 @@
+{
+ "centre": "gloucester",
+ "scene": "gloucester-route-1",
+ "had": 1,
+ "made": 3,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "gloucester-5",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 105,
+    "out": 40,
+    "as_is": 0,
+    "none_known": 9,
+    "any_distance": 9,
+    "repeats": 27,
+    "two_shared": 0,
+    "faulty": 0
+   },
+   "tries": 1
+  },
+  {
+   "set": "gloucester-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 105,
+    "out": 40,
+    "as_is": 0,
+    "none_known": 9,
+    "any_distance": 9,
+    "repeats": 27,
+    "two_shared": 0,
+    "faulty": 0
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 124,
+ "on": "169b1eda9"
+}
