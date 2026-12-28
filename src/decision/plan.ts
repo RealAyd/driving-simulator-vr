@@ -20,6 +20,7 @@ import {roundBuses} from './roundBus';
 import {squareTurns} from './squareTurn';
 import {smoothed} from './smoothWay';
 import {Way} from './stopLines';
+import {wayTurns,type WayTurn} from './ownTurns';
 import {all as inOneGo,type Steps} from '../world/steps';
 import {shifted,toKerb} from './shifts';
 import type {DecisionRoute} from './route';
@@ -78,8 +79,13 @@ export function*decisionPathSteps(place:Location,route:DecisionRoute,parked:Read
     return apartAtHalves(place,roundBuses(smooth,route),beside);
   };
   // (Last of all, that nothing but the way there is another: a longer way is sampled elsewhere, and turns far on came out otherwise.)
-  return yield*leftsFromLane(place,route,yield*holdsLane(place,route,yield*past(vehicles),vehicles,past),all);
+  const way=yield*leftsFromLane(place,route,yield*holdsLane(place,route,yield*past(vehicles),vehicles,past),all);
+  plannedOf.set(way,planned);
+  return way;
 }
+const plannedOf=new WeakMap<readonly Vec2[],Route>();
+/** The turns the car makes at junctions on a way that decisionPath made, and where its signal can be on for each. */
+export const turnsOn=(place:Location,path:readonly Vec2[],rings:readonly RingWay[]=ringWays(place,path)):WayTurn[]=>{const planned=plannedOf.get(path);return planned?wayTurns(place,path,planned,rings):[]};
 
 /** Which way the learner is told to go at a line or a roundabout: what its scenario's title says, which is what is marked. */
 function toldAt(route:DecisionRoute):Told{
