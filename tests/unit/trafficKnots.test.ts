@@ -226,3 +226,28 @@ it('two turning right across each other from opposite roads both get away',async
   for(let t=0;t<40&&gone.includes(false);t+=1/60){traffic.fixedUpdate(1/60);traffic.drivers.forEach((d,i)=>{const p=d.car.pose.position;gone[i]||=d.leg!==two[i]&&Math.hypot(p.x-from[i]!.x,p.z-from[i]!.z)>9})}
   expect(gone).toEqual([true,true]);
 },60_000);
+
+// Leicester (Cannock Street) 2, the end of Barkbythorpe Road: a bus turning in left, right across one waiting to come out. That one backed
+// three metres, came straight on again, and the two met in the same place, again and again: 24 s, the learner behind them.
+it('of two buses turning across each other at the end of a road, one backs out of all of the other\'s way and stays there until it is round',async()=>{
+  type P={x:number;z:number};type Leg={road:unknown;points:P[];lengths:number[];lane:number};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='leicester-cannock-street-1')!),learner={pose:{position:{x:-560,y:0,z:67},heading:0},speed:0};
+  const traffic=new Traffic(place,{count:2,buses:2,cycles:0,parked:[],learner:()=>learner,seed:4,careful:true,oncoming:true,range:20_000}) as unknown as
+    {location:{roads:Array<{id:string}>};drivers:Array<Record<string,unknown>&{leg:Leg;s:number;car:{kind:string;speed:number;visible:boolean;pose:{position:P;heading:number}}}>;legOf(r:unknown,dir:1|-1,from:number,kind:string):Leg;waysOn(l:Leg,kind:string):Array<{make():Leg}>;choose(l:Leg,...a:unknown[]):unknown;place(d:unknown):void;fixedUpdate(dt:number):void};
+  const dir=(a:P,b:P)=>Math.atan2(b.x-a.x,a.z-b.z),end=(l:Leg)=>l.points.at(-1)!,out=(l:Leg)=>dir(l.points.at(-2)!,end(l)),turn=(a:number,b:number)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+  // (Each from 60 m before the junction, so that neither turns off before it.)
+  const [waits,turnsIn]=['barkbythorpe-road-1394447428','humberstone-lane-4429906'].map(id=>traffic.legOf(traffic.location.roads.find(r=>r.id===id),-1,60,'bus')) as [Leg,Leg];
+  const turns=new Map<Leg,Leg>(),choose=traffic.choose.bind(traffic);traffic.choose=(leg,...a)=>turns.get(leg)??choose(leg,...a);
+  // (The one coming out is asked to back, as it was there: the first in the list asks.)
+  const [two,one]=traffic.drivers as [typeof traffic.drivers[0],typeof traffic.drivers[0]];
+  expect([one.car.kind,two.car.kind]).toEqual(['bus','bus']);
+  for(const [d,leg,way,before] of [[one,waits,1,8.8],[two,turnsIn,-1,6.9]] as const){
+    const upcoming=traffic.waysOn(leg,'bus').map(o=>o.make()).find(n=>turn(out(leg),dir(n.points[0]!,n.points[1]!))*way>.6)!;
+    expect(upcoming,'a turn').toBeTruthy();
+    Object.assign(d,{leg,s:leg.lengths.at(-1)!-before,lat:leg.lane,next:null,upcoming,via:undefined,bend:undefined,waited:0});d.car.speed=0;d.car.visible=true;traffic.place(d);
+    turns.set(leg,upcoming);
+  }
+  const away=[Infinity,Infinity];
+  for(let t=0;t<60&&away.includes(Infinity);t+=1/60){traffic.fixedUpdate(1/60);[one,two].forEach((d,i)=>{if(d.leg.road&&d.leg!==[waits,turnsIn][i]&&d.s>8)away[i]=Math.min(away[i]!,t)})}
+  expect(Math.max(...away),'both are away (s)').toBeLessThan(25);
+},60_000);
