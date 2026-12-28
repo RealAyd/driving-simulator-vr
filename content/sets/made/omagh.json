@@ -1,0 +1,61 @@
+{
+ "centre": "omagh",
+ "scene": "omagh-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 2,
+ "cars": [],
+ "left": [
+  {
+   "set": "omagh-3",
+   "why": "taken out after it was made: looked at: somebody steps out on Derry Road twice in one set, 4 m apart, the car facing the same way"
+  },
+  {
+   "set": "omagh-4",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 197,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 1,
+    "repeats": 9,
+    "two_shared": 0,
+    "faulty": 1
+   },
+   "tries": 1
+  },
+  {
+   "set": "omagh-5",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 197,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 1,
+    "repeats": 9,
+    "two_shared": 0,
+    "faulty": 1
+   },
+   "tries": 1
+  },
+  {
+   "set": "omagh-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 197,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 1,
+    "repeats": 9,
+    "two_shared": 0,
+    "faulty": 1
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 42,
+ "on": "6399d5d74"
+}
