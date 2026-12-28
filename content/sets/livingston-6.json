@@ -63,7 +63,7 @@
       "quiet": [[612,689,18],[641,703,14]],
       "place": {"approach":{"pause":["stop",612,689.4],"when":["craigshill-right-car",640.5,702.7],"frame":[60,40,4],"state":"At the end of Craigshill East Road, at the edge of Craigshill Road."},"clear":{"pause":["stop",612,689.4],"when":["craigshill-right-car",582.3,705],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"Almond Road was clear","The Burroughs and Church Road":"Almond Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Almond Road","Church Road":"Almond Road","blue van":"white car","for the van":"for the white car"}},
+      "names": {"The Burroughs and Church Road were clear": "The road was clear", "on The Burroughs and Church Road": "on the road", "coming along Church Road from the left": "coming from the left", "comes along Church Road from the left": "comes from the left", "look left along Church Road": "look left along the road", "anything coming up The Burroughs": "anything coming up the road", "close, going on down The Burroughs in the lane": "close, in the lane", "blue van": "white car", "for the van": "for the white car"}},
     {"id": "craigshill-west-right",
       "turn": "right",
       "title": "Right turn across oncoming traffic",

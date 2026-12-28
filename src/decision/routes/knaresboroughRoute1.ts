@@ -65,6 +65,8 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   shifts:[{from:p(-550.5,-83.8),to:p(-541.3,-60.6),left:.5},
     // (Out of the tight turn, wide of the kerb.)
     {from:p(-760.1,-303.2),to:p(-752.2,-295.3),left:-.5}],
+  // (The mouth of Wetherby Road: a car came up to its line there as the learner turned in, whose way is across that lane, and was touched.)
+  clear:[{x:-757,z:-296,radius:10,from:p(-701.8,-306.5),to:p(-733.1,-280.6)}],
   actors:[
     {id:'close-car',name:'white van',colour:'#e5e7eb',speed:7,path:pts(CLOSE_CAR)},
     {id:'ring-car',name:'red car',colour:'#dc2626',speed:9,path:pts(RING_CAR)},

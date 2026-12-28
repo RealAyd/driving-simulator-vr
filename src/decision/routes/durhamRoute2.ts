@@ -59,6 +59,8 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Wide on the ring before that sharp way off, as the car cuts its corner.
   shifts:[{from:p(-86.9,-1470.5),to:p(-107.8,-1455),left:.6}
     ],
+  // Meadowfield, past the parked cars and the side road: everyday cars from both ways and out of it stood nose to nose, and the car behind them.
+  clear:[{x:-702,z:97,radius:34,from:p(-863.4,-103.8),to:p(-654.3,117.8)},{x:-636,z:134,radius:36,from:p(-863.4,-103.8),to:p(-621.1,186)}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'browney-car',name:'black car',colour:'#1f2328',speed:6.5,path:pts(BROWNEY_CAR)},
