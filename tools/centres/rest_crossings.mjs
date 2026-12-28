@@ -25,7 +25,7 @@ const KNOT=new Set(['13955639418','391670129','836518997','11240904576','8287112
 /** At a junction whose lights have their middle further off, or that joint_lights.py puts there: they join those. On the way out of one, though the map's
  * roads do not meet at a point there: no line. And not even with `--also`: its traffic has no light on the map, there is
  * no room for a line, or it lies where two carriageways run into one another. */
-const JOINED=new Set(['8274235894','9210788604','2751086025','2751096375','2751086031']),OUTWARD=new Set(['6983259389','6983239081','6983239071','615170837']),NOT_YET=new Set(['6201047550','850634173','25445065','18353406','763652250']);
+const JOINED=new Set(['8274235894','9210788604','2751086025','2751096375','2751086031','10030259046']),OUTWARD=new Set(['6983259389','6983239081','6983239071','615170837','8367270249']),NOT_YET=new Set(['6201047550','850634173','25445065','18353406','763652250','9064595018','8415369716','319196808','2083250333','27508907','1576873685','1644086834']);
 /** With an end that runs on to a road where there is no crossing (often the other half is one of those left for later): not yet. */
 const HALF=new Set(`
   30190134 31472871 60705921 265055271 292623067 322850256 381948199 410163693 1056724863 1224191791 1369449560 1439299034
