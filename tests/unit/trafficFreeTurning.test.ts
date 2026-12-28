@@ -28,3 +28,10 @@ it('the free drives\' own driver leaves a cyclist room as it goes by, or stays b
 it('one waits short of where a road parts in two at a point for the learner coming out of the other half (Exeter LGV, Yeoford Way)',async()=>{
   expect(await touched('Exeter LGV',[1],37)).toEqual([]);
 },120_000);
+
+it('one that met the learner nose to nose, askew at a corner, backs off it until the learner is by (Barnet, Raydean Road; Ashford, Albert Road)',async()=>{
+  let stood=0,longest=0;
+  auditDrive(await openFreeDrive('Barnet (London)',centreMap('Barnet (London)')),2,60,({t,car})=>{stood=t>5&&car.speed<.1?stood+1/60:0;longest=Math.max(longest,stood)});
+  expect(longest).toBeLessThan(15);
+  expect(await touched('Ashford (London Middlesex)',[1],50)).toEqual([]);
+},120_000);

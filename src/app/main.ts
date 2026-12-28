@@ -193,7 +193,7 @@ import type {DecisionRoute} from '../decision/route';
 import {findSet,listedCentres,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
 import {SetLoader} from '../decision/sets/load';
 import {easeWheel} from '../cockpit/wheelSmoothing';
-import {approachLanes,decisionPath,decisionPathSteps,junctionDiscs,laneTaken,rightWays,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
+import {approachLanes,decisionPath,decisionPathSteps,junctionDiscs,laneTaken,rightWays,ringWays,routeBlocks,startRoads,streetFurniture,turnsOn} from '../decision/plan';
 import {commitFor,rightAnswer} from '../decision/commit';
 import {FIRST_EXITS} from '../decision/firstExits';
 import {actorDefs} from '../decision/actors';
@@ -3265,7 +3265,8 @@ export async function boot():Promise<void>{
     // (?passed=0 or 1: the traffic waited for always still to come, or always gone by; tests pin it.)
     const passed=new URLSearchParams(location.search).get('passed');
     const driven=asked&&withPassedTraffic(withStops(place,asked,path),passed==='0'?()=>1:passed==='1'?()=>0:Math.random,path);
-    decision=driven&&path?{route:driven,scenarioId:scenario.id,runner:new DecisionRunner(driven,path,vehicle.params,decisionScene,ringWays(place,path),rightWays(place,path)),practice:null,frozen:false,result:null}:null;
+    const rings=driven&&path?ringWays(place,path):[];
+    decision=driven&&path?{route:driven,scenarioId:scenario.id,runner:new DecisionRunner(driven,path,vehicle.params,decisionScene,rings,rightWays(place,path),turnsOn(place,path,rings)),practice:null,frozen:false,result:null}:null;
     // (Following the learner's car, a road user keeps a gap behind it rather than only braking for it. The runner
     // shows a car waiting at a junction while its challenge is in hand.)
     // (Background traffic ahead is followed too; and a road user at the end of its way turns off, out of the way.)
@@ -3951,22 +3952,24 @@ export async function boot():Promise<void>{
   };
   /** Skip ahead: behind a short fade the car is put before the next scenario (or the end), and traffic brought in round it. */
   const skipButton=byId<HTMLButtonElement>('skip-ahead'),skipFade=byId('skip-fade');
-  let skipping=false;
+  let skipping=false,skipWanted=false;
   const skipAhead=()=>{
-    if(skipping||!decision||session.state!=='running')return;
-    const p=decision.runner.skipPose();
-    if(!p)return;
+    if(skipping||!decision||session.state!=='running'||decision.runner.skipTo===null)return;
+    // (One of the scenario's road users just there: as soon as they are by, from the frame loop.)
+    skipWanted=!decision.runner.skipPose();
+    if(skipWanted)return;
     skipping=true;skipButton.hidden=true;skipFade.hidden=false;
     requestAnimationFrame(()=>skipFade.classList.add('on'));
     setTimeout(()=>{
-      if(decision&&session.state==='running'&&decision.runner.skipPose()){
+      const p=decision&&session.state==='running'?decision.runner.skipPose():null;
+      if(p&&decision){
         vehicle.setSpawn({position:{x:p.x,y:0,z:p.z},heading:p.heading});
         vehicle.reset();
         buildNear(p);
         decision.runner.skipped();
         runtime?.traffic?.reset();
         driveView();
-      }
+      }else skipWanted=true;
       skipFade.classList.remove('on');
       setTimeout(()=>{skipFade.hidden=true;skipping=false},350);
     },350);
@@ -4193,6 +4196,8 @@ export async function boot():Promise<void>{
       // Skip ahead: offered on a long way between a decision test's challenges.
       const hideSkip=skipping||!(decision&&runtime.scenario.id===decision.scenarioId&&session.state==='running'&&decision.runner.skipTo!==null);
       if(skipButton.hidden!==hideSkip)skipButton.hidden=hideSkip;
+      if(hideSkip)skipWanted=false;else if(skipWanted)skipAhead();
+      if(skipButton.disabled!==skipWanted)skipButton.disabled=skipWanted;
       // Stopping unusually early: the pedestrian waits; prompt the learner on.
       const trigger=runtime.zones.stats.get('pedestrian-trigger');
       stoppedEarlyFor=trigger&&!trigger.entered&&vehicle.state.speed<.15?stoppedEarlyFor+dt:0;
