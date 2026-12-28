@@ -48,8 +48,6 @@ const COMES_FIRST=6;
 const WORKS_OUT=9;
 /** The learner's way is out over the middle for roadworks from this far before them to as far after (metres). */
 const WORKS_NEAR=52;
-/** One of a question's own is waited for if it is in within so long (seconds), or is so near (metres); standing, for no longer than this (seconds). */
-const OWN_SOON=4,OWN_NEAR=8,OWN_STANDS=20;
 /** Half a car's length, and the room one takes up in a queue (metres). */
 const HALF_LENGTH=2.2,QUEUED=6.9;
 
@@ -330,25 +328,6 @@ export class NarrowPlaces{
     return null;
   }
 
-  /** How long each of a question's own has stood (seconds). */
-  private readonly standing=new Map<string,number>();
-  /**
-   * One of a question's own on wheels, each step (before the others' turns): it waits for nobody, so it has its turn at a narrow place it is in, or will
-   * be in within OWN_SOON seconds, and those coming the other way wait for it. Standing just short of one or in it, too, for as long as OWN_STANDS:
-   * it sets off at any moment. (Two went in past a parked car: nose to nose with one that stood, and against it as it went on. Yeovil 1.)
-   */
-  question(m:{id:string;halfLength:number;speed:number;road:Road;dir:Dir;at:number}):void{
-    const still=m.speed<.3?(this.standing.get(m.id)??0)+this.dt:0;this.standing.set(m.id,still);
-    if(still>OWN_STANDS)return;
-    for(const part of this.on(m.road)){
-      const p=part.place;
-      if(p.learner||part.works)continue;
-      const start=m.dir>0?part.from-m.at:m.at-part.to,end=m.dir>0?part.to-m.at:m.at-part.from,dir=(m.dir*part.way) as Dir;
-      if(end<-m.halfLength||start-m.halfLength>Math.max(OWN_NEAR,m.speed*OWN_SOON))continue;
-      p.on.set(m.id,{dir,seen:this.tick,still:0});
-    }
-  }
-
   /** Whether a road user may go on, each step: it is in a narrow place, has its turn at the next, or waits short of it. */
   turn(m:Mover):Turn{
     const places:Place[]=[];let going=false,out=0,ahead:Array<{part:Part;dir:Dir;line:number;end:number;start:number}>|null=null;
@@ -398,8 +377,12 @@ export class NarrowPlaces{
       const who=this.refused(m,chain,time,ahead[i+chain.length]);
       if(who!==null){
         // (With no room beyond it, it is not in line for a turn.)
-        if(who==='queue')p.waits.delete(m.id);
-        else p.waits.set(m.id,{dir:a.dir,seen:this.tick,time:a.line<4&&m.speed<1?time+this.dt:time});
+        // (In line at each of them, not at the first alone: the way back of the learner's own trip past the same parked car came first, and
+        // those coming, who take turns at the other, never knew it waited. Plymouth 1: 60 s.)
+        // (Nor one that waits for the learner: those ahead of the learner go through before it, and stood for this one, the learner behind
+        // them, while this one stood for the learner. Preston 1: 40 s.)
+        for(const c of chain)if(who==='queue'||who==='learner')c.part.place.waits.delete(m.id);
+        else c.part.place.waits.set(m.id,{dir:c.dir,seen:this.tick,time:a.line<4&&m.speed<1?time+this.dt:time});
         return {room:Math.max(0,a.line),who,going,out,places};
       }
       for(const c of chain){c.part.place.on.set(m.id,{dir:c.dir,seen:this.tick,still:0});c.part.place.waits.delete(m.id);places.push(c.part.place);out=Math.max(out,c.end)}
