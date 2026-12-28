@@ -96,7 +96,11 @@
       "quiet": [[286,-180,18],[285,-154,14]],
       "place": {"approach":{"pause":["stop",285.6,-179.9],"when":["collett-left-car",285.2,-153.9],"frame":[-45,40],"state":"At the end of Brunel Road, at the edge of Collett Way."},"clear":{"pause":["stop",285.6,-179.9],"when":["collett-left-car",302.3,-207.3],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
+<<<<<<< origin/claude/looks-framing
       "names": {"Look right and left again, then go: the white car had gone by":"Look right and left again, then go: the black car had gone by, and the car along the kerb on the right is parked","white car":"black car","Main Street":"Minerva Way"}},
+=======
+      "names": {"Look right and left again, then go: the white car had gone by":"Look right and left again, then go: the black car had gone by, and the car along the kerb on the right is parked","white car":"black car","coming along Main Street from the right": "coming from the right", "on Main Street": "on the road", "Main Street was clear": "the road was clear"}},
+>>>>>>> 4118a46defb5396ad50b45f81cce2351470e6f80
     {"id": "quay-terrace-right",
       "turn": "right",
       "title": "Right turn across oncoming traffic",

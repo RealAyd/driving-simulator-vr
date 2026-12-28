@@ -4,6 +4,7 @@
   "scene": "cumnock-route-1",
   "briefing": "Cumnock: Auchinleck Road and Glaisnock Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app's assessment, not a DVSA result.",
   "start": [3.3,-21.9,244],
+  "clear": [[-480,-750,22,-326,-679,-443,-772.7],[-520,-725,22,-326,-679,-443,-772.7]],
   "through": [[-105.8,-37.7],[-73.9,-135.4],[-35.8,-236.9],[290.1,-256.2],[576.1,-305.5],[192.8,-429.3],[-150.1,-388.6],[-208,-369.6],[-237.6,-382.4],[-543.3,-399.7],[-698.6,-650.6],[-597.9,-678.4],[-499.8,-701.6],[-414.4,-687.7],[-329.8,-669.6],[-383,-732.8],[-560.3,-701.4],[-698.6,-650.6],[-543.3,-399.7],[-237.6,-382.4],[-208,-369.6],[-221.8,-292.6],[-219,-179.2],[-240.2,-95.4],[-105.7,-96.4],[181.8,131.7],[352.5,527.4],[504.6,773.6],[509.3,912.2],[436.3,758.2],[415.3,657],[352.5,527.4],[280,387.1],[-44.9,238.8],[-9,-16]],
   "shifts": [[40,-295,64.8,-298.3,0.28]],
   "parked": [[308.5,436,153.3,"van","#7f1d1d"]],

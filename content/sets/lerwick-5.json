@@ -98,7 +98,7 @@
       "quiet": [[-720,-228,18],[-731,-202,14]],
       "place": {"approach":{"pause":["stop",-720.2,-227.8],"when":["north-lochside-right-car",-731.4,-201.6],"frame":[60,40,4],"state":"At the end of Hayfield Lane, at the edge of North Lochside."},"clear":{"pause":["stop",-720.2,-227.8],"when":["north-lochside-right-car",-723.2,-260.7],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"South Lochside was clear","The Burroughs and Church Road":"South Lochside","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"South Lochside","Church Road":"South Lochside","blue van":"white car","for the van":"for the white car"}},
+      "names": {"The Burroughs and Church Road were clear": "The road was clear", "on The Burroughs and Church Road": "on the road", "coming along Church Road from the left": "coming from the left", "comes along Church Road from the left": "comes from the left", "look left along Church Road": "look left along the road", "anything coming up The Burroughs": "anything coming up the road", "close, going on down The Burroughs in the lane": "close, in the lane", "blue van": "white car", "for the van": "for the white car"}},
     {"id": "north-roundabout",
       "turn": "right",
       "title": "Roundabout, turn right (second exit)",

@@ -48,6 +48,8 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:175,z:-428,headingDeg:290},
   through:pts([[155.0,-370.0],[215.0,-220.0],[470.0,50.0],[200.0,392.0],[-140.0,680.0],[-316.0,100.0],[-474.0,-249.0],[-500.0,-560.0],[-420.0,-700.0],[0.0,-500.0],[160.0,-432.0]]),
   shifts:[{from:p(300.2,329.2),to:p(277.3,339.3),left:.5}],
+  // (The test centre's arm: an everyday car ahead turned in, came back out and stood in its mouth as the learner came to turn in.)
+  clear:[{x:141,z:-424,radius:8,from:p(-213.6,-617),to:p(120,-447.6)}],
   actors:[
     {id:'tolcarne-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TOLCARNE_CAR)},
     {id:'cuckoo-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(CUCKOO_CAR)},

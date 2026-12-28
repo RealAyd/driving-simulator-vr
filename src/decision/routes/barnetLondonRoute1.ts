@@ -47,6 +47,8 @@ export const BARNET_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   start:{x:319.5,z:475.2,headingDeg:48.9},
   through:pts([[330,354],[400,215],[560,124],[550,-24],[400,-250],[330,-392],[200,-495],[0,-425],[-200,-330],[-330,-195],[-100,13],[200,219],[330,354],[340,460]]),
   shifts:[{from:p(1.9,-426.6),to:p(-20.5,-415.5),left:0.5}],
+  // (The end of Warwick Road, kept clear from well before: a car ahead turned out of it in the way of the question's blue car, which came late.)
+  clear:[{x:318,z:-367,radius:30,from:p(523.1,-63.2),to:p(334.4,-400.3)}],
   actors:[
     {id:'station-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',path:pts(STATION_PEDESTRIAN)},
     {id:'potters-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(POTTERS_CAR)},

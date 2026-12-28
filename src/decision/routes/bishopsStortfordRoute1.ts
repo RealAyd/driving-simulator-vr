@@ -175,7 +175,9 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instructAt:p(90.4,-675.8),
       starts:[{actor:'london-car',at:p(90.4,-675.8),delay:0}],
       endAt:p(121.8,-734.1),
-      quiet:[{x:83,z:-744,radius:20},{x:82,z:-773,radius:14}],
+      // (The blue car's own way on, as far as the mini-roundabout: everyday cars waiting at the line there stood where it goes round.)
+      quietUntil:p(247,-615),
+      quiet:[{x:83,z:-744,radius:20},{x:82,z:-773,radius:14},{x:160,z:-527,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(82.2,-714.9)},frame:{yaw:0,pitch:20},state:'On London Road.'},
         centre:{pause:{kind:'stop',at:p(80.6,-736.9)},when:{actor:'london-car',at:p(82.0,-772.5)},frame:{yaw:0,pitch:32},

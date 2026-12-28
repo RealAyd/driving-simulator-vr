@@ -85,7 +85,7 @@
       "instructAt": [-31.1,135.6],
       "starts": [["hyndford-left-car",-31.1,135.6,0]],
       "endAt": [26.3,34.4],
-      "quiet": [[64,62,18],[90,70,14]],
+      "quiet": [[64,62,18],[90,70,14], [44, 42, 14]],
       "place": {"approach":{"pause":["stop",64.3,62.5],"when":["hyndford-left-car",89.6,70.1],"frame":[-45,40],"state":"At the end of The Beeches, at the edge of Hyndford Road."},"clear":{"pause":["stop",64.3,62.5],"when":["hyndford-left-car",40.7,42.6],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
       "names": {"white car":"red car","Main Street":"Hyndford Road"}},
