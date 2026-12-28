@@ -24,7 +24,11 @@ const RING_NEAR=4,BESIDE_IN=8,MOST_ROUND=.62;
 /** Driving along a road one way, from a point on it (metres along the road's own direction). */
 export interface RoadPos{road:Road;dir:1|-1;along:number;
   /** How well the car fits it (from `locate`): metres from the centreline, and the cosine of the angle to the road. */
-  fit?:{distance:number;alignment:number}}
+  fit?:{distance:number;alignment:number};
+  /** Come on to it by the first turn of a banned way of two or more (a turn back over a gap between two carriageways): what may not follow. */
+  next?:Banned|undefined}
+/** Ways on that are banned, by the way (wayKey): `true`, or what may not follow it. */
+type Banned=ReadonlyMap<string,Banned|true>;
 export interface RouteStep{
   /** What the examiner says. */
   say:string;
@@ -105,12 +109,20 @@ interface Option{road:Road;dir:1|-1;from:number;angle:number;
   /** The turn measured further along the new road (20 m): a road that bends straight back is a U-turn in effect. */
   overall:number;
   /** The two roads only come close here, with a kerb between them: no way for a car, however the map lies. */
-  kerb?:true}
-interface Decision{road:Road;dir:1|-1;along:number;at:Vec2;kind:'side'|'end';options:Option[];roundabout:boolean;straight:Option|null;crossroads:boolean}
+  kerb?:true;
+  /** What may not follow it (RoadPos.next). */
+  next?:Banned}
+interface Decision{road:Road;dir:1|-1;along:number;at:Vec2;kind:'side'|'end';options:Option[];roundabout:boolean;straight:Option|null;crossroads:boolean;
+  /** The junction as it is, where a turn there is banned and so not among the options: the learner sees that road all the same. */
+  whole?:Decision}
+/** Where a car is that has just taken a way on. */
+const onTo=(o:Option):RoadPos=>({road:o.road,dir:o.dir,along:o.from,...(o.next?{next:o.next}:{})});
 
 /** A road's end this near another road joins it (metres). */
 const SIDE=7;
 export class RoadNetwork{
+  /** Turns banned here (Location.bannedTurns), by the road, the way along it and where: left out of every choice. */
+  private readonly banned:Banned=new Map();
   private readonly nodes:Array<{x:number;z:number;junction:boolean;radius:number}>=[];
   private readonly ends:Array<Array<{road:Road;dir:1|-1}>>=[];
   private readonly roadNodes=new Map<Road,[number,number]>();
@@ -121,6 +133,15 @@ export class RoadNetwork{
   /** (And as it is built.) */
   constructor(readonly place:Location){
     const location=this.location=drivingView(place);
+    // (Each a junction and the ways on from there, in turn: from which road, where along it, then each road taken.)
+    for(const way of place.bannedTurns??[]){
+      let at=this.banned as Map<string,Banned|true>;
+      for(const [i,k] of way.entries()){
+        if(i===way.length-1){at.set(k,true);break}
+        const on=at.get(k);if(on===true)break;
+        const next=(on??new Map()) as Map<string,Banned|true>;at.set(k,next);at=next;
+      }
+    }
     for(const j of location.junctions){this.nodes.push({x:j.position.x,z:j.position.z,junction:true,radius:j.radius});this.ends.push([])}
     const NODE=3,met=new Spots<Vec2&{i:number}>(NODE);
     const nodeAt=(p:Vec2)=>{
@@ -186,10 +207,39 @@ export class RoadNetwork{
   /** Every decision on a road driven one way, worked out once: planning a route asks for the same roads many times. */
   private readonly whole=new Map<Road,Partial<Record<1|-1,Decision[]>>>();
   /** The decisions ahead on a road driven one way from `along`: side roads, then the road's end. */
-  private decisions({road,dir,along}:RoadPos):Decision[]{
+  private decisions(pos:RoadPos):Decision[]{
+    const all=this.asDrawn(pos);
+    return this.banned.size?all.map(d=>this.allowed(d,pos.next)).filter(d=>d.kind==='end'||d.options.length>0):all;
+  }
+  /** The same with the turns that are banned: the roads there are. */
+  private asDrawn({road,dir,along}:RoadPos):Decision[]{
     const both=this.whole.get(road)??{},all=both[dir]??=this.allDecisions(road,dir);
     this.whole.set(road,both);
     return all.filter(d=>d.kind==='end'||(dir>0?d.along>along+4:d.along<along-4));
+  }
+  /** A junction with only the turns that are allowed there, having come by a way that `next` may not follow. */
+  private allowed(d:Decision,next?:Banned):Decision{
+    const here=this.banned.get(wayKey({road:d.road,dir:d.dir,from:d.along})),rules=[here,next].filter((r):r is Banned=>r instanceof Map);
+    if(!rules.length)return d;
+    const options=d.options.flatMap(o=>{
+      const on=rules.map(r=>r.get(wayKey(o))).filter(r=>r!==undefined);
+      if(on.includes(true))return [];
+      return on.length?[{...o,next:new Map(on.flatMap(r=>[...(r as Banned)]))}]:[o];
+    });
+    if(options.length===d.options.length&&options.every((o,i)=>o===d.options[i]))return d;
+    const straight=d.straight&&options.find(o=>wayKey(o)===wayKey(d.straight!))||null;
+    return {...d,options,straight,whole:d};
+  }
+  /** What may not follow a way driven (its legs): the last of them may be the first turn of a banned way of two. */
+  after(legs:readonly RouteLeg[]):Banned|undefined{
+    let next:Banned|undefined;
+    for(let i=1;this.banned.size&&i<legs.length;i++){
+      const a=legs[i-1]!,b=legs[i]!,k=wayKey({road:b.road,dir:b.dir,from:b.from}),on=[this.banned.get(wayKey({road:a.road,dir:a.dir,from:a.to})),next].flatMap(r=>{const m=r instanceof Map?r.get(k):undefined;return m instanceof Map?[...m]:[]});
+      // (The same road in two pieces, up to here and on: still on it.)
+      if(a.road===b.road&&a.dir===b.dir)continue;
+      next=on.length?new Map(on):undefined;
+    }
+    return next;
   }
   private allDecisions(road:Road,dir:1|-1):Decision[]{
     const L=len(road);
@@ -349,6 +399,8 @@ export class RoadNetwork{
         distance+=Math.abs(d.along-pos.along);
         let turn:Turn=Math.abs(o.angle)<.6?'ahead':o.angle>0?'right':'left';
         let say:string;
+        // (Said of the roads there are: one that may not be turned into is counted too.)
+        const as=d.whole??d;
         let exit:number|undefined,exits:number|undefined;
         // Traffic lights at the junction: the examiner names them ("At the traffic lights, turn left").
         const lights=this.lightsAt(d);
@@ -365,8 +417,8 @@ export class RoadNetwork{
             return sampleRoad(pos.road,p.x,p.z).distance<15;
           };
           const round=(x:Option)=>back(x)?x.angle+2*Math.PI:x.angle;
-          const order=[...d.options].sort((a,b)=>round(a)-round(b));
-          exit=order.indexOf(o)+1;exits=order.length;
+          const order=[...as.options].sort((a,b)=>round(a)-round(b));
+          exit=order.findIndex(x=>wayKey(x)===wayKey(o))+1;exits=order.length;
           const round2=this.wayRound(d.at,pos,o);
           if(round2)({exit,exits,turn}=round2);
           const way=turn==='ahead'?', that\'s straight ahead':turn==='left'?', that\'s to the left':', that\'s to the right';
@@ -377,14 +429,14 @@ export class RoadNetwork{
           say=`Bear ${o.angle>0?'right':'left'}.`;
         }else if(d.kind==='side'){
           // "The next road" unless a road on the same side comes first.
-          const sameSide=ds.filter(x=>x.kind==='side'&&x.along*pos.dir<d.along*pos.dir&&Math.sign(x.options[0]!.angle)===Math.sign(o.angle)).length;
+          const barred=this.banned.size?this.asDrawn(pos).filter(x=>!this.allowed(x,pos.next).options.length):[],sameSide=[...ds,...barred].filter(x=>x.kind==='side'&&x.along*pos.dir<d.along*pos.dir&&Math.sign(x.options[0]!.angle)===Math.sign(o.angle)).length;
           say=`Take the ${sameSide===0?'next':ORD[sameSide]} road on the ${turn==='right'?'right':'left'}.`;
-        }else if(d.straight&&turn!=='ahead'){
+        }else if(as.straight&&turn!=='ahead'){
           say=`At the junction, turn ${turn}.`;
         }else if(turn==='ahead'){
           // Only where there is a real choice and a different road ahead; the same road carrying on is "follow the road".
           const sameRoad=!!o.road.name&&o.road.name===pos.road.name;
-          say=d.options.length>1&&!sameRoad?'At the junction, go straight ahead.':'';
+          say=as.options.length>1&&!sameRoad?'At the junction, go straight ahead.':'';
         }else{
           say=`At the end of the road, turn ${turn}.`;
         }
@@ -395,7 +447,7 @@ export class RoadNetwork{
         legs.push({road:pos.road,dir:pos.dir,from:pos.along,to:d.along});
         // (Counted when turned into: carrying on along the same street is not driving it again.)
         if(key(o.road)!==key(pos.road)){driven.set(key(o.road),uses(o.road)+1);entered.push(key(o.road))}
-        pos={road:o.road,dir:o.dir,along:o.from};
+        pos=onTo(o);
       }
       // On along the road after the last direction (up to 80 m): the route stopped at that junction, so the assisted
       // steering had no way on and carried straight on over the corner (the owner's report, Wakefield: into a sign).
@@ -418,8 +470,8 @@ export class RoadNetwork{
    * junction (a slip road, a side road just beside it). A junction the map draws as several, one set of lights: from the first. */
   private readonly lit=new Map<Decision,boolean>();
   private lightsAt(d:Decision):boolean{
-    let is=this.lit.get(d);
-    if(is===undefined)this.lit.set(d,is=!d.roundabout&&this.facing(d));
+    const as=d.whole??d;let is=this.lit.get(as);
+    if(is===undefined)this.lit.set(as,is=!d.roundabout&&this.facing(d));
     return is;
   }
   private facing(d:Decision):boolean{
@@ -476,7 +528,7 @@ export class RoadNetwork{
     // Where this road carries straight on, turning off it is turning into a side road (the map often splits a
     // road at every junction, so it shows as a road end); only with no way ahead is it emerging from a road end.
     // (At a crossroads the priority is not known from the map: it counts as a road end, with care both ways.)
-    const kind=d.roundabout?'roundabout':lights?'lights':d.kind==='side'||d.straight&&!d.crossroads?'side':'end';
+    const as=d.whole??d,kind=d.roundabout?'roundabout':lights?'lights':d.kind==='side'||as.straight&&!d.crossroads?'side':'end';
     return {kind,turn:Math.abs(o.angle)<.6?'ahead':o.angle>0?'right':'left',crossroads:d.crossroads,at:d.at};
   }
 
@@ -500,7 +552,7 @@ export class RoadNetwork{
    * way (within `reach` metres); null when there is none.
    */
   wayTo(start:RoadPos,goal:(j:JunctionChoice)=>boolean,seed=1,reach=1600,canTurn:(legs:readonly RouteLeg[])=>boolean=()=>true,behind:Behind={swing:0}):{way:Array<{road:Road;dir:1|-1}>;at:Vec2;end:RoadPos;behind:Behind}|null{
-    const key=(p:RoadPos)=>`${p.road.id}|${p.dir}|${Math.round(p.along)}`;
+    const key=(p:RoadPos)=>this.stateKey(p.road,p.dir,p.along,p.next);
     const dist=new Map<string,number>([[key(start),0]]);
     const prev=new Map<string,{from:string;road:Road;dir:1|-1}>();
     const open:Array<[number,RoadPos]>=[[0,start]],came=new Map<string,Behind>([[key(start),behind]]);
@@ -517,7 +569,7 @@ export class RoadNetwork{
         const through=viable.filter(o=>goal(this.choice(d,o)));
         if(through.length&&(!best||c<best.cost)){const o=through[Math.abs(seed)%through.length]!;best={cost:c,from:k,through:o,at:d.at,behind:this.past(back,pos,d,o)}}
         for(const o of viable){
-          const np:RoadPos={road:o.road,dir:o.dir,along:o.from},nk=key(np);
+          const np=onTo(o),nk=key(np);
           if(c<(dist.get(nk)??Infinity)){dist.set(nk,c);came.set(nk,this.past(back,pos,d,o));prev.set(nk,{from:k,road:o.road,dir:o.dir});open.push([c,np])}
         }
       }
@@ -573,10 +625,10 @@ export class RoadNetwork{
       for(const d of this.decisions(s.pos)){
         const wp=passes(s.pos.road,s.pos.dir,s.pos.along,d.along,s.wp),cost=s.cost+Math.abs(d.along-s.pos.along);
         for(const o of d.options){
-          const k=`${o.road.id}|${o.dir}|${Math.round(o.from)}|${wp}`;
+          const k=`${this.stateKey(o.road,o.dir,o.from,o.next)}|${wp}`;
           if((seen.get(k)??Infinity)<=cost)continue;
           seen.set(k,cost);
-          put({pos:{road:o.road,dir:o.dir,along:o.from},cost,wp,way:[...s.way,{road:o.road,dir:o.dir}]});
+          put({pos:onTo(o),cost,wp,way:[...s.way,{road:o.road,dir:o.dir}]});
         }
       }
     }
@@ -656,7 +708,7 @@ export class RoadNetwork{
       driven+=Math.abs(end-at.along);
       if(!taken){ends=true;break}
       if(want&&side(taken.o)===want){want=null;turnAt=driven}
-      at={road:taken.o.road,dir:taken.o.dir,along:taken.o.from};
+      at=onTo(taken.o);
       // Stopped at a junction: some of the road beyond it too (a path ending at a corner would not turn into it).
       if(!further()||legs.length>=16){
         const room=at.dir>0?len(at.road)-at.along:at.along;
@@ -677,14 +729,14 @@ export class RoadNetwork{
   }
 
   /** Whether one can drive on for ever from an option: some way on from it comes round to where it has been. */
-  goesOn(o:{road:Road;dir:1|-1;from:number}):boolean{
+  goesOn(o:{road:Road;dir:1|-1;from:number;next?:Banned}):boolean{
     if(!this.endless){
       // (All the places a route can be, less those with no way on, again and again: what is left leads into a loop.)
       const ways=this.ways(),on=new Set(ways.keys());
       for(let fewer=true;fewer;){fewer=false;for(const k of on)if(!ways.get(k)!.some(([,next])=>next!==null&&on.has(next))){on.delete(k);fewer=true}}
       this.endless=on;
     }
-    return this.endless.has(this.stateKey(o.road,o.dir,o.from));
+    return this.endless.has(this.stateKey(o.road,o.dir,o.from,o.next));
   }
   private endless:ReadonlySet<string>|null=null;
 
@@ -693,7 +745,7 @@ export class RoadNetwork{
    * many junctions later, without a dead end or the edge of the area (a road whose every way on soon ends in one
    * does not lead on).
    */
-  leadsOn(o:{road:Road;dir:1|-1;from:number}):boolean{return this.reach(o)>=this.leadsOnMetres()}
+  leadsOn(o:{road:Road;dir:1|-1;from:number;next?:Banned}):boolean{return this.reach(o)>=this.leadsOnMetres()}
   /**
    * How far a way on must lead: LEADS_ON, or in a small area (where no way goes that far without driving a road
    * twice) most of the furthest any does.
@@ -742,18 +794,18 @@ export class RoadNetwork{
     return place(b.road,b.dir,b.along);
   }
   /** How far one can drive on from an option (metres, up to LEADS_ON), by the longest way. */
-  reach(o:{road:Road;dir:1|-1;from:number}):number{
-    const reach=this.reaches(),k=this.stateKey(o.road,o.dir,o.from);
+  reach(o:{road:Road;dir:1|-1;from:number;next?:Banned}):number{
+    const reach=this.reaches(),k=this.stateKey(o.road,o.dir,o.from,o.next);
     // (Every option is one of the places reached from a road's start; anything else, by its own ways on.)
-    return reach.get(k)??this.onward({road:o.road,dir:o.dir,along:o.from},reach);
+    return reach.get(k)??this.onward({road:o.road,dir:o.dir,along:o.from,...(o.next?{next:o.next}:{})},reach);
   }
-  private stateKey(road:Road,dir:number,from:number){return `${road.id}|${dir}|${Math.round(from)}`}
+  private stateKey(road:Road,dir:number,from:number,next?:Banned){return `${road.id}|${dir}|${Math.round(from)}${next?`|${[...next.keys()].join()}`:''}`}
   private onward(pos:RoadPos,reach:Map<string,number>):number{
     let best=0;
     for(const d of this.decisions(pos)){
       const to=Math.abs(d.along-pos.along);
       best=Math.max(best,to);
-      for(const o of d.options)best=Math.max(best,to+(reach.get(this.stateKey(o.road,o.dir,o.from))??0));
+      for(const o of d.options)best=Math.max(best,to+(reach.get(this.stateKey(o.road,o.dir,o.from,o.next))??0));
     }
     return Math.min(LEADS_ON,best);
   }
@@ -773,14 +825,14 @@ export class RoadNetwork{
       if(queue.length%20===0)yield;
       const pos=queue.pop()!;
       for(const d of this.decisions(pos))for(const o of d.options){
-        const k=this.stateKey(o.road,o.dir,o.from);
-        if(!states.has(k)){const p={road:o.road,dir:o.dir,along:o.from};states.set(k,p);queue.push(p)}
+        const k=this.stateKey(o.road,o.dir,o.from,o.next);
+        if(!states.has(k)){const p=onTo(o);states.set(k,p);queue.push(p)}
       }
     }
     const ways=new Map<string,Array<[number,string|null]>>();
     for(const [k,p] of states)ways.set(k,this.decisions(p).flatMap(d=>{
       const to=Math.abs(d.along-p.along);
-      return [[to,null] as [number,string|null],...d.options.map(o=>[to,this.stateKey(o.road,o.dir,o.from)] as [number,string|null])];
+      return [[to,null] as [number,string|null],...d.options.map(o=>[to,this.stateKey(o.road,o.dir,o.from,o.next)] as [number,string|null])];
     }));
     return this.waysOn=ways;
   }

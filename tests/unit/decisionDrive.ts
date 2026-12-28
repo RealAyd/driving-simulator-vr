@@ -11,7 +11,7 @@ import {ownWays} from '../../src/actors/ownWays';
 import {kerbClear} from '../../src/decision/kerbClear';
 import {settleSpawn} from '../../src/world/settleSpawn';
 import {surfaceAt} from '../../src/world/roadGeometry';
-import {startRoads,decisionPath,junctionDiscs,rightWays,ringWays,routeBlocks,routeParking,streetFurniture} from '../../src/decision/plan';
+import {startRoads,decisionPath,junctionDiscs,rightWays,turnsOn,ringWays,routeBlocks,routeParking,streetFurniture} from '../../src/decision/plan';
 import {layoutSignage} from '../../src/world/signage';
 import {StaticObstacles} from '../../src/world/obstacles';
 import {DecisionRunner,type DecisionRunResult,type PausedAt} from '../../src/decision/runner';
@@ -200,7 +200,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         quiet:[...inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`),...inFront(p).filter(f=>f.on!==null).map(f=>`${f.kind} ${f.id} in front, ${f.on!.toFixed(0)} m on`)],front:inFront(p)});
     },
     finished:r=>{result=r}
-  },ringWays(place,path),rightWays(place,path));
+  },ringWays(place,path),rightWays(place,path),turnsOn(place,path));
   const start=runner.startPose(only);
   car={position:{x:start.x,y:0,z:start.z},heading:start.heading,speed:0,steerAngle:0};
   for(const a of actors.values())a.reset();

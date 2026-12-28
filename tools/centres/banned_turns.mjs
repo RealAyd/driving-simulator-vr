@@ -3,9 +3,12 @@
 //   node tools/centres/banned_turns.mjs <set ids|all> [--json file]     each ban a set's way breaks; exit 1 if any (half a second a set)
 //   node tools/centres/banned_turns.mjs --fetch [the map's answer, kept]     writes tools/centres/banned_turns.json again: after making a scene or a centre
 //
+//   node tools/centres/banned_turns.mjs --app [centre names;]     writes content/bannedTurns.json again from that (10 minutes): the same turns on each centre's own
+//                                                                roads, which a free drive's guide and a mock test leave out (src/world/bannedTurns.ts)
+//
 // The bans are OpenStreetMap's (relations of type restriction; openstreetmap.org/relation/<number>), of every scene and every centre: which turn, from where
 // to where, for cars. Left out: those for lorries, buses or bicycles only. Marked and not looked for: `when`, only at certain times; `doubt`, the map's
-// entry and its drawing do not agree. The app does not read the file. This is what the map says, not a sign seen.
+// entry and its drawing do not agree. The app does not read that file, only its own. This is what the map says, not a sign seen.
 // The repository is public: what this finds on our ways goes in no file, test or commit here.
 // Map data (c) OpenStreetMap contributors, ODbL.
 import fs from 'node:fs';
@@ -52,6 +55,23 @@ if(args[0]==='--fetch'){
   const bans=bansOf(map.elements,places);
   fs.writeFileSync(FILE,`{"date":"${map.osm3s.timestamp_osm_base.slice(0,10)}","source":"OpenStreetMap contributors, ODbL","bans":[\n${bans.map(b=>JSON.stringify(b)).join(',\n')}\n]}\n`);
   console.log(`${bans.length} bans at our places; ${bans.filter(b=>b.when).length} at certain times, ${bans.filter(b=>b.doubt).length} doubtful`);process.exit(0);
+}
+
+if(args[0]==='--app'){
+  const OUT='content/bannedTurns.json',some=args[1]?.split(';').filter(Boolean),E=await engine(),{RoadNetwork}=await E.L('/src/test/route.ts'),{buildArea}=await E.L('/src/generator/area.ts'),{finishPlace}=await E.L('/src/decision/finishPlace.ts'),{centreMap}=await E.L('/src/generator/centreMaps.ts'),{bansAt,turnsFor}=await E.L('/tools/centres/bannedTurns.mjs');
+  globalThis.__ASSET_VERSIONS__=Object.fromEntries(fs.readdirSync('public/sea').map(f=>[`sea/${f}`,'']));
+  const file=async url=>{const f=`public/${String(url).split('?')[0]}`;return fs.existsSync(f)?new Response(new Uint8Array(fs.readFileSync(f))):new Response(null,{status:404})},read=async f=>JSON.parse(gunzipSync(fs.readFileSync(f))),data=JSON.parse(fs.readFileSync(FILE,'utf8')),out=some&&fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')):{};
+  const {centreFile}=await E.L('/src/generator/area.ts');
+  for(const centre of JSON.parse(fs.readFileSync('public/centres/index.json','utf8')).centres){
+    if(some&&!some.includes(centre))continue;
+    const map=centreMap(centre),name=map?map.scene:centreFile(centre).replace('.json.gz','');
+    const {location,sea,onMap}=await buildArea({label:centre,lat:0,lon:0,testCentre:true,centre,...(map?{map}:{})},()=>{},file);finishPlace(location,{sea,passing:onMap});delete location.bannedTurns;
+    // (Where the map lies is said in the file's own description.)
+    const own=(await read(`public/${map?'scenes':'centres'}/${name}.json.gz`)).location.description,turns=turnsFor(new RoadNetwork(location),bansAt({description:own},data));
+    if(turns.length)out[name]=turns;else delete out[name];
+  }
+  fs.writeFileSync(OUT,`{\n${Object.keys(out).sort().map(k=>`${JSON.stringify(k)}:${JSON.stringify(out[k])}`).join(',\n')}\n}\n`);
+  console.log(`${Object.keys(out).length} places, ${Object.values(out).reduce((n,t)=>n+t.length,0)} turns`);await E.vite.close();process.exit(0);
 }
 
 const flag=args.indexOf('--json'),json=flag<0?null:args.splice(flag,2)[1];
