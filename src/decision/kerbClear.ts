@@ -63,6 +63,8 @@ import data from './kerbClear.json';
  * after another came through and the car ahead of the learner's never had its turn;
  * lowestoft-mobbs-way-route-1 (-982.6, -394.4) to (-936.4, -412.1), just past the end of Wood Lane: one going round them met a question's own car;
  * leicester-wigston-route-1 (-765.5, 949.2), (-745.7, 942.3), just past the end of Sycamore Street: a stream past them held the learner there.
+ * Over the middle to pass them, a question's own car stood nose to nose with one turning out of Henlow Road:
+ * birmingham-kings-heath-route-1 (289, -251.8), (304.3, -243.3).
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));

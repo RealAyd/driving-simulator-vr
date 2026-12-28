@@ -245,7 +245,7 @@ export const BIRMINGHAM_KINGS_HEATH_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       instructAt:p(257.7,-176.5),
       starts:[{actor:'sladepool-car',at:p(257.7,-176.5),delay:0}],
       endAt:p(233.9,-279.8),
-      quiet:[{x:274,z:-260,radius:18},{x:300,z:-246,radius:14}],
+      quiet:[{x:274,z:-260,radius:22},{x:300,z:-246,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(263.9,-215.9)},frame:{yaw:0,pitch:22},state:'On Henlow Road, Sladepool Farm Road ahead.'},
         line:{pause:{kind:'stop',at:p(272.4,-252.0)},when:{actor:'sladepool-car',at:p(298.9,-249.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
