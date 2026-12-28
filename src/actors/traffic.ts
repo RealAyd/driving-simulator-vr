@@ -490,6 +490,8 @@ const OUT_BY=3;
 /** Going by the learner standing beside its way, facing it: at a walking pace with less room between than this (metres), and,
  * careful, with no less than CREEP_ROOM. */
 const CREEP_BESIDE=.7,CREEP_ROOM=.3;
+/** Not out yet round one parked this near (metres): slow, to stop behind it; and how it slows down to that from further off (m/s²). */
+const SLOW_FROM=4,SLOWS=2.5;
 /** Room left beside the learner's car coming the other way on its planned way, where the road has it (metres), from this far off;
  * standing askew it takes more of the road, up to this much each side of its middle. TUCK: how far over from its lane a car tucks in. */
 const ROOM_BY=.65,ROOM_FROM=24,LEARNER_ASKEW=1.5,TUCK=.55;
@@ -3698,7 +3700,7 @@ export class Traffic implements SimModule{
           want=Math.min(d.leg.lane,d.lat+left-qHalfWidth-car.halfWidth-(tight?.1:.35));
           // (From close behind it, out first, then on.)
           const nose=along-qHalfLength-car.halfLength;
-          if(streets&&nose>-.3&&nose<4&&left-qHalfWidth-car.halfWidth<.05)target=Math.min(target,Math.max(.6,(nose-.4)*.8));
+          if(streets&&nose>-.3&&nose<SLOW_FROM&&left-qHalfWidth-car.halfWidth<.05)target=Math.min(target,Math.max(.6,(nose-.4)*.8));
         }
         // Out round the learner: well clear of it, as far as the road (and anything parked on the far side) allows.
         if(!d.heldBack&&learnerToPass)
@@ -3706,6 +3708,7 @@ export class Traffic implements SimModule{
       }
       // Tucked in for a car coming out past parked cars (not while alongside a parked car on this side).
       const besideParked=!!pass&&!pass.isLearner&&pass.along<pass.qHalfLength+car.halfLength+1;
+      (d as any).dbg=`tuck${+!!tuck} sq${+!!squeeze} lo${+!!learnerOut} held${+!!d.heldBack} want${want.toFixed(2)} pass${pass?(pass.along-pass.qHalfLength-car.halfLength).toFixed(1)+'/'+(pass.left-((pass.q as any).halfWidth??.9)-car.halfWidth).toFixed(2):'-'}`;
       if(tuck&&!besideParked&&d.leg.road)want=Math.max(want,Math.min(d.leg.lane+.55,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.05));
       // A cyclist ahead in this lane: pass it with 1.5 m to spare (rule 163) when the road ahead is clear of oncoming
       // traffic, no junction is close and there is room to pull in ahead of it; otherwise stay behind it, following, as any
@@ -3822,6 +3825,14 @@ export class Traffic implements SimModule{
       const over=d.leg.road&&dt>0&&d.leg.splitStart!==undefined&&d.s<(d.leg.easeStart??0)+2?Math.max(SIDEWAYS,Math.abs(laneAt(d.leg,d.s+car.speed*dt)-lane)/dt+LANE_CATCH):SIDEWAYS;
       // (Slipping by another, it keeps its line: back over to its lane, it was in the same place as that one. Bradford, Toller Lane.)
       if(d.slip)want=d.lat;
+      // (Kept in, or over again, by one coming by, with one parked ahead of it: slowly enough from there to stop behind that one, looked at from
+      // 4 m only it drove into its back at 3 m/s: Cardiff Llanishen 3, Parc Tŷ Glas. Or, out already and too near to stop, by it first: Cookstown 1,
+      // Sandholes Road, 7 m/s.)
+      if(streets&&pass&&!pass.isLearner){
+        const nose=pass.along-pass.qHalfLength-car.halfLength,clear=d.lat+pass.left-((pass.q as Partial<KerbFootprint>).halfWidth??.9)-car.halfWidth-.1;
+        if(nose>-.3&&want>clear&&d.lat<clear+.25&&car.speed**2>2*BRAKE*Math.max(0,nose-.4))want=clear;
+        else if(nose>=SLOW_FROM&&want>clear)target=Math.min(target,Math.sqrt(((SLOW_FROM-.4)*.8)**2+2*SLOWS*(nose-SLOW_FROM)));
+      }
       d.lat+=Math.max(-over*dt,Math.min(over*dt,want-d.lat));
       const counted=d.heldBy;
       // Its whole body a little further on against every other vehicle's (a bus's corner sweeping round a turn, a car

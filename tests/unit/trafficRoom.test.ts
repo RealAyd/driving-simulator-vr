@@ -63,6 +63,13 @@ describe('An everyday car meeting the learner\'s car',()=>{
     expect(r.by).toBe(true);
     expect(r.gap).toBeGreaterThan(.32);
   },120_000);
+  // Cookstown 1, Sandholes Road: kept over by the learner's car, it saw the parked one ahead of it from 4 m only, and drove into its back at 4.7 m/s.
+  it('kept over for it with a parked car ahead, slows in time to stop behind that one',async()=>{
+    const r=await meet('cookstown-1',{x:-474.5,z:461.5},0,'sandholes-road-1075604897',42,6);
+    expect(r.by).toBe(true);
+    expect(r.gap).toBeGreaterThan(.5);
+    expect(r.parked).toBeGreaterThan(.1);
+  },120_000);
   // Two one-way roads drawn to meet a two-way one at a point: both ways pinch in to it.
   it.each([['tilbury-1','Marshfoot Road',{x:394,z:-674.2},'marshfoot-road-103581677',26,10],['stafford-2','Doxey Road',{x:-336.2,z:224.7},'doxey-road-39358380',24,7.5]] as const)('moves over where the two ways run closer than their lanes (%s, %s: stopped 0.1 m apart)',async(id,_,at,road,far,speed)=>{
     const r=await meet(id,at,0,road,far,speed);
