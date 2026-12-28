@@ -18,7 +18,7 @@ it.each([
   expect((await between(route,x,z,eyes)).hidden).toEqual([]);
 },60_000);
 it.each([
-  ['portsmouth-1',-647.29,-453.1,[[-624.32,-443.56],[-620.62,-440.2],[-616.92,-436.84]]],
+  ['portsmouth-1',-650.58,-454.28,[[-626.91,-445.91],[-623.21,-442.55],[-619.51,-439.19]]],
   ['livingston-1',-913.82,95.24,[[-933.82,111.29],[-938.21,113.68],[-942.6,115.98]]],
 ] as [string,number,number,[number,number][]][])('no lamp post stands before a light: %s',async(route,x,z,eyes)=>{
   expect((await between(route,x,z,eyes)).hidden).toEqual([]);
