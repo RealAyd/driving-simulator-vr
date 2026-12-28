@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: arrivals-measure-pair
+  group: arrivals-measure-bench
   cancel-in-progress: true
 
 jobs:
@@ -30,12 +30,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: tools/measure/pair.sh "$PART" 4
+      - run: tools/measure/bench.sh "$PART" 4
         env:
           PART: ${{matrix.part}}
           OUT: /tmp/measure
-          A: 0eb3cff6e1745bfe83524ad80977714c9a60e2bb
-          B: a18bf2ce0cb9bba5f4db33625e16d4447d7bc71f
+          P: 09e477809db4cc5e4e3711438c0db125acb09e1a
+          K: d9c51c99350413ab5b2c067267a2123f400834cf
       - uses: actions/upload-artifact@v4
         if: always()
         with:
