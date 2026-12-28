@@ -444,12 +444,11 @@
   ]
  },
  "kettering-2": {
-  "share": 0.96,
-  "known": 4,
+  "share": 0.83,
+  "known": 3,
   "challenges": [
    "pytchley-lane-emerge",
-   "barton-mini",
-   "windmill-lights",
+   "london-mini",
    "a509-roundabout"
   ]
  },
@@ -4205,11 +4204,10 @@
   ]
  },
  "monmouth-4": {
-  "share": 0.51,
-  "known": 2,
+  "share": 0.63,
+  "known": 1,
   "challenges": [
-   "a40-roundabout",
-   "dixton-roundabout"
+   "dixton-pedestrian"
   ]
  },
  "monmouth-5": {

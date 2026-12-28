@@ -355,8 +355,6 @@ export const SAY_EARLIER:ReadonlyMap<string,number>=new Map([
   ['kendal-oxenholme-road-1/whinlatter-mini',6],
   ['kettering-1/pytchley-pull-up',24],
   ['kettering-1/sussex-emerge',20],
-  ['kettering-2/windmill-lights',18],
-  ['kettering-2/windmill-pull-up',48],
   ['kings-lynn-2/hansa-lights',8],
   ['kingussie-1/high-lights',24],
   ['kingussie-1/spey-pull-up',48],
