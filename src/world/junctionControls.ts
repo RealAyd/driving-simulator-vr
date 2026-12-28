@@ -51,6 +51,9 @@ export interface JunctionMouth{
   across?:{edge?:readonly number[];ahead?:readonly number[];span:readonly [number,number]};
 }
 
+/** A side road that comes out on another near where the map cuts that one: its end is this near the other's middle, and at least this far from the
+ * cut (metres; nearer, the two are taken to meet at the cut itself). */
+const JOINED=.5,BY_CUT=1.5;
 /** How far from straight on the main road may bend at a junction it is split at, and how far off it a side road comes in. */
 const STRAIGHT=40*Math.PI/180,ASIDE=35*Math.PI/180;
 /** Service roads and car park aisles: a road that runs on into one at a corner does not give way to it. */
@@ -308,6 +311,15 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
           [main,main2]=told.to.map(id=>location.roads.find(r=>r.id===id)!) as [Road,Road?];
           mainHalf=roadHalfWidth(main);
         }
+      }
+      // (Or one it comes out on just by where the map cuts that one: Goodmayes, Holly Lane. Not a turning head of the same street, nor at lights.)
+      if(!main&&!ring)for(const o of roadsNear(location.roads,end.x,end.z)){
+        if(o===piece||o===whole?.on||o.level!==road.level||o.name===piece.name||!nearRoad(o,end.x,end.z,JOINED))continue;
+        const s=sampleRoad(o,end.x,end.z),from=Math.min(s.along,roadLength(o)-s.along);
+        if(s.distance>=JOINED||from<BY_CUT||from>=3||location.signals.some(g=>g.stops.some(q=>q.roadId===o.id&&Math.abs(q.along-s.along)<20)))continue;
+        // (And that one goes on past the cut: where it only starts there, the two are one street round a corner. Bletchley, Jemima Way.)
+        if(joined(o,s.along>from).every(a=>a.road===o||a.road===piece))continue;
+        if(!main||s.distance<sampleRoad(main,end.x,end.z).distance){main=o;mainHalf=roadHalfWidth(o)}
       }
       if(!main)continue;
       if(!mapped&&!told&&!rings.some(g=>[...g.roads].some(r=>nearRoad(r,end.x,end.z,SLIP_END*2)&&sampleRoad(r,end.x,end.z).distance<SLIP_END*2))&&carriesOn(piece,atEnd,main,armsOf))continue;
