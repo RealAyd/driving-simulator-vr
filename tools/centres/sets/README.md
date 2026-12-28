@@ -34,3 +34,20 @@ What a person still reads: the pictures of every question (`tools/looks/README.m
 A set not made: `--only 10 --seed 5 --ways 120` looks at other ways round.
 
 `<scratch>/<centre>.log.json` has every try and why it failed. A scenario's key (the junction, the way through it, the road user) is what "the same scenario" means.
+
+## Known gaps
+
+Found in the pictures of sets that had passed every check (27 and 28 December 2026). None is looked for yet; each set was taken out or mended by hand. To be built in once the lists are done, each with a case that fails without it.
+
+| What gets through | Where it was | A check that would find it |
+| --- | --- | --- |
+| The car waits to turn far short of the opening, on a bend: no road beside it to be seen | Oxford Cowley 3 (25 m), Irvine 2 (36 m) | From the wait to the end of the road turned into, or to who is crossing it: over 20 m. All in the app are under 19 |
+| An exit of a roundabout counts as another scenario than the next exit of it | Lichfield 4 | By the give way line and who is met, not the road left by, as `contentSets.test.ts` has it |
+| Two people step out at one place in one set | Omagh 3 (4 m apart, from either side) | Two of a kind within 25 m in a set |
+| "Give way line" said at a STOP line | Oswestry 4 | The mouth's kind (`junctionMouths`) against the words |
+| The person still crossing on green is beside the car, walking away | Loughborough 5 (1.4 m to the side) | Over 1 m from the car's middle, going away, as it is asked |
+| Everyday traffic stands between the car and what the question is about | Widnes 6 (a bus before the parked van) | A vehicle in the car's lane before it, as `tools/looks/marks.mjs` counts |
+| "Go" with an everyday car coming near in the lane to be joined | Wellingborough 4, Grantham Somerby 5 | Everyday traffic under 7 s away on a way that meets the car's. `"laneClear": true` on the scenario cures it |
+| Practised by itself with traffic, a scenario asks "go" late with a car close by, or takes a minute or more to come | Southampton Maybush 4, Oxford Cowley 3 | `drive({}, <its index>, 30, <seed>, route)`, five seeds: when the first question comes, and who is near at "go" |
+| A "meeting" question is asked 6 m before the stop: held up a little, the car is standing | Grantham Somerby 5 and 6, Lowestoft 6 | Asked further back; the distances are being tried |
+| Cars parked just past a junction leave room for one: a queue there, or a car round them into a question's own | Lowestoft 4, Leicester Wigston 3 | Parked cars within 60 m past a junction the set goes through, on a road with room for one beside them |
