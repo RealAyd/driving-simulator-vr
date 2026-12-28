@@ -506,5 +506,7 @@
   "lemna-road-1168421424": {"node": 615170837, "along": 11.3, "long": 15, "lights": "out"},
   "hanbury-drive-1260526616": {"node": 5657597930, "along": 12, "long": 16.7},
   "a1008-4967532": {"node": 9829202749, "along": 3.3, "long": 15.8},
-  "new-wanstead-1069078364": {"node": 12243620, "along": 1.6, "long": 11.6, "lights": "out"}
+  "new-wanstead-1069078364": {"node": 12243620, "along": 1.6, "long": 11.6, "lights": "out"},
+  "old-budbrooke-road-1429239567": {"node": 2619861594, "along": 14.4, "long": 17.5},
+  "vittle-drive-921240383": {"node": 8553171198, "along": 17.8, "long": 24.1}
 }
