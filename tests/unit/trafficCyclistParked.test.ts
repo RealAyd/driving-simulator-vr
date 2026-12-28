@@ -5,24 +5,25 @@ import {ALL_ROUTES} from '../../src/decision/routes';
 import {overlapDepth} from '../../src/world/obstacles';
 
 // Belfast, a free drive: a cyclist by the kerb is in line with the cars parked there, and rode through one after another at 6.5 m/s.
-it('a cyclist in a free drive goes round a car parked at the kerb, not through it',async()=>{
+// Gillingham: a bus did, through eight in a row.
+it.each(['cycle','bus'] as const)('a %s in a free drive goes round a car parked at the kerb, not through it',async kind=>{
   const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='chippenham-1')!),road=place.roads.find(r=>r.id==='woodlands-road-1491848944')!;
   const parked:Array<{x:number;z:number;heading:number;halfWidth:number;halfLength:number}>=[],learner={pose:{position:{x:9000,y:0,z:9000},heading:0},speed:0};
-  const traffic=new Traffic(place,{count:1,buses:0,cycles:1,busStops:[],parked,learner:()=>learner,seed:1,oncoming:false,careful:false,motorbikes:false,range:20_000});
+  const traffic=new Traffic(place,{count:1,buses:kind==='bus'?1:0,cycles:kind==='cycle'?1:0,busStops:[],parked,learner:()=>learner,seed:1,oncoming:false,careful:false,motorbikes:false,range:20_000});
   traffic.fixedUpdate(1/60);
   const inner=traffic as unknown as {drivers:Array<Record<string,unknown>&{s:number;car:Traffic['cars'][number]}>;legOf(road:object,dir:1|-1,at:undefined,kind:string):{lane:number};place(d:object):void;wayAt(d:object,s:number):{x:number;z:number;dir:{x:number;z:number}}};
-  const d=inner.drivers[0]!,leg=inner.legOf(road,1,undefined,'cycle');
-  expect(d.car.kind).toBe('cycle');
+  const d=inner.drivers[0]!,leg=inner.legOf(road,1,undefined,kind);
+  expect(d.car.kind).toBe(kind);
   Object.assign(d,{leg,s:15,lat:leg.lane,next:null,upcoming:undefined,via:undefined,bend:undefined,backing:undefined,yieldTo:undefined,waited:0});
   d.car.speed=5;d.car.visible=true;inner.place(d);
   const w=inner.wayAt(d,40),car={x:w.x+w.dir.z*leg.lane,z:w.z-w.dir.x*leg.lane,heading:Math.atan2(w.dir.x,-w.dir.z),halfWidth:.9,halfLength:2.2};
   parked.push(car);d.parked=undefined;
   let deepest=-9;
-  for(let k=0;k<15*60&&d.s<48;k++){
+  for(let k=0;k<25*60&&d.s<50;k++){
     traffic.fixedUpdate(1/60);
     const {position:p,heading}=d.car.pose;
-    deepest=Math.max(deepest,overlapDepth({id:'cycle',cx:p.x,cz:p.z,heading,halfW:d.car.halfWidth,halfD:d.car.halfLength},{id:'parked',cx:car.x,cz:car.z,heading:car.heading,halfW:.9,halfD:2.2}));
+    deepest=Math.max(deepest,overlapDepth({id:kind,cx:p.x,cz:p.z,heading,halfW:d.car.halfWidth,halfD:d.car.halfLength},{id:'parked',cx:car.x,cz:car.z,heading:car.heading,halfW:.9,halfD:2.2}));
   }
-  expect(d.s,'on past it').toBeGreaterThan(45);
+  expect(d.s,'on past it').toBeGreaterThan(48);
   expect(deepest,'into the parked car (metres; less than none: clear of it)').toBeLessThan(0);
 },60_000);
