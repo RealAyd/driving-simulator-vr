@@ -56,7 +56,7 @@ if(args[0]==='--fetch'){
 
 const flag=args.indexOf('--json'),json=flag<0?null:args.splice(flag,2)[1];
 if(!args.length){console.log('node tools/centres/banned_turns.mjs <set ids|all> [--json file] | --fetch [file]');process.exit(2)}
-const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{RoadNetwork}=await E.L('/src/test/route.ts'),{parseLocation}=await E.L('/src/contracts/index.ts'),{PLAN_REACH}=await E.L('/src/decision/plan.ts'),{bansAt,middleOf,bannedTurns}=await E.L('/tools/centres/bannedTurns.mjs');
+const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{RoadNetwork}=await E.L('/src/test/route.ts'),{parseLocation}=await E.L('/src/contracts/index.ts'),{PLAN_REACH=12000}=await E.L('/src/decision/plan.ts'),{bansAt,middleOf,bannedTurns}=await E.L('/tools/centres/bannedTurns.mjs');
 const data=JSON.parse(fs.readFileSync(FILE,'utf8')),ids=args.flatMap(a=>a.split(',')).filter(Boolean),none=ids.filter(i=>i!=='all'&&!ALL_ROUTES.some(r=>r.id===i));
 if(none.length){console.log(`no such set: ${none.join(', ')}`);await E.vite.close();process.exit(2)}
 const found=[];let at='',net,bans;
