@@ -746,6 +746,8 @@ export class Traffic implements SimModule{
   private readonly passing:ReadonlySet<string>;
   /** Where traffic stops for people on a zebra. */
   private readonly zebraLines:readonly ZebraLine[];
+  /** And the lines of every crossing, whether anyone is there or not: no cyclist is passed short of one. */
+  private readonly crossingLines:readonly ZebraLine[];
   private readonly works:readonly Works[];
   /** Whether anybody, the learner too, is between the two ends of these works (their lights ask). */
   inWorks(w:Works):boolean{
@@ -760,7 +762,7 @@ export class Traffic implements SimModule{
     const location=this.location=drivingView(place);
     this.halfArms=halfArms(place);
     this.passing=passingRoads(place);
-    this.zebraLines=zebraLines(place);
+    this.zebraLines=zebraLines(place);this.crossingLines=zebraLines(place,true);
     this.seed=options.seed??20261021;
     // Nodes: junctions, then road ends (merged where they meet, within 3 m).
     for(const j of location.junctions){this.nodes.push({x:j.position.x,z:j.position.z,junction:true,radius:j.radius});this.ends.push([]);this.comes.push([]);this.minis.push(j)}
@@ -1399,9 +1401,9 @@ export class Traffic implements SimModule{
 
   /** Whether the learner's car, going its way, comes by the end of this one's road from the other side, not far off: round a bend it is not to be seen
    * coming until too late to stop (Isleworth 1, Dawes Avenue; Hastings 1, Pine Avenue). */
-  private meetsLearner(d:Driver,learner:{speed:number},planned:{path:readonly Vec2[];s:number},within=MEETS):boolean{
+  private meetsLearner(d:Driver,learner:{speed:number},planned:{path:readonly Vec2[];s:number},within=MEETS,leg=d.leg):boolean{
     if(learner.speed<1)return false;
-    const point=d.leg.points.at(-1)!,way=endDir(d.leg),sums=routeSums(planned.path);
+    const point=leg.points.at(-1)!,way=endDir(leg),sums=routeSums(planned.path);
     for(let i=pieceAt(sums,planned.s);i<planned.path.length&&sums[i-1]!<planned.s+within;i++){
       const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
       if(Math.hypot(b.x-point.x,b.z-point.z)<BY_TURN&&(b.x-a.x)*way.x+(b.z-a.z)*way.z<-.5*l)return true;
@@ -3481,6 +3483,12 @@ export class Traffic implements SimModule{
       // mainRoadComing). (Not one following this car in, behind it.)
       const onward=d.leg.road&&remaining<SIGNAL_AHEAD&&d.upcoming?.road&&this.runsOn(d.leg,d.upcoming)?d.upcoming:null;
       if(onward)target=Math.min(target,Traffic.bendSpeed(turnBetween(endDir(d.leg),startDir(onward))),Math.sqrt(this.onTo(onward,car.kind,learner)**2+2*LINE_DECEL*remaining));
+      // (And to turn right off that next piece, with the learner's car coming: from its start on, 18 m, it was in the learner's lane before it had stopped.
+      // Isleworth 2, London Road.)
+      if(onward?.exit&&onward.rightTurn&&planned&&!d.waved){
+        const toTurn=remaining+onward.lengths.at(-1)!-TURN_ROOM/2;
+        if(toTurn<DECIDES&&this.meetsLearner(d,learner,planned,MEETS,onward))target=Math.min(target,Math.sqrt(CORNER**2+2*LINE_DECEL*Math.max(0,toTurn)));
+      }
       const othersComing=(point:Vec2,reach:number)=>this.others.some(o=>{
         if(o.speed<.3)return false;
         const op=o.pose.position,dx=point.x-op.x,dz=point.z-op.z,r=Math.hypot(dx,dz);
@@ -3806,7 +3814,8 @@ export class Traffic implements SimModule{
       };
       // (Nor short of lights, those in the middle of a road too, whatever they show: round one waiting at a red, cars stood in a row on the wrong
       // side of the road, and came back in by the learner's car. Stafford 2, Doxey Road.)
-      const lightsBy=(far:number)=>this.lights.some(st=>{
+      // (Nor short of a crossing, a zebra or any other: Highway Code rule 191.)
+      const crossingBy=(far:number)=>[...this.lights,...this.crossingLines].some(st=>{
         const dx=st.lane.x-pos.x,dz=st.lane.z-pos.z,on=dx*fwd.x+dz*fwd.z;
         return on>0&&on<far&&Math.abs(dx*fwd.z-dz*fwd.x)<6&&Math.sin(st.heading)*fwd.x-Math.cos(st.heading)*fwd.z>.8;
       });
@@ -3817,7 +3826,7 @@ export class Traffic implements SimModule{
         if(along<-(car.halfLength+2)||along>30||Math.cos(o.car.pose.heading-car.pose.heading)<.8||Math.abs(left)>3)continue;
         // (Already alongside: carry on past it. On a road too narrow for that room, it waits behind.)
         const past=d.lat+left-(CYCLE.halfWidth+car.halfWidth+CYCLE_ROOM);
-        if(along<car.halfLength+1||(past>-(roadHalfWidth(d.leg.road)-car.halfWidth)&&!oncoming.some(x=>x.along<along+70)&&(this.options.careful||!this.learnerMeets(d,learner,along+70))&&remaining>along+25&&!lightsBy(along+25)&&pullsIn(o,along+CYCLE.halfLength)))
+        if(along<car.halfLength+1||(past>-(roadHalfWidth(d.leg.road)-car.halfWidth)&&!oncoming.some(x=>x.along<along+70)&&(this.options.careful||!this.learnerMeets(d,learner,along+70))&&remaining>along+25&&!crossingBy(along+25)&&pullsIn(o,along+CYCLE.halfLength)))
           want=Math.min(want,past);
       }
       const tuckIn=d.leg.road?Math.min(d.leg.lane+TUCK,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1):d.leg.lane;
