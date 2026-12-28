@@ -256,7 +256,8 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(989.5,-209.7),
       starts:[{actor:'wood-roundabout-car',at:p(989.5,-209.7),delay:0}],
       endAt:p(940.2,-315.9),
-      quiet:[{x:931,z:-282,radius:13},{x:951,z:-257,radius:14},{x:945,z:-330,radius:22}],
+      // (South Marshall Street further back too: one ahead of the learner went in and right round, and was in front as the question came.)
+      quiet:[{x:931,z:-282,radius:13},{x:951,z:-257,radius:14},{x:972,z:-232,radius:20},{x:945,z:-330,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(957.8,-250.2)},frame:{yaw:0,pitch:22},state:'On South Marshall Street, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(936.9,-268.7)},when:{actor:'wood-roundabout-car',at:p(938.3,-294.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
