@@ -261,6 +261,35 @@ describe('someone on foot, far up the road',()=>{
     }
   });
 
+  /** Where someone or something shows in the whole picture, the part under the question too: from there, so far to its side and so high. */
+  const shownAt=(shot:Shot,p:{x:number;z:number},l:Lens,side:number,y:number)=>{const e=shotEye(shot),d=Math.hypot(p.x-e.x,p.z-e.z),q=onScreen(e,shot.look,{x:p.x-(p.z-e.z)/d*side,y,z:p.z+(p.x-e.x)/d*side},lensOf(shot,l));return !!q&&Math.abs(q.x)<1&&Math.abs(q.y)<1};
+  it('drawn larger, no post stands within a few metres of the camera, nor under the question (Grantham 4, Harrowby Lane)',()=>{
+    const [,free,l]=SCREENS[0]!,clear=frameQuestion(frame,about(ahead,true),free,l)!,e=shotEye(clear),half=Math.tan(lensOf(clear,l).halfAcross);
+    for(const x of [-.3,-.5,-.7]){
+      // (Five metres in front of the camera, so far to the left in its picture.)
+      const f={x:clear.look.x-e.x,z:clear.look.z-e.z},n=Math.hypot(f.x,f.z),k=x*half*5,post:Tall={x:e.x+f.x/n*5-f.z/n*k,z:e.z+f.z/n*5+f.x/n*k,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true,out:'lamp-1'};
+      expect([.3,1.5,3].some(y=>shownAt(clear,post,l,0,y))).toBe(true);
+      const shot=frameQuestion(frame,about(ahead,true),free,l,[post])!,c=shotEye(shot);
+      expect(Math.hypot(post.x-c.x,post.z-c.z)<8&&!leaveOut(shot,about(ahead,true),free,l,[post]).has('lamp-1')&&[.3,1.5,3].some(y=>shownAt(shot,post,l,0,y)),`post at ${x}`).toBe(false);
+      expect(pixels(shot,ahead,l,390)).toBeGreaterThan(20);
+    }
+  });
+  it('drawn larger, nobody near the camera is cut by the edge of the picture (Dundee 1, the crossing)',()=>{
+    const [,free,l]=SCREENS[0]!,at={x:.36,z:-29.79},post=(x:number,z:number,half:number,height:number,more:Partial<Tall>={}):Tall=>({x,z,halfWidth:half,halfDepth:half,heading:1.53,height,from:0,thin:true,...more}),walker={x:-3.14,z:11.66};
+    const light=(x:number,z:number,id:string,faces:Array<{x:number;z:number}>)=>lightsInTheWay([{x,z,id,faces}]),light1=light(-2.02,-27.1,'a',[{x:0,z:1},{x:-.01,z:-1}]).slice(0,1);
+    const things=[post(-12.86,-28.88,.25,2.07,{out:'tree-1'}),post(-2.04,-1,.2,6,{out:'lamp-1'}),post(7.1,-41.47,.2,6,{out:'lamp-2'}),post(7.59,-11.6,.08,3.1,{sign:true}),...light1,...light(7.14,-32.5,'b',[{x:-.01,z:-1},{x:0,z:1}]),
+      ...inTheWay([{...walker,heading:0,halfWidth:.25,halfLength:.25,height:1.75,out:'person-1'}])];
+    const shot=frameQuestion({yaw:0,pitch:52,shift:-6},{at,meets:at,way:[{x:0,z:-3},{x:0,z:-8}],into:null,foot:true,also:[{x:-2.02,z:-27.1,y:2.58,told:true}]},free,l,things)!,shows=[-.2,.2].flatMap(k=>[.05,.9,1.7].map(y=>shownAt(shot,walker,l,k,y)));
+    expect(new Set(shows).size).toBe(1);
+    expect(pixels(shot,at,l,390)).toBeGreaterThan(24);
+  });
+  it('drawn larger, no part of them is behind a post (Knaresborough 1, the York Road lights)',()=>{
+    const [,free,l]=SCREENS[0]!,at={x:-3.4,z:-56.71},light={x:-2.23,z:-43.66},pole=lightsInTheWay([{...light,id:'a',faces:[{x:0,z:1}]}]).slice(0,1);
+    const shot=frameQuestion({yaw:0,pitch:52,shift:-6},{at,meets:at,way:[{x:0,z:-3},{x:0,z:-8}],into:{x:-9.12,z:-52.06},foot:true,also:[{...light,y:2.58,told:true}]},free,l,pole)!,e=shotEye(shot),d=Math.hypot(at.x-e.x,at.z-e.z);
+    for(const k of [-.2,0,.2])for(const y of [.4,1,1.6])expect(standsBetween(e,{x:at.x-(at.z-e.z)/d*k,y,z:at.z+(at.x-e.x)/d*k},pole)).toBe(false);
+    expect(pixels(shot,at,l,390)).toBeGreaterThan(24);
+  });
+
   // (Aberystwyth 4, Skinner Street: a house on the corner between the car and the street on its left.)
   const street=[8,12,16,20,24].map(d=>({x:-d,z:-8})),row=(x:number,z:number,wide:number,deep:number):Tall=>({x,z,halfWidth:wide,halfDepth:deep,heading:0,height:7,from:0}),houses=[row(-10.4,14.5,6.1,16.5),row(18,2,6,23)];
   const turning={at:{x:-6.2,z:-5.2},meets:{x:-6.2,z:-7.2},way:[{x:0,z:-3},{x:-.3,z:-5},{x:-1.4,z:-6.6},{x:-3,z:-7.8},{x:-6,z:-8.2}],into:{x:-11,z:-8},gone:true};
