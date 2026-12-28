@@ -32,12 +32,12 @@ const work=k=>LOOK+room[k].room*A_SET,
   most=k=>Math.max(0,Math.min(room[k].room,MOST-room[k].have));
 /** The centres in `n` lists (but those made apart, first, and one not on offer) of about equal work: in the order of content/centres/BUILD_ALL.md (`order`; 0: built
  * before that list), each to the list with least. In a list, those with a `turn` come first, in that order,
- * and last those whose map gets more traffic lights (`lights`): --list leaves these out where the lights are not in yet (content/lights.json), but for --lights. Who is in which list never changes: shared out by all the sets a centre has room for, whatever it may have for now. */
+ * and last those whose map gets more traffic lights (`lights`): --list leaves these out where the lights are not in yet (content/lights.json), but for --lights. One not on offer (`off`: not in content/sets/list.json, the owner's decision) is in none, and moves no other. Who is in which list never changes: shared out by all the sets a centre has room for, whatever it may have for now. */
 export function lists(n){
   const out=Array.from({length:n},()=>({centres:[],minutes:0}));
   for(const k of Object.keys(room).filter(k=>!room[k].apart&&!room[k].held&&room[k].have<10).sort((a,b)=>room[a].order-room[b].order||work(b)-work(a)||(a<b?-1:1))){const l=out.reduce((a,b)=>b.minutes<a.minutes?b:a);l.centres.push(k);l.minutes+=work(k)}
   const last=k=>room[k].lights?100:room[k].turn??99;for(const l of out)l.centres.sort((a,b)=>last(a)-last(b));
-  for(const l of out){l.centres=l.centres.filter(k=>room[k].have<MOST);l.minutes=l.centres.reduce((n,k)=>n+LOOK+most(k)*A_SET,0)}
+  for(const l of out){l.centres=l.centres.filter(k=>room[k].have<MOST&&!room[k].off);l.minutes=l.centres.reduce((n,k)=>n+LOOK+most(k)*A_SET,0)}
   return out;
 }
 if(has('lists')){
