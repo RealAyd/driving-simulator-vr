@@ -183,7 +183,8 @@ export class FreeDriveAssist{
     const first=path[0]!,gap=(first.x-x)*Math.sin(pose.heading)-(first.z-z)*Math.cos(pose.heading);
     // (Nor on to a way that sets off across the car's from well away from it: just out of a turn it was that of the road crossing there, and
     // the car swerved for it, over the kerb. The way it is on, while there is any left. Exeter, Bad Homburg Way; Aylesbury, Coldharbour Way.)
-    if(onPath&&!changed&&this.assist.length-along>TURN_AHEAD&&Math.hypot(first.x-x,first.z-z)>AWAY&&setsOffAcross(pose.heading,path))return;
+    // (To its last metre where it is one to stop at the end of, but for a way that begins ahead of the car. Hydebank, Hospital Road.)
+    if(onPath&&!changed&&(this.ends&&gap<=START_GAP||this.assist.length-along>TURN_AHEAD)&&Math.hypot(first.x-x,first.z-z)>AWAY&&setsOffAcross(pose.heading,path))return;
     if(gap>START_GAP)path.unshift({x,z});
     this.assist.setPath(path);
     this.assist.placedAt(0);
@@ -205,7 +206,7 @@ export class FreeDriveAssist{
     const avoid=new Set<string>();
     let turnAt:number|null=null,ends=false,path:Vec2[]=[],legs:RouteLeg[]=[],tight:number|null=null,furthest=-1;
     for(let tries=0;tries<OTHER_WAYS;tries++){
-      const way=this.net.wayAhead(pos,turn,undefined,undefined,Math.max(0,Math.max(0,speed*speed-TURN_SPEED*TURN_SPEED)/(2*TURN_BRAKING)-room),avoid);
+      const way=this.net.wayAhead(pos,turn,undefined,undefined,Math.max(0,Math.max(0,speed*speed-TURN_SPEED*TURN_SPEED)/(2*TURN_BRAKING)-room),avoid,true);
       const onRoad=(x:number,z:number)=>surfaceAt(this.net.location,x,z)?.kind==='carriageway';
       const along=before.length?joinLegs(before,way.legs):way.legs,all=ownWay(this.net.place,routeLanePath(along,this.parked,this.net.location.junctions,onRoad),this.parked);
       // (Up to there it is the route's, driven as it is.)
@@ -217,11 +218,15 @@ export class FreeDriveAssist{
       if(goes>furthest){furthest=goes;({turnAt,ends}=way);path=all;legs=along;tight=bad===null?null:bad+led}
       // (The turning signalled is the driver's own choice; a bend before it, or with none to take, is not: signalling left off a
       // roundabout, the car stood for good before a hairpin back round its island. Chichester, The Street.)
-      if(bad===null||way.turnAt!==null&&way.turnAt-TURN_AT<pathLength(line.slice(0,bad+1)))break;
+      if(bad===null&&!way.ends||way.turnAt!==null&&(bad===null||way.turnAt-TURN_AT<pathLength(line.slice(0,bad+1))))break;
       // The turn that bends there: the leg beginning nearest to it.
       let into:RouteLeg|null=null,near=TURN_AT;
-      for(const leg of way.legs.slice(1)){const p=pointAtAlong(leg.road,leg.from),d=Math.hypot(p.x-line[bad]!.x,p.z-line[bad]!.z);if(d<near){near=d;into=leg}}
-      if(!into||avoid.has(wayKey(into)))break;
+      // (Or, where it only ends, the road it ends in: another that leads on, if there is one.)
+      if(bad===null)into=way.legs.length>1?way.legs.at(-1)!:null;
+      else for(const leg of way.legs.slice(1)){const p=pointAtAlong(leg.road,leg.from),d=Math.hypot(p.x-line[bad]!.x,p.z-line[bad]!.z);if(d<near){near=d;into=leg}}
+      // (Taken again for want of another: none is left there, so another way at the junction before. Hydebank, Hospital Road.)
+      for(let k=into?way.legs.indexOf(into):0;into&&avoid.has(wayKey(into));)into=--k>0?way.legs[k]!:null;
+      if(!into)break;
       avoid.add(wayKey(into));
     }
     return {path,legs,turnAt,ends,tight};
