@@ -85,7 +85,9 @@ describe('fetching a set',()=>{
     expect(asked.filter(n=>n==='markings')).toHaveLength(2);
   });
   it('gives every route on a scene, and the scene does not wait for the set nor the set for the scene',async()=>{
-    expect((await server().loader.onScene('brentwood-routes')).map(r=>r.id)).toEqual(['brentwood-1','brentwood-2']);
+    const brentwood=(await server().loader.onScene('brentwood-routes')).map(r=>r.id);
+    expect(brentwood.slice(0,2)).toEqual(['brentwood-1','brentwood-2']);
+    expect(brentwood).toEqual(DECISION_ROUTES.filter(r=>r.scene==='brentwood-routes').map(r=>r.id));
     expect(await server().loader.onScene('nowhere')).toEqual([]);
     const order:string[]=[];
     const stage=new Promise<{actors:unknown[]}>((_,no)=>setTimeout(()=>{order.push('set');no(new Error('no set'))},5));
