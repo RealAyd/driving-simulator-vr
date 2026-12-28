@@ -36,10 +36,10 @@ if(process.argv[5]==='each'){
   const all=process.argv[3].split(','),tests=all.filter(d=>!d.includes(':')),runs=all.filter(d=>d.includes(':')).map(d=>d.split(':')).map(([id,p])=>({tool:'drives',cmd:`ROUTES=${id} npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=7200000 -t '${p==='skip'?'with Skip ahead':`pattern ${p}\\)`}'`})),n=Math.ceil(runs.length/3);
   console.log(JSON.stringify([...Array.from({length:n},(_,k)=>({name:`each-${k+1}`,browser:false,run:runs.filter((_,i)=>i%n===k)})),...tests.map(f=>({name:`browser-${f}`,browser:true,run:[{tool:'browser',cmd:`npx playwright test ${f}`}]}))]));process.exit(0);
 }
-// (`sets` for the others: these routes alone, in every pattern, six to a machine: new ones, soon known.)
-if(process.argv[5]==='sets'){
+// (`sets` for the others: these routes alone, in every pattern, six to a machine: new ones, soon known. `browser+sets`: the browser suite before them.)
+if(/^(browser\+)?sets$/.test(process.argv[5]??'')){
   const all=process.argv[3].split(','),six=Array.from({length:Math.ceil(all.length/6)},(_,k)=>all.slice(6*k,6*k+6));
-  console.log(JSON.stringify(six.map((ids,k)=>({name:`sets-${k+1}`,browser:false,run:[0,1,2].map(j=>ids.slice(2*j,2*j+2)).filter(two=>two.length).map(two=>({tool:'drives',cmd:`ROUTES=${two.join(',')} npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=7200000`}))}))));process.exit(0);
+  console.log(JSON.stringify([...process.argv[5]==='sets'?[]:PARTS.filter(p=>p.browser).map(p=>({name:p.name,browser:true,run:p.run})),...six.map((ids,k)=>({name:`sets-${k+1}`,browser:false,run:[0,1,2].map(j=>ids.slice(2*j,2*j+2)).filter(two=>two.length).map(two=>({tool:'drives',cmd:`ROUTES=${two.join(',')} npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=7200000`}))}))]));process.exit(0);
 }
 // (`final` for the others: every set once in pattern 14 and once in pattern 4, the named sets' own drives, the browser suite, and then Skip ahead.)
 if(process.argv[5]==='final'){
@@ -48,8 +48,10 @@ if(process.argv[5]==='final'){
 }
 // (`p14`, or `p4skip`, for the others: every drive of those patterns alone, the first of a pass where a mend may still come.)
 if(/^p(14|4skip)$/.test(process.argv[5]??'')){
+  // (All but these routes, where some are named: checked by themselves, or still to be mended.)
+  const not=(process.argv[3]||'').split(',').filter(Boolean),rest=r=>not.length?{...r,cmd:r.cmd.replace(/ROUTES=part:(\d+)\/(\d+)/,'ROUTES={others $1/$2}')}:r;
   const which=process.argv[5]==='p14'?'pattern 14\\)':'pattern 4\\)|with Skip ahead';
-  console.log(JSON.stringify(PARTS.filter(p=>/^drives-\d/.test(p.name)).map(p=>({name:`${process.argv[5]}-${p.name.slice(7)}`,browser:false,run:p.run.map(r=>({...r,cmd:`${r.cmd} -t '${which}'`}))}))));process.exit(0);
+  console.log(JSON.stringify(PARTS.filter(p=>/^drives-\d/.test(p.name)).map(p=>({name:`${process.argv[5]}-${p.name.slice(7)}`,browser:false,...(not.length?{not}:{}),run:p.run.map(rest).map(r=>({...r,cmd:`${r.cmd} -t '${which}'`}))}))));process.exit(0);
 }
 const routes=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(',').filter(Boolean):null,data=process.argv[6]?dataOf(process.argv[6].split(',').filter(Boolean)):[],from=routes?[...partsOf(routes,process.argv[4]),...data,...process.argv[5]?others(routes,process.argv[5]):[]]:process.argv[3]==='all'?PARTS.filter(p=>/^drives/.test(p.name)):PARTS;
 const only=process.argv[2]?new RegExp(process.argv[2]):/./,some=from.filter(p=>only.test(p.name));
