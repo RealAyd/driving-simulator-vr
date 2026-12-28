@@ -18,9 +18,9 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 6
       matrix:
-        part: [1,2,3,4]
+        part: [1,2,3,4,5,6]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,7 +30,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: tools/measure/bench.sh "$PART" 4
+      - run: tools/measure/bench.sh "$PART" 6
         env:
           PART: ${{matrix.part}}
           OUT: /tmp/measure
