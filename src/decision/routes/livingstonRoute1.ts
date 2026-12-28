@@ -48,6 +48,8 @@ export const LIVINGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:-36.4,z:59.1,headingDeg:133},
   through:pts([[-37.3,60.4],[7.2,105.4],[30.8,146.2],[68.3,247.2],[79.9,416],[-30.8,541.8],[-127,678.3],[-226.6,767.1],[-339.4,831.4],[-441.4,885.5],[-494.5,983.4],[-458,885.7],[-502.1,800.5],[-565.1,679.6],[-627.3,560.4],[-687.1,442.3],[-748.8,335.7],[-809.7,239.4],[-920.5,191.5],[-972.3,127.3],[-935.1,113.4],[-870.6,60.6],[-827.9,21.8],[-793.7,-1.8],[-736.4,-57.4],[-638.8,-111.1],[-484.5,-192.3],[-331.2,-275.4],[-220.3,-250.9],[-196,-206],[-114,-53],[8,17]]),
   shifts:[{from:p(-52.8,41.3),to:p(-38.3,36.6),left:-0.6},{from:p(-603.2,-131.4),to:p(-581.2,-143.2),left:0.5}],
+  // (The crossroads the learner's comes back to: everyday cars stood across each other's way there, in a ring that did not open.)
+  clear:[{x:-448,z:889,radius:18,from:p(-494.5,983.4),to:p(-470.9,857.4)}],
   actors:[
     {id:'grange-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GRANGE_PEDESTRIAN)},
     {id:'cousland-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(COUSLAND_MINI_CAR)},

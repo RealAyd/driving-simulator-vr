@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BUTTERFLY_RIGHT_CAR,CANAL_PEDESTRIAN,CANAL_ZEBRA_PEDESTRIAN,CYCLIST,PARK_EMERGE_CAR} from './newtownRoute1Paths';
+import {CANAL_PEDESTRIAN,CANAL_ZEBRA_PEDESTRIAN,CHAPEL_RIGHT_CAR,CYCLIST,PARK_EMERGE_CAR} from './newtownRoute1Paths';
 
 /**
- * Newtown, Canal Road and Pool Road: eight challenges on a loop from the test centre by Park Street: right on to New Church Street, the lights on New Road, a zebra crossing, pulling up and moving off on Canal Road, a pedestrian stepping out, right at the lights on to Pool Road, and right into Butterfly Lane across oncoming traffic. Chosen from the map and the published evidence (content/packs/newtown/ROUTES.md). Scene newtown-route-1
+ * Newtown, Canal Road and Pool Road: eight challenges on a loop from the test centre by Park Street: right on to New Church Street, the lights on New Road, a zebra crossing, right into Chapel Street across oncoming traffic, pulling up and moving off on Canal Road, a pedestrian stepping out, and right at the lights on to Pool Road. Chosen from the map and the published evidence (content/packs/newtown/ROUTES.md). Scene newtown-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -34,10 +34,10 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on New Road. They are red.'}},
   'canal-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-34.3,-34.1)},when:{actor:'canal-zebra-pedestrian',at:p(-84.5,-42.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Canal Road, the crossing just ahead.'}},
+  'chapel-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-379.4,-145.5)},when:{actor:'chapel-right-car',at:p(-409.3,-123.7)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting to turn right into Chapel Street.'}},
   'cambrian-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(72.6,222.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
-    state:'Approaching the lights on Cambrian Way. They are red.'}},
-  'butterfly-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-220.7,339.3)},when:{actor:'butterfly-right-car',at:p(-250.4,362.5)},frame:{yaw:-10,pitch:40,shift:-4},
-    state:'Waiting to turn right into Butterfly Lane.'}}
+    state:'Approaching the lights on Cambrian Way. They are red.'}}
 };
 
 export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -47,13 +47,13 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Newtown: Canal Road and Pool Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-413,z:348,headingDeg:27},
   through:pts([[-400,328],[-312,328],[-164,303],[19,268],[66,198],[50,116],[16,14],[-202,-130],[-411,-190],[-411,-190],[-197,-117],[163,-111],[429,-384],[420,-374],[143,-33],[50,116],[66,198],[19,268],[-164,303],[-312,328],[-417,360]]),
-  shifts:[{from:p(-270.6,299.4),to:p(-276.3,299.6),left:-0.6},{from:p(317.4,-227.1),to:p(330.7,-248.3),left:0.5}],
+  shifts:[{from:p(317.4,-227.1),to:p(330.7,-248.3),left:0.5}],
   actors:[
     {id:'park-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PARK_EMERGE_CAR)},
     {id:'canal-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CANAL_ZEBRA_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'canal-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CANAL_PEDESTRIAN)},
-    {id:'butterfly-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(BUTTERFLY_RIGHT_CAR)}
+    {id:'chapel-right-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(CHAPEL_RIGHT_CAR)}
   ],
   challenges:[
     {
@@ -242,6 +242,68 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
           explain:'Look both ways along the crossing, then go: the pedestrian was across.'
+        }
+      ]
+    },
+    {
+      id:'chapel-right',
+      turn:'right',
+      title:'Right turn across oncoming traffic',
+      where:'Frankwell Street, right into Chapel Street',
+      instruction:'Take the second road on the right, please.',
+      instructAt:p(-341.5,-177.7),
+      starts:[{actor:'chapel-right-car',at:p(-341.5,-177.7),delay:0}],
+      endAt:p(-407.4,-163),
+      quiet:[{x:-379,z:-146,radius:14},{x:-409,z:-124,radius:22},{x:-342,z:-178,radius:16}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-355.2,-166.1)},frame:{yaw:0,pitch:20},state:'On Frankwell Street.'},
+        centre:{pause:{kind:'stop',at:p(-379.4,-145.5)},when:{actor:'chapel-right-car',at:p(-409.3,-123.7)},frame:{yaw:0,pitch:32},
+          state:'Waiting to turn right into Chapel Street.'},
+        clear:{pause:{kind:'stop',at:p(-379.4,-145.5)},when:{actor:'chapel-right-car',at:p(-375,-153)},frame:{yaw:40,pitch:32},
+          state:'Still waiting to turn right.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+          ],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          next:{then:'centre'},
+          explain:'Interior and right mirrors, then signal right.'
+        },
+        {
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
+          rules:[
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The grey car was coming along Frankwell Street towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
+          ],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Wait: the grey car coming along Frankwell Street towards you has priority over you turning right.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['look-left','mirror-right'],
+          rules:[
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Chapel Street',
+              message:'Look into Chapel Street before you turn: someone may be walking across its mouth.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The grey car had gone by and nothing else was coming: this was the time to turn.'}}
+          ],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Check Chapel Street is clear, then turn: the grey car had gone by.'
         }
       ]
     },
@@ -458,69 +520,6 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
           explain:'Look right and left, then go: the lights were green and the way was clear.'
-        }
-      ]
-    },
-    {
-      id:'butterfly-right',
-      turn:'right',
-      title:'Right turn across oncoming traffic',
-      where:'New Road, right into Butterfly Lane',
-      instruction:'Take the next road on the right, please.',
-      instructAt:p(-157.9,303.6),
-      starts:[{actor:'butterfly-right-car',at:p(-157.9,303.6),delay:0}],
-      endAt:p(-244.4,322.5),
-      quietUntil:p(-317.7,324.9),
-      quiet:[{x:-221,z:339,radius:14},{x:-250,z:363,radius:22},{x:-158,z:304,radius:16},{x:-280,z:299,radius:36}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-180.6,309.7)},frame:{yaw:0,pitch:20},state:'On New Road.'},
-        centre:{pause:{kind:'stop',at:p(-220.7,339.3)},when:{actor:'butterfly-right-car',at:p(-250.4,362.5)},frame:{yaw:0,pitch:32},
-          state:'Waiting to turn right into Butterfly Lane.'},
-        clear:{pause:{kind:'stop',at:p(-220.7,339.3)},when:{actor:'butterfly-right-car',at:p(-211.7,325.7)},frame:{yaw:40,pitch:32},
-          state:'Still waiting to turn right.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
-          ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'centre'},
-          explain:'Interior and right mirrors, then signal right.'
-        },
-        {
-          id:'centre',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
-          neutral:['look-right','look-left','mirror-right'],
-          rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The grey car was coming along New Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
-              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
-          ],
-          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait: the grey car coming along New Road towards you has priority over you turning right.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-right','give-way','go'],
-          neutral:['look-left','mirror-right'],
-          rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Butterfly Lane',
-              message:'Look into Butterfly Lane before you turn: someone may be walking across its mouth.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and nothing else was coming: this was the time to turn.'}}
-          ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Check Butterfly Lane is clear, then turn: the grey car had gone by.'
         }
       ]
     }

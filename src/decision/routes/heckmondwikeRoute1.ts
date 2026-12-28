@@ -124,14 +124,14 @@ export const HECKMONDWIKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Pedestrian stepping out',
       where:'Birkhead Street, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(369.9,-0.9),
-      starts:[{actor:'birkhead-pedestrian',at:p(372.8,-1.4),delay:0}],
-      endAt:p(253.9,25.5),
-      quiet:[{x:296,z:12,radius:26}],
+      instructAt:p(364,0.2),
+      starts:[{actor:'birkhead-pedestrian',at:p(366.9,-0.3),delay:0}],
+      endAt:p(249.3,29.3),
+      quiet:[{x:290.1,z:13.1,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(339.3,3.9)},when:{actor:'birkhead-pedestrian',at:p(296.6,14.2)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(333.8,6.9)},when:{actor:'birkhead-pedestrian',at:p(290.7,15.3)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Birkhead Street.'},
-        held:{pause:{kind:'stop',at:p(315.9,9.4)},when:{actor:'birkhead-pedestrian',at:p(294.8,6.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(310,10.5)},when:{actor:'birkhead-pedestrian',at:p(289.1,7.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

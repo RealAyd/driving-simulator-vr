@@ -110,6 +110,8 @@ const PLATE_BOTTOM=1.8;
 const PLATE_BACK=[4.5,5.5,6.5,3.5,2.5,1.5,.5,0,7.5,8.5];
 /** Where across the pavement: at its back (metres in from there), else at the kerb (metres from it); not in people's way. */
 const PLATE_OFF=[-.3,.45];
+/** For as many places on the way in (2.5 m apart) as this a plate may pass before a light, seen round a corner, and stay where it is. */
+const A_MOMENT=3;
 /** Where none of those is clear of the lights: a little further in from the kerb or along the street. */
 const PLATE_WIDER={back:[...PLATE_BACK,9.5,10.5,11.5,12.5,13.5,14.5],off:[...PLATE_OFF,.8,1.2,-.7]};
 /** Mini-roundabout sign (diagram 611.1): 600 mm disc, lower edge 2.1 m above the footway. */
@@ -279,9 +281,15 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   const wereViews=location.signals.length?lightViews(location,planSignalPoles(new TrafficSignals(location).stops,(x,z)=>onRoad(location,x,z))):[];
   /** Whether a plate, its two posts counted with it, is before a near light for a good part of the way in, in any lane, or before a far one from the line. */
   // (From near the lights as they stand, round a corner too; and from the line, the far ones.)
-  const allViews=views.length?[...views,...roundViews(location)]:[];
-  const plateHides=(of:readonly LightView[],c:Vec2,posts:readonly Vec2[],normal:Vec2,width:number)=>hideTogether(of,c,facing=>[
-    {...c,half:width/2,from:PLATE_BOTTOM,to:PLATE_BOTTOM+PLATE_HEIGHT,normal},...posts.map(p=>({...p,half:.035,from:0,to:PLATE_BOTTOM+PLATE_HEIGHT,normal:facing}))]);
+  const round=views.length?roundViews(location):[],allViews=[...views,...round];
+  const plateHides=(of:readonly LightView[],c:Vec2,posts:readonly Vec2[],normal:Vec2,width:number,least?:number)=>hideTogether(of,c,facing=>[
+    {...c,half:width/2,from:PLATE_BOTTOM,to:PLATE_BOTTOM+PLATE_HEIGHT,normal},...posts.map(p=>({...p,half:.035,from:0,to:PLATE_BOTTOM+PLATE_HEIGHT,normal:facing}))],least);
+  /** How much nearer a place is to another street with a name than to the one a plate names (metres); 0: its own is the nearest. */
+  const astray=(c:Vec2,name:string)=>{
+    let own=Infinity,other=Infinity;
+    for(const r of roadsNear(location.roads,c.x,c.z))if(r.name){const far=sampleRoad(r,c.x,c.z).distance-roadHalfWidth(r);if(r.name===name)own=Math.min(own,far);else other=Math.min(other,far)}
+    return Math.max(0,own-other);
+  };
   const placed=new Set<string>();
   for(const e of ends){
     yield;
@@ -303,18 +311,22 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
         const c={x:p.x-p.direction.z*side*lateral,z:p.z+p.direction.x*side*lateral};
         const ends2=[-1,1].map(k=>({x:c.x+e.into.x*k*(width/2-.08),z:c.z+e.into.z*k*(width/2-.08)}));
         if(![c,...ends2].every(p=>onPavement(p)&&offRoad(p,.4)&&clearOfBuildings(p,room)&&clearOfFurniture(p,1,wasLit,wereStops))||
-          then&&hidesLight(c,left(e.into),width,PLATE_BOTTOM,PLATE_BOTTOM+PLATE_HEIGHT,wereViews)||now.length&&plateHides(now,c,ends2,left(e.into),width))continue;
+          now===allViews&&astray(c,text)>usual||then&&hidesLight(c,left(e.into),width,PLATE_BOTTOM,PLATE_BOTTOM+PLATE_HEIGHT,wereViews)||now.length&&plateHides(now,c,ends2,left(e.into),width))continue;
         return {c,ends2,d,side};
       }
       return null;
     };
-    // (First where it hides no light, as they stand now or stood; then none as they stand now, round a corner too. Else a little further off, and
-    // where there is no such place either, as good as there is near the corner.)
-    let at=find(allViews,!!views.length);
-    if(!at&&views.length){
-      at=find(allViews,false);
-      const near=at??find(views,true)??find(views,false)??find([],true);
-      at??=near&&(find(allViews,false,PLATE_WIDER)??near);
+    // (First where it hides no light, as they stand now or stood; then none as they stand now. Where those who come round a corner have it before a light
+    // for more than a moment, the nearest place that is clear for them too, on its own street, or a little further off; else as good as there is.)
+    // (On its own street, or as near it as with no lights there: at a tight corner another may be nearer.)
+    let usual=0;
+    let at=find(views,!!views.length)??(views.length?find(views,false):null);
+    if(views.length){
+      // (Looked for only where it may matter: how near its own street it would be with no lights.)
+      const off=at?astray(at.c,text):Infinity;
+      if(off>0){const free=find([],false);usual=free?astray(free.c,text)+.01:0}
+      const near=at??find([],true);
+      if(near&&(off>usual||plateHides(round,near.c,near.ends2,left(e.into),width,A_MOMENT+1)))at=find(allViews,true)??find(allViews,false)??find(allViews,false,PLATE_WIDER)??near;
     }
     if(!at)continue;
     const {c,ends2,d,side}=at,y=height(c);

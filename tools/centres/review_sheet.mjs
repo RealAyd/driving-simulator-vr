@@ -8,15 +8,14 @@
 //
 // The words are the route's; everything after "map:" and "who:" is measured from the scene and the planned way.
 import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
 import {engine,cumOf,at,project,dist,roadAt,hdg,sceneFeatures} from './draft/lib.mjs';
 
-const args=process.argv.slice(2),o=args.indexOf('--out'),dir=o<0?null:args.splice(o,2)[1];
-if(!args.length){console.error('Usage: node tools/centres/review_sheet.mjs <route-id> [...] [--out <dir>]');process.exit(2)}
-if(dir)fs.mkdirSync(dir,{recursive:true});
-const E=await engine();
-const {ALL_ROUTES}=await E.L('/src/decision/routes/index.ts');
-const {samples,metresToMeet}=await E.L('/src/decision/gap.ts');
-const {prepareRoundabouts}=await E.L('/src/world/roundabouts.ts');
+/** What a sheet is worked out with; `E`: draft/lib.mjs's engine, or the set builder's own. */
+export async function sheetKit(E){
+  const [{samples,metresToMeet},{prepareRoundabouts}]=await Promise.all([E.L('/src/decision/gap.ts'),E.L('/src/world/roundabouts.ts')]);
+  return {E,samples,metresToMeet,prepareRoundabouts};
+}
 
 const r0=Math.round,wrap=d=>((d+540)%360)-180;
 const nameOf=r=>r?.name??(r?`(unnamed: ${r.id.replace(/-\d+(-\w+)?$/,'')})`:'?');
@@ -38,11 +37,11 @@ const act=a=>A[a]??a;
 /** Where someone is from the driver's seat: ahead, left, right, behind (degrees off the way the car faces). */
 const side=b=>Math.abs(b)<25?'ahead':Math.abs(b)>155?'behind':b>0?(b>110?'behind right':b<60?'ahead right':'right'):(b<-110?'behind left':b>-60?'ahead left':'left');
 
-for(const id of args){
-  const route=ALL_ROUTES.find(r=>r.id===id);
-  if(!route){console.error(`no route ${id}`);process.exitCode=1;continue}
-  const {place:asMapped,keepClear}=await E.loadScene(route),place=prepareRoundabouts?.(asMapped)??asMapped;
-  const path=E.decisionPath(asMapped,route,keepClear),cum=cumOf(path),F=sceneFeatures(E,asMapped);
+/** A route's sheet, and each thing in it to look at with its scenario. `path`: its way, where that is planned already;
+ * `numbered`: each different marking by its number in sets.md. */
+export async function sheet({E,samples,metresToMeet,prepareRoundabouts},route,{path:planned=null,scene=null,numbered=false}={}){
+  const id=route.id,{place:asMapped,keepClear}=scene??await E.loadScene(route),place=prepareRoundabouts?.(asMapped)??asMapped,found=[];
+  const path=planned??E.decisionPath(asMapped,route,keepClear),cum=cumOf(path),F=sceneFeatures(E,asMapped);
   const stops=(asMapped.furniture??[]).filter(f=>f.kind==='bus-stop');
   const known=new Set(asMapped.roads.map(r=>r.name).filter(Boolean));
   const road=s=>roadAt(asMapped.roads,at(path,cum,s))?.road,head=s=>{const q=at(path,cum,s);return hdg(q.dx,q.dz)};
@@ -82,8 +81,12 @@ for(const id of args){
     if(sP-sI<28&&!/moving-off|move-off/.test(c.id)&&n>0&&said&&!/follow the road ahead|move off/i.test(said))flags.push(`said only ${r0(sP-sI)} m before the stop`);
     const text=[said,c.where,c.title,...Object.values(c.place).map(p=>p.state),...c.stages.flatMap(s=>[s.explain,...s.rules.map(r=>r.fault?.message)])].map(short).join(' | ');
     if(/[—–]/.test(text))flags.push('a long dash in the words');
-    const named=[...new Set([...text.matchAll(KIND)].map(m=>m[0].replace(/^(?:The|At|In|On|From|Into|Along|Up|Down|Past|Mirrors|Right|Left|Look|Turn|Take|After|Before|When|With|Your|Out|Of|To|And|For)\s+/,'')))];
-    for(const nm of named){if(known.has(nm))continue;const w=nm.split(' ').slice(-2).join(' ');if([...known].some(k=>k===w||k.endsWith(w)&&nm.endsWith(k)))continue;flags.push(`names "${nm}": not a road in this scene`)}
+    const named=[...new Set([...text.matchAll(KIND)].map(m=>m[0].replace(/^(?:The|At|In|On|From|Into|Along|Up|Down|Past|Mirrors|Right|Left|Look|Check|Turn|Take|After|Before|When|With|Your|Out|Of|To|And|For)\s+/,'')))];
+    // (KIND finds part of some names: "Boulevard" of Boulevard St Brieuc, "Drive" of The Drive, "Spring Gardens" of a name in two languages. Such
+    // a part is right where all of it stands inside a road's whole name, or its name in one of the languages, everywhere the words have it.)
+    const whole=[...known].flatMap(k=>[k,...k.split(' / ')]).map(k=>k.toLowerCase()),low=text.toLowerCase(),places=q=>{const l=[];for(let i=low.indexOf(q);i>=0;i=low.indexOf(q,i+1))if(!/[a-z]/.test(low[i-1]??' ')&&!/[a-z]/.test(low[i+q.length]??' '))l.push([i,i+q.length]);return l};
+    const inWhole=nm=>{const q=nm.toLowerCase(),around=whole.filter(k=>k.includes(q)).flatMap(places),all=places(q);return all.length>0&&all.every(([i,j])=>around.some(([a,b])=>a<=i&&j<=b))};
+    for(const nm of named){if(known.has(nm)||inWhole(nm))continue;const w=nm.split(' ').slice(-2).join(' ');if([...known].some(k=>k===w||k.endsWith(w)&&nm.endsWith(k)))continue;flags.push(`names "${nm}": not a road in this scene`)}
     for(const nm of named.filter(k=>known.has(k))){const d=Math.min(...asMapped.roads.filter(r=>r.name===nm).map(r=>roadDist(r,at(path,cum,sP))));if(d>220&&!short(c.where).includes(nm))flags.push(`names ${nm}, ${r0(d)} m away`)}
     for(const m of text.matchAll(/\b(\d0) ?mph\b/g))if(![limit(own),limit(there),limit(into)].includes(Number(m[1])))flags.push(`says ${m[1]} mph; the map has ${[...new Set([limit(own),limit(there),limit(into)])].join('/')}`);
     // Pulling up or moving off: what is close to the car there.
@@ -111,16 +114,28 @@ for(const id of args){
         ...oth.map(r=>`${r.id}=${r.fault.level}${r.needs?` (${act(r.action)} needs ${r.needs.map(act).join(' + ')})`:''}: ${short(r.fault.message)}`),...uns.map(r=>`UNSAFE ${act(r.action)}=${r.fault.level}: ${short(r.fault.message)}`),`explain: ${short(st.explain)}`];
       const says=[...new Set([...lines.join(' ').matchAll(KIND)].map(m=>m[0]))];
       out.push(`${st.id} (${pl.pause.kind}, right: ${st.safe})${line}`,`  state: ${short(pl.state)}`);
-      if(dir)out.push(`  marking: set ${setOf(lines.join('\n'),[...known].filter(k=>lines.join(' ').includes(k)),who?.name,`${id} ${c.id}/${st.id}`)}${says.length?`, names ${says.join(', ')}`:''}`);
+      if(numbered)out.push(`  marking: set ${setOf(lines.join('\n'),[...known].filter(k=>lines.join(' ').includes(k)),who?.name,`${id} ${c.id}/${st.id}`)}${says.length?`, names ${says.join(', ')}`:''}`);
       else out.push(...lines.map(l=>`  ${l}`));
       const need=st.rules.find(r=>r.kind==='required'&&(r.anyOf??[]).some(a=>/^signal-/.test(a)));
       if(need&&!round&&(way==='left'||way==='right')&&!need.anyOf.includes(`signal-${way}`))flags.push(`${st.id}: needs ${need.anyOf.join('/')}, the car goes ${way}`);
     }
-    for(const f of [...new Set(flags)])out.push(`?? ${f}`);
+    for(const f of [...new Set(flags)]){out.push(`?? ${f}`);found.push({challenge:c.id,text:f})}
     out.push('');
   });
-  const text=out.join('\n');
-  if(dir){fs.writeFileSync(`${dir}/${id}.md`,text);console.log(`${id}: ${text.split('\n').filter(l=>l.startsWith('??')).length} to look at, ${r0(text.length/1000)} kB`)}else console.log(text);
+  return {text:out.join('\n'),found};
 }
-if(dir)fs.writeFileSync(`${dir}/sets.md`,[...sets].map(([t,{n,where}])=>`## set ${n} (first in ${where})\n${t}\n`).join('\n'));
-await E.vite.close();process.exit(process.exitCode??0);
+
+if(import.meta.url===pathToFileURL(process.argv[1]).href){
+  const args=process.argv.slice(2),o=args.indexOf('--out'),dir=o<0?null:args.splice(o,2)[1];
+  if(!args.length){console.error('Usage: node tools/centres/review_sheet.mjs <route-id> [...] [--out <dir>]');process.exit(2)}
+  if(dir)fs.mkdirSync(dir,{recursive:true});
+  const E=await engine(),kit=await sheetKit(E),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts');
+  for(const id of args){
+    const route=ALL_ROUTES.find(r=>r.id===id);
+    if(!route){console.error(`no route ${id}`);process.exitCode=1;continue}
+    const {text,found}=await sheet(kit,route,{numbered:!!dir});
+    if(dir){fs.writeFileSync(`${dir}/${id}.md`,text);console.log(`${id}: ${found.length} to look at, ${r0(text.length/1000)} kB`)}else console.log(text);
+  }
+  if(dir)fs.writeFileSync(`${dir}/sets.md`,[...sets].map(([t,{n,where}])=>`## set ${n} (first in ${where})\n${t}\n`).join('\n'));
+  await E.vite.close();process.exit(process.exitCode??0);
+}

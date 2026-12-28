@@ -142,6 +142,7 @@ import {buildWorld,worldSteps} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,thinCarParks,townscapeSteps,type KerbFootprint} from '../world/townscape';
 import {finishSteps} from '../decision/finishPlace';
+import {lightWays} from '../world/lightView';
 import {onCrossing} from '../world/zebraBeacons';
 import {clearSteps,settleSteps} from '../world/settleSpawn';
 import {STRETCH,all,inStretches,type Steps} from '../world/steps';
@@ -161,7 +162,7 @@ import {lookFirst} from '../actors/stepOut';
 import {takesUp} from '../world/peopleWith/takesUp';
 import {PeopleWith} from '../world/peopleWith/peopleWith';
 import {hasPatrols,patrolsReady,schoolPatrols,type SchoolPatrols} from '../world/peopleWith/schoolPatrols';
-import {buildSignalLights,type LightPole} from '../world/signalLights';
+import {SEAT,buildSignalLights,type LightPole} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
 import {loneTrees,plantTrees,woodFloors,type Woodland} from '../world/trees';
 import {NONE,personId,type LeftOut} from '../world/leaveOut';
@@ -192,7 +193,7 @@ import type {DecisionRoute} from '../decision/route';
 import {findSet,listedCentres,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
 import {SetLoader} from '../decision/sets/load';
 import {easeWheel} from '../cockpit/wheelSmoothing';
-import {approachLanes,decisionPath,decisionPathSteps,junctionDiscs,laneTaken,rightWays,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
+import {approachLanes,decisionPath,decisionPathSteps,junctionDiscs,laneTaken,rightWays,ringWays,routeBlocks,startRoads,streetFurniture,turnsOn} from '../decision/plan';
 import {commitFor,rightAnswer} from '../decision/commit';
 import {FIRST_EXITS} from '../decision/firstExits';
 import {actorDefs} from '../decision/actors';
@@ -1213,6 +1214,8 @@ export async function boot():Promise<void>{
   ];
   const observation=new ObservationTracker(observationTargets,()=>vehicle.pose,pose=>head.eyeWorld(pose),pose=>head.lookWorld(pose),events);
 
+  /** Where the driver sits, on the ground. */
+  const driverAt=()=>{const {position:p,heading:h}=vehicle.pose;return {x:p.x+Math.cos(h)*SEAT.right,z:p.z+Math.sin(h)*SEAT.right}};
   // ---- Exercise setup ----
   function buildExercise(source:Scenario,familiarisation=false):ExerciseRuntime{
     // Familiarisation keeps the exercise's place and road users but the car stays parked and nothing is assessed.
@@ -1256,7 +1259,7 @@ export async function boot():Promise<void>{
     const trafficSignals=place.signals.length+temporary.length>0&&Object.keys(scenario.signals).length===0?new TrafficSignals(place,temporary):null;
     // (A scenario's own road users stop at red too.)
     if(trafficSignals)for(const p of passers)p.signals=()=>trafficSignals.stops;
-    const signalLights=trafficSignals?buildSignalLights(scene,trafficSignals.stops.filter(s=>!isTemporary(s.group)),(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway',onCrossing(place)):null;
+    const signalLights=trafficSignals?buildSignalLights(scene,trafficSignals.stops.filter(s=>!isTemporary(s.group)),(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway',onCrossing(place),lightWays(place,scenario.assistPath),driverAt):null;
     lights=signalLights;lightPoles=signalLights?.poles??[];
     for(const pole of lightPoles)dynamicFootprints.push({id:pole.id,shape:()=>({kind:'circle',x:pole.x,z:pole.z,radius:.1})});
     const roadworks=works.length?buildRoadworks(scene,works,()=>trafficSignals?.stops??[]):null;
@@ -3264,7 +3267,8 @@ export async function boot():Promise<void>{
     // (?passed=0 or 1: the traffic waited for always still to come, or always gone by; tests pin it.)
     const passed=new URLSearchParams(location.search).get('passed');
     const driven=asked&&withPassedTraffic(withStops(place,asked,path),passed==='0'?()=>1:passed==='1'?()=>0:Math.random,path);
-    decision=driven&&path?{route:driven,scenarioId:scenario.id,runner:new DecisionRunner(driven,path,vehicle.params,decisionScene,ringWays(place,path),rightWays(place,path)),practice:null,frozen:false,result:null}:null;
+    const rings=driven&&path?ringWays(place,path):[];
+    decision=driven&&path?{route:driven,scenarioId:scenario.id,runner:new DecisionRunner(driven,path,vehicle.params,decisionScene,rings,rightWays(place,path),turnsOn(place,path,rings)),practice:null,frozen:false,result:null}:null;
     // (Following the learner's car, a road user keeps a gap behind it rather than only braking for it. The runner
     // shows a car waiting at a junction while its challenge is in hand.)
     // (Background traffic ahead is followed too; and a road user at the end of its way turns off, out of the way.)
@@ -3950,22 +3954,24 @@ export async function boot():Promise<void>{
   };
   /** Skip ahead: behind a short fade the car is put before the next scenario (or the end), and traffic brought in round it. */
   const skipButton=byId<HTMLButtonElement>('skip-ahead'),skipFade=byId('skip-fade');
-  let skipping=false;
+  let skipping=false,skipWanted=false;
   const skipAhead=()=>{
-    if(skipping||!decision||session.state!=='running')return;
-    const p=decision.runner.skipPose();
-    if(!p)return;
+    if(skipping||!decision||session.state!=='running'||decision.runner.skipTo===null)return;
+    // (One of the scenario's road users just there: as soon as they are by, from the frame loop.)
+    skipWanted=!decision.runner.skipPose();
+    if(skipWanted)return;
     skipping=true;skipButton.hidden=true;skipFade.hidden=false;
     requestAnimationFrame(()=>skipFade.classList.add('on'));
     setTimeout(()=>{
-      if(decision&&session.state==='running'&&decision.runner.skipPose()){
+      const p=decision&&session.state==='running'?decision.runner.skipPose():null;
+      if(p&&decision){
         vehicle.setSpawn({position:{x:p.x,y:0,z:p.z},heading:p.heading});
         vehicle.reset();
         buildNear(p);
         decision.runner.skipped();
         runtime?.traffic?.reset();
         driveView();
-      }
+      }else skipWanted=true;
       skipFade.classList.remove('on');
       setTimeout(()=>{skipFade.hidden=true;skipping=false},350);
     },350);
@@ -4192,6 +4198,8 @@ export async function boot():Promise<void>{
       // Skip ahead: offered on a long way between a decision test's challenges.
       const hideSkip=skipping||!(decision&&runtime.scenario.id===decision.scenarioId&&session.state==='running'&&decision.runner.skipTo!==null);
       if(skipButton.hidden!==hideSkip)skipButton.hidden=hideSkip;
+      if(hideSkip)skipWanted=false;else if(skipWanted)skipAhead();
+      if(skipButton.disabled!==skipWanted)skipButton.disabled=skipWanted;
       // Stopping unusually early: the pedestrian waits; prompt the learner on.
       const trigger=runtime.zones.stats.get('pedestrian-trigger');
       stoppedEarlyFor=trigger&&!trigger.entered&&vehicle.state.speed<.15?stoppedEarlyFor+dt:0;

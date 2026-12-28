@@ -153,11 +153,11 @@ export const STEVENAGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Letchmore Road at the Pound Avenue mini-roundabout, right, the second exit, down Letchmore Road',
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(279.4,287.3),
-      // (Set going as the car comes along Letchmore Road, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'letchmore-car',at:p(277.7,287.2),delay:0}],
+      // (Set going as the car comes along Letchmore Road, so it is there whatever traffic held the car up on the way; 5 s later, that an everyday car ahead of the learner is off the ring first.)
+      starts:[{actor:'letchmore-car',at:p(277.7,287.2),delay:5}],
       endAt:p(329.7,319.9),
       // The mini-roundabout, Letchmore Road to the right, where the red car comes from (and the car goes), and Letchmore Road to the north-east, where it goes.
-      quiet:[{x:334,z:296,radius:14},{x:329,z:322,radius:24},{x:348,z:275,radius:18}],
+      quiet:[{x:334,z:296,radius:22},{x:329,z:322,radius:24},{x:348,z:275,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(312.6,289.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout on Letchmore Road.'},
         line:{pause:{kind:'stop',at:p(324.6,290.1)},when:{actor:'letchmore-car',at:p(329.8,309.9)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},

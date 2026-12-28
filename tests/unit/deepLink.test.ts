@@ -54,7 +54,9 @@ describe('links straight into training',()=>{
     expect(nextRoute(routes,'brentwood-1')).toBe('brentwood-2');
     expect(nextRoute(routes,'brentwood-2')).toBe('brentwood-3');
     expect(nextRoute(routes,'brentwood-3')).toBe('brentwood-4');
-    expect(nextRoute(routes,'brentwood-4')).toBeNull();
+    // (There is no 5: the next one there is.)
+    expect(nextRoute(routes,'brentwood-4')).toBe('brentwood-6');
+    expect(nextRoute(routes,'brentwood-6')).toBeNull();
     expect(nextRoute(routes,'bodmin-1')).toBe('bodmin-2');
     expect(nextRoute(routes,'pontefract-1')).toBe('pontefract-2');
     expect(nextRoute(routes,'pontefract-2')).toBeNull();
