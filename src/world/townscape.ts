@@ -8,6 +8,7 @@ import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
 import {treeParts} from './trees';
 import {hideTogether,lightViews,polesOf,postHidesLight,roundViews,type LightView} from './lightView';
+import {onCrossingEnd} from './crossingEnds';
 import {KERB_ROOM,roadWithin,zebraBeacons} from './zebraBeacons';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
 import {backFromKerb,areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,onRoad,surfaceAt} from './roadGeometry';
@@ -130,6 +131,8 @@ const SHOP_HOUSE=260;
 const FORECOURT={room:1,near:25,height:4.2,shop:1000};
 /** A bell tower stands beside its church when it is this near (metres): the church has none of its own. */
 const BESIDE=14;
+/** A lamp stands at least this far from the paving where people cross the middle of a road (metres). */
+const LAMP_ROOM=.15;
 /** A tree's trunk is at least this far from where a route's own people walk (metres). */
 const TRUNK_CLEAR=1.1;
 /** A tree's lowest branches, as a share of its height (trees.ts), and how high they are over a road (metres). */
@@ -372,7 +375,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   const cleared=(p:Vec2,d:number)=>!!location.kerbClear?.some(q=>Math.abs(q.x-p.x)<d&&Math.abs(q.z-p.z)<d);
   const lights=location.signals.length?polesOf(location):null,views=lights?lightViews(location,lights):[];
   // (Whether one may stand there, off its place on the map: on the same sort of ground, off the kerb, clear of what else stands about.)
-  const roots=(p:Vec2,ground:string|undefined)=>surfaceAt(location,p.x,p.z)?.kind===ground&&!roadWithin(location,p,KERB_ROOM)&&!inWay(p,TRUNK_CLEAR,TRUNK_CLEAR+.2)&&!cleared(p,TRUNK_CLEAR)&&!inBuilding(p,TREE_ROOM)
+  const roots=(p:Vec2,ground:string|undefined)=>surfaceAt(location,p.x,p.z)?.kind===ground&&!roadWithin(location,p,KERB_ROOM)&&!onCrossingEnd(location,p,TRUNK_CLEAR)&&!inWay(p,TRUNK_CLEAR,TRUNK_CLEAR+.2)&&!cleared(p,TRUNK_CLEAR)&&!inBuilding(p,TREE_ROOM)
     &&![...lights!.primaries,...lights!.secondaries,...location.furniture.map(f=>f.position),...location.items].some(q=>Math.hypot(q.x-p.x,q.z-p.z)<1.2)
     &&!location.trees.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<TREE_ROOM)&&!out.trees.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<TREE_ROOM)
     &&!location.areas.some(a=>a.kind==='water'&&insidePolygon(p,a.polygon))&&!location.boundaries.some(b=>distanceToLine(p,b.line)<.6);
@@ -512,7 +515,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   const posts=new Spots<Vec2>(4,[...town.busStops,...out.items,...zebraBeacons(location),...(lights?[...lights.primaries,...lights.secondaries]:[])]);
   // (Nor does it stand before the lamps of the lights a driver is coming to: Portsmouth 1, Southampton Road, from 37 m to 15 m.)
   const nearOnes=views.filter(v=>v.lanes);
-  const stands=(p:Vec2)=>!posts.near(p,.9)&&!roadWithin(location,p,KERB_ROOM),seenPast=(p:Vec2)=>!postHidesLight(nearOnes,p);
+  const stands=(p:Vec2)=>!posts.near(p,.9)&&!roadWithin(location,p,KERB_ROOM)&&!onCrossingEnd(location,p,LAMP_ROOM),seenPast=(p:Vec2)=>!postHidesLight(nearOnes,p);
   // (Those who come to it round a sharp corner or by another road too, where a lamp has such a place.)
   const roundOnes=nearOnes.length?[...nearOnes,...roundViews(location)]:[],seenRound=(p:Vec2)=>!postHidesLight(roundOnes,p);
   for(const road of location.roads){
@@ -542,7 +545,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
       if(!p||lit.near(p,spacing*.6))continue;
       const first=p;
       if(!stands(p)||!seenRound(p)){
-        const free=[[0,.6],[0,.8],[1.5,.45],[-1.5,.45],[1.5,.7],[-1.5,.7],[3,.45],[-3,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).filter(q=>q&&stands(q));
+        const free=[[0,.6],[0,.8],[1.5,.45],[-1.5,.45],[1.5,.7],[-1.5,.7],[3,.45],[-3,.45],[4.5,.45],[-4.5,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).filter(q=>q&&stands(q));
         const past=(seen:(p:Vec2)=>boolean,places=PAST)=>places.filter(([d])=>Math.abs(d!)<8||s+d!>4&&s+d!<length-4).map(([d,back])=>clear(s+d!,side,half+back!)).find(q=>q&&stands(q)&&seen(q));
         p=free.find(q=>seenRound(q!))??past(seenRound)??past(seenRound,PAST_WIDER)??free.find(q=>seenPast(q!))??past(seenPast)??(stands(p)?p:free[0]??p);
       }

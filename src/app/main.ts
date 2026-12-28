@@ -3953,22 +3953,24 @@ export async function boot():Promise<void>{
   };
   /** Skip ahead: behind a short fade the car is put before the next scenario (or the end), and traffic brought in round it. */
   const skipButton=byId<HTMLButtonElement>('skip-ahead'),skipFade=byId('skip-fade');
-  let skipping=false;
+  let skipping=false,skipWanted=false;
   const skipAhead=()=>{
-    if(skipping||!decision||session.state!=='running')return;
-    const p=decision.runner.skipPose();
-    if(!p)return;
+    if(skipping||!decision||session.state!=='running'||decision.runner.skipTo===null)return;
+    // (One of the scenario's road users just there: as soon as they are by, from the frame loop.)
+    skipWanted=!decision.runner.skipPose();
+    if(skipWanted)return;
     skipping=true;skipButton.hidden=true;skipFade.hidden=false;
     requestAnimationFrame(()=>skipFade.classList.add('on'));
     setTimeout(()=>{
-      if(decision&&session.state==='running'&&decision.runner.skipPose()){
+      const p=decision&&session.state==='running'?decision.runner.skipPose():null;
+      if(p&&decision){
         vehicle.setSpawn({position:{x:p.x,y:0,z:p.z},heading:p.heading});
         vehicle.reset();
         buildNear(p);
         decision.runner.skipped();
         runtime?.traffic?.reset();
         driveView();
-      }
+      }else skipWanted=true;
       skipFade.classList.remove('on');
       setTimeout(()=>{skipFade.hidden=true;skipping=false},350);
     },350);
@@ -4195,6 +4197,8 @@ export async function boot():Promise<void>{
       // Skip ahead: offered on a long way between a decision test's challenges.
       const hideSkip=skipping||!(decision&&runtime.scenario.id===decision.scenarioId&&session.state==='running'&&decision.runner.skipTo!==null);
       if(skipButton.hidden!==hideSkip)skipButton.hidden=hideSkip;
+      if(hideSkip)skipWanted=false;else if(skipWanted)skipAhead();
+      if(skipButton.disabled!==skipWanted)skipButton.disabled=skipWanted;
       // Stopping unusually early: the pedestrian waits; prompt the learner on.
       const trigger=runtime.zones.stats.get('pedestrian-trigger');
       stoppedEarlyFor=trigger&&!trigger.entered&&vehicle.state.speed<.15?stoppedEarlyFor+dt:0;
