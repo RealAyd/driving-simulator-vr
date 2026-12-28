@@ -109,6 +109,6 @@
       "quiet": [[-23,76,16],[-26,62,14],[-25,58,18]],
       "place": {"approach":{"pause":["stop",-23.2,75.9],"when":["king-harald-right-walker-pedestrian",-27.8,60.3],"frame":[20,40,4],"state":"Waiting to turn right into King Harald Street."},"clear":{"pause":["stop",-23.2,75.9],"when":["king-harald-right-walker-pedestrian",-24.4,62.5],"frame":[30,32],"state":"Still waiting to turn right."}},
       "like": "northampton-2/merthyr-turn",
-      "names": {"Merthyr Road":"King Harald Street","Dallington Road":"Breiwick Road"}}
+      "names": {"Look into Merthyr Road and along Dallington Road, then go: the pedestrian was across":"Look into King Harald Street and along Breiwick Road, then go: the pedestrian was across, and the cars just past the junction are parked","Merthyr Road":"King Harald Street","Dallington Road":"Breiwick Road"}}
   ]
 }

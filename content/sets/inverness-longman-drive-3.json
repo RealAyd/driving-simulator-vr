@@ -28,7 +28,7 @@
       "quiet": [[487,-72,16],[486,-58,14],[484,-54,18]],
       "place": {"approach":{"pause":["stop",487.1,-71.5],"when":["henderson-right-walker-pedestrian",487.7,-55.9],"frame":[20,40,4],"state":"Waiting to turn right into Henderson Drive."},"clear":{"pause":["stop",487.1,-71.5],"when":["henderson-right-walker-pedestrian",485.2,-59],"frame":[30,32],"state":"Still waiting to turn right."}},
       "like": "northampton-2/merthyr-turn",
-      "names": {"Merthyr Road":"Henderson Drive","Dallington Road":"Longman Drive"}},
+      "names": {"Look into Merthyr Road and along Dallington Road, then go: the pedestrian was across":"Look into Henderson Drive and along Longman Drive, then go: the pedestrian was across, and the car just past the junction is parked","Merthyr Road":"Henderson Drive","Dallington Road":"Longman Drive"}},
     {"id": "henderson-left",
       "turn": "left",
       "title": "Emerging, left turn",
