@@ -1,0 +1,28 @@
+{
+ "centre": "leicester-cannock-street",
+ "scene": "leicester-cannock-street-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "leicester-cannock-street-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "barkbythorpe-meeting [traffic] approach: car traffic-19 in front, 21 m on in its junction"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "leicester-cannock-street-6",
+   "why": "taken out after it was made: looked at: the answer says \"Look into Crest Rise and along Crest Rise\", both roads have one name"
+  }
+ ],
+ "minutes": 308,
+ "on": "169b1eda9"
+}
