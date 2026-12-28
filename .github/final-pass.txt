@@ -1,5 +1,5 @@
-commit 78a3b25924b7cae21c92001ac86d617341b627cd
-routes turned@449e171286fda85e5579d39e09cd099a6cc01d0f
+commit 449e171286fda85e5579d39e09cd099a6cc01d0f
+routes turned@78a3b25924b7cae21c92001ac86d617341b627cd
 others watch
 machines 1
-note how far a view has turned at .9 s: the final version, then the other on the same machine
+note how far a view has turned at .9 s: live, then the other on the same machine
