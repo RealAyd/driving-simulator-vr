@@ -10,6 +10,11 @@ test('G31: a control tip at the start of each drive',async({page},testInfo)=>{
   test.setTimeout(240_000);
   const errors:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
+  // (Never behind the loading screen, where its seconds run out unread.)
+  await page.addInitScript(()=>{
+    const seen={behind:0};Object.assign(window,{__tip:seen});
+    setInterval(()=>{const up=(id:string)=>document.getElementById(id)?.hidden===false;if(up('hud-tip')&&up('busy'))seen.behind++},50);
+  });
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'goodmayes','free');
@@ -17,6 +22,7 @@ test('G31: a control tip at the start of each drive',async({page},testInfo)=>{
   await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
   // (Closed at once: it goes by itself after 12 s, and on a slow machine the checks below take longer.)
   await expect(page.locator('#hud-tip')).toBeVisible({timeout:10_000});
+  expect(await page.evaluate(()=>(window as unknown as {__tip:{behind:number}}).__tip.behind)).toBe(0);
   await page.click('#hud-tip-close');
   await expect(page.locator('#hud-tip')).toBeHidden();
   const first=(await read(page,'tip()')).text as string;

@@ -51,6 +51,29 @@ describe('standing in a queue',()=>{
     jam=false;stand(14);
     expect(green).toMatchObject(own.lane);
   });
+  // Tottenham 1, Great Cambridge Road: turned right, it stood at the junction's inner line in the outer lane of a wide road, 3.3 m beside
+  // the lane the line is drawn for. Not taken to be at it, its light stayed red for as long as the car's own was held green: 46 s.
+  it('finds the line the queue waits at as wide as its lights reach',()=>{
+    const real=ALL_ROUTES.find(r=>r.id==='brentwood-1')!,first=real.challenges[0]!,on=(z:number)=>({x:0,z});
+    const far={...first,instructAt:on(-300),endAt:on(-380),quietUntil:undefined,lights:undefined,starts:[],place:Object.fromEntries(first.stages.map(q=>[q.id,{...first.place[q.id]!,when:undefined,pause:{kind:'stop' as const,at:on(-350)}}]))};
+    const route={...real,start:{x:0,z:0,headingDeg:0},challenges:[far],actors:[]} as unknown as typeof real;
+    const held=(reach:number)=>{
+      const own={id:'own',group:'a',lane:{x:0,z:-18},reach:2.5,heading:0,state:'red'},inner={id:'inner',group:'a',lane:{x:6,z:-30},reach,heading:Math.PI/2,state:'red'};
+      let green:Vec2|null=null;const still=()=>{};
+      const one=(id:string,x:number,z:number,why:string,heading=0)=>({id,x,z,heading,speed:0,halfWidth:.9,halfLength:2.15,why});
+      const scene={car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,signals:()=>[own,inner],
+        traffic:()=>[one('a',0,-6.5,'behind b'),one('b',0,-20,'behind c',.6),one('c',3.5,-26.7,'lights',Math.PI/2)],
+        holdLights:(at:Vec2|null)=>{green=at},setSignal:still,say:still,freeze:still,paused:still,finished:still} as unknown as RunnerScene;
+      const runner=new DecisionRunner(route,[{x:0,z:1},{x:0,z:-400}],LEARNER_CAR,scene);
+      runner.begin(null);
+      for(let i=0;i<14*60;i++){runner.controls();runner.update()}
+      return {green,inner:inner.lane};
+    };
+    const wide=held(5.7),narrow=held(2.5);
+    expect(wide.green).toMatchObject(wide.inner);
+    // (Beside a line that is not its own, as before: that is left as it is.)
+    expect(narrow.green).not.toMatchObject(narrow.inner);
+  });
   // Wanstead 1, High Street: fourth in the queue for the next lights, it stood 11 m past its scenario's own. Taken for still at
   // those, its wait was not counted, and it stood there for the whole of the red (48 s).
   it('turns them green though the lights of its scenario are only just behind it, and keeps them so as the queue moves off',()=>{

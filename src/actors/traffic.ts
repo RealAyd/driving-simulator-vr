@@ -1845,6 +1845,14 @@ export class Traffic implements SimModule{
         // still back the way it came.)
         return cos>-UTURN_COS&&!(cos<-.5&&!!o.road.name&&o.road.name===leg.road!.name&&o.road!==leg.road);
       });
+      // (Nor round the nose of the island where a road's two halves meet, whatever each is called, with another way on there: off the A217 back
+      // into Reigate Avenue, over 3 m to the side at once. Morden 1.)
+      const from=leg.road,back=(o:{road:Road;dir:1|-1;at?:number})=>{
+        if(!from.oneway||!o.road.oneway||o.at!==undefined||this.nodes[leg.endNode]?.junction)return false;
+        const d=pointAtAlong(o.road,0).direction;
+        return (ax*d.x+az*d.z)/al<-.5;
+      };
+      if(options.some(o=>!o.road.oneway))options=options.filter(o=>!back(o));
     }
     return options.map(({road,dir,at,make})=>({road,dir,...(at===undefined?{}:{at}),make}));
   }
@@ -3405,8 +3413,9 @@ export class Traffic implements SimModule{
           const clear=!this.mainRoadComing(d,mouth.main,mouth.point,learner);
           // (Decided at the line, where the main road can be seen: not from further back, where a fast car may come.)
           if(clear&&(mouth.kind==='stop'?d.atLine==='stopped':toLine<2.5))d.atLine='going';
-          // (Slowing in good time, gently, then creeping up to the line.)
-          else if(toLine<20){target=Math.min(target,Math.max(0,(toLine-.3)*.6));if(toLine<4)why=clear?'stop line':'giving way'}
+          // (Slowing in good time, gently, then creeping up to the line. The way clear but for the learner, turning in across its bows: it says so, and
+          // makes room. Taken for one waiting at its line, it stood for good, the learner too: Airdrie, West Kirk Street.)
+          else if(toLine<20){target=Math.min(target,Math.max(0,(toLine-.3)*.6));if(toLine<4&&!(clear&&why==='learner'))why=clear?'stop line':'giving way'}
         }
         else if(right&&d.atLine!=='going'&&remaining<25){
           const clear=!this.oncomingComing(d,learner)&&!(planned&&this.meetsLearner(d,learner,planned,learner.speed*SAFE_GAP));

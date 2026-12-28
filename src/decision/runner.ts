@@ -315,6 +315,8 @@ const CAR_HALF=2.3;
 const STREAM_CLEAR=10;
 /** And on the way, held as long (seconds) at a narrow place: Goodmayes 1, 106 s there. */
 const STREAM_LONG=15;
+/** Or anywhere, by so many going by one after another: at a mini-roundabout, from the side that gives way to it, 65 s (Shrewsbury 1). */
+const STREAM_OF=4;
 /** How far round the car that spot reaches (metres). */
 const STREAM_RADIUS=24;
 /** Still held this long (seconds), the car backs up this far (metres) to make room; again after as long, this often. */
@@ -1147,7 +1149,8 @@ export class DecisionRunner{
   private nowhereFrom=-Infinity;
   /** Long held at a narrow place by one coming through after another: the next ones wait for the car. */
   private stream=false;
-  private moved():void{this.jam.over();this.stream=false;this.backs=0;this.atRed=0;this.wavedOn.clear()}
+  private readonly streamed=new Set<string>();
+  private moved():void{this.jam.over();this.stream=false;this.streamed.clear();this.backs=0;this.atRed=0;this.wavedOn.clear()}
 
   /**
    * Held by everyday traffic a long while: ever stronger ways out, so the test never stands still for good. Counted from
@@ -1168,7 +1171,9 @@ export class DecisionRunner{
     for(let k=0;k<6;k++){const why=find(ahead)?.why??'';if(why==='lights'){this.atRed+=1/60;if(this.atRed>JAM_AFTER-RETIRE_AGAIN+this.jam.asked*RETIRE_AGAIN){this.jam.asked++;this.makeWay(ahead)}return}const next=/^behind (\S+)$/.exec(why)?.[1];if(!next)break;ahead=next}
     this.jam.stood+=1/60;
     if(!held)return;
-    if(this.jam.stood>STREAM_LONG&&this.heldBy.startsWith('narrow '))this.stream=true;
+    // (On the move, going by: not those it stands face to face with.)
+    if((find(held)?.speed??0)>.5)this.streamed.add(held);
+    if(this.jam.stood>STREAM_LONG&&(this.heldBy.startsWith('narrow ')||this.streamed.size>=STREAM_OF))this.stream=true;
     const why=find(held)?.why??'',forCar=why.includes('learner');
     // One waiting in turn for the car is waved on. (Or short of a junction kept clear for it, the car behind: it goes on ahead of the
     // car. Each waited for the other, 25 s: Gillingham 2, Twydall Lane.)
@@ -2221,7 +2226,7 @@ export class DecisionRunner{
     let best:(Vec2&{group:string})|null=null,least=20;
     for(const st of this.scene.signals?.()??[]){
       const dx=st.lane.x-q.x,dz=st.lane.z-q.z,on=dx*fx+dz*fz;
-      if(st.state!=='green'&&on>0&&on<least&&Math.abs(dx*fz-dz*fx)<=2.5&&Math.cos(st.heading-q.heading)>=.8){least=on;best={x:st.lane.x,z:st.lane.z,group:st.group}}
+      if(st.state!=='green'&&on>0&&on<least&&Math.abs(dx*fz-dz*fx)<=Math.max(2.5,st.reach??0)&&Math.cos(st.heading-q.heading)>=.8){least=on;best={x:st.lane.x,z:st.lane.z,group:st.group}}
     }
     return best;
   }
