@@ -593,5 +593,9 @@
   "wash-lane-1446106225": {"node": 7714976617, "along": 1.6, "long": 20.3, "lights": "alone"},
   "st-andrews-street-north-61829980": {"node": 1091639977, "along": 16.2, "long": 23.4, "lights": "alone"},
   "compiegne-way-43178171": {"node": 21388541, "along": 4.5, "long": 192.7, "lights": "alone"},
-  "bridge-street-37100054": {"node": 287843438, "along": 1.6, "long": 71.5, "lights": "out"}
+  "bridge-street-37100054": {"node": 287843438, "along": 1.6, "long": 71.5, "lights": "out"},
+  "kings-hedges-road-1327899765": {"node": 2313205030, "along": 18.3, "long": 25.8},
+  "milton-road-1327899781": {"node": 12285718346, "along": 2.6, "long": 22.4},
+  "green-end-road-1327899795": {"node": 2313205037, "along": 3.2, "long": 22.4},
+  "cowley-road-49061985": {"node": 21260520, "along": 1.6, "long": 13.4}
 }
