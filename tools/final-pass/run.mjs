@@ -9,8 +9,10 @@ import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {drivesIn,testOf,wrong} from './lines.mjs';
 import {KINDS,PARTS} from './parts.mjs';
+import {commandOf} from './round.mjs';
 
 const [,,name,to]=process.argv,part=PARTS.find(p=>p.name===name)??(existsSync(name??'')?JSON.parse(readFileSync(name,'utf8')):null);
+if(part)part.run=part.run.map(c=>typeof c==='string'?commandOf(c):c);
 if(!part||!to){console.error('run.mjs <part> <result file>');process.exit(2)}
 // QUICKER=1, as the workflow has it: an older version's search for a point on the way, by halving as the later ones do. The very same
 // points, and drives that take a fraction of the time. It changes the file, so not for a folder somebody works in.

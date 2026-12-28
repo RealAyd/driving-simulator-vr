@@ -42,3 +42,10 @@ listed apart, and not asked again of older versions.
 
 `node tools/final-pass/again.mjs <commit checked> <commit with the mend> <folder of the pass's drives>` prints the `routes` line: the sets whose own
 data changed and those that had something wrong. A change to code every drive goes through can alter any, and it says so: `routes all`.
+
+## The last round
+
+`others round` drives every set named once in pattern 4, once in 14 and once with Skip ahead (`round.mjs`). `routes` is the whole list, those to be
+known first in front, and `checks` says how many those are. The parts are about equally long, by the length of the sets' ways. The report begins with
+the count (`p4: 591 of 591 driven, not driven 0`) and fails if a drive did not come; nothing is passed over as known. The list has to be of the version
+checked, and that version joined to this branch first: the lengths are read from `public/routes` here.

@@ -2,6 +2,7 @@
 //   node tools/final-pass/doubt.mjs <results> <commit before> [<commit live>]      (prints the parts, as the workflow's matrix)
 // Not asked: what was found in the same way on the version last checked (known.txt.gz, report.mjs).
 // The live version is asked about the drives and the browser suite only: it has none of the other checks.
+import {readdirSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {FREE,line,vitest} from './parts.mjs';
 import {finds,keyOf,known} from './report.mjs';
@@ -16,7 +17,7 @@ const DRIVES=['pattern 4\\)','pattern 14\\)','Skip ahead','to a pass','plans a w
 const node=(tool,args,ids)=>`node tools/centres/${tool}.mjs ${args.replace('{}',ids.join(','))}`;
 /** By check: the commands that ask again about these finds. (said_earlier needs every drive there is: not asked.) */
 export const ASK={
-  drives:fs=>DRIVES.flatMap(d=>chunks([...new Set(fs.filter(f=>new RegExp(d).test(keyOf(f))).map(routeOf))],3).map(ids=>`ROUTES=${ids.join(',')} ${vitest('unit/decisionDrive.centre')} -t ${q(d)}`)),
+  drives:fs=>DRIVES.flatMap(d=>chunks([...new Set(fs.filter(f=>new RegExp(d).test(keyOf(f))).map(routeOf))],1).map(ids=>`ROUTES=${ids.join(',')} ${vitest('unit/decisionDrive.centre')} -t ${q(d)}`)),
   browser:fs=>chunks([...new Set(fs.map(f=>keyOf(f).split(' › ').at(-1)))],4).map(ts=>`npx playwright test -g ${q(ts.map(t=>t.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')).join('|'))}`),
   freeDriveAll:fs=>chunks([...new Set(fs.map(f=>f.split(': ')[0]))],20).map(ps=>`FREE_SECONDS=100 FREE_PLACES=${q(ps.join(';'))} ${FREE}`),
   firstInLine:by(ids=>`FIRST=${ids} ${vitest('unit/firstInLine')}`,5),stopLines:()=>[1,2,3].map(k=>`STOPS=all PART=${k}/3 ${vitest('unit/stopLines')}`),pullUpKerb:by(ids=>`PULLUPS=${ids} ${vitest('unit/pullUpKerb')}`,40),
@@ -40,5 +41,6 @@ export function doubts(found,commits){
 }
 if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
   const [,,dir,before,live]=process.argv;
+  if(readdirSync(dir).some(f=>f.startsWith('round-')))process.env.ROUND='1';
   console.log(JSON.stringify(doubts(finds(dir).filter(f=>!/\| (NOTHING RAN|BROKE OFF|SLOW, )/.test(f)&&!known(f)),[...before?[{at:'before',commit:before}]:[],...live?[{at:'live',commit:live}]:[]])));
 }
