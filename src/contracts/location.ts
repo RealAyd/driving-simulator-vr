@@ -350,6 +350,9 @@ export const LocationSchema=z.object({
   /** Road ends whose give way line a route's scenarios settle where the map does not (decision/giveWay.ts): the roads it gives
    * way to (`to`; none: it is the main road, and has no line). */
   giveWay:z.array(z.object({road:z.string(),atEnd:z.boolean(),to:z.array(z.string())})).optional(),
+  /** Turns the map says are banned (content/bannedTurns.json, world/bannedTurns.ts): each a junction and the ways on from there, in turn. A free drive and a
+   * mock test are never sent round one; a set's way is its own. */
+  bannedTurns:z.array(z.array(z.string()).min(2)).optional(),
   models:z.array(PlacedModelSchema).default([]),
   bays:z.array(BaySchema).default([]),
   streetscape:StreetscapeSchema.optional(),
