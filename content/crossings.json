@@ -693,5 +693,7 @@
   "parkhurst-road-722261544": {"node": 5432889280, "along": 1.6, "long": 108.5},
   "forest-road-1066131127": {"node": 2383940, "along": 62, "long": 63.6},
   "kerry-road-28479643": {"node": 1116347813, "along": 4.9, "long": 162.9, "lights": "alone"},
-  "georges-street-39318192": {"node": 11608164385, "along": 1.6, "long": 132.4, "lights": "out"}
+  "georges-street-39318192": {"node": 11608164385, "along": 1.6, "long": 132.4, "lights": "out"},
+  "east-road-1103114804": {"node": 280362593, "along": 7.6, "long": 51.2, "lights": "alone"},
+  "brompton-road-981869854": {"node": 713318860, "along": 1.6, "long": 211.9, "lights": "alone"}
 }
