@@ -371,7 +371,8 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       const mouth:JunctionMouth={id:`mouth-${piece.id}-${atEnd?'end':'start'}`,road:on?on.on:piece,atEnd:end2,dir:end2?1:-1,lineAlong,main,
         ...(main2?{main2}:{}),...(over?{crosses:true as const}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(line.edge?{edge:line.edge}:{}),...(line.ahead?{ahead:line.ahead}:{}),span:line.span,...(across&&across.edge?.length!==0&&breaks(across)<BROKEN?{across}:{})};
       // (No line across the way of those it gives way to, going by either way: they wait for nobody. Stirling, Park Avenue. Its traffic gives way all the same.)
-      if(byCut&&crossesMain(mouth)){mouth.edge=[];delete mouth.across}
+      // (Nor on a lane one car wide for both ways, where it is a scrap by the kerb: Penzance, Abbey Slip.)
+      if(byCut&&(!piece.oneway&&piece.lanes.count<2||crossesMain(mouth))){mouth.edge=[];delete mouth.across}
       out.push(mouth);
     }
   }
