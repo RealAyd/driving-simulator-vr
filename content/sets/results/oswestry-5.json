@@ -4,7 +4,8 @@
  "check_route": "pass",
  "km": 4,
  "known_roads": 63,
- "known_junctions": 2,
+ "known_junctions": 1,
+ "one_known_junction": true,
  "scenarios": 8,
  "word_checks": "pass",
  "exits": "pass",
@@ -32,6 +33,5 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 1.5,
- "code": "3ac13b6a1b63eee34b95b81612ccfc82ac743b90"
+ "minutes": 12.5
 }
