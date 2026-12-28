@@ -135,11 +135,17 @@ describe('decision challenges as authored',()=>{
   }
 });
 
+/** The sets written as data (content/sets): each of their challenges, and the one it is made after. */
+const MADE_AFTER=new Map<string,string>(Object.values(import.meta.glob<{id:string;challenges:Array<{id:string;like?:string}>}>('../../content/sets/*-*[0-9].json',{eager:true,import:'default'}))
+  .flatMap(s=>s.challenges.map(c=>[`${s.id}:${c.id}`,(c.like??'').replace('/',':')] as const)));
+
 describe('before and after',()=>{
   it('one decision before and one after at each challenge, more only where two hazards meet at one place',()=>{
     const overlap=new Set(['leave-test-centre','brook-street-lights','primrose-emerge','sheffield-middlewood-road-2:parkside-lights',
       'loughborough-1:station-lights']);
-    for(const route of DECISION_ROUTES)for(const c of route.challenges)expect(c.stages.length,c.id).toBeLessThanOrEqual(overlap.has(c.id)||overlap.has(`${route.id}:${c.id}`)?3:2);
+    // (A set written as data says which scenario each of its own is made after: it may have as many as that one.)
+    const two=(k:string)=>overlap.has(k)||overlap.has(k.split(':')[1]!);
+    for(const route of DECISION_ROUTES)for(const c of route.challenges){const k=`${route.id}:${c.id}`,like=MADE_AFTER.get(k);expect(c.stages.length,k).toBeLessThanOrEqual(two(k)||like&&two(like)?3:2)}
   });
 });
 
@@ -240,7 +246,16 @@ describe('turn buttons',()=>{
       'derby-alvaston-3:shardlow-crossing','tolworth-london-3:ditton-lights','derby-alvaston-3:raynesway-park-lights',
       'worksop-2:claylands-roundabout','chelmsford-2:north-avenue-roundabout','chelmsford-4:odeon-roundabout','birmingham-garretts-green-4:sheldon-roundabout-back','kings-lynn-1:goodwins-mini','st-helens-liverpool-2:cannington-roundabout','st-helens-liverpool-2:peasley-roundabout']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
-      if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
+      if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`)&&!MADE_AFTER.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
+  });
+  it('in a set written as data, a challenge without a way says that it goes ahead, and names no side',()=>{
+    let ahead=0;
+    for(const route of DECISION_ROUTES)for(const c of route.challenges)if(!c.turn&&MADE_AFTER.has(`${route.id}:${c.id}`)){
+      ahead++;
+      expect(`${c.title}. ${c.instruction}`,`${route.id}:${c.id}`).toMatch(/\bahead\b/);
+      expect(c.instruction,`${route.id}:${c.id}`).not.toMatch(/\b(left|right)\b/);
+    }
+    expect(ahead).toBeGreaterThan(50);
   });
   it('a wrong-way signal at a later stage is serious; the right way and the mirrors are harmless',()=>{
     const c=BRENTWOOD_ROUTE_2.challenges.find(x=>x.id==='kavanaghs-emerge')!;

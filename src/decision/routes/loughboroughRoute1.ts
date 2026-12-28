@@ -60,7 +60,9 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     [495.6,-1194.6]]),
   // Pulled in to the kerb on Park Road, between Charnwood Road and Herrick Road (no cars parked along it).
   // And kept off the kerb's corner turning right out of Woodgate on to Leicester Road, on the way back.
-  shifts:[{from:p(107.3,863.4),to:p(108.9,883.4),left:.35},{from:p(209.2,-74.8),to:p(213.8,-80.8),left:1.2}],
+  // And in the left lane down Ward's End, on the way back, not half way over to the next: there it raced a cyclist in the left one to
+  // where the lanes come together (.24 m), and came up beside a bus pulling out of a queue (.2 m).
+  shifts:[{from:p(-76,209.7),to:p(-49,173),left:1.9},{from:p(107.3,863.4),to:p(108.9,883.4),left:.35},{from:p(209.2,-74.8),to:p(213.8,-80.8),left:1.2}],
   actors:[
     {id:'boulevard-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(BOULEVARD_CAR)},
     {id:'lights-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(LIGHTS_CAR)},
