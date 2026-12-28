@@ -125,7 +125,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-218.8,-312.6),
       quiet:[{x:-198,z:-278,radius:26},{x:-209,z:-318,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-183.1,-235.3)},when:{actor:'telford-pedestrian',at:p(-199.4,-277.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-184.4,-234.8)},when:{actor:'telford-pedestrian',at:p(-199.4,-277.1)},frame:{yaw:0,pitch:28},
           state:'On Telford Road.'},
         held:{pause:{kind:'stop',at:p(-192.8,-258.2)},when:{actor:'telford-pedestrian',at:p(-195.7,-278.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -173,7 +173,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-561.6,-227.2),
       quiet:[{x:-517.4,z:-236,radius:26},{x:-472.6,z:-246.9,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-473.8,-246.6)},when:{actor:'south-bank-pedestrian',at:p(-517.2,-234.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-473.5,-245.4)},when:{actor:'south-bank-pedestrian',at:p(-517.2,-234.9)},frame:{yaw:0,pitch:28},
           state:'On South Bank Road.'},
         held:{pause:{kind:'stop',at:p(-497.7,-239.3)},when:{actor:'south-bank-pedestrian',at:p(-518.1,-238.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
