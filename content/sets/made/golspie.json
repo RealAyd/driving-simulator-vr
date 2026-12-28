@@ -1,0 +1,28 @@
+{
+ "centre": "golspie",
+ "scene": "golspie-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "golspie-6",
+   "why": "looked at: a car waits to turn right 32 m short of the junction"
+  },
+  {
+   "set": "golspie-6",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "said_late",
+     "what": [
+      "golspie-6/fountain-pull-up\t1.4 s left\tsaid 5.2 s before, at p(28,32) 7.4 m/s; words 3.7 s\t52.7 s after the last question\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 86,
+ "on": "0294902ff"
+}
