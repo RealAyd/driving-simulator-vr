@@ -81,7 +81,8 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       starts:[{actor:'van',at:p(359.38,-598.46),delay:0}],
       endAt:p(406.3,-600.8),
       // The way out, and Belmore Way to the left (the dead end, where the van comes from) and to the right.
-      quiet:[{x:385,z:-614,radius:18},{x:375,z:-645,radius:26},{x:410,z:-595,radius:24}],
+      // (And further up it: one slowed there and let on again was in the junction as the question came.)
+      quiet:[{x:385,z:-614,radius:18},{x:375,z:-645,radius:26},{x:410,z:-595,radius:24},{x:430,z:-573,radius:16}],
       place:{
         line:{pause:{kind:'stop',at:p(384.6,-614)},when:{actor:'van',at:p(381.2,-638.8)},frame:{yaw:50,pitch:32},
           state:'At the end of the way out, at the edge of Belmore Way.'},

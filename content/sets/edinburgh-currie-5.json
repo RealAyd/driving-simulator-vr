@@ -72,7 +72,7 @@
       "starts": [["lanark-road-west-bus-car",857.4,-65.5,0],["lanark-road-west-bus-stopped",666.4,39.7,0]],
       "endAt": [761.9,-12.9],
       "quietUntil": [666.4,39.7],
-      "quiet": [[843,-58,14],[815,-42,16],[786,-26,22],[759,-12,22],[732,3,22],[706,18,22]],
+      "quiet": [[884,-80,14],[865,-70,16],[843,-58,14],[815,-42,16],[786,-26,22],[759,-12,22],[732,3,22],[706,18,22]],
       "place": {"coming":{"pause":["moving",810.6,-39.7],"when":["lanark-road-west-bus-car",782.1,-28],"frame":[8,40,3],"state":"On Lanark Road West, a bus at its stop ahead."},"clear":{"pause":["stop",806.2,-37.3],"when":["lanark-road-west-bus-car",838.1,-58.9],"frame":[8,40,3],"state":"Behind the bus on Lanark Road West."}},
       "like": "cambridge-brookmount-court-1/hedges-bus",
       "names": {"white car":"grey car"}},
