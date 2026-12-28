@@ -26,10 +26,12 @@ function madeOf(first){
 }
 /** Every set as the app gets it at a version, its markings filled in: id to text. */
 function setsAt(commit,files){
-  const read=f=>{try{return JSON.parse(gunzipSync(git('show',`${commit}:${f}`)).toString())}catch{return null}},shared=read('public/routes/markings.json.gz')?.markings??{},out=new Map();
+  const read=f=>{try{return JSON.parse(gunzipSync(git('show',`${commit}:${f}`)).toString())}catch{return null}},shared=read('public/routes/markings.json.gz'),out=new Map();
+  // (Its parts are numbers, places in the lists of its own file, and those move when a marking is added: written out.)
+  const whole=(book,key)=>book?.markings?.[key]?.map(n=>{const {buttons,neutral,accepted,rules,...rest}=book.stages[n],q=i=>book.sequences[i];return {...rest,buttons:q(buttons),neutral:q(neutral),accepted:accepted.map(q),rules:rules.map(r=>({...book.rules[r],fault:book.faults[book.rules[r].fault]}))}});
   for(const f of files){
     const file=read(f);
-    for(const s of file?.sets??[])out.set(s.id,JSON.stringify([s,s.challenges.map(c=>file.own.markings[c.marking[0]]??shared[c.marking[0]])]));
+    for(const s of file?.sets??[])out.set(s.id,JSON.stringify([s,s.challenges.map(c=>whole(file.own,c.marking[0])??whole(shared,c.marking[0]))]));
   }
   return out;
 }
