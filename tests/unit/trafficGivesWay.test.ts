@@ -58,6 +58,11 @@ describe('Everyday cars and a question\'s own road user',()=>{
     expect(from(40)).toBeLessThan(20);
     expect(from(9),'at its nose').toBe(0);
   });
+  it('one with only its tail left in the way of one coming on goes on out of it',()=>{
+    // (As on the way out of a mini-roundabout, the other coming the other way to go round behind it, 22 m off: Tottenham 1.)
+    const all=[1.4,1.8,2.2].map(z=>stage(0,0,[[22,z],[1.5,z],[-.7,z-1.4],[-1.5,z-3.5],[-1.5,-40]]));
+    expect(all.map(r=>r.touched)).toEqual([0,0,0]);
+  });
   it('one standing with its nose a little in the way of one going by eases back out of it',()=>{
     // (As at the mouth of a roundabout, the way round passing over its nose.)
     const r=stage(0,0,[[2.8,15],[2.8,-40]]);
