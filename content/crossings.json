@@ -492,5 +492,7 @@
   "brighton-road-1070282639": {"node": 4415768401, "along": 11.4, "long": 14.8},
   "brighton-road-1070282640": {"node": 4427508018, "along": 5.2, "long": 14.9},
   "a243-133063250": {"node": 12087662633, "along": 6.9, "long": 83.9, "lights": "alone"},
-  "hook-road-1096976242": {"node": 12087662636, "along": 1.6, "long": 30.9, "lights": "alone"}
+  "hook-road-1096976242": {"node": 12087662636, "along": 1.6, "long": 30.9, "lights": "alone"},
+  "high-road-1071922405": {"node": 8274235894, "along": 5.4, "long": 15.5, "lights": "joined"},
+  "lordship-lane-1160960377": {"node": 529071827, "along": 7.9, "long": 20.6}
 }
