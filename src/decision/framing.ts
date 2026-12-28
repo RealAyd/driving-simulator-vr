@@ -169,6 +169,8 @@ const SEEN=.1,SEEN_WIDE=.055,SEEN_COST=1.3,TINY=.75,TINY_COST=2.5;
  * more than `fill` for what fills the picture; without the sky line (`sky`: how far down the free part) where there was one; with more of it
  * posts than there was, over `posts` (`across`: of its width); or with them not `least` times as high. */
 const FOOT={big:1.4,cost:8,spare:.3,posts:.0399,across:.05,least:1.08,fill:.02,sky:.045};
+/** TRIAL. Still under `under` (about 24 pixels high on a phone; of `SEEN`), they are looked for once more, with a longer lens and from lower down. */
+const SMALL={under:1.045,lens:[.3,.22],lensCost:[.9,1.1],pitch:[8,11,14],spare:.3,fill:.02,sky:.045,least:1.15,across:.05,posts:.0399} as {under:number;lens:number[];lensCost:number[];pitch:number[];spare:number;fill:number;sky:number;least:number;across:number;posts:number};
 /** The sky line this far down the free part of the picture at least (a share of its height), and what a picture without costs. */
 const SKY=.08,SKY_COST=7;
 /** The camera keeps this far from the sides and the roof of a vehicle (metres). */
@@ -414,7 +416,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const known=new Map<Vec3,Box[]>(),aside=(p:Vec3)=>known.get(p)??known.set(p,tall.filter(t=>!t.low&&!t.out&&Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x,t.z)<Math.hypot(p.x,p.z)+25)).get(p)!;
   const intoCost=usual.halfUp<usual.halfAcross?INTO_COST_WIDE:INTO_COST;
   const ownWide=usual.halfUp<usual.halfAcross?OWN_WIDE.wide:OWN_WIDE.tall;
-  const lenses=[...CLOSER,...WIDER.slice(1)].map(k=>closer(usual,k));
+  const lenses=[...CLOSER,...WIDER.slice(1),...SMALL.lens].map(k=>closer(usual,k));
   /** What stands before the car, whoever is asked about and the road turned into, seen from there: its price (Infinity: no place for a
    * camera). The same however the camera there is turned, and whatever its lens. */
   const hides=(e:Eye):number=>{
@@ -458,6 +460,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     const on=viewFrom(e,look,lens),there=mouth.flatMap((p,i)=>inside(on(p),free)?[i]:[]);
     return there.length<least*mouth.length?0:there.filter(i=>inSight(e,i)).length/mouth.length;
   };
+  let tiny=false;
   let open:{shot:Shot;least:number;fits:(f:Sight)=>boolean;sees:(f:Sight)=>boolean;tries:number;looks:number}|null=null,larger=false,within=Infinity,filled=Infinity,posts=Infinity,skyFrom=-Infinity,size=0,fill=0,sky=0;
   const cost=(base:number,from:{e:Eye;hides?:number},look:Vec3,lens:Lens,most:number):number=>{
     const e=from.e;
@@ -532,7 +535,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   let best:Found|null=null;
   const search=(first:Found|null)=>{
     best=first;
-    for(const {base,turn,pitch,back,k,id} of cameras(!!subject.up,frame.high??LOW,!!open)){
+    for(const {base,turn,pitch,back,k,id} of cameras(!!subject.up,frame.high??LOW,!!open,tiny)){
     if(best&&base>=best.cost||open&&(open.tries<=0||open.looks<=0))break;
     const yaw=((frame.yaw+turn+540)%360)-180;
     // (Near the usual one.)
@@ -606,18 +609,27 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const first={...usually,cost:cost(usually.base,usually.from,usually.shot.look,usually.lens,Infinity)};
   within=usually.against+FOOT.spare;filled=fill+FOOT.fill;skyFrom=Math.min(FOOT.sky,sky);posts=Math.max(FOOT.across,postsAcross(usually.from.e,usually.shot.look,usually.lens));
   const found=search(first)??usually;
-  return found.shot!==usually.shot&&(highIn(found)<highIn(usually)*FOOT.least||postsIn(found)>Math.max(FOOT.posts,postsIn(usually)))?seesIn(usually):seesIn(found);
+  const now=found.shot!==usually.shot&&(highIn(found)<highIn(usually)*FOOT.least||postsIn(found)>Math.max(FOOT.posts,postsIn(usually)))?usually:found;
+  if(highIn(now)*Math.tan(now.lens.halfUp)/Math.tan(now.lens.halfAcross)<large*SMALL.under){
+    tiny=true;within=filled=posts=Infinity;skyFrom=-Infinity;fill=0;
+    const from={...now,cost:cost(now.base,now.from,now.shot.look,now.lens,Infinity)};
+    within=from.cost-now.base-size+SMALL.spare;filled=fill+SMALL.fill;skyFrom=Math.min(SMALL.sky,sky);posts=Math.max(SMALL.across,postsAcross(now.from.e,now.shot.look,now.lens));
+    const near=search(from)??now;tiny=false;
+    if(near.shot!==now.shot&&highIn(near)>=highIn(now)*SMALL.least&&postsIn(near)<=Math.max(SMALL.posts,postsIn(now)))return near.shot;
+  }
+  return seesIn(now);
 }
 
 /** Every camera tried, the nearest to a place's own framing first: how far round from it, how high, how far back and with which lens, and
  * what moving there costs. (The same for every question of a kind: worked out once.) */
 interface Camera{base:number;turn:number;pitch:number;back:number;k:number;id:number}
 const lists=new Map<string,Camera[]>();
-function cameras(up:boolean,high:number,wide=false):Camera[]{
-  const key=`${up} ${high} ${wide}`,known=lists.get(key);if(known)return known;
-  const all:Camera[]=[];let id=0;
+function cameras(up:boolean,high:number,wide=false,small=false):Camera[]{
+  const key=`${up} ${high} ${wide} ${small}`,known=lists.get(key);if(known)return known;
+  const all:Camera[]=[];let id=small?1e5:0;
   // (Drawn closer, further back is no smaller: it costs less.)
-  for(const turn of TURNS)for(const pitch of PITCHES)for(const back of BACKS){
+  for(const turn of TURNS)for(const pitch of small?[...SMALL.pitch,...PITCHES]:PITCHES)for(const back of BACKS){
+    if(small)SMALL.lens.forEach((_,n)=>all.push({base:Math.abs(turn)/(up?22:45)+Math.abs(pitch-high)/14+(back-BACKS[0]!)/7+SMALL.lensCost[n]!,turn,pitch,back,k:CLOSER.length+WIDER.length-1+n,id}));
     (wide?WIDER:CLOSER).forEach((_,n)=>{const k=wide&&n?CLOSER.length+n-1:n;all.push({base:Math.abs(turn)/(up?22:45)+Math.abs(pitch-high)/14+(back-BACKS[0]!)/(k&&!wide?7:3.5)+(wide?WIDER_COST:CLOSER_COST)[n]!,turn,pitch,back,k,id})});
     id++;
   }
