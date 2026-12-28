@@ -124,7 +124,7 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
   const file=asked.scene?`${asked.scene}.json.gz`:asked.map?`${asked.map.scene}.json.gz`:asked.centre?centreFile(asked.centre):null;
   // (At the same time: the sea is a few kB beside the place's own file.)
   const [pack,stage,water,landmarks,lanes,banned]=await Promise.all([asked.scene?loadPack(asked.label||null,fetcher,`scenes/${file}`):asked.map?loadPack(null,fetcher,`scenes/${file}`):asked.centre?loadPack(asked.centre,fetcher):null,asked.stage,
-    file?loadSea(file,fetcher):null,file?loadLandmarks():null,file?loadRoadLanes():null,file&&!asked.scene?loadBannedTurns(file):null]);
+    file?loadSea(file,fetcher):null,file?loadLandmarks():null,file?loadRoadLanes():null,file?loadBannedTurns(file):null]);
   // (The bigger map could not be had: the centre's own.)
   if(asked.map&&!pack){const {map:_,...own}=asked;return buildArea(own,progress,fetcher)}
   if(asked.scene&&!pack)throw new Error(`Scene ${asked.scene} not found`);
@@ -146,7 +146,7 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
   await breath();
   await inStretches(rightSteps(location,landmarks));
   giveLanes(location,lanes);
-  if(banned&&pack)location.bannedTurns=[...banned];
+  if(banned&&pack)location.bannedTurns=banned;
   if(stage&&!stage.lived)location.streetParking=0;
   if(stage?.blocks)location.blocks.push(...stage.blocks);
   if(stage?.works)location.works=[...stage.works];
