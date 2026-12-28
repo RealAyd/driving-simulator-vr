@@ -242,7 +242,7 @@
   "farnborough-road-74167268": {"node": 3326104230, "along": 38.4, "long": 40, "lights": "out"},
   "victoria-road-1456116714": {"node": 5460380145, "along": 1.9, "long": 10.3, "lights": "out"},
   "stirling-street-988984227": {"node": 3752155913, "along": 1.6, "long": 65.4, "lights": "out"},
-  "bloors-lane-31232071": [{"node": 187463176, "along": 587.5, "long": 595, "lights": "out"}, {"node": 187463176, "along": 345.7, "long": 353.1, "lights": "out"}],
+  "bloors-lane-31232071": [{"node": 187463176, "along": 587.5, "long": 595, "lights": "out"}, {"node": 187463176, "along": 345.7, "long": 353.1, "lights": "out"}, {"node": 187463176, "along": 6.8, "long": 14.3}],
   "drumoyne-road-10750741": {"node": 13392568210, "along": 7.3, "long": 234.4, "lights": "out"},
   "b4008-8348348": {"node": 4837224131, "along": 3.9, "long": 35, "lights": "out"},
   "cole-avenue-221222544": {"node": 4801438858, "along": 3.7, "long": 16.1, "lights": "out"},
