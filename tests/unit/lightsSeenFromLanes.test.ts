@@ -37,3 +37,15 @@ it('a bus stop\'s flag hangs over the pavement where over the kerb it would hide
   const over=layout!.town!.busStops.map(s=>{const f=signs.panels.find(p=>p.id===`${s.id}-flag`);return f?(f.x-s.x)*s.out.x+(f.z-s.z)*s.out.z:0}).filter(Boolean);
   expect(over.filter(o=>o<0).length,'the others over the kerb').toBeGreaterThan(over.filter(o=>o>0).length*3);
 },60_000);
+// (On the other side of its pole the flag was before the light too: the stop itself was right before it.)
+it.each([
+  ['crieff-1',-15.46,-460.48,[[-26.85,-461.91],[-36.33,-465.09],[-45.81,-468.27]]],
+  ['preston-1',154.15,-418.44,[[163.67,-412.83],[171.04,-406.07],[178.41,-399.31]]],
+  ['tottenham-2',883.79,492.91,[[894.41,489.47],[904.36,488.48],[914.31,487.49]]],
+] as [string,number,number,[number,number][]][])('a bus stop makes way along the kerb for a light it would stand before: %s',async(route,x,z,eyes)=>{
+  const {layout,hidden}=await between(route,x,z,eyes);
+  expect(hidden).toEqual([]);
+  const stops=layout!.town!.busStops,moved=stops.filter(s=>s.first&&Math.hypot(s.x-s.first.x,s.z-s.first.z)<19);
+  expect(stops.length).toBeGreaterThan(0);
+  expect(moved.length,'no stop is lost, one or more moved a few metres').toBeGreaterThan(0);
+},60_000);
