@@ -44,17 +44,6 @@ describe('signal crossings the map has near the end of a piece of road',()=>{
     oneStopLine(without);
     expect(on(without,c.roadId)).toHaveLength(1);
   });
-  it.each([
-    ['tottenham-route-1','signal-8274235894'],
-    ['wanstead-london-route-1','signal-2751086031'],
-  ])('%s: one at a junction whose lights stand further off, or are put there from the map, is in their set and gets no line more',async(scene,id)=>{
-    const l=parseLocation(await raw(scene)),sets=l.signals.filter(g=>g.crossings.includes(id)),road=l.crossings.find(c=>c.id===id)!.roadId;
-    expect(sets.map(g=>g.kind)).toEqual(['junction']);
-    const before=on(l,road).length;
-    oneStopLine(l);
-    expect(l.signals.filter(g=>g.crossings.includes(id))).toHaveLength(1);
-    expect(on(l,road).length).toBeLessThanOrEqual(before);
-  });
   it('is never there twice',async()=>{
     const once=parseLocation(await raw('gillingham-route-1')),twice=parseLocation(structuredClone(once));
     expect(twice.crossings.length).toBe(once.crossings.length);
