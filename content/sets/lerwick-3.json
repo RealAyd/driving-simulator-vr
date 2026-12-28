@@ -37,7 +37,7 @@
       "starts": [["knab-mini-cyclist",226.7,-47.4,0]],
       "endAt": [327.4,-29.1],
       "quiet": [[317,-59,19],[289,-55,14]],
-      "place": {"approach":{"pause":["stop",306.4,-57.3],"when":["knab-mini-cyclist",320.7,-48.5],"frame":[-35,40,-4],"state":"At the give way line of the mini-roundabout."},"clear":{"pause":["stop",306.4,-57.3],"when":["knab-mini-cyclist",328.3,-58.2],"frame":[-10,28],"state":"Still at the give way line."}},
+      "place": {"approach":{"pause":["stop",306.4,-57.3],"when":["knab-mini-cyclist",320.7,-48.5],"frame":[-35,40,-4],"state":"At the give way line of the mini-roundabout."},"clear":{"pause":["stop",306.4,-57.3],"when":["knab-mini-cyclist",328.3,-58.2],"frame":[-60,28],"state":"Still at the give way line."}},
       "like": "nelson-1/lomeshaye-mini",
       "names": {"grey car":"cyclist"}},
     {"id": "st-olaf-right",
