@@ -15,6 +15,8 @@ const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${ex
 // Wait for simulation conditions, not wall-clock time: on slow machines the
 // fixed clock caps catch-up, so simulation time can run slower than real time.
 const until=(page:Page,fn:string,timeout=30_000)=>page.waitForFunction(fn,null,{timeout});
+/** So many seconds of the drive itself later, however long the machine takes over them. */
+const later=async(page:Page,seconds:number)=>until(page,`window.__drivingPractice.simTime()>=${await read(page,'simTime()')+seconds}`);
 
 // Dressed streets render slowly in software (about 1 fps on CI runners): allow time.
 test.setTimeout(300_000);
@@ -25,7 +27,7 @@ test('G0: start, drive, brake, signal, pause, restart and recover focus',async({
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
 
   await page.goto('./');
-  await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
   await expect(page.locator('.brand h1')).toHaveText('Driving Practice');
   // Clearly named places and exercises.
   await expect(page.locator('[data-exercise]')).toHaveText([/^Goodmayes/,/^Brentwood mini-roundabouts/,/^Kings Road zebra/,/^Zebra crossing/,/^Moving off safely/]);
@@ -64,9 +66,9 @@ test('G0: start, drive, brake, signal, pause, restart and recover focus',async({
 
   // Losing focus releases the accelerator.
   await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
-  await page.waitForTimeout(300);
+  await later(page,.3);
   const afterBlur=await read(page,'vehicle()');
-  await page.waitForTimeout(500);
+  await later(page,.5);
   expect((await read(page,'vehicle()')).speed).toBeLessThan(afterBlur.speed); // coasting, not accelerating
   await page.keyboard.up('KeyW');
 
@@ -131,7 +133,7 @@ test('G0: start, drive, brake, signal, pause, restart and recover focus',async({
 
 test('G0: errors are shown on screen, not as a blank canvas',async({page})=>{
   await page.goto('./');
-  await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
   await page.evaluate(()=>setTimeout(()=>{throw new Error('Injected failure for test')}));
   await expect(page.locator('#screen-error')).toBeVisible();
   // (The learner is asked to reload; what went wrong is kept for diagnosis, not shown.)
