@@ -141,7 +141,7 @@ function placesOn(way:readonly Vec2[],stop:LiveStop):Array<{x:number;z:number;di
   return out;
 }
 /** Stopped at a line, the driver's eye is this far before it (metres). */
-const STOOD={from:SEAT.back-.5,to:6};
+const STOOD={from:2.2,to:6};
 /** Two roads less in line than this (a cosine) are no way from one into the other: a turn right back. */
 const TURN_BACK=-.5;
 /** As far to the side as a driver has a light in view (a tangent: 50 degrees). */
