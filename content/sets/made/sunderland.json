@@ -1,0 +1,61 @@
+{
+ "centre": "sunderland",
+ "scene": "sunderland-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 2,
+ "cars": [],
+ "left": [
+  {
+   "set": "sunderland-2",
+   "why": "taken out after it was made: a left turn where the learner waits 32 m short of the person crossing"
+  },
+  {
+   "set": "sunderland-4",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 174,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 3,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 55
+   },
+   "tries": 9
+  },
+  {
+   "set": "sunderland-5",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 174,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 3,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 55
+   },
+   "tries": 1
+  },
+  {
+   "set": "sunderland-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 174,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 3,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 55
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 41,
+ "on": "c0f8057cd"
+}
