@@ -264,6 +264,8 @@ const CAME_BY=6;
 const BACK_APART=.3;
 /** Parked cars this far ahead (metres) are passed: the car eases out this fast (m/s sideways) to clear them. */
 const PASS_AHEAD=24,SIDEWAYS=1.3;
+/** Backing for a question's own, it is out of that one's way once it has gone back this far, and is this clear of it all along (metres); half the width of one. */
+const TUCKED_FROM=.4,TUCKED_CLEAR=.3,WAY_HALF=.9;
 /** Behind its lane where the lane moves over, a car gains on it by this much (m/s). */
 const LANE_CATCH=.3;
 const ACCEL=1.6,BRAKE=4.5,GAP=7;
@@ -4810,6 +4812,10 @@ export class Traffic implements SimModule{
     const gone=!them||(b.askew?room+car.halfLength+them.halfLength<0:!this.inWay(d,them.pose.position,40,2.4+Math.max(0,them.halfLength-HALF_LENGTH)));
     const facing=!!them&&Math.cos(them.pose.heading-car.pose.heading)<-.5;
     const clear=b.askew?b.moved>=ASKEW_BACK:facing?room>6+(b.extra??0)&&this.roomToPass(d,10+(b.extra??0)):room>4+(b.extra??0)&&b.moved>=3;
+    // (Tucked in already, out of the way a question's own goes: it stands there for it. Backing on, it came out again round the next parked car, into that one
+    // as it went by. Bedford 3, Moorhen Way.)
+    const own=facing&&b.moved>TUCKED_FROM?this.others.find(o=>o.id===b.for):undefined,way=own?.ahead?.()??[];
+    const aside=way.length>0&&!way.some(w=>boxesOverlap({id:car.id,cx:pos.x,cz:pos.z,heading:car.pose.heading,halfW:car.halfWidth+TUCKED_CLEAR,halfD:car.halfLength+TUCKED_CLEAR},{id:'way',cx:w.position.x,cz:w.position.z,heading:w.heading,halfW:own!.halfWidth??WAY_HALF,halfD:own!.halfLength}));
     // (Back along the way it came: its road, or its way through a junction.)
     let stuck=d.s<=.5&&!this.backsRound(d)&&!this.backsOver(d)||b.moved>=BACK_MAX||!!b.touching;
     for(const o of this.drivers){
@@ -4831,7 +4837,7 @@ export class Traffic implements SimModule{
     // two that did so to each other backed, and stood, for ever.)
     if(b.moved>(b.far??-1)+.05){b.far=b.moved;b.stuck=0}else b.stuck=(b.stuck??0)+dt;
     // (Side by side with one turning across it, it is out of its way only some metres back.)
-    if((gone||clear)&&b.moved>=(b.least??0)){
+    if((gone||clear||aside)&&b.moved>=(b.least??0)){
       d.backing=undefined;
       const across=b.least===ACROSS_BACK?this.drivers.find(x=>x.car.id===b.for)?.leg:undefined;
       if(across)d.yieldTo={for:b.for,waited:0,across};
