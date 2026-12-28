@@ -1,5 +1,5 @@
-commit d63a6f5bd8e34fdab05cb1ad21deca11bb27c2af
-routes hendon-london-4,hendon-london-5,monmouth-6,nottingham-colwick-5,sheffield-handsworth-3,grantham-somerby-5,sheffield-middlewood-road-2
+commit e441cec30bd56e92b7c060d45779e0806276ec94
+routes lanark-3,monmouth-3,monmouth-5,sevenoaks-2
 others sets3
-machines 3
+machines 2
 note the mended sets, every pattern
