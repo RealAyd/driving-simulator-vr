@@ -35,8 +35,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'belton-road-lights':{first:'approach',second:'green',place:{pause:{kind:'stop',at:p(1023,62.3)},when:{actor:'belton-pedestrian',at:p(1006.9,77.3)},frame:{yaw:-35,pitch:36,shift:-4},
     state:'At the stop line. The lights are green.'}},
   // (In the junction: on the way to the lights the silver car is too far off to be made out.)
-  'derby-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-7,330.9)},when:{actor:'alan-moss-car',at:p(-31.5,353.5)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right into Derby Road. The lights are green.'}},
+  'derby-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(6.4,315.4)},when:{actor:'alan-moss-car',at:p(-45.2,368)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Derby Road lights on green.'}},
   // (At the line: the houses on the corner hide Belton Road West to the right until there.)
   'bishop-meadow-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-581.3,-426.9)},when:{actor:'brw-car',at:p(-570.6,-435.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -70,7 +70,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'belton-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[1007.6,70.7],[1006.4,81.7]])},
     // Behind the car along Belton Road, past it at the kerb, and right into Stanford Hill.
     {id:'belton-van',name:'white van',colour:'#f5f5f4',speed:9,yields:true,path:pts(BELTON_VAN)},
-    {id:'alan-moss-car',name:'silver car',colour:'#c3c7cf',speed:10,path:pts(ALAN_MOSS_CAR)},
+    {id:'alan-moss-car',name:'silver car',colour:'#c3c7cf',speed:8,path:pts(ALAN_MOSS_CAR)},
     {id:'brw-car',name:'green car',colour:'#15803d',speed:8,path:pts(BRW_CAR)},
     // Waiting at the Belton Road zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[848.1,79.1],[855.3,87.5]])},
@@ -319,7 +319,9 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       where:'Belton Road at the Derby Road lights, right on to Derby Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(58.5,256.7),
-      starts:[{actor:'alan-moss-car',at:p(91.3,219),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 44 m short of where the two would meet, it is still 8 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'alan-moss-car',at:p(56.3,259.2),delay:0}],
       lights:p(-0.5,322.9),lightsAll:true,
       endAt:p(-55.8,289.2),
       // The junction, and Alan Moss Road ahead, where the oncoming silver car comes from.

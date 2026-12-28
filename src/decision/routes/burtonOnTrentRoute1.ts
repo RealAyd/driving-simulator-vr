@@ -43,8 +43,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'wellington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-606.5,456.5)},when:{actor:'a5121-car',at:p(-621.1,456.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Wellington Road roundabout.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'park-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-216.1,486.1)},when:{actor:'oncoming-car',at:p(-181.2,469.9)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction on Wellington Road to turn right into Wellington Park. The lights are green.'}}
+  'park-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-238.9,497.3)},when:{actor:'oncoming-car',at:p(-161.4,452.5)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'On Wellington Road, the lights ahead on green.'}}
 };
 
 export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -81,7 +81,7 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'fourth-car',name:'red car',colour:'#dc2626',speed:8,path:pts(FOURTH_CAR)},
     {id:'a5121-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(A5121_CAR)},
-    {id:'oncoming-car',name:'black car',colour:'#1f2328',speed:11,path:pts(ONCOMING_CAR)}
+    {id:'oncoming-car',name:'black car',colour:'#1f2328',speed:8,path:pts(ONCOMING_CAR)}
   ],
   challenges:[
     {
@@ -527,7 +527,9 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       where:'Wellington Road at the test centre crossroads, right into Wellington Park',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-440.5,497.5),
-      starts:[{actor:'oncoming-car',at:p(-440.5,497.5),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 54 m short of where the two would meet, it is still 12 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'oncoming-car',at:p(-413,505.6),delay:0}],
       lights:p(-230.2,491.9),
       endAt:p(-182.4,512.2),
       quiet:[{x:-210,z:486,radius:24},{x:-172,z:460,radius:28},{x:-242,z:504,radius:24},{x:-193,z:500,radius:16}],

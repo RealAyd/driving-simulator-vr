@@ -42,8 +42,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'high-street-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-579.6,1510.8)},when:{actor:'zebra-pedestrian',at:p(-614.5,1487.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Shirehampton\'s High Street, the zebra crossing just ahead.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'kings-weston-avenue-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-923,1014)},when:{actor:'lights-car',at:p(-938.4,979)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction to turn right into Kings Weston Avenue. The lights are green.'}},
+  'kings-weston-avenue-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-910.9,1037.8)},when:{actor:'lights-car',at:p(-945.2,966.3)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Kings Weston Avenue lights on green.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
   'merebank-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-1053.4,-1229.5)},when:{actor:'oncoming-car',at:p(-1072.2,-1242.8)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Kings Weston Lane to turn right into Merebank Road.'}}
@@ -81,7 +81,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // On the zebra on the High Street, from the pavement on the car's left across to the far one.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-616.6,1489.9],[-615.6,1488.7],[-614.5,1487.5],[-613.5,1486.3],[-612.5,1485.1],[-611.4,1483.9],[-610.4,1482.7]])},
-    {id:'lights-car',name:'grey car',colour:'#6b7280',speed:9,path:pts(LOWER_HIGH_CAR)},
+    {id:'lights-car',name:'grey car',colour:'#6b7280',speed:8,path:pts(LOWER_HIGH_CAR)},
     {id:'oncoming-car',name:'silver car',colour:'#9ca3af',speed:10,path:pts(KWL_CAR)}
   ],
   challenges:[
@@ -477,8 +477,9 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       where:'Lower High Street at the Kings Weston Avenue lights, right into Kings Weston Avenue',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-849.5,1158.3),
-      // (Set going as the car comes up to the lights, so it comes over the junction as the car waits to turn.)
-      starts:[{actor:'lights-car',at:p(-849.5,1158.3),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 48 m short of where the two would meet, it is still 9 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'lights-car',at:p(-859,1139.2),delay:0}],
       lights:p(-914.1,1028.1),lightsAll:true,
       endAt:p(-866.3,980.5),
       // The junction, Lower High Street ahead, where the grey car comes from, Lower High Street behind the car, where it
