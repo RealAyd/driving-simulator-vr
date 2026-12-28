@@ -1,6 +1,6 @@
-commit 8a67222c25fa45441efda121d19fa63ca729eb00
+commit 84f6dc13712c9df835995b5816860215659c8a89
 before 449e171286fda85e5579d39e09cd099a6cc01d0f
-routes macclesfield-1,ludlow-1,leeds-colton-mill-1,derby-alvaston-1,atherton-manchester-4,barnstaple-2,duns-6,cardigan-5,dorchester-5,dorchester-1,dorchester-2,barnstaple-3,burton-on-trent-2,monmouth-4,cumnock-1,preston-2,sevenoaks-2,hendon-london-3,sheffield-handsworth-2
+routes wanstead-london-1,crawley-3,bedford-4,birmingham-kingstanding-6,wakefield-2,sevenoaks-4,sevenoaks-2,stirling-1,bristol-kingswood-1,bristol-kingswood-4,southampton-maybush-5,cumnock-4,cumnock-5
 checks 0
 others round
 machines 14
