@@ -1508,8 +1508,9 @@ export class DecisionRunner{
     if(by)by.gone=front.some(f=>f.id===by!.who)?0:by.gone+1/60;
     if(!by||by.gone>.5){
       // (Or that will not be through by the time the car is there, with whoever it is about at their point, or as near it as it takes them to
-      // stop: they stand there, and the question comes once the way between is clear. Isleworth 1, Twickenham Road; Morden 2, Churston Drive.)
-      const x=this.scene.actor(id),near=!!x&&this.mark(place)-x.travelled<=HOLD_SHORT+(x.speed??0)**2/(2*EASE),there=Math.max(0,this.s(place.pause.at)-s)/Math.max(FIRST_QUEUE,this.scene.car().speed);
+      // stop: they stand there, and the question comes once the way between is clear. Isleworth 1, Twickenham Road. At traffic lights only: where
+      // two meet on a narrow road the one in front waits for the very one that would stand for it. Lowestoft 3, Normanston Drive.)
+      const x=c.lights?this.scene.actor(id):undefined,near=!!x&&this.mark(place)-x.travelled<=HOLD_SHORT+(x.speed??0)**2/(2*EASE),there=Math.max(0,this.s(place.pause.at)-s)/Math.max(FIRST_QUEUE,this.scene.car().speed);
       const crosses=front.find(f=>this.scene.traffic?.()?.find(q=>q.id===f.id)?.why?.includes(`crossing ${id}`)),who=crosses??(near?front.find(f=>f.clear>there):undefined);
       if(!who)return false;
       by=this.stoodFor={place,who:who.id,for:by?.for??0,most:Math.max(by?.most??0,crosses?LET_BY:THROUGH_BY),gone:0,off:false};

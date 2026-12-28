@@ -329,10 +329,10 @@ describe('road users a question is about',()=>{
       }
     });
     /** Two in the junction stop each other for `held` seconds with the one in front of the learner behind them, at z = -130; the car the question
-     * is about, near its point by then, comes across at z = -150. */
-    const stuck=(held:number)=>{
+     * is about, near its point by then, comes across at z = -150. `lit`: at traffic lights. */
+    const stuck=(held:number,lit=true)=>{
       const own={...from.actors[0]!,id:'own-car',kind:'car' as const,speed:9,path:[{x:120,z:-150},{x:-60,z:-150}]},first=route.challenges[0]!;
-      const about:DecisionRoute={...route,actors:[own],challenges:[{...first,place:{...first.place,[near]:{...first.place[near]!,when:{actor:'own-car',at:{x:40,z:-150}}}},starts:[{actor:'own-car',at:at(-20),delay:0}]}]};
+      const about:DecisionRoute={...route,actors:[own],challenges:[{...first,...(lit?{lights:at(-140)}:{}),place:{...first.place,[near]:{...first.place[near]!,when:{actor:'own-car',at:{x:40,z:-150}}}},starts:[{actor:'own-car',at:at(-20),delay:0}]}]};
       const def=actorDefs(about).find(d=>d.id==='own-car') as PassingVehicleActorDef,car=new PassingVehicle({...def,delaySeconds:1e9});
       let z=-60,was=0,stood=0;
       const ahead=(t:number)=>{
@@ -356,6 +356,12 @@ describe('road users a question is about',()=>{
       const r=stuck(1e3);
       expect(r.asked).toBe(true);
       expect(r.t).toBeLessThan(45);
+    });
+    it('but not where there are no lights: two that meet on a narrow road, and the one in front waits for the other (Lowestoft 3, Normanston Drive: asked standing, 20 s late)',()=>{
+      const r=stuck(12,false);
+      expect(r.asked).toBe(true);
+      expect(r.speed,'on the move').toBeGreaterThan(1.5);
+      expect(r.t).toBeLessThan(stuck(12).t-3);
     });
     it('no matter where the car is asked to pull up',()=>{
       const pullUp:DecisionRoute={...route,challenges:[{...route.challenges[0]!,stages:[{...stages[0]!,safe:'approach'},stages[1]!]}]};
