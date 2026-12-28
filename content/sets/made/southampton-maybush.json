@@ -1,0 +1,54 @@
+{
+ "centre": "southampton-maybush",
+ "scene": "southampton-maybush-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "southampton-maybush-4",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "- [traffic] 0.24 m: car traffic-14 at 223.6 s (121.6, 681.9) heading 257 0.0 m/s (learner); the car (125.7, 681.6) heading 212 2.8 m/s"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "southampton-maybush-4",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "solidWays",
+     "what": [
+      "× southampton-maybush-4 8044ms",
+      "AssertionError: expected [ Array(1) ] to deeply equal []"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "southampton-maybush-4",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "solidWays",
+     "what": [
+      "× southampton-maybush-4 7711ms",
+      "AssertionError: expected [ Array(1) ] to deeply equal []"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "southampton-maybush-4",
+   "why": "taken out after it was made: looked at: the same right turn at the same mini-roundabout as in another set, for a car again"
+  }
+ ],
+ "minutes": 255,
+ "on": "169b1eda9"
+}
