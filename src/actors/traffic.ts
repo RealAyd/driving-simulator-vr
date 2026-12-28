@@ -3870,9 +3870,10 @@ export class Traffic implements SimModule{
       // (On the streets of a question. In free drive one tucked in still squeezes along by those parked, as before: the learner
       // may stand in the middle of a street with cars parked along both sides, and nobody would get by.)
       const streets=!!this.options.learnerWay;
-      // (A cyclist everywhere: it rides by the kerb, in line with those parked there, and in free drive went straight through them.)
-      const inLine=streets||car.kind==='cycle';
-      if(d.leg.lane>0&&(streets||!isLong(car.kind)))for(const q of obstacles){
+      // (A cyclist everywhere: it rides by the kerb, in line with those parked there, and in free drive went straight through them. A bus too,
+      // but by the learner standing: one went through eight in a row, 13 m from the learner. Gillingham.)
+      const inLine=streets||car.kind==='cycle'||isLong(car.kind)&&!(learnerStopped&&learnerAlong>-7&&learnerAlong<30);
+      if(d.leg.lane>0)for(const q of obstacles){
         const dx=q.x-pos.x,dz=q.z-pos.z,along=dx*fwd.x+dz*fwd.z;
         if(along>=PASS_AHEAD||along<-8)continue;
         // (On its own side of the road, wherever across it this one is: tucked in to the kerb, or a cyclist, it is in line
@@ -4027,7 +4028,7 @@ export class Traffic implements SimModule{
       // Nor in to the kerb where one is parked beside it; nor out, for one further on, into one parked on the other side.
       // (In a free drive, going round one at its own kerb it is kept out of those at the other, down the middle of the gap where that is narrow;
       // over to its own kerb for one coming the other way, as it was: kept off those there too, two stood nose to nose for minutes. Cardiff.)
-      const beside=this.parkedRoom(d,0,true);
+      const beside=this.parkedRoom(d);
       if(streets)want=Math.min(Math.max(want,beside.right),beside.left);
       else if(want<d.leg.lane)want=Math.max(want,beside.right>beside.left?(beside.right+beside.left)/2:beside.right);
       // Its wheels stay on the road, whatever it is going round. (Where a road splits, as far over as its lane there is.)
@@ -4437,9 +4438,9 @@ export class Traffic implements SimModule{
 
   /** How far across its way it can be here, by the cars parked beside it (metres left of its way): at most `left`, for those
    * on its own side; at least `right`, for those on the other. `behind`: and as far back as this, for one backing. */
-  private parkedRoom(d:Driver,behind=0,always=false):{left:number;right:number}{
+  private parkedRoom(d:Driver,behind=0):{left:number;right:number}{
     const room={left:Infinity,right:-Infinity};
-    if(!this.options.learnerWay&&!always||!d.leg.road||d.leg.lane<=0)return room;
+    if(!d.leg.road||d.leg.lane<=0)return room;
     const p=d.car.pose.position,fx=Math.sin(d.car.pose.heading),fz=-Math.cos(d.car.pose.heading),hw=d.car.halfWidth+.1;
     for(const q of this.parkedBy(d)){
       const dx=q.x-p.x,dz=q.z-p.z,along=dx*fx+dz*fz,reach=d.car.halfLength+(q.halfLength??2.2);
@@ -4835,7 +4836,7 @@ export class Traffic implements SimModule{
     const behindLearner=b.for==='learner'&&Math.cos(learner.pose.heading-car.pose.heading)>.85;
     // (Nor beside the cones of roadworks: just past them, its tail swung in among those behind it. Bredbury.)
     if(d.leg.road&&!behindLearner&&!nearWorks(this.works,pos)){
-      let tuck=Math.min(d.leg.lane+.55,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1,this.parkedRoom(d,1.5).left);
+      let tuck=Math.min(d.leg.lane+.55,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1,this.options.learnerWay?this.parkedRoom(d,1.5).left:Infinity);
       // (On a corner, only as far as its wheels stay on the road.)
       const lane=laneAt(d.leg,d.s);
       if(Math.abs(tuck-lane)>.05&&this.bending(d))tuck=lane+(tuck-lane)*([1,.75,.5,.25].find(k=>this.onRoad(d,lane+(tuck-lane)*k))??0);
