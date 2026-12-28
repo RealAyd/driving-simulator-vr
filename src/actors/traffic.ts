@@ -10,7 +10,7 @@ import {laneMiddle,lanesFor,lanesOn,roundPoints} from '../world/roadLanes';
 import {junctionMouths} from '../world/junctionControls';
 import {drivingView,halfArms} from '../world/roundabouts';
 import {passingRoads} from '../world/passingRoads';
-import {roadHalfWidth} from '../world/roadGeometry';
+import {roadHalfWidth,roadsNear} from '../world/roadGeometry';
 import type {ColourName} from './colourNames';
 import {FREE,NarrowPlaces,type Stretch,type Turn} from './narrowPlaces';
 import {pieceAt,routeSums} from './routeSums';
@@ -2832,6 +2832,16 @@ export class Traffic implements SimModule{
     this.unknot(dt);
     const planned=this.options.learnerWay?.()??null;
     this.narrow.step(planned&&{...planned,speed:Math.abs(learner.speed)},dt);
+    // (A question's own, too: nobody comes in against them.)
+    if(planned)for(const o of this.others){
+      if(o.halfLength<1||o.speed<.3&&!o.ahead?.().length)continue;
+      const p=o.pose.position,fx=Math.sin(o.pose.heading),fz=-Math.cos(o.pose.heading);let on:{road:Road;along:number;same:number}|undefined,least=Infinity;
+      for(const road of roadsNear(this.location.roads,p.x,p.z)){
+        const q=sampleRoad(road,p.x,p.z),same=q.direction.x*fx+q.direction.z*fz;
+        if(!road.oneway&&q.distance<roadHalfWidth(road)&&Math.abs(same)>.8&&q.distance<least){least=q.distance;on={road,along:q.along,same}}
+      }
+      if(on)this.narrow.question({id:o.id,halfLength:o.halfLength,speed:o.speed,road:on.road,dir:on.same>0?1:-1,at:on.along});
+    }
     this.learnerAtWorks(learner,planned?.s??0);
     // The learner held up where it should be: at lights not at green (up to 40 m before the line, facing it), or behind a
     // vehicle close ahead going its way. Never gone round, as a car standing in the road would be: queued behind.
