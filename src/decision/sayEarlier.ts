@@ -314,8 +314,6 @@ export const SAY_EARLIER:ReadonlyMap<string,number>=new Map([
   ['heckmondwike-1/wormald-pull-up',22],
   ['hendon-london-1/burroughs-pull-up',14],
   ['hendon-london-1/heritage-right',8],
-  ['hendon-london-2/hyde-lights',42],
-  ['hendon-london-2/montrose-pull-up',22],
   ['hereford-1/grandstand-pull-up',58],
   ['hereford-1/yazor-mini',14],
   ['herne-bay-1/hunters-pull-up',86],
