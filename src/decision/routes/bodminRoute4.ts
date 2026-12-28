@@ -57,9 +57,9 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Street, Lower and Higher Bore Street, the Dunmere Road mini-roundabouts, Westheath Avenue, Vivian Road, Queen's
   // Crescent, St Mary's Road, Rock Lane, Barn Lane, Beacon Road, Harleigh Road, St Nicholas Street, Lostwithiel Road and
   // Normandy Way.
-  through:pts([[918,571],[761,418],[595,410],[480,200],[374.7,22.2],[190.7,-375.8],[149,-561],[-174,-622],[-550,-605],[-865,-492],
-    [-964,-408],[-1076,-307],[-1013,17],[-968,-142],[-738,-178],[-450,-240],[-290,-265],[11,-216],[45,-25],[205,207],[356,219],
-    [306,-59],[456,158],[598,407],[761,418]]),
+  through:pts([[918,571],[761,418],[595,410],[480,200],[374.7,22.2],[190.7,-375.8],[-252,-762],[-550,-605],
+    [-865,-492],[-964,-408],[-1076,-307],[-1013,17],[-968,-142],[-738,-178],[-450,-240],[-290,-265],[11,-216],
+    [45,-25],[205,207],[356,219],[306,-59],[456,158],[598,407],[761,418]]),
   // Pulled in to the kerb on Higher Bore Street.
   shifts:[{from:p(-534.2,-603.7),to:p(-564.2,-602),left:0.58}],
   actors:[
