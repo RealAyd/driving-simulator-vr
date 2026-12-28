@@ -33,8 +33,21 @@ export function round(ids,first,last,long){
   const end=ids.length-last;
   return [...wave(ids.slice(0,first),'first'),...wave(ids.slice(first,end),'rest'),...wave(ids.slice(end),'last')].map(p=>({name:p.name,browser:false,run:p.drives.map(d=>`${d.way} ${d.id}`),minutes:Math.round(p.s/180)}));
 }
+/** `coming` for the others: at every question whose answer is to go, who of its own road users is near (coming.test.ts); without traffic first,
+ * then with Skip ahead, then in the app's own traffic. */
+export function coming(ids,long){
+  const none=ids.filter(id=>!long.has(id));if(none.length)throw new Error(`no such set: ${none.join()}`);
+  const takes={none:()=>25,skip:WAYS.skip.takes,own:WAYS.p4.takes};
+  return Object.keys(takes).flatMap(way=>{
+    const drives=ids.map(id=>({id,s:takes[way](long.get(id))})).sort((a,b)=>b.s-a.s),parts=Array.from({length:Math.ceil(drives.reduce((n,d)=>n+d.s,0)/3/600)},(_,k)=>({name:`coming-${way}-${k+1}`,browser:false,s:0,run:[]}));
+    for(const d of drives){const p=parts.reduce((a,b)=>b.s<a.s?b:a);p.s+=d.s;p.run.push(d.id)}
+    const many=way==='none'?12:1;
+    return parts.map(p=>({name:p.name,browser:false,run:Array.from({length:Math.ceil(p.run.length/many)},(_,k)=>`coming-${way} ${p.run.slice(many*k,many*k+many).join(',')}`),minutes:Math.round(p.s/180)}));
+  });
+}
+const near=(way,ids)=>({tool:'coming',cmd:`cp "$RUNNER_TEMP/final-pass/coming.test.ts" tests/unit/zz-coming.test.ts && COMING='${way} ${ids}' npx vitest run --reporter=default --config "$RUNNER_TEMP/final-pass/coming.config.mjs" tests/unit/zz-coming.test.ts 2>&1 | grep -E '^(COMING|DROVE)|FAIL|Error'`});
 /** The command of one line of a part. */
-export const commandOf=line=>{const [way,ids]=line.split(' ');return {tool:'drives',cmd:`ROUTES=${ids} ${vitest('unit/decisionDrive.centre')} -t '${WAYS[way].test}'`}};
+export const commandOf=line=>{const [way,ids]=line.split(' ');if(way.startsWith('coming-'))return near(way.slice(7),ids);return {tool:'drives',cmd:`ROUTES=${ids} ${vitest('unit/decisionDrive.centre')} -t '${WAYS[way].test}'`}};
 /** Every drive wanted against those written down: for each way how many, and which did not come. */
 export function counted(parts,drives){
   const lines=parts.filter(p=>p.name.startsWith('round-')).flatMap(p=>p.run),wayOf=d=>d.skip?'skip':`p${d.seed}`,did=new Set(drives.filter(d=>d.traffic).map(d=>`${wayOf(d)} ${d.id}`));

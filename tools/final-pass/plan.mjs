@@ -4,7 +4,7 @@
 import {readFileSync} from 'node:fs';
 import {ASK} from './doubt.mjs';
 import {PARTS,others,partsOf} from './parts.mjs';
-import {lengths,round} from './round.mjs';
+import {coming,lengths,round} from './round.mjs';
 
 /** What reads the data of these routes alone, asked of them: no drives. */
 function dataOf(ids){
@@ -16,6 +16,10 @@ function dataOf(ids){
 }
 
 // (`round` for the others: every set named, in patterns 4 and 14 and with Skip ahead, the first so many of them first and the last so many last; round.mjs.)
+if(process.argv[5]==='coming'){
+  const parts=coming((process.argv[3]||'').split(',').filter(Boolean),lengths());
+  await new Promise(done=>process.stdout.write(JSON.stringify(parts.filter(p=>new RegExp(process.argv[2]||'.').test(p.name)))+'\n',done));process.exit(0);
+}
 if(process.argv[5]==='round'){
   const [first,last]=`${process.argv[4]||0},0`.split(',').map(Number),parts=round((process.argv[3]||'').split(',').filter(Boolean),first,last,lengths());
   await new Promise(done=>process.stdout.write(JSON.stringify(parts.filter(p=>new RegExp(process.argv[2]||'.').test(p.name)))+'\n',done));process.exit(0);
