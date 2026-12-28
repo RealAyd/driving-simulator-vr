@@ -16,3 +16,7 @@ it('a car turning right waits clear of the learner coming the other way (Penzanc
 it('one at its give way line does not set off as the learner turns in by its nose (Leeds, Brander Approach)',async()=>{
   expect(await touched('Leeds (The Old Fire Station)',[1,2],25)).toEqual([]);
 },120_000);
+
+it('the free drives\' own driver sees one coming the way it is about to turn (Omagh, Mullaghmenagh Park Road)',async()=>{
+  expect(await touched('Omagh',[1,2],25)).toEqual([]);
+},120_000);
