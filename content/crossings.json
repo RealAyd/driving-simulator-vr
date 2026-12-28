@@ -554,5 +554,6 @@
   "holker-street-1110316771": {"node": 13932512540, "along": 8.9, "long": 15.8},
   "abbey-road-1110316776": {"node": 13932512531, "along": 15.6, "long": 23.2},
   "cranes-farm-road-1278435837": {"node": 2804701082, "along": 84.8, "long": 86.4},
-  "clapham-road-1088017681": {"node": 11072666112, "along": 5, "long": 64, "lights": "alone"}
+  "clapham-road-1088017681": {"node": 11072666112, "along": 5, "long": 64, "lights": "alone"},
+  "alcester-road-south-431564925": {"node": 21295143, "along": 1.6, "long": 39.3, "lights": "alone"}
 }
