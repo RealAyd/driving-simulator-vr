@@ -3745,6 +3745,12 @@ export class Traffic implements SimModule{
         return !inLane(learner.pose,2.15)&&!this.others.some(q=>q.halfLength>.5&&inLane(q.pose,q.halfLength))
           &&!this.drivers.some(q=>q!==d&&q!==o&&q.car.visible&&q.car.kind!=='cycle'&&inLane(q.car.pose,q.car.halfLength));
       };
+      // (Nor short of lights, those in the middle of a road too, whatever they show: round one waiting at a red, cars stood in a row on the wrong
+      // side of the road, and came back in by the learner's car. Stafford 2, Doxey Road.)
+      const lightsBy=(far:number)=>this.lights.some(st=>{
+        const dx=st.lane.x-pos.x,dz=st.lane.z-pos.z,on=dx*fwd.x+dz*fwd.z;
+        return on>0&&on<far&&Math.abs(dx*fwd.z-dz*fwd.x)<6&&Math.sin(st.heading)*fwd.x-Math.cos(st.heading)*fwd.z>.8;
+      });
       // (Nor at roadworks: there it follows.)
       if(car.kind!=='cycle'&&d.leg.road&&!giveWay&&!nearWorks(this.works,pos))for(const o of this.drivers){
         if(o.car.kind!=='cycle'||!o.car.visible||o===d)continue;
@@ -3752,7 +3758,7 @@ export class Traffic implements SimModule{
         if(along<-(car.halfLength+2)||along>30||Math.cos(o.car.pose.heading-car.pose.heading)<.8||Math.abs(left)>3)continue;
         // (Already alongside: carry on past it. On a road too narrow for that room, it waits behind.)
         const past=d.lat+left-(CYCLE.halfWidth+car.halfWidth+CYCLE_ROOM);
-        if(along<car.halfLength+1||(past>-(roadHalfWidth(d.leg.road)-car.halfWidth)&&!oncoming.some(x=>x.along<along+70)&&remaining>along+25&&pullsIn(o,along+CYCLE.halfLength)))
+        if(along<car.halfLength+1||(past>-(roadHalfWidth(d.leg.road)-car.halfWidth)&&!oncoming.some(x=>x.along<along+70)&&remaining>along+25&&!lightsBy(along+25)&&pullsIn(o,along+CYCLE.halfLength)))
           want=Math.min(want,past);
       }
       const tuckIn=d.leg.road?Math.min(d.leg.lane+TUCK,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1):d.leg.lane;
