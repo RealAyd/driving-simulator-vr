@@ -192,6 +192,8 @@ interface Driver{
   yieldTo?:{for:string;waited:number;extra?:number;across?:Leg;askew?:boolean;
     /** With what room it could make, not all it wanted: for no longer than MADE_DO. */
     madeDo?:boolean}|undefined;
+  /** Stands until then (the traffic's own clock), for the learner to go by it. */
+  stays?:number;
   /** On its way by the learner standing (or getting nowhere) beside its way, on this side of it. */
   byLeft?:boolean;
   /** The lights last seen at green, ahead in its lane, and when. */
@@ -299,6 +301,8 @@ const LOOSEN=2;
 const SEE_ALONG=150;
 /** One that could make only some room waits there this long for the other to come by (seconds). */
 const MADE_DO=10;
+/** One that stands for the learner is at a junction within this of its middle (metres), and stays this long each time it is asked to (seconds). */
+const AT_JUNCTION=12,STAYS=.25;
 /** As slow as this (m/s), a car in the way of a scenario's road user stays put rather than edge on. */
 const CRAWL=1.8;
 /** A scenario's road user standing in the way this long (seconds) is gone by rather than waited for. */
@@ -711,6 +715,15 @@ export class Traffic implements SimModule{
   readonly cars:TrafficCar[]=[];
   /** The learner, standing waiting for this road user (one waiting for the learner in turn), waves it on. */
   waveOn(id:string):void{const d=this.drivers.find(x=>x.car.id===id);if(!d)return;d.wavedByLearner=WAVED_SECONDS;if(d.why==='junction kept clear')d.letOut=LET_OUT}
+  /**
+   * The learner is about to go by this one, which stands for it at a junction: it stays there for the next moment (asked again each step,
+   * until the learner is by). False where it is at no junction, or on its way back: not one to go by.
+   */
+  letsBy(id:string):boolean{
+    const d=this.drivers.find(x=>x.car.id===id);
+    if(!d?.car.visible||d.backing||d.car.speed>.1||!this.junctionPoints.some(q=>Math.hypot(q.x-d.car.pose.position.x,q.z-d.car.pose.position.z)<AT_JUNCTION))return false;
+    d.stays=this.time+STAYS;return true;
+  }
   /** Takes a road user off the road (it comes back elsewhere, out of sight): the last resort when it and the learner's
    * car are stuck with no way past (a decision test, where the car is driven for the learner). Where the learner can see
    * it, it makes way instead: backs, facing the car, or goes on, as one waved on; and turns off once out of sight. Only
@@ -3016,6 +3029,7 @@ export class Traffic implements SimModule{
         else{d.backing=undefined;d.yieldTo={for:'learner',waited:0,madeDo:true};car.speed=0}
       }
       if(d.backing){this.backUp(d,learner,dt);continue}
+      if((d.stays??0)>this.time){car.speed=0;d.faceOff=0;d.why='letting learner by';continue}
       // What is ahead in this car's path (a box 3.8 m wide, 40 m long): traffic going the same way, and the learner.
       let gap=Infinity;
       let why='';

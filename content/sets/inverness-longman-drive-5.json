@@ -65,7 +65,7 @@
       "quiet": [[486,-60,18],[501,-53,14]],
       "place": {"approach":{"pause":["stop",486.1,-59.8],"when":["longman-left-cyclist",501.5,-53.2],"frame":[-45,40],"state":"At the end of Henderson Drive, at the edge of Longman Drive."},"clear":{"pause":["stop",486.1,-59.8],"when":["longman-left-cyclist",476.4,-80],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"white car":"cyclist","Main Street":"Longman Drive","to see it coming":"to see them coming"}},
+      "names": {"Look right and left again, then go: the white car had gone by":"Look right and left again, then go: the cyclist had gone by, and the car along the kerb on the right is parked","white car":"cyclist","Main Street":"Longman Drive","to see it coming":"to see them coming"}},
     {"id": "lotland-left-walker",
       "turn": "left",
       "title": "Left turn, someone crossing the side road",
