@@ -57,6 +57,12 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | (Refused, no fault) At "go", a car out of the road opposite counts though it has a give way line still to come and the learner has not | Dorchester 6 | The give way line on its way (`junctionMouths`), where the learner turns off the main road |
 | At a pull-up and move-off the circle kept clear is too small on a busy street: traffic stands close as the car moves off | Seen on the arrival pages | Circles of 46 to 50 m at both, 42 now; larger ones at side roads on busy streets |
 | Two lanes one way before a question: everyday traffic stands beside the car | Seen on the arrival pages | A `clear` line from 250 m before |
+| The way takes a turn the map bans for cars: the road graph (`graphOf` in `loops.mjs`) knows no turn restrictions, nor those over a short piece of road between | Several sets | The bans in the graph; until then every new set through `banned_turns.mjs` |
+| After `reopen.mjs --without`, `run.mjs` may give a new set a number that was in use | Seen by list 02 | Numbers taken from every set the centre ever had |
+| `review_sheet.mjs` looks for the direction said no more than 2,500 m ahead | Seen by list 02 | As far as the next question |
+| The edge of a quiet circle stops an everyday car halfway round the corner into the other car's road, in that car's lane: nose to nose, 50 s and more | Inverness 3, Yeading 2 | The circle's edge against the corner; mended by the other car setting off a little later (`starts`) |
+| An everyday vehicle leads the learner to a parked van or a stopped bus and stands there between the two | Cardigan 5, Monmouth 4 | `clear` over the road ahead from well before the question, not only at it |
+| At a mini-roundabout, one with priority from the right comes just as "go" is asked: the app lets it through, as it would be past in time | Grantham 4 (New Beacon Road) | Quiet circles for 100 m up the road on the right; practised by itself in several patterns |
 | The question comes with the other car still far off, small in the picture | Bedford 3, Lowestoft 5 (right turns) | How far off the question's own car is as it is asked: over 60 m |
 
 "Go" with an everyday car close (Wellingborough 4, Grantham Somerby 5, Cardigan 4 and 5) is looked for now: `atGo.mjs`, in the builder's traffic drives, and `turns.mjs` for each turn practised by itself, where it shows most.
