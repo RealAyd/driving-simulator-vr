@@ -1,6 +1,5 @@
-commit f2ea738189d0574c417cd40c8cb3413aa46d6ef4
-live 7cd563feb23bfc764c512deac166cb4e224052d2
-routes atherton-manchester-3,atherton-manchester-4,atherton-manchester-5,atherton-manchester-6,grantham-somerby-5,grantham-somerby-6,lowestoft-mobbs-way-2,lowestoft-mobbs-way-3,lowestoft-mobbs-way-4,lowestoft-mobbs-way-5,lowestoft-mobbs-way-6,leicester-wigston-3,leicester-wigston-4,leicester-wigston-5,leicester-wigston-6,nottingham-colwick-2,nottingham-colwick-3,nottingham-colwick-4,nottingham-colwick-5,nottingham-colwick-6,birmingham-kingstanding-5,birmingham-kingstanding-6,sheffield-handsworth-2,sheffield-handsworth-3,sheffield-handsworth-4,sheffield-handsworth-5,sheffield-handsworth-6,guildford-6,lanark-2,lanark-3,lanark-4,lanark-5,lanark-6,aylesbury-3,aylesbury-4,aylesbury-5,aylesbury-6,edinburgh-currie-2,edinburgh-currie-3,edinburgh-currie-4,edinburgh-currie-5,edinburgh-currie-6,sevenoaks-2,sevenoaks-3,sevenoaks-4,sevenoaks-5,sevenoaks-6,bristol-kingswood-2,bristol-kingswood-3,bristol-kingswood-4,bristol-kingswood-5,bristol-kingswood-6,bedford-3,bedford-4,bedford-5,bedford-6,monmouth-2,monmouth-3,monmouth-4,monmouth-5,monmouth-6,hendon-london-3,hendon-london-4,hendon-london-5,hendon-london-6,gloucester-2,gloucester-3,gloucester-4,isle-of-skye-portree-1,birmingham-kings-heath-1,sheffield-middlewood-road-2,loughborough-1,nuneaton-1,uxbridge-london-2,grantham-somerby-3,plymouth-1,pontefract-2,morden-london-1,birmingham-south-yardley-2,macclesfield-1,bedford-1,omagh-1,bishopbriggs-1,belvedere-london-1,grangemouth-1,lowestoft-mobbs-way-1,leicester-wigston-1,leicester-wigston-2,belfast-1,norris-green-liverpool-2,halifax-1,high-wycombe-1,edinburgh-currie-1
-others p14
-machines 6
-note the closed code: every other set in pattern 14
+commit cd1fca8e1d9ef259b0b29a7f35a0361b5781344a
+routes high-wycombe-1,aylesbury-5,hendon-london-1,hendon-london-6,grantham-somerby-3,leighton-buzzard-stanbridge-road-1
+others sets3
+machines 2
+note the mended sets, every pattern
