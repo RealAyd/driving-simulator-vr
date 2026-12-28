@@ -158,9 +158,9 @@ export const WOOD_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:132,z:157,radius:20},{x:160,z:151,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(162.7,150.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
-        line:{pause:{kind:'stop',at:p(140.1,154.1)},lights:'red',when:{actor:'lights-pedestrian',at:p(125.9,155.5)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(140.3,155.2)},lights:'red',when:{actor:'lights-pedestrian',at:p(125.9,155.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(140.1,154.1)},lights:'red',when:{actor:'lights-pedestrian',at:p(126.8,162.5)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(140.3,155.2)},lights:'red',when:{actor:'lights-pedestrian',at:p(126.8,162.5)},frame:{yaw:0,pitch:30},
           state:'Still at the stop line.'}
       },
       stages:[

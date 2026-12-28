@@ -8,6 +8,12 @@ import type {Thing} from './peopleWith/things';
 
 /** People within this distance of the car or the camera are drawn as animated models when there is a free copy. */
 const ANIMATED_RANGE=70;
+/** Those a busy set has besides: only this near the camera (metres), with a copy nobody else wants. */
+const EXTRA_RANGE=25;
+/** But one of them this near the camera comes before anybody this far off (metres), whose plain figure nobody can tell. */
+const EXTRA_NEAR=15,PLAIN_FAR=40;
+/** Who has a full figure first: whoever is about the exercise, those near, those far off, then the rest of what a busy set has besides. */
+export const turnFor=(id:string,extra:boolean,d:number):number=>id.startsWith('actor-')?0:extra?d<EXTRA_NEAR?1:3:d<PLAIN_FAR?1:2;
 
 /**
  * Project-owned low-poly people, drawn as thin instances of three shared
@@ -29,6 +35,8 @@ export const needOf=(p:{x:number;z:number},eye:Eye)=>{
 };
 
 export interface Figure{id:string;look:Appearance;pose:(t:number)=>FigurePose;visible?:()=>boolean;child?:boolean;
+  /** One more for a busy set (crowd.ts). */
+  extra?:boolean;
   /** What they have with them (peopleWith/): a pram, a dog, a wheelchair, a cane. */
   with?:Thing}
 
@@ -139,8 +147,8 @@ export class PeopleRenderer{
       const far=(p:FigurePose)=>Math.hypot(p.x-near.x,p.z-near.z),d=(p:FigurePose)=>eye?needOf(p,eye):far(p);
       const own=this.things?.update(list.filter(({f})=>f.with).sort((a,b)=>d(a.pose)-d(b.pose)).map(({f,pose})=>({id:f.id,height:f.look.height,pose,with:f.with!,priority:f.id.startsWith('actor-')})),t,near,eye??near);
       if(own?.size)list=list.filter(({f})=>!own.has(f.id));
-      const wanted=list.filter(({f,pose})=>f.id.startsWith('actor-')||Math.min(d(pose),far(pose))<ANIMATED_RANGE)
-        .sort((a,b)=>Number(b.f.id.startsWith('actor-'))-Number(a.f.id.startsWith('actor-'))||d(a.pose)-d(b.pose))
+      const wanted=list.filter(({f,pose})=>f.id.startsWith('actor-')||(f.extra?d(pose)<EXTRA_RANGE:Math.min(d(pose),far(pose))<ANIMATED_RANGE))
+        .sort((a,b)=>turnFor(a.f.id,!!a.f.extra,d(a.pose))-turnFor(b.f.id,!!b.f.extra,d(b.pose))||d(a.pose)-d(b.pose))
         .map(({f,pose})=>({id:f.id,height:f.look.height,pose,priority:f.id.startsWith('actor-'),child:!!f.child}));
       this.animatedIds=this.animated.update(wanted,t,own?.size??0);
       list=list.filter(({f})=>!this.animatedIds.has(f.id));

@@ -1,0 +1,53 @@
+import {describe,expect,it} from 'vitest';
+import type {Pose} from '../../src/contracts';
+import {centreMap} from '../../src/generator/centreMaps';
+import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
+import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
+import {surfaceAt} from '../../src/world/roadGeometry';
+import {openFreeDrive} from './freeDrivePlace';
+
+/**
+ * A free drive with assisted steering at 25 mph from where it begins, the signal given (or cancelled) at these seconds: what the car
+ * hit and where it was off the road, and its places on the way.
+ */
+async function drive(centre:string,signals:ReadonlyArray<readonly [number,'off'|'left'|'right']>,seconds:number){
+  const {place,net,start,kerb,furniture,obstacles}=await openFreeDrive(centre,centreMap(centre)),assist=new FreeDriveAssist(net,[...kerb,...furniture],LEARNER_CAR),bad:string[]=[];
+  let car:VehicleState={position:{...start.position},heading:start.heading,speed:0,steerAngle:0},over=0,metres=0;
+  for(let t=0;t<seconds&&!bad.length;t+=1/60){
+    const signal=signals.filter(([at])=>t>=at).at(-1)?.[1]??'off',a=assist.assist;
+    assist.update(car as Pose,signal,car.speed);
+    const brake=Math.max(a.brakeFor(car as Pose,car.speed),assist.brakeForEnd(car as Pose,car.speed),assist.brakeForTurn(car as Pose,car.speed));
+    car=stepVehicle(car,{throttle:brake>0||car.speed>11.2?0:1,brake,steer:a.steer(car,car.speed)},LEARNER_CAR,1/60);metres+=car.speed/60;
+    const kind=surfaceAt(place,car.position.x,car.position.z)?.kind,hit=obstacles.firstCollision(car as Pose,.85,2.05),at=`${car.position.x.toFixed(0)},${car.position.z.toFixed(0)} at ${t.toFixed(0)} s`;
+    over=!kind||kind==='pavement'?over+1/60:0;
+    if(hit)bad.push(`${hit} ${at}`);else if(over>.3)bad.push(`${kind??'no road'} ${at}`);
+  }
+  return {bad,metres};
+}
+
+describe('a signal given or cancelled on a roundabout in a free drive',()=>{
+  const TWICE=[[5,'right'],[19.2,'off'],[30.6,'right']] as const;
+  it('takes the car round it, not over its island (Crawley, Horsham Road; Dorchester; Doncaster, Thorne Road)',async()=>{
+    for(const centre of ['Crawley','Dorchester','Doncaster']){
+      const r=await drive(centre,TWICE,50);
+      expect(r.bad,centre).toEqual([]);
+      expect(r.metres,centre).toBeGreaterThan(200);
+    }
+  },120_000);
+  it('leaves it in lane, clear of the island between the ways in and out (Edinburgh, Riccarton Mains Road)',async()=>{
+    expect((await drive('Edinburgh (Currie)',[[5,'right'],[23.8,'off']],45)).bad).toEqual([]);
+  },60_000);
+  it('whose way the car has gone by is waited with, and asked for again further on (Upton)',async()=>{
+    expect((await drive('Upton',TWICE,60)).bad).toEqual([]);
+  },60_000);
+  it('waits its turn while the way is kept up: a turning comes with room to slow for it (Peebles, George Street; Fraserburgh, South Harbour Road)',async()=>{
+    const ONE=[[5,'right'],[23.8,'off'],[35.5,'right'],[49.8,'off'],[55.2,'left']] as const;
+    expect((await drive('Fraserburgh',ONE,75)).bad).toEqual([]);
+    const THREE=[[5,'left'],[14.6,'off'],[25.6,'left'],[43.1,'off'],[48.8,'right'],[67.4,'off'],[76.9,'right'],[92.9,'off'],[106.1,'right'],[122.1,'off'],[128.4,'right'],[143.6,'off'],[156.2,'right'],[173.8,'off'],[178.8,'left'],[197.1,'off'],[205.3,'left']] as const;
+    expect((await drive('Peebles',THREE,216)).bad).toEqual([]);
+  },120_000);
+  it('keeps its place through a string of streets a few metres long, and stops where the road ends (Speke, Church Road)',async()=>{
+    const ONE=[[5,'right'],[23.8,'off'],[35.5,'right'],[49.8,'off'],[55.2,'left'],[71.8,'off'],[81,'right'],[90.1,'off'],[102.1,'left'],[119.8,'off'],[124.6,'right'],[136.7,'off'],[142.3,'left'],[150.7,'off'],[161.8,'left']] as const;
+    expect((await drive('Speke (Liverpool)',ONE,170)).bad).toEqual([]);
+  },90_000);
+});
