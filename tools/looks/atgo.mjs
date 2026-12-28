@@ -1,7 +1,7 @@
 // Everyday traffic in the way at a question whose safe answer is to go: told by numbers, over all the sets in a folder that
 // questions.cjs wrote (the rows' `around`: everyday vehicles within 90 m).
 //   node tools/looks/atgo.mjs <folder> [--json] [--own]
-// --own: the question's own road users in place of everyday traffic (the rows' `users`), each driven on along its own path: who is on
+// --own: the question's own road users in place of everyday traffic (the rows' `own`), each driven on along its own path: who is on
 // or comes into the learner's way within 5 s of being told to go. Those that stand, or are past, are left out.
 // Kinds: nose (stands or crawls across the learner's way, within 10 m of its nose), way (on the learner's way within 5 s),
 // behind (moving off: comes from behind in the learner's lane within 5 s). Serious: every `nose`, and any that would meet the
@@ -110,7 +110,8 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
     const def=ALL_ROUTES.find(r=>r.id===rows[0].route),{place,keepClear}=await E.loadScene(def),path=E.decisionPath(place,def,keepClear),way=new Way(path),app=withStops(place,def,path),points=placeRoutePoints(app,path),drive=driver(place.roads,G),paths=new Map(app.actors.map(a=>[a.id,follower(a.path)])),other=(v,t,all)=>OWN?paths.get(v.id)(v,t)??{x:1e6,z:1e6,heading:0}:drive(v,t,all);
     for(const r of goes){
       // (One that is in the same place at another of the scenario's questions stands: its speed is the one it drives at.)
-      const stands=u=>rows.some(o=>o!==r&&o.scenario===r.scenario&&o.users.some(w=>w.id===u.id&&Math.hypot(w.x-u.x,w.z-u.z)<.3)),there=OWN?r.users.filter(u=>paths.has(u.id)&&!stands(u)).map(u=>({...u,heading:u.headingDeg*Math.PI/180,speed:u.mph/2.237})):r.around;
+      const stands=u=>rows.some(o=>o!==r&&o.scenario===r.scenario&&(o.own??o.users).some(w=>w.id===u.id&&Math.hypot(w.x-u.x,w.z-u.z)<.3)),kindOf=id=>{const a=app.actors.find(a=>a.id===id);return {name:a?.name,kind:{cyclist:'cycle',pedestrian:'person'}[a?.kind]??a?.kind??'car'}},
+        there=!OWN?r.around:(r.own?.map(u=>({...u,...kindOf(u.id)}))??r.users.map(u=>({...u,heading:u.headingDeg*Math.PI/180,speed:u.mph/2.237}))).filter(u=>paths.has(u.id)&&!stands(u));
       const c=app.challenges.find(c=>c.id===r.scenario),at=points.get(c.place[r.stage]?.pause.at),h=r.car.headingDeg*Math.PI/180;
       let s0=null,near=Infinity;
       for(let s=Math.max(0,(at??0)-30);s<=Math.min(way.length,at===undefined?Infinity:at+30);s+=.25){const p=way.at(s),d=Math.hypot(p.x-r.car.x,p.z-r.car.z);if(d<near){near=d;s0=s}}

@@ -98,6 +98,8 @@ async function shoot(browser,id,place,folder){
     const now=await run(instant),row=place.line({...now,screen:LYING?'side':'upright',file:await take(`${id}-${n}.jpg`,W,H)});
     // (Everyday traffic within 90 m, for atgo.mjs.)
     row.around=now.traffic.map(t=>({id:t.id,kind:t.kind,x:+t.x.toFixed(2),z:+t.z.toFixed(2),heading:+t.heading.toFixed(3),speed:+t.speed.toFixed(2),why:t.why}));
+    // (The questions' own road users, however far off: atgo.mjs --own.)
+    row.own=now.actors.filter(a=>a.present).map(a=>({id:a.id,started:a.started,x:+a.x.toFixed(2),z:+a.z.toFixed(2),heading:+a.heading.toFixed(3),speed:+a.speed.toFixed(2)}));
     if(o.people){
       // (Those it is about who are there still.)
       const who=row.subject.filter(s=>on.has(s.id)&&!s.gone);row.clear=[];
