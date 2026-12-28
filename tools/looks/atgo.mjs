@@ -61,7 +61,7 @@ export function driver(roads,G){
     for(const r of roads){const k=G.sampleRoad(r,v.x,v.z);if(k.distance>G.roadHalfWidth(r)+1)continue;const c=cos(headingOf(k.direction),v.heading);if(Math.abs(c)>.85&&(!best||k.distance<best.k.distance))best={r,k,way:c<0?-1:1}}
     if(!best)return {x:v.x+Math.sin(v.heading)*v.speed*t,z:v.z-Math.cos(v.heading)*v.speed*t,heading:v.heading};
     const front=all.find(u=>v.why===`behind ${u.id}`),room0=front?Math.max(0,Math.hypot(front.x-v.x,front.z-v.z)-6)+front.speed*t:Infinity;
-    let {r,way}=best,left=Math.min(v.speed*t,room0),along=best.k.along;const own=best.k.lateral*way,aside=!r.oneway&&own>-.5?own+(-r.lanes.width/2-own)*Math.min(1,t/1.5):own;
+    let {r,way}=best,left=Math.min(v.speed*t,room0),along=best.k.along;const own=best.k.lateral*way;
     for(let hops=0;hops<6;hops++){
       const room=way>0?lengthOf.get(r)-along:along;
       if(left<=room){along+=way*left;break}
@@ -70,6 +70,8 @@ export function driver(roads,G){
       if(!next){along=way>0?lengthOf.get(r):0;break}
       left-=room;r=next.road;way=next.way;along=way>0?0:lengthOf.get(r);
     }
+    // (Out of a one-way road into one for both ways: to its left half, not on along the middle.)
+    const aside=!r.oneway&&own>-.5?own+(-r.lanes.width/2-own)*(r===best.r?Math.min(1,t/1.5):1):own;
     const q=G.pointAtAlong(r,along),h=headingOf({x:q.direction.x*way,z:q.direction.z*way});
     return {x:q.x+Math.cos(h)*aside,z:q.z+Math.sin(h)*aside,heading:h};
   };
