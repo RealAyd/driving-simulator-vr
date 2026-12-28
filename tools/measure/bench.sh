@@ -1,5 +1,5 @@
 #!/bin/bash
-# The bench: bench.sh <part> <parts>. The sets of bench.txt on patterns nobody mended for or looked at ($SEEDS), once with each version named in $VERSIONS
+# The bench: bench.sh <part> <parts>. The sets of bench.txt on patterns nobody mended for or looked at ($SEEDS), once with each version named in $VERSIONS In measure.yml: which, and why.
 # (each a commit in the variable of that name: the same base without, and with one rule). A row for each drive in $OUT/rows-<version>-<part>.jsonl (bench.py). Its parts, 6 at once: measure.yml.
 unset PART FORCE_COLOR; export NO_COLOR=1 O=${OUT:-/tmp/measure} N=$1; unset OUT; HERE=$PWD; mkdir -p "$O/logs"
 for v in $VERSIONS; do git worktree add -q --detach "/tmp/$v" "${!v}" && ln -s "$HERE/node_modules" "/tmp/$v/node_modules" && (cd "/tmp/$v" && python3 "$HERE/tools/measure/bench.py" tests/unit/decisionDrive.centre.test.ts tests/unit/bench.test.ts) || exit 1; done
