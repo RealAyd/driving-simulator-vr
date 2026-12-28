@@ -48,6 +48,7 @@ Each was in a set that had passed every check, and has a case or a test that fai
 | The other car's path turns too sharply at one point, on to a mini-roundabout: it snaps round on the spot | Lerwick 3 and 6 (114 degrees in 3 m) | `fair.mjs`: over 95 degrees within 3 m |
 | It pulls up in a crossroads, in the gap between the two halves of a dual carriageway | Crawley 2 (Horsham Road, 4 m from the edge of the road across, which has no name) | `fair.mjs`: under 10 m to the edge of any road across, one the map has below a bridge too (the picture has them level) |
 | The question comes with the other car still far off, small in the picture | Bedford 3, Lowestoft 5 (right turns) | `fair.mjs`: over 48 m at a turn |
+| The person still crossing on green is beside the car, walking away | Loughborough 5 (1.4 m to the side) | `judge.mjs`, as it drives: over 1 m from the car's middle and walking away |
 
 ## Known gaps
 
@@ -56,7 +57,6 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | What gets through | Where it was | A check that would find it |
 | --- | --- | --- |
 | An exit of a roundabout counts as another scenario than the next exit of it | Lichfield 4 | By the give way line and who is met, not the road left by, as `contentSets.test.ts` has it |
-| The person still crossing on green is beside the car, walking away | Loughborough 5 (1.4 m to the side) | Over 1 m from the car's middle, going away, as it is asked |
 | Everyday traffic stands between the car and what the question is about | Widnes 6 (a bus before the parked van) | A vehicle in the car's lane before it, as `tools/looks/marks.mjs` counts |
 | Practised by itself with traffic, a scenario asks "go" late with a car close by, or takes a minute or more to come | Southampton Maybush 4, Oxford Cowley 3 | `drive({}, <its index>, 30, <seed>, route)`, five seeds: when the first question comes, and who is near at "go" |
 | A "meeting" question is asked 6 m before the stop: held up a little, the car is standing | Grantham Somerby 5 and 6, Lowestoft 6 | Asked further back; the distances are being tried |

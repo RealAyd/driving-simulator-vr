@@ -81,14 +81,24 @@ const nearest=(route,p)=>{const q=route.challenges.map(c=>({id:c.id,d:Math.min(.
 /** The car over a kerb, the middle line or hatching (car_line.mjs), on the way as onTheMap planned it. */
 export const lines=(K,route,{path,S})=>carLine(K.lineKit,route,S.place,S.keepClear,path).map(f=>({...fault(f.stage?f.challenge:null,'car line',sayLine(f)),...(f.stage?{}:{at:{x:f.x,z:f.z}})}));
 
-/** What is wrong as one question comes. */
 /** The check that nobody is in the way as the answer is "go" (atGo.mjs): the builder tries such a scenario once more with its lane kept clear. */
 export const AT_GO='at go';
-function pauseWrong(K,p,traffic,path){
+/** Still crossing in front of the car on green, they are no further to the side of its middle than this when walking away from it (metres): further, they are by. */
+const STILL=1;
+/** How far to the side of the car's middle someone is who walks away from it, and is not in front of it any more: null where they are still coming, or before it. */
+export function gonePast(car,who,next){
+  const fx=Math.sin(car.heading),fz=-Math.cos(car.heading),side=q=>(q.z-car.z)*fx-(q.x-car.x)*fz,now=side(who),then=side(next);
+  return Math.abs(now)>STILL&&Math.abs(then)>Math.abs(now)&&now*then>0?Math.abs(now):null;
+}
+/** What is wrong as one question comes. */
+export function pauseWrong(K,p,traffic,path,route){
   const out=[],f=(check,text)=>out.push(fault(p.at.challenge.id,check,text)),w=K.D.misplaced(p),colour=K.D.miscoloured(p);
   if(colour)f('pause',String(colour));
   if(p.at.place.pause.kind==='stop'?p.car.speed>=.06:p.car.speed<=1.5)f('pause',`${p.at.stage.id}: at ${p.car.speed.toFixed(2)} m/s`);
   if(w&&!p.at.challenge.passed)f('pause',w);
+  // (Asked about someone still on their way over, on green, who has gone by to the side of the car: Loughborough 5.)
+  const a=/turned green|on green/i.test(p.at.place.state)&&p.at.stage.safe!=='go'&&route?.actors.find(a=>a.id===p.at.place.when?.actor&&a.kind==='pedestrian'),o=a&&p.actors[a.id];
+  if(o){const cum=cumOf(a.path),s=project(a.path,cum,o).s,by=gonePast({...p.car.position,heading:p.car.heading},o,at(a.path,cum,Math.min(cum.at(-1),s+1)));if(by!==null)f('gone by',`${p.at.stage.id}: ${a.id} is ${by.toFixed(1)} m to the side of the car, walking away`)}
   if(traffic&&p.quiet.length)f('traffic',`${p.at.stage.id}: ${p.quiet.join(', ')} in its junction`);
   // ("Go", and one of the everyday traffic in the way: a learner who waits is right.)
   if(traffic&&p.at.stage.safe==='go'){const cum=cumOf(path),l=inTheWay({...p.car.position,heading:p.car.heading},d=>at(path,cum,Math.min(cum.at(-1),p.along+d)),p.traffic,K.comingNear);if(l.length)f(AT_GO,`${p.at.stage.id}: ${l[0].text}`)}
@@ -102,7 +112,7 @@ export function drivenWrong(K,r,route,path,{traffic=false,skip=false,cut=false}=
   if(!r.result&&!cut){const i=keys.findIndex((k,n)=>got[n]!==k.join('/'));f(keys[Math.max(0,i)]?.[0]??null,'drive',`does not finish: ${r.pauses.length} of ${keys.length} questions, held by ${r.heldBy}`);return out}
   if(!cut&&(!r.result.passed||r.result.faults.length))f(r.result.faults[0]?.challenge??null,'drive',`right answers marked: ${r.result.faults.map(x=>x.title).join(', ')}`);
   if(!cut)keys.forEach((k,i)=>{if(got[i]!==k.join('/')&&!out.some(x=>x.check==='order'))f(k[0],'order',`question ${i+1} is ${got[i]}, not ${k.join('/')}`)});
-  for(const p of r.pauses)out.push(...pauseWrong(K,p,traffic,path));
+  for(const p of r.pauses)out.push(...pauseWrong(K,p,traffic,path,route));
   const spot=t=>{const m=/\((-?[\d.]+), (-?[\d.]+)\)/.exec(t);return m?{x:+m[1],z:+m[2]}:null},where=t=>{const p=spot(t);return p&&nearest(route,p)};
   if(r.closest<=2.2)f(whose(route,r.closestWho.split(' at ')[0]),'too near',`${r.closest.toFixed(2)} m: ${r.closestWho}`);
   for(const t of r.offAt.filter((t,i)=>!i||dist(spot(t),spot(r.offAt[i-1]))>15))out.push({...fault(where(t),'off the road',t),at:spot(t)});

@@ -111,6 +111,16 @@ describe('the set builder',()=>{
     expect(found('edinburgh-currie-4',2)).toEqual([['2.0 m, 13 s',false]]);
     expect(found('edinburgh-currie-5',3.8)).toEqual([['3.8 m, 13 s',false]]);
   });
+  it('refuses somebody "still crossing" on green who has gone by to the side of the car (Loughborough 5)',async()=>{
+    const {gonePast,pauseWrong}=await node('../../tools/centres/sets/judge.mjs'),car={x:0,z:0,heading:0};
+    // (The car heads north; they walk west, over in front of it.)
+    expect(gonePast(car,{x:-1.3,z:-6},{x:-2.3,z:-6})).toBeCloseTo(1.3);
+    expect(gonePast(car,{x:-.5,z:-6},{x:-1.5,z:-6}),'still before it').toBeNull();
+    expect(gonePast(car,{x:2.1,z:-6},{x:1.1,z:-6}),'still coming').toBeNull();
+    const K={D:{misplaced:()=>null,miscoloured:()=>null}},walk=[{x:4,z:-6},{x:-6,z:-6}],path=[{x:0,z:0},{x:0,z:-50}],route={actors:[{id:'w',kind:'pedestrian',path:walk}]};
+    const at=(x:number,state='Stopped at the lights. They have just turned green.')=>(pauseWrong(K,{at:{challenge:{id:'q'},stage:{id:'green',safe:'wait'},place:{state,pause:{kind:'stop'},when:{actor:'w'}}},car:{position:{x:0,y:0,z:0},heading:0,speed:0},actors:{w:{x,z:-6}},quiet:[]},false,path,route) as {check:string}[]).map(f=>f.check);
+    expect(at(-1.3)).toEqual(['gone by']);expect(at(.4)).toEqual([]);expect(at(-1.3,'On Teindhill Green.')).toEqual([]);
+  });
   it('finds again what was wrong in old sets, and nothing in good ones (cases.mjs has each)',async()=>{
     const {spawnSync}=await node('node:child_process'),r=spawnSync('node',['--max-old-space-size=2500','tools/centres/sets/cases.mjs'],{encoding:'utf8',maxBuffer:1<<26});
     expect(r.stdout.split('\n').filter((l:string)=>/WRONG/.test(l)),r.stderr).toEqual([]);expect(r.status,r.stdout+r.stderr).toBe(0);
