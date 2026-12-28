@@ -1265,7 +1265,7 @@ export async function boot():Promise<void>{
       // (A set has the same vans and lorries every time; a free drive, its own.)
       work:navigator.webdriver?place.id:`${place.id} ${Math.random()}`,...(decisionStreets?{...setWork(decisionAsked!),range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>[...patrols?.others()??[],...passers.filter(p=>p.present).map(p=>({id:p.id,speed:p.started?p.speed:0,...takesUp(p,true),
-      wants:p.wants?{step:p.wants,for:p.wanting}:null,
+      wants:p.wants?{step:p.wants,for:p.wanting}:null,held:()=>p.pace===0,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
       ahead:()=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(Math.max(10,p.speed*5))}))]}):null;
     boarding=traffic&&level.traffic.buses>0?new BusStopBoarding(busStops,crowd.filter(p=>p.kind==='stander')):null;
@@ -3840,7 +3840,7 @@ export async function boot():Promise<void>{
       return t.cars.filter(c=>c.visible).map(c=>({id:c.id,goingBy:by.has(c.id),x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,why:why.get(c.id)??''}));
     },
     junctions:()=>decisionJunctions,
-    narrowStop:()=>runtime?.traffic?.learnerStop()??null,
+    narrowStop:()=>runtime?.traffic?.learnerStop()??null,letsThrough:id=>runtime?.traffic?.letsThrough(id)??false,
     trafficWay:id=>runtime?.traffic?.way(id)??[],
     waveOn:id=>runtime?.traffic?.waveOn(id),
     retire:(id,inView,by)=>runtime?.traffic?.retire(id,inView,by),
