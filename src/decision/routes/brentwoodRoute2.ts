@@ -48,6 +48,8 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Warley Hill into the test centre.
   through:pts([[539,-276],[200,-130],[-64,-264],[-360,-569],[-719,-385],[-1081,-190],[-944,85],[-669,477],[-136,933],[-41,981],
     [128,956],[243,755],[366,505],[447,321],[520,10],[473,16]]),
+  // (The narrow road is kept clear as the learner comes and goes through: everyday cars from both ends stood in a knot there, four long stands one after another.)
+  clear:[{x:-190,z:-428,radius:85,from:p(100,-133),to:p(-258,-493)}],
   // Pulled in to the kerb on London Road; and over to the middle of the narrow one-way link round the island at
   // Albert Street (the lane path keeps to its right-hand edge there).
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)

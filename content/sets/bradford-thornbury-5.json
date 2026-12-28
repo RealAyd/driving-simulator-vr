@@ -86,7 +86,7 @@
       "quiet": [[-520,-473,18],[-538,-491,14]],
       "place": {"approach":{"pause":["stop",-519.7,-473.2],"when":["grenfell-left-car",-538.1,-490.8],"frame":[-45,40],"state":"At the end of Grenfell Drive, at the edge of Grenfell Road."},"clear":{"pause":["stop",-519.7,-473.2],"when":["grenfell-left-car",-509.7,-442.5],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"white car":"black car","Main Street":"Grenfell Road"}},
+      "names": {"Look right and left again, then go: the white car had gone by":"Look right and left again, then go: the black car had gone by, and the car along the kerb on the right is parked","white car":"black car","Main Street":"Grenfell Road"}},
     {"id": "leeds-right",
       "turn": "right",
       "title": "Emerging, right turn",
