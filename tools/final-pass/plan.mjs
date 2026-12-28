@@ -41,6 +41,15 @@ if(/^(browser\+)?sets3?$/.test(process.argv[5]??'')){
   const all=process.argv[3].split(','),n=process.argv[5].endsWith('3')?3:6,six=Array.from({length:Math.ceil(all.length/n)},(_,k)=>all.slice(n*k,n*k+n));
   console.log(JSON.stringify([...process.argv[5].startsWith('sets')?[]:PARTS.filter(p=>p.browser).map(p=>({name:p.name,browser:true,run:p.run})),...six.map((ids,k)=>({name:`sets-${k+1}`,browser:false,run:[0,1,2].map(j=>ids.slice(n/3*j,n/3*j+n/3)).filter(two=>two.length).map(two=>({tool:'drives',cmd:`ROUTES=${two.join(',')} npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=7200000`}))}))]));process.exit(0);
 }
+// (`last` for the others: on the head that goes out, when its drives are done: every unit test that reads the sets, the sets' files against what is
+// written from them, a drawing for each, and the files of drives with limits of their own.)
+if(process.argv[5]==='last'){
+  const v='--testTimeout=7200000',reads="$(grep -lE 'ALL_ROUTES|DECISION_ROUTES|decision/sets|ALL_SETS|content/sets|public/routes' tests/unit/*.test.ts | grep -v decisionDrive)";
+  const alone=(f,env='')=>({name:`last-${f||'pilots'}${env?'-'+env.split('=')[1].split(',')[0].replace(/-\d+$/,''):''}`,browser:false,run:[{tool:'drives',cmd:`${env?env+' ':''}npx vitest run tests/unit/decisionDrive${f?'.'+f:''}.test.ts ${v}`}]});
+  console.log(JSON.stringify([...[1,2,3].map(k=>({name:`last-sets-${k}`,browser:false,run:[{tool:'setTests',cmd:`npx vitest run ${reads} --shard=${k}/3 ${v}`}]})),
+    {name:'last-files',browser:false,run:[{tool:'files',cmd:'( npm run sets:check && npx tsc --noEmit -p . && npx vite build --config sim/vite.config.ts && node tools/routes/shapes.mjs ) > $TMP/files.log 2>&1 || tail -8 $TMP/files.log'}]},
+    alone(''),alone('morden-london'),alone('salisbury'),alone('sheffield-middlewood-road'),alone('alone','ALONE=brentwood-1,brentwood-2'),alone('alone','ALONE=chelmsford-1,chelmsford-2')]));process.exit(0);
+}
 // (`final` for the others: every set once in pattern 14 and once in pattern 4, the named sets' own drives, the browser suite, and then Skip ahead.)
 if(process.argv[5]==='final'){
   const drives=(name,which)=>PARTS.filter(p=>/^drives-\d/.test(p.name)).map(p=>({name:`${name}-${p.name.slice(7)}`,browser:false,run:p.run.map(r=>({...r,cmd:`${r.cmd} -t '${which}'`}))}));

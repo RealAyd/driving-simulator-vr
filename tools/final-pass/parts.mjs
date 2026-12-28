@@ -7,7 +7,7 @@
  * `keep`: only such lines of it. `free`: the places' faults it writes to $FREE_REPORT. */
 export const KINDS={
   drives:{vitest:true},firstInLine:{vitest:true,out:true,keep:/^(?!=)|NOT finished/},stopLines:{vitest:true},pullUpKerb:{vitest:true},vehicleWays:{vitest:true},
-  solidWays:{vitest:true},kerbClear:{vitest:true,out:true,keep:/"at":\[\[/},freeDriveAll:{vitest:true,free:true},browser:{browser:true}
+  solidWays:{vitest:true},setTests:{vitest:true},kerbClear:{vitest:true,out:true,keep:/"at":\[\[/},freeDriveAll:{vitest:true,free:true},browser:{browser:true}
 };
 
 export const vitest=file=>`npx vitest run tests/${file}.test.ts --testTimeout=7200000`;
