@@ -65,7 +65,7 @@
       "quiet": [[486,-60,18],[501,-53,14]],
       "place": {"approach":{"pause":["stop",486.1,-59.8],"when":["longman-left-cyclist",501.5,-53.2],"frame":[-45,40],"state":"At the end of Henderson Drive, at the edge of Longman Drive."},"clear":{"pause":["stop",486.1,-59.8],"when":["longman-left-cyclist",476.4,-80],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"white car":"cyclist","Main Street":"Longman Drive","to see it coming":"to see them coming"}},
+      "names": {"Look right and left again, then go: the white car had gone by":"Look right and left again, then go: the cyclist had gone by, and the car along the kerb on the right is parked","white car":"cyclist","Main Street":"Longman Drive","to see it coming":"to see them coming"}},
     {"id": "lotland-left-walker",
       "turn": "left",
       "title": "Left turn, someone crossing the side road",
@@ -109,8 +109,8 @@
       "starts": [["longman-right-car",-161.2,42.3,0]],
       "endAt": [-66.5,-52.2],
       "quiet": [[-94,-58,14],[-67,-88,22],[-161,42,16]],
-      "place": {"approach":{"pause":["stop",-93.9,-57.8],"when":["longman-right-car",-66.5,-87.6],"frame":[-10,40,-4],"state":"Waiting to turn right into Longman Drive."},"clear":{"pause":["stop",-93.9,-57.8],"when":["longman-right-car",-93.1,-53.3],"frame":[40,32],"state":"Still waiting to turn right."}},
+      "place": {"approach":{"pause":["stop",-93.9,-57.8],"when":["longman-right-car",-66.5,-87.6],"frame":[-10,40,-4],"state":"Waiting to turn right into the side road."},"clear":{"pause":["stop",-93.9,-57.8],"when":["longman-right-car",-93.1,-53.3],"frame":[40,32],"state":"Still waiting to turn right."}},
       "like": "islay-island-1/hawthorn-right",
-      "names": {"blue car":"black car","Hawthorn Lane":"Longman Drive"}}
+      "names": {"blue car":"black car","Hawthorn Lane": "the side road"}}
   ]
 }

@@ -25,7 +25,7 @@
       "instructAt": [773.5,-548.3],
       "starts": [["hanley-left-car",773.5,-548.3,0]],
       "endAt": [736.3,-640.3],
-      "quiet": [[782,-628,18],[809,-631,14]],
+      "quiet": [[782,-628,18],[809,-631,14],[769,-491,8]],
       "place": {"approach":{"pause":["stop",782.2,-628.3],"when":["hanley-left-car",808.7,-630.5],"frame":[-45,40],"state":"At the end of Rydal Way, at the edge of Hanley Road."},"clear":{"pause":["stop",782.2,-628.3],"when":["hanley-left-car",752.9,-636.6],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
       "names": {"white car":"red car","Main Street":"Hanley Road"}},
