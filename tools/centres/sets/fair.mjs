@@ -15,6 +15,8 @@ const plain=n=>(n??'').toLowerCase().replace(/^the /,'').replace(/[’']/g,'');
 const ROAD_WITHIN=20;
 /** The line it waits at is the nearest across its lane, within this of its front (metres). */
 const AT_LINE=6;
+/** Two of a kind along a straight in one set stop the car at least this far apart (metres). */
+const ONE_PLACE=20;
 
 /** The faults of a set: {challenge,check,text}. `scene`: loadScene's; `path`: the car's planned way (decisionPath). */
 export function fair(K,route,scene,path){
@@ -37,6 +39,9 @@ export function fair(K,route,scene,path){
     for(const m of K.controls.junctionMouths(place)){const o=K.controls.mouthPoint(m,0,m.road.oneway?0:m.road.lanes.width/2),d=Math.hypot(o.x-p.x,o.z-p.z);if(d<AT_LINE&&Math.cos(Math.atan2(o.dir.x,-o.dir.z)-h)>.7&&(!line||d<line.d))line={d,kind:m.kind}}
     if(line?.kind==='stop'){add(c,'a STOP line',`${st.id}: "give way line", but the road has a STOP line there`);break}
   }
+  // (From either side of the road, 4 m apart: Omagh 3. To a learner the same thing twice.)
+  const met=app.challenges.filter(c=>/stepping out|meeting/i.test(c.title)).map(c=>({c,kind:/meeting/i.test(c.title)?'a van':'someone stepping out',p:c.place[c.stages.at(-1).id].pause.at}));
+  met.forEach((a,i)=>{const b=met.slice(0,i).find(b=>b.kind===a.kind&&Math.hypot(a.p.x-b.p.x,a.p.z-b.p.z)<ONE_PLACE);if(b)add(a.c,'twice at one place',`${a.kind} again, ${Math.round(Math.hypot(a.p.x-b.p.x,a.p.z-b.p.z))} m from ${b.c.id}`)});
   return out;
 }
 

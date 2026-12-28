@@ -19,6 +19,7 @@ const WANT={'cases/sheffield-handsworth-4':['meetinghouse-right-walker'],'cases/
   'cases/birmingham-kingstanding-5':['birdbrook-left skip ahead'],
   'cases/oxford-cowley-3':['glebelands-right-walker far short of the turn'],
   'cases/oswestry-4':['salop-left a STOP line'],
+  'cases/omagh-3':['derry-pedestrian-2 twice at one place'],
   'brentwood-1':[],'brentwood-2':[],'loughborough-1':[],'loughborough-2':[],'grantham-somerby-4':[]};
 const E=await setEngine(),K=await judgeKit(E),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts');let bad=0;
 for(const [id,want] of Object.entries(WANT)){

@@ -13,6 +13,8 @@ const ALIKE=4;
 const TWICE=60;
 /** Skip ahead needs one stretch this long between scenarios, or after the last (metres). */
 const SKIP=200;
+/** Two of a kind along a straight, in one set, stop the car at least this far apart (metres; `fair.mjs` refuses them under 20). */
+const NOT_THERE=60;
 
 /** Any two sets of a centre share this many turns at the most (each with another road user), and no turn is in more sets than MANY. */
 const SHARED=1,MANY=3;
@@ -37,6 +39,8 @@ export function choose(W,offers,how={}){
   const {had={},sets=0}=how;
   return sets>1&&(had.pull??0)/sets>=.5&&best(W,offers,{...how,pull:false})||best(W,offers,how);
 }
+/** How far apart the car stands in two scenarios of a way (metres). */
+const far=(W,a,b)=>{const p=W.at(a.stops.at(-1)),q=W.at(b.stops.at(-1));return Math.hypot(p.x-q.x,p.z-q.z)};
 function best(W,offers,{pull=true,shares=()=>[],shared=SHARED,count=8,used=new Set(),had={},banned=new Set(),knownEach=9,width=700,exclude=new Set(),rare={each:9,families:new Set()},sets=0,most:many=MOST,seen=new Map(),atKnown=2}={}){
   const list=offers.filter(o=>!HELD.has(o.kind)&&!used.has(o.key)&&!banned.has(o.key)&&!exclude.has(o.key)&&(pull||family(o)!=='pull')&&shares(o).length<MANY).sort((a,b)=>a.said-b.said),slots=pull?count-1:count;
   const most=Math.max(1,...Object.values(had)),// (In more than half the centre's sets already, there being places for it on any street: the others' turn.)
@@ -52,6 +56,7 @@ function best(W,offers,{pull=true,shares=()=>[],shared=SHARED,count=8,used=new S
       // (Once in a set: a way that goes round a lap twice comes by the same place again.)
       if(b.l.some(q=>spots(q)[0]===spots(o)[0]))continue;
       const f=family(o),n=b.n[f]??0;if(n>=(many[f]??2))continue;
+      if(n&&STRAIGHTS.has(f)&&b.l.some(q=>family(q)===f&&far(W,q,o)<NOT_THERE))continue;
       // (Room for those still to come.)
       if(o.said+(slots-k-1)*APART+60>W.length)break;
       const with_=shares(o),sh=with_.length?{...b.sh}:b.sh;if(with_.some(i=>(sh[i]=(sh[i]??0)+1)>shared))continue;
