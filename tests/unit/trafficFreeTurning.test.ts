@@ -47,3 +47,7 @@ it('one turning off beside the learner, close behind it, leans away and goes, it
 it('no one goes by a cyclist with the learner coming round the bend ahead (Warwick, Birmingham Road)',async()=>{
   expect(await touched('Warwick (Wedgenock House)',[17],50)).toEqual([]);
 },120_000);
+
+it('the free drives\' own driver does not roll on into one beside it where the road narrows (Worcester, Woodgreen Drive)',async()=>{
+  expect(await touched('Worcester',[1],58)).toEqual([]);
+},120_000);
