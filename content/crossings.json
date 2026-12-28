@@ -654,5 +654,11 @@
   "easterhouse-road-60310276": {"node": 10100896938, "along": 130.5, "long": 137.7, "lights": "alone"},
   "tertiary-475111165": {"node": 4183579553, "along": 1.6, "long": 33.5, "lights": "alone"},
   "tertiary-475111166": {"node": 4183579551, "along": 1.6, "long": 41.9, "lights": "alone"},
-  "sandy-lane-694122715": {"node": 6516776871, "along": 1.6, "long": 692.8}
+  "sandy-lane-694122715": {"node": 6516776871, "along": 1.6, "long": 692.8},
+  "a52-114123971": {"node": 1293231844, "along": 31.1, "long": 38.8, "lights": "alone"},
+  "b1174-126610084": {"node": 3912625100, "along": 3, "long": 26.7, "lights": "out"},
+  "brook-street-156349379": {"node": 3912625109, "along": 33.5, "long": 36.1, "lights": "out"},
+  "b1174-156364022": {"node": 3912625104, "along": 27.8, "long": 34.3, "lights": "out"},
+  "a52-1380438326": {"node": 12779856634, "along": 4.6, "long": 38.2, "lights": "alone"},
+  "springfield-road-388298194": {"node": 3915100594, "along": 5.5, "long": 37.4, "lights": "alone"}
 }
