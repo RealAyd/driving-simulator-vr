@@ -101,7 +101,7 @@
     {"id": "longman-right",
       "turn": "right",
       "title": "Right turn across oncoming traffic",
-      "where": "Longman Drive, right into Longman Drive",
+      "where": "Longman Drive, right into the side road",
       "instruction": "Take the next road on the right, please.",
       "instructAt": [-161.2,42.3],
       "starts": [["longman-right-cyclist",-161.2,42.3,0]],
