@@ -3703,10 +3703,11 @@ export class Traffic implements SimModule{
         const heldUp=y.for!=='learner'&&this.learnerIdle>5&&learnerAlong>0&&learnerAlong<along&&this.inWay(d,learner.pose.position,40);
         // (That one waits its turn at a narrow place for those coming this way: this one goes. And one ahead in the same
         // queue, backed for as it backed itself, and done with that: it is followed again.)
+        // (Its turn after the learner's: only with the learner coming along behind this one, which goes through first. Preston 1.)
         const theirs=this.drivers.find(o=>o.car.id===y.for),along0=Math.cos((them??car).pose.heading-car.pose.heading);
         // (Backed for one turning across it: until that one has come round, and is by. It came straight up again, and they took turns.)
         if(y.across){if(!theirs||theirs.backing||y.waited>ACROSS_WAITS||!!theirs.leg.road&&(theirs.leg!==y.across||Math.hypot(theirs.car.pose.position.x-pos.x,theirs.car.pose.position.z-pos.z)>ACROSS_GONE))d.yieldTo=undefined;else{target=0;why=`letting ${y.for} by`}}
-        else if(theirs&&(along0<-.5&&theirs.car.speed<.3&&(theirs.turn?.room??Infinity)<4&&!['learner','queue'].includes(theirs.turn!.who)||y.for!=='learner'&&along0>.7&&!theirs.backing&&!theirs.yieldTo))d.yieldTo=undefined;
+        else if(theirs&&(along0<-.5&&theirs.car.speed<.3&&(theirs.turn?.room??Infinity)<4&&theirs.turn!.who!=='queue'&&(theirs.turn!.who!=='learner'||learnerAlong<0&&Math.cos(learner.pose.heading-car.pose.heading)>.5)||y.for!=='learner'&&along0>.7&&!theirs.backing&&!theirs.yieldTo))d.yieldTo=undefined;
         else if(!them||!this.inWay(d,them.pose.position,40,2.4+Math.max(0,them.halfLength-HALF_LENGTH))||y.waited>(y.madeDo?MADE_DO:40)||learnerWaiting||heldUp)d.yieldTo=undefined;
         // Still in its way (it stands close, not getting by): back up further, for more room.
         // (Not the learner standing a while with room to get by it: that one is waiting for this car, which goes.)

@@ -7,7 +7,8 @@ import {drivingView} from '../../src/world/roundabouts';
 import {boxesOverlap} from '../../src/world/obstacles';
 import {NarrowPlaces,type Mover} from '../../src/actors/narrowPlaces';
 import {pointAtAlong,sampleRoad} from '../../src/world/roadGeometry';
-import type {Road,Vec2} from '../../src/contracts';
+import {parseLocation,type Location,type Road,type Vec2} from '../../src/contracts';
+import goodmayesJson from '../../content/locations/goodmayes.json';
 
 /**
  * The owner's report ("Ensure that there are no vehicles straying away"), Oban 1, Lynn Road: turning into it by the lights,
@@ -139,4 +140,27 @@ describe('A narrow place the learner waits at (Baldinnie Road, Glasgow Bailliest
       expect(free/60,`seed ${seed}`).toBeGreaterThan(30);
     }
   },180_000);
+});
+
+describe('One backed to make room for another that waits, in turn, for the learner coming along behind it (Preston 1, 40 s)',()=>{
+  const base=parseLocation(goodmayesJson),like=base.roads.find(r=>r.name&&!r.oneway&&r.lanes.count===2)!;
+  const place={...structuredClone(base),buildings:[],junctions:[],signals:[],crossings:[],furniture:[],parkedCars:[],areas:[],
+    roads:[{...structuredClone(like),id:'street',name:'street',oneway:false,speedLimitMph:30,ends:undefined,lanes:{...like.lanes,count:2,width:3},centreline:[{x:-200,z:0},{x:200,z:0}]}],spawn:{position:{x:0,y:0,z:0},headingDeg:90}} as unknown as Location;
+  type Leg={lane:number;points:Array<{x:number;z:number}>};
+  type Inside={location:{roads:unknown[]};drivers:Array<Record<string,unknown>&{car:Traffic['cars'][number]}>;legOf(r:unknown,dir:1|-1):Leg;place(d:unknown):void};
+  it('goes on through first',()=>{
+    // Eastwards, a car parked at the kerb at 0: the learner, and one ahead of it that has backed for the one coming, which stands at its line beyond.
+    const learner={pose:{position:{x:-24,y:0,z:-1.5},heading:Math.PI/2},speed:0};
+    const path=Array.from({length:401},(_,i)=>({x:i-200,z:-1.5+1.7*Math.max(0,Math.min(1,(12-Math.abs(i-200))/6))}));
+    const traffic=new Traffic(place,{count:2,buses:1,cycles:0,parked:[{x:0,z:-2.1,heading:Math.PI/2,halfWidth:.9,halfLength:2.2}],learner:()=>learner,learnerWay:()=>({path,s:176}),ways:()=>[],seed:1,oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as Inside;
+    traffic.fixedUpdate(1/60);
+    const street=inside.location.roads[0],legs=([1,-1] as const).map(k=>inside.legOf(street,k)),east=legs.find(l=>l.points.at(-1)!.x>l.points[0]!.x)!,west=legs.find(l=>l!==east)!;
+    const b=inside.drivers.find(d=>d.car.kind==='bus')!,a=inside.drivers.find(d=>d!==b)!,fresh={next:null,upcoming:undefined,via:undefined,bend:undefined,backing:undefined,yieldTo:undefined,waited:0};
+    Object.assign(a,fresh,{leg:east,s:200-13,lat:east.lane,yieldTo:{for:b.car.id,waited:0}});Object.assign(b,fresh,{leg:west,s:200-20,lat:west.lane});
+    for(const d of [a,b]){d.car.visible=true;d.car.speed=0;inside.place(d)}
+    let through=0,stands='';
+    for(;through<20&&a.car.pose.position.x<8;through+=1/60){traffic.fixedUpdate(1/60);if(through>1&&!stands)stands=String(b.why)}
+    expect(stands).toBe('waiting for learner');
+    expect(through,`${a.why}`).toBeLessThan(12);
+  });
 });
