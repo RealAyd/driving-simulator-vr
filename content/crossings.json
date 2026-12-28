@@ -650,5 +650,6 @@
   "a82-4049873": {"node": 254878064, "along": 1.6, "long": 530.5},
   "bridge-place-5891197": {"node": 13369341620, "along": 4.2, "long": 66.3, "lights": "out"},
   "island-street-33919686": {"node": 13369341621, "along": 133.9, "long": 139.1, "lights": "out"},
-  "high-street-1436567792": {"node": 13369341622, "along": 76.2, "long": 83.3, "lights": "out"}
+  "high-street-1436567792": {"node": 13369341622, "along": 76.2, "long": 83.3, "lights": "out"},
+  "easterhouse-road-60310276": {"node": 10100896938, "along": 130.5, "long": 137.7, "lights": "alone"}
 }
