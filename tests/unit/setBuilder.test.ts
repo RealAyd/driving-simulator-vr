@@ -38,4 +38,26 @@ describe('the set builder',()=>{
       expect(new Set(put).size,`${o.key} ${put}`).toBe(put.length);
     }
   },300_000);
+  it('says who is in the way as the answer is "go", and whether the app sees them',async()=>{
+    const {inTheWay}=await node('../../tools/centres/sets/atGo.mjs'),{comingNear}=await import('../../src/decision/comingNear');
+    // (Out of a road going north, left into one going west: its near lane is at z -4, the far one at -7.5.)
+    const car={x:0,z:0,heading:0},at=(d:number)=>d<4?{x:0,z:-d}:{x:-(d-4),z:-4},run=(x:number,z:number,dx:number)=>Array.from({length:20},(_,i)=>({x:x+dx*i*2,z}));
+    const one=(o:object)=>inTheWay(car,at,[{id:'t',kind:'car',halfLength:2.2,why:'',...o}],comingNear) as Array<{seen:boolean;secs:number}>;
+    const west=-Math.PI/2,east=Math.PI/2;
+    expect(one({x:35,z:-4,heading:west,speed:11,way:run(35,-4,-1)}),'from the right, 3 s off').toMatchObject([{seen:true}]);
+    expect(one({x:12,z:-4,heading:west,speed:3,kind:'cycle',halfLength:.9,way:run(12,-4,-1)}),'a bicycle').toHaveLength(1);
+    expect(one({x:-2,z:-5,heading:Math.PI,speed:.4,way:[]}),'at its nose, hardly moving').toMatchObject([{seen:false,secs:0}]);
+    // (It turns off just short of the car: nobody at the line can know. The app does not take it for coming.)
+    expect(one({x:30,z:-4,heading:west,speed:10,way:[{x:24,z:-4},{x:16,z:-4},{x:14,z:-8},{x:14,z:-20}]}),'coming, and turning off before').toMatchObject([{seen:false}]);
+    expect(one({x:90,z:-4,heading:west,speed:11,way:run(90,-4,-1)}),'8 s off').toEqual([]);
+    expect(one({x:-35,z:-7.5,heading:east,speed:11,way:run(-35,-7.5,1)}),'in the far lane').toEqual([]);
+    expect(one({x:-14,z:-4,heading:west,speed:9,way:run(-14,-4,-1)}),'going on ahead').toEqual([]);
+    expect(one({x:0,z:9,heading:0,speed:2,way:[{x:0,z:7},{x:0,z:5}]}),'behind the car').toEqual([]);
+  });
+  it('refuses a turn with one after another coming, and has it with the lane kept clear (Grantham Somerby 5)',async()=>{
+    const {spawnSync}=await node('node:child_process'),go=(...a:string[])=>spawnSync('node',['--max-old-space-size=2500','tools/centres/sets/practise.mjs','tools/centres/sets/cases/grantham-somerby-5.json','hill-left','--patterns','app,1,2',...a],{encoding:'utf8'});
+    const as=go(),clear=go('--clear');
+    expect(as.status,as.stdout+as.stderr).toBe(1);expect(as.stdout).toMatch(/^app: .* s, .* m off at \d+ mph/m);
+    expect(clear.stdout,clear.stderr).toBe('app: nobody\n1: nobody\n2: nobody\n');expect(clear.status).toBe(0);
+  },400_000);
 });
