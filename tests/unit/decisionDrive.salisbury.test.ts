@@ -3,11 +3,13 @@ import {describe,expect,it} from 'vitest';
 import {assessStage} from '../../src/decision/assess';
 import {decisionPath} from '../../src/decision/plan';
 import {TURN_BUTTONS} from '../../src/decision/turnButtons';
-import {SALISBURY_ROUTE_1} from '../../src/decision/routes/salisburyRoute1';
-import {SALISBURY_ROUTE_2} from '../../src/decision/routes/salisburyRoute2';
 import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
+import {published} from './routesWanted';
 import {asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
+
+/** As learners get them. */
+const SALISBURY_ROUTE_1=published('salisbury-1'),SALISBURY_ROUTE_2=published('salisbury-2');
 
 /** The Salisbury pilot routes (content/packs/salisbury/ROUTES.md): authored to the shared rules, and driven headless
  * as decisionDrive.test.ts drives Brentwood's and Chelmsford's. */
@@ -27,7 +29,7 @@ const PAUSES:Record<string,string[]>={
     'kelsey-pull-up/approach','kelsey-pull-up/stopped',
     'kelsey-move-off/check','kelsey-move-off/clear',
     'milford-lights/approach','milford-lights/clear',
-    'castle-street-lights/approach',
+    'castle-street-lights/green',
     'castle-street-mini/approach','castle-street-mini/clear',
     'castle-roundabout/approach',
     'manor-right/approach','manor-right/clear']
@@ -88,7 +90,7 @@ function asDepicted(r:Run,route:DecisionRoute){
     expect(near('london-road-crossing/approach','crossing-pedestrian'),'pedestrian ahead').toBeLessThan(30);
   }else{
     expect(near('kelsey-move-off/check','pass-car'),'grey car behind').toBeLessThan(30);
-    expect(near('castle-street-lights/approach','castle-pedestrian'),'pedestrian ahead').toBeLessThan(30);
+    expect(near('castle-street-lights/green','castle-pedestrian'),'pedestrian ahead').toBeLessThan(30);
   }
 }
 
