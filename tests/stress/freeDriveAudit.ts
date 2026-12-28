@@ -172,9 +172,10 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
         if(Math.hypot(g.x-p.x,g.z-p.z)>1.6||g.dir.x*Math.sin(h)-g.dir.z*Math.cos(h)<.6)continue;
         if(passed.has(m.id))continue;
         // Anyone on the way across within the next 4 s, or standing in it.
+        // (Looked for every half second of that: 8 m on from one second to the next, one coming fell between. Omagh, Mullaghmenagh Park Road.)
         const way=Array.from({length:10},(_,k)=>a.pointAt(s0+d+2+k*1.5));
         const coming=cars.some(c=>{const f=fwd(c.pose.heading);if(Math.cos(headingDelta(c.pose.heading,h))>.8)return false;
-          return [0,1,2,3,4].some(k=>way.some(w=>Math.hypot(c.pose.position.x+f.x*c.speed*k-w.x,c.pose.position.z+f.z*c.speed*k-w.z)<3))});
+          return [0,.5,1,1.5,2,2.5,3,3.5,4].some(k=>way.some(w=>Math.hypot(c.pose.position.x+f.x*c.speed*k-w.x,c.pose.position.z+f.z*c.speed*k-w.z)<3))});
         if(d-HALF_L<1.5&&car.speed<1.5&&(!coming||waited>25)){passed.add(m.id);continue}
         stopIn(d-HALF_L-.4,'the line');
       }
