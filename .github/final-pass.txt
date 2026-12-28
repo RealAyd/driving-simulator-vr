@@ -1,6 +1,6 @@
-commit 84f6dc13712c9df835995b5816860215659c8a89
+commit e3690b802800ce37e75c2bf529f2d6ba5498a9c1
 before 449e171286fda85e5579d39e09cd099a6cc01d0f
-routes wanstead-london-1,crawley-3,bedford-4,birmingham-kingstanding-6,wakefield-2,sevenoaks-4,sevenoaks-2,stirling-1,bristol-kingswood-1,bristol-kingswood-4,southampton-maybush-5,cumnock-4,cumnock-5
+routes cardiff-llanishen-4,omagh-1,hendon-london-3,cardigan-6,swindon-4,merthyr-tydfil-1,dorchester-2
 checks 0
 others round
 machines 14
