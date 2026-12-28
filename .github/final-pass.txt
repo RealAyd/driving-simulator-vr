@@ -1,6 +1,5 @@
 commit 449e171286fda85e5579d39e09cd099a6cc01d0f
-live 7cd563feb23bfc764c512deac166cb4e224052d2
-routes brentwood-1,brentwood-2,brentwood-3,brentwood-4,chelmsford-1,chelmsford-2,chelmsford-3,chelmsford-4,salisbury-1,salisbury-2,morden-london-1,morden-london-2,sheffield-middlewood-road-1,sheffield-middlewood-road-2
-others last
-machines 13
-note the last checks of the head that goes out
+before 7cd563feb23bfc764c512deac166cb4e224052d2
+only ^browser
+machines 11
+note the browser suite on the final head
