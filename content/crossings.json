@@ -535,5 +535,6 @@
   "elwick-road-1449549728": {"node": 320694734, "along": 1.6, "long": 54.5, "lights": "alone"},
   "mealhouse-lane-1254670637": {"node": 6481173013, "along": 20.5, "long": 25},
   "oxford-road-900767752": {"node": 8367270249, "along": 20.2, "long": 25.9, "lights": "out"},
-  "a82-951826323": {"node": 855017802, "along": 1.6, "long": 193.7, "lights": "alone"}
+  "a82-951826323": {"node": 855017802, "along": 1.6, "long": 193.7, "lights": "alone"},
+  "st-patrick-s-link-road-1102946707": {"node": 10982412251, "along": 83.8, "long": 89.8, "lights": "alone"}
 }
