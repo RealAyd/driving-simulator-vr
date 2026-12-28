@@ -725,5 +725,6 @@
   "keighley-road-227565488": {"node": 122088823, "along": 1.6, "long": 196.8, "lights": "out"},
   "st-ninians-road-4631143": {"node": 11992932537, "along": 128.5, "long": 135.3, "lights": "out"},
   "melville-terrace-35786179": {"node": 11992932536, "along": 424.7, "long": 431.1},
-  "forth-place-10427572": {"node": 10937136689, "along": 10.6, "long": 18, "lights": "out"}
+  "forth-place-10427572": {"node": 10937136689, "along": 10.6, "long": 18, "lights": "out"},
+  "leek-new-road-50072439": {"node": 280714339, "along": 3.4, "long": 114.9, "lights": "alone"}
 }
