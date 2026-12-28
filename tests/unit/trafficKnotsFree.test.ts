@@ -38,8 +38,8 @@ it('a bus does not leave the area by a road shorter than itself (Abergavenny, Mo
   expect(await longestHeld('Abergavenny',1,150)).toBeLessThan(40);
 },180_000);
 
-// The closed end of the old Birmingham Road (noexit on the map) was drawn near enough to the A425 to be taken for a junction with it: traffic and
-// the learner's guide went out over its pavement, round and round, and met there.
+// The closed end of the old Birmingham Road (noexit on the map) lies near enough to the A425 to be taken for a junction with it: traffic and the
+// learner's guide went out over its pavement, round and round, and met there (world/closedEnds.ts).
 it('nobody drives out through the closed end of a street (Warwick, Birmingham Road)',async()=>{
   expect(await longestHeld('Warwick (Wedgenock House)',55,240)).toBeLessThan(30);
 },180_000);
