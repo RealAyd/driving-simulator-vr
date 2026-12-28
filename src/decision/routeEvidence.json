@@ -4230,7 +4230,7 @@
   ]
  },
  "hendon-london-3": {
-  "share": 0.72,
+  "share": 0.71,
   "known": 2,
   "challenges": [
    "greyhound-hill-zebra",
@@ -4246,7 +4246,7 @@
   ]
  },
  "hendon-london-5": {
-  "share": 0.55,
+  "share": 0.5,
   "known": 2,
   "challenges": [
    "greyhound-hill-pull-up",
@@ -4262,11 +4262,26 @@
   ]
  },
  "gloucester-2": {
-  "share": 0.57,
+  "share": 0.55,
   "known": 2,
   "challenges": [
    "bristol-pedestrian",
    "falcon-roundabout"
+  ]
+ },
+ "gloucester-3": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "sabre-close-roundabout",
+   "falcon-roundabout"
+  ]
+ },
+ "gloucester-4": {
+  "share": 0.53,
+  "known": 1,
+  "challenges": [
+   "bristol-pull-up"
   ]
  },
  "brentwood-6": {
@@ -5297,21 +5312,6 @@
    "flanshaw-right",
    "flanshaw-pedestrian",
    "flanshaw-way-right"
-  ]
- },
- "gloucester-3": {
-  "share": 0.58,
-  "known": 2,
-  "challenges": [
-   "sabre-close-roundabout",
-   "falcon-roundabout"
-  ]
- },
- "gloucester-4": {
-  "share": 0.53,
-  "known": 1,
-  "challenges": [
-   "bristol-pull-up"
   ]
  }
 }
