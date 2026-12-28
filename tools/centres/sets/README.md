@@ -51,5 +51,6 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | A "meeting" question is asked 6 m before the stop: held up a little, the car is standing | Grantham Somerby 5 and 6, Lowestoft 6 | Asked further back; the distances are being tried |
 | Cars parked just past a junction leave room for one: a queue there, or a car round them into a question's own | Lowestoft 4, Leicester Wigston 3 | Parked cars within 60 m past a junction the set goes through, on a road with room for one beside them |
 | The other car's path turns too sharply at one point, on to a mini-roundabout: it snaps round on the spot | Lerwick 3 and 6 (114 degrees in 3 m) | The change of heading between two neighbouring steps of a vehicle's path: over 60 degrees |
+| (Wasted tries, no fault let through) A turn where the car would stand too near the middle, or behind the line, is tried again with each kind of road user there | Maidstone (one place, four tries) | Such a fault bars every kind at that turn at once |
 
 "Go" with an everyday car close (Wellingborough 4, Grantham Somerby 5, Cardigan 4 and 5) is looked for now: `atGo.mjs`, in the builder's traffic drives, and `turns.mjs` for each turn practised by itself, where it shows most.
