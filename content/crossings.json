@@ -710,5 +710,6 @@
   "john-street-779124201": {"node": 8564494426, "along": 9.1, "long": 14.5},
   "john-street-1459605248": {"node": 8564494427, "along": 7.1, "long": 24.1},
   "fitzwilliam-road-1284835576": {"node": 8321087307, "along": 1.6, "long": 24, "lights": "out"},
-  "fitzwilliam-road-1284835578": {"node": 8321087308, "along": 1.6, "long": 11.8, "lights": "out"}
+  "fitzwilliam-road-1284835578": {"node": 8321087308, "along": 1.6, "long": 11.8, "lights": "out"},
+  "oaklands-drive-109791083": {"node": 8722904485, "along": 9.7, "long": 13.6, "lights": "out"}
 }
