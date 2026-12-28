@@ -604,5 +604,7 @@
   "maes-y-coed-road-4968816": {"node": 3722081943, "along": 1.6, "long": 12.6},
   "caerphilly-road-1098320974": {"node": 5501457781, "along": 6.7, "long": 23.3},
   "t-glas-avenue-1094382256": {"node": 10023133627, "along": 3.4, "long": 19.4},
-  "t-glas-road-1095233051": {"node": 10030259046, "along": 39.8, "long": 42.7, "lights": "joined"}
+  "t-glas-road-1095233051": {"node": 10030259046, "along": 39.8, "long": 42.7, "lights": "joined"},
+  "bridge-lane-1033795836": {"node": 1371291030, "along": 1.6, "long": 16.6},
+  "newtown-road-1380695600": {"node": 12112963469, "along": 4.5, "long": 8}
 }
