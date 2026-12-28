@@ -41,8 +41,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'upton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-146.4,56.6)},when:{actor:'ring-s-car',at:p(-163.5,65.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Upton roundabout.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
-  'houghton-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(328.6,38.7)},when:{actor:'oncoming-car',at:p(362,23.3)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right into Houghton Road. The lights are green.'}},
+  'houghton-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(315.1,43.9)},when:{actor:'oncoming-car',at:p(368.9,19.2)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Houghton Road lights on green.'}},
   // (At the line: the houses and hedges on the corner hide Arrowe Park Road until there.)
   'leeswood-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-100.5,289.5)},when:{actor:'emerge-car',at:p(-115.2,268.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Leeswood Road.'}}
@@ -69,7 +69,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the crossing over Arrowe Park Road south of the lights, from the near kerb, late on the lights.
     {id:'ford-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-175.6,-367.6],[-185.6,-367.4]])},
     {id:'ring-s-car',name:'brown car',colour:'#6b4226',speed:9,path:pts(RING_S_CAR)},
-    {id:'oncoming-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(ONCOMING_CAR)},
     // Behind the car along Leeswood Road, past it at the kerb, and left into Northbrook Way.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'emerge-car',name:'grey car',colour:'#555b63',speed:11,path:pts(EMERGE_CAR)}
@@ -337,8 +337,9 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Upton Road at the Houghton Road and Salacre Lane lights, right into Houghton Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(228.5,70.8),
-      // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(295.8,52.1),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 37 m short of where the two would meet, it is still 7 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'oncoming-car',at:p(198.7,74.2),delay:0}],
       lights:p(328.2,38.4),lightsAll:true,
       endAt:p(341.4,60.9),
       // The junction, Upton Road to the east, where the oncoming car comes from, the mouth of Salacre Lane opposite

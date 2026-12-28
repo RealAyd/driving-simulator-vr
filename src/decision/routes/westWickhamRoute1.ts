@@ -45,8 +45,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'stambourne-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-305.9,-56.4)},when:{actor:'emerge-car',at:p(-287.8,-42.1)},frame:{yaw:60,pitch:40,shift:4},
     state:'At the end of Stambourne Way.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
-  'glebe-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-457.6,-413.9)},when:{actor:'lights-car',at:p(-453.8,-441.7)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right on to Glebe Way, the lights behind you.'}}
+  'glebe-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-456.3,-400.6)},when:{actor:'lights-car',at:p(-453.6,-456.9)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Glebe Way lights on green.'}}
 };
 
 export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -80,7 +80,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'addington-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[201.6,370.5],[194.9,363.8]])},
     {id:'oncoming-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(ONCOMING_CAR)},
     {id:'emerge-car',name:'grey car',colour:'#555b63',speed:9,path:pts(EMERGE_CAR)},
-    {id:'lights-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(LIGHTS_CAR)}
+    {id:'lights-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(LIGHTS_CAR)}
   ],
   challenges:[
     {
@@ -544,7 +544,8 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       where:'Wickham Court Road at the Glebe Way, High Street and Station Road lights, right on to Glebe Way',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-439.8,-360.3),
-      // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
+      // (Set going as the car comes up to the lights. Asked about 36 m short of where the two would meet, it is still 9 m short of there as the car
+      // stops in the junction to wait.)
       starts:[{actor:'lights-car',at:p(-428.2,-334.8),delay:0}],
       lights:p(-456.1,-410.6),lightsAll:true,
       endAt:p(-424.4,-416.8),
