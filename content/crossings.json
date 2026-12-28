@@ -525,5 +525,7 @@
   "thompson-avenue-101292017": {"node": 443959, "along": 1.6, "long": 45.9, "lights": "alone"},
   "windermere-drive-238195814": {"node": 2468229516, "along": 33.2, "long": 34.8, "lights": "alone"},
   "woodgreen-drive-1556489154": {"node": 14156611315, "along": 1.6, "long": 33.6},
-  "the-parkway-1351009659": {"node": 8758161447, "along": 4.9, "long": 27.8, "lights": "alone"}
+  "the-parkway-1351009659": {"node": 8758161447, "along": 4.9, "long": 27.8, "lights": "alone"},
+  "poplar-avenue-5042900": {"node": 29714529, "along": 1.6, "long": 31, "lights": "alone"},
+  "poplar-avenue-1111823136": {"node": 391987110, "along": 1.6, "long": 3.4}
 }
