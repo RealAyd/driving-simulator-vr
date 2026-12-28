@@ -106,10 +106,10 @@
       "where": "Gorleston Road, a van parked on your side",
       "instruction": "Follow the road ahead, please.",
       "instructAt": [260.7,226.1],
-      "starts": [["gorleston-meeting-car",261.9,194.5,4]],
+      "starts": [["gorleston-meeting-car",260.7,226.1,0]],
       "endAt": [261.5,71.6],
       "quiet": [[264,109,40],[258,48,36]],
-      "place": {"approach":{"pause":["moving",263.5,140.4],"when":["gorleston-meeting-car",266.7,97.3],"frame":[0,30],"state":"On Gorleston Road, a van parked on your side ahead."},"held":{"pause":["stop",263.6,134.5],"when":["gorleston-meeting-car",266.9,143.5],"frame":[0,26],"state":"Stopped behind the parked van."}},
+      "place": {"approach":{"pause":["moving",263.1,160.1],"when":["gorleston-meeting-car",266.3,91.3],"frame":[0,30],"state":"On Gorleston Road, a van parked on your side ahead."},"held":{"pause":["stop",263.6,134.5],"when":["gorleston-meeting-car",266.9,143.5],"frame":[0,26],"state":"Stopped behind the parked van."}},
       "like": "brentwood-1/queens-road-meeting",
       "names": {"black car":"silver car"}}
   ]

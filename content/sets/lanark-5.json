@@ -106,10 +106,10 @@
       "where": "Hyndford Road, a van parked on your side",
       "instruction": "Follow the road ahead, please.",
       "instructAt": [336.7,201.8],
-      "starts": [["hyndford-meeting-car",394.7,234.7,4]],
+      "starts": [["hyndford-meeting-car",394.7,234.7,0]],
       "endAt": [493.4,307.6],
       "quiet": [[465,283,40],[511,324,36]],
-      "place": {"approach":{"pause":["moving",439.9,264.0],"when":["hyndford-meeting-car",471.8,293.1],"frame":[0,30],"state":"On Hyndford Road, a van parked on your side ahead."},"held":{"pause":["stop",444.9,267.4],"when":["hyndford-meeting-car",435.7,264.6],"frame":[0,26],"state":"Stopped behind the parked van."}},
+      "place": {"approach":{"pause":["moving",440.2,263.7],"when":["hyndford-meeting-car",460,283.8],"frame":[0,30],"state":"On Hyndford Road, a van parked on your side ahead."},"held":{"pause":["stop",444.9,267.4],"when":["hyndford-meeting-car",435.7,264.6],"frame":[0,26],"state":"Stopped behind the parked van."}},
       "like": "brentwood-1/queens-road-meeting",
       "names": {"black car":"white car"}}
   ]
