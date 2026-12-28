@@ -128,8 +128,16 @@ const PAST_TWELVE=.6,TO_THE_LEFT=.6;
 const BESIDE_IN=3;
 /** How far back round the ring `from` is (metres, and no more than this share of it). */
 const ROUND_BACK=18,ROUND_SHARE=.3;
+/** This far outside a ring's middle line on every side nothing is on it, the widest too (metres). */
+const RING_CLEAR=40;
 export function ringWays(place:Location,path:readonly Vec2[]):RingWay[]{
-  const view=drivingView(place),junctions=view.junctions.flatMap(j=>{const ring=ringLanes(j);return ring?[{ring,at:j.position,junction:j}]:[]}),out:RingWay[]=[];
+  const view=drivingView(place),junctions=view.junctions.flatMap(j=>{
+    const ring=ringLanes(j);if(!ring)return [];
+    // (Never where it is nowhere near the ring: a road far off in line with a piece of it counted as on it, for a few metres, and the car
+    // signalled left there to leave a roundabout two kilometres away. Hendon 1, Grahame Park Way; Grantham Somerby 3, Springfield Road.)
+    const xs=ring.line.map(p=>p.x),zs=ring.line.map(p=>p.z),x0=Math.min(...xs)-RING_CLEAR,x1=Math.max(...xs)+RING_CLEAR,z0=Math.min(...zs)-RING_CLEAR,z1=Math.max(...zs)+RING_CLEAR;
+    return [{ring,at:j.position,junction:j,near:(p:Vec2)=>p.x>x0&&p.x<x1&&p.z>z0&&p.z<z1}];
+  }),out:RingWay[]=[];
   if(!junctions.length)return out;
   const s=[0];
   for(let i=1;i<path.length;i++)s.push(s[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
@@ -138,7 +146,7 @@ export function ringWays(place:Location,path:readonly Vec2[]):RingWay[]{
   const point=(d:number)=>{const k=Math.max(1,Math.min(path.length-1,s.findIndex(v=>v>=Math.min(d,s.at(-1)!)))),t=Math.max(0,Math.min(1,(d-s[k-1]!)/(s[k]!-s[k-1]!||1))),a=path[k-1]!,b=path[k]!;return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}};
   const heading=(d:number)=>way(point(Math.max(0,d-4)),point(d+4));
   for(let i=0;i<path.length;i++){
-    const found=junctions.find(x=>onRing(x.ring,path[i]!,.5)),r=found?.ring;
+    const found=junctions.find(x=>x.near(path[i]!)&&onRing(x.ring,path[i]!,.5)),r=found?.ring;
     if(!r)continue;
     let k=i;while(k+1<path.length&&onRing(r,path[k+1]!,.5))k++;
     if(k-i>2){
