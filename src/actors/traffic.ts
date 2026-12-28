@@ -4272,6 +4272,9 @@ export class Traffic implements SimModule{
       }
     }
     if(from===Infinity)return Infinity;
+    // (In its way already, and out of it before it comes: on out of it. Stopped there, a bus on its way out of a mini-roundabout stood
+    // with its tail in the way of one coming round, 21 m off, and was touched: Tottenham 1.)
+    if(from===0&&(to+STEP)/v<first*step/o.speed)return Infinity;
     if(to/v+1.5<first*step/o.speed||(last+1)*step/o.speed+.5<from/v)return Infinity;
     // (In its way already, with time to be out of it before that one comes: on, to where they would meet. All of it taken as one, from here to
     // where the two go by each other 40 m on, a car turning out with 4 s to spare stopped where it was, and was driven into: Stafford 2.)
