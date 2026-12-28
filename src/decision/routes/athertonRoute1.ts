@@ -141,7 +141,7 @@ export const ATHERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the mini-roundabout, follow the road ahead, please.',
       instructAt:p(109.8,-193.8),
       // (Set going as the direction is given: paced to come to the mini-roundabout as the car stops at the line.)
-      starts:[{actor:'mini-car',at:p(109.8,-193.8),delay:0}],
+      starts:[{actor:'mini-car',at:p(109.8,-193.8),delay:1.8}],
       endAt:p(244.1,-118.2),
       // The mini-roundabout, Nelson Street to the right, where the red car comes from, and Wood Street to the left,
       // where it goes.
