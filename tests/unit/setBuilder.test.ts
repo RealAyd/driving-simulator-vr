@@ -36,6 +36,10 @@ describe('the set builder',()=>{
     expect(there.on.map(e=>e.k)).toContain(one.k);expect(ways).not.toContain(one.k);expect(ways).toContain(other.k);
     expect(banned(legs(one))).toHaveLength(1);expect(banned(legs(other))).toEqual([]);
   },120_000);
+  it('sees the sets of a centre opened again that the commit it works on still has as finished',async()=>{
+    const {finishedThere}=await node('../../tools/centres/sets/number.mjs'),files=['made','results','leeds-1.json','leeds-old-fire-station-2.json','leeds-10.json','leeds-3.json','leeds-2.json'];
+    expect(finishedThere(files,'leeds',1)).toEqual(['leeds-2','leeds-3','leeds-10']);expect(finishedThere(files,'leeds-old-fire-station',2)).toEqual([]);
+  });
   it('has one key for one turn, due north too',async()=>{
     // (The mini-roundabout on Brunel Road, gone over northwards: the same cyclist was in two sets, by 359 degrees and by 1.)
     const keys=new Set((await offered('newton-abbot')).map(o=>o.key)),there=[...keys].filter(k=>k.startsWith('mini-cyclist|5,15|')&&/\|(?:0|12)$/.test(k));

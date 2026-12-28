@@ -51,6 +51,7 @@ Each was in a set that had passed every check, and has a case or a test that fai
 | The person still crossing on green is beside the car, walking away | Loughborough 5 (1.4 m to the side) | `judge.mjs`, as it drives: over 1 m from the car's middle and walking away |
 | Everyday traffic stands between the car and what the question is about | Widnes 6 (a bus before the parked van) | `judge.mjs`, as it drives with traffic: the test drive says who is in front (`decisionDrive.ts`, `inFront`), and it is a fault |
 | A "meeting" question is asked 6 m before the stop: held up a little, the car is standing | Grantham Somerby 5 and 6, Lowestoft 6 | `judge.mjs`, as it drives: a question on the move asked at under 1.5 m/s is a fault. (The distance stays: from further back the other car was a speck.) |
+| After `reopen.mjs --without`, a run on a commit where the centre is finished still takes those sets for there: one set fewer, the later ones numbered up | Seen by list 02 | `run.mjs` stops there and says which commit to work on |
 
 ## Known gaps
 
@@ -66,7 +67,6 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | (Refused, no fault) At "go", a car out of the road opposite counts though it has a give way line still to come and the learner has not | Dorchester 6 | The give way line on its way (`junctionMouths`), where the learner turns off the main road |
 | At a pull-up and move-off the circle kept clear is too small on a busy street: traffic stands close as the car moves off | Seen on the arrival pages | Circles of 46 to 50 m at both, 42 now; larger ones at side roads on busy streets |
 | Two lanes one way before a question: everyday traffic stands beside the car | Seen on the arrival pages | A `clear` line from 250 m before |
-| After `reopen.mjs --without`, `run.mjs` may give a new set a number that was in use | Seen by list 02 | Numbers taken from every set the centre ever had |
 | `review_sheet.mjs` looks for the direction said no more than 2,500 m ahead | Seen by list 02 | As far as the next question |
 | The edge of a quiet circle stops an everyday car halfway round the corner into the other car's road, in that car's lane: nose to nose, 50 s and more | Inverness 3, Yeading 2 | The circle's edge against the corner; mended by the other car setting off a little later (`starts`) |
 | An everyday vehicle leads the learner to a parked van or a stopped bus and stands there between the two | Cardigan 5, Monmouth 4 | `clear` over the road ahead from well before the question, not only at it |
