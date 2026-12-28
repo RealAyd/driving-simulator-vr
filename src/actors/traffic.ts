@@ -2263,6 +2263,18 @@ export class Traffic implements SimModule{
     return then&&this.seenAt(then,m)?{leg,s,on,far:then.d}:null;
   }
 
+  /** How far across its road one put there is to be (metres left of its middle): in its lane; or, too near behind a parked car to be out
+   * round it in time, out already. In its lane 7 m behind one at 9.7 m/s, it drove .6 m into its back (Gloucester 2, Falcon Close). */
+  private outRound(d:Driver):number{
+    const lane=d.lat,{car,leg}=d,end=leg.lengths.at(-1)!,here=this.at(leg,d.s);
+    if(!leg.road||leg.lane<=0||!this.options.learnerWay)return lane;
+    return Math.min(lane,...this.options.parked.map(q=>{
+      const on=(q.x-here.x)*here.dir.x+(q.z-here.z)*here.dir.z,nose=on-(q.halfLength??2.2)-car.halfLength;
+      if(on<=0||on>PASS_AHEAD)return lane;
+      const at=this.at(leg,Math.min(end,d.s+on)),left=(q.x-at.x)*at.dir.z-(q.z-at.z)*at.dir.x,clear=left-(q.halfWidth??.9)-car.halfWidth-.35;
+      return left>.4&&left<lane+3.2&&clear<lane&&nose<car.speed*(lane-clear)/SIDEWAYS?clear:lane;
+    }));
+  }
   private spawn(d:Driver|null,i:number):Driver{
     const kind=d?.car.kind??this.kindOf(i),learner=this.options.learner();
     this.learnerOnAge=Infinity;this.updateLearnerOn(learner,0);
@@ -2274,6 +2286,7 @@ export class Traffic implements SimModule{
     }
     car.parked=false;car.speed=at.leg.cruise*.8;
     const driver:Driver={car,leg:at.leg,s:at.s,lat:at.leg.lane,next:null,dwell:0,served:new Set(),waited:0,...(at.on?{upcoming:at.on,goes:'never',goesAge:0}:{})};
+    driver.lat=this.outRound(driver);
     this.place(driver);
     // (Near the end of a road of several lanes, already in the one for where it goes: come in in the other, it went over at the last moment, and was
     // still between the two at the roundabout. Swindon, Whitehill Way. Not for a question's traffic: that is as it was looked at.)
