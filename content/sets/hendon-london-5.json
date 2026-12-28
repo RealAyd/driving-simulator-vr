@@ -53,7 +53,7 @@
       "quiet": [[376,215,18],[354,223,14]],
       "place": {"approach":{"pause":["stop",376.3,214.6],"when":["church-left-car",354.1,222.6],"frame":[-45,40],"state":"At the end of Church End, at the edge of Church Road."},"clear":{"pause":["stop",376.3,214.6],"when":["church-left-car",407.2,219.7],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"white car":"silver car","Main Street":"The Burroughs"}},
+      "names": {"white car":"silver car","coming along Main Street from the right": "coming from the right", "on Main Street": "on the road", "Main Street was clear": "the road was clear"}},
     {"id": "parson-lights",
       "title": "Pedestrian crossing",
       "where": "Church Road, the lights at Parson Street",
