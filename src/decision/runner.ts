@@ -313,6 +313,8 @@ const STREAM_CLEAR=10;
 const STREAM_LONG=15;
 /** Or anywhere, by so many going by one after another: at a mini-roundabout, from the side that gives way to it, 65 s (Shrewsbury 1). */
 const STREAM_OF=4;
+/** A cyclist in the next lane is stayed behind where its way comes into the car's within this far (metres). */
+const JOINS_WITHIN=30;
 /** How far round the car that spot reaches (metres). */
 const STREAM_RADIUS=24;
 /** Still held this long (seconds), the car backs up this far (metres) to make room; again after as long, this often. */
@@ -799,6 +801,13 @@ export class DecisionRunner{
       // pattern 14: passing one braking for a side road's mouth, the car stopped beside it a hand's width off).
       const qa=(q.x-car.x)*Math.sin(car.heading)-(q.z-car.z)*Math.cos(car.heading),qs=Math.abs((q.x-car.x)*Math.cos(car.heading)+(q.z-car.z)*Math.sin(car.heading));
       const cycleStopping=cycle&&qa>0&&qa<20&&qs<3&&(q.speed<.3||(q.speed<4&&was!==undefined&&q.speed<was-1e-3));
+      // A cyclist ahead in the next lane, where the lanes come together further on: stayed behind, not raced to there. (Loughborough 1,
+      // Ward's End: three lanes into one at the mini-roundabout, it passed one there and stood .24 m from it.)
+      if(cycle&&qa>HALF_LENGTH&&qa<JOINS_WITHIN&&q.speed>.5&&Math.cos(q.heading-car.heading)>SAME_FACING){
+        const near=HALF_WIDTH+(q.halfWidth??.3)+TRAFFIC_MARGIN,way=this.scene.trafficWay?.(q.id)??[];
+        const meets=way.some(w=>{if(Math.hypot(w.x-q.x,w.z-q.z)>JOINS_WITHIN)return false;for(let d=0;d<=45;d+=1.5){const p=ahead(d);if(Math.hypot(p.x-w.x,p.z-w.z)<near)return true}return false});
+        if(meets)v=lim(v,Math.sqrt(q.speed*q.speed+2*BRAKING*Math.max(0,qa-HALF_LENGTH-(q.halfLength??.9)-TRAFFIC_GAP)),`traffic ${q.id}`);
+      }
       // One met face to face, on its way back to make room: waited for. Followed back close behind, it never had the room in front
       // of it to tuck in, gave up and came forward again, one after another, for minutes (Plymouth 1, Belvedere 2).
       if(this.makesRoom(q,car))v=lim(v,0,`traffic ${q.id}`);
