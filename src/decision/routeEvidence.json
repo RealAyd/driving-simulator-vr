@@ -5432,5 +5432,13 @@
    "gateford-lights",
    "claylands-left-walker"
   ]
+ },
+ "goodmayes-london-6": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "goodmayes-pull-up",
+   "kildowan-right-walker"
+  ]
  }
 }
