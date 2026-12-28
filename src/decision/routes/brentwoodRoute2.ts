@@ -139,7 +139,9 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Kavanaghs Road, left on to London Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-262,-491),
-      starts:[{actor:'london-car',at:p(-223.5,-468.5),delay:0},{actor:'london-van',at:p(-223.5,-468.5),delay:0}],
+      // (The van only as the car comes up to the line: set going with the red car, it came on while that one waited for a car held up on the way, and was
+      // 14 m off as the way was said to be clear.)
+      starts:[{actor:'london-car',at:p(-223.5,-468.5),delay:0},{actor:'london-van',at:p(-355.9,-559.5),delay:0}],
       endAt:p(-377.5,-558),
       // The junction, and London Road to the right, where the red car and the van come from.
       quiet:[{x:-360,z:-568,radius:26},{x:-290,z:-604,radius:45}],
