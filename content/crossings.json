@@ -676,5 +676,10 @@
   "london-road-1018620659": {"node": 249564357, "along": 26.7, "long": 29.8, "lights": "alone"},
   "oxenholme-road-100116882": {"node": 5582117794, "along": 7.2, "long": 181.6, "lights": "out"},
   "holdenby-1432293755": {"node": 10304467123, "along": 1.6, "long": 13.7, "lights": "alone"},
-  "boughton-1546262005": {"node": 12809321371, "along": 1.6, "long": 4.1, "lights": "alone"}
+  "boughton-1546262005": {"node": 12809321371, "along": 1.6, "long": 4.1, "lights": "alone"},
+  "nar-ouse-way-363646754": {"node": 4543599314, "along": 261.3, "long": 266.5, "lights": "alone"},
+  "london-road-109784282": {"node": 5056315434, "along": 1.6, "long": 87.9, "lights": "alone"},
+  "blackfriars-road-234964505": {"node": 313151876, "along": 7.1, "long": 50.4, "lights": "out"},
+  "blackfriars-street-1328349396": {"node": 12289868243, "along": 1.6, "long": 16.1, "lights": "out"},
+  "trunk-link-534387308": {"node": 13887872, "along": 1.6, "long": 22.2, "lights": "out"}
 }
