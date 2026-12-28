@@ -283,3 +283,26 @@ it('one that found no way on in good time looks again while there is room for th
   expect(tried).toBeGreaterThan(3);
   expect(worst,'metres in a step').toBeLessThan(.6);
 },120_000);
+
+it('one held at a junction kept clear is not let on for a hand\'s width more room, so that it does not creep into it (Malton 1, Peasey Hills Road)',async()=>{
+  type P={x:number;z:number};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='pembroke-dock-2')!),far={pose:{position:{x:9000,y:0,z:9000},heading:0},speed:0};
+  const zones:Array<P&{radius:number}>=[];let ways:Array<P&{t:number}>=[];
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>far,seed:4,ways:()=>ways,keepClear:()=>zones,learnerWay:()=>null,careful:true,oncoming:true,range:20_000}) as unknown as
+    {location:{roads:unknown[]};drivers:Array<Record<string,unknown>&{car:{halfWidth:number}}>;probe(r:unknown,dir:1|-1):{points:P[];lengths:number[]};afresh():void;wayAhead(d:unknown,reach:number):P[];goesOn(d:unknown,l:unknown):boolean};
+  // A straight road, longer than its way is looked at.
+  const leg=traffic.location.roads.map(r=>traffic.probe(r,1)).find(l=>l.lengths.at(-1)!>130&&Math.hypot(l.points.at(-1)!.x-l.points[0]!.x,l.points.at(-1)!.z-l.points[0]!.z)>l.lengths.at(-1)!*.999)!;
+  const d=traffic.drivers[0]!,[a,b]=[leg.points[0]!,leg.points.at(-1)!],l=Math.hypot(b.x-a.x,b.z-a.z);
+  Object.assign(d,{leg,s:5,next:null,upcoming:undefined,via:undefined,goes:undefined,red:false});
+  zones.push({...leg.points[Math.floor(leg.points.length/3)]!,radius:15});
+  /** Let on, the learner's way this much further from its own (metres) than it is kept. */
+  const letOn=(by:number)=>{
+    const off=2.6-.9+d.car.halfWidth+by;
+    ways=traffic.wayAhead(d,95).map(p=>({x:p.x-(b.z-a.z)/l*off,z:p.z+(b.x-a.x)/l*off,t:0}));traffic.afresh();Object.assign(d,{goesAge:9});
+    return traffic.goesOn(d,far);
+  };
+  expect(letOn(.1),'not held before').toBe(true);
+  expect(letOn(-.1)).toBe(false);
+  for(let k=0;k<3;k++)expect(letOn(.1),'held').toBe(false);
+  expect(letOn(.6),'well clear').toBe(true);
+},60_000);

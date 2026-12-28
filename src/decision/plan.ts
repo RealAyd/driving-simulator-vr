@@ -12,6 +12,7 @@ import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
 import {commitFor} from './commit';
 import {inLaneAtLines} from './atLine';
+import {apartAtHalves} from './halves';
 import {holdsLane} from './holdsLane';
 import {inLane,VEHICLE} from './inLane';
 import {roundBuses} from './roundBus';
@@ -58,7 +59,7 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
     const lane=routeLanePath(planned.legs,some,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway',linesOf(place),toldOn(place,route));
     const beside=some===vehicles?all:all.filter(c=>some.includes(c)||!vehicles.includes(c));
     const way=squareTurns(place,inLane(place,shifted(lane,toKerb(place,route,lane,beside)),beside),route,beside);
-    return roundBuses(smoothed(place,drivable(place,inLaneAtLines(place,way,laneGates(place,route),beside),beside),route,beside),route);
+    return apartAtHalves(place,roundBuses(smoothed(place,drivable(place,inLaneAtLines(place,way,laneGates(place,route),beside),beside),route,beside),route),beside);
   };
   // (Last of all, that nothing but the way out round what is parked is another: a longer way is sampled elsewhere, and turns far on came out otherwise.)
   return holdsLane(place,route,past(vehicles),vehicles,past);
@@ -203,7 +204,7 @@ export function routeParking(route:DecisionRoute):KerbFootprint[]{
 }
 
 /** How far the way is searched for (metres driven). */
-const PLAN_REACH=12000;
+export const PLAN_REACH=12000;
 
 /** The junctions the car gives way at as it drives through (mini-roundabouts and roundabouts), as discs: a
  * roundabout's reaches the outer edge of its circulating carriageway, and has its lanes with it (`ring`). */
