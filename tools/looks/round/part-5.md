@@ -91,3 +91,10 @@ Part 5 of 8, ff872499: 52 routes, 173 sheets, all looked at (chelmsford-1 at 522
 | subject covered | 1 | colchester-1 12, sheffield-middlewood-road-1 3 | port-lane-emerge, leave-test-centre / clear | Seen from the car's left side: its right signal cannot be seen |
 | empty street | 1 | chelmsford-1 4, 5 | britvic-roundabout | At 52263600: nobody about |
 | indicator dark | 1 | sheffield-handsworth-1 14, kelso-1 10, gillingham-3 11, birmingham-garretts-green-3 10, birmingham-south-yardley-1 5, worksop-1 6, burton-on-trent-1 2, bedford-1 11, chichester-1 14, southport-liverpool-1 6, southport-liverpool-1 8, southport-liverpool-1 14, leighton-buzzard-stanbridge-road-1 10, leighton-buzzard-stanbridge-road-1 14, southall-london-1 4, southall-london-1 13, aberdeen-south-cove-1 14, exeter-1 13, burton-on-trent-1 13, cardiff-llanishen-3 4, leeds-colton-mill-1 15, birmingham-garretts-green-3 12, chelmsford-1 11 | clear, or stopped at the kerb | 23 of 272 pictures with a signal on show it dark. Not the app, as far as tried: at southport-liverpool-1 8 and 14 ten pictures 0.11 s apart show it flash, 0.33 s on, 0.33 s off. The round's own picture misses the lit half (questions.cjs, settle) |
+
+## For the next version (written down, not built)
+
+- One going by at the limit (Chertsey 1, Free Prae Road, before its cyclist was moved): `goesOn` in `src/actors/traffic.ts` lets one into a circle kept clear as "never" near anyone, by points
+  2 m apart on both lines. With the lines just at the limit the answer changes from look to look, and it turns "meets" in the middle of the circle, as the question comes.
+  The smaller of two ways: one let in as "never" stays "never" until it is out of the circle. The other: measured from line to line, not from point to point.
+- A circle kept clear does not see that something standing in the road (a parked van) makes two others meet there (Lanark 6, Hyndford Road).
