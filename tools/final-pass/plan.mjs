@@ -48,7 +48,9 @@ if(process.argv[5]==='last'){
   const alone=(f,env='')=>({name:`last-${f||'pilots'}${env?'-'+env.split('=')[1].split(',')[0].replace(/-\d+$/,''):''}`,browser:false,run:[{tool:'drives',cmd:`${env?env+' ':''}npx vitest run tests/unit/decisionDrive${f?'.'+f:''}.test.ts ${v}`}]});
   console.log(JSON.stringify([...[1,2,3].map(k=>({name:`last-sets-${k}`,browser:false,run:[{tool:'setTests',cmd:`npx vitest run ${reads} --shard=${k}/3 ${v}`}]})),
     {name:'last-files',browser:false,run:[{tool:'files',cmd:'( npm run sets:check && npx tsc --noEmit -p . && npx vite build --config sim/vite.config.ts && node tools/routes/shapes.mjs ) > $TMP/files.log 2>&1 || tail -8 $TMP/files.log'}]},
-    alone(''),alone('morden-london'),alone('salisbury'),alone('sheffield-middlewood-road'),alone('alone','ALONE=brentwood-1,brentwood-2'),alone('alone','ALONE=chelmsford-1,chelmsford-2')]));process.exit(0);
+    alone(''),alone('morden-london'),alone('salisbury'),alone('sheffield-middlewood-road'),alone('alone','ALONE=brentwood-1,brentwood-2'),alone('alone','ALONE=chelmsford-1,chelmsford-2'),
+    // (Those files drive the sets as written; these the same sets as the app has them, with all its rules. The routes named, five to a machine.)
+    ...[0,1,2].map(k=>({name:`last-centre-${k+1}`,browser:false,run:(process.argv[3]||'').split(',').filter(Boolean).filter((_,i)=>i%3===k).map(id=>({tool:'drives',cmd:`ROUTES=${id} npx vitest run tests/unit/decisionDrive.centre.test.ts ${v}`}))})).filter(p=>p.run.length)]));process.exit(0);
 }
 // (`final` for the others: every set once in pattern 14 and once in pattern 4, the named sets' own drives, the browser suite, and then Skip ahead.)
 if(process.argv[5]==='final'){
