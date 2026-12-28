@@ -3,6 +3,7 @@ import {pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {forAnotherRoad,type LiveStop} from '../world/trafficSignals';
 import type {KerbFootprint} from '../world/townscape';
 import {boxesOverlap,overlapDepth,type Box} from '../world/obstacles';
+import {pointToBox} from '../world/collisions';
 import {joinsJunction,throughMini,type MiniRoundabout} from '../world/miniRoundabout';
 import {layoutRoundabouts} from '../world/roundaboutLayout';
 import {ahead as round,aroundRing,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
@@ -15,7 +16,7 @@ import {roadHalfWidth} from '../world/roadGeometry';
 import type {ColourName} from './colourNames';
 import {FREE,NarrowPlaces,type Stretch,type Turn} from './narrowPlaces';
 import {pieceAt,routeSums} from './routeSums';
-import {Jam,STOOD_BY,headOf,lastSeconds} from './jam';
+import {JAM_AFTER,Jam,RETIRE_AFTER,STOOD_BY,headOf,lastSeconds} from './jam';
 import {insideWorks,nearWorks,roundWorks} from '../world/roadworks/turns';
 import {sOf,type Works} from '../world/roadworks/works';
 import {zebraLines,type ZebraLine} from './zebras';
@@ -589,6 +590,9 @@ const MAKE_WAY=6,ASKED_AGAIN=25;
 const FACE_TO_FACE=5,BY_SIDE=1.6;
 /** And one turned across: its middle and theirs no more than this beyond the half lengths of the two (metres). */
 const SHORT_OF_IT=2;
+/** The learner has stood in one place this long (seconds): whoever stands within so far of its nose (metres) is in its way, whatever for. The two are
+ * then asked by the same rule, first when it has stood JAM_AFTER. */
+const STOOD_LONG=JAM_AFTER-RETIRE_AFTER,BEFORE_NOSE=5;
 /** Backed this far to make room (metres), the learner is somewhere else. */
 const BACKED_OFF=12;
 /** So many of the queue behind it back with it. */
@@ -899,18 +903,25 @@ export class Traffic implements SimModule{
    * it and one behind the learner: five minutes, until the test was ended. Ayr, Moor Park Crescent): it makes way, and is gone in
    * the end, by the decision tests' own rule (jam.ts; there the car's runner asks). Not one held by the lights or by another, nor
    * one behind the learner, nor with the learner queued. Once begun, it goes on until the learner is on again, whoever stands ahead.
+   * And whoever stands ahead of a learner stood long, for the learner or not: a bus waiting for a junction that others in the same knot
+   * held, and one at the end of its road, were never asked, and the mock test ended there (Warwick, Haywood Road; Wanstead, Spratt Hall
+   * Road). `redAt`: how far ahead the line of a light not at green is (metres).
    */
-  private clearJam(learner:{pose:Pose;speed:number},fwd:Vec2,atRed:boolean,dt:Seconds):void{
+  private clearJam(learner:{pose:Pose;speed:number},fwd:Vec2,atRed:boolean,dt:Seconds,redAt=atRed?0:Infinity):void{
     const p=learner.pose.position,from=this.jamAt;
     // (Having backed to make room, the learner is no further on: until well back from there.)
     if(!from||Math.hypot(p.x-from.x,p.z-from.z)>(this.jam.asked&&(p.x-from.x)*fwd.x+(p.z-from.z)*fwd.z<0?BACKED_OFF:STOOD_BY)){this.jamAt={x:p.x,z:p.z};this.jamWith=null;this.jam.over()}
     const begun=this.jam.asked>0;
-    if(Math.abs(learner.speed)>1||(begun?atRed:this.learnerQueued))return;
+    const long=this.learnerIdle>STOOD_LONG,nose={x:p.x+fwd.x*HALF_LENGTH,z:p.z+fwd.z*HALF_LENGTH};
+    if(Math.abs(learner.speed)>1||(long?false:begun?atRed:this.learnerQueued))return;
     const why=(id:string)=>{const d=this.drivers.find(q=>q.car.id===id&&q.car.visible);return d&&(d.why??'')};
     let held:Driver|null=null,near=Infinity;
     for(const d of this.drivers){
       const c=d.car,dx=c.pose.position.x-p.x,dz=c.pose.position.z-p.z,on=dx*fwd.x+dz*fwd.z;
-      if(!c.visible||c.speed>1||on<=0||on>=near||on>c.halfLength+HALF_LENGTH+FACE_TO_FACE||Math.abs(dx*fwd.z-dz*fwd.x)>c.halfWidth+BY_SIDE)continue;
+      // (Stood long, the learner waits for a red light only if its line is nearer than this one.)
+      if(!c.visible||c.speed>1||on<=0||on>=near||long&&on>redAt)continue;
+      if(long&&pointToBox(nose.x,nose.z,c.pose,c.halfWidth,c.halfLength)<BEFORE_NOSE&&!/^(lights|stop line)/.test(why(headOf(c.id,why))??'')){held=d;near=on;continue}
+      if(on>c.halfLength+HALF_LENGTH+FACE_TO_FACE||Math.abs(dx*fwd.z-dz*fwd.x)>c.halfWidth+BY_SIDE)continue;
       if(begun){if(/^(lights|stop line)/.test(why(headOf(c.id,why))??''))continue}
       else{
         // (Facing the learner with them in its way; or turning across in front of them, stopped just short of them.)
@@ -2938,7 +2949,7 @@ export class Traffic implements SimModule{
     // vehicle close ahead going its way. Never gone round, as a car standing in the road would be: queued behind.
     const lp0=learner.pose.position,lf={x:Math.sin(learner.pose.heading),z:-Math.cos(learner.pose.heading)};
     const ahead0=(x:number,z:number,reach:number,width:number)=>{const dx=x-lp0.x,dz=z-lp0.z,a=dx*lf.x+dz*lf.z;return a>0&&a<reach&&Math.abs(dx*lf.z-dz*lf.x)<width};
-    const atRed=this.lights.some(st=>st.state!=='green'&&Math.cos(st.heading-learner.pose.heading)>.8&&ahead0(st.lane.x,st.lane.z,40,2.5));
+    const reds=this.lights.filter(st=>st.state!=='green'&&Math.cos(st.heading-learner.pose.heading)>.8&&ahead0(st.lane.x,st.lane.z,40,2.5)),atRed=reds.length>0;
     const junctionNext=()=>this.nodes.some(n=>n.junction&&ahead0(n.x,n.z,n.radius+15,6));
     const held=atRed
       // (Not one driving off, having just come by it: the next one, on its way round too, would turn back in behind it.)
@@ -2951,7 +2962,7 @@ export class Traffic implements SimModule{
     // (Pulled up at the kerb where the road is kept clear, no junction ahead of it, it waits for nobody: a bus come up behind it stood there,
     // and the cyclist it was to see go by behind the bus. Basildon 1, Christopher Martin Road: 55 s.)
     this.learnerParks=kept&&!held&&!!planned&&!junctionNext();
-    if(!this.options.learnerWay)this.clearJam(learner,lf,atRed,dt);
+    if(!this.options.learnerWay)this.clearJam(learner,lf,atRed,dt,Math.min(...reds.map(st=>(st.lane.x-lp0.x)*lf.x+(st.lane.z-lp0.z)*lf.z)));
     for(const [i,d] of this.drivers.entries()){
       const car=d.car;
       if(!car.visible){if(this.rand()<.02&&(car.kind==='car'||!this.takenFor(car)))this.drivers[i]=this.spawn(d,i);continue}
