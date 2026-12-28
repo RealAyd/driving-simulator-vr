@@ -22,7 +22,7 @@ for(const route of routesWanted(ids))it(`${route.id} ${way}`,async()=>{
       const meets=metresToMeet(samples(path,s,s+26),a.path,a.travelled),dx=a.pose.position.x-me.x,dz=a.pose.position.z-me.z;
       const on=dx*Math.sin(me.heading)-dz*Math.cos(me.heading),right=dx*Math.cos(me.heading)+dz*Math.sin(me.heading);
       out.push(['COMING',way,route.id,`${p.challenge.id}/${p.stage.id}`,p.place.pause.kind,a.id,a.def.body??'car',now?'now':'if it goes on',`${Math.hypot(dx,dz).toFixed(1)} m off`,`${on.toFixed(0)} ahead ${right.toFixed(0)} right`,
-        `at ${a.speed.toFixed(1)} of ${a.def.speed.toFixed(1)} m/s`,meets===null?'never on the way':`on the way in ${meets.toFixed(1)} m`,a.def.yieldsToLearner?'yields':'does not yield',p.place.when?.actor===a.id?'the one asked about':'another'].join(' | '));
+        `at ${a.speed.toFixed(1)} of ${a.def.speed.toFixed(1)} m/s`,`from the car's way now and after 1, 2, 3, 4 s: ${[0,1,2,3,4].map(q=>{const w=samples(a.path,a.travelled+q*a.def.speed,a.travelled+q*a.def.speed+1)[0];return w?Math.min(...samples(path,s,s+26).map(v=>Math.hypot(v.x-w.x,v.z-w.z))).toFixed(1):'gone'}).join(' ')} m`,`from the car: ${[0,1,2,3,4].map(q=>{const w=samples(a.path,a.travelled+q*a.def.speed,a.travelled+q*a.def.speed+1)[0];return w?Math.hypot(w.x-me.x,w.z-me.z).toFixed(0):'gone'}).join(' ')} m`,meets===null?'never on the way':`on the way in ${meets.toFixed(1)} m`,a.def.yieldsToLearner?'yields':'does not yield',p.place.when?.actor===a.id?'the one asked about':'another'].join(' | '));
     }
   };
   const r=await (way==='none'?drive({},null,0,undefined,await asDriven(route)):way==='skip'?drive({},null,30,4,await asDriven(route),true):drive({},null,30,undefined,await asDriven(route)));
