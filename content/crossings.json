@@ -583,5 +583,12 @@
   "beckenham-lane-1068192013": {"node": 420752284, "along": 1.6, "long": 15.2},
   "kentish-way-1338825659": {"node": 420302546, "along": 1.6, "long": 37.8},
   "plaistow-lane-109409550": {"node": 11307571334, "along": 21.6, "long": 26.6, "lights": "alone"},
-  "main-street-861335840": {"node": 160430293, "along": 1.6, "long": 110.1, "lights": "alone"}
+  "main-street-861335840": {"node": 160430293, "along": 1.6, "long": 110.1, "lights": "alone"},
+  "pimhole-road-1486508487": {"node": 13626824642, "along": 1.6, "long": 23.8, "lights": "alone"},
+  "parker-street-1543142551": {"node": 14040807935, "along": 6.5, "long": 34, "lights": "alone"},
+  "bell-lane-1446062219": {"node": 4468025131, "along": 1.6, "long": 54.3, "lights": "alone"},
+  "a58-79814594": {"node": 9423757619, "along": 1.6, "long": 57.6, "lights": "alone"},
+  "a58-172529035": {"node": 9423751416, "along": 1.6, "long": 84.6, "lights": "alone"},
+  "parsonage-street-1098488598": {"node": 33177471, "along": 1.6, "long": 9.4, "lights": "alone"},
+  "wash-lane-1446106225": {"node": 7714976617, "along": 1.6, "long": 20.3, "lights": "alone"}
 }
