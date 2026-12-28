@@ -12,7 +12,7 @@ import {setEngine,ready,survey,clearWays} from './engine.mjs';
 import {loops} from './loops.mjs';
 import {atTurn,choose,family,spots,TWO} from './choose.mjs';
 import {writeSet,titleOf,pretty} from './write.mjs';
-import {judgeKit,knownShare,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
+import {AT_GO,judgeKit,knownShare,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
 import {num} from './centre.mjs';
 import {tidy} from './keys.mjs';
 import {MOST,NEW_PLACES,newPlaces,placeOf} from './number.mjs';
@@ -161,6 +161,9 @@ for(const n of wanted){
     if(!faults.length){good={set,chosen,W,v,size:best.size,title,high,took};break}
     fs.mkdirSync(`${OUT}/failed`,{recursive:true});fs.writeFileSync(`${OUT}/failed/${id}-try${t+1}.json`,pretty(set));
     say(`${id} try ${t+1} (way ${v.no}, ${Math.round(W.length)} m${took.length?`; ${took.join(', ')}`:''}): ${faults.slice(0,4).map(f=>`${f.challenge??'-'} [${f.check}] ${f.text}`).join(' | ').slice(0,420)}`);
+    // (Someone of the everyday traffic in the way at "go": the same set once more with the lane that car joins kept clear. After that the scenario is given up as any other.)
+    const kept=faults.every(f=>f.check===AT_GO)?[...new Set(faults.map(f=>f.challenge))].map(c=>{const i=set.challenges.findIndex(q=>q.id===c);return i<0?null:named[i]}).filter(o=>o&&!o.also&&!o.challenge.laneClear):[];
+    if(faults.length&&kept.length){kept.forEach(o=>{o.challenge.laneClear=true});say(`  once more with the lane kept clear: ${kept.map(o=>o.challenge.id).join(', ')}`);v.tried--;tries.push({way:v.no,size:best.size,faults});continue}
     // (Off the road, over a line or into something where the way itself goes: that corner, or that stretch the same way, is
     // not driven again; every other way that has it goes too.)
     // (First, though: the shift the centre's published route has at that place, where it has one.)
