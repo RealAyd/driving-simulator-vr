@@ -2302,7 +2302,12 @@ export class DecisionRunner{
     // the line, they were red later than the question was to come. Chertsey 2, Abbots Way.)
     const goes=(q:{speed:number;halfLength?:number},d:number)=>(shown==='green'||shown==='amber')&&q.speed>GOES_ON&&end-s-d-(q.halfLength??CAR_HALF)<q.speed*q.speed/AMBER_STOP;
     for(let d=HALF_LENGTH+1;s+d<=end+2;d+=1.5){
-      const p=this.assist.pointAt(s+d),q=traffic.find(o=>Math.hypot(p.x-o.x,p.z-o.z)<2.5&&!goes(o,d));
+      // (Any of a long one: a bus turning off at the line, its middle past the car's way and its back end across it, was left at red, the car
+      // standing behind it. Rhyl 1, Marsh Road.)
+      const p=this.assist.pointAt(s+d),q=traffic.find(o=>{
+        const over=Math.max(0,(o.halfLength??CAR_HALF)-CAR_HALF),hx=Math.sin(o.heading),hz=-Math.cos(o.heading),on=Math.max(-over,Math.min(over,(p.x-o.x)*hx+(p.z-o.z)*hz));
+        return Math.hypot(p.x-o.x-hx*on,p.z-o.z-hz*on)<2.5&&!goes(o,d);
+      });
       if(q)return q.id;
     }
     return null;
