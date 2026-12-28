@@ -47,11 +47,12 @@ if(process.argv[5]==='final'){
   console.log(JSON.stringify([...drives('patterns','background traffic'),...PARTS.filter(p=>/^(drives-named|browser)/.test(p.name)).map(p=>({name:p.name,browser:!!p.browser})),...drives('skip','with Skip ahead')]));process.exit(0);
 }
 // (`p14`, or `p4skip`, for the others: every drive of those patterns alone, the first of a pass where a mend may still come.)
-if(/^p(14|4skip)$/.test(process.argv[5]??'')){
+// (`p4` alone, and `skip+p14`, the one and then the other, for the two halves side by side.)
+if(/^(p14|p4|p4skip|skip\+p14)$/.test(process.argv[5]??'')){
   // (All but these routes, where some are named: checked by themselves, or still to be mended.)
   const not=(process.argv[3]||'').split(',').filter(Boolean),rest=r=>not.length?{...r,cmd:r.cmd.replace(/ROUTES=part:(\d+)\/(\d+)/,'ROUTES={others $1/$2}')}:r;
-  const which=process.argv[5]==='p14'?'pattern 14\\)':'pattern 4\\)|with Skip ahead';
-  console.log(JSON.stringify(PARTS.filter(p=>/^drives-\d/.test(p.name)).map(p=>({name:`${process.argv[5]}-${p.name.slice(7)}`,browser:false,...(not.length?{not}:{}),run:p.run.map(rest).map(r=>({...r,cmd:`${r.cmd} -t '${which}'`}))}))));process.exit(0);
+  const ways={p14:'pattern 14\\)',p4:'pattern 4\\)',p4skip:'pattern 4\\)|with Skip ahead',skip:'with Skip ahead'};
+  console.log(JSON.stringify(process.argv[5].split('+').flatMap(w=>PARTS.filter(p=>/^drives-\d/.test(p.name)).map(p=>({name:`${w}-${p.name.slice(7)}`,browser:false,...(not.length?{not}:{}),run:p.run.map(rest).map(r=>({...r,cmd:`${r.cmd} -t '${ways[w]}'`}))})))));process.exit(0);
 }
 const routes=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(',').filter(Boolean):null,data=process.argv[6]?dataOf(process.argv[6].split(',').filter(Boolean)):[],from=routes?[...partsOf(routes,process.argv[4]),...data,...process.argv[5]?others(routes,process.argv[5]):[]]:process.argv[3]==='all'?PARTS.filter(p=>/^drives/.test(p.name)):PARTS;
 const only=process.argv[2]?new RegExp(process.argv[2]):/./,some=from.filter(p=>only.test(p.name));
