@@ -104,10 +104,10 @@
       "where": "St Thomas Road, a van parked on your side",
       "instruction": "Follow the road ahead, please.",
       "instructAt": [605.9,516.9],
-      "starts": [["st-thomas-meeting-car",605.9,516.9,0]],
+      "starts": [["st-thomas-meeting-car",672.3,523.9,0]],
       "endAt": [794.5,537.9],
       "quiet": [[757,534,40],[818,541,36]],
-      "place": {"approach":{"pause":["moving",706.5,528],"when":["st-thomas-meeting-car",774.2,538.9],"frame":[0,30],"state":"On St Thomas Road, a van parked on your side ahead."},"held":{"pause":["stop",731.9,530.9],"when":["st-thomas-meeting-car",722.5,533.2],"frame":[0,26],"state":"Stopped behind the parked van."}},
+      "place": {"approach":{"pause":["moving",725.9,530.2],"when":["st-thomas-meeting-car",753.4,536.6],"frame":[0,30],"state":"On St Thomas Road, a van parked on your side ahead."},"held":{"pause":["stop",731.9,530.9],"when":["st-thomas-meeting-car",722.5,533.2],"frame":[0,26],"state":"Stopped behind the parked van."}},
       "like": "brentwood-1/queens-road-meeting",
       "names": {"black car":"silver car"}}
   ]
