@@ -446,9 +446,9 @@ const QUIET_LOOKAHEAD=50;
 const LED_FROM=300,LED_TO=110;
 /** A road ending this close to a junction kept clear (metres beyond its circle) leads into it. */
 const QUIET_NEAR=40;
-/** Nobody comes out of a side road on to the learner's way to a parked van less than this far ahead of the learner (metres), until it has waited so long (seconds; with somebody
- * behind it: no queue is built for it). */
-const OUT_AHEAD=130,OUT_AFTER=25,OUT_BEHIND=10;
+/** Nobody comes out of a side road on to the learner's way to a parked van less than this far ahead of the learner (metres), until it has waited so long (seconds):
+ * by then the learner is by. */
+const OUT_AHEAD=130,OUT_AFTER=25;
 /** The learner's way ahead is looked at this often (metres: wayFrom's own), and this near it is on it (metres). */
 const WAY_STEP=8,ON_WAY=10;
 /** Tries at placing traffic on a road into a circle kept clear, going by, before any other road. */
@@ -2949,7 +2949,7 @@ export class Traffic implements SimModule{
         if(m&&(d.atLine==='going'?line-car.halfLength>car.speed*car.speed/(2*BRAKE):line>car.halfLength-.5)&&this.onWayAhead(m.point,OUT_AHEAD)){
           d.letsBy=true;d.atLine=d.atLine==='going'?undefined:d.atLine;
           if(line<quietAt){quietAt=line+.4;ownWhy='giving way'}
-          if(d.waited>=(this.drivers.some(q=>q.why===`behind ${car.id}`)?OUT_BEHIND:OUT_AFTER)){d.waitedOut=d.leg;d.letsBy=false}
+          if(d.waited>=OUT_AFTER){d.waitedOut=d.leg;d.letsBy=false}
         }
       }
       const place=d.turn=this.narrowTurn(d,pos,fwd,()=>{
