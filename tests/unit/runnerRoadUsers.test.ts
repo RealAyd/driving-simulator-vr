@@ -59,11 +59,11 @@ describe('road users a question is about',()=>{
 
 
   /** A question at the line at z -100, "go" once the first of two has got to `mark` on its way across from the right, 4 m beyond the line. */
-  function two(mark:number,second:{path:P[];at:(first:number)=>number|null;from:number}){
+  function two(mark:number,second:{path:P[];at:(first:number)=>number|null;from:number;mark?:number}){
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...q}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z}),over=[{x:200,z:-104},{x:-200,z:-104}];
     const st=q.stages.at(-1)!,{when:__,lights:___,...place}=q.place[st.id]!,def=(id:string,path:P[])=>({id,name:id,colour:'#15803d',speed:10,path});
-    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[def('first',over),def('second',second.path)],challenges:[{...q,stages:[st],instructAt:at(-20),endAt:at(-150),quiet:[],
-      place:{[st.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'first',at:{x:200-mark,z:-104}}}},starts:[{actor:'first',at:at(-20),delay:0},{actor:'second',at:at(-20),delay:0}]}]};
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[def('first',over),def('second',second.path)],challenges:[{...q,stages:second.mark===undefined?[st]:[st,{...st,id:'next'}],instructAt:at(-20),endAt:at(-150),quiet:[],
+      place:{[st.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'first',at:{x:200-mark,z:-104}}},...(second.mark===undefined?{}:{next:{...place,pause:{kind:'stop' as const,at:at(-100)},when:{actor:'second',at:{x:second.path[0]!.x+second.mark,z:-107}}}})},starts:[{actor:'first',at:at(-20),delay:0},{actor:'second',at:at(-20),delay:0}]}]};
     const own=(path:P[],travelled:number)=>({started:true,present:true,travelled,speed:10,pace:null as number|null,path,pose:{position:{x:0,y:0,z:0},heading:0},setTiming:still,reset:still});
     const first=own(over,100),other=own(second.path,second.from);let least=Infinity;
     const step=(x:ReturnType<typeof own>)=>{const want=Math.min(10,x.pace??10);x.speed+=Math.max(-1.5/60,Math.min(2/60,want-x.speed));x.travelled+=x.speed/60};
@@ -81,6 +81,14 @@ describe('road users a question is about',()=>{
     expect(r.asked).toBe(true);
     expect(r.first.travelled).toBeLessThan(150);
     expect(r.least).toBeGreaterThan(28);
+  });
+  // Gillingham 1, leaving the test centre: the learner 10 s late, the car from the left had gone by, and all three questions were asked at once.
+  it('nor does the one asked about next, from the other side, go by while the first is held',()=>{
+    const r=two(140,{path:[{x:-200,z:-107},{x:200,z:-107}],from:60,at:()=>null,mark:140});
+    expect(r.asked).toBe(true);
+    expect(r.first.travelled).toBeLessThan(150);
+    // (40 m to go to its point as the first had none: as far behind as at the start.)
+    expect(140-r.other.travelled).toBeGreaterThan(35);
   });
   it('"clear" is not asked with another of the question\'s own a few seconds from the car\'s way',()=>{
     // (From the left, 2.5 s after the first has gone by.)

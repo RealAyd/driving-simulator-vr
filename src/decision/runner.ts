@@ -1126,22 +1126,36 @@ export class DecisionRunner{
   }
 
   /**
-   * One on wheels coming behind another of the route's own that is slowed, or held, for the learner is slowed with it, and stays as far behind as it
-   * was. (Only the first was held for a learner that came late: the second closed up to it, and drove into the learner's car just after "clear".
-   * Brentwood 2, Kavanaghs Road, the red car and the blue van.)
+   * With one of the route's own on wheels slowed, or held, for the learner, the one to come after it is slowed with it, and stays as far behind as it
+   * was: behind it on the same way (the second closed up to the one held, and drove into the learner's car just after "clear": Brentwood 2, Kavanaghs
+   * Road, the red car and the blue van), or from the other side, asked about next (it had gone by, so all three were asked at once, and the first came
+   * at the learner told to go. Gillingham 1, Isleworth 1, Hendon 2, leaving the test centre).
    */
-  private behindHeld():void{
+  private holdTogether():void{
     const on=this.route.actors.flatMap(a=>{const x=a.kind==='pedestrian'||a.waits?undefined:this.scene.actor(a.id);return x?.started&&x.present!==false&&'pace' in x?[{id:a.id,x}]:[]});
     if(on.length<2)return;
     for(const {id,x:y} of on)for(const {id:first,x} of on){
       if(first===id)continue;
-      const p=x.pose.position,at=along(y.path,p),q=pointAt(y.path,at),gap=at-y.travelled,key=`${id}/${first}`;
-      if(gap<=0||Math.hypot(q.x-p.x,q.z-p.z)>SAME_WAY)continue;
+      const gap=this.behindBy(first,x,id,y),key=`${id}/${first}`;
+      if(gap===null)continue;
       const apart=this.apart.get(key)??gap;this.apart.set(key,apart);
       if(x.pace===null||x.pace===undefined)continue;
       const most=x.pace+Math.sqrt(2*EASE*Math.max(0,gap-apart));
       y.pace=Math.min(y.pace??Infinity,most<.3?0:most);
     }
+  }
+  /** How far the second is behind the first (metres): on the same way, or, asked about after it in the same question, to go to its point than that one
+   * to its own. Null: neither, or the first has got to its point. */
+  private behindBy(first:string,x:RunnerActor,second:string,y:RunnerActor):number|null{
+    const p=x.pose.position,at=along(y.path,p),q=pointAt(y.path,at);
+    if(at>y.travelled&&Math.hypot(q.x-p.x,q.z-p.z)<SAME_WAY)return at-y.travelled;
+    for(const c of this.inHand()){
+      const asked=c.stages.map(st=>c.place[st.id]).filter(pl=>pl?.when),i=asked.findIndex(pl=>pl!.when!.actor===first),j=asked.findIndex(pl=>pl!.when!.actor===second);
+      if(i<0||j<=i)continue;
+      const left=this.mark(asked[i]!)-x.travelled;
+      if(left>0)return this.mark(asked[j]!)-y.travelled-left;
+    }
+    return null;
   }
   /** How far one of the route's own was behind another when both were on their way (metres). */
   private readonly apart=new Map<string,number>();
@@ -1489,7 +1503,7 @@ export class DecisionRunner{
         if(left>0){this.crossFor.set(a.id,left-1/60);x.letsCross=true}
       }
     }
-    this.behindHeld();
+    this.holdTogether();
     this.behindTraffic();
     this.showWaiting();
     this.holdLights();
