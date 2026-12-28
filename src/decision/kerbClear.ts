@@ -61,6 +61,8 @@ import data from './kerbClear.json';
  * nuneaton-route-1 (164.9, 106.2), (142.5, 89.6), and (549.9, -158.8), (191.6, 102.8), just inside roads the learner meets others at;
  * larne-route-1 (482.4, 52.9), at the mouth of Meetinghouse Street; plymouth-route-1 (-9.6, -384.6), the first of four, where one
  * after another came through and the car ahead of the learner's never had its turn.
+ * Over the middle to pass them, a question's own car stood nose to nose with one turning out of Henlow Road:
+ * birmingham-kings-heath-route-1 (289, -251.8), (304.3, -243.3).
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
