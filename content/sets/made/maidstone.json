@@ -1,0 +1,87 @@
+{
+ "centre": "maidstone",
+ "scene": null,
+ "had": 1,
+ "made": 0,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "maidstone-2",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 35,
+    "out": 69,
+    "as_is": 0,
+    "none_known": 7,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 0
+   },
+   "tries": 17
+  },
+  {
+   "set": "maidstone-3",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 35,
+    "out": 69,
+    "as_is": 0,
+    "none_known": 7,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 2
+   },
+   "tries": 3
+  },
+  {
+   "set": "maidstone-4",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 35,
+    "out": 69,
+    "as_is": 0,
+    "none_known": 7,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 3
+   },
+   "tries": 1
+  },
+  {
+   "set": "maidstone-5",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 35,
+    "out": 69,
+    "as_is": 0,
+    "none_known": 7,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 3
+   },
+   "tries": 1
+  },
+  {
+   "set": "maidstone-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 35,
+    "out": 69,
+    "as_is": 0,
+    "none_known": 7,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 3
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 28,
+ "on": "a2f16789e"
+}
