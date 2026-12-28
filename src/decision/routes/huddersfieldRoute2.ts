@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  'wiggan-turn':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(478.5,152.9)},when:{actor:'wiggan-pedestrian',at:p(503.2,130)},frame:{yaw:15,pitch:40,shift:-4},
+  'wiggan-turn':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(477.7,151.4)},when:{actor:'wiggan-pedestrian',at:p(503.2,130)},frame:{yaw:15,pitch:40,shift:-4},
     state:'Coming up to Wiggan Lane on Sheepridge Road, to turn left.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
   'long-hill-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(363.3,-107.9)},when:{actor:'oncoming-car',at:p(329.6,-68.4)},frame:{yaw:0,pitch:40,shift:-4},
@@ -140,7 +140,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The corner, Wiggan Lane, Deighton Road ahead and Sheepridge Road behind.
       quiet:[{x:504,z:134,radius:16},{x:500,z:110,radius:16},{x:525,z:125,radius:14},{x:480,z:152,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(478.5,152.9)},frame:{yaw:10,pitch:26},
+        approach:{pause:{kind:'moving',at:p(477.7,151.4)},frame:{yaw:10,pitch:26},
           state:'On Sheepridge Road, coming up to Wiggan Lane on the left.'},
         line:{pause:{kind:'stop',at:p(495.4,142.2)},when:{actor:'wiggan-pedestrian',at:p(503.2,130)},frame:{yaw:25,pitch:30},
           state:'At the corner of Wiggan Lane. Someone is crossing its mouth.'},
