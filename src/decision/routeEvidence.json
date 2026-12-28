@@ -444,12 +444,11 @@
   ]
  },
  "kettering-2": {
-  "share": 0.96,
-  "known": 4,
+  "share": 0.83,
+  "known": 3,
   "challenges": [
    "pytchley-lane-emerge",
-   "barton-mini",
-   "windmill-lights",
+   "london-mini",
    "a509-roundabout"
   ]
  },
@@ -4205,11 +4204,10 @@
   ]
  },
  "monmouth-4": {
-  "share": 0.51,
-  "known": 2,
+  "share": 0.63,
+  "known": 1,
   "challenges": [
-   "a40-roundabout",
-   "dixton-roundabout"
+   "dixton-pedestrian"
   ]
  },
  "monmouth-5": {
@@ -5400,6 +5398,31 @@
    "felbrigge-left-walker",
    "goodmayes-pedestrian",
    "high-lights"
+  ]
+ },
+ "wellingborough-2": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "pitt-right",
+   "brickhill-move-off"
+  ]
+ },
+ "widnes-5": {
+  "share": 0.61,
+  "known": 3,
+  "challenges": [
+   "hale-lights",
+   "ditchfield-meeting",
+   "ditchfield-lights"
+  ]
+ },
+ "worksop-3": {
+  "share": 0.83,
+  "known": 2,
+  "challenges": [
+   "claylands-pull-up",
+   "claylands-pedestrian"
   ]
  }
 }
