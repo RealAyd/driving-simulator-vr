@@ -4459,7 +4459,8 @@ export class Traffic implements SimModule{
   /** Where two roads cross with no line, no lights and no junction drawn: nobody has priority there. By road. */
   private get openCrossings():ReadonlyMap<Road,ReadonlyArray<Vec2&{other:Road}>>{
     if(this.crossings)return this.crossings;
-    const found=new Map<Road,Array<Vec2&{other:Road}>>(),roads=this.location.roads;
+    // (Too short for another to cross it: some maps have one of no length at all, Camborne and Hereford.)
+    const found=new Map<Road,Array<Vec2&{other:Road}>>(),roads=this.location.roads.filter(r=>roadLength(r)>2*OPEN_ROAD);
     const inside=(r:Road,p:Vec2)=>{const {along}=sampleRoad(r,p.x,p.z);return along>OPEN_ROAD&&along<roadLength(r)-OPEN_ROAD};
     for(const [i,a] of roads.entries())for(const b of roads.slice(i+1)){
       if(a.level!==b.level||!this.boxesMeet(a,b))continue;
