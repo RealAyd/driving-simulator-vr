@@ -50,7 +50,7 @@
       "starts": [["hawthorn-grove-right-walker-pedestrian",304.6,-510.4,0]],
       "endAt": [263.3,-585.3],
       "quiet": [[252,-554,16],[251,-567,14],[252,-571,18]],
-      "place": {"approach":{"pause":["stop",252.4,-553.6],"when":["hawthorn-grove-right-walker-pedestrian",251.4,-566.7],"frame":[20,40,4],"state":"Waiting to turn right into Hawthorn Grove."},"clear":{"pause":["stop",252.4,-553.6],"when":["hawthorn-grove-right-walker-pedestrian",247.5,-569.9],"frame":[30,32],"state":"Still waiting to turn right."}},
+      "place": {"approach":{"pause":["stop",252.4,-553.6],"when":["hawthorn-grove-right-walker-pedestrian",251.4,-566.7],"frame":[20,40,4],"state":"Waiting to turn right into the side road."},"clear":{"pause":["stop",252.4,-553.6],"when":["hawthorn-grove-right-walker-pedestrian",247.5,-569.9],"frame":[30,32],"state":"Still waiting to turn right."}},
       "like": "northampton-2/merthyr-turn",
       "names": {"Merthyr Road":"the side road","Dallington Road":"Hawthorn Grove"}},
     {"id": "tullich-pedestrian",

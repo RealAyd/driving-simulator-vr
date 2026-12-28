@@ -38,7 +38,7 @@
       "quiet": [[-200,395,18],[-184,418,14]],
       "place": {"approach":{"pause":["stop",-199.7,394.6],"when":["granville-right-car",-183.7,418.2],"frame":[60,40,4],"state":"At the end of Argyle Road, at the edge of Granville Road."},"clear":{"pause":["stop",-199.7,394.6],"when":["granville-right-car",-225.8,376],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"South Park was clear","The Burroughs and Church Road":"South Park","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"South Park","Church Road":"South Park","blue van":"blue car","for the van":"for the blue car"}},
+      "names": {"The Burroughs and Church Road were clear": "The road was clear", "on The Burroughs and Church Road": "on the road", "coming along Church Road from the left": "coming from the left", "comes along Church Road from the left": "comes from the left", "look left along Church Road": "look left along the road", "anything coming up The Burroughs": "anything coming up the road", "close, going on down The Burroughs in the lane": "close, in the lane", "blue van":"blue car","for the van":"for the blue car"}},
     {"id": "pembroke-pedestrian",
       "title": "Pedestrian stepping out",
       "where": "Pembroke Road, someone stepping out",
