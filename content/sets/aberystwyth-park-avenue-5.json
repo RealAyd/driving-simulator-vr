@@ -99,7 +99,7 @@
       "quiet": [[-104,727,18],[-118,703,14]],
       "place": {"approach":{"pause":["stop",-104,726.5],"when":["min-y-ddol-right-car",-118.4,702.6],"frame":[60,40,4],"state":"At the end of Third Avenue, at the edge of Min-y-Ddol."},"clear":{"pause":["stop",-104,726.5],"when":["min-y-ddol-right-car",-74.8,738.3],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"Fifth Avenue was clear","The Burroughs and Church Road":"Fifth Avenue","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Fifth Avenue","Church Road":"Fifth Avenue","blue van":"black car","for the van":"for the black car"}},
+      "names": {"The Burroughs and Church Road were clear":"The road was clear","on The Burroughs and Church Road":"on the road","coming along Church Road from the left":"coming from the left","comes along Church Road from the left":"comes from the left","look left along Church Road":"look left along the road","anything coming up The Burroughs":"anything coming up the road","close, going on down The Burroughs in the lane":"close, in the lane","blue van":"black car","for the van":"for the black car"}},
     {"id": "heol-y-bont-pedestrian-2",
       "title": "Pedestrian stepping out",
       "where": "Heol-y-Bont, someone stepping out",
