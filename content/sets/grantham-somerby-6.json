@@ -104,10 +104,10 @@
       "where": "Somerby Hill, a van parked on your side",
       "instruction": "Follow the road ahead, please.",
       "instructAt": [-865.2,609.9],
-      "starts": [["somerby-hill-meeting-car",-865.2,609.9,0]],
+      "starts": [["somerby-hill-meeting-car",-805.1,638.7,4]],
       "endAt": [-686.5,670.4],
       "quiet": [[-724,662,40],[-663,676,36]],
-      "place": {"approach":{"pause":["moving",-773,650.5],"when":["somerby-hill-meeting-car",-706.8,669.6],"frame":[0,30],"state":"On Somerby Hill, a van parked on your side ahead."},"held":{"pause":["stop",-748,656.7],"when":["somerby-hill-meeting-car",-757.6,658.2],"frame":[0,26],"state":"Stopped behind the parked van."}},
+      "place": {"approach":{"pause":["moving",-753.8,655.3],"when":["somerby-hill-meeting-car",-712.7,668.3],"frame":[0,30],"state":"On Somerby Hill, a van parked on your side ahead."},"held":{"pause":["stop",-748,656.7],"when":["somerby-hill-meeting-car",-757.6,658.2],"frame":[0,26],"state":"Stopped behind the parked van."}},
       "like": "brentwood-1/queens-road-meeting",
       "names": {"black car":"silver car"}}
   ]
