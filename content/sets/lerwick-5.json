@@ -27,7 +27,7 @@
       "quiet": [[-449,-190,16],[-442,-202,14],[-437,-203,18]],
       "place": {"approach":{"pause":["stop",-449.4,-190.3],"when":["bells-right-walker-pedestrian",-441.4,-200.9],"frame":[20,40,4],"state":"Waiting to turn right into Bell's Road."},"clear":{"pause":["stop",-449.4,-190.3],"when":["bells-right-walker-pedestrian",-441.9,-204.5],"frame":[30,32],"state":"Still waiting to turn right."}},
       "like": "northampton-2/merthyr-turn",
-      "names": {"Merthyr Road":"Bell's Road","Dallington Road":"Gilbertson Road"}},
+      "names": {"Look into Merthyr Road and along Dallington Road, then go: the pedestrian was across":"Look into Bell's Road and along Gilbertson Road, then go: the pedestrian was across, and the car just past the junction is parked","Merthyr Road":"Bell's Road","Dallington Road":"Gilbertson Road"}},
     {"id": "king-harald-pull-up",
       "turn": "left",
       "title": "Pulling up on the left",
