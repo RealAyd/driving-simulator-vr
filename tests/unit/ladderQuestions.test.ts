@@ -225,4 +225,13 @@ describe('lights about to change for a question, with an everyday car ahead',()=
     // (Hardly moving, it stops; and at a light red already it waits to be let through.)
     expect(before(33,1)).toBe('ahead');expect(before(33,8.5,'red')).toBe('ahead');
   });
+  it('let a bus turning off at the line through, its middle past the car\'s way and its back end across it (Rhyl 1, Marsh Road: the car stood behind it for 45 s)',async()=>{
+    const {DecisionRunner}=await import('../../src/decision/runner');
+    const before=(z:number,halfLength:number,heading=0)=>(DecisionRunner.prototype as unknown as {trafficBefore(this:object,line:object):string|null}).trafficBefore.call({
+      carS:()=>0,s:()=>40,route:{challenges:[{}]},challenge:0,shows:()=>'red',assist:{pointAt:(d:number)=>({x:d,z:0})},
+      scene:{traffic:()=>[{id:'ahead',x:36,z,heading,speed:0,halfLength}]}},{x:40,z:0});
+    expect(before(-5,5.5)).toBe('ahead');
+    // (Clear of it: a car as far off, the bus further on, and one alongside in the next lane.)
+    expect(before(-5,2.1)).toBeNull();expect(before(-7,5.5)).toBeNull();expect(before(-3.2,5.5,Math.PI/2)).toBeNull();
+  });
 });

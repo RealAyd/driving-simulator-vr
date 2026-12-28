@@ -315,6 +315,8 @@ const STREAM_CLEAR=10;
 const STREAM_LONG=15;
 /** Or anywhere, by so many going by one after another: at a mini-roundabout, from the side that gives way to it, 65 s (Shrewsbury 1). */
 const STREAM_OF=4;
+/** A cyclist in the next lane is stayed behind where its way comes into the car's within this far (metres). */
+const JOINS_WITHIN=30;
 /** How far round the car that spot reaches (metres). */
 const STREAM_RADIUS=24;
 /** Still held this long (seconds), the car backs up this far (metres) to make room; again after as long, this often. */
@@ -597,10 +599,11 @@ export class DecisionRunner{
    */
   private withTurns(rings:DecisionRunner['leaves'],turns:readonly WayTurn[]):DecisionRunner['leaves']{
     type Lit={from:number;to:number;side:'left'|'right'};
-    const answers:Lit[]=[],asks:number[]=[],spans=this.route.challenges.map(c=>{
+    const answers:Lit[]=[],asks:number[]=[],ahead:number[]=[],spans=this.route.challenges.map(c=>{
       const at=c.stages.map(st=>this.s(c.place[st.id]!.pause.at));let now:Omit<Lit,'to'>|undefined;
       for(const [i,st] of c.stages.entries()){
         if(asksSignal(st))asks.push(at[i]!);
+        if(FOLLOWS_ROAD.test(c.instruction))ahead.push(at[i]!);
         const side=[...st.accepted[0]??[]].reverse().map(a=>ACTION_SIGNAL[a]).find(Boolean);
         if(!side||side===now?.side)continue;
         if(now)answers.push({...now,to:at[i]!});
@@ -614,8 +617,9 @@ export class DecisionRunner{
     const own=turns.flatMap(t=>{
       if(answers.some(a=>a.side===t.side&&a.from<=t.at+TURN_NEAR&&a.to>=t.at-ENDS_BY))return [];
       if((t.by<BENDS_ON||t.unsaid)&&spans.some(c=>c.ahead&&c.from-TURN_NEAR<=t.at&&c.to+TURN_NEAR>=t.at))return [];
+      // (Off by the next question that asks for a signal, or says to follow the road ahead. Boston 1, the zebra as the bend ends.)
       const before=[...answers,...rings.filter(r=>r.side!==t.side&&(r.on===undefined||r.on<t.at))].filter(a=>a.from<t.at).map(a=>a.to);
-      const from=Math.max(t.from,...before),to=Math.min(t.to,...asks.filter(a=>a>t.at));
+      const from=Math.max(t.from,...before),to=Math.min(t.to,...[...asks,...ahead].filter(a=>a>t.at));
       return from<to?[{from,to,side:t.side,turn:t.at}]:[];
     });
     return [...rings,...own];
@@ -861,6 +865,20 @@ export class DecisionRunner{
       // pattern 14: passing one braking for a side road's mouth, the car stopped beside it a hand's width off).
       const qa=(q.x-car.x)*Math.sin(car.heading)-(q.z-car.z)*Math.cos(car.heading),qs=Math.abs((q.x-car.x)*Math.cos(car.heading)+(q.z-car.z)*Math.sin(car.heading));
       const cycleStopping=cycle&&qa>0&&qa<20&&qs<3&&(q.speed<.3||(q.speed<4&&was!==undefined&&q.speed<was-1e-3));
+      // A cyclist ahead in the next lane, where the lanes come together further on: stayed behind, not raced to there. (Loughborough 1,
+      // Ward's End: three lanes into one at the mini-roundabout, it passed one there and stood .24 m from it.)
+      if(cycle&&qa>HALF_LENGTH&&qa<JOINS_WITHIN&&q.speed>.5&&Math.cos(q.heading-car.heading)>SAME_FACING){
+        const near=HALF_WIDTH+(q.halfWidth??.3)+TRAFFIC_MARGIN,way=this.scene.trafficWay?.(q.id)??[];
+        // (From each point of its way to the next, not the points alone: 6 m apart where a road parts in two, the car's way ran between them. Hendon 4,
+        // Watford Way.)
+        const meets=way.some((w,i)=>{
+          if(Math.hypot(w.x-q.x,w.z-q.z)>JOINS_WITHIN)return false;
+          const n=way[i+1]??w,lx=n.x-w.x,lz=n.z-w.z,long=lx*lx+lz*lz||1;
+          for(let d=0;d<=45;d+=1.5){const p=ahead(d),t=Math.max(0,Math.min(1,((p.x-w.x)*lx+(p.z-w.z)*lz)/long));if(Math.hypot(w.x+lx*t-p.x,w.z+lz*t-p.z)<near)return true}
+          return false;
+        });
+        if(meets)v=lim(v,Math.sqrt(q.speed*q.speed+2*BRAKING*Math.max(0,qa-HALF_LENGTH-(q.halfLength??.9)-TRAFFIC_GAP)),`traffic ${q.id}`);
+      }
       // One met face to face, on its way back to make room: waited for. Followed back close behind, it never had the room in front
       // of it to tuck in, gave up and came forward again, one after another, for minutes (Plymouth 1, Belvedere 2).
       if(this.makesRoom(q,car))v=lim(v,0,`traffic ${q.id}`);
@@ -1034,6 +1052,9 @@ export class DecisionRunner{
     // least would slide past its point, and the moment would be lost.)
     // (On the move, there as the car is: the car does not wait.)
     x.pace=Math.max(Math.min(def.speed*least,PACE_HOLDABLE),Math.min(def.speed,left/(eta+(place.pause.kind==='moving'?0:PACE_MARGIN)+1e-3)));
+    // (On the move behind everyday traffic, the car speeds up and slows again with it: a road user hurrying to keep up goes no faster than it can
+    // slow from by its point. It slid 2.2 m past: Brentwood 1, Queen's Road, behind a cyclist.)
+    if(def.kind!=='pedestrian'&&place.pause.kind==='moving'&&/^(?:behind|traffic) /.test(this.heldBy))x.pace=Math.min(x.pace,Math.sqrt((def.speed*least)**2+2*EASE*left));
     // (Held up short of its line, how long is unknown: one still to come round a roundabout stands at its own line meanwhile, as drivers do.
     // Held where it meets the car it stood on the circle, everyday traffic piled up behind it. Brentwood 3, the Queen's Road roundabout.)
     // (So it is behind an everyday car still to go in: that would not go near the one standing on the circle for the learner, and each waited
@@ -2364,7 +2385,12 @@ export class DecisionRunner{
     // the line, they were red later than the question was to come. Chertsey 2, Abbots Way.)
     const goes=(q:{speed:number;halfLength?:number},d:number)=>(shown==='green'||shown==='amber')&&q.speed>GOES_ON&&end-s-d-(q.halfLength??CAR_HALF)<q.speed*q.speed/AMBER_STOP;
     for(let d=HALF_LENGTH+1;s+d<=end+2;d+=1.5){
-      const p=this.assist.pointAt(s+d),q=traffic.find(o=>Math.hypot(p.x-o.x,p.z-o.z)<2.5&&!goes(o,d));
+      // (Any of a long one: a bus turning off at the line, its middle past the car's way and its back end across it, was left at red, the car
+      // standing behind it. Rhyl 1, Marsh Road.)
+      const p=this.assist.pointAt(s+d),q=traffic.find(o=>{
+        const over=Math.max(0,(o.halfLength??CAR_HALF)-CAR_HALF),hx=Math.sin(o.heading),hz=-Math.cos(o.heading),on=Math.max(-over,Math.min(over,(p.x-o.x)*hx+(p.z-o.z)*hz));
+        return Math.hypot(p.x-o.x-hx*on,p.z-o.z-hz*on)<2.5&&!goes(o,d);
+      });
       if(q)return q.id;
     }
     return null;
