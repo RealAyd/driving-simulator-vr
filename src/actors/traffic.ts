@@ -167,6 +167,8 @@ interface Driver{
   leans?:true|undefined;
   /** Stood just past the learner standing beside it: a little further on it is clear of them. */
   leaves?:boolean|undefined;
+  /** Stopping short of a junction kept clear: how far over its edge it has rolled as it does (metres). */
+  over?:number|undefined;
   /** Along the current leg, where it reaches a mapped ring's outer edge (worked out at the ring; cleared with each leg). */
   ringEdge?:number|undefined;
   /** At the end of a side road (give way or STOP lines) or turning right: stopped at the line (STOP), or going. */
@@ -456,6 +458,10 @@ const WAVED_SECONDS=6;
 const LEADS_ON=7;
 /** How far ahead (metres) a car sees a junction kept clear, to wait short of it. */
 const QUIET_LOOKAHEAD=50;
+/** Stopping short of it, it may roll over its edge by so much and stop there all the same (metres). */
+const OVER_EDGE=4;
+/** Nearer than this to the end of its road, it is at the junction already (metres). */
+const AT_MOUTH=25;
 /** One going the learner's way within this far ahead of it (metres), out of its sight, turns off this far before a junction kept clear. */
 const LED_FROM=300,LED_TO=110;
 /** A road ending this close to a junction kept clear (metres beyond its circle) leads into it. */
@@ -2937,10 +2943,15 @@ export class Traffic implements SimModule{
       if(this.options.moments&&!d.backing&&!d.letOut&&this.inQuiet(pos)&&d.leg.road&&!(planned&&this.onItsWay(car.pose,planned))&&!this.goesOn(d,learner)){
         const line=this.toOwnLine(d.leg,d.s,car);if(line){quietAt=line.at+.4;ownWhy=line.why}
       }
+      // (Stopping for one, a little over its edge already: it stops, as it was about to. Seen late, it rolled in by a hand's width at 7 mph, was held by
+      // nothing any more, and drove on into the picture at 24. Bury (Manchester) 1, Bell Lane. Not one
+      // the learner has come up behind, nor one at the mouth of the junction already, where one turning right waits for it to come: Barnstaple 1.)
+      const rolled=d.over;d.over=undefined;
+      if(rolled!==undefined&&within&&d.goes==='meets'&&rolled<OVER_EDGE&&!!d.leg.road&&d.leg.lengths.at(-1)!-d.s>AT_MOUTH&&this.options.keepClear&&!d.backing&&!d.letOut&&!this.leadsLearner(car.pose,learner)&&!(planned&&this.onItsWay(car.pose,planned))){d.over=rolled+car.speed*dt;quietAt=Math.min(quietAt,0)}
       if(this.options.keepClear&&!d.backing&&!d.letOut&&!this.inQuiet(pos)){
         const toQuiet=this.leadsLearner(car.pose,learner)||planned&&this.onItsWay(car.pose,planned)?Infinity:this.toQuiet(d,QUIET_LOOKAHEAD);
         if(toQuiet<QUIET_LOOKAHEAD&&!this.goesOn(d,learner)){
-          quietAt=toQuiet;const line=this.toOwnLine(d.leg,d.s,car);
+          quietAt=toQuiet;d.over=0;const line=this.toOwnLine(d.leg,d.s,car);
           if(line&&line.at>toQuiet){quietAt=line.at+.4;ownWhy=line.why}
         }
       }
