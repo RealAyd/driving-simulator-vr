@@ -45,8 +45,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'st-isan-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(148,354.3)},when:{actor:'heathway-car',at:p(143.4,334.5)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of St Isan Road.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'caerphilly-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-362.7,-22.2)},when:{actor:'tywern-car',at:p(-393.8,-19.1)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction to turn right on to Caerphilly Road.'}}
+  'caerphilly-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-341,-23.4)},when:{actor:'tywern-car',at:p(-416.1,-15.9)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Caerphilly Road lights on green.'}}
 };
 
 export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -73,7 +73,7 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'isan-car',name:'orange car',colour:'#cc5a14',speed:9,waits:true,path:pts(ISAN_CAR)},
     {id:'heathway-car',name:'blue car',colour:'#1e3a8a',speed:9,waits:true,path:pts(HEATHWAY_CAR)},
-    {id:'tywern-car',name:'brown car',colour:'#6b4226',speed:10,path:pts(TYWERN_CAR)}
+    {id:'tywern-car',name:'brown car',colour:'#6b4226',speed:8,path:pts(TYWERN_CAR)}
   ],
   challenges:[
     {
@@ -531,8 +531,9 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       where:'Maes-y-coed Road at the Caerphilly Road lights, right on to Caerphilly Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-289.8,-26.8),
-      // (Set going as the car comes up to the lights, so it comes over the junction as the car waits to turn.)
-      starts:[{actor:'tywern-car',at:p(-309.8,-25.9),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 46 m short of where the two would meet, it is still 8 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'tywern-car',at:p(-289.8,-26.8),delay:0}],
       lights:p(-350.7,-22.3),lightsAll:true,
       endAt:p(-373.6,-40.7),
       // The junction, Tŷ Wern Road opposite, where the brown car comes from, Maes-y-coed Road behind the car, and

@@ -39,8 +39,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'innova-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(549.6,29.4)},when:{actor:'innova-car',at:p(537.6,49)},frame:{yaw:-55,pitch:40,shift:-4},
     state:'At the give way line of the Innova Way roundabout.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
-  'ordnance-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(673.8,515.4)},when:{actor:'oncoming-car',at:p(659.1,544)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right into Ordnance Road. The lights are green.'}},
+  'ordnance-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(677.2,486.8)},when:{actor:'oncoming-car',at:p(664.8,576.1)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Ordnance Road lights on green.'}},
   'ordnance-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(224.1,484.7)},when:{actor:'zebra-pedestrian',at:p(201.45,483.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Ordnance Road, the zebra crossing just ahead.'}},
   // (At the line: the corner hides Hertford Road to the right until there.)
@@ -74,7 +74,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'solar-car',name:'brown car',colour:'#6b4226',speed:9,path:pts(SOLAR_CAR)},
     {id:'innova-car',name:'orange car',colour:'#cc5a14',speed:7,path:pts(INNOVA_CAR)},
-    {id:'oncoming-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(ONCOMING_CAR)},
     // Waiting at the Ordnance Road zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[201.7,487.6],[201,476.6]])},
     // Behind the car along Totteridge Road, past it at the kerb, and on towards Mandeville Road.
@@ -225,13 +225,14 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Mollison Avenue at the Ordnance Road lights, right into Ordnance Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(695.4,398.9),
-      // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(684.5,449.4),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 55 m short of where the two would meet, it is still 10 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'oncoming-car',at:p(687.7,436.5),delay:0}],
       lights:p(677.6,497),lightsAll:true,
       endAt:p(638.9,524.9),
       // The junction, Mollison Avenue to the south, where the oncoming car comes from, the mouth of Ordnance Road and
       // Smeaton Road opposite it.
-      quiet:[{x:670,z:515,radius:28},{x:661,z:556,radius:26},{x:640,z:522,radius:16},{x:700,z:515,radius:18}],
+      quiet:[{x:670,z:515,radius:28},{x:661,z:556,radius:26},{x:640,z:522,radius:16},{x:700,z:515,radius:18},{x:665,z:582,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(682.8,467.5)},frame:{yaw:0,pitch:20},state:'Approaching the Ordnance Road lights on green.'},
         centre:{pause:{kind:'stop',at:p(673.8,515.4)},when:{actor:'oncoming-car',at:p(659.1,544)},frame:{yaw:0,pitch:32},

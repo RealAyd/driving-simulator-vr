@@ -40,8 +40,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'east-meadway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(31.5,-331.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(79.4,-343.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On East Meadway. The crossing\'s lights are red.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
-  'cooks-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(708.9,-496.1)},when:{actor:'oncoming-car',at:p(739,-518.2)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right into Tile Cross Road. The lights are green.'}},
+  'cooks-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(685.7,-490.2)},when:{actor:'oncoming-car',at:p(749.7,-528.5)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Cooks Lane lights on green.'}},
   // (At the line: the houses on the corner hide St Giles Road to the right until there.)
   'shirestone-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(267,-13.4)},when:{actor:'st-giles-car',at:p(232.7,-25.4)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Shirestone Road.'}},
@@ -76,7 +76,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'lights-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-162.8,-280.4],[-163.7,-278.9],[-168.6,-270.7],[-170.1,-268.2]])},
     // On the crossing on East Meadway, from the kerb on the car's left, across in front of it.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[79,-345.4],[81,-334.6]])},
-    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:8,path:pts(ONCOMING_CAR)},
     {id:'st-giles-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(ST_GILES_CAR)},
     // Behind the car along Mackadown Lane, and out round it at the kerb.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -297,8 +297,9 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       where:'East Meadway at the Cooks Lane lights, right into Tile Cross Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(591.9,-468.6),
-      // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(649.4,-485.4),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 48 m short of where the two would meet, it is still 8 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'oncoming-car',at:p(591.9,-468.6),delay:0}],
       lights:p(695.7,-491.7),lightsAll:true,
       endAt:p(719.2,-455.9),
       // The junction, Cooks Lane opposite, where the oncoming car comes from, and the mouth of Tile Cross Road.
