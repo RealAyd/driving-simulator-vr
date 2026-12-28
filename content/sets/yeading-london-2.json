@@ -68,7 +68,7 @@
       "where": "The end of Norwood Gardens, right on to Douglas Crescent",
       "instruction": "At the end of the road, turn right, please.",
       "instructAt": [-40.7,-210],
-      "starts": [["douglas-right-car",-40.7,-210,0]],
+      "starts": [["douglas-right-car",-22,-142,0]],
       "endAt": [-6.7,-84.7],
       "quiet": [[7,-130,18],[25,-154,14]],
       "place": {"approach":{"pause":["stop",7.1,-130.5],"when":["douglas-right-car",25.4,-154.2],"frame":[60,40,4],"state":"At the end of Norwood Gardens, at the edge of Douglas Crescent."},"clear":{"pause":["stop",7.1,-130.5],"when":["douglas-right-car",0.9,-99.9],"frame":[-20,26],"state":"Still at the give way line."}},

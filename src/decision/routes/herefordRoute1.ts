@@ -50,6 +50,10 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:236,z:501,headingDeg:269},
   through:pts([[454,401],[665,547],[765,541],[877,448],[809,244],[676,11],[677,-318],[515,-537],[198,-573],[-121,-597],[-439,-620],[-756,-651],[-876,-502],[-729,-267],[-468,-51],[-247,208],[33,371],[248,499]]),
   shifts:[{from:p(700.1,506.5),to:p(706.3,510.9),left:-0.75},{from:p(560.2,528.0),to:p(575.6,547.7),left:0.5}],
+  // Where Mortimer Road meets Perseverance Road: everyday cars met nose to nose before the learner came, and the queue held it four minutes.
+  clear:[{x:926,z:326,radius:26,from:p(765,541),to:p(914.5,316)},
+    // And where the learner crosses from one side of Holmer Road to the other.
+    {x:672,z:-96,radius:22,from:p(674.1,8.6),to:p(658.6,-105)}],
   actors:[
     {id:'faraday-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(FARADAY_EMERGE_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
