@@ -490,5 +490,9 @@
   "regent-street-28685698": {"node": 4020612477, "along": 18.7, "long": 26.5, "lights": "out"},
   "bradley-road-779053092": {"node": 12065925059, "along": 1.6, "long": 18.3, "lights": "out"},
   "regent-street-1458224531": {"node": 13371787616, "along": 4.3, "long": 22.3, "lights": "out"},
-  "malton-road-1001202774": {"node": 2232263460, "along": 1.6, "long": 33.3, "lights": "out"}
+  "malton-road-1001202774": {"node": 2232263460, "along": 1.6, "long": 33.3, "lights": "out"},
+  "brighton-road-1070282639": {"node": 4415768401, "along": 11.4, "long": 14.8},
+  "brighton-road-1070282640": {"node": 4427508018, "along": 5.2, "long": 14.9},
+  "a243-133063250": {"node": 12087662633, "along": 6.9, "long": 83.9, "lights": "alone"},
+  "hook-road-1096976242": {"node": 12087662636, "along": 1.6, "long": 30.9, "lights": "alone"}
 }
