@@ -126,7 +126,8 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(23.5,157.2),
       starts:[{actor:'gortrush-pedestrian',at:p(23.5,157.2),delay:0}],
       endAt:p(79.6,237.6),
-      quiet:[{x:56,z:209,radius:26}],
+      // (And further on, where traffic comes the other way: two stopped for the pedestrian there, and the second was going through as the question came.)
+      quiet:[{x:56,z:209,radius:26},{x:80,z:241,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(30.3,167.1)},when:{actor:'gortrush-pedestrian',at:p(59.0,207.3)},frame:{yaw:0,pitch:28},
           state:'On Gortrush Industrial Estate.'},

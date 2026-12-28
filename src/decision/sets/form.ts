@@ -48,6 +48,8 @@ export interface SetForm<C extends ChallengeForm=ChallengeForm> extends Pick<Dec
   through:readonly Pt[];
   /** [from x, from z, to x, to z, metres left] */
   shifts?:readonly (readonly [number,number,number,number,number,ease?:number])[];
+  /** x, z, radius, from (x, z), to (x, z). */
+  clear?:readonly (readonly [number,number,number,number,number,number,number])[];
   /** [x, z, heading, kind] or [x, z, heading, kind, colour] */
   parked?:readonly (readonly [number,number,number,'van'|'car',string?])[];
   /** [x, z, heading, length] or [x, z, heading, length, 'lights'] */
@@ -122,9 +124,10 @@ function readPlace({pause:[kind,x,z],when,frame:[yaw,pitch,shift],spots,...rest}
 
 /** The route a set is, its markings read by `marking`. */
 export function readSet<C extends ChallengeForm>(set:SetForm<C>,marking:(c:C)=>Stage[]):DecisionRoute{
-  const {start:[x,z,headingDeg],through,shifts,parked,works,actors,challenges,id,title,scene,briefing}=set;
+  const {start:[x,z,headingDeg],through,shifts,clear,parked,works,actors,challenges,id,title,scene,briefing}=set;
   return {id,title,scene,briefing,start:{x,z,headingDeg},through:through.map(at),
     ...(shifts?{shifts:shifts.map(([ax,az,bx,bz,left,ease])=>({from:{x:ax,z:az},to:{x:bx,z:bz},left,...ease===undefined?{}:{ease}}))}:{}),
+    ...(clear?{clear:clear.map(([x,z,radius,ax,az,bx,bz])=>({x,z,radius,from:{x:ax,z:az},to:{x:bx,z:bz}}))}:{}),
     ...(parked?{parked:parked.map(([px,pz,heading,kind,colour])=>({x:px,z:pz,headingDeg:heading,kind,...(colour===undefined?{}:{colour})}))}:{}),
     ...(works?{works:works.map(([wx,wz,heading,length,lights])=>({x:wx,z:wz,headingDeg:heading,length,...(lights?{lights:true as const}:{})}))}:{}),
     actors:actors.map(({path,signals,...rest})=>({...rest,path:pathPoints(path),
