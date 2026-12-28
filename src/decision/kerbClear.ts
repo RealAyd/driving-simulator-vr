@@ -33,6 +33,7 @@ import data from './kerbClear.json';
  * chippenham-route-1 (796.3, 575.5); gateshead-route-1 (256.4, 803.3); enfield-innova-route-3 (1361.3, -1133.1), (1362.3, -1142.8),
  * (1362.9, -1148.7). (tools/centres/narrow_roads.mjs finds such places.) And one that crept by the
  * waiting learner's car, a hand's width off, to pass it: speke-liverpool-route-1 (-454.9, 55.4).
+ * On a bus's own side by a junction, so that it stood for cars coming, and the learner behind it: bedford-route-1 (365.4, -478.5), (359.8, -481.2), (354.9, -483.8).
  * Near a pull-up, where the car stood with its front or back out from the kerb because of them (pullUpKerb.test.ts):
  * birmingham-kings-heath-route-1 (220.5, 60.4); tunbridge-wells-route-1 (170.6, 152.2);
  * dunfermline-vine-route-1 (-716.2, 241.4); chelmsford-route-2 (-721.6, -1028.2); telford-route-1 (605.8, 20.8);
@@ -47,6 +48,8 @@ import data from './kerbClear.json';
  * A garden hedge or wall of the app's own there is cut low: kings-lynn-route-1 (-1027.2, -993.7), before someone at the Tennyson Avenue lights.
  * Where oncoming traffic going out round it met a question's own car, or the learner's: dumbarton-route-1 (-179.1, -548.5);
  * yeovil-route-1 (-229.7, -924.5), on the bend of Higher Eastern Hill;
+ * morden-route-1 (105.4, 307.9), (110.1, 305.8), at the mouth of Hartland Road, where a bus turning in stood for the queue coming out, the learner
+ * behind it for 47 s, and (79.9, 281.5), (84.3, 292.4), (86.1, 297.2), just before it (with these left, the jam was there);
  * nottingham-colwick-route-1, all eleven, along Private Road No. 3 (with some of them gone the jam was at the next);
  * crewe-route-1 (-127.8, 271.9), (-127.3, 281.9); enfield-innova-route-1 (579.1, -284.5); larne-route-1 (143.6, -491.5),
  * (158, -500.1), (175.4, -510.3), all on The Roddens, and (-472, 355.5), (-483, 360.4), where a bus stood out;
@@ -56,7 +59,8 @@ import data from './kerbClear.json';
  * for its sets 2 to 6 also (48.4, 183.7), which a bus stood inside of opposite Lock Road, (183.3, 107.6), (190.9, 100.5), (197.1, 92),
  * all on Waterside Road, and (-83.5, 93.1), (-101.3, 106.7) on Old Farm Road;
  * nuneaton-route-1 (164.9, 106.2), (142.5, 89.6), and (549.9, -158.8), (191.6, 102.8), just inside roads the learner meets others at;
- * larne-route-1 (482.4, 52.9), at the mouth of Meetinghouse Street.
+ * larne-route-1 (482.4, 52.9), at the mouth of Meetinghouse Street; plymouth-route-1 (-9.6, -384.6), the first of four, where one
+ * after another came through and the car ahead of the learner's never had its turn.
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
