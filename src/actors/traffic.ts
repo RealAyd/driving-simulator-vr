@@ -537,6 +537,8 @@ const TURN_CLEAR=.35,TURN_SEES=130;
 /** A long one that swings out for a left turn waits for the learner's car due there within so long: its turn takes some seconds (seconds); and this far off its
  * side, the most of these that there is room for (metres). */
 const SWING_SEES=6,SWING_CLEAR=[.95,.8,.65,.5,TURN_CLEAR];
+/** A bend a long one swings out in: looked for so far ahead (metres); about so long a way through it, at no less than this (m/s). */
+const SWING_FROM=45,BEND_LONG=12,BEND_LEAST=5;
 /** One on the learner's way (metres to the side of it), so far ahead (metres), leads it. */
 const ON_WAY_SIDE=1.2,ON_WAY_FAR=80;
 /** Crossing the learner's way unmarked: looked for so far ahead (metres), for a learner due there so soon (seconds), the two ways at more than about 45 degrees. */
@@ -3489,6 +3491,17 @@ export class Traffic implements SimModule{
         const most=remaining+car.halfLength,clear=SWING_CLEAR.find(c=>this.shortOf(d,planned,most,TURN_SEES,c)!==null),toStop=clear===undefined?null:this.shortOf(d,planned,most,TURN_SEES,clear);
         if(toStop!==null&&toStop<Infinity&&this.shortOf(d,planned,most,learner.speed*SWING_SEES,clear)!==Infinity){target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,toStop-.3)));if(toStop<4)why='learner passing'}
       }
+      // (Nor does it come into a bend that it swings out in, over the middle line, as the learner's car comes the other way: short of there until that is by. Each saw
+      // the other only in the bend, at 10 m/s, and they stood nose to nose: Macclesfield 1, The Silk Road.)
+      if(!swings&&planned&&d.leg.road&&!d.waved&&learner.speed>1&&isLong(car.kind)&&!this.bending(d)){
+        // (Whether, by how near it would come; where, with the room to go by one that stands, as for a turn.)
+        // (Only for a learner there before it would be through: it stood for one 100 m off.)
+        const near=this.shortOf(d,planned,SWING_FROM,TURN_SEES,TURN_CLEAR,true);
+        if(near!==null&&near<Infinity&&this.shortOf(d,planned,SWING_FROM,learner.speed*Math.min(SWING_SEES,1+(near+2*car.halfLength+BEND_LONG)/Math.max(car.speed,BEND_LEAST)),TURN_CLEAR,true)!==Infinity){
+          const clear=SWING_CLEAR.find(c=>this.shortOf(d,planned,SWING_FROM,TURN_SEES,c,true)!==null)!,toStop=this.shortOf(d,planned,SWING_FROM,TURN_SEES,clear,true)!;
+          target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,toStop-.3)));if(toStop<4)why='learner passing';
+        }
+      }
       // (Where its road crosses the learner's way with no lines or lights for either, and the learner's car is about to come through: short of it. Neither
       // looked for the other there, and they met at 9 and 11 m/s: Salisbury 1, Kelsey Road over Wessex Road.)
       if(planned&&d.leg.road&&learner.speed>1&&!this.bending(d)){
@@ -4344,13 +4357,13 @@ export class Traffic implements SimModule{
   }
 
   /** How far on it can go, up to `most`, with its body out of the way the learner's car will take (Infinity where it does not come into that way; null: in it already). */
-  private shortOf(d:Driver,planned:{path:readonly Vec2[];s:number},most:number,sees=TURN_SEES,clear=TURN_CLEAR):number|null{
+  private shortOf(d:Driver,planned:{path:readonly Vec2[];s:number},most:number,sees=TURN_SEES,clear=TURN_CLEAR,facing=false):number|null{
     const {halfWidth,halfLength}=d.car,p=d.car.pose.position,theirs:Box[]=[],sums=routeSums(planned.path);
     for(let i=pieceAt(sums,planned.s);i<planned.path.length&&sums[i]!<=planned.s+sees;i++){
       const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
       if(Math.hypot(b.x-p.x,b.z-p.z)<most+halfLength+6)theirs.push({id:'learner',cx:(a.x+b.x)/2,cz:(a.z+b.z)/2,heading:Math.atan2(b.x-a.x,a.z-b.z),halfW:.9+clear,halfD:l/2});
     }
-    const inWay=(k:number)=>{const q=this.bodyAt(d,d.s+k,d.lat);return theirs.some(o=>boxesOverlap({id:d.car.id,cx:q.x,cz:q.z,heading:headingFromDirection(q.dir),halfW:halfWidth,halfD:halfLength},o))};
+    const inWay=(k:number)=>{const q=this.bodyAt(d,d.s+k,d.lat);const heading=headingFromDirection(q.dir);return theirs.some(o=>(!facing||Math.cos(o.heading-heading)<-.8)&&boxesOverlap({id:d.car.id,cx:q.x,cz:q.z,heading,halfW:halfWidth,halfD:halfLength},o))};
     if(!theirs.length)return Infinity;
     if(inWay(0))return null;
     for(let k=.5;k<most;k+=.5)if(inWay(k))return k-.5;
