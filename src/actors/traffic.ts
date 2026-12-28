@@ -456,6 +456,8 @@ const WAY_SHOWN=45;
 const ON_IT=7.5,COMES_BY=3;
 /** Held up this long (seconds) by one standing in its way at a junction: one of the two backs. */
 const MAKE_ROOM=4;
+/** One in a ring across a junction has stood this long (seconds) before it asks for room. */
+const RING_WAIT=6;
 /** Its turn at the end of the road is this near (metres). */
 const TURN_NEAR=15;
 /** One slips by another at once where they are never in one another by more than this (metres). */
@@ -2736,7 +2738,7 @@ export class Traffic implements SimModule{
   private tangled(d:Driver,held:Driver|undefined,dt:number,least=ROOM_MADE):void{
     // (Not from nothing each time it is held up by something else for a moment.)
     const car=d.car;
-    d.heldBy=held&&held.car.speed<.3&&car.speed<.3&&(!d.leg.road||!held.leg.road||this.waitsOn(held,car.id))?(d.heldBy??0)+dt
+    d.heldBy=held&&held.car.speed<.3&&car.speed<.3&&(!d.leg.road||!held.leg.road||this.waitsOn(held,car.id,6))?(d.heldBy??0)+dt
       // (One of a ring edging on a few centimetres has not got out of it.)
       :car.speed>1?0:Math.max(0,(d.heldBy??0)-dt/2);
     if(!held||d.heldBy<=MAKE_ROOM||held.backing||d.yieldTo)return;
@@ -2781,10 +2783,27 @@ export class Traffic implements SimModule{
     const by=d.why==='junction busy'?d.busyBy:/(?:blocked by|crossing|waiting for|behind|letting|facing) (\S+)/.exec(d.why??'')?.[1];
     return by===undefined?undefined:this.drivers.find(x=>x.car.id===by);
   }
+  /**
+   * The one a car stands for where that one stands for it in turn, by way of others: a ring across a crossroads, each a little short of the next
+   * one's side. (Waved on, none had room to go, and none was counted as held: 53 s, the learner behind them. Livingston 1.) None while one of them
+   * makes room already.
+   */
+  private inRing(d:Driver,why:string):Driver|undefined{
+    if(d.waited<RING_WAIT||!why.startsWith('crossing '))return undefined;
+    const first=this.drivers.find(o=>o.car.id===why.slice(9));
+    let on:Driver|undefined=first;
+    for(let k=0;k<6&&on;k++){
+      if(on===d)return first;
+      // (Edging on by centimetres, each stands no longer than a second or two at a time.)
+      if(on.car.speed>.3||on.backing||on.yieldTo)return undefined;
+      on=this.heldUpBy(on);
+    }
+    return undefined;
+  }
   /** Whether a car waits for this one, or for one that does (three on a narrow bend, each waiting for the next, stood there). */
-  private waitsOn(d:Driver,id:string):boolean{
+  private waitsOn(d:Driver,id:string,far=4):boolean{
     let on:Driver|undefined=d;
-    for(let k=0;k<4&&on;k++){on=this.heldUpBy(on);if(on?.car.id===id)return true}
+    for(let k=0;k<far&&on;k++){on=this.heldUpBy(on);if(on?.car.id===id)return true}
     return false;
   }
 
@@ -3878,6 +3897,8 @@ export class Traffic implements SimModule{
       // (Waiting at a red light is not being stuck.)
       d.waited=car.speed<.2&&d.dwell<=0&&why!=='lights'&&why!=='zebra'?d.waited+dt:0;
       d.why=why;
+      // (It stays back until the other is across: forward again at once, it closed the ring again.)
+      {const next=this.inRing(d,why);if(next)this.tangled(d,next,dt,ACROSS_BACK)}
       // (As it was before this step, to take it back below.)
       const was={...d,lat:lat0},wasPose=car.pose,edging=why.includes('creeping past')||off;
       // (The curve of a turn is shorter than the roads it stands for: that much faster along them, only as far as it goes.)
