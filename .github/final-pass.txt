@@ -4,4 +4,4 @@ routes cardiff-llanishen-4,omagh-1,hendon-london-3,cardigan-6,swindon-4,merthyr-
 checks 0
 others round
 machines 14
-note mended sets in patterns 4 and 14 and with Skip ahead, beside the last round
+note seven mended sets in patterns 4 and 14 and with Skip ahead, in shorter parts

@@ -9,7 +9,7 @@ import {vitest} from './parts.mjs';
 export const WAYS={
   p4:{test:'pattern 4\\)',takes:m=>.324*(101+.143*m)},p14:{test:'pattern 14\\)',takes:m=>.298*(110+.141*m)},skip:{test:'with Skip ahead',takes:m=>.304*(301+.019*m)}
 };
-const LONG=1200;
+const LONG=700;
 /** Each set's way as written, in metres, from the files the app fetches. */
 export function lengths(dir='public/routes'){
   const out=new Map(),apart=([a,b],[c,d])=>Math.hypot(a-c,b-d);
