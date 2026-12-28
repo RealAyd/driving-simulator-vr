@@ -34,3 +34,30 @@ What a person still reads: the pictures of every question (`tools/looks/README.m
 A set not made: `--only 10 --seed 5 --ways 120` looks at other ways round.
 
 `<scratch>/<centre>.log.json` has every try and why it failed. A scenario's key (the junction, the way through it, the road user) is what "the same scenario" means.
+
+## Known gaps
+
+Found in the pictures of sets that had passed every check (27 and 28 December 2026). None is looked for yet; each set was taken out or mended by hand. To be built in once the lists are done, each with a case that fails without it.
+
+| What gets through | Where it was | A check that would find it |
+| --- | --- | --- |
+| The car waits to turn far short of the opening, on a bend: no road beside it to be seen | Oxford Cowley 3 (25 m), Irvine 2 (36 m) | From the wait to the end of the road turned into, or to who is crossing it: over 20 m. All in the app are under 19 |
+| An exit of a roundabout counts as another scenario than the next exit of it | Lichfield 4 | By the give way line and who is met, not the road left by, as `contentSets.test.ts` has it |
+| Two people step out at one place in one set | Omagh 3 (4 m apart, from either side) | Two of a kind within 25 m in a set |
+| "Give way line" said at a STOP line | Oswestry 4 | The mouth's kind (`junctionMouths`) against the words |
+| The person still crossing on green is beside the car, walking away | Loughborough 5 (1.4 m to the side) | Over 1 m from the car's middle, going away, as it is asked |
+| Everyday traffic stands between the car and what the question is about | Widnes 6 (a bus before the parked van) | A vehicle in the car's lane before it, as `tools/looks/marks.mjs` counts |
+| Practised by itself with traffic, a scenario asks "go" late with a car close by, or takes a minute or more to come | Southampton Maybush 4, Oxford Cowley 3 | `drive({}, <its index>, 30, <seed>, route)`, five seeds: when the first question comes, and who is near at "go" |
+| A "meeting" question is asked 6 m before the stop: held up a little, the car is standing | Grantham Somerby 5 and 6, Lowestoft 6 | Asked further back; the distances are being tried |
+| Cars parked just past a junction leave room for one: a queue there, or a car round them into a question's own | Lowestoft 4, Leicester Wigston 3 | Parked cars within 60 m past a junction the set goes through, on a road with room for one beside them |
+| The other car's path turns too sharply at one point, on to a mini-roundabout: it snaps round on the spot | Lerwick 3 and 6 (114 degrees in 3 m) | The change of heading between two neighbouring steps of a vehicle's path: over 60 degrees |
+| (Wasted tries, no fault let through) A turn where the car would stand too near the middle, or behind the line, is tried again with each kind of road user there | Maidstone (one place, four tries) | Such a fault bars every kind at that turn at once |
+| At "go", a car in the lane joined that turns off 12 to 20 m short of the car is let through: nobody at the line can know that it will | Omagh 3 | `UP_TO` in `atGo.mjs`, longer for one that is in that very lane now; then Edinburgh Currie 6, Loughborough 5 and Oswestry 5 again, which must stay clear |
+| (Refused, no fault) At "go", a car out of the road opposite counts though it has a give way line still to come and the learner has not | Dorchester 6 | The give way line on its way (`junctionMouths`), where the learner turns off the main road |
+| At a pull-up and move-off the circle kept clear is too small on a busy street: traffic stands close as the car moves off | Seen on the arrival pages | Circles of 46 to 50 m at both, 42 now; larger ones at side roads on busy streets |
+| Two lanes one way before a question: everyday traffic stands beside the car | Seen on the arrival pages | A `clear` line from 250 m before |
+| The question comes with the other car still far off, small in the picture | Bedford 3, Lowestoft 5 (right turns) | How far off the question's own car is as it is asked: over 60 m |
+
+"Go" with an everyday car close (Wellingborough 4, Grantham Somerby 5, Cardigan 4 and 5) is looked for now: `atGo.mjs`, in the builder's traffic drives, and `turns.mjs` for each turn practised by itself, where it shows most.
+
+A car of the set on its way through the very place where Skip ahead puts the learner down (Birmingham Kingstanding 5, as it first was) is looked for too, on the planned way before any drive: `skipAhead.mjs`. Mend it by ending that car's path sooner, or on another road.

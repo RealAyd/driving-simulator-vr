@@ -11,11 +11,15 @@ const LETS=1;
  * at the line can know that it turns off just short of them. Its own way does come up to there, though, this near (metres): one on another street that the lane's line,
  * drawn straight back, happens to cross is none of theirs (Edinburgh Currie 6: a car on Kirkgate, 20 m behind Riccarton Mains Road). The car is in that lane once it has turned so far, and turns no more (radians). */
 const UP_TO=12,IN_LANE=2.5,BENDS=.08,INTO=26,TURNED=.7,STRAIGHT=.12;
+/** The other way to the lane joined; and one has turned from where it heads (radians between them). */
+const OTHER_WAY=Math.PI*2/3,TURNS=Math.PI/4;
 /** Leaving the same way as the car is to go (radians between them), at this or faster (m/s): no hindrance. */
 const SAME=Math.PI/3,LEAVES=1.5;
 /** How long a vehicle's known way is (metres). */
 const far_=way=>way.reduce((s,p,i)=>i?s+Math.hypot(p.x-way[i-1].x,p.z-way[i-1].z):0,0);
 const turn=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+/** Nowhere on its known way has it turned. */
+const stays=q=>[q,...q.way??[]].every((p,i,w)=>!i||Math.hypot(p.x-w[i-1].x,p.z-w[i-1].z)<.1||turn(Math.atan2(p.x-w[i-1].x,w[i-1].z-p.z),q.heading)<TURNS);
 
 /**
  * `car`: where it stands ({x,z,heading}); `at`: its way, so many metres on; `traffic`: the everyday vehicles, bicycles too ({id,kind,x,z,heading,speed,halfLength,why,way});
@@ -54,7 +58,8 @@ export function inTheWay(car,at,traffic,comingNear){
       if(up&&back>0&&side<IN_LANE+BENDS*back&&(back-half)/q.speed<=SOON)secs=Math.max(0,back-half)/q.speed;
     }
     if(secs!==null)say(q,secs,`on its way in ${secs.toFixed(1)} s`);
-    else if(near.has(q.id))say(q,SOON,'coming near');
+    // (In the other lane of the road joined and staying in it: the app has not counted that one since 27 December; the lists' older app still does.)
+    else if(near.has(q.id)&&!(into&&turn(q.heading,into.h)>OTHER_WAY&&stays(q)))say(q,SOON,'coming near');
   }
   return out.sort((a,b)=>a.secs-b.secs);
 }
