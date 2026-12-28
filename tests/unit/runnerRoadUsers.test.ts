@@ -631,17 +631,19 @@ describe('road users a question is about',()=>{
     const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
       challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'cyclist',at:at(-90)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'cyclist',at:at(starts),delay:0}]}]};
     // An everyday car 60 m behind the learner's, which goes by as that pulls up, or stands there.
-    const set=(goesBy:boolean)=>{
-      let put=NaN,near=NaN,follower=60;
-      const cyclist={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:still,startFrom:(on:number)=>{put=150-on;near=Math.abs(put-follower)}};
-      drive(route,line(at(0),at(-400),40),{cyclist},go.id,40,()=>[{id:'traffic-1',x:0,z:follower,heading:0,speed:goesBy?10:0,halfWidth:.9,halfLength:2.2,why:''}],z=>{follower=z>-80?z+60:goesBy?follower-10/60:follower});
-      return {put,near};
+    const set=(goesBy:boolean,behind=60)=>{
+      let put=NaN,near=NaN,ahead=NaN,follower=behind;
+      const cyclist={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:still,startFrom:(on:number)=>{put=150-on;ahead=follower-put;near=Math.abs(ahead)}};
+      drive(route,line(at(0),at(-400),40),{cyclist},go.id,40,()=>[{id:'traffic-1',x:0,z:follower,heading:0,speed:goesBy?10:0,halfWidth:.9,halfLength:2.2,why:''}],z=>{follower=z>-80||!goesBy?z+behind:follower-10/60});
+      return {put,near,ahead};
     };
-    const by=set(true),stands=set(false);
+    const by=set(true),stands=set(false,55);
     expect(by.put+90,'metres it has to come').toBeLessThan(65);
     expect(by.near,'metres from the everyday car').toBeGreaterThan(30);
     expect(stands.put,'set down all the same').not.toBeNaN();
-    expect(stands.near).toBeGreaterThan(30);
+    // (One that stands, kept off the question, stays behind them: not back to the start of their way for it. Wellingborough 1, 27 s at the kerb.)
+    expect(stands.put+90,'metres it has to come, one standing there').toBeLessThan(65);
+    expect(stands.ahead,'metres in front of the one that stands').toBeGreaterThan(10);
   });
 
   it('one held for the learner\'s car in front of it, that car stood behind them short of its stop, goes on after a while (Chelmsford 1, Hamlet Road: 1,898 s)',()=>{
