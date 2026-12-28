@@ -431,7 +431,7 @@ export const NUNEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(247.6,-163.2),
       quiet:[{x:274.9,z:-189.5,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(311.2,-223.6)},when:{actor:'earls-pedestrian',at:p(275.8,-188.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(312.2,-222.5)},when:{actor:'earls-pedestrian',at:p(275.8,-188.6)},frame:{yaw:0,pitch:28},
           state:'On Earls Road.'},
         held:{pause:{kind:'stop',at:p(287.7,-200.6)},when:{actor:'earls-pedestrian',at:p(272.4,-191.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

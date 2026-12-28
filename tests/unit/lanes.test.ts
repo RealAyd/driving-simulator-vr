@@ -205,11 +205,13 @@ describe('the way at a line and past what is parked',()=>{
     const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id===challenge)!.place['approach']!.pause.at)!;
     expect(-overMiddle(place,line.at(s),line.dir(s),-9),'from the middle line').toBeGreaterThan(.5);
   },60_000);
-  // Before: beside a parked car or just past it, it waited for them over the middle line, by up to 1.5 m.
+  // Before: beside a parked car or just past it, it waited for them over the middle line, by up to 1.5 m, and was asked on the move as it passed another.
   for(const [id,challenge] of [['nuneaton-1','earls'],['ballater-1','invercauld'],['banff-1','bellevue'],['galashiels-1','currie'],['heckmondwike-1','birkhead'],['leicester-cannock-street-1','waterside'],['ludlow-1','foldgate'],['middlesbrough-1','south-bank'],['middlesbrough-1','telford'],['newport-gwent-1','avenue'],['oban-1','glenshellach'],['newton-abbot-1','quay'],['kirkcaldy-1','miller']] as const)it(`waits in its lane for someone crossing (${id}, ${challenge})`,async()=>{
     const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
-    const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id===`${challenge}-pedestrian`)!.place['held']!.pause.at)!;
-    expect(-overMiddle(place,line.at(s),line.dir(s),-9),'from the middle line').toBeGreaterThan(.4);
+    for(const stage of ['approach','held']){
+      const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id===`${challenge}-pedestrian`)!.place[stage]!.pause.at)!;
+      expect(-overMiddle(place,line.at(s),line.dir(s),-9),`${stage}: from the middle line`).toBeGreaterThan(.4);
+    }
   },60_000);
   // Before: moved out for the turn, it stood .10 m from the middle line (Middlesbrough 1 .27).
   for(const [id,challenge,stage] of [['bodmin-4','fore-left','approach'],['derby-alvaston-2','coleman-lights','clear'],['enfield-innova-2','queens-drive-emerge','line'],['middlesbrough-1','sotherby-left','approach'],['warrington-1','leave-test-centre','approach']] as const)it(`stands in its lane before it turns left (${id})`,async()=>{
