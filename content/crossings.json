@@ -698,5 +698,8 @@
   "brompton-road-981869854": {"node": 713318860, "along": 1.6, "long": 211.9, "lights": "alone"},
   "london-road-1227763082": {"node": 2857667782, "along": 29, "long": 30.6},
   "gedling-road-33332246": {"node": 60026533, "along": 1.6, "long": 97.4, "lights": "out"},
-  "colwick-loop-road-1242086441": {"node": 1810022172, "along": 29.5, "long": 36.7}
+  "colwick-loop-road-1242086441": {"node": 1810022172, "along": 29.5, "long": 36.7},
+  "barracks-lane-1454965243": {"node": 382650850, "along": 1.6, "long": 12, "lights": "out"},
+  "hollow-way-37566437": {"node": 382650851, "along": 1.6, "long": 9.4, "lights": "out"},
+  "the-slade-69992042": {"node": 350467865, "along": 1.6, "long": 466.4, "lights": "alone"}
 }
