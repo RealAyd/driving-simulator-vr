@@ -692,5 +692,6 @@
   "basin-view-732931218": {"node": 6863177388, "along": 5.7, "long": 148.4, "lights": "alone"},
   "parkhurst-road-722261544": {"node": 5432889280, "along": 1.6, "long": 108.5},
   "forest-road-1066131127": {"node": 2383940, "along": 62, "long": 63.6},
-  "kerry-road-28479643": {"node": 1116347813, "along": 4.9, "long": 162.9, "lights": "alone"}
+  "kerry-road-28479643": {"node": 1116347813, "along": 4.9, "long": 162.9, "lights": "alone"},
+  "georges-street-39318192": {"node": 11608164385, "along": 1.6, "long": 132.4, "lights": "out"}
 }
