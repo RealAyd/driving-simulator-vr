@@ -20,3 +20,11 @@ it('one at its give way line does not set off as the learner turns in by its nos
 it('the free drives\' own driver sees one coming the way it is about to turn (Omagh, Mullaghmenagh Park Road)',async()=>{
   expect(await touched('Omagh',[1,2],25)).toEqual([]);
 },120_000);
+
+it('the free drives\' own driver leaves a cyclist room as it goes by, or stays behind (Stranraer, Cairnryan Road)',async()=>{
+  expect(await touched('Stranraer',[1],57)).toEqual([]);
+},120_000);
+
+it('one waits short of where a road parts in two at a point for the learner coming out of the other half (Exeter LGV, Yeoford Way)',async()=>{
+  expect(await touched('Exeter LGV',[1],37)).toEqual([]);
+},120_000);

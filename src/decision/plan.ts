@@ -1,5 +1,5 @@
 import type {Block,Location,Vec2} from '../contracts';
-import {RoadNetwork} from '../test/route';
+import {RoadNetwork,type Route} from '../test/route';
 import {planLanes,routeLanePath,type Told} from '../test/routePath';
 import {pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {junctionMouths} from '../world/junctionControls';
@@ -15,6 +15,7 @@ import {inLaneAtLines} from './atLine';
 import {apartAtHalves} from './halves';
 import {holdsLane} from './holdsLane';
 import {inLane,VEHICLE} from './inLane';
+import {leftsFromLane} from './leftTurn';
 import {roundBuses} from './roundBus';
 import {squareTurns} from './squareTurn';
 import {smoothed} from './smoothWay';
@@ -24,11 +25,13 @@ import {shifted,toKerb} from './shifts';
 import type {DecisionRoute} from './route';
 
 /** The roads a route drives, in order: planned through its points, as a mock test route is. */
-function routeLegs(place:Location,route:DecisionRoute){
+function*routeLegsSteps(place:Location,route:DecisionRoute):Steps<Route|null>{
   const net=new RoadNetwork(place),start=net.locate(route.start.x,route.start.z,route.start.headingDeg*Math.PI/180);
   // (Searched as far as a long route needs: a test route runs to several kilometres.)
-  return start&&net.planThrough(start,route.through,20,PLAN_REACH);
+  yield;
+  return start&&(yield*net.planThroughSteps(start,route.through,20,PLAN_REACH));
 }
+const routeLegs=(place:Location,route:DecisionRoute)=>inOneGo(routeLegsSteps(place,route));
 
 type Planned=ReturnType<typeof routeLegs>;
 
@@ -58,7 +61,7 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
 }
 /** The same with places to pause: seconds of work on a slow phone, done while the loading screen is up. */
 export function*decisionPathSteps(place:Location,route:DecisionRoute,parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>=[]):Steps<Vec2[]|null>{
-  const planned=routeLegs(place,route);
+  const planned=yield*routeLegsSteps(place,route);
   if(!planned)return null;
   yield;
   // (Round what is parked. An island's posts are inLane's: steered a metre clear of each, the car was over the middle line.)
@@ -74,8 +77,8 @@ export function*decisionPathSteps(place:Location,route:DecisionRoute,parked:Read
     const smooth=smoothed(place,driven,route,beside);yield;
     return apartAtHalves(place,roundBuses(smooth,route),beside);
   };
-  // (Last of all, that nothing but the way out round what is parked is another: a longer way is sampled elsewhere, and turns far on came out otherwise.)
-  return yield*holdsLane(place,route,yield*past(vehicles),vehicles,past);
+  // (Last of all, that nothing but the way there is another: a longer way is sampled elsewhere, and turns far on came out otherwise.)
+  return yield*leftsFromLane(place,route,yield*holdsLane(place,route,yield*past(vehicles),vehicles,past),all);
 }
 
 /** Which way the learner is told to go at a line or a roundabout: what its scenario's title says, which is what is marked. */

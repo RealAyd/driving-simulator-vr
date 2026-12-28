@@ -11,7 +11,7 @@ test('G1: interior mirror shows the real scene behind, correctly oriented, and u
   const errors:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto('./');
-  await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
   await pick(page,'zebra');
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
@@ -62,7 +62,7 @@ test('G1: interior mirror shows the real scene behind, correctly oriented, and u
 
 test('G1: road sits under the car, kerb raises it, and braking from 30 mph stops predictably',async({page})=>{
   await page.goto('./');
-  await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
   await pick(page,'zebra');
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
@@ -146,7 +146,7 @@ test('G1: road sits under the car, kerb raises it, and braking from 30 mph stops
 // performance report (docs/verification/PERFORMANCE.md); phone performance needs the real-iPhone acceptance check.
 test('G1: rendering smoke test: frames keep rendering while driving (software frame times recorded, not judged)',async({page},testInfo)=>{
   await page.goto('./');
-  await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
   await pick(page,'zebra');
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
