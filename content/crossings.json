@@ -670,5 +670,8 @@
   "yazor-road-1572055319": {"node": 386186222, "along": 1.6, "long": 169.2, "lights": "alone"},
   "high-street-292194248": {"node": 2957309373, "along": 1.6, "long": 134.7, "lights": "out"},
   "high-street-292194238": {"node": 31388142, "along": 1.6, "long": 12.9, "lights": "out"},
-  "annick-road-964725583": {"node": 8923587967, "along": 1.6, "long": 12.8, "lights": "alone"}
+  "annick-road-964725583": {"node": 8923587967, "along": 1.6, "long": 12.8, "lights": "alone"},
+  "kingsley-road-4759551": {"node": 14163525826, "along": 6.5, "long": 18.5, "lights": "alone"},
+  "twickenham-road-609642681": {"node": 4810135354, "along": 4.1, "long": 12.6, "lights": "out"},
+  "london-road-1018620659": {"node": 249564357, "along": 26.7, "long": 29.8, "lights": "alone"}
 }
