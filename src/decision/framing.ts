@@ -169,8 +169,11 @@ const SEEN=.1,SEEN_WIDE=.055,SEEN_COST=1.3,TINY=.75,TINY_COST=2.5;
  * more than `fill` for what fills the picture; without the sky line (`sky`: how far down the free part) where there was one; with more of it
  * posts than there was, over `posts` (`across`: of its width); or with them not `least` times as high. */
 const FOOT={big:1.4,cost:8,spare:.3,posts:.0399,across:.05,least:1.08,fill:.02,sky:.045};
-/** TRIAL. Still under `under` (about 24 pixels high on a phone; of `SEEN`), they are looked for once more, with a longer lens and from lower down. */
-const SMALL={under:1.045,lens:[.3,.22],lensCost:[.9,1.1],pitch:[8,11,14],spare:.3,fill:.02,sky:.045,least:1.15,across:.05,posts:.0399} as {under:number;lens:number[];lensCost:number[];pitch:number[];spare:number;fill:number;sky:number;least:number;across:number;posts:number};
+/** TRIAL. Still under `under` (about 24 pixels high on a phone; of `SEEN`), they are looked for once more, with a longer lens and from lower down;
+ * so many cameras are tried, and so many of them looked at closely (as `MOUTH.looks`). A light that could be read stays whole and readable. */
+const SMALL={under:1.045,lens:[.3,.22],lensCost:[.9,1.1],pitch:[8,11,14],spare:.3,fill:.02,sky:.045,least:1.15,across:.05,posts:.0399,looks:8000,tries:100};
+/** The head of a traffic light, from its lowest lamp's rim to its top (metres; `lightsInTheWay`), and half its width. */
+const LIGHT_HEAD={foot:2.1,top:3.05,half:.2};
 /** The sky line this far down the free part of the picture at least (a share of its height), and what a picture without costs. */
 const SKY=.08,SKY_COST=7;
 /** The camera keeps this far from the sides and the roof of a vehicle (metres). */
@@ -413,7 +416,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const loose=!!subject.gone&&!!into,must=loose?car:[...car,...user],extra:Vec3[]=[...(subject.meets?[subject.meets]:[]),...(subject.way??[])].map(p=>({x:p.x,y:0,z:p.z}));
   const others=(subject.also??[]).map(p=>({x:p.x,y:p.y,z:p.z,told:!!p.told})),turned:Vec3|null=into?{x:into.x,y:.3,z:into.z}:null;
   const large=usual.halfUp<usual.halfAcross?SEEN_WIDE:SEEN;
-  const known=new Map<Vec3,Box[]>(),aside=(p:Vec3)=>known.get(p)??known.set(p,tall.filter(t=>!t.low&&!t.out&&Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x,t.z)<Math.hypot(p.x,p.z)+25)).get(p)!;
+  const known=new Map<Vec2,Box[]>(),aside=(p:Vec2)=>known.get(p)??known.set(p,tall.filter(t=>!t.low&&!t.out&&Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x,t.z)<Math.hypot(p.x,p.z)+25)).get(p)!;
   const intoCost=usual.halfUp<usual.halfAcross?INTO_COST_WIDE:INTO_COST;
   const ownWide=usual.halfUp<usual.halfAcross?OWN_WIDE.wide:OWN_WIDE.tall;
   const lenses=[...CLOSER,...WIDER.slice(1),...SMALL.lens].map(k=>closer(usual,k));
@@ -460,7 +463,16 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     const on=viewFrom(e,look,lens),there=mouth.flatMap((p,i)=>inside(on(p),free)?[i]:[]);
     return there.length<least*mouth.length?0:there.filter(i=>inSight(e,i)).length/mouth.length;
   };
-  let tiny=false;
+  /** Looked for once more (`SMALL`): the lights that stay as they are, and what is left to try. */
+  let tiny:{lights:Tall[];looks:number;tries:number}|null=null;
+  const lights=tall.filter(t=>t.small&&!t.sign&&t.faces?.length);
+  /** Whether a light's head is whole in the picture from there, its lamps to be read and nothing that stays before it. */
+  const reads=({from:{e},shot,lens}:Sight,t:Tall):boolean=>{
+    if(!showsLamps(e,t))return false;
+    const on=viewFrom(e,shot.look,lens),d=Math.hypot(t.x-e.x,t.z-e.z)||1,x=-(t.z-e.z)/d*LIGHT_HEAD.half,z=(t.x-e.x)/d*LIGHT_HEAD.half;
+    return [LIGHT_HEAD.foot,LIGHT_HEAD.top].every(y=>[-1,1].every(k=>inside(on({x:t.x+x*k,y,z:t.z+z*k}),free)))
+      &&!hidden(e,{x:t.x,y:(LIGHT_HEAD.foot+LIGHT_HEAD.top)/2,z:t.z},aside(t));
+  };
   let open:{shot:Shot;least:number;fits:(f:Sight)=>boolean;sees:(f:Sight)=>boolean;tries:number;looks:number}|null=null,larger=false,within=Infinity,filled=Infinity,posts=Infinity,skyFrom=-Infinity,size=0,fill=0,sky=0;
   const cost=(base:number,from:{e:Eye;hides?:number},look:Vec3,lens:Lens,most:number):number=>{
     const e=from.e;
@@ -486,7 +498,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     for(const p of others)if(!inside(on(p),free))c+=p.told?TOLD_COST:.8;
     if(extra.length)c+=extra.filter(p=>!inside(on(p),free)).length/extra.length*1.5;
     if(c>=most)return Infinity;
-    if(open&&!open.sees({from,shot:{look},lens}))return Infinity;
+    if(open&&!open.sees({from,shot:{look},lens})||tiny&&!tiny.lights.every(t=>reads({from,shot:{look},lens},t)))return Infinity;
     if(from.hides===undefined)from.hides=hides(e);
     c+=from.hides;
     if(c>=most)return Infinity;
@@ -499,7 +511,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(small.length)c+=small.filter(t=>{const d=Math.hypot(t.x-e.x,t.z-e.z);if(d>NEAR_LENS+Math.max(t.halfWidth,t.halfDepth))return false;const q=on({x:t.x,y:(t.from+t.height)/2,z:t.z});return !!q&&Math.abs(q.x)<1.25&&q.y<free.top&&q.y>free.bottom-.6}).length*1.5;
     if(c>=most)return Infinity;
     // (Told apart by what fills them, the dearest thing to work out: so many of them, the likeliest first.)
-    if(c-base-size>within||open&&--open.tries<0)return Infinity;
+    if(c-base-size>within||(open??tiny)&&--(open??tiny)!.tries<0)return Infinity;
     fill=fillCost(fills(e,look,lens,free,round,bare,Math.min(most-c,filled,within+base+size-c)));c+=fill;
     return c-base-size>within||fill>filled||(larger||open)&&postsAcross(e,look,lens)>posts?Infinity:c;
   };
@@ -535,8 +547,9 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   let best:Found|null=null;
   const search=(first:Found|null)=>{
     best=first;
-    for(const {base,turn,pitch,back,k,id} of cameras(!!subject.up,frame.high??LOW,!!open,tiny)){
-    if(best&&base>=best.cost||open&&(open.tries<=0||open.looks<=0))break;
+    for(const {base,turn,pitch,back,k,id} of cameras(!!subject.up,frame.high??LOW,!!open,!!tiny)){
+    const left=open??tiny;
+    if(best&&base>=best.cost||left&&(left.tries<=0||left.looks<=0))break;
     const yaw=((frame.yaw+turn+540)%360)-180;
     // (Near the usual one.)
     if(open&&(Math.abs((yaw-open.shot.yaw+540)%360-180)>MOUTH.swing||back>open.shot.back*MOUTH.further))continue;
@@ -559,7 +572,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
       const down=Math.max(flattest,Math.min(steepest,part.want));
       const reach=Math.hypot(e.x,e.z),look={x:e.x+sin*reach,y:e.y-Math.tan(down)*reach,z:e.z-cos*reach};
       if(open&&!open.fits({from,shot:{look},lens:part.lens}))continue;
-      if(open)open.looks--;
+      if(left)left.looks--;
       const sees=open?mouthSeen(e,look,part.lens,open.least):1;
       if(open&&sees<open.least)continue;
       const asked=base+(pan?PAN_COST:0)+MOUTH.cost*(1-sees),c=cost(asked,from,look,part.lens,best?.cost??Infinity);
@@ -611,10 +624,11 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const found=search(first)??usually;
   const now=found.shot!==usually.shot&&(highIn(found)<highIn(usually)*FOOT.least||postsIn(found)>Math.max(FOOT.posts,postsIn(usually)))?usually:found;
   if(highIn(now)*Math.tan(now.lens.halfUp)/Math.tan(now.lens.halfAcross)<large*SMALL.under){
-    tiny=true;within=filled=posts=Infinity;skyFrom=-Infinity;fill=0;
+    within=filled=posts=Infinity;skyFrom=-Infinity;fill=0;
     const from={...now,cost:cost(now.base,now.from,now.shot.look,now.lens,Infinity)};
     within=from.cost-now.base-size+SMALL.spare;filled=fill+SMALL.fill;skyFrom=Math.min(SMALL.sky,sky);posts=Math.max(SMALL.across,postsAcross(now.from.e,now.shot.look,now.lens));
-    const near=search(from)??now;tiny=false;
+    tiny={lights:lights.filter(t=>reads(now,t)),looks:SMALL.looks,tries:SMALL.tries};
+    const near=search(from)??now;tiny=null;
     if(near.shot!==now.shot&&highIn(near)>=highIn(now)*SMALL.least&&postsIn(near)<=Math.max(SMALL.posts,postsIn(now)))return near.shot;
   }
   return seesIn(now);
