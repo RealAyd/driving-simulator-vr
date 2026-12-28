@@ -237,7 +237,6 @@
 {"key":"bradford-heaton","centre":"Bradford (Heaton)","place":62,"sets":[[1,"Bradford (Heaton): Toller Lane and Heaton Road",2]]},
 {"key":"bradford-thornbury","centre":"Bradford (Thornbury)","place":63,"sets":[[1,"Bradford (Thornbury): Dick Lane and Leeds Road",3]]},
 {"key":"greenford-horsenden-lane","centre":"Greenford (Horsenden Lane)","place":64,"sets":[[1,"Greenford (Horsenden Lane): Whitton Avenue East and Greenford Road",3]]},
-{"key":"southampton-maybush","centre":"Southampton (Maybush)","place":65,"sets":[[1,"Southampton (Maybush): Upper Brownhill Road and Lord's Hill",5]]},
 {"key":"borehamwood-london","centre":"Borehamwood (London)","name":"Borehamwood","place":66,"sets":[[1,"Borehamwood: Barnet Lane and Stirling Way",9]]},
 {"key":"glasgow-anniesland","centre":"Glasgow (Anniesland)","place":67,"sets":[[1,"Glasgow (Anniesland): Chamberlain Road and Southbrae Drive",12]]},
 {"key":"leicester-cannock-street","centre":"Leicester (Cannock Street)","place":68,"sets":[[1,"Leicester (Cannock Street): Barkbythorpe Road and Thurmaston Lane",4]]},
@@ -322,4 +321,5 @@
 {"key":"aberfeldy","centre":"Aberfeldy","sets":[[1,"Aberfeldy: Kenmore Street and Dunkeld Street",0,"held"]]},
 {"key":"isles-of-scilly","centre":"Isles of Scilly","sets":[[1,"Isles of Scilly: Telegraph Road and Old Town Lane",0,"held"]]},
 {"key":"barra","centre":"Barra","place":286,"sets":[[1,"Barra: Castlebay and Rathad na Horgh",6]]},
-{"key":"barry","centre":"Barry","sets":[[1,"Barry: Ffordd y Mileniwm and Broad Street",0,"held"]]}]}
+{"key":"barry","centre":"Barry","sets":[[1,"Barry: Ffordd y Mileniwm and Broad Street",0,"held"]]},
+{"key":"southampton-maybush","centre":"Southampton (Maybush)","place":65,"sets":[[1,"Southampton (Maybush): Upper Brownhill Road and Lord's Hill",5]]}]}

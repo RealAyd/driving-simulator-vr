@@ -530,7 +530,6 @@ export const SAY_EARLIER:ReadonlyMap<string,number>=new Map([
   ['slough-london-1/high-street-lights',40],
   ['slough-london-1/langley-lights',14],
   ['slough-london-1/langley-pull-up',42],
-  ['southampton-maybush-1/upper-brownhill-pull-up',34],
   ['southend-on-sea-1/east-street-lights',46],
   ['southend-on-sea-1/priory-pull-up',6],
   ['southend-on-sea-1/victoria-lights',36],
