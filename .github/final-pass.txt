@@ -1,5 +1,5 @@
-commit 449e171286fda85e5579d39e09cd099a6cc01d0f
-routes g48-drive,g3-mirrors,g61-next-set,g80-extra-weather,g26-access
-others browser
-machines 5
-note the same browser tests on the live version, a machine each
+commit 78a3b25924b7cae21c92001ac86d617341b627cd
+routes gaps@449e171286fda85e5579d39e09cd099a6cc01d0f
+others watch
+machines 1
+note how fast the first 15 s are drawn, the final version and then live on the same machine (dip)
