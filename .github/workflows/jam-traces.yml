@@ -11,7 +11,7 @@ concurrency:
 jobs:
   trace:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 340
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -23,17 +23,19 @@ jobs:
       - id: at
         run: echo "commit=$(sed -n ${{matrix.job}}p tools-tree/tools/jams/run.txt | cut -d" " -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
-        with: {ref: '${{steps.at.outputs.commit}}', path: app}
+        with: {ref: '${{steps.at.outputs.commit}}', path: app, fetch-depth: 1}
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm ci
         working-directory: app
-      - working-directory: app
-        run: |
-          cp -r ../tools-tree/tools/jams tools/jams
-          sed -i 's/__driveTrace?.({t,car,/__driveTrace?.({t,car,lights:lights.stops,/' tests/unit/decisionDrive.ts
-          read commit list part of < <(sed -n ${{matrix.job}}p tools/jams/run.txt)
-          for k in 1 2 3 4; do node tools/jams/trace.mjs tools/jams/$list.json $((part*4+k))/$((of*4)) ../out & done; wait
+      - run: |
+          set -e
+          read commit sets part of < <(sed -n ${{matrix.job}}p tools-tree/tools/jams/run.txt)
+          git -C app fetch -q --depth 1 origin $sets
+          for f in dorchester-3 golspie-3 golspie-5 oxford-cowley-3 southampton-maybush-6; do git -C app show $sets:content/sets/$f.json > app/content/sets/$f.json; done
+          cp -r app rule; git -C rule apply ../tools-tree/tools/jams/rule.patch
+          J=$PWD/tools-tree/tools/jams
+          for k in 1 2 3 4; do node $J/meet.mjs $PWD/app $PWD/rule $J/meet.json $((part*4+k))/$((of*4)) $PWD/out & done; wait
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'job${{matrix.job}}', path: out, retention-days: 3}
