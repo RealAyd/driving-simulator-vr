@@ -36,8 +36,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(67.9,1022.8)},when:{actor:'gate-car',at:p(18.1,1017.7)},frame:{yaw:-70,pitch:36,shift:-4},
     state:'At the end of the test centre\'s way out.'}},
   // (Decided in the junction, stopped: traffic could hold the car short of it.)
-  'sandon-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-1363.3,-478)},when:{actor:'sandon-car',at:p(-1361.7,-519)},frame:{yaw:0,pitch:34,shift:-4},
-    state:'Waiting in the junction to turn right. The lights are green.'}},
+  'sandon-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-1368.1,-446.5)},when:{actor:'sandon-car',at:p(-1362.6,-539)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the lights on green.'}},
   // (At the line: the New Beacon Road signal crossing just before it can hold the car.)
   'harrowby-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-727.2,-1282.1)},when:{actor:'mini-car',at:p(-708.6,-1292.1)},frame:{yaw:-50,pitch:36,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -69,7 +69,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'gate-car',name:'red car',colour:'#b91c1c',speed:14,path:pts(GATE_CAR)},
     // Behind the car down Somerby Hill, past it at the kerb, and left into Bridge End Grove.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'sandon-car',name:'brown car',colour:'#6b4226',speed:10,path:pts(SANDON_CAR)},
+    {id:'sandon-car',name:'brown car',colour:'#6b4226',speed:8,path:pts(SANDON_CAR)},
     {id:'mini-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(MINI_CAR.slice(102))},
     {id:'shelley-car',name:'black car',colour:'#1f2328',speed:10,path:pts(SHELLEY_CAR)},
     // Waiting at the Harrowby Road zebra on the left, then across in front of the car.
@@ -257,8 +257,9 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Sandon Road at the Stonebridge Road and Beacon Lane lights, right into Beacon Lane',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-1384.8,-324.8),
-      // (Set going once the car is in the junction, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'sandon-car',at:p(-1383.4,-406.4),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 56 m short of where the two would meet, it is still 8 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'sandon-car',at:p(-1386.8,-399.2),delay:0}],
       lights:p(-1363.6,-473.7),lightsAll:true,
       endAt:p(-1307.7,-488.9),
       // The junction, and Sandon Road ahead, where the oncoming brown car comes from.

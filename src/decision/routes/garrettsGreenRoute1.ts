@@ -38,8 +38,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'meadway-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-429,-662.4)},when:{actor:'ring-car',at:p(-431.9,-683.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Meadway roundabout.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
-  'mackadown-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(118.7,-885.4)},when:{actor:'oncoming-car',at:p(158.3,-904.3)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right into Mackadown Lane. The lights are green.'}},
+  'mackadown-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(77.4,-873.3)},when:{actor:'oncoming-car',at:p(185.3,-913.7)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Mackadown Lane lights on green.'}},
   'radleys-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(258.5,619.9)},lights:'red',when:{actor:'radleys-pedestrian',at:p(229.5,643.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On The Radleys. The crossing\'s lights are red.'}},
   // (At the line: the corner hides Admington Road until there.)
@@ -73,7 +73,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'granby-e-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(GRANBY_E_CAR)},
     {id:'granby-w-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(GRANBY_W_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
-    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:8,path:pts(ONCOMING_CAR)},
     // Behind the car down Mackadown Lane, and out round it at the kerb.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // On the crossing on The Radleys, from the kerb on the car's left, across in front of it.
@@ -237,12 +237,13 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       where:'Meadway at the Mackadown Lane lights, right into Mackadown Lane',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-8.4,-845.6),
-      // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(46.7,-860.4),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 62 m short of where the two would meet, it is still 10 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'oncoming-car',at:p(46.2,-862),delay:0}],
       lights:p(87.4,-875.5),lightsAll:true,
       endAt:p(155.5,-872.4),
       // The junction, East Meadway opposite, where the oncoming car comes from, and the mouth of Mackadown Lane.
-      quiet:[{x:127,z:-889,radius:26},{x:170,z:-908,radius:22},{x:152,z:-874,radius:16}],
+      quiet:[{x:127,z:-889,radius:26},{x:170,z:-908,radius:22},{x:152,z:-874,radius:16},{x:191,z:-916,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(60.5,-865)},frame:{yaw:0,pitch:20},state:'Approaching the Mackadown Lane lights on green.'},
         centre:{pause:{kind:'stop',at:p(118.7,-885.4)},when:{actor:'oncoming-car',at:p(158.3,-904.3)},frame:{yaw:0,pitch:32},
