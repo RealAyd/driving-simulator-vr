@@ -577,5 +577,6 @@
   "bridge-street-50036135": {"node": 31023555, "along": 7.5, "long": 25.4},
   "brinnington-road-1436967809": {"node": 2889118000, "along": 4.9, "long": 17},
   "brinnington-road-1436967811": {"node": 13207208897, "along": 13.2, "long": 16.8},
-  "water-street-26729884": {"node": 1368799431, "along": 3.7, "long": 8.7, "lights": "out"}
+  "water-street-26729884": {"node": 1368799431, "along": 3.7, "long": 8.7, "lights": "out"},
+  "portway-27376668": {"node": 8481242256, "along": 1.6, "long": 77.1}
 }
