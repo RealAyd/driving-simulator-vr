@@ -1,0 +1,21 @@
+{
+ "centre": "bradford-thornbury",
+ "scene": "bradford-thornbury-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [
+  [
+   361.5,
+   -192
+  ]
+ ],
+ "left": [
+  {
+   "set": "bradford-thornbury-3",
+   "why": "taken out after it was made: looked at: its own parked van hides the pedestrian on Dick Lane, and a car turns in across the learner at Leeds Old Road as the answer is go"
+  }
+ ],
+ "minutes": 89,
+ "on": "c0f8057cd"
+}
