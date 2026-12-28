@@ -1878,14 +1878,14 @@ export class Traffic implements SimModule{
         add(d.upcoming,left+Math.hypot(b.x-a.x,b.z-a.z),on?undefined:left-(m?Math.abs(d.leg.endAlong!-m.lineAlong):1.5));
       }
     }else add(d.next,left,-1);
-    return this.narrow.turn({id:d.car.id,halfLength:d.car.halfLength,speed:d.car.speed,crossing:!d.leg.road,worksOnly,ways,stopAt,queue:()=>{
+    return this.narrow.turn({id:d.car.id,halfLength:d.car.halfLength,speed:d.car.speed,crossing:!d.leg.road,worksOnly,ways,stopAt,queue:round=>{
       let back=Infinity,count=0;
       const same:Array<{along:number;back:number;speed:number}>=[];
       for(const o of this.drivers){
         if(o===d||!o.car.visible||o.car.kind==='cycle')continue;
-        // (On this road, along it: straight ahead, a queue round a bend in it was not seen, and one more went in between two narrow
+        // (Between two narrow places close together, along the road: straight ahead, a queue round a bend in it was not seen, and one more went in between two narrow
         // places where there was no room left. Craigavon 1, Charlestown Road.)
-        const dx=o.car.pose.position.x-pos.x,dz=o.car.pose.position.z-pos.z,here=!!d.leg.road&&o.leg.road===d.leg.road&&o.leg.dir===d.leg.dir;
+        const dx=o.car.pose.position.x-pos.x,dz=o.car.pose.position.z-pos.z,here=!!round&&!!d.leg.road&&o.leg.road===d.leg.road&&o.leg.dir===d.leg.dir;
         const along=here?d.leg.dir*(o.leg.endAlong!-d.leg.endAlong!)-(o.leg.lengths.at(-1)!-o.s)+left:dx*fwd.x+dz*fwd.z;
         if(along<=0||along>90||!here&&(Math.abs(dx*fwd.z-dz*fwd.x)>3.5||Math.sin(o.car.pose.heading)*fwd.x-Math.cos(o.car.pose.heading)*fwd.z<.5))continue;
         same.push({along,back:along-o.car.halfLength,speed:o.car.speed});
