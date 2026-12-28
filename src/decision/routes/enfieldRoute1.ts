@@ -62,7 +62,8 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[565,-83],[640,64],[721,259],[689,426],[592,519],[201,482],[-172,454],[-510,268],[-285,149],[-338,-78],[-380,-237],[340,-428],[600,-439],[583,-300],[660,-273]]),
   // Pulled in to the kerb on Totteridge Road, with no car parked opposite (room for the cyclist to pass). And through
   // the small Innova Way roundabout: kept left on the way in, clear of the bollard on Solar Way's splitter island.
-  shifts:[{from:p(550.2,24.4),to:p(549,36.3),left:.5},{from:p(-299.7,283.9),to:p(-295.9,283.4),left:-.6},{from:p(-489.8,273.5),to:p(-459.8,275),left:.35},
+  // (The first: straight up to where the car waits to turn right at the Ordnance Road lights. It had begun its turn, 10 degrees across.)
+  shifts:[{from:p(674.1,511.4),to:p(673.5,517.4),left:0.5,ease:6},{from:p(550.2,24.4),to:p(549,36.3),left:.5},{from:p(-299.7,283.9),to:p(-295.9,283.4),left:-.6},{from:p(-489.8,273.5),to:p(-459.8,275),left:.35},
     // And clear of the kerbs on the inside of the right turns at the Hertford Road lights (the planned line runs along
     // the left kerb into Hertford Road) and the Bullsmoor Lane lights (along the right kerb into Mollison Avenue).
     {from:p(-737.8,366.2),to:p(-735.4,363),left:-1},

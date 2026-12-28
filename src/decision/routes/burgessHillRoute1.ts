@@ -270,7 +270,7 @@ export const BURGESS_HILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       starts:[{actor:'albert-pedestrian',at:p(401.0,26.8),delay:0}],
       endAt:p(510.8,22.9),
       quietUntil:p(658.0,-93.0),
-      quiet:[{x:471,z:24,radius:26},{x:664,z:-68,radius:30}],
+      quiet:[{x:471,z:24,radius:36},{x:664,z:-68,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(413,25.4)},when:{actor:'albert-pedestrian',at:p(470.7,22.3)},frame:{yaw:0,pitch:28},
           state:'On Albert Drive.'},

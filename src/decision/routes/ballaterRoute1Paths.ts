@@ -12,6 +12,6 @@ export const BRIDGE_RIGHT_CAR:readonly (readonly number[])[]=[[146.1,-291.4],[14
 /** Across Bridge Street from the near footway. */
 export const BRIDGE_PEDESTRIAN:readonly (readonly number[])[]=[[38.3,-436.1],[40.9,-438.4],[43.5,-440.8],[46.1,-443.1],[48.7,-445.4]];
 /** Across Invercauld Road from the near footway. */
-export const INVERCAULD_PEDESTRIAN:readonly (readonly number[])[]=[[-298.7,-479.1],[-301.3,-481.4],[-304,-483.7],[-306.6,-486],[-309.3,-488.3]];
+export const INVERCAULD_PEDESTRIAN:readonly (readonly number[])[]=[[-290.4,-487.5],[-292.9,-489.9],[-295.5,-492.3],[-297.8,-494.9],[-300.3,-497.4]];
 /** Along Viewfield Road from the left, the way its one-way part runs, past the end of Queen's Road. */
 export const QUEENS_RIGHT_CAR:readonly (readonly number[])[]=[[22.7,-464.2],[0.6,-443.9],[-21.6,-423.7],[-39.3,-407.4],[-47.4,-398.5],[-56.2,-390.3],[-74.1,-374.4],[-92.1,-358.4],[-114.5,-338.5],[-141.3,-314.5],[-163.8,-294.6]];

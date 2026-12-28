@@ -3044,12 +3044,11 @@
   ]
  },
  "newtown-1": {
-  "share": 0.78,
-  "known": 3,
+  "share": 0.79,
+  "known": 2,
   "challenges": [
    "new-road-lights",
-   "canal-zebra",
-   "butterfly-right"
+   "canal-zebra"
   ]
  },
  "buxton-1": {
