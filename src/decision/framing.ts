@@ -659,7 +659,8 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const now=found.shot!==usually.shot&&(highIn(found)<highIn(usually)*FOOT.least||postsIn(found)>Math.max(FOOT.posts,postsIn(usually)))?usually:found;
   if(highIn(now)*Math.tan(now.lens.halfUp)/Math.tan(now.lens.halfAcross)<large*SMALL.under){
     within=filled=posts=Infinity;skyFrom=-Infinity;fill=0;
-    const has=untidy(now.from.e,now.shot.look,now.lens),from={...now,cost:cost(now.base,now.from,now.shot.look,now.lens,Infinity)+(Number.isFinite(has)?has:0)};
+    // (Without what `TIDY` has against it: one person cut or hidden there is no leave for another here.)
+    const from={...now,cost:cost(now.base,now.from,now.shot.look,now.lens,Infinity)};
     within=from.cost-now.base-size+SMALL.spare;filled=fill+SMALL.fill;skyFrom=Math.min(SMALL.sky,sky);posts=Math.max(SMALL.across,postsAcross(now.from.e,now.shot.look,now.lens));
     tiny={lights:lights.filter(t=>reads(now,t)),looks:SMALL.looks,tries:SMALL.tries};
     const near=search(from)??now;tiny=null;
