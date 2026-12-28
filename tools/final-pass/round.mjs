@@ -45,7 +45,7 @@ export function coming(ids,long){
     return parts.map(p=>({name:p.name,browser:false,run:Array.from({length:Math.ceil(p.run.length/many)},(_,k)=>`coming-${way} ${p.run.slice(many*k,many*k+many).join(',')}`),minutes:Math.round(p.s/180)}));
   });
 }
-const near=(way,ids)=>({tool:'coming',cmd:`cp "$RUNNER_TEMP/final-pass/coming.test.ts" tests/unit/zz-coming.test.ts && COMING='${way} ${ids}' npx vitest run --reporter=default --config "$RUNNER_TEMP/final-pass/coming.config.mjs" tests/unit/zz-coming.test.ts 2>&1 | grep -E '^(COMING|DROVE)|FAIL|Error'`});
+const near=(way,ids)=>({tool:'coming',cmd:`cp "$RUNNER_TEMP/final-pass/coming.test.ts" tests/unit/zz-coming.test.ts && COMING='${way} ${ids}' npx vitest run --reporter=default --config "$RUNNER_TEMP/final-pass/coming.config.mjs" tests/unit/zz-coming.test.ts 2>&1 | sed 's/\\x1b\\[[0-9;]*m//g' | grep -E '^(COMING|DROVE)|FAIL|Error'`});
 /** The command of one line of a part. */
 export const commandOf=line=>{const [way,ids]=line.split(' ');if(way.startsWith('coming-'))return near(way.slice(7),ids);return {tool:'drives',cmd:`ROUTES=${ids} ${vitest('unit/decisionDrive.centre')} -t '${WAYS[way].test}'`}};
 /** Every drive wanted against those written down: for each way how many, and which did not come. */
