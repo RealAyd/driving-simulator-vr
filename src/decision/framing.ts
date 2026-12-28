@@ -51,6 +51,8 @@ export interface Subject{
   up?:readonly [number,number];
   /** The road the car turns into, a little way along: seen too, for "is it clear?" to be answered from the picture. */
   into?:Vec2|null;
+  /** The car's way on along that road, from its mouth. */
+  street?:readonly Vec2[];
   /** On foot: small, and mostly met far up the road, so drawn larger than the rest (FOOT). */
   foot?:true;
   /** They have gone by: `at` is where the next one would come from, and the road turned into matters as much. */
@@ -124,7 +126,7 @@ export const inTheWay=(who:ReadonlyArray<Vec2&{heading:number;halfWidth:number;h
 export function fromCar(car:Pose,s:Subject,tall:readonly Tall[]):{subject:Subject;tall:Tall[]}{
   const {position:c,heading}=car,cos=Math.cos(heading),sin=Math.sin(heading);
   const turned=(p:Vec2)=>({x:p.x*cos+p.z*sin,z:-p.x*sin+p.z*cos}),local=(p:Vec2)=>turned({x:p.x-c.x,z:p.z-c.z});
-  return {subject:{at:local(s.at),meets:s.meets?local(s.meets):null,way:(s.way??[]).map(local),...(s.up?{up:s.up}:{}),into:s.into?local(s.into):null,...(s.gone?{gone:true}:{}),...(s.foot?{foot:true as const}:{}),
+  return {subject:{at:local(s.at),meets:s.meets?local(s.meets):null,way:(s.way??[]).map(local),...(s.up?{up:s.up}:{}),into:s.into?local(s.into):null,...(s.street?{street:s.street.map(local)}:{}),...(s.gone?{gone:true}:{}),...(s.foot?{foot:true as const}:{}),
       ...(s.also?.length?{also:s.also.map(p=>({...p,...local(p)}))}:{})},
     tall:tall.filter(t=>Math.hypot(t.x-c.x,t.z-c.z)<(t.thin||t.small||t.low||t.leaves&&!t.out?45:90)).map(t=>({...t,...local(t),heading:t.heading-heading,...(t.faces?{faces:t.faces.map(turned)}:{}),...(t.says?{says:turned(t.says)}:{})}))};
 }
@@ -219,6 +221,20 @@ const EDGE=.1,EDGE_COST=12;
 /** The road turned into left out of the picture; more in a wide one, where half of it is under the panel and it was so on one picture in
  * thirty. */
 const INTO_COST=5,INTO_COST_WIDE=7;
+/** Looking into the road turned into: so far across it from the car's way along it (metres, to the right). Where it begins no further off than `near` and is behind walls for
+ * more than `covered` in the usual picture, another is looked for that shows at least `seen` of it, and `more` of it than the usual one, at a price for each part of it not
+ * seen (`cost`): turned no further than `swing` degrees from that and no more than `further` times as far back, with a wider lens where need be (`wide`: beside the
+ * panel there is not always room for the car and the street), no more than `spare` against it otherwise and no more of it filled by what stands near the camera (`filled`), the sky line in it or just over its top (`sky`), the learner's car
+ * and whoever has gone by no smaller than this much of what they were (`least`), or the car large all the same (`large`: of half the picture), and never narrower than `wide` where it was not; with somebody still coming, the car
+ * and they as good as before (`coming`, `him`). (Aberystwyth 4, Skinner Street.) */
+const MOUTH={across:[-1.5,0,1.5,3,4.5],near:18,covered:.5,seen:.5,more:.25,cost:20,spare:.3,filled:.1,least:.8,large:.33,wide:.27,coming:.85,him:.9,swing:50,further:1.35,sky:-.05} as const;
+/** The lenses for that, wider than usual, and what they cost. */
+const WIDER=[1,1.2,1.4],WIDER_COST=[0,.4,.8];
+/** What is to be seen of it. */
+export const mouthOf=(street:readonly Vec2[]):Vec3[]=>street.flatMap((p,i)=>{
+  const a=street[Math.max(0,i-1)]!,b=street[Math.min(street.length-1,i+1)]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1,dx=(b.x-a.x)/l,dz=(b.z-a.z)/l;
+  return MOUTH.across.map(k=>({x:p.x-dz*k,y:.2,z:p.z+dx*k}));
+});
 /** Where the next one would come from left out of it (or else no picture holds the car and the road turned into). */
 const GONE_COST=20;
 /** How far round the car, the one asked about and the road turned into something can stand between them and a camera (metres). */
@@ -380,7 +396,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const known=new Map<Vec3,Box[]>(),aside=(p:Vec3)=>known.get(p)??known.set(p,tall.filter(t=>!t.low&&!t.out&&Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x,t.z)<Math.hypot(p.x,p.z)+25)).get(p)!;
   const intoCost=usual.halfUp<usual.halfAcross?INTO_COST_WIDE:INTO_COST;
   const ownWide=usual.halfUp<usual.halfAcross?OWN_WIDE.wide:OWN_WIDE.tall;
-  const lenses=CLOSER.map(k=>closer(usual,k));
+  const lenses=[...CLOSER,...WIDER.slice(1)].map(k=>closer(usual,k));
   /** What stands before the car, whoever is asked about and the road turned into, seen from there: its price (Infinity: no place for a
    * camera). The same however the camera there is turned, and whatever its lens. */
   const hides=(e:Eye):number=>{
@@ -416,7 +432,11 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     return c+over*(subject.gone?.6:1);
   };
   // (Someone on foot, looked for again once the usual camera is known: `larger`, and what another may have against it at the most.)
-  let larger=false,within=Infinity,filled=Infinity,posts=Infinity,skyFrom=-Infinity,size=0,fill=0,sky=0;
+  // (The mouth of the road turned into, once the usual camera has it behind a wall: `open`.)
+  const mouth=mouthOf(subject.street??[]),houses=solid.filter(t=>!t.leaves),bulky=tall.filter(t=>!t.small||t.out),clear=new Map<Vec3,readonly Vec3[]>();
+  const inSight=(e:Vec3)=>clear.get(e)??clear.set(e,mouth.filter(p=>!hidden(e,p,houses))).get(e)!;
+  const mouthSeen=(e:Vec3,look:Vec3,lens:Lens)=>{const on=viewFrom(e,look,lens);return inSight(e).filter(p=>inside(on(p),free)).length/mouth.length};
+  let open:{shot:Shot;least:number}|null=null,larger=false,within=Infinity,filled=Infinity,posts=Infinity,skyFrom=-Infinity,size=0,fill=0,sky=0;
   const cost=(base:number,from:{e:Eye;hides?:number},look:Vec3,lens:Lens,most:number):number=>{
     const e=from.e;
     if(base+(from.hides??0)>=most)return Infinity;
@@ -486,9 +506,12 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   let best:Found|null=null;
   const search=(first:Found|null)=>{
     best=first;
-    for(const {base,turn,pitch,back,k,id} of cameras(!!subject.up,frame.high??LOW)){
+    for(const {base,turn,pitch,back,k,id} of cameras(!!subject.up,frame.high??LOW,!!open)){
     if(best&&base>=best.cost)break;
-    const yaw=((frame.yaw+turn+540)%360)-180,from=placeOf(id,yaw,pitch,back),{e,to,l,r,wl,wr,t}=from,part=parts[k]!;
+    const yaw=((frame.yaw+turn+540)%360)-180;
+    // (Near the usual one.)
+    if(open&&(Math.abs((yaw-open.shot.yaw+540)%360-180)>MOUTH.swing||back>open.shot.back*MOUTH.further))continue;
+    const from=placeOf(id,yaw,pitch,back),{e,to,l,r,wl,wr,t}=from,part=parts[k]!;
     if(best&&base+(from.hides??0)>=best.cost)continue;
     // Turned so that both fit across, the pair in the middle of the free part.
     const fit=(l:number,r:number)=>{const least=r-part.right,most=l-part.left;return least>most||r-l>Math.PI*.9?null:{at:(least+most)/2,room:(most-least)/2}};
@@ -506,33 +529,59 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
       if(flattest>steepest)continue;
       const down=Math.max(flattest,Math.min(steepest,part.want));
       const reach=Math.hypot(e.x,e.z),look={x:e.x+sin*reach,y:e.y-Math.tan(down)*reach,z:e.z-cos*reach};
-      const c=cost(base+(pan?PAN_COST:0),from,look,part.lens,best?.cost??Infinity);
-      if(Number.isFinite(c)&&(!best||c<best.cost))best={cost:c,against:c-base-(pan?PAN_COST:0)-size,shot:{yaw,pitch,back,look,...(k?{halfAcross:part.lens.halfAcross}:{})},base:base+(pan?PAN_COST:0),from,lens:part.lens};
+      const sees=open?mouthSeen(e,look,part.lens):1;
+      if(open&&sees<open.least)continue;
+      const asked=base+(pan?PAN_COST:0)+MOUTH.cost*(1-sees),c=cost(asked,from,look,part.lens,best?.cost??Infinity);
+      if(Number.isFinite(c)&&(!best||c<best.cost))best={cost:c,against:c-asked-size,shot:{yaw,pitch,back,look,...(k?{halfAcross:part.lens.halfAcross}:{})},base:base+(pan?PAN_COST:0),from,lens:part.lens};
     }
     }
     return best as Found|null;
   };
   const usually=search(null);
-  if(!usually||!subject.foot||subject.gone)return usually?.shot??null;
+  /** The usual camera, or where a wall there covers the road turned into, one that sees in. */
+  const seesIn=(was:Found):Shot=>{
+    if(!mouth.length||Math.hypot(subject.street![0]!.x,subject.street![0]!.z)>MOUTH.near||inSight(was.from.e).length>=mouth.length*(1-MOUTH.covered))return was.shot;
+    const of=(f:Found)=>mouthSeen(f.from.e,f.shot.look,f.lens);
+    /** How large the learner's car is, how wide, how high whoever is asked about is, how much of them is out of it, how much of the road
+     * the next one comes along is not to be seen, and how much of that and of the car is behind something. */
+    const has=(f:Found)=>{
+      const {e}=f.from,on=viewFrom(e,f.shot.look,f.lens),x=car.map(p=>on(p)?.x??0),y=car.map(p=>on(p)?.y??0),wide=Math.max(...x)-Math.min(...x),out=(p:Vec3)=>!inside(on(p),free),m=subject.meets;
+      const along=m?[0,.17,.33,.5,.67,.83].map(k=>({x:at.x+(m.x-at.x)*k,y:.6,z:at.z+(m.z-at.z)*k})):[];
+      return {own:Math.sqrt(wide*(Math.max(...y)-Math.min(...y))),wide,high:highIn(f),out:[middle,...user,...(m?[{...m,y:0}]:[])].filter(out).length,unseen:along.filter(p=>out(p)||hidden(e,p,solid)).length,behind:along.filter(p=>!out(p)&&hidden(e,p,bulky)).length+body.filter(p=>hidden(e,p,tall)).length};
+    };
+    const noWorse=(f:Found)=>{
+      const a=has(was),b=has(f),[own,high]=subject.gone?[Math.min(a.own*MOUTH.least,MOUTH.large),MOUTH.least]:[a.own*MOUTH.coming,MOUTH.him];
+      return b.out<=a.out&&b.unseen<=a.unseen&&b.behind<=a.behind&&b.own>=own&&b.high>=a.high*high&&b.wide>=Math.min(a.wide,MOUTH.wide);
+    };
+    larger=false;within=filled=posts=Infinity;skyFrom=-Infinity;open=null;fill=0;
+    // (What there is against the usual one.)
+    const price=cost(was.base,was.from,was.shot.look,was.lens,Infinity)-was.base-size;
+    within=price+MOUTH.spare;filled=fill+MOUTH.filled;skyFrom=Math.min(MOUTH.sky,sky);
+    open={shot:was.shot,least:Math.max(MOUTH.seen,of(was)+MOUTH.more)};
+    const found=search(null);
+    return found&&noWorse(found)?found.shot:was.shot;
+  };
+  if(!usually)return null;
+  if(!subject.foot||subject.gone)return seesIn(usually);
   larger=true;
   // (The usual one is where it starts from, at its price for someone on foot.)
   fill=0;
   const first={...usually,cost:cost(usually.base,usually.from,usually.shot.look,usually.lens,Infinity)};
   within=usually.against+FOOT.spare;filled=fill+FOOT.fill;skyFrom=Math.min(FOOT.sky,sky);posts=Math.max(FOOT.across,postsAcross(usually.from.e,usually.shot.look,usually.lens));
   const found=search(first)??usually;
-  return found.shot!==usually.shot&&(highIn(found)<highIn(usually)*FOOT.least||postsIn(found)>Math.max(FOOT.posts,postsIn(usually)))?usually.shot:found.shot;
+  return found.shot!==usually.shot&&(highIn(found)<highIn(usually)*FOOT.least||postsIn(found)>Math.max(FOOT.posts,postsIn(usually)))?seesIn(usually):seesIn(found);
 }
 
 /** Every camera tried, the nearest to a place's own framing first: how far round from it, how high, how far back and with which lens, and
  * what moving there costs. (The same for every question of a kind: worked out once.) */
 interface Camera{base:number;turn:number;pitch:number;back:number;k:number;id:number}
 const lists=new Map<string,Camera[]>();
-function cameras(up:boolean,high:number):Camera[]{
-  const key=`${up} ${high}`,known=lists.get(key);if(known)return known;
+function cameras(up:boolean,high:number,wide=false):Camera[]{
+  const key=`${up} ${high} ${wide}`,known=lists.get(key);if(known)return known;
   const all:Camera[]=[];let id=0;
   // (Drawn closer, further back is no smaller: it costs less.)
   for(const turn of TURNS)for(const pitch of PITCHES)for(const back of BACKS){
-    CLOSER.forEach((_,k)=>all.push({base:Math.abs(turn)/(up?22:45)+Math.abs(pitch-high)/14+(back-BACKS[0]!)/(k?7:3.5)+CLOSER_COST[k]!,turn,pitch,back,k,id}));
+    (wide?WIDER:CLOSER).forEach((_,n)=>{const k=wide&&n?CLOSER.length+n-1:n;all.push({base:Math.abs(turn)/(up?22:45)+Math.abs(pitch-high)/14+(back-BACKS[0]!)/(k&&!wide?7:3.5)+(wide?WIDER_COST:CLOSER_COST)[n]!,turn,pitch,back,k,id})});
     id++;
   }
   lists.set(key,all.sort((a,b)=>a.base-b.base));
