@@ -147,9 +147,9 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     });
   };
   /** `signal`: the learner's, as the question comes. */
-  const pauses:Array<{signal:string;front:ReturnType<typeof inFront>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
+  const pauses:Array<{/** How far along the way the car is (metres). */along:number;signal:string;front:ReturnType<typeof inFront>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
     /** Everyone on the move or about then: the route's own that have set off, and the traffic within 130 m. */
-    own:Array<{id:string;x:number;z:number;speed:number;travelled:number}>;traffic:Array<{id:string;kind:string;colour:string;x:number;z:number;heading:number;speed:number}>}>=[];
+    own:Array<{id:string;x:number;z:number;speed:number;travelled:number}>;traffic:Array<{id:string;kind:string;colour:string;x:number;z:number;heading:number;speed:number;halfLength:number;/** What holds it, and the way it is to go (metres apart; tools/centres/sets/atGo.mjs). */why:string;way:ReadonlyArray<{x:number;z:number}>}>}>=[];
   let driven=0;
   /** What is said, when (seconds driven) and where the car is. */
   const saidAt:Array<{text:string;t:number;x:number;z:number;speed:number}>=[];
@@ -190,8 +190,9 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         return !!disturbs({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,way:background?.way(c.id)??[]},{x:car.position.x,z:car.position.z,heading:car.heading},samples(path,s,s+45),
           who?.present&&who.started?{x:who.pose.position.x,z:who.pose.position.z,meets:metresToMeet(samples(path,s,s+20),who.path,who.travelled),speed:who.def.speed}:null);
       });
-      pauses.push({signal:signals.at(-1)??'off',own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
-        traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
+      const whys=new Map(background?.reasons().map(q=>[q.id,q.why])??[]);
+      pauses.push({along:(runner as unknown as {carS():number}).carS(),signal:signals.at(-1)??'off',own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
+        traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfLength:c.halfLength,why:whys.get(c.id)??'',way:background?.way(c.id)??[]})),
         user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started,present:a.present,heading:a.pose.heading,speed:a.started?a.speed:0}])),
         lights:lights.stops.filter(q=>Math.hypot(q.lane.x-car.position.x,q.lane.z-car.position.z)<90).map(q=>({x:q.lane.x,z:q.lane.z,heading:q.heading,state:q.state})),
         quiet:[...inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`),...inFront(p).filter(f=>f.on!==null).map(f=>`${f.kind} ${f.id} in front, ${f.on!.toFixed(0)} m on`)],front:inFront(p)});
