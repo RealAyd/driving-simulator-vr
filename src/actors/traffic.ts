@@ -1435,9 +1435,9 @@ export class Traffic implements SimModule{
 
   /** Whether the learner's car, going its way, comes by the end of this one's road from the other side, not far off: round a bend it is not to be seen
    * coming until too late to stop (Isleworth 1, Dawes Avenue; Hastings 1, Pine Avenue). */
-  private meetsLearner(d:Driver,learner:{speed:number},planned:{path:readonly Vec2[];s:number},within=MEETS):boolean{
+  private meetsLearner(d:Driver,learner:{speed:number},planned:{path:readonly Vec2[];s:number},within=MEETS,leg=d.leg):boolean{
     if(learner.speed<1)return false;
-    const point=d.leg.points.at(-1)!,way=endDir(d.leg),sums=routeSums(planned.path);
+    const point=leg.points.at(-1)!,way=endDir(leg),sums=routeSums(planned.path);
     for(let i=pieceAt(sums,planned.s);i<planned.path.length&&sums[i-1]!<planned.s+within;i++){
       const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
       if(Math.hypot(b.x-point.x,b.z-point.z)<BY_TURN&&(b.x-a.x)*way.x+(b.z-a.z)*way.z<-.5*l)return true;
@@ -3580,6 +3580,12 @@ export class Traffic implements SimModule{
       // mainRoadComing). (Not one following this car in, behind it.)
       const onward=d.leg.road&&remaining<SIGNAL_AHEAD&&d.upcoming?.road&&this.runsOn(d.leg,d.upcoming)?d.upcoming:null;
       if(onward)target=Math.min(target,Traffic.bendSpeed(turnBetween(endDir(d.leg),startDir(onward))),Math.sqrt(this.onTo(onward,car.kind,learner)**2+2*LINE_DECEL*remaining));
+      // (And to turn right off that next piece, with the learner's car coming: from its start on, 18 m, it was in the learner's lane before it had stopped.
+      // Isleworth 2, London Road.)
+      if(onward?.exit&&onward.rightTurn&&planned&&!d.waved){
+        const toTurn=remaining+onward.lengths.at(-1)!-TURN_ROOM/2;
+        if(toTurn<DECIDES&&this.meetsLearner(d,learner,planned,MEETS,onward))target=Math.min(target,Math.sqrt(CORNER**2+2*LINE_DECEL*Math.max(0,toTurn)));
+      }
       const othersComing=(point:Vec2,reach:number)=>this.others.some(o=>{
         if(o.speed<.3)return false;
         const op=o.pose.position,dx=point.x-op.x,dz=point.z-op.z,r=Math.hypot(dx,dz);
