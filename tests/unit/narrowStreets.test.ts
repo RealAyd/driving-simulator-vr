@@ -56,19 +56,6 @@ describe('Taking turns past parked cars (Lynn Road, Oban)',()=>{
     expect(places.turn(on('b',-1,18)).going).toBe(true);
   });
 
-  it('a question\'s own car just past the parked one is still waited for, until it is by where those waiting pull out (Nuneaton 1: the two touched)',()=>{
-    const road={id:'r',kind:'residential',lanes:{count:2,width:3},pavementWidth:1.8,oneway:false,centreline:Array.from({length:41},(_,i)=>({x:0,z:-5*i}))} as unknown as Road;
-    const from=(at:number)=>{
-      const street=new NarrowPlaces([road],[{x:-2.1,z:-100,heading:0,halfWidth:.9,halfLength:2.2}]);
-      street.step(null,1/60);street.question({id:'own',halfLength:2.2,speed:3,road,dir:-1,at});
-      return street.turn({id:'b',halfLength:2.2,speed:0,ways:[{road,dir:1,at:86,end:200,off:0}]});
-    };
-    // (The parked car: from 97.8 to 102.2 m. In it; its back 1 m past it; and beside the one waiting.)
-    expect(from(100).who).toBe('own');
-    expect(from(94.6).who).toBe('own');
-    expect(from(86).going).toBe(true);
-  });
-
   it('one waiting its turn gets it, though the learner comes back by the same parked car later on (Plymouth 1: one after another came through for 60 s)',()=>{
     const road={id:'r',kind:'residential',lanes:{count:2,width:3},pavementWidth:1.8,oneway:false,centreline:Array.from({length:41},(_,i)=>({x:0,z:-5*i}))} as unknown as Road;
     const path=[...Array.from({length:201},(_,i)=>({x:-1.5,z:-i})),...Array.from({length:201},(_,i)=>({x:1.5,z:-200+i}))];
