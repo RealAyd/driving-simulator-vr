@@ -48,6 +48,9 @@ export const LOUGHTON_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   // Chigwell Lane lights 0.8 m to the left (as planned, the line ran in towards the middle of the road there, and the
   // grey car going straight over passed 2.0 m from the car's middle).
   shifts:[{from:p(454.2,-122.5),to:p(474.8,-108.4),left:.5},{from:p(827.7,475.2),to:p(830.2,480.6),left:.8}],
+  // (Barrington Green, beside Rectory Lane: nobody goes into it as the car comes up to the Chigwell Lane lights, until it has turned. One did, turned round
+  // in the junction at the far end of it and came across the car's way as "go" was asked. Pattern 4.)
+  clear:[{x:812,z:378,radius:5,from:p(713.3,220.2),to:p(792.3,506.8)}],
   actors:[
     {id:'church-hill-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHURCH_HILL_PEDESTRIAN)},
     {id:'mini-car',name:'green car',colour:'#166534',speed:7,path:pts(MINI_CAR)},
