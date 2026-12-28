@@ -5,6 +5,7 @@
   "briefing": "Wellingborough: Queensway and Lea Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app's assessment, not a DVSA result.",
   "start": [15,90,181],
   "through": [[126,144.2],[248,31.8],[475.2,-362.5],[550.1,-682.7],[579,-700.5],[640.4,-680.8],[812.6,-606.4],[966.8,-602.8],[881.4,-761.5],[935.5,-932.9],[705.6,-866.9],[640.4,-680.8],[578,-695.5],[475.2,-362.5],[261.3,337.6],[509.3,695.9],[536.1,727.5],[575.6,768.2],[605.4,771.1],[751.8,662.6],[943.1,456.1],[1020.5,357.1],[1043.3,336.4],[1057.2,309.8],[1091.4,260.8],[1131,234.2],[1162.8,267.7],[1114.1,303.2],[1043.3,336.4],[1020.5,357.1],[943.1,456.1],[835.8,546.9],[562.2,366.4],[353.2,84.8],[233.9,110.9],[126,144.2],[15,103]],
+  "clear": [[1180,276,24,1091.4,260.8,1114.1,303.2],[588,392,32,835.8,546.9,562.2,366.4]],
   "shifts": [[351.6,86.5,326.7,88.2,0.38]],
   "parked": [[769.7,642.6,45.6,"van","#166534"]],
   "actors": [
