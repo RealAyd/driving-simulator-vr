@@ -163,8 +163,9 @@ export async function driven(K,route,how){
     return out;
   }
   // (With traffic a drive takes minutes: it ends at the first thing wrong, by the same rules. Only one that goes to its end can pass.)
+  const seed=how==='plain'?undefined:how==='skip'?4:+how;if(Number.isNaN(seed))throw new Error(`${how}: no such drive (plain, alone, skip, or a traffic pattern's number)`);
   const traffic=how==='plain'?0:30,rules={traffic:traffic>0,skip:how==='skip'};let asked=0,cut=false;
   const wrong=s=>{const now=s.wrong||s.closest<=2.2||s.closestTraffic<=.25||s.longestStand>=47||s.pauses.slice(asked).some(p=>pauseWrong(K,p,true,path).length);asked=s.pauses.length;return cut=!!now};
-  const r=await D.drive({},null,traffic,how==='plain'?undefined:how==='14'?14:4,as,how==='skip',traffic?wrong:undefined);
+  const r=await D.drive({},null,traffic,seed,as,how==='skip',traffic?wrong:undefined);
   return [...drivenWrong(K,r,as,path,{...rules,cut}),...(how==='plain'?await unseen(K,route,r):[])];
 }
