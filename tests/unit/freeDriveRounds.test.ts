@@ -2,6 +2,7 @@ import {describe,expect,it} from 'vitest';
 import type {Pose} from '../../src/contracts';
 import {centreMap} from '../../src/generator/centreMaps';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
+import {SteeringAssist} from '../../src/vehicle/steeringAssist';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {surfaceAt} from '../../src/world/roadGeometry';
 import {auditDrive} from '../stress/freeDriveAudit';
@@ -84,5 +85,14 @@ describe('a free drive with no signal given',()=>{
       near=Math.min(near,Math.hypot(car.position.x+588,car.position.z+649));
     }
     expect(near).toBeLessThan(3);
+  },120_000);
+  it('tries such a turn a little each frame, not all at once (felt as a hitch)',async()=>{
+    const {net,start,kerb,furniture}=await openFreeDrive('Norwich (Peachman Way)',centreMap('Norwich (Peachman Way)')),assist=new FreeDriveAssist(net,[...kerb,...furniture],LEARNER_CAR);
+    const steer=SteeringAssist.prototype.steer,each:number[]=[];let steered=0;
+    SteeringAssist.prototype.steer=function(...a){steered++;return steer.apply(this,a)};
+    try{for(let i=0;i<180;i++){steered=0;assist.update({position:{...start.position},heading:start.heading},'off',0);each.push(steered)}}
+    finally{SteeringAssist.prototype.steer=steer}
+    expect(Math.max(...each)).toBe(1);
+    expect(each.at(-1)).toBe(0);
   },120_000);
 });
