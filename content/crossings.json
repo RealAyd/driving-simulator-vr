@@ -509,5 +509,6 @@
   "new-wanstead-1069078364": {"node": 12243620, "along": 1.6, "long": 11.6, "lights": "out"},
   "old-budbrooke-road-1429239567": {"node": 2619861594, "along": 14.4, "long": 17.5},
   "vittle-drive-921240383": {"node": 8553171198, "along": 17.8, "long": 24.1},
-  "wood-green-road-636969818": {"node": 574762565, "along": 1.6, "long": 89.9}
+  "wood-green-road-636969818": {"node": 574762565, "along": 1.6, "long": 89.9},
+  "hardwick-road-3012956": {"node": 1515224648, "along": 1.6, "long": 309.8, "lights": "alone"}
 }
