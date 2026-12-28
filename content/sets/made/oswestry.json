@@ -1,0 +1,28 @@
+{
+ "centre": "oswestry",
+ "scene": "oswestry-route-1",
+ "had": 1,
+ "made": 3,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "oswestry-4",
+   "why": "taken out after it was made: looked at: oswestry-4 says \"give way line\" where a STOP line is painted (salop-left); oswestry-6 says \"At the end of Middleton Road, at the edge of Middleton Road\" (middleton-left-2)"
+  },
+  {
+   "set": "oswestry-6",
+   "why": "taken out after it was made: looked at: oswestry-4 says \"give way line\" where a STOP line is painted (salop-left); oswestry-6 says \"At the end of Middleton Road, at the edge of Middleton Road\" (middleton-left-2)"
+  },
+  {
+   "set": "oswestry-4",
+   "why": "taken out after it was made: looked at: oswestry-4 says \"give way line\" where a STOP line is painted (salop-left); oswestry-6 says \"At the end of Middleton Road, at the edge of Middleton Road\" (middleton-left-2)"
+  },
+  {
+   "set": "oswestry-6",
+   "why": "taken out after it was made: looked at: oswestry-4 says \"give way line\" where a STOP line is painted (salop-left); oswestry-6 says \"At the end of Middleton Road, at the edge of Middleton Road\" (middleton-left-2)"
+  }
+ ],
+ "minutes": 134,
+ "on": "5a36f9341"
+}
