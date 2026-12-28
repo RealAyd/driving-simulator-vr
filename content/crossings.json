@@ -609,5 +609,9 @@
   "parkway-20889444": {"node": 5142072394, "along": 1.6, "long": 22.9, "lights": "joined"},
   "glebe-road-90721856": {"node": 3189144310, "along": 7, "long": 25.7, "lights": "out"},
   "broomfield-road-1480711045": {"node": 3814948146, "along": 6.7, "long": 14.8, "lights": "out"},
-  "princes-road-1480778429": {"node": 26651397, "along": 1.6, "long": 8, "lights": "out"}
+  "princes-road-1480778429": {"node": 26651397, "along": 1.6, "long": 8, "lights": "out"},
+  "winchcombe-street-8319860": {"node": 1777482799, "along": 1.6, "long": 139.4, "lights": "out"},
+  "evesham-road-40446417": {"node": 1779256613, "along": 1.6, "long": 231.5, "lights": "alone"},
+  "saint-margaret-s-road-1067164596": {"node": 1270258818, "along": 3.2, "long": 24.8},
+  "saint-margaret-s-road-1067164597": {"node": 12985774425, "along": 13.5, "long": 18.2, "lights": "out"}
 }
