@@ -1,0 +1,46 @@
+name: Meeting scenarios
+
+# The sets named in .github/meeting-sets.txt driven whole: without traffic, in patterns 4 and 14, and with Skip
+# (tests/unit/decisionDrive.centre.test.ts). Started by a change to that list on this branch. Nothing is deployed or written.
+on:
+  push:
+    branches: [claude/review-fixes-a-b]
+    paths: ['.github/meeting-sets.txt']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: meeting-sets
+  cancel-in-progress: true
+
+jobs:
+  drives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        machine: [1,2,3,4,5,6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: |
+          mkdir out
+          awk -v m="$MACHINE" 'NF && (NR-1)%6==m-1' .github/meeting-sets.txt > mine.txt
+          xargs -P 4 -I{} sh -c 'ROUTES={} npx vitest run tests/unit/decisionDrive.centre.test.ts > out/{}.log 2>&1; echo "{} exit $?" >> out/exits.txt' < mine.txt || true
+          sort out/exits.txt
+          ! grep -v "exit 0" out/exits.txt
+        env:
+          MACHINE: ${{matrix.machine}}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: meeting-${{matrix.machine}}
+          path: out
+          retention-days: 3
