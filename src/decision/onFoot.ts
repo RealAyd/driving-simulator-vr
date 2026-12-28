@@ -132,7 +132,6 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'glasgow-shieldhall-1/langlands-zebra/approach',
   'gloucester-1/bristol-crossing/green',
   'gloucester-2/bristol-pedestrian/approach',
-  'gloucester-3/olympus-park-lights/green',
   'grantham-somerby-2/bridge-end-zebra/approach',
   'grantham-somerby-2/wharf-road-lights/approach',
   'grantham-somerby-3/barrowby-crossing/green',

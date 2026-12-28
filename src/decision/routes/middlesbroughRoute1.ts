@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,SOTHERBY_CAR,SOTHERBY_EAST_PEDESTRIAN,SOTHERBY_PEDESTRIAN,SOUTH_BANK_PEDESTRIAN,TELFORD_PEDESTRIAN} from './middlesbroughRoute1Paths';
+import {CYCLIST,SOTHERBY_CAR,SOTHERBY_EAST_PEDESTRIAN,SOTHERBY_PEDESTRIAN,SOUTH_BANK_PEDESTRIAN,TELFORD_PEDESTRIAN,CARGO_FLEET_CAR} from './middlesbroughRoute1Paths';
 
 /**
- * Middlesbrough, South Bank Road and Sotherby Road: eight challenges on a loop from the test centre on Maxwell Road: left out of Maxwell Road on to Sotherby Road, someone stepping out on Telford Road, someone stepping out on South Bank Road, left at the Cargo Fleet Lane lights, pulling up and moving off on Cargo Fleet Lane, and people stepping out on Sotherby Road on the way back to Maxwell Road. Chosen from the map and the published evidence (content/packs/middlesbrough/ROUTES.md). Scene middlesbrough-route-1
+ * Middlesbrough, South Bank Road and Sotherby Road: eight challenges on a loop from the test centre on Maxwell Road: left out of Maxwell Road on to Sotherby Road, someone stepping out on Telford Road, someone stepping out on South Bank Road, left by the slip road at the Cargo Fleet Lane lights, pulling up and moving off on Cargo Fleet Lane, and people stepping out on Sotherby Road on the way back to Maxwell Road. Chosen from the map and the published evidence (content/packs/middlesbrough/ROUTES.md). Scene middlesbrough-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -30,8 +30,8 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'sotherby-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-62.9,-106.1)},when:{actor:'sotherby-car',at:p(-39.9,-122.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Maxwell Road, at the edge of Sotherby Road.'}},
-  'cargo-fleet-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-783.6,-247.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
-    state:'Approaching the Cargo Fleet Lane lights on South Bank Road. They are red.'}}
+  'cargo-fleet-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-835.1,-222.0)},when:{actor:'cargo-fleet-car',at:p(-843.3,-238.7)},frame:{yaw:-45,pitch:40},
+    state:'At the end of the slip road, at the edge of Cargo Fleet Lane.'}}
 };
 
 export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -40,12 +40,13 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   scene:'middlesbrough-route-1',
   briefing:'Middlesbrough, South Bank Road and Sotherby Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-17.61,z:-49.28,headingDeg:312.5},
-  through:pts([[-90,-105],[-150,-80],[-176,-170],[-200,-310],[-400,-255],[-700,-232],[-845,-245],[-823,-141],[-700,110],[-640,186],[-467,82],[-305,3],[-90,-105],[-50,-85]]),
+  through:pts([[-90,-105],[-150,-80],[-176,-170],[-200,-310],[-400,-255],[-700,-232],[-823,-141],[-700,110],[-640,186],[-467,82],[-305,3],[-90,-105],[-50,-85]]),
   shifts:[{from:p(-778.1,-246.4),to:p(-787.1,-247.5),left:-0.6,ease:8},{from:p(-211.3,-310),to:p(-212.2,-312.7),left:-.5},{from:p(-775.7,-15.5),to:p(-763.1,6.1),left:.7},{from:p(-139.3,-81.0),to:p(-151.4,-83.4),left:.45}],
   actors:[
     {id:'sotherby-car',name:'black car',colour:'#1f2328',speed:9,path:pts(SOTHERBY_CAR)},
     {id:'telford-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(TELFORD_PEDESTRIAN)},
     {id:'south-bank-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(SOUTH_BANK_PEDESTRIAN)},
+    {id:'cargo-fleet-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(CARGO_FLEET_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'sotherby-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(SOTHERBY_PEDESTRIAN)},
     {id:'sotherby-east-pedestrian',name:'pedestrian',colour:'#be185d',speed:1.3,kind:'pedestrian',path:pts(SOTHERBY_EAST_PEDESTRIAN)}
@@ -212,63 +213,66 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       ]
     },
     {
-      id:'cargo-fleet-lights',
+      id:'cargo-fleet-left',
       turn:'left',
-      title:'Traffic lights, left turn',
-      where:'South Bank Road, left at the Cargo Fleet Lane lights',
+      title:'Emerging, left turn',
+      where:'South Bank Road, left by the slip road on to Cargo Fleet Lane',
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(-719.0,-239.1),
-      starts:[],
-      lights:p(-827.9,-254.2),lightsAll:true,
-      endAt:p(-839.5,-210.8),
-      quiet:[{x:-857,z:-262,radius:24},{x:-840,z:-211,radius:14}],
+      starts:[{actor:'cargo-fleet-car',at:p(-719.0,-239.1),delay:0}],
+      endAt:p(-830.4,-178.5),
+      quiet:[{x:-835,z:-222,radius:18},{x:-843,z:-239,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-783.6,-247.2)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Cargo Fleet Lane lights on South Bank Road.'},
-        line:{pause:{kind:'stop',at:p(-822.4,-251.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-822.4,-251.5)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-811.0,-246.5)},frame:{yaw:0,pitch:22},state:'On the slip road, Cargo Fleet Lane ahead.'},
+        line:{pause:{kind:'stop',at:p(-835.1,-222.0)},when:{actor:'cargo-fleet-car',at:p(-843.3,-238.7)},frame:{yaw:-45,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-835.1,-222.0)},when:{actor:'cargo-fleet-car',at:p(-831.5,-183.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
           neutral:['mirror-right'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach to the lights, so the traffic behind knows where you are going.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red. Slow down to stop at the line.'}}
+              message:'Signal left as you come to the end, so the drivers on Cargo Fleet Lane know where you are going.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left, ready to stop at the red light.'
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-interior','mirror-right','give-way','go'],
-          neutral:['look-left','look-right','mirror-interior','mirror-right'],
+          buttons:['look-right','look-left','creep','give-way','go'],
+          neutral:['look-left'],
           rules:[
-            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red, with Cargo Fleet Lane traffic crossing in front. The examiner had to stop the car.'}}
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Look right first: turning left, you join the lane of the traffic coming along Cargo Fleet Lane from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
+              message:'The grey car coming along Cargo Fleet Lane from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
           ],
-          accepted:[['give-way'],['mirror-right','give-way']],
+          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red.'
+          explain:'Give way: the grey car coming along Cargo Fleet Lane from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-interior','mirror-right','give-way','go'],
-          neutral:['mirror-right','mirror-interior'],
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'check-junction',anyOf:['look-left','look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before turning',
-              message:'Green means go only if the way is clear. Look both ways for anyone late through the lights before you go.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the junction was clear: this was the time to go.'}}
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the grey car went by. Look right again just before you go.'}},
+            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The grey car had gone by and Cargo Fleet Lane was clear: this was the time to go.'}}
           ],
-          accepted:[['look-left','look-right','go'],['look-right','look-left','go'],['look-left','look-right','mirror-right','go']],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look both ways, then turn left: the lights were green and the way was clear.'
+          explain:'Look right and left again, then go: the grey car had gone by.'
         }
       ]
     },

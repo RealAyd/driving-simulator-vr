@@ -17,6 +17,8 @@ it('an everyday car knows where the tail of a question\'s own car swings out at 
   for(let s=from;s<from+10;s+=.1){own.placeAt(s);swung.push(own.pose)}
   expect(nearest(swung),'it goes over that one').toBeLessThan(.05);
   expect(nearest(closer(ahead))).toBeLessThan(.1);
+  // (Standing for the learner's car, it lets others cross in front of it: heldRoadUsers.test.ts.)
+  own.placeAt(from);own.letsCross=true;expect(own.pathAhead(10)).toEqual([]);own.letsCross=false;expect(own.pathAhead(10)).toEqual(ahead);
   // (And that is what traffic keeps off.)
   const others=[{id:'mini-car',pose:own.pose,speed:0,halfLength:2.15,halfWidth:.9,ahead:()=>ahead}],learner={pose:{position:{x:-451.7,y:0,z:707.3},heading:0},speed:0};
   const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,others:()=>others,seed:4,careful:true,oncoming:true,range:400}) as unknown as {fixedUpdate(dt:number):void;bodiesNear(car:unknown,learner:unknown,edging:boolean,reach:number):Array<{id:string;pose:typeof stands;way:boolean}>};
