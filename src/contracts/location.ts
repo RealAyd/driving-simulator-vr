@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {addMappedCrossings} from './mappedCrossings';
+import {addMappedCrossings,joinMappedCrossings} from './mappedCrossings';
 import {addMappedLights} from './mappedLights';
 
 /**
@@ -392,5 +392,5 @@ export function parseLocation(data:unknown):Location{
     throw new Error('Invalid location file:\n'+result.error.issues
       .map(i=>`  ${i.path.join('.')||'(root)'}: ${i.message}`).join('\n'));
   }
-  return addMappedLights(addMappedCrossings(result.data));
+  return joinMappedCrossings(addMappedLights(addMappedCrossings(result.data)));
 }

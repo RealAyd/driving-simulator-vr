@@ -4,7 +4,10 @@ import data from '../../tools/centres/banned_turns.json';
 import {centreMap} from '../../src/generator/centreMaps';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
 import {planMock} from '../../src/test/examiner';
-import {RoadNetwork,type RouteLeg} from '../../src/test/route';
+import {parseLocation} from '../../src/contracts';
+import {RoadNetwork,wayKey,type RouteLeg} from '../../src/test/route';
+import {sampleRoad} from '../../src/world/roadGeometry';
+import goodmayes from '../../content/locations/goodmayes.json';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {openFreeDrive} from './freeDrivePlace';
 // @ts-ignore (node, for the tests only)
@@ -50,8 +53,24 @@ describe('turns the map says are banned',()=>{
     expect(bannedTurns(middleOf(driven.filter(l=>l.metres>8)),bans)).toEqual([]);
   },120_000);
 
+  it('the examiner still counts a road that may not be turned into: the learner sees it',()=>{
+    const place=parseLocation(goodmayes),free=new RoadNetwork(place),p=place.spawn,start=free.locate(p.position.x,p.position.z,p.headingDeg*Math.PI/180)!;let told=0;
+    for(let seed=1;seed<=200&&told<3;seed++){
+      const way=free.plan(start,2500,seed),i=way.steps.findIndex(s=>/^Take the second road on the (left|right)/.test(s.say));if(i<0)continue;
+      const {say,to,distance}=way.steps[i]!,leg=way.legs.findIndex((l,k)=>l.road===to.road&&k>0&&Math.abs(way.legs.slice(0,k).reduce((n,x)=>n+Math.abs(x.to-x.from),0)-distance)<1),from=way.legs[leg-1]!;
+      // Each side road it passes on the way there banned, one by one: where the one counted is, it is still "the second".
+      const bans=place.roads.flatMap(r=>[r.centreline[0]!,r.centreline.at(-1)!].flatMap((e,end)=>{const at=sampleRoad(from.road,e.x,e.z);
+        return r!==from.road&&r!==to.road&&at.distance<7&&(at.along-from.from)*from.dir>4&&(from.to-at.along)*from.dir>4?[[wayKey({road:from.road,dir:from.dir,from:at.along}),wayKey({road:r,dir:end?-1:1,from:end?free.length(r):0})]]:[]}));
+      if(!bans.length)continue;
+      const net=new RoadNetwork({...place,bannedTurns:bans}),again=net.plan(start,Math.max(1,distance),1,{forced:way.legs.slice(1,leg+1).map(l=>({road:net.location.roads.find(r=>r.id===l.road.id)!,dir:l.dir}))});
+      expect(again.steps.find(s=>s.to.road.id===to.road.id&&Math.abs(s.distance-distance)<1)?.say.toLowerCase()).toContain(say.toLowerCase().slice(1));told++;
+    }
+    expect(told).toBeGreaterThan(0);
+  },60_000);
+
   it('a signal for one is not followed: Barnstaple, back out of Chaddiford Lane',async()=>{
-    const {net,place}=await placeOf('Barnstaple','centres/barnstaple'),free=new RoadNetwork({...place,bannedTurns:undefined});let there=0;
+    const {net,place}=await placeOf('Barnstaple','centres/barnstaple');expect(place.bannedTurns?.length).toBeGreaterThan(0);
+    const free=new RoadNetwork({...place,bannedTurns:undefined});let there=0;
     for(const [from,to] of place.bannedTurns!.filter(w=>w.length===2)){
       const [id,way,at]=from!.split('|') as [string,string,string],dir=+way as 1|-1,road=net.location.roads.find(r=>r.id===id)!,pos={road,dir,along:Math.max(0,Math.min(net.length(road),+at-dir*30))};
       const takes=(n:RoadNetwork,turn:'left'|'right')=>{const [a,b]=n.wayAhead(pos,turn).legs;return !!b&&Math.round(a!.to)===+at&&`${b.road.id}|${b.dir}|${Math.round(b.from)}`===to};

@@ -498,6 +498,8 @@ const AS_IT_STANDS=.1;
 /** One of two turning across each other backs this far for the other (metres), waits for it so long (seconds) or until it is this far
  * off (metres). */
 const ACROSS_BACK=6,ACROSS_WAITS=12,ACROSS_GONE=16;
+/** Two are side on to each other with the cosine between their headings under this. */
+const SIDE_ON=.5;
 /** A road out of a junction shorter than this (metres) is looked past for where it leads. */
 const SHORT_WAY_OUT=60;
 /** Traffic let on ahead of the learner is out of each circle kept clear this long (seconds) before anyone comes into it: the
@@ -2800,7 +2802,13 @@ export class Traffic implements SimModule{
     // (The one in the way first; where that did not do, itself.)
     const backer=(d.tries===1?[held,d]:[d,held]).find(x=>x.leg.road&&x.s>BACK_ROOM||this.backsRound(x));
     if(!backer)d.waved=6;
-    else if(!backer.yieldTo)backer.backing={for:(backer===d?held:d).car.id,moved:0,least};
+    else if(!backer.yieldTo){
+      const other=backer===d?held:d;
+      // (For a long one side on to it, turning in where it stands: out of all of its turn, and there until it is round. Three metres back
+      // and straight on again, the two met in the same place a second time.)
+      const swings=isLong(other.car.kind)&&Math.abs(Math.cos(other.car.pose.heading-backer.car.pose.heading))<SIDE_ON;
+      backer.backing={for:other.car.id,moved:0,least:swings?ACROSS_BACK:least};
+    }
   }
   /** Two tangled on a junction where neither can back: the one in front slips by, and the other stands until it is clear. (Both
    * let go at once, they drove off side by side, one inside the other.) */
