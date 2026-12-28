@@ -528,8 +528,10 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(493.9,-292.4),
       starts:[{actor:'mouth-pedestrian',at:p(493.9,-292.4),delay:0}],
       endAt:p(590.7,-320),
+      // (And the way in to the test centre, a dead end: everyday cars that had gone in before the learner's stood in its way there.)
+      quietUntil:p(558.0,-434.7),
       // The end of Reservoir Road, and Clough Road up to it.
-      quiet:[{x:590,z:-290,radius:16},{x:562,z:-287,radius:16}],
+      quiet:[{x:590,z:-290,radius:16},{x:562,z:-287,radius:16},{x:573,z:-426,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(543.6,-287.7)},frame:{yaw:0,pitch:22},state:'On Clough Road, Reservoir Road ahead on the left.'},
         mouth:{pause:{kind:'stop',at:p(573.5,-284.9)},when:{actor:'mouth-pedestrian',at:p(590,-292.1)},frame:{yaw:10,pitch:30},
