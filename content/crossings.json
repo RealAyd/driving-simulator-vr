@@ -533,5 +533,6 @@
   "forge-lane-29156332": {"node": 3810877400, "along": 1.6, "long": 103.2, "lights": "alone"},
   "forge-lane-377699898": {"node": 26693925, "along": 1.6, "long": 19.5, "lights": "alone"},
   "elwick-road-1449549728": {"node": 320694734, "along": 1.6, "long": 54.5, "lights": "alone"},
-  "mealhouse-lane-1254670637": {"node": 6481173013, "along": 20.5, "long": 25}
+  "mealhouse-lane-1254670637": {"node": 6481173013, "along": 20.5, "long": 25},
+  "oxford-road-900767752": {"node": 8367270249, "along": 20.2, "long": 25.9, "lights": "out"}
 }
