@@ -37,3 +37,17 @@ it('with the way straight on closed too, the learner\'s own road is not chosen a
     if(to)expect(traffic.goesOn(d,learner),`let in, to ${to.road!.name}`).toBe(false);
   }
 },60_000);
+
+it('one let in by a hair is not one that meets the learner once it is beside it (Chertsey 1)',async()=>{
+  const {traffic,learner,ways,on,d}=await widnes();
+  Object.assign(d,{upcoming:on('Ditchfield Road'),goes:undefined,via:undefined,s:d.leg.lengths.at(-1)!-10});traffic.place(d);
+  // (A way beside its own, nearer by 10 cm each time it is asked.)
+  const way=traffic.wayAhead(d,60),p=way[4]!,q=way[5]!,l=Math.hypot(q.x-p.x,q.z-p.z),n={x:-(q.z-p.z)/l,z:(q.x-p.x)/l};
+  const beside=(m:number)=>{ways.splice(0,ways.length,{x:p.x+n.x*m,z:p.z+n.z*m,t:0});d.goesAge=9;return traffic.goesOn(d,learner)};
+  let edge=4;d.goes=undefined;
+  while(edge>1){d.goes=undefined;if(!beside(edge))break;edge-=.05}
+  d.goes=undefined;expect(beside(edge+.1)).toBe(true);
+  expect(beside(edge-.1),'let in, and a little nearer').toBe(true);
+  expect(beside(edge-.6),'much nearer').toBe(false);
+  expect(beside(edge+.1),'held, and as it was at first').toBe(false);
+},60_000);

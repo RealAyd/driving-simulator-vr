@@ -1258,7 +1258,9 @@ export class Traffic implements SimModule{
       if(d.upcoming===null&&kept||!this.knowsWay(d,learner)||this.turnsInBy(d.leg,d.upcoming,learner)){d.goes='meets';d.goesAge=0;return false}
       // (One held is let on only with a little more room. Its way and the learner's just about 2.6 m apart, the answer changed several times a
       // second, and at each "never" it crept on, until it stood in the circle with nothing to hold it: Malton 1, Peasey Hills Road.)
-      d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH),d.car,d.car.speed,Math.max(d.leg.cruise*.8,1),d.goes==='meets'?HELD_APART:0);d.goesAge=0;
+      // (And one let in is stopped only by that much less: a cyclist going by 2 m off was one that meets the learner once it was beside it. Chertsey 1.)
+      const more=d.goes==='meets'?HELD_APART:d.goes&&this.inQuiet(d.car.pose.position)?-HELD_APART:0;
+      d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH),d.car,d.car.speed,Math.max(d.leg.cruise*.8,1),more);d.goesAge=0;
       // (Its lights red: it will not be through before anyone.)
       if(d.goes==='before'&&d.red)d.goes='meets';
     }
