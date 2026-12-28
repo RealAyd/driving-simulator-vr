@@ -959,15 +959,15 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
       title:'Pedestrian stepping out',
       where:'Currie Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(131.8,85.1),
-      starts:[{actor:'currie-pedestrian',at:p(131.8,85.1),delay:0}],
-      endAt:p(32.1,26.1),
-      quiet:[{x:78,z:52,radius:24}],
+      instructAt:p(121.9,78.4),
+      starts:[{actor:'currie-pedestrian',at:p(121.9,78.4),delay:0}],
+      endAt:p(22.2,19.3),
+      quiet:[{x:67.1,z:46.9,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(110.3,70.2)},when:{actor:'currie-pedestrian',at:p(74.6,42.6)},frame:{yaw:0,pitch:28,shift:-4},state:'On Currie Road.'},
+        approach:{pause:{kind:'moving',at:p(99.9,64.2)},when:{actor:'currie-pedestrian',at:p(63.6,37.3)},frame:{yaw:0,pitch:28,shift:-4},state:'On Currie Road.'},
         held:{
-          pause:{kind:'stop',at:p(85,54.1)},
-          when:{actor:'currie-pedestrian',at:p(68.4,52.8)},
+          pause:{kind:'stop',at:p(73.9,49.6)},
+          when:{actor:'currie-pedestrian',at:p(57.7,47.7)},
           frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'
         }

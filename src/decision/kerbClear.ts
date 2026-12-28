@@ -45,9 +45,16 @@ import data from './kerbClear.json';
  * between the learner and someone stepping out, blackburn-with-darwen-route-1; a dark car right behind them, scarborough-, ipswich-,
  * newton-abbot-, newport-gwent-, ullapool-, kirkcaldy-, burgess-hill- and newtownards-route-1. Taken away, as at none of four places
  * further along did the traffic get by the learner in every drive: halifax-route-1 (10.5, 66.5), which hid them.
+ * Beside or just past where the learner waits for someone crossing, so that it stood out over the middle to pass them (28 December
+ * 2026): kirkcaldy-route-1 (-595.5, 548.6); middlesbrough-route-1 (-197.3, -268.5), (-191.1, -252);
+ * ludlow-route-1 (214, 370.3), (223.6, 366.9), (241.7, 361.1), (265.7, 355.9); leicester-cannock-street-route-1 (135.4, 234.3), (131.6, 249.9).
+ * Right behind them: newton-abbot-route-1 (-64.9, -231.4).
  * A garden hedge or wall of the app's own there is cut low: kings-lynn-route-1 (-1027.2, -993.7), before someone at the Tennyson Avenue lights.
+ * Behind where the learner waits to turn out of Muir Wood Road, one lane left beside them: the queue behind it stood there, the cars turning
+ * in stood for the queue, and the learner for those, 53 s: edinburgh-currie-route-1 (658.5, -246.3), (671.4, -232.5).
  * Where oncoming traffic going out round it met a question's own car, or the learner's: dumbarton-route-1 (-179.1, -548.5);
  * yeovil-route-1 (-229.7, -924.5), on the bend of Higher Eastern Hill;
+ * redhill-aerodrome-route-1 (-778.2, -164.4), on Three Arch Road;
  * morden-route-1 (105.4, 307.9), (110.1, 305.8), at the mouth of Hartland Road, where a bus turning in stood for the queue coming out, the learner
  * behind it for 47 s, and (79.9, 281.5), (84.3, 292.4), (86.1, 297.2), just before it (with these left, the jam was there);
  * nottingham-colwick-route-1, all eleven, along Private Road No. 3 (with some of them gone the jam was at the next);
@@ -60,7 +67,9 @@ import data from './kerbClear.json';
  * all on Waterside Road, and (-83.5, 93.1), (-101.3, 106.7) on Old Farm Road;
  * nuneaton-route-1 (164.9, 106.2), (142.5, 89.6), and (549.9, -158.8), (191.6, 102.8), just inside roads the learner meets others at;
  * larne-route-1 (482.4, 52.9), at the mouth of Meetinghouse Street; plymouth-route-1 (-9.6, -384.6), the first of four, where one
- * after another came through and the car ahead of the learner's never had its turn.
+ * after another came through and the car ahead of the learner's never had its turn;
+ * lowestoft-mobbs-way-route-1 (-982.6, -394.4) to (-936.4, -412.1), just past the end of Wood Lane: one going round them met a question's own car;
+ * leicester-wigston-route-1 (-765.5, 949.2), (-745.7, 942.3), just past the end of Sycamore Street: a stream past them held the learner there.
  * Over the middle to pass them, a question's own car stood nose to nose with one turning out of Henlow Road:
  * birmingham-kings-heath-route-1 (289, -251.8), (304.3, -243.3).
  */

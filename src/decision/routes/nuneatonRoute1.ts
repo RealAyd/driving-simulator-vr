@@ -426,14 +426,14 @@ export const NUNEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Earls Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(363.8,-253.2),
-      starts:[{actor:'earls-pedestrian',at:p(363.8,-253.2),delay:0}],
-      endAt:p(283.9,-197.3),
-      quiet:[{x:311,z:-224,radius:26}],
+      instructAt:p(319.3,-232.4),
+      starts:[{actor:'earls-pedestrian',at:p(319.3,-232.4),delay:0}],
+      endAt:p(247.6,-163.2),
+      quiet:[{x:274.9,z:-189.5,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(352.0,-251.2)},when:{actor:'earls-pedestrian',at:p(311.8,-223.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(311.2,-223.6)},when:{actor:'earls-pedestrian',at:p(275.8,-188.6)},frame:{yaw:0,pitch:28},
           state:'On Earls Road.'},
-        held:{pause:{kind:'stop',at:p(323.2,-235.6)},when:{actor:'earls-pedestrian',at:p(308.7,-226.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(287.7,-200.6)},when:{actor:'earls-pedestrian',at:p(272.4,-191.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
