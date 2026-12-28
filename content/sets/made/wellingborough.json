@@ -1,0 +1,16 @@
+{
+ "centre": "wellingborough",
+ "scene": "wellingborough-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "wellingborough-2",
+   "why": "measured: hardwick-zebra [picture] approach: 21 pixels high on a phone, under 24"
+  }
+ ],
+ "minutes": 155,
+ "on": "169b1eda9"
+}
