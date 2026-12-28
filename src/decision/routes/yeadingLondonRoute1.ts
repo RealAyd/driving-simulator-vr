@@ -32,8 +32,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'yeading-fork-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-316.9,160.2)},when:{actor:'yeading-lane-car',at:p(-320.8,132.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Yeading Fork, at the edge of Yeading Lane.'}},
-  'yeading-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-337.3,-105.1)},when:{actor:'oncoming-car',at:p(-330.9,-150.0)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right into Willow Tree Lane. The lights are green.'}},
+  'yeading-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-336.9,-82.3)},when:{actor:'oncoming-car',at:p(-328.2,-164.7)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Willow Tree Lane lights on green.'}},
   'parkway-roundabout-back':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(196.0,81.9)},when:{actor:'ring-car-2',at:p(193.2,110.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'cygnet-mini':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(248.3,216.7)},when:{actor:'centre-pedestrian',at:p(220.9,249.0)},frame:{yaw:20,pitch:44,shift:4},
@@ -54,7 +54,7 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PARKWAY_RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'yeading-lane-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(YEADING_LANE_CAR)},
-    {id:'oncoming-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(ONCOMING_CAR)},
     {id:'willow-tree-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WILLOW_TREE_PEDESTRIAN)},
     {id:'ring-car-2',name:'black car',colour:'#1f2328',speed:8,path:pts(PARKWAY_RING_CAR_2)},
     {id:'centre-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CENTRE_PEDESTRIAN)}
@@ -303,12 +303,13 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       where:'Yeading Lane at the Willow Tree Lane lights, right into Willow Tree Lane',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-321.2,76.8),
-      // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(-332.9,-47.4),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 50 m short of where the two would meet, it is still 10 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'oncoming-car',at:p(-330.4,-29.8),delay:0}],
       lights:p(-337.6,-93.1),lightsAll:true,
       endAt:p(-303.3,-110.2),
       // The junction, Yeading Lane to the north, where the oncoming car comes from, and Willow Tree Lane.
-      quiet:[{x:-335,z:-112,radius:22},{x:-331,z:-150,radius:20},{x:-303,z:-110,radius:14}],
+      quiet:[{x:-335,z:-112,radius:22},{x:-331,z:-150,radius:20},{x:-303,z:-110,radius:14},{x:-327,z:-171,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-332.9,-47.4)},frame:{yaw:0,pitch:20},state:'Approaching the Willow Tree Lane lights on green.'},
         centre:{pause:{kind:'stop',at:p(-337.3,-105.1)},when:{actor:'oncoming-car',at:p(-330.9,-150.0)},frame:{yaw:0,pitch:32},

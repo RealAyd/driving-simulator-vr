@@ -40,8 +40,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'lower-bents-ahead':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(257.7,282.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Lower Bents Lane lights. They are red.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'ashton-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-154.2,413.2)},when:{actor:'srw-car',at:p(-181.6,423.2)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction to turn right on to Ashton Road. The lights are green.'}},
+  'ashton-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-137,404.1)},when:{actor:'srw-car',at:p(-197.5,435.9)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Ashton Road lights on green.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
   'test-centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-335.6,-425.6)},when:{actor:'oncoming-car',at:p(-360.5,-425.4)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Lingard Lane to turn right into the test centre.'}}
@@ -69,7 +69,7 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     // Along Stockport Road East from behind the car at the kerb, out round it, and on east.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'srw-car',name:'red car',colour:'#dc2626',speed:9,path:pts(SRW_CAR)},
+    {id:'srw-car',name:'red car',colour:'#dc2626',speed:8,path:pts(SRW_CAR)},
     {id:'oncoming-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(LINGARD_CAR)}
   ],
   challenges:[
@@ -450,8 +450,9 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Stockport Road West at the Ashton Road lights, right on to Ashton Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-8,356),
-      // (Set going as the car comes up to the lights, so it comes over the junction as the car waits to turn.)
-      starts:[{actor:'srw-car',at:p(-8,356),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 42 m short of where the two would meet, it is still 6 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'srw-car',at:p(-33,364.3),delay:0}],
       lights:p(-145.8,409.2),lightsAll:true,
       endAt:p(-174.1,359.7),
       // (And Ashton Road north to the Bredbury Interchange, kept clear until the car is round its north roundabout: in
