@@ -7,6 +7,7 @@ import {joinsJunction,throughMini,type MiniRoundabout} from '../world/miniRounda
 import {layoutRoundabouts} from '../world/roundaboutLayout';
 import {ahead as round,aroundRing,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {laneMiddle,lanesFor,lanesOn,roundPoints} from '../world/roadLanes';
+import {bannedAt,bannedNext,wayKeyOf,type Banned} from '../world/bannedTurns';
 import {closedEnd} from '../world/closedEnds';
 import {junctionMouths} from '../world/junctionControls';
 import {drivingView,halfArms} from '../world/roundabouts';
@@ -49,6 +50,8 @@ export interface TrafficCar{id:string;kind:'car'|'bus'|'cycle'|'motorbike'|WorkK
   indicating?:'left'|'right'|'off';
   /** Pulled in and parked at the end of a cul-de-sac (or behind one parked there): not traffic standing about. */
   parked?:boolean}
+/** A leg, with what may not follow it. */
+const after=(leg:Leg,next:Banned|true|undefined):Leg=>next instanceof Map?{...leg,next}:leg;
 interface Leg{points:Vec2[];lengths:number[];road:Road|null;dir:1|-1;cruise:number;lane:number;
   /** The road after it, chosen before the car is on it (a short one: null, no way on). */
   then?:Leg|null;
@@ -58,6 +61,8 @@ interface Leg{points:Vec2[];lengths:number[];road:Road|null;dir:1|-1;cruise:numb
   thenVia?:{to:Leg;leg:Leg};
   /** The node this leg ends at (a road end or a junction), or −1. */
   endNode:number;
+  /** What may not follow it: come on to by the first turn of a banned way of two or more (world/bannedTurns.ts). */
+  next?:Banned;
   /** Where it turns off into a side road part-way along (the leg ends there). */
   exit?:{road:Road;dir:1|-1}|undefined;
   /** Where on the road the leg ends (metres along the road's own direction). */
@@ -757,7 +762,7 @@ export class Traffic implements SimModule{
     // (As the scene has them: the place as driven, below, has no islands.)
     this.bollards=layoutRoundabouts(place).bollards;
     // The place as driven: a roundabout's ring is one junction, gone round clockwise.
-    const location=this.location=drivingView(place);
+    const location=this.location=drivingView(place);this.banned=bannedAt(place.bannedTurns);
     this.halfArms=halfArms(place);
     this.passing=passingRoads(place);
     this.zebraLines=zebraLines(place);
@@ -1282,12 +1287,12 @@ export class Traffic implements SimModule{
       // (Nor into a dead end too short to stand in: parked there, its back was across the road it came off, for good.)
       if(roadLength(e.road)<STANDING_ROOM&&!this.waysOn(this.probe(e.road,e.dir),kind).length||this.leadsBack(e.road,e.dir,road))continue;
       // (Nor into a cul-de-sac behind another: it would stand in the mouth of it, behind the one parked at its end.)
-      if((this.rand()<.3||back)&&(this.keepsGoing(e.road,e.dir)||!this.drivers.some(o=>o.car.visible&&o.leg.road===e.road))){a1=e.along;exit={road:e.road,dir:e.dir};break}
+      if((this.rand()<.3||back)&&this.turnBanned(road,dir,e.along,e)!==true&&(this.keepsGoing(e.road,e.dir)||!this.drivers.some(o=>o.car.visible&&o.leg.road===e.road))){a1=e.along;exit={road:e.road,dir:e.dir};break}
     }
     // Where the road's own end leads nowhere and is only a few metres on, by the last side road off it that does: a car stood parked at the end, just past the
     // turning, in front of the learner about to take it.
     if(!exit&&!bus&&!this.options.careful&&this.sideRoads.get(road)?.length&&!this.waysOn(this.probe(road,dir),kind).some(o=>roadLength(o.road)>=STANDING_ROOM||this.waysOn(this.probe(o.road,o.dir),kind).length>0)){
-      const last=this.sideRoads.get(road)!.filter(e=>(e.along-a0)*dir>10&&(a1-e.along)*dir<STUB_END&&this.keepsGoing(e.road,e.dir)&&!this.closedTo(e.road,e.dir)&&!this.privateWay(e.road)).sort((p,q)=>dir*(q.along-p.along))[0];
+      const last=this.sideRoads.get(road)!.filter(e=>(e.along-a0)*dir>10&&(a1-e.along)*dir<STUB_END&&this.keepsGoing(e.road,e.dir)&&!this.closedTo(e.road,e.dir)&&!this.privateWay(e.road)&&this.turnBanned(road,dir,e.along,e)!==true).sort((p,q)=>dir*(q.along-p.along))[0];
       if(last){a1=last.along;exit={road:last.road,dir:last.dir}}
     }
     // At a roundabout bigger than a mini: from and to the ring's edge, not its middle line (the way round begins and
@@ -1898,11 +1903,18 @@ export class Traffic implements SimModule{
     return !this.ends[this.roadNodes.get(road)![dir>0?1:0]]!.some(e=>other(e.road))&&!this.location.roads.some(r=>other(r)&&this.nearBox(r,end,7)&&sampleRoad(r,end.x,end.z).distance<=7);
   }
 
+  /** Turns banned here (Location.bannedTurns). */
+  private readonly banned:Banned;
+  /** Whether turning off a road (driven `dir`, at `along`) into another is banned; if not, what may not follow it. */
+  private turnBanned(road:Road,dir:1|-1,along:number,to:{road:Road;dir:1|-1;at?:number},next?:Banned):Banned|true|undefined{
+    return this.banned.size?bannedNext([this.banned.get(wayKeyOf(road,dir,along)),next],wayKeyOf(to.road,to.dir,to.at??(to.dir>0?0:roadLength(to.road)))):undefined;
+  }
+
   /** The ways on at the end of a leg (none: a dead end, such as a road leaving the area, or only a U-turn). */
   private waysOn(leg:Leg,kind:TrafficCar['kind'],overClosed=false):Array<{road:Road;dir:1|-1;at?:number;make:()=>Leg}>{
     const bus=isLong(kind);
     if(!leg.road)return [];
-    if(leg.exit){const exit=leg.exit;return [{road:exit.road,dir:exit.dir,make:()=>this.legOf(exit.road,exit.dir,undefined,kind)}]}
+    if(leg.exit){const exit=leg.exit,next=this.turnBanned(leg.road,leg.dir,leg.endAlong!,exit,leg.next);return [{road:exit.road,dir:exit.dir,make:()=>after(this.legOf(exit.road,exit.dir,undefined,kind),next)}]}
     // (Bollards, or only a path on: over the kerb there, cars came out on to the road beyond. Farnborough 2, Farnborough Road.)
     if(!overClosed&&this.shut(leg.road,leg.dir))return [];
     const end=leg.points.at(-1)!;
@@ -1938,6 +1950,11 @@ export class Traffic implements SimModule{
     if(this.waysAlong(leg.road).length===1){
       const off=this.roadNodes.get(leg.road)![leg.dir>0?0:1];
       if(this.nodes[off]?.junction)options=options.filter(o=>!(this.waysAlong(o.road).length===1&&this.roadNodes.get(o.road)![o.dir>0?1:0]===off&&roadLength(o.road)<SHORT_WAY_OUT));
+    }
+    // Nor by a turn the map says is banned, where there is any other way on.
+    if(this.banned.size&&!overClosed){
+      const at=leg.dir>0?roadLength(leg.road):0,rule=new Map(options.map(o=>[o,this.turnBanned(leg.road!,leg.dir,at,o,leg.next)])),may=options.filter(o=>rule.get(o)!==true);
+      if(may.length)options=may.map(o=>{const next=rule.get(o);return next instanceof Map?{...o,make:()=>after(o.make(),next)}:o});
     }
     // Never into a private way (a test centre's way in, built only for the drive that starts there).
     // (The road a drive starts on is a way on where it is the only one: a main road, as often as not. Cars stood at it as at a

@@ -4,6 +4,7 @@ import {leftLane} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {joinsJunction} from '../world/miniRoundabout';
+import {bannedAt,bannedNext,wayKeyOf,type Banned} from '../world/bannedTurns';
 import runsOut from '../../content/freeDriveWays.json';
 import {ahead as roundFrom,project,ringLanes,type RingLanes} from '../world/roundaboutLanes';
 import {Boxes,Spots} from '../world/spots';
@@ -27,8 +28,6 @@ export interface RoadPos{road:Road;dir:1|-1;along:number;
   fit?:{distance:number;alignment:number};
   /** Come on to it by the first turn of a banned way of two or more (a turn back over a gap between two carriageways): what may not follow. */
   next?:Banned|undefined}
-/** Ways on that are banned, by the way (wayKey): `true`, or what may not follow it. */
-type Banned=ReadonlyMap<string,Banned|true>;
 export interface RouteStep{
   /** What the examiner says. */
   say:string;
@@ -100,7 +99,7 @@ const TURNS_INTO_PER_3KM=2;
 /** How far the way has turned over the last junctions, each straight after the one before (radians), and the leg to the last. */
 export interface Behind{swing:number;leg?:RouteLeg}
 /** A way taken at a junction: the road, the way along it and where it is joined. */
-export const wayKey=(o:{road:Road;dir:1|-1;from:number})=>`${o.road.id}|${o.dir}|${Math.round(o.from)}`;
+export const wayKey=(o:{road:Road;dir:1|-1;from:number})=>wayKeyOf(o.road,o.dir,o.from);
 const NONE:ReadonlySet<string>=new Set();
 /** Ways a free drive does not take of itself, by place: the road and the direction driven (content/freeDriveWays.json). A signal for one is followed. */
 const RUNS_OUT=runsOut as Readonly<Record<string,readonly string[]>>;
@@ -131,17 +130,10 @@ export class RoadNetwork{
   /** The place as driven: a roundabout's ring is one junction (drivingView). */
   readonly location:Location;
   /** (And as it is built.) */
-  constructor(readonly place:Location){
+  /** `asWritten`: with the turns that are banned, for a set's way, which is its own, and to settle a place. */
+  constructor(readonly place:Location,asWritten=false){
     const location=this.location=drivingView(place);
-    // (Each a junction and the ways on from there, in turn: from which road, where along it, then each road taken.)
-    for(const way of place.bannedTurns??[]){
-      let at=this.banned as Map<string,Banned|true>;
-      for(const [i,k] of way.entries()){
-        if(i===way.length-1){at.set(k,true);break}
-        const on=at.get(k);if(on===true)break;
-        const next=(on??new Map()) as Map<string,Banned|true>;at.set(k,next);at=next;
-      }
-    }
+    if(!asWritten)this.banned=bannedAt(place.bannedTurns);
     for(const j of location.junctions){this.nodes.push({x:j.position.x,z:j.position.z,junction:true,radius:j.radius});this.ends.push([])}
     const NODE=3,met=new Spots<Vec2&{i:number}>(NODE);
     const nodeAt=(p:Vec2)=>{
@@ -222,9 +214,8 @@ export class RoadNetwork{
     const here=this.banned.get(wayKey({road:d.road,dir:d.dir,from:d.along})),rules=[here,next].filter((r):r is Banned=>r instanceof Map);
     if(!rules.length)return d;
     const options=d.options.flatMap(o=>{
-      const on=rules.map(r=>r.get(wayKey(o))).filter(r=>r!==undefined);
-      if(on.includes(true))return [];
-      return on.length?[{...o,next:new Map(on.flatMap(r=>[...(r as Banned)]))}]:[o];
+      const next=bannedNext(rules,wayKey(o));
+      return next===true?[]:next?[{...o,next}]:[o];
     });
     if(options.length===d.options.length&&options.every((o,i)=>o===d.options[i]))return d;
     const straight=d.straight&&options.find(o=>wayKey(o)===wayKey(d.straight!))||null;
@@ -234,10 +225,10 @@ export class RoadNetwork{
   after(legs:readonly RouteLeg[]):Banned|undefined{
     let next:Banned|undefined;
     for(let i=1;this.banned.size&&i<legs.length;i++){
-      const a=legs[i-1]!,b=legs[i]!,k=wayKey({road:b.road,dir:b.dir,from:b.from}),on=[this.banned.get(wayKey({road:a.road,dir:a.dir,from:a.to})),next].flatMap(r=>{const m=r instanceof Map?r.get(k):undefined;return m instanceof Map?[...m]:[]});
+      const a=legs[i-1]!,b=legs[i]!,k=wayKey({road:b.road,dir:b.dir,from:b.from}),on=bannedNext([this.banned.get(wayKey({road:a.road,dir:a.dir,from:a.to})),next],k);
       // (The same road in two pieces, up to here and on: still on it.)
       if(a.road===b.road&&a.dir===b.dir)continue;
-      next=on.length?new Map(on):undefined;
+      next=on===true?undefined:on;
     }
     return next;
   }

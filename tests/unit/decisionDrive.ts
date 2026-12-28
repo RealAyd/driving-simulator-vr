@@ -26,6 +26,7 @@ import {lookFirst} from '../../src/actors/stepOut';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import landmarks from '../../content/landmarks.json';
 import {giveLanes} from '../../src/world/roadLanes';
+import {loadBannedTurns} from '../../src/world/bannedTurns';
 import roadLanes from '../../content/roadLanes.json';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import {outOfSight,picturedAt} from '../../src/decision/busy';
@@ -54,6 +55,7 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   rightBuildings(place,landmarks as unknown as Landmarks);giveLanes(place,roadLanes);
+  const banned=await loadBannedTurns(route.scene);if(banned)place.bannedTurns=banned;
   place.blocks.push(...routeBlocks(route));
   if(route.works)place.works=route.works.map(w=>({...w}));
   finishPlace(place,{scene:route.scene,routes:ALL_ROUTES.filter(r=>r.scene===route.scene),clear});
