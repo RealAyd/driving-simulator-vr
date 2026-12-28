@@ -4,6 +4,7 @@ import {centreMap} from '../../src/generator/centreMaps';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {surfaceAt} from '../../src/world/roadGeometry';
+import {auditDrive} from '../stress/freeDriveAudit';
 import {openFreeDrive} from './freeDrivePlace';
 
 /**
@@ -65,5 +66,23 @@ describe('a free drive with no signal given',()=>{
       expect(r.bad,centre).toEqual([]);
       expect(r.stood,centre).toBe(0);
     }
+  },120_000);
+  it('does not turn back round the tip of an island with another way that leads on (Norwich, Green Lane; Blackpool, Squires Gate Lane)',async()=>{
+    for(const [centre,seconds] of [['Norwich (Peachman Way)',60],['Blackpool',90]] as const){
+      const wide=auditDrive(await openFreeDrive(centre,centreMap(centre)),1,seconds).faults.filter(f=>/kerb|leaves the road/.test(f.what));
+      expect(wide.map(f=>f.where),centre).toEqual([]);
+    }
+  },120_000);
+  it('does turn back there where the car keeps to its way round, though that way runs close by the edge after it (Bishops Stortford)',async()=>{
+    const {net,kerb,furniture}=await openFreeDrive('Bishops Stortford',centreMap('Bishops Stortford')),assist=new FreeDriveAssist(net,[...kerb,...furniture],LEARNER_CAR);
+    // (Before the island, and round its tip.)
+    let car:VehicleState={position:{x:-583,y:0,z:-692},heading:Math.atan2(1,-3),speed:5,steerAngle:0},near=Infinity;
+    for(let t=0;t<20;t+=1/60){
+      assist.update(car as Pose,'off',car.speed);
+      const a=assist.assist,brake=Math.max(a.brakeFor(car as Pose,car.speed),assist.brakeForEnd(car as Pose,car.speed),assist.brakeForTurn(car as Pose,car.speed));
+      car=stepVehicle(car,{throttle:brake>0||car.speed>11.2?0:1,brake,steer:a.steer(car,car.speed)},LEARNER_CAR,1/60);
+      near=Math.min(near,Math.hypot(car.position.x+588,car.position.z+649));
+    }
+    expect(near).toBeLessThan(3);
   },120_000);
 });

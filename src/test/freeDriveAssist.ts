@@ -1,7 +1,7 @@
 import type {Pose,Vec2} from '../contracts';
 import type {KerbFootprint} from '../world/townscape';
 import {SteeringAssist} from '../vehicle/steeringAssist';
-import type {VehicleParams} from '../vehicle/kinematics';
+import {stepVehicle,type VehicleParams,type VehicleState} from '../vehicle/kinematics';
 import type {IndicatorState} from '../vehicle/indicators';
 import {wayKey,type RoadNetwork,type RoadPos,type RouteLeg} from './route';
 import {ownWay} from './ownWay';
@@ -23,7 +23,7 @@ export class FreeDriveAssist{
   /** Where (along the path) the signalled turning is, if the path takes one. */
   private turnAt:number|null=null;
 
-  constructor(private readonly net:RoadNetwork,private readonly parked:readonly KerbFootprint[],params:VehicleParams){
+  constructor(private readonly net:RoadNetwork,private readonly parked:readonly KerbFootprint[],private readonly params:VehicleParams){
     // (The assistance slows the car for the bends itself, brakeFor: each is taken at the speed it will have there, not cut early.)
     this.assist=new SteeringAssist([{x:0,z:0},{x:0,z:1}],params,SLOWING);
   }
@@ -205,6 +205,7 @@ export class FreeDriveAssist{
     // there instead of running wide off the road.
     const avoid=new Set<string>();
     let turnAt:number|null=null,ends=false,path:Vec2[]=[],legs:RouteLeg[]=[],tight:number|null=null,furthest=-1;
+    let round:{path:Vec2[];legs:RouteLeg[];turnAt:number|null;ends:boolean;tight:number|null}|null=null;
     for(let tries=0;tries<OTHER_WAYS;tries++){
       const way=this.net.wayAhead(pos,turn,undefined,undefined,Math.max(0,Math.max(0,speed*speed-TURN_SPEED*TURN_SPEED)/(2*TURN_BRAKING)-room),avoid,true);
       const onRoad=(x:number,z:number)=>surfaceAt(this.net.location,x,z)?.kind==='carriageway';
@@ -213,23 +214,48 @@ export class FreeDriveAssist{
       const led=before.length?Math.max(0,nearest(all,pointAtAlong(pos.road,pos.along),leadOf(before))-ROUNDED):0,line=all.slice(led);
       // (Also where it goes off nearly back the way the car came at its very start: at the tip of that island.)
       const bad=line.length<2?null:!led&&turnsBack(heading,line)?0:tooTight(line);
+      // (One that turns back round the tip of an island so tightly that a wheel goes over the kerb: kept, but another that leads on with no such turn is
+      // taken instead, if there is one. Norwich, Green Lane.)
+      const tip=turn===null&&bad===null&&!way.ends?backRound(line):null,back=tip!==null&&this.runsWide(line,tip)?tip:null;
+      if(back!==null)round??={path:all,legs:along,turnAt:way.turnAt,ends:way.ends,tight:null};
       // The one that goes furthest before the car must stop (the first of those that lead on).
-      const goes=bad===0?SOME_WAY:bad!==null?pathLength(line.slice(0,bad+1)):way.ends?pathLength(line):Infinity;
+      const goes=back!==null?-1:bad===0?SOME_WAY:bad!==null?pathLength(line.slice(0,bad+1)):way.ends?pathLength(line):Infinity;
       if(goes>furthest){furthest=goes;({turnAt,ends}=way);path=all;legs=along;tight=bad===null?null:bad+led}
       // (The turning signalled is the driver's own choice; a bend before it, or with none to take, is not: signalling left off a
       // roundabout, the car stood for good before a hairpin back round its island. Chichester, The Street.)
-      if(bad===null&&!way.ends||way.turnAt!==null&&(bad===null||way.turnAt-TURN_AT<pathLength(line.slice(0,bad+1))))break;
+      if(bad===null&&!way.ends&&back===null||way.turnAt!==null&&(bad===null||way.turnAt-TURN_AT<pathLength(line.slice(0,bad+1))))break;
       // The turn that bends there: the leg beginning nearest to it.
       let into:RouteLeg|null=null,near=TURN_AT;
       // (Or, where it only ends, the road it ends in: another that leads on, if there is one.)
-      if(bad===null)into=way.legs.length>1?way.legs.at(-1)!:null;
-      else for(const leg of way.legs.slice(1)){const p=pointAtAlong(leg.road,leg.from),d=Math.hypot(p.x-line[bad]!.x,p.z-line[bad]!.z);if(d<near){near=d;into=leg}}
+      const turned=bad??back;
+      if(turned===null)into=way.legs.length>1?way.legs.at(-1)!:null;
+      else for(const leg of way.legs.slice(1)){const p=pointAtAlong(leg.road,leg.from),d=Math.hypot(p.x-line[turned]!.x,p.z-line[turned]!.z);if(d<near){near=d;into=leg}}
       // (Taken again for want of another: none is left there, so another way at the junction before. Hydebank, Hospital Road.)
       for(let k=into?way.legs.indexOf(into):0;into&&avoid.has(wayKey(into));)into=--k>0?way.legs[k]!:null;
       if(!into)break;
       avoid.add(wayKey(into));
     }
-    return {path,legs,turnAt,ends,tight};
+    return round&&(ends||tight!==null||furthest<Infinity)?round:{path,legs,turnAt,ends,tight};
+  }
+  /** Whether the car, driven along a path round the turn at one of its points at the speed it is taken at, cannot keep to it and has a wheel off
+   * the road for a moment. (A wheel off where the car does keep to the path is not the turn's doing: Bishops Stortford, Blyth.) */
+  private runsWide(path:readonly Vec2[],turn:number):boolean{
+    let from=turn;
+    for(let run=0;from>0&&run<TRY_FROM;from--)run+=Math.hypot(path[from]!.x-path[from-1]!.x,path[from]!.z-path[from-1]!.z);
+    let to=turn;
+    for(let run=0;to<path.length-1&&run<TRY_ON;to++)run+=Math.hypot(path[to+1]!.x-path[to]!.x,path[to+1]!.z-path[to]!.z);
+    const line=path.slice(from,to+1),a=line[0]!,b=line[1]!,steer=new SteeringAssist([...line],this.params,SLOWING);
+    let car:VehicleState={position:{x:a.x,y:0,z:a.z},heading:Math.atan2(b.x-a.x,-(b.z-a.z)),speed:ROUND_SPEED,steerAngle:0},off=0;
+    // (Steered ten times a second: finer, working out the steering was felt as a hitch.)
+    for(let t=0;t<TRY_ON/ROUND_SPEED;t+=.1){
+      const controls={throttle:car.speed<ROUND_SPEED?.5:0,brake:0,steer:steer.steer(car,car.speed)};
+      for(let k=0;k<2;k++)car=stepVehicle(car,controls,this.params,.05);
+      const s=Math.sin(car.heading),c=Math.cos(car.heading),{x,z}=car.position;
+      const over=[[1.3,-.75],[1.3,.75],[-1.3,-.75],[-1.3,.75]].some(([l,r])=>surfaceAt(this.net.location,x+s*l!+c*r!,z-c*l!+s*r!)?.kind!=='carriageway');
+      off=over&&offPath(line,x,z)>WIDE?off+.1:0;
+      if(off>.15)return true;
+    }
+    return false;
   }
   private planned=false;
   /** The signal given where the way it asks for could not be taken, and where that was. */
@@ -355,6 +381,33 @@ function tooTight(path:readonly Vec2[]):number|null{
     }
   }
   return null;
+}
+/** The point (its index) round which a path turns back, by more than ROUND_TIP radians within TIP_SPAN metres; null: none. */
+function backRound(path:readonly Vec2[]):number|null{
+  const along=[0],turned=[0];
+  for(let i=1;i<path.length;i++){
+    const a=path[i-1]!,b=path[i]!,c=path[i+1]??b;along.push(along[i-1]!+Math.hypot(b.x-a.x,b.z-a.z));
+    const d=c===b?0:Math.atan2(c.x-b.x,-(c.z-b.z))-Math.atan2(b.x-a.x,-(b.z-a.z));turned.push(turned[i-1]!+Math.atan2(Math.sin(d),Math.cos(d)));
+  }
+  for(let i=1,j=1;j<path.length;j++){
+    while(along[j]!-along[i]!>TIP_SPAN)i++;
+    for(let k=i;k<j;k++)if(Math.abs(turned[j]!-turned[k-1]!)>ROUND_TIP)return Math.round((k+j)/2);
+  }
+  return null;
+}
+const ROUND_TIP=2.1,TIP_SPAN=16;
+/** Such a turn is tried from this far before it to so far after (metres in all). */
+const TRY_FROM=12,TRY_ON=28;
+/** The car so far off its path (metres) is running wide of it. */
+const WIDE=.4;
+/** How far a place is from a path, metres. */
+function offPath(path:readonly Vec2[],x:number,z:number):number{
+  let least=Infinity;
+  for(let i=1;i<path.length;i++){
+    const a=path[i-1]!,b=path[i]!,dx=b.x-a.x,dz=b.z-a.z,k=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1)));
+    least=Math.min(least,Math.hypot(x-a.x-dx*k,z-a.z-dz*k));
+  }
+  return least;
 }
 /** Whether a path sets off more than BACK radians round from the way the car points, over its first metres. */
 function turnsBack(heading:number,path:readonly Vec2[]):boolean{
