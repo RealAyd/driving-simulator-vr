@@ -534,6 +534,9 @@ const ROOM_BY=.65,ROOM_FROM=24,LEARNER_ASKEW=1.5,TUCK=.55;
 const PASSING_FROM=30,PASSING=1.2,ROOM_EACH=.45;
 /** Waiting to turn right: clear of the learner's way by this much, looked at this far along it (metres). */
 const TURN_CLEAR=.35,TURN_SEES=130;
+/** A long one that swings out for a left turn waits for the learner's car due there within so long: its turn takes some seconds (seconds); and this far off its
+ * side, the most of these that there is room for (metres). */
+const SWING_SEES=6,SWING_CLEAR=[.95,.8,.65,.5,TURN_CLEAR];
 /** One on the learner's way (metres to the side of it), so far ahead (metres), leads it. */
 const ON_WAY_SIDE=1.2,ON_WAY_FAR=80;
 /** Crossing the learner's way unmarked: looked for so far ahead (metres), for a learner due there so soon (seconds), the two ways at more than about 45 degrees. */
@@ -3481,8 +3484,10 @@ export class Traffic implements SimModule{
       // Glasgow Baillieston 2, pattern 52.)
       const swings=!!d.leg.road&&!d.waved&&remaining<LINE_LOOKAHEAD&&this.swingsOut(d);
       if(swings&&planned&&learner.speed>1){
-        const toStop=this.shortOf(d,planned,remaining+car.halfLength,learner.speed*SAFE_GAP);
-        if(toStop!==null&&toStop<Infinity){target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,toStop-.3)));if(toStop<4)why='learner passing'}
+        // (Where, by all of the learner's way; whether, by what of it the learner is on within SWING_SEES. With the room the learner's car goes by one
+        // standing with, or as much of it as the road has here: with less that stood too, for 33 s: pattern 77.)
+        const most=remaining+car.halfLength,clear=SWING_CLEAR.find(c=>this.shortOf(d,planned,most,TURN_SEES,c)!==null),toStop=clear===undefined?null:this.shortOf(d,planned,most,TURN_SEES,clear);
+        if(toStop!==null&&toStop<Infinity&&this.shortOf(d,planned,most,learner.speed*SWING_SEES,clear)!==Infinity){target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,toStop-.3)));if(toStop<4)why='learner passing'}
       }
       // (Where its road crosses the learner's way with no lines or lights for either, and the learner's car is about to come through: short of it. Neither
       // looked for the other there, and they met at 9 and 11 m/s: Salisbury 1, Kelsey Road over Wessex Road.)
@@ -4339,11 +4344,11 @@ export class Traffic implements SimModule{
   }
 
   /** How far on it can go, up to `most`, with its body out of the way the learner's car will take (Infinity where it does not come into that way; null: in it already). */
-  private shortOf(d:Driver,planned:{path:readonly Vec2[];s:number},most:number,sees=TURN_SEES):number|null{
+  private shortOf(d:Driver,planned:{path:readonly Vec2[];s:number},most:number,sees=TURN_SEES,clear=TURN_CLEAR):number|null{
     const {halfWidth,halfLength}=d.car,p=d.car.pose.position,theirs:Box[]=[],sums=routeSums(planned.path);
     for(let i=pieceAt(sums,planned.s);i<planned.path.length&&sums[i]!<=planned.s+sees;i++){
       const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
-      if(Math.hypot(b.x-p.x,b.z-p.z)<most+halfLength+6)theirs.push({id:'learner',cx:(a.x+b.x)/2,cz:(a.z+b.z)/2,heading:Math.atan2(b.x-a.x,a.z-b.z),halfW:.9+TURN_CLEAR,halfD:l/2});
+      if(Math.hypot(b.x-p.x,b.z-p.z)<most+halfLength+6)theirs.push({id:'learner',cx:(a.x+b.x)/2,cz:(a.z+b.z)/2,heading:Math.atan2(b.x-a.x,a.z-b.z),halfW:.9+clear,halfD:l/2});
     }
     const inWay=(k:number)=>{const q=this.bodyAt(d,d.s+k,d.lat);return theirs.some(o=>boxesOverlap({id:d.car.id,cx:q.x,cz:q.z,heading:headingFromDirection(q.dir),halfW:halfWidth,halfD:halfLength},o))};
     if(!theirs.length)return Infinity;

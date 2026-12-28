@@ -35,7 +35,7 @@ it('a bus that swings out for a left turn waits short of it for the learner comi
     }
     return {ahead,least:+least.toFixed(2),stood,round:d.leg.road?.id===side.id||!d.car.visible||near(d.car.pose.position)>20};
   };
-  const all=[30,35,40,45,50,55,60].map(run);
-  // (Its mirrors' width and more, as two pass on a road.)
-  for(const r of all){expect(r.least,`${r.ahead} m`).toBeGreaterThan(.3);expect(r.stood,`${r.ahead} m`).toBe(0);expect(r.round,`${r.ahead} m`).toBe(true)}
+  const all=[30,35,40,45,50,55,60,65,70,75,80].map(run);
+  // (Room for two to go by each other.)
+  for(const r of all){expect(r.least,`${r.ahead} m`).toBeGreaterThan(.5);expect(r.stood,`${r.ahead} m`).toBe(0);expect(r.round,`${r.ahead} m`).toBe(true)}
 },120_000);
