@@ -42,12 +42,15 @@ export function inTheWay(car,at,traffic,comingNear){
     if(q.speed<STANDS||lets(q))continue;
     // (Queued behind one that stands: it comes no nearer.)
     const lead=/^behind (\S+)/.exec(q.why??'')?.[1];if(lead&&(speeds.get(lead)??1)<STANDS)continue;
-    let far=-half,was=q,secs=null;
+    let far=-half,was=q,secs=null,behind=false;
     for(const p of q.way??[]){
       const step=Math.hypot(p.x-was.x,p.z-was.z),h=step>.1?Math.atan2(p.x-was.x,was.z-p.z):q.heading;far+=step;was=p;if(far>q.speed*SOON)break;
+      // (Round a bend behind the car, and up to it in its own lane: it waits its turn too. Dorchester 5, Middle Farm Way.)
+      const ux=p.x-car.x,uz=p.z-car.z;if(Math.abs(ux*cx+uz*cz)<2&&Math.abs(ux*cz-uz*cx)<1.2&&turn(h,car.heading)<SAME){behind=true;break}
       const m=mine.find(m=>Math.hypot(m.x-p.x,m.z-p.z)<WIDE);
       if(m){if(turn(m.h,q.heading)>=SAME||turn(m.h,h)>=SAME||m.d<REACH-1&&Math.hypot(q.x-m.x,q.z-m.z)>half)secs=Math.max(0,far)/q.speed;break}
     }
+    if(behind)continue;
     // (Ahead of the car on its way and going: gone before it.)
     const ahead=mine.find(m=>Math.hypot(m.x-q.x,m.z-q.z)<WIDE&&turn(m.h,q.heading)<SAME);if(ahead&&q.speed>=LEAVES)continue;
     if(secs===null&&into&&turn(q.heading,into.h)<SAME){

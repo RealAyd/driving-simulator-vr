@@ -60,6 +60,9 @@ describe('the set builder',()=>{
     let asked=0;expect(inTheWay(car,at,[{id:'t',kind:'car',halfLength:2.2,why:'',x:-35,z:-7.5,heading:east,speed:11,way:run(-35,-7.5,1)}],(_c:unknown,_a:unknown,l:object[])=>asked++?null:l[0])).toEqual([]);
     expect(one({x:-14,z:-4,heading:west,speed:9,way:run(-14,-4,-1)}),'going on ahead').toEqual([]);
     expect(one({x:0,z:9,heading:0,speed:2,way:[{x:0,z:7},{x:0,z:5}]}),'behind the car').toEqual([]);
+    const bend=(end:number,n=20)=>Array.from({length:n},(_,i)=>{const d=30-2*i;return {x:end-(d>10?(d-10)*.4:0),z:d}});
+    expect(one({x:-8,z:32,heading:.4,speed:9,way:bend(0)}),'behind it, round a bend').toEqual([]);
+    expect(one({x:-8+2.2,z:32,heading:.4,speed:9,way:[...bend(2.2,16),{x:1.6,z:-2},{x:.6,z:-4},{x:0,z:-6}]}),'coming past it, and in before it').toHaveLength(1);
   });
   it('refuses a car of the set on its way through where Skip ahead puts the learner down (Birmingham Kingstanding 5)',async()=>{
     const {setDownOn}=await node('../../tools/centres/sets/skipAhead.mjs');
