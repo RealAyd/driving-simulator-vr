@@ -19,9 +19,10 @@ if(!folder){console.log('node tools/centres/rest_crossings.mjs <folder with the 
  * stands where people walk on. */
 const LOOK=new Set(`346316383 346316387 20943930 11729626766 3191021807 6661647108 14269525056 2130915430 12304619272 12304619273 4604611830 4604611831
   10052038405 14367889809 7274257358 411498609 71824742 33249327 9210796656 3920894528 3920894518 11300417101 972616947 31014888 1813517744 1813517747 11300417105 2037495672 2578163247 411498612 12304293388`.split(/\s+/));
-/** With these the everyday traffic of one drive comes in another order and knots or touches a car further on (Derby, Alvaston 2: the first three;
- * Hamilton 1, Heckmondwike 1, Wellingborough 1, Grantham Somerby 6, Guildford 2, Bristol Kingswood 6, St Helens (Liverpool) 1, Gosforth 1, Bromley 1, Aberdeen North 1, Birmingham Cocks Moors Woods 3, 4 and 6, Barrow in Furness 1, and Irvine 2 and 5: one each; Heckmondwike's High Street: the lesson on traffic lights): not until that is mended. */
-const KNOT=new Set(['13955639418','391670129','836518997','11240904576','8287112795','13248046122','3915104175','132439394','459883403','9330132775','250200313','11307571334','8758161447','21295143','3460941111','8923587967','3188560864']);
+/** With these the everyday traffic of one drive comes in another order and knots or touches a car further on (Wellingborough 1, Bromley 1, Aberdeen North 1,
+ * Birmingham Cocks Moors Woods 3, 4 and 6, Barrow in Furness 1, Irvine 2 and 5), or the lesson on traffic lights is marked for its line (Heckmondwike, High
+ * Street): not until that is mended. */
+const KNOT=new Set(['13248046122','11307571334','8758161447','21295143','3460941111','8923587967','3188560864']);
 /** At a junction whose lights have their middle further off, or that joint_lights.py puts there: they join those. On the way out of one, though the map's
  * roads do not meet at a point there: no line. And not even with `--also`: its traffic has no light on the map, there is
  * no room for a line, it lies where two carriageways run into one another, its line would go more than 10 m, the lights by it would take another

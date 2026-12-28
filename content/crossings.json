@@ -3,7 +3,7 @@
   "waterhouse-lane-1025010757": {"node": 416561122, "along": 1.6, "long": 36.7},
   "van-dieman-s-road-62581685": {"node": 3514978526, "along": 3.9, "long": 165.9},
   "castle-street-149296120": {"node": 2675261463, "along": 30.2, "long": 36.2},
-  "shardlow-road-512847014": {"node": 13955639418, "along": 6.5, "long": 812.5, "lights": "own"},
+  "shardlow-road-512847014": [{"node": 13955639418, "along": 6.5, "long": 812.5, "lights": "own"}, {"node": 13955639418, "along": 6.5, "long": 214.3, "lights": "out"}],
   "tolworth-broadway-1240443394": {"node": 1446537394, "along": 1.6, "long": 140.7},
   "tolworth-broadway-1415378675": {"node": 1446537392, "along": 1.6, "long": 42.1},
   "sutton-road-24264771": {"node": 262704902, "along": 1.6, "long": 414.5},
@@ -728,5 +728,14 @@
   "quay-parade-11358075": {"node": 7131899549, "along": 1.6, "long": 95},
   "quay-parade-15215845": {"node": 4557347895, "along": 6.7, "long": 28.1, "lights": "out"},
   "quay-parade-1417915419": {"node": 4557347896, "along": 11.4, "long": 18.4, "lights": "out"},
-  "nerrols-drive-452417876": {"node": 5119312410, "along": 4, "long": 104.6, "lights": "alone"}
+  "nerrols-drive-452417876": {"node": 5119312410, "along": 4, "long": 104.6, "lights": "alone"},
+  "a4174-520874438": {"node": 459883403, "along": 40.9, "long": 46.9, "lights": "out"},
+  "raynesway-457945701": {"node": 836518997, "along": 1.6, "long": 33.5, "lights": "out"},
+  "shardlow-road-457945704": {"node": 391670129, "along": 1.6, "long": 65.4, "lights": "out"},
+  "sandy-lane-62356981": {"node": 250200313, "along": 1.6, "long": 377.3, "lights": "out"},
+  "stonebridge-road-24888430": [{"node": 3915104175, "along": 6.9, "long": 230.5, "lights": "out"}, {"node": 3915104175, "along": 6.9, "long": 258.6, "lights": "out"}],
+  "moorfield-road-217850189": {"node": 132439394, "along": 1.6, "long": 665.7, "lights": "out"},
+  "dixon-street-26794224": {"node": 11240904576, "along": 188.9, "long": 196.8, "lights": "out"},
+  "south-george-street-1561363750": {"node": 8287112795, "along": 3.8, "long": 9.6, "lights": "out"},
+  "higher-parr-street-31565657": {"node": 9330132775, "along": 7.5, "long": 34, "lights": "out"}
 }
