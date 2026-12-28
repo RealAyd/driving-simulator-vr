@@ -4836,7 +4836,9 @@ export class Traffic implements SimModule{
     const behindLearner=b.for==='learner'&&Math.cos(learner.pose.heading-car.pose.heading)>.85;
     // (Nor beside the cones of roadworks: just past them, its tail swung in among those behind it. Bredbury.)
     if(d.leg.road&&!behindLearner&&!nearWorks(this.works,pos)){
-      let tuck=Math.min(d.leg.lane+.55,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1,this.options.learnerWay?this.parkedRoom(d,1.5).left:Infinity);
+      // (Clear of those parked there. In a free drive, one that can get no further back tucks in all the same: out past them, facing another,
+      // it stood in the learner's way for good.)
+      let tuck=Math.min(d.leg.lane+.55,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1,this.options.learnerWay||(b.stuck??0)<1?this.parkedRoom(d,1.5).left:Infinity);
       // (On a corner, only as far as its wheels stay on the road.)
       const lane=laneAt(d.leg,d.s);
       if(Math.abs(tuck-lane)>.05&&this.bending(d))tuck=lane+(tuck-lane)*([1,.75,.5,.25].find(k=>this.onRoad(d,lane+(tuck-lane)*k))??0);
