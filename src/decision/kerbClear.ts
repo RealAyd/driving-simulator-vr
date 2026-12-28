@@ -48,6 +48,8 @@ import data from './kerbClear.json';
  * A garden hedge or wall of the app's own there is cut low: kings-lynn-route-1 (-1027.2, -993.7), before someone at the Tennyson Avenue lights.
  * Where oncoming traffic going out round it met a question's own car, or the learner's: dumbarton-route-1 (-179.1, -548.5);
  * yeovil-route-1 (-229.7, -924.5), on the bend of Higher Eastern Hill;
+ * morden-route-1 (105.4, 307.9), (110.1, 305.8), at the mouth of Hartland Road, where a bus turning in stood for the queue coming out, the learner
+ * behind it for 47 s, and (79.9, 281.5), (84.3, 292.4), (86.1, 297.2), just before it (with these left, the jam was there);
  * nottingham-colwick-route-1, all eleven, along Private Road No. 3 (with some of them gone the jam was at the next);
  * crewe-route-1 (-127.8, 271.9), (-127.3, 281.9); enfield-innova-route-1 (579.1, -284.5); larne-route-1 (143.6, -491.5),
  * (158, -500.1), (175.4, -510.3), all on The Roddens, and (-472, 355.5), (-483, 360.4), where a bus stood out;
