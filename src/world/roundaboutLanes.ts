@@ -99,6 +99,20 @@ export function laneAt(r:RingLanes,p:Vec2):number{
   return Math.max(1,Math.min(count,Math.round((count+1)/2-left/width)));
 }
 
+/** Once more all the way round from `p` in the lane it is in there, back to `p`: points about every 1.5 m, without `p` itself at either end;
+ * `inward` metres nearer the island over the first of it. Null
+ * where the ring has not that lane all the way round. */
+export function onceMore(r:RingLanes,p:Vec2,inward=0):Vec2[]|null{
+  const lane=laneAt(r,p),from=project(r,p);
+  if(lane<1||r.stretch.some(x=>x.count<lane))return null;
+  const n=Math.max(12,Math.ceil(r.length/1.5)),step=r.length/n,w=Math.round(5/step),raw:number[]=[];
+  for(let k=0;k<n;k++)raw.push(laneOffset(r,lane,from.along+k*step));
+  // (Eased where the lanes change width; and from its place across the lane to the lane's middle, and back.)
+  const mid=(k:number)=>{let s=0;for(let j=k-w;j<=k+w;j++)s+=raw[(j+n)%n]!;return s/(2*w+1)},aside=from.left-mid(0),ease=(t:number)=>{const c=Math.max(0,Math.min(1,t));return c*c*(3-2*c)},out:Vec2[]=[];
+  for(let k=1;k<n;k++){const s=k*step,near=ease(1-Math.min(s,r.length-s)/10),q=pointAt(r,from.along+s,mid(k)+aside*near-inward*ease(s/5)*ease((30-s)/10));out.push({x:q.x,z:q.z})}
+  return out;
+}
+
 export type RingTurn='left'|'ahead'|'right';
 
 /**
