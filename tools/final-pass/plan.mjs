@@ -47,8 +47,8 @@ if(process.argv[5]==='final'){
   console.log(JSON.stringify([...drives('patterns','background traffic'),...PARTS.filter(p=>/^(drives-named|browser)/.test(p.name)).map(p=>({name:p.name,browser:!!p.browser})),...drives('skip','with Skip ahead')]));process.exit(0);
 }
 // (`p14`, or `p4skip`, for the others: every drive of those patterns alone, the first of a pass where a mend may still come.)
-// (`p4` alone, and `skip+p14`, the one and then the other, for the two halves side by side.)
-if(/^(p14|p4|p4skip|skip\+p14)$/.test(process.argv[5]??'')){
+// (Or `p4` or `skip` by itself.)
+if(/^(p14|p4|p4skip|skip)$/.test(process.argv[5]??'')){
   // (All but these routes, where some are named: checked by themselves, or still to be mended.)
   const not=(process.argv[3]||'').split(',').filter(Boolean),rest=r=>not.length?{...r,cmd:r.cmd.replace(/ROUTES=part:(\d+)\/(\d+)/,'ROUTES={others $1/$2}')}:r;
   const ways={p14:'pattern 14\\)',p4:'pattern 4\\)',p4skip:'pattern 4\\)|with Skip ahead',skip:'with Skip ahead'};
