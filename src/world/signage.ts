@@ -1,14 +1,14 @@
 import {headingFromDirection,type Block,type Location,type Road,type Vec2} from '../contracts';
 import {takenAway} from './routeWays';
 import type {StreetLayout} from './streetscape';
-import {nearBuildings,type BusStop} from './townscape';
+import {BUS_FLAG,flagHides,nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
 import {Spots} from './spots';
 import {all,type Steps} from './steps';
 import {nearRoad,roadsNear,clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,onRoad,surfaceAt} from './roadGeometry';
 import {canopyPlaces} from './fuelStations';
 import {junctionMouths,schoolFrontages} from './junctionControls';
-import {hides,hidesInALane,lightViews,polesOf,type LightView} from './lightView';
+import {hideTogether,hides,hidesInALane,lightViews,polesOf,roundViews,type LightView} from './lightView';
 import {layoutRoundabouts,standingBollards} from './roundaboutLayout';
 import {roadLength,toLine} from './roadParts';
 import {planSignalPoles} from './signalLights';
@@ -110,6 +110,10 @@ const PLATE_BOTTOM=1.8;
 const PLATE_BACK=[4.5,5.5,6.5,3.5,2.5,1.5,.5,0,7.5,8.5];
 /** Where across the pavement: at its back (metres in from there), else at the kerb (metres from it); not in people's way. */
 const PLATE_OFF=[-.3,.45];
+/** For as many places on the way in (2.5 m apart) as this a plate may pass before a light, seen round a corner, and stay where it is. */
+const A_MOMENT=3;
+/** Where none of those is clear of the lights: a little further in from the kerb or along the street. */
+const PLATE_WIDER={back:[...PLATE_BACK,9.5,10.5,11.5,12.5,13.5,14.5],off:[...PLATE_OFF,.8,1.2,-.7]};
 /** Mini-roundabout sign (diagram 611.1): 600 mm disc, lower edge 2.1 m above the footway. */
 const DISC=.6,DISC_BOTTOM=2.1;
 /** STOP (750 mm octagon), GIVE WAY and warning triangles (about 750 mm a side): their circle, and lower edge. */
@@ -201,13 +205,13 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   // Not between the drivers coming to lights and the near one, nor right beside it as they see it (lightView.ts).
   const views:LightView[]=location.signals.length?lightViews(location):[];
   // (Nor, but for a name plate, right before its face, whoever looks: a car waiting in the junction to turn right looks at it from nowhere on its way in. Leeds, York Road.)
-  // (`near`: not where a sign has no other place at all; there it may pass before the lamps for a moment.)
-  let near=true;
+  // (`eased`: where a sign has no such place it may pass before the lamps for a moment, 1; or, with no place even so, be before them from one lane, 2.)
+  let eased:0|1|2=0;
   const before=(v:LightView,p:Vec2,from:number,to:number)=>{
     const dx=p.x-v.light.x,dz=p.z-v.light.z;
     return Math.hypot(dx,dz)<BEFORE_LIGHT&&-dx*Math.sin(v.stop.heading)+dz*Math.cos(v.stop.heading)>.2&&from<LAMPS_TOP&&to>LAMPS_FOOT;
   };
-  const hidesLight=(p:Vec2,normal:Vec2,width:number,from:number,to:number,of=views)=>of.some(v=>Math.hypot(v.light.x-p.x,v.light.z-p.z)<45&&(near&&of===views&&before(v,p,from,to)||hides(v,{x:p.x,z:p.z,half:width/2+BESIDE_LIGHT,from,to,normal})>(near?0:GOES_BY)||near&&hidesInALane(v,{x:p.x,z:p.z,half:width/2,from,to,normal})));
+  const hidesLight=(p:Vec2,normal:Vec2,width:number,from:number,to:number,of=views)=>of.some(v=>Math.hypot(v.light.x-p.x,v.light.z-p.z)<45&&(!eased&&of===views&&before(v,p,from,to)||hides(v,{x:p.x,z:p.z,half:width/2+BESIDE_LIGHT,from,to,normal})>(eased?GOES_BY:0)||eased<2&&hidesInALane(v,{x:p.x,z:p.z,half:width/2,from,to,normal})));
   // What a sign may stand behind, and the signs already placed that it may stand before: of the places with room for it, the first where
   // it is seen all the way by those who come to it and hides none of those (else where the least is hidden).
   const things:Thing[]=[...lamps.map(l=>({x:l.x,z:l.z,half:.09,from:0,to:6})),
@@ -276,12 +280,16 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   const wasLit=new Spots<Vec2>(4,lamps.map(l=>l.first??l)),wereStops=stops.map(s=>s.first??s);
   const wereViews=location.signals.length?lightViews(location,planSignalPoles(new TrafficSignals(location).stops,(x,z)=>onRoad(location,x,z))):[];
   /** Whether a plate, its two posts counted with it, is before a near light for a good part of the way in, in any lane, or before a far one from the line. */
-  const plateHides=(c:Vec2,posts:readonly Vec2[],normal:Vec2,width:number)=>views.some(v=>{
-    if(Math.hypot(v.light.x-c.x,v.light.z-c.z)>=45)return false;
-    const to=PLATE_BOTTOM+PLATE_HEIGHT,facing={x:Math.sin(v.stop.heading),z:-Math.cos(v.stop.heading)};
-    const parts=[{...c,half:width/2,from:PLATE_BOTTOM,to,normal},...posts.map(p=>({...p,half:.035,from:0,to,normal:facing}))];
-    return (v.lanes?[v.eyes,...v.lanes]:[v.eyes]).some(eyes=>eyes.filter(e=>parts.some(u=>hides({...v,eyes:[e]},u))).length>(v.lanes?GOES_BY:0));
-  });
+  // (From near the lights as they stand, round a corner too; and from the line, the far ones.)
+  const round=views.length?roundViews(location):[],allViews=[...views,...round];
+  const plateHides=(of:readonly LightView[],c:Vec2,posts:readonly Vec2[],normal:Vec2,width:number,least?:number)=>hideTogether(of,c,facing=>[
+    {...c,half:width/2,from:PLATE_BOTTOM,to:PLATE_BOTTOM+PLATE_HEIGHT,normal},...posts.map(p=>({...p,half:.035,from:0,to:PLATE_BOTTOM+PLATE_HEIGHT,normal:facing}))],least);
+  /** How much nearer a place is to another street with a name than to the one a plate names (metres); 0: its own is the nearest. */
+  const astray=(c:Vec2,name:string)=>{
+    let own=Infinity,other=Infinity;
+    for(const r of roadsNear(location.roads,c.x,c.z))if(r.name){const far=sampleRoad(r,c.x,c.z).distance-roadHalfWidth(r);if(r.name===name)own=Math.min(own,far);else other=Math.min(other,far)}
+    return Math.max(0,own-other);
+  };
   const placed=new Set<string>();
   for(const e of ends){
     yield;
@@ -289,29 +297,45 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
     const text=e.road.name!;
     const width=Math.min(2.6,Math.max(1.3,text.length*.13+.4));
     const half=roadHalfWidth(e.road);
+    /** The first place that is clear of `now` (the lights as they stand, by these views) and, `then`, of the lights as they stood. */
     // (Clear of what stands behind the pavement first, a shop's or a house's door may be there; then wherever there is room.)
-    // (First where it hides no light, as they stand now or stood; then none as they stand now; then none as they stood.)
-    search:for(const [now,then] of views.length?[[true,true],[true,false],[false,true]]:[[false,false]])for(const room of [1.5,.5])for(const back of PLATE_BACK)for(const side of [-1,1])for(const off of PLATE_OFF){
-      const d=e.clearFrom+width/2+back;
-      const s=sampleRoad(e.road,e.at.x+e.into.x*d,e.at.z+e.into.z*d);
-      const pw=pavementWidthAt(e.road,s.along,side);
-      if(pw<1.2)continue;
-      const lateral=half+(off>0?off:pw+off);
-      // Right of the road's direction is (-dz, dx).
-      const p=pointAtAlong(e.road,s.along);
-      const c={x:p.x-p.direction.z*side*lateral,z:p.z+p.direction.x*side*lateral};
-      const ends2=[-1,1].map(k=>({x:c.x+e.into.x*k*(width/2-.08),z:c.z+e.into.z*k*(width/2-.08)}));
-      if(![c,...ends2].every(p=>onPavement(p)&&offRoad(p,.4)&&clearOfBuildings(p,room)&&clearOfFurniture(p,1,wasLit,wereStops))||
-        then&&hidesLight(c,left(e.into),width,PLATE_BOTTOM,PLATE_BOTTOM+PLATE_HEIGHT,wereViews)||now&&plateHides(c,ends2,left(e.into),width))continue;
-      const y=height(c);
-      plan.panels.push({id:`street-name-${plan.panels.length}`,face:{kind:'street-name',text},x:c.x,y:y+PLATE_BOTTOM+PLATE_HEIGHT/2,z:c.z,
-        normal:left(e.into),width,height:PLATE_HEIGHT,twoSided:true,round:false,
-        posts:ends2.map(p=>post(p,PLATE_BOTTOM+PLATE_HEIGHT,.035)),
-        placement:`estimated: corner of ${text} ${d.toFixed(0)} m from the junction, ${side<0?'left':'right'} side`});
-      ends2.forEach((p,k)=>collider(`street-name-${plan.panels.length}-post-${k}`,p,.1,PLATE_BOTTOM+PLATE_HEIGHT));
-      placed.add(e.key);
-      break search;
+    const find=(now:readonly LightView[],then:boolean,among={back:PLATE_BACK,off:PLATE_OFF})=>{
+      for(const room of [1.5,.5])for(const back of among.back)for(const side of [-1,1])for(const off of among.off){
+        const d=e.clearFrom+width/2+back;
+        const s=sampleRoad(e.road,e.at.x+e.into.x*d,e.at.z+e.into.z*d);
+        const pw=pavementWidthAt(e.road,s.along,side);
+        if(pw<1.2)continue;
+        const lateral=half+(off>0?off:pw+off);
+        // Right of the road's direction is (-dz, dx).
+        const p=pointAtAlong(e.road,s.along);
+        const c={x:p.x-p.direction.z*side*lateral,z:p.z+p.direction.x*side*lateral};
+        const ends2=[-1,1].map(k=>({x:c.x+e.into.x*k*(width/2-.08),z:c.z+e.into.z*k*(width/2-.08)}));
+        if(![c,...ends2].every(p=>onPavement(p)&&offRoad(p,.4)&&clearOfBuildings(p,room)&&clearOfFurniture(p,1,wasLit,wereStops))||
+          now===allViews&&astray(c,text)>usual||then&&hidesLight(c,left(e.into),width,PLATE_BOTTOM,PLATE_BOTTOM+PLATE_HEIGHT,wereViews)||now.length&&plateHides(now,c,ends2,left(e.into),width))continue;
+        return {c,ends2,d,side};
+      }
+      return null;
+    };
+    // (First where it hides no light, as they stand now or stood; then none as they stand now. Where those who come round a corner have it before a light
+    // for more than a moment, the nearest place that is clear for them too, on its own street, or a little further off; else as good as there is.)
+    // (On its own street, or as near it as with no lights there: at a tight corner another may be nearer.)
+    let usual=0;
+    let at=find(views,!!views.length)??(views.length?find(views,false):null);
+    if(views.length){
+      // (Looked for only where it may matter: how near its own street it would be with no lights.)
+      const off=at?astray(at.c,text):Infinity;
+      if(off>0){const free=find([],false);usual=free?astray(free.c,text)+.01:0}
+      const near=at??find([],true);
+      if(near&&(off>usual||plateHides(round,near.c,near.ends2,left(e.into),width,A_MOMENT+1)))at=find(allViews,true)??find(allViews,false)??find(allViews,false,PLATE_WIDER)??near;
     }
+    if(!at)continue;
+    const {c,ends2,d,side}=at,y=height(c);
+    plan.panels.push({id:`street-name-${plan.panels.length}`,face:{kind:'street-name',text},x:c.x,y:y+PLATE_BOTTOM+PLATE_HEIGHT/2,z:c.z,
+      normal:left(e.into),width,height:PLATE_HEIGHT,twoSided:true,round:false,
+      posts:ends2.map(p=>post(p,PLATE_BOTTOM+PLATE_HEIGHT,.035)),
+      placement:`estimated: corner of ${text} ${d.toFixed(0)} m from the junction, ${side<0?'left':'right'} side`});
+    ends2.forEach((p,k)=>collider(`street-name-${plan.panels.length}-post-${k}`,p,.1,PLATE_BOTTOM+PLATE_HEIGHT));
+    placed.add(e.key);
   }
 
   // ---- Mini-roundabout sign (diagram 611.1) on the left of every entry, facing approaching traffic. ----
@@ -369,8 +393,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
       }
     };
     const put=()=>bestOf(places(2.5,false),size,SIGN_BOTTOM,least)||bestOf(places(1.2,true),size,SIGN_BOTTOM,least);
-    if(put())return true;
-    near=false;const placed=put();near=true;
+    const placed=([0,1,2] as const).some(e=>{eased=e;return put()});eased=0;
     return placed;
   };
   // STOP and GIVE WAY signs, beside the line, where the map has one (unsigned give way lines have none).
@@ -487,7 +510,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
 
   // ---- Bus stops: a flag across the traffic on a tall pole, and a shelter where one is mapped. ----
   // (Its flag hangs over the pavement where over the kerb it would be before a light's lamps, which are as high: Tottenham 1, the A10.)
-  for(const s of stops)busStopSigns(plan,s,p=>onPavement(p)&&clearOfBuildings(p,.3),(p,from,to,width)=>hidesLight(p,{x:-s.traffic.x,z:-s.traffic.z},width,from,to));
+  for(const s of stops)busStopSigns(plan,s,p=>onPavement(p)&&clearOfBuildings(p,.3),(p,from,to,width)=>hidesLight(p,{x:-s.traffic.x,z:-s.traffic.z},width,from,to),side=>flagHides(views,s,s,side));
 
   // ---- Businesses (map data only): each named shop's fascia in its chain's or its trade's colours, a name board
   // on the road side of a store set back behind its car park (and of a named church or school), a chemist's green
@@ -614,14 +637,14 @@ function nameBoardWall(location:Location,walls:readonly import('./townscape').To
 }
 
 /** A bus stop's flag and timetable on its pole, and its shelter if mapped. */
-function busStopSigns(plan:SignPlan,s:BusStop,fits:(p:Vec2)=>boolean,hidesLight:(p:Vec2,from:number,to:number,width:number)=>boolean):void{
+function busStopSigns(plan:SignPlan,s:BusStop,fits:(p:Vec2)=>boolean,hidesLight:(p:Vec2,from:number,to:number,width:number)=>boolean,hidesLong:(side:1|-1)=>boolean):void{
   // Flag on the road side of the pole, square to the traffic so drivers see its face on approach.
-  const flagW=.5,flagH=.78,bottom=2.25;
-  const over=(k:number)=>({x:s.x+s.out.x*k,z:s.z+s.out.z*k}),kerb=over(-.27),behind=over(.27);
-  const c=hidesLight(kerb,bottom,bottom+flagH,flagW)&&!hidesLight(behind,bottom,bottom+flagH,flagW)?behind:kerb;
+  const {width:flagW,height:flagH,bottom,out}=BUS_FLAG;
+  const over=(k:number)=>({x:s.x+s.out.x*k,z:s.z+s.out.z*k}),sides=[-1,1] as const;
+  const c=over(out*(sides.find(k=>!hidesLight(over(out*k),bottom,bottom+flagH,flagW))??sides.find(k=>!hidesLong(k))??-1));
   plan.panels.push({id:`${s.id}-flag`,face:{kind:'bus-flag',name:s.name??'Bus stop',indicator:s.indicator??null},x:c.x,y:s.y+bottom+flagH/2,z:c.z,
     normal:{x:-s.traffic.x,z:-s.traffic.z},width:flagW,height:flagH,twoSided:true,round:false,
-    posts:[{x:s.x,z:s.z,y:s.y,height:3.1,radius:.045}],placement:'mapped stop position (OSM node), pole at the back of the kerb'});
+    posts:[{x:s.x,z:s.z,y:s.y,height:BUS_FLAG.pole,radius:.045}],placement:'mapped stop position (OSM node), pole at the back of the kerb'});
   if(!s.shelter)return;
   // A shelter for passengers waiting behind the flag (upstream), a metre back from the kerb, its back panel
   // towards the shops and a clear walkway behind it. Position estimated (OSM maps the stop, not the shelter).
