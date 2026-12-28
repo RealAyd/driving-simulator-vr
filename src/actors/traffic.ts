@@ -4255,7 +4255,9 @@ export class Traffic implements SimModule{
     const car=d.car,pos=car.pose.position,REACH=50,STEP=2,end=d.leg.lengths.at(-1)!;
     if(o.speed<1||Math.hypot(o.pose.position.x-pos.x,o.pose.position.z-pos.z)>REACH+o.speed*5)return Infinity;
     const way=o.ahead?.()??[];
-    let from=Infinity,to=0,first=Infinity,last=0;
+    const v=Math.max(car.speed,3),step=way.length>1?Math.hypot(way[1]!.position.x-way[0]!.position.x,way[1]!.position.z-way[0]!.position.z):1.5;
+    // (`both`: the first place the two would be at together.)
+    let from=Infinity,to=0,first=Infinity,last=0,both=Infinity;
     for(let k=0;k<=REACH&&d.s+k<=end;k+=STEP){
       const q=this.wayAt(d,d.s+k),x=q.x+q.dir.z*d.lat,z=q.z-q.dir.x*d.lat;let mine:Box|null=null;
       for(const [i,w] of way.entries()){
@@ -4266,12 +4268,14 @@ export class Traffic implements SimModule{
         if(Math.cos(w.heading-heading)>.7)continue;
         if(!boxesOverlap(mine??={id:car.id,cx:x,cz:z,heading,halfW:car.halfWidth+.2,halfD:car.halfLength+.2},{id:'way',cx:w.position.x,cz:w.position.z,heading:w.heading,halfW:o.halfWidth??.9,halfD:o.halfLength}))continue;
         from=Math.min(from,k);to=k;first=Math.min(first,i);last=Math.max(last,i);
+        if(k/v+1.5>=i*step/o.speed&&(i+1)*step/o.speed+.5>=k/v)both=Math.min(both,k);
       }
     }
     if(from===Infinity)return Infinity;
-    const v=Math.max(car.speed,3),step=way.length>1?Math.hypot(way[1]!.position.x-way[0]!.position.x,way[1]!.position.z-way[0]!.position.z):1.5;
     if(to/v+1.5<first*step/o.speed||(last+1)*step/o.speed+.5<from/v)return Infinity;
-    return from;
+    // (In its way already, with time to be out of it before that one comes: on, to where they would meet. All of it taken as one, from here to
+    // where the two go by each other 40 m on, a car turning out with 4 s to spare stopped where it was, and was driven into: Stafford 2.)
+    return from?from:both;
   }
 
   /**
