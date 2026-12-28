@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {loadScene} from './decisionDrive';
-import {Line,overMiddle} from '../../src/test/drivable';
+import {Line,MOST,overMiddle} from '../../src/test/drivable';
 import {parseLocation,type Location,type Vec2} from '../../src/contracts';
 import {decisionPath,laneGates,routeBlocks} from '../../src/decision/plan';
 import {ALL_ROUTES} from '../../src/decision/routes';
@@ -198,6 +198,27 @@ describe('the way at a line and past what is parked',()=>{
     // (Kingsway's halves meet here: how far to the left of that point the middle of the car goes by.)
     let near=Infinity;for(let s=0;s<line.length;s+=.25){const p=line.at(s);near=Math.min(near,Math.hypot(p.x-104.2,p.z-326.9))}
     expect(near,'from where the halves meet').toBeGreaterThan(1.1);
+  },60_000);
+  // Before: still coming back in, .10 m from the middle line where it is asked on the move, 19 to 30 m past a parked car.
+  for(const [id,challenge] of [['burgess-hill-1','charles-pedestrian'],['featherstone-1','legs-pedestrian'],['guildford-1','moorfield-lights'],['telford-1','hortonwood-37-pull-up']] as const)it(`is back in its lane by a question on the move past what is parked (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id===challenge)!.place['approach']!.pause.at)!;
+    expect(-overMiddle(place,line.at(s),line.dir(s),-9),'from the middle line').toBeGreaterThan(.5);
+  },60_000);
+  // Before: beside a parked car or just past it, it waited for them over the middle line, by up to 1.5 m, and was asked on the move as it passed another.
+  for(const [id,challenge] of [['nuneaton-1','earls'],['ballater-1','invercauld'],['banff-1','bellevue'],['galashiels-1','currie'],['heckmondwike-1','birkhead'],['leicester-cannock-street-1','waterside'],['ludlow-1','foldgate'],['middlesbrough-1','south-bank'],['middlesbrough-1','telford'],['newport-gwent-1','avenue'],['oban-1','glenshellach'],['newton-abbot-1','quay'],['kirkcaldy-1','miller']] as const)it(`waits in its lane for someone crossing (${id}, ${challenge})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    for(const stage of ['approach','held']){
+      const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id===`${challenge}-pedestrian`)!.place[stage]!.pause.at)!;
+      expect(-overMiddle(place,line.at(s),line.dir(s),-9),`${stage}: from the middle line`).toBeGreaterThan(.4);
+    }
+  },60_000);
+  // Before: moved out for the turn, it stood .10 m from the middle line (Middlesbrough 1 .27).
+  for(const [id,challenge,stage] of [['bodmin-4','fore-left','approach'],['derby-alvaston-2','coleman-lights','clear'],['enfield-innova-2','queens-drive-emerge','line'],['middlesbrough-1','sotherby-left','approach'],['warrington-1','leave-test-centre','approach']] as const)it(`stands in its lane before it turns left (${id})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path),stops=withStops(place,route,path);
+    const s=placeRoutePoints(stops,path).get(stops.challenges.find(c=>c.id===challenge)!.place[stage]!.pause.at)!;
+    expect(-overMiddle(place,line.at(s-1),line.dir(s-1),-9),'from the middle line').toBeGreaterThan(.45);
+    for(let k=s-10;k<s+20;k+=.5)expect(line.turn(k),`turning ${(k-s).toFixed(1)} m on`).toBeLessThan(MOST+.05);
   },60_000);
   // Before: over to the middle line, .1 m from it, 10 to 20 m before the road parts into two halves.
   for(const [id,challenge] of [['birmingham-kingstanding-1','dyas-crossing'],['tunbridge-wells-1','meadow-lights'],['norwich-peachman-way-1','peachman-north-pedestrian'],['sheffield-handsworth-1','furnace-lane-lights'],['arbroath-1','westway-crossing'],['stranraer-1','lewis-mini'],['barry-1','mileniwm-lights'],['salisbury-2','castle-roundabout'],['bedford-2','manton-crossing']] as const)it(`keeps to its lane up to where the road parts (${id})`,async()=>{

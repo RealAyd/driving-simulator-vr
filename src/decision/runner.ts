@@ -1,4 +1,4 @@
-import type {RingWay} from './plan';
+import type {RightWay,RingWay} from './plan';
 import type {Vec2} from '../contracts';
 import type {Controls,VehicleParams} from '../vehicle/kinematics';
 import {SteeringAssist} from '../vehicle/steeringAssist';
@@ -94,8 +94,6 @@ export interface RunnerScene{
   /** Takes a background road user off the road (it comes back elsewhere): the last resort when it and the car are
    * stuck face to face with no way past. */
   retire?(id:string,inView?:boolean,by?:string):void;
-  /** Whether the learner can see a background road user now: in the picture, or, from the driver's seat, in the mirrors too. */
-  watched?(id:string):boolean;
   /** The junctions on the place's roads (mini-roundabouts and roundabouts, as discs; a roundabout with its lanes). */
   junctions?():ReadonlyArray<{x:number;z:number;radius:number;ring?:RingLanes}>;
   /** The driver looks that way, before the car goes on by itself (null: ahead again). */
@@ -183,7 +181,7 @@ const LIGHTS_SAID=/\b(?:are|is|at|on|to|turned|gone|stay) (?:red|green|amber)\b(
 /** A light's lamps, from the lowest to the highest (metres above the road). A place asked about, with nothing to say where: this
  * far ahead. The car has turned once its heading is TURNED (radians) from now, within TURN_REACH metres; the road it turned
  * into is shown INTO metres on. */
-const RING_NEAR=9,LIGHT_UP:readonly [number,number]=[2.1,3.05],PLACE_AHEAD=16,TURNED=.75,TURN_REACH=62,INTO=9;
+const RING_NEAR=9,RING_NEARING=25,LIGHT_UP:readonly [number,number]=[2.1,3.05],PLACE_AHEAD=16,TURNED=.75,TURN_REACH=62,INTO=9,STREET=[6,10,14,18,22] as const;
 /** Where the next one would come from is shown where it would cross the car's next this many metres, if it would. */
 const GONE_REACH=30;
 /** How much of the car's way ahead (metres) a road user it waits for must be clear of to count as gone by. */
@@ -315,8 +313,6 @@ const STREAM_CLEAR=10;
 const STREAM_LONG=15;
 /** Or anywhere, by so many going by one after another: at a mini-roundabout, from the side that gives way to it, 65 s (Shrewsbury 1). */
 const STREAM_OF=4;
-/** So many at most go at once from the queue behind the learner, where the learner sees none of them. */
-const HIDDEN=3;
 /** How far round the car that spot reaches (metres). */
 const STREAM_RADIUS=24;
 /** Still held this long (seconds), the car backs up this far (metres) to make room; again after as long, this often. */
@@ -563,7 +559,9 @@ export class DecisionRunner{
 
   /** `rings`: the car's way round each roundabout on the path (path metres; plan.ts ringWays). */
   constructor(readonly route:DecisionRoute,readonly path:Vec2[],params:VehicleParams,private readonly scene:RunnerScene,
-    private readonly rings:ReadonlyArray<Pick<RingWay,'on'|'off'>&Partial<RingWay>>=[]){
+    private readonly rings:ReadonlyArray<Pick<RingWay,'on'|'off'>&Partial<RingWay>>=[],
+    /** Where the path comes to a roundabout or a mini-roundabout, and the way whoever comes from the right there would (plan.ts rightWays). */
+    private readonly rights:readonly RightWay[]=[]){
     this.assist=new SteeringAssist(path,params,BRAKING);
     for(const [p,s] of placeRoutePoints(route,path))this.at.set(p,s);
     // The signal to leave each roundabout; and the one on the way in, where no challenge asks the learner for it (between two
@@ -1176,15 +1174,8 @@ export class DecisionRunner{
       this.assist.setReversePath(Array.from({length:BACK_DISTANCE+BACK_BEYOND+1},(_,d)=>this.assist.pointAt(s-d)));
     }
     // Longer still (no room behind to back into either): the one at the head of the jam makes way or turns off.
-    const queued=(id:string)=>{const q=find(id);return !!q&&!this.isAheadOf(q)&&Math.cos(q.heading-car.heading)>.5};
-    const who=this.jam.next(held,id=>headOf(id,x=>{const q=find(x);return q&&(q.why??'')},queued));
-    // (One further back in the queue behind the learner, where the learner does not see it: gone at once, and those
-    // after it, who would only roll up into its place.)
-    if(who===null)return;
-    const unseen=(id:string)=>queued(id)&&this.scene.watched?.(id)===false;
-    if(!unseen(who)||!(find(who)?.why??'').startsWith('behind ')){this.makeWay(who);return}
-    // (Asked, and asked again: the second time it goes, near the learner too: Traffic.retire.)
-    for(let id:string|undefined=who,k=0;id&&k<HIDDEN;id=traffic.find(q=>q.why===`behind ${id}`&&unseen(q.id))?.id,k++){this.makeWay(id);this.scene.retire?.(id,true)}
+    const who=this.jam.next(held,id=>headOf(id,x=>{const q=find(x);return q&&(q.why??'')}));
+    if(who!==null)this.makeWay(who);
   }
 
   /**
@@ -2395,7 +2386,7 @@ export class DecisionRunner{
     const c=this.route.challenges[this.challenge],place=c?.place[this.stage];
     if(!c||!place)return null;
     const s=this.carS(),ahead=samples(this.path,s,s+SUBJECT_AHEAD),way=samples(this.path,s+3,s+12),into=this.turnsInto(c,s),light=this.lightAhead(c,s);
-    const seen={way,into,...(light?{also:[{...light,...(LIGHTS_SAID.test(place.state)?{y:(LIGHT_UP[0]+LIGHT_UP[1])/2,told:true}:{y:LIGHT_UP[0]})}]}:{})};
+    const seen={way,into,...(into?{street:this.streetOf(s),...this.fromRight(s)}:{}),...(light?{also:[{...light,...(LIGHTS_SAID.test(place.state)?{y:(LIGHT_UP[0]+LIGHT_UP[1])/2,told:true}:{y:LIGHT_UP[0]})}]}:{})};
     // (Where there is nothing to wait for, whoever is on their way for the next question is not what this one is about: the
     // cyclist still far behind as the car pulls up.)
     const decides=['wait','go'].includes(c.stages.find(x=>x.id===this.stage)?.safe??'');
@@ -2417,7 +2408,8 @@ export class DecisionRunner{
       if(met===null)continue;
       return {at:on(Math.max(0,met-(def.kind==='pedestrian'?2:COMES_FROM))),meets:on(met),...seen,gone:true};
     }
-    return this.focus(c,s,way,into,light,seen.also?.filter(p=>'told' in p)??[]);
+    const at=this.focus(c,s,way,into,light,seen.also?.filter(p=>'told' in p)??[]);
+    return at.into&&seen.street?{...at,street:seen.street,...(seen.right?{right:seen.right}:{})}:at;
   }
 
   /** Whether the stage in hand is about this road user though its way is clear of the car's: one to wait for (signalling to turn
@@ -2456,6 +2448,16 @@ export class DecisionRunner{
     if(/^(pulling up|moving off)/i.test(c.title))return null;
     const at=this.turnAt(s);
     return at===null||at>this.s(c.endAt)+2*INTO?null:this.assist.pointAt(at+INTO);
+  }
+  /** The car's way on along that road, STREET metres past the turn: what is to be looked into. */
+  private streetOf(s:number):Vec2[]{
+    const at=this.turnAt(s);
+    return at===null?[]:STREET.map(d=>this.assist.pointAt(at+d));
+  }
+  /** The way whoever comes from the right would, waiting to go on to a roundabout. */
+  private fromRight(s:number):{right?:Vec2[]}{
+    const right=this.rights.find(r=>s<=r.on+1&&r.on-s<RING_NEARING)?.way;
+    return right?.length?{right}:{};
   }
   /** The head of the challenge's own lights, ahead of the car and near enough to matter. */
   private lightAhead(c:ChallengeDef,s:number):Vec2|null{

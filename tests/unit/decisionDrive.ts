@@ -11,7 +11,7 @@ import {ownWays} from '../../src/actors/ownWays';
 import {kerbClear} from '../../src/decision/kerbClear';
 import {settleSpawn} from '../../src/world/settleSpawn';
 import {surfaceAt} from '../../src/world/roadGeometry';
-import {startRoads,decisionPath,junctionDiscs,ringWays,routeBlocks,routeParking,streetFurniture} from '../../src/decision/plan';
+import {startRoads,decisionPath,junctionDiscs,rightWays,ringWays,routeBlocks,routeParking,streetFurniture} from '../../src/decision/plan';
 import {layoutSignage} from '../../src/world/signage';
 import {StaticObstacles} from '../../src/world/obstacles';
 import {DecisionRunner,type DecisionRunResult,type PausedAt} from '../../src/decision/runner';
@@ -167,8 +167,6 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     trafficWay:id=>background?.way(id)??[],
     waveOn:id=>background?.waveOn(id),
     retire:(id,inView,by)=>{background?.retire(id,inView,by);retired.push(id)},
-    // (Seen from behind the car, as scenarios are driven unless the learner chose the seat: the camera 7.5 m back, looking ahead.)
-    watched:id=>{const c=others().find(q=>q.id===id);return !c||(c.pose.position.x-car.position.x)*Math.sin(car.heading)-(c.pose.position.z-car.position.z)*Math.cos(car.heading)+c.halfLength>-7.5},
     signals:()=>lights.stops,
     canStand:at=>!obstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
     holdLights:(at,aspect,others,red)=>lights.hold(at,aspect,others,false,red),
@@ -202,7 +200,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         quiet:[...inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`),...inFront(p).filter(f=>f.on!==null).map(f=>`${f.kind} ${f.id} in front, ${f.on!.toFixed(0)} m on`)],front:inFront(p)});
     },
     finished:r=>{result=r}
-  },ringWays(place,path));
+  },ringWays(place,path),rightWays(place,path));
   const start=runner.startPose(only);
   car={position:{x:start.x,y:0,z:start.z},heading:start.heading,speed:0,steerAngle:0};
   for(const a of actors.values())a.reset();

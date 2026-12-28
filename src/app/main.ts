@@ -107,7 +107,7 @@ import {DriverHead,SHOULDER_POINTS} from '../cockpit/seat';
 import {warmUp} from '../engine/warm';
 import {FirstDraws,TinyPicture,inPicture} from '../engine/firstDraws';
 import {applyPose,configureScene,groundAt,onGround,setGround} from '../engine/babylonAdapter';
-import {Camera,Engine,FreeCamera,Frustum,Matrix,Quaternion,Scene,TransformNode,Vector3} from '../engine/babylon';
+import {Camera,Engine,FreeCamera,Matrix,Quaternion,Scene,TransformNode,Vector3} from '../engine/babylon';
 import {BodyMotion} from '../cockpit/bodyMotion';
 import {FixedStepClock} from '../engine/clock';
 import {PerfProbe} from '../engine/perfProbe';
@@ -193,7 +193,7 @@ import type {DecisionRoute} from '../decision/route';
 import {findSet,listedCentres,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
 import {SetLoader} from '../decision/sets/load';
 import {easeWheel} from '../cockpit/wheelSmoothing';
-import {approachLanes,decisionPath,decisionPathSteps,junctionDiscs,laneTaken,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
+import {approachLanes,decisionPath,decisionPathSteps,junctionDiscs,laneTaken,rightWays,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
 import {commitFor,rightAnswer} from '../decision/commit';
 import {FIRST_EXITS} from '../decision/firstExits';
 import {actorDefs} from '../decision/actors';
@@ -3265,7 +3265,7 @@ export async function boot():Promise<void>{
     // (?passed=0 or 1: the traffic waited for always still to come, or always gone by; tests pin it.)
     const passed=new URLSearchParams(location.search).get('passed');
     const driven=asked&&withPassedTraffic(withStops(place,asked,path),passed==='0'?()=>1:passed==='1'?()=>0:Math.random,path);
-    decision=driven&&path?{route:driven,scenarioId:scenario.id,runner:new DecisionRunner(driven,path,vehicle.params,decisionScene,ringWays(place,path)),practice:null,frozen:false,result:null}:null;
+    decision=driven&&path?{route:driven,scenarioId:scenario.id,runner:new DecisionRunner(driven,path,vehicle.params,decisionScene,ringWays(place,path),rightWays(place,path)),practice:null,frozen:false,result:null}:null;
     // (Following the learner's car, a road user keeps a gap behind it rather than only braking for it. The runner
     // shows a car waiting at a junction while its challenge is in hand.)
     // (Background traffic ahead is followed too; and a road user at the end of its way turns off, out of the way.)
@@ -3863,17 +3863,6 @@ export async function boot():Promise<void>{
     trafficWay:id=>runtime?.traffic?.way(id)??[],
     waveOn:id=>runtime?.traffic?.waveOn(id),
     retire:(id,inView,by)=>runtime?.traffic?.retire(id,inView,by),
-    watched:id=>{
-      const c=runtime?.traffic?.cars.find(q=>q.id===id&&q.visible);
-      // (From the seat the mirrors show the whole queue behind, one over the roof of another; in a headset the head turns any way.)
-      if(!c||!behind||viewer.active||xr.active)return true;
-      const planes=Frustum.GetPlanes(camera.getTransformationMatrix()),{x,y,z}=c.pose.position,fx=Math.sin(c.pose.heading),fz=-Math.cos(c.pose.heading);
-      return [-1,0,1].some(f=>[-1,1].some(r=>[.2,1.6,3].some(up=>{
-        const at=new Vector3(x+fx*c.halfLength*f-fz*c.halfWidth*r,y+up,z+fz*c.halfLength*f+fx*c.halfWidth*r);
-        return planes.every(q=>q.dotCoordinate(at)>=0);
-      })));
-    },
-
     signals:()=>runtime?.trafficSignals?.stops??[],
     lightHead:at=>{
       const near=<T extends {x:number;z:number}>(list:readonly T[],p:{x:number;z:number},far:number)=>list.reduce<{t:T;d:number}|null>((b,t)=>{const d=Math.hypot(t.x-p.x,t.z-p.z);return d<far&&(!b||d<b.d)?{t,d}:b},null)?.t??null;
@@ -4464,7 +4453,7 @@ export async function boot():Promise<void>{
     /** Diagnostics (still pictures, tools/stills/still.cjs): the camera behind the car placed exactly; and what is in the
      * scene as it is held (the car, traffic, people, lights and the map), for the tool to pose. Not used in a drive. */
     stillView:(v:typeof stillView)=>{stillView=v;stillLamps.on=!!v;setBehind(true)},
-    stillScene:()=>({scene,vehicle,place,crowd,people,parked:parkedList,cars:runtime?.traffic?.cars??[],stops:runtime?.trafficSignals?.stops??[],traffic:runtime?.traffic??null}),
+    stillScene:()=>({scene,vehicle,place,crowd,people,parked:parkedList,cars:runtime?.traffic?.cars??[],stops:runtime?.trafficSignals?.stops??[]}),
     stillCars:(list:readonly StillCar[])=>showStillCars(list),
     /** Diagnostics (scenario captures): the camera behind the car, turned `yawDeg` round it (0: looking ahead). */
     behindView:(on:boolean,yawDeg=0)=>{setBehind(on);if(on)orbit.yaw=degToRad(yawDeg)},
