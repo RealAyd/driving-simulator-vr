@@ -359,7 +359,10 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(-87.8,754.3),
       endAt:p(-116.6,734.3),
-      quiet:[{x:-106,z:748,radius:24}],
+      // (And the road on to Boucher Road, until the car is along it: one brought in there just ahead of it stopped past the first of the two lines at
+      // the Boucher Road crossing as the lights changed, and it and the pedestrian stood for each other, 48 s.)
+      quietUntil:p(-263,617),
+      quiet:[{x:-106,z:748,radius:24},{x:-235,z:641,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(-67.8,773.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Stockmans Lane.'},
         line:{pause:{kind:'stop',at:p(-84.8,761.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},

@@ -65,8 +65,9 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   // cyclist to pass).
   // (And wide of the kerb's corner turning out of the test centre, of the island where Strawberry Road joins Townsend
   // Avenue, and of the kerb on the Lorenzo Drive loop's way out.)
+  // (And back from Townsend Avenue's near lane in the gap where Strawberry Road joins it: waiting there, everyday cars went by at 22 mph .22 m away.)
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
-  shifts:[{from:p(-202.5,-345.2),to:p(-195.1,-321.3),left:.5},{from:p(-1.4,-149.2),to:p(13.5,-149.7),left:-1.2},{from:p(372.3,237),to:p(371.5,225.1),left:1.2}],
+  shifts:[{from:p(-202.5,-345.2),to:p(-195.1,-321.3),left:.5},{from:p(-1.4,-149.2),to:p(13.5,-149.7),left:-1.2},{from:p(372.3,237),to:p(371.5,225.1),left:1.2},{from:p(-114,-126.8),to:p(-104.4,-118.5),left:-.6}],
   actors:[
     {id:'townsend-car',name:'red car',colour:'#dc2626',speed:10,path:pts(TOWNSEND_CAR)},
     {id:'strawberry-emerge-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PARTHENON_PEDESTRIAN)},
