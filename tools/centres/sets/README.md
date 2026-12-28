@@ -49,6 +49,8 @@ Each was in a set that had passed every check, and has a case or a test that fai
 | It pulls up in a crossroads, in the gap between the two halves of a dual carriageway | Crawley 2 (Horsham Road, 4 m from the edge of the road across, which has no name) | `fair.mjs`: under 10 m to the edge of any road across, one the map has below a bridge too (the picture has them level) |
 | The question comes with the other car still far off, small in the picture | Bedford 3, Lowestoft 5 (right turns) | `fair.mjs`: over 48 m at a turn |
 | The person still crossing on green is beside the car, walking away | Loughborough 5 (1.4 m to the side) | `judge.mjs`, as it drives: over 1 m from the car's middle and walking away |
+| Everyday traffic stands between the car and what the question is about | Widnes 6 (a bus before the parked van) | `judge.mjs`, as it drives with traffic: the test drive says who is in front (`decisionDrive.ts`, `inFront`), and it is a fault |
+| A "meeting" question is asked 6 m before the stop: held up a little, the car is standing | Grantham Somerby 5 and 6, Lowestoft 6 | `judge.mjs`, as it drives: a question on the move asked at under 1.5 m/s is a fault. (The distance stays: from further back the other car was a speck.) |
 
 ## Known gaps
 
@@ -57,9 +59,7 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | What gets through | Where it was | A check that would find it |
 | --- | --- | --- |
 | An exit of a roundabout counts as another scenario than the next exit of it | Lichfield 4 | By the give way line and who is met, not the road left by, as `contentSets.test.ts` has it |
-| Everyday traffic stands between the car and what the question is about | Widnes 6 (a bus before the parked van) | A vehicle in the car's lane before it, as `tools/looks/marks.mjs` counts |
 | Practised by itself with traffic, a scenario asks "go" late with a car close by, or takes a minute or more to come | Southampton Maybush 4, Oxford Cowley 3 | `drive({}, <its index>, 30, <seed>, route)`, five seeds: when the first question comes, and who is near at "go" |
-| A "meeting" question is asked 6 m before the stop: held up a little, the car is standing | Grantham Somerby 5 and 6, Lowestoft 6 | Asked further back; the distances are being tried |
 | Cars parked just past a junction leave room for one: a queue there, or a car round them into a question's own | Lowestoft 4, Leicester Wigston 3 | Parked cars within 60 m past a junction the set goes through, on a road with room for one beside them |
 | (Wasted tries, no fault let through) A turn where the car would stand too near the middle, or behind the line, is tried again with each kind of road user there | Maidstone (one place, four tries) | Such a fault bars every kind at that turn at once |
 | At "go", a car in the lane joined that turns off 12 to 20 m short of the car is let through: nobody at the line can know that it will | Omagh 3 | `UP_TO` in `atGo.mjs`, longer for one that is in that very lane now; then Edinburgh Currie 6, Loughborough 5 and Oswestry 5 again, which must stay clear |

@@ -121,6 +121,13 @@ describe('the set builder',()=>{
     const at=(x:number,state='Stopped at the lights. They have just turned green.')=>(pauseWrong(K,{at:{challenge:{id:'q'},stage:{id:'green',safe:'wait'},place:{state,pause:{kind:'stop'},when:{actor:'w'}}},car:{position:{x:0,y:0,z:0},heading:0,speed:0},actors:{w:{x,z:-6}},quiet:[]},false,path,route) as {check:string}[]).map(f=>f.check);
     expect(at(-1.3)).toEqual(['gone by']);expect(at(.4)).toEqual([]);expect(at(-1.3,'On Teindhill Green.')).toEqual([]);
   });
+  it('refuses everyday traffic between the car and what the question is about, and a question on the move asked of a car that stands',async()=>{
+    // (A bus before the parked van: Widnes 6, Cardigan 5. Held up on the way to a parked van: Grantham Somerby 5 and 6, Lowestoft 6. The test drive says who is in front.)
+    const {pauseWrong}=await node('../../tools/centres/sets/judge.mjs'),K={D:{misplaced:()=>null,miscoloured:()=>null}};
+    const at=(speed:number,quiet:string[])=>(pauseWrong(K,{at:{challenge:{id:'q'},stage:{id:'approach',safe:'wait'},place:{state:'On Gwbert Road, a van parked on your side ahead.',pause:{kind:'moving'}}},car:{position:{x:0,y:0,z:0},heading:0,speed},actors:{},quiet},true,[{x:0,z:0},{x:0,z:-50}],{actors:[]}) as {check:string;text:string}[]).map(f=>`${f.check}: ${f.text}`);
+    expect(at(5,['bus traffic-1 in front, 5 m on'])).toEqual(['traffic: approach: bus traffic-1 in front, 5 m on in its junction']);
+    expect(at(0,[])).toEqual(['pause: approach: at 0.00 m/s']);expect(at(5,[])).toEqual([]);
+  });
   it('finds again what was wrong in old sets, and nothing in good ones (cases.mjs has each)',async()=>{
     const {spawnSync}=await node('node:child_process'),r=spawnSync('node',['--max-old-space-size=2500','tools/centres/sets/cases.mjs'],{encoding:'utf8',maxBuffer:1<<26});
     expect(r.stdout.split('\n').filter((l:string)=>/WRONG/.test(l)),r.stderr).toEqual([]);expect(r.status,r.stdout+r.stderr).toBe(0);
