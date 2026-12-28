@@ -229,8 +229,11 @@ export class PassingVehicle implements SimModule{
     return Math.hypot(x,z)<.2?at:{...at,heading:headingFromDirection({x,z})};
   }
 
+  /** Standing for the learner's car, held up behind one that stands off the way ahead of this one: that one may cross in front of it. */
+  letsCross=false;
   /** Where it will be along its path ahead, every `step` m up to `reach` m on: background traffic keeps out of it. */
   pathAhead(reach:number,step=1.5):Pose[]{
+    if(this.letsCross&&this.speed<.05)return [];
     const out:Pose[]=[];
     for(let d=step;d<=reach&&this.s+d<=this.length;d+=step)out.push(this.sample(this.s+d));
     return out;
