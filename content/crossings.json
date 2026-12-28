@@ -685,5 +685,6 @@
   "hockliffe-road-137682940": {"node": 462422418, "along": 1.6, "long": 18.6, "lights": "alone"},
   "pembrey-road-115638341": {"node": 14320636391, "along": 6.7, "long": 449.9, "lights": "alone"},
   "hall-street-918163241": {"node": 631878531, "along": 6.8, "long": 23.6, "lights": "alone"},
-  "the-rushes-132271190": {"node": 4601942318, "along": 15, "long": 19.6, "lights": "out"}
+  "the-rushes-132271190": {"node": 4601942318, "along": 15, "long": 19.6, "lights": "out"},
+  "station-road-1334011925": {"node": 12114342458, "along": 8.3, "long": 13.7, "lights": "out"}
 }
