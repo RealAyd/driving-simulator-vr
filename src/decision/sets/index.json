@@ -138,7 +138,6 @@
 {"key":"ludlow","centre":"Ludlow","place":232,"sets":[[1,"Ludlow route 1",0]]},
 {"key":"skipton","centre":"Skipton","place":233,"sets":[[1,"Skipton: Keighley Road and Rotary Way",0]]},
 {"key":"wrexham","centre":"Wrexham","place":223,"sets":[[1,"Wrexham: Croesnewydd Road, Bradley Road and Ruthin Road",0]]},
-{"key":"high-wycombe","centre":"High Wycombe","place":224,"sets":[[1,"High Wycombe: John Hall Way, Cressex Road and Marlow Road",0]]},
 {"key":"newport-isle-of-wight","centre":"Newport (Isle of Wight)","place":225,"sets":[[1,"Newport (Isle of Wight) route 1",0]]},
 {"key":"steeton","centre":"Steeton","place":226,"sets":[[1,"Steeton route 1",0]]},
 {"key":"winchester","centre":"Winchester","place":227,"sets":[[1,"Winchester route 1",0]]},
@@ -322,4 +321,5 @@
 {"key":"isles-of-scilly","centre":"Isles of Scilly","sets":[[1,"Isles of Scilly: Telegraph Road and Old Town Lane",0,"held"]]},
 {"key":"barra","centre":"Barra","place":286,"sets":[[1,"Barra: Castlebay and Rathad na Horgh",6]]},
 {"key":"barry","centre":"Barry","sets":[[1,"Barry: Ffordd y Mileniwm and Broad Street",0,"held"]]},
+{"key":"high-wycombe","centre":"High Wycombe","place":224,"sets":[[1,"High Wycombe: John Hall Way, Cressex Road and Marlow Road",0]]},
 {"key":"southampton-maybush","centre":"Southampton (Maybush)","place":65,"sets":[[1,"Southampton (Maybush): Upper Brownhill Road and Lord's Hill",5]]}]}

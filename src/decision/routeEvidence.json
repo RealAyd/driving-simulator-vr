@@ -2637,12 +2637,12 @@
   ]
  },
  "high-wycombe-1": {
-  "share": 0.87,
+  "share": 0.89,
   "known": 5,
   "challenges": [
    "crest-road-lights",
    "holmers-farm-roundabout",
-   "cressex-lights",
+   "turnpike-left-walker",
    "marlow-mini",
    "marlow-hill-lights"
   ]
