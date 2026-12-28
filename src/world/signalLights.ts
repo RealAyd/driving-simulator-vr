@@ -23,6 +23,9 @@ export const SHOWS=Math.SQRT1_2;
  * allows a pole; `shown` widens those that their own road could not see (`shows`). */
 export interface LightWays{apart(primaries:SignalPolePlan['primaries'],stands:(x:number,z:number)=>boolean):void;shown(plan:SignalPolePlan):void}
 
+/** This far over the stop line of a light that is not their own (metres), it is not for the driver: dark to them. Their own, whose line they drove over last, stays
+ * theirs within so far of it; and a move longer than this is no driving (metres). */
+export const OVER=2;const OWN_FOR=40,OWN_STEP=12;
 /** Where a driver stopped at the line sits: behind it, and right of the lane's middle (metres); and how far to the side a light across
  * the junction may be to be in view of them (as a tangent: 40 degrees). */
 export const SEAT={back:2.7,right:.35};
@@ -224,11 +227,26 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
   /** How squarely a head's face is to a place (1: straight at it; under 0: its back). */
   const facing=({lamps:[{m}]}:Head,x:number,z:number)=>((x-m[12]!)*-m[8]!+(z-m[14]!)*-m[10]!)/(Math.hypot(x-m[12]!,z-m[14]!)||1);
   const sat={x:NaN,z:NaN};
+  /** How far over a light's stop line a driver is (metres; under 0: not there yet), and how far to a side of its lane. */
+  const over=({lane,heading}:LiveStop,p:{x:number;z:number})=>(p.x-lane.x)*Math.sin(heading)-(p.z-lane.z)*Math.cos(heading),
+    aside=({lane,heading}:LiveStop,p:{x:number;z:number})=>Math.abs((p.x-lane.x)*Math.cos(heading)+(p.z-lane.z)*Math.sin(heading));
+  /** The line the driver has just driven over: its light is still theirs in the junction (waiting in the middle to turn right, they look at it). */
+  let own:LiveStop|null=null;
+  const drives=(from:{x:number;z:number},to:{x:number;z:number})=>{
+    const x=to.x-from.x,z=to.z-from.z,far=Math.hypot(x,z);
+    if(own&&(over(own,to)<0||Math.hypot(to.x-own.lane.x,to.z-own.lane.z)>OWN_FOR))own=null;
+    // (Set down elsewhere, not driven there: over no line.)
+    if(!(far<OWN_STEP)){own=null;return}
+    for(const s of stops)if(over(s,from)<0&&over(s,to)>=0&&aside(s,to)<=s.reach+SEAT.right+1&&x*Math.sin(s.heading)-z*Math.cos(s.heading)>far*.7)own=s;
+  };
   /** Which lamps their hoods hide from the driver. (A little further in before one lights again, not to flicker.) */
   const hood=()=>{
     const eye=seat?.();if(!eye||Math.hypot(eye.x-sat.x,eye.z-sat.z)<.3)return;
+    drives(sat,eye);
     sat.x=eye.x;sat.z=eye.z;
-    for(const h of heads)h.dark=facing(h,eye.x,eye.z)<h.shows+(h.dark?.01:0);
+    // (Nor is another road's for them, its line behind them: turned left out of the A167, waiting at the crossing there, they had the red of that road's second
+    // light straight ahead, 10 m off, as the answer was "go". Durham 2, and 8 more.)
+    for(const h of heads)h.dark=facing(h,eye.x,eye.z)<h.shows+(h.dark?.01:0)||h.stop!==own&&over(h.stop,eye)>OVER-(h.dark?.3:0);
   };
   const update=()=>{
     hood();
