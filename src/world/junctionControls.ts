@@ -302,7 +302,7 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       }
       const mapped=atEnd?piece.ends?.end:piece.ends?.start;
       // (Or a road the map splits here. Not where lights run the junction: they say who goes.)
-      let main2:Road|undefined;
+      let main2:Road|undefined,byCut=false;
       if(!main&&!ring&&!rings.some(g=>g.roads.has(piece))&&!location.signals.some(g=>g.kind==='junction'&&Math.hypot(g.position.x-end.x,g.position.z-end.z)<25)){
         const arms=armsOf(piece,atEnd),arm=arms.find(a=>a.road===piece&&a.atEnd===atEnd);
         const through=arm&&splitMain(arms,arm,!!mapped);
@@ -317,10 +317,14 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       if(!main&&!ring&&!(piece.oneway&&rings.some(g=>meetsRing(g,piece.centreline[0]!))))for(const o of roadsNear(location.roads,end.x,end.z)){
         if(o===piece||o===whole?.on||o.level!==road.level||o.name===piece.name||!nearRoad(o,end.x,end.z,JOINED))continue;
         const s=sampleRoad(o,end.x,end.z),from=Math.min(s.along,roadLength(o)-s.along);
+        // (Nor a roundabout cut off by the edge of the map, of which only a stump goes on. Eastbourne, Seaside Roundabout.)
+        if(o.oneway&&/\broundabout\b/i.test(o.name??''))continue;
         if(s.distance>=JOINED||from<BY_CUT||from>=3||location.signals.some(g=>g.stops.some(q=>q.roadId===o.id&&Math.abs(q.along-s.along)<20)))continue;
         // (And that one goes on past the cut: where it only starts there, the two are one street round a corner. Bletchley, Jemima Way.)
         if(joined(o,s.along>from).every(a=>a.road===o||a.road===piece))continue;
-        if(!main||s.distance<sampleRoad(main,end.x,end.z).distance){main=o;mainHalf=roadHalfWidth(o)}
+        // (And the piece it goes on as there, the straightest: its edge and its traffic run on along that one.)
+        const cut=joined(o,s.along>from),own=cut.find(a=>a.road===o)!,on=cut.filter(a=>a.road!==o&&a.road!==piece).sort((a,b)=>apart(b.out,own.out)-apart(a.out,own.out))[0]!;
+        if(!main||s.distance<sampleRoad(main,end.x,end.z).distance){main=o;main2=on.road;mainHalf=roadHalfWidth(o);byCut=true}
       }
       if(!main)continue;
       if(!mapped&&!told&&!rings.some(g=>[...g.roads].some(r=>nearRoad(r,end.x,end.z,SLIP_END*2)&&sampleRoad(r,end.x,end.z).distance<SLIP_END*2))&&carriesOn(piece,atEnd,main,armsOf))continue;
@@ -362,8 +366,11 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       const mains=[main,...main2?[main2]:[]],next=!onRing&&breaks({edge,span})>BROKEN&&edge!.some(b=>b<.3-back)
         ?edgeOf(location,road,atEnd,len,back,skew,withNext(mains,end,joined).filter(m=>m!==piece&&m!==whole?.on),.5,null):null,line=next&&breaks(next)<breaks({edge,span})/2?next:{edge,ahead,span};
       const across=onRing||line.edge?.length===0||!hasMiddle(piece)?null:edgeOf(location,road,atEnd,len,back,skew,(line===next?withNext(mains,end,joined):mains).filter(m=>m!==piece&&m!==whole?.on),.5,null,true);
-      out.push({id:`mouth-${piece.id}-${atEnd?'end':'start'}`,road:on?on.on:piece,atEnd:end2,dir:end2?1:-1,lineAlong,main,
-        ...(main2?{main2}:{}),...(over?{crosses:true as const}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(line.edge?{edge:line.edge}:{}),...(line.ahead?{ahead:line.ahead}:{}),span:line.span,...(across&&across.edge?.length!==0&&breaks(across)<BROKEN?{across}:{})});
+      const mouth:JunctionMouth={id:`mouth-${piece.id}-${atEnd?'end':'start'}`,road:on?on.on:piece,atEnd:end2,dir:end2?1:-1,lineAlong,main,
+        ...(main2?{main2}:{}),...(over?{crosses:true as const}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(line.edge?{edge:line.edge}:{}),...(line.ahead?{ahead:line.ahead}:{}),span:line.span,...(across&&across.edge?.length!==0&&breaks(across)<BROKEN?{across}:{})};
+      // (No line across the way of those it gives way to, going by either way: they wait for nobody. Stirling, Park Avenue. Its traffic gives way all the same.)
+      if(byCut&&crossesMain(mouth)){mouth.edge=[];delete mouth.across}
+      out.push(mouth);
     }
   }
   return oneGivesWay(out,armsOf,new Set(location.giveWay?.filter(g=>g.to.length).map(g=>`mouth-${g.road}-${g.atEnd?'end':'start'}`)));
@@ -532,6 +539,19 @@ export function sameLine(a:JunctionMouth,b:JunctionMouth,ends=lineEnds):boolean{
 const ONE_LINE=1.5;
 /** The two ends of a mouth's line. (From kerb to kerb: one that only begins at the same place is a line of its own.) */
 export const lineEnds=(m:JunctionMouth)=>mouthLane(m).map(left=>mouthLinePoint(m,0,left));
+/** Half a car across, and how far along each piece of the main road its traffic is followed past a mouth (metres). */
+const CAR_HALF=.9,GOES_BY=25;
+/** Whether a mouth's line lies in the way of a car on the main road, in its lane, going by either way over where the map cuts that one. */
+function crossesMain(m:JunctionMouth):boolean{
+  if(m.edge&&!m.edge.length)return false;
+  const at=mouthPoint(m,0,0),way=(r:Road)=>{
+    const long=roadLength(r),s=sampleRoad(r,at.x,at.z).along,out:Vec2[]=[];
+    for(const lane of r.oneway?[0]:[-.5,.5])for(let d=Math.max(0,s-GOES_BY);d<=Math.min(long,s+GOES_BY);d+=.5){const p=pointAtAlong(r,d),o=lane*roadHalfWidth(r);out.push({x:p.x+p.direction.z*o,z:p.z-p.direction.x*o})}
+    return out;
+  };
+  const cars=[m.main,...m.main2?[m.main2]:[]].flatMap(way);
+  return [...mouthLine(m,0,1,0,40),...m.across?mouthLine({...m,edge:m.across.edge??[],span:m.across.span} as JunctionMouth,0,1,0):[]].flat().some(q=>cars.some(c=>Math.hypot(c.x-q.x,c.z-q.z)<CAR_HALF));
+}
 /** Where a painted line turns too sharply it goes straight on instead, over this far (metres). */
 const STRAIGHT_ON=5;
 /** How far along a list of even steps (0 to 1): the value there. */
