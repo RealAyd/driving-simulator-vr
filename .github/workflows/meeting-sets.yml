@@ -29,6 +29,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # (The code of the version they are for: this branch has more.)
+      - run: git fetch --depth=1 origin 1cc97e2177eb6e0e4234a8e70d73fdf21e7522c9 && git checkout FETCH_HEAD -- src
       - run: npm ci
       - run: |
           mkdir out
