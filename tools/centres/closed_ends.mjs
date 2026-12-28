@@ -7,7 +7,8 @@
 // OpenStreetMap by its way: what stands at the end, and what other ways go on from it. Closed is only what the map says plainly (a kerb across it too, with no road on).
 //   content/closedEnds.json                {"32647951":"e"}: the way's end (e) or start (s) is closed. The app reads this one.
 //   tools/centres/closed_ends_open.json    the ends looked up that stay open, by why: "road" (it meets a road the app has not), "service" (it goes on as a
-//                                          service road or a track), "unknown" (not found, or a piece of a way the map has whole).
+//                                          service road or a track), "unknown" (not found, or a piece of a way the map has whole), "driven" (put in by hand: a set is driven
+//                                          over it. Enfield's own way in, whose line only stops short of Solar Way; Butterfly Lane, closed in truth, in Newtown 1).
 // Run it after making a scene or a centre (8 minutes, and a second or two for each new end). Map data (c) OpenStreetMap contributors, ODbL.
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -66,8 +67,8 @@ if(check){
   await close();process.exit(news.length?1:0);
 }
 fs.mkdirSync(kept,{recursive:true});
-const shut={},left={road:[],service:[],unknown:[...pieces]};
-for(const k of ends){const why=open(k);if(why)left[why].push(k);else{const [w,e]=k.split(':');shut[w]=(shut[w]??'')+e}}
+const shut={},left={road:[],service:[],unknown:[...pieces],driven:opened.driven??[]};
+for(const k of ends){if(left.driven.includes(k))continue;const why=open(k);if(why)left[why].push(k);else{const [w,e]=k.split(':');shut[w]=(shut[w]??'')+e}}
 for(const l of Object.values(left))l.sort();
 fs.writeFileSync(CLOSED,`{\n${Object.entries(shut).map(([w,e])=>`"${w}":"${e}"`).join(',\n')}\n}\n`);
 fs.writeFileSync(OPEN,`${JSON.stringify(left).replaceAll('],','],\n')}\n`);
