@@ -53,6 +53,7 @@ Each was in a set that had passed every check, and has a case or a test that fai
 | A "meeting" question is asked 6 m before the stop: held up a little, the car is standing | Grantham Somerby 5 and 6, Lowestoft 6 | `judge.mjs`, as it drives: a question on the move asked at under 1.5 m/s is a fault. (The distance stays: from further back the other car was a speck.) |
 | After `reopen.mjs --without`, a run on a commit where the centre is finished still takes those sets for there: one set fewer, the later ones numbered up | Seen by list 02 | `run.mjs` stops there and says which commit to work on |
 | `review_sheet.mjs` looks for the direction said no more than 2,500 m ahead | Seen by list 02 | It places each direction as the app does (`placeRoutePoints`), however long the gap |
+| (Wasted tries, no fault let through) A turn where the car would stand too near the middle, or behind the line, is tried again with each kind of road user there | Maidstone (one place, four tries) | `build.mjs`: every kind at that turn is given up at once (`sameTurn`) |
 
 ## Known gaps
 
@@ -63,7 +64,6 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | An exit of a roundabout counts as another scenario than the next exit of it | Lichfield 4 | By the give way line and who is met, not the road left by, as `contentSets.test.ts` has it |
 | Practised by itself with traffic, a scenario asks "go" late with a car close by, or takes a minute or more to come | Southampton Maybush 4, Oxford Cowley 3 | `drive({}, <its index>, 30, <seed>, route)`, five seeds: when the first question comes, and who is near at "go" |
 | Cars parked just past a junction leave room for one: a queue there, or a car round them into a question's own | Lowestoft 4, Leicester Wigston 3 | Parked cars within 60 m past a junction the set goes through, on a road with room for one beside them |
-| (Wasted tries, no fault let through) A turn where the car would stand too near the middle, or behind the line, is tried again with each kind of road user there | Maidstone (one place, four tries) | Such a fault bars every kind at that turn at once |
 | At "go", a car in the lane joined that turns off 12 to 20 m short of the car is let through: nobody at the line can know that it will | Omagh 3 | `UP_TO` in `atGo.mjs`, longer for one that is in that very lane now; then Edinburgh Currie 6, Loughborough 5 and Oswestry 5 again, which must stay clear |
 | (Refused, no fault) At "go", a car out of the road opposite counts though it has a give way line still to come and the learner has not | Dorchester 6 | The give way line on its way (`junctionMouths`), where the learner turns off the main road |
 | At a pull-up and move-off the circle kept clear is too small on a busy street: traffic stands close as the car moves off | Seen on the arrival pages | Circles of 46 to 50 m at both, 42 now; larger ones at side roads on busy streets |

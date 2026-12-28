@@ -14,7 +14,7 @@ import {atTurn,choose,family,spots,TWO} from './choose.mjs';
 import {writeSet,titleOf,pretty} from './write.mjs';
 import {AT_GO,judgeKit,knownShare,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
 import {num} from './centre.mjs';
-import {tidy} from './keys.mjs';
+import {AT_PLACE,sameTurn,tidy} from './keys.mjs';
 import {MOST,NEW_PLACES,newPlaces,placeOf} from './number.mjs';
 import {cornerOf,alongShift} from './ways.mjs';
 import {memory,ofCode} from './givenUp.mjs';
@@ -196,7 +196,10 @@ for(const n of wanted){
     const van=set.challenges.find(c=>/-meeting(-\d+)?$/.test(c.id))?.id,by=f=>van&&(/route-parked/.test(f.text)||f.check==='parked')?van:f.challenge;
     const keys=[...new Set(faults.map(f=>by(f)&&keyOf(by(f))).filter(Boolean))];
     if(!keys.length||faults.some(f=>/does not finish|^stands \d/.test(f.text))){v.offers=[];G.ways.add(roundOf(v))}
-    out(keys,faults);G.keep();
+    out(keys,faults);
+    // (Where the car would wait is wrong, not who it meets: no other kind at that turn either. Maidstone had four tries at one place.)
+    const place=faults.filter(f=>AT_PLACE.has(f.check)).map(f=>f.challenge&&keyOf(f.challenge)).filter(Boolean);for(const k of sameTurn(place,every.keys()))while(!banned.has(k))G.fail(k,null);
+    G.keep();
   }
   const secs=Math.round((Date.now()-start)/1000);
   if(!good){const why=limits(apart);say(`${id}: NOT MADE after ${tries.length} tries, ${secs} s; ways with room ${JSON.stringify(why)}`);log.sets.push({id,made:false,why,tries,secs});continue}

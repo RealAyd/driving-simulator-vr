@@ -46,6 +46,10 @@ describe('the set builder',()=>{
     // (Looked for 2,500 m ahead at most, it was put by another road, and "said ahead, the car goes right".)
     expect((readFileSync(`${dir}/carmarthen-4.md`,'utf8') as string).split('\n').filter(l=>l.startsWith('?? ')&&!/Select Drive/.test(l))).toEqual([]);
   },120_000);
+  it('gives up a turn for every road user where the car would wait at the wrong place (Maidstone)',async()=>{
+    const {sameTurn}=await node('../../tools/centres/sets/keys.mjs'),there=['right|3,4|Tonbridge Road|Oakwood Road|2','right-cyclist|3,4|Tonbridge Road|Oakwood Road|2','right-walker|3,4|Tonbridge Road|Oakwood Road|2'],others=['right|3,4|Tonbridge Road|Oakwood Road|8','emerge-right|5,4|Tonbridge Road|Oakwood Road|2','walker|3,4|2','pull|3,4|2'];
+    expect(sameTurn([there[0]],[...there,...others])).toEqual(there);expect(sameTurn(['walker|3,4|2'],[...there,...others]),'along a straight').toEqual([]);
+  });
   it('has one key for one turn, due north too',async()=>{
     // (The mini-roundabout on Brunel Road, gone over northwards: the same cyclist was in two sets, by 359 degrees and by 1.)
     const keys=new Set((await offered('newton-abbot')).map(o=>o.key)),there=[...keys].filter(k=>k.startsWith('mini-cyclist|5,15|')&&/\|(?:0|12)$/.test(k));
