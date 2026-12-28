@@ -65,6 +65,18 @@ describe('the set builder',()=>{
     expect(remedy(mini,W,{check:'at go',text:'clear: bus'})).toMatch(/on the right/);expect(mini.challenge.quiet).toHaveLength(8);expect(remedy(mini,W,{check:'at go',text:'clear: bus'})).toBeNull();
     expect(remedy(offer('Emerging, left turn'),W,{check:'at go',text:'clear: car'}),'that one has its lane kept clear instead').toBeNull();
   });
+  it('aims for no long ride before, between and after the questions, and names a set that has one',async()=>{
+    const {clockOf,longWaits}=await node('../../tools/centres/sets/waits.mjs'),{choose}=await node('../../tools/centres/sets/choose.mjs'),q=(id:string,t:number)=>({id,t});
+    // (Crawley 3: 391 s to its first; Farnborough 2: 568 s between two; Grantham 3: 433 s after the last. Two questions of one scenario are no wait.)
+    expect(longWaits([q('a',391),q('b',500),q('b',800),q('c',1368)],1801)).toEqual(['391 s to the first question, a (at most 120)','568 s from b to c (at most 180)','433 s after the last question (at most 120)']);
+    expect(longWaits([q('a',120),q('b',300)],420)).toEqual([]);
+    const W=()=>({length:5200,road:()=>({speedLimitMph:30}),turned:()=>0,at:(s:number)=>({x:0,z:-s})}),secs=clockOf(W());
+    expect(secs(1340)).toBeGreaterThan(110);expect(secs(1340)).toBeLessThan(140);
+    // (Seven places a set must have; for the first, one soon after the start, or one at a junction from a real test after three minutes' driving.)
+    const offer=(kind:string,n:number,at:number,known=false)=>({id:`${kind}${at}`,kind,key:`${kind}|${n},${at}|A|B|0`,said:at-90,first:at,stops:[at],end:at+40,street:`Street ${n}`,known:known?'a junction':null,challenge:{id:`${kind}${at}`}});
+    const all=['walker','meeting','ring','mini','emerge-left','pull'].map((k,i)=>offer(k,i,2450+i*330)),near=offer('right',9,600),far=offer('right',9,2050,true);
+    const got=choose(W(),[...all,near,far],{atKnown:0,count:8}) as {l:object[]};expect(got.l).toContain(near);expect(got.l).not.toContain(far);
+  });
   it('has one key for one turn, due north too',async()=>{
     // (The mini-roundabout on Brunel Road, gone over northwards: the same cyclist was in two sets, by 359 degrees and by 1.)
     const keys=new Set((await offered('newton-abbot')).map(o=>o.key)),there=[...keys].filter(k=>k.startsWith('mini-cyclist|5,15|')&&/\|(?:0|12)$/.test(k));

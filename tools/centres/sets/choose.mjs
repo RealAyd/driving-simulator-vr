@@ -1,6 +1,7 @@
 // Which scenarios of a way round make its set: eight (or seven) far enough apart, a varied mix, two at junctions known
 // from real tests, none another set of the centre has, and the kinds the centre's sets have had least of first.
 import {HELD,KINDS} from './kinds.mjs';
+import {COSTS,clockOf,over} from './waits.mjs';
 
 /** From one scenario's direction to the next one's, at least (metres): check_route.mjs asks for 300. */
 const APART=304;
@@ -47,6 +48,7 @@ function best(W,offers,{pull=true,shares=()=>[],shared=SHARED,count=8,used=new S
     often=f=>f!=='pull'&&sets>1&&(had[f]??0)/sets>.5,want=o=>{const f=family(o),h=had[f]??0;return KINDS[o.kind].worth*(1+.55*(1-h/most))*(often(f)?.35:1)};
   // (Somewhere else than the centre's other sets, where there is somewhere else: the same turn with another road user is, to a learner, the same place again.)
   const again=new Map(list.map(o=>{const [place,street]=spots(o);return [o,6*Math.min(2,seen.get(place)??0)+.5*Math.min(4,seen.get(street)??0)]}));
+  const clock=clockOf(W);
   let layer=[{l:[],sc:0,n:{},known:0,few:0,at:[],from:-Infinity,end:0,gap:false,sh:{}}];
   for(let k=0;k<slots;k++){
     const next=new Map();
@@ -60,8 +62,8 @@ function best(W,offers,{pull=true,shares=()=>[],shared=SHARED,count=8,used=new S
       // (Room for those still to come.)
       if(o.said+(slots-k-1)*APART+60>W.length)break;
       const with_=shares(o),sh=with_.length?{...b.sh}:b.sh;if(with_.some(i=>(sh[i]=(sh[i]??0)+1)>shared))continue;
-      const known=b.known+(o.known?1:0),worth=want(o)*[1,.42,.12][n]+(o.known?known<=2?4.5:knownEach<3?-3:0:0)-(rare.families.has(f)&&b.few>=rare.each?4:0)-(b.last===f?b.at.at(-1)===o.street?TWICE:ALIKE:0)-1.1*b.at.filter(q=>q===o.street).length-again.get(o);
-      const e={sh,l:[...b.l,o],sc:b.sc+worth,n:{...b.n,[f]:n+1},known,few:b.few+(rare.families.has(f)?1:0),at:[...b.at,o.street],last:f,from:o.moveSaid??o.said,end:o.end,gap:b.gap||(b.l.length>0&&o.said-b.end>SKIP)};
+      const known=b.known+(o.known?1:0),worth=want(o)*[1,.42,.12][n]+(o.known?known<=2?4.5:knownEach<3?-3:0:0)-(rare.families.has(f)&&b.few>=rare.each?4:0)-(b.last===f?b.at.at(-1)===o.street?TWICE:ALIKE:0)-1.1*b.at.filter(q=>q===o.street).length-again.get(o)-COSTS*over(b.l.length?'between':'first',clock(o.first)-clock(b.l.length?b.last_:0));
+      const e={sh,l:[...b.l,o],sc:b.sc+worth,n:{...b.n,[f]:n+1},known,few:b.few+(rare.families.has(f)?1:0),at:[...b.at,o.street],last:f,last_:o.stops.at(-1),from:o.moveSaid??o.said,end:o.end,gap:b.gap||(b.l.length>0&&o.said-b.end>SKIP)};
       // (The kind it ends on goes with its key: the next one is weighed against it.)
       const key=`${o.key}|${Object.entries(e.n).sort().map(q=>q.join('')).join()}|${Math.min(2,known)}|${e.gap}|${Math.min(e.few,3)}|${Object.entries(sh).filter(q=>q[1]>=shared).map(q=>q[0]).join()}`,was=next.get(key);
       if(!was||was.sc<e.sc)next.set(key,e);
@@ -71,6 +73,6 @@ function best(W,offers,{pull=true,shares=()=>[],shared=SHARED,count=8,used=new S
     layer=[0,1,2].flatMap(q=>layer.filter(b=>Math.min(2,b.known)===q).slice(0,width/3));
     if(!layer.length)return null;
   }
-  const whole=layer.filter(b=>(b.n.pull||!pull)&&b.known>=atKnown&&(b.gap||W.length-b.end>SKIP+20)).sort((a,b)=>b.sc-a.sc)[0];
+  const whole=layer.filter(b=>(b.n.pull||!pull)&&b.known>=atKnown&&(b.gap||W.length-b.end>SKIP+20)).map(b=>({...b,sc:b.sc-COSTS*over('last',clock(W.length)-clock(b.last_))})).sort((a,b)=>b.sc-a.sc)[0];
   return whole??null;
 }

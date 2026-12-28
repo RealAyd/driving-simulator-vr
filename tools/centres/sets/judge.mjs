@@ -12,6 +12,7 @@ import {overAtLine,overKit,sayOver} from '../over_at_line.mjs';
 import {clearKit,standClear} from '../stand_clear.mjs';
 import {skipOn} from './skipAhead.mjs';
 import {fair} from './fair.mjs';
+import {longWaits} from './waits.mjs';
 import {sheet,sheetKit} from '../review_sheet.mjs';
 
 /** The gear, which review_sheet.mjs takes for a road: check.mjs lets it by too (REASONS). */
@@ -183,6 +184,7 @@ export async function driven(K,route,how){
   const traffic=how==='plain'?0:30,rules={traffic:traffic>0,skip:how==='skip',lines:linesIn(K,place)};let asked=0,cut=false;
   const wrong=s=>{const now=s.wrong||s.closest<=2.2||s.closestTraffic<=.25||s.longestStand>=47||s.pauses.slice(asked).some(p=>pauseWrong(K,p,true,path,as,rules.lines).length);asked=s.pauses.length;return cut=!!now};
   const r=await D.drive({},null,traffic,seed,as,how==='skip',traffic?wrong:undefined);
+  if(how==='plain')K.waits=longWaits(r.pauses.map(p=>({id:p.at.challenge.id,t:p.t})),r.driven);
   const found=drivenWrong(K,r,as,path,{...rules,cut});if(cut&&!found.length)throw new Error(`${how}: ended early, and nothing is wrong`);
   return [...found,...(how==='plain'?await unseen(K,route,r):[])];
 }
