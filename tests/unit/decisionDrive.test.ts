@@ -1,12 +1,12 @@
 import {describe,expect,it} from 'vitest';
 import {decisionPath} from '../../src/decision/plan';
-import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
-import {BRENTWOOD_ROUTE_2} from '../../src/decision/routes/brentwoodRoute2';
-import {CHELMSFORD_ROUTE_1} from '../../src/decision/routes/chelmsfordRoute1';
-import {CHELMSFORD_ROUTE_2} from '../../src/decision/routes/chelmsfordRoute2';
 import type {DecisionRoute} from '../../src/decision/route';
+import {published} from './routesWanted';
 import {asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
+
+/** As learners get them. */
+const BRENTWOOD_ROUTE_1=published('brentwood-1'),BRENTWOOD_ROUTE_2=published('brentwood-2'),CHELMSFORD_ROUTE_1=published('chelmsford-1'),CHELMSFORD_ROUTE_2=published('chelmsford-2');
 
 /** A Brentwood 1 challenge's place in the route (practised on its own), by id: the route gains challenges. */
 const indexOf=(id:string)=>BRENTWOOD_ROUTE_1.challenges.findIndex(c=>c.id===id);
@@ -14,7 +14,7 @@ const indexOf=(id:string)=>BRENTWOOD_ROUTE_1.challenges.findIndex(c=>c.id===id);
 /** Every pause of each route driven right, in order. */
 const PAUSES:Record<string,string[]>={
   'brentwood-1':['leave-test-centre/footway','leave-test-centre/line','leave-test-centre/clear',
-    'station-crossing/approach',
+    'station-crossing/green',
     'queens-road-roundabout/approach','queens-road-roundabout/clear',
     'chatham-mini/approach','chatham-mini/clear',
     'high-street-lights/approach','high-street-lights/clear',
@@ -73,7 +73,7 @@ function asDepicted(r:Run,route:DecisionRoute){
   const near=(key:string,actor:string)=>{const p=at(key),a=p.actors[actor]!;return Math.hypot(a.x-p.car.position.x,a.z-p.car.position.z)};
   if(route===BRENTWOOD_ROUTE_1){
     // Waiting where they are shown waiting.
-    expect(at('station-crossing/approach').actors['station-pedestrian']!.started).toBe(true);
+    expect(at('station-crossing/green').actors['station-pedestrian']!.started).toBe(true);
     // The pulled-up car: the cyclist close behind as it is to move off.
     expect(near('rose-valley-move-off/check','cyclist'),'cyclist behind').toBeLessThan(25);
   }else if(route===BRENTWOOD_ROUTE_2){
@@ -147,7 +147,7 @@ describe('decision routes, driven',()=>{
     expect(r.closest).toBeGreaterThan(2.2);
   },120_000);
   it('practises one challenge on its own, from a little before it, and pulls up just past it',async()=>{
-    const r=await drive({'rose-valley-move-off/clear':['mirror-right','blind-spot-right','give-way']},indexOf('rose-valley-move-off'),0,undefined,await asDriven(BRENTWOOD_ROUTE_1));
+    const r=await drive({'rose-valley-move-off/clear':['mirror-interior','mirror-left','blind-spot-left','blind-spot-right','mirror-right','give-way']},indexOf('rose-valley-move-off'),0,undefined,await asDriven(BRENTWOOD_ROUTE_1));
     expect(r.result?.practice).toBe(true);
     expect(r.pauses.map(keyOf)).toEqual(['rose-valley-move-off/check','rose-valley-move-off/clear']);
     expect(r.result?.faults.map(f=>f.ruleId)).toEqual(['hesitation']);
