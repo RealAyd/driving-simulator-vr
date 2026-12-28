@@ -2,8 +2,8 @@
  "id": "hendon-london-3",
  "ready": true,
  "check_route": "pass",
- "km": 6,
- "known_roads": 72,
+ "km": 6.3,
+ "known_roads": 71,
  "known_junctions": 2,
  "scenarios": 8,
  "word_checks": "pass",
@@ -32,6 +32,5 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 27.3,
- "code": "3ac13b6a1b63eee34b95b81612ccfc82ac743b90"
+ "minutes": 27.6
 }
