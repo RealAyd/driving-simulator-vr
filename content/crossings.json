@@ -573,5 +573,6 @@
   "manchester-road-1410508957": {"node": 5387138094, "along": 1.6, "long": 55.3, "lights": "alone"},
   "wyberton-low-road-52470055": {"node": 11365125519, "along": 27.7, "long": 35.1},
   "john-adams-way-354290021": {"node": 3191559116, "along": 1.6, "long": 14, "lights": "alone"},
-  "john-adams-way-1382365901": {"node": 291755366, "along": 1.6, "long": 15.4, "lights": "alone"}
+  "john-adams-way-1382365901": {"node": 291755366, "along": 1.6, "long": 15.4, "lights": "alone"},
+  "bridge-street-50036135": {"node": 31023555, "along": 7.5, "long": 25.4}
 }
