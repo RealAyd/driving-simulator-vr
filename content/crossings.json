@@ -722,5 +722,8 @@
   "victoria-street-693748110": {"node": 1761640499, "along": 7.9, "long": 20.6, "lights": "out"},
   "eccleshall-road-1268207756": {"node": 243325594, "along": 1.6, "long": 21.8, "lights": "alone"},
   "snow-hill-245378403": {"node": 7953688258, "along": 24.2, "long": 31.4},
-  "keighley-road-227565488": {"node": 122088823, "along": 1.6, "long": 196.8, "lights": "out"}
+  "keighley-road-227565488": {"node": 122088823, "along": 1.6, "long": 196.8, "lights": "out"},
+  "st-ninians-road-4631143": {"node": 11992932537, "along": 128.5, "long": 135.3, "lights": "out"},
+  "melville-terrace-35786179": {"node": 11992932536, "along": 424.7, "long": 431.1},
+  "forth-place-10427572": {"node": 10937136689, "along": 10.6, "long": 18, "lights": "out"}
 }
