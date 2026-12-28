@@ -84,7 +84,7 @@
       "instructAt": [485.7,35.9],
       "starts": [["derry-right-car",485.7,35.9,0]],
       "endAt": [399.3,60.4],
-      "quiet": [[437,89,18],[450,116,14]],
+      "quiet": [[437,89,18],[450,116,14],[470,141,45]],
       "place": {"approach":{"pause":["stop",437.4,89.1],"when":["derry-right-car",450.3,116.1],"frame":[60,40,4],"state":"At the end of Hunters Crescent, at the edge of Derry Road."},"clear":{"pause":["stop",437.4,89.1],"when":["derry-right-car",410,72.1],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
       "names": {"The Burroughs and Church Road were clear":"Derry Road was clear","The Burroughs and Church Road":"Derry Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Derry Road","Church Road":"Derry Road","blue van":"black car","for the van":"for the black car"}},
