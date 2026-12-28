@@ -23,6 +23,9 @@ describe('a side road that comes out on another just by where the map cuts that 
     expect(lined(await place('scenes/bletchley-route-1')).has('mouth-tiltman-lane-627877548-start')).toBe(false);
     expect(lined(await place('scenes/birmingham-south-yardley-route-1')).get('mouth-wynford-road-8009870-start')?.main.name).toBe('Yardley Road');
   });
+  it('not the way out of a roundabout, whose traffic goes on (Folkestone, Bouverie Road West)',async()=>{
+    for(const file of ['scenes/folkestone-route-1','centres/folkestone'])expect(lined(await place(file)).has('mouth-bouverie-road-west-1431674618-end'),file).toBe(false);
+  });
   it('not where both are one street (a turning head, a bend), nor where the road it meets has lights there',async()=>{
     const l=await place('scenes/goodmayes-london-route-1'),id='mouth-holly-lane-673004856-end',main=lined(l).get(id)!.main,end=l.roads.find(r=>r.id==='holly-lane-673004856')!.centreline.at(-1)!;
     expect(lined({...l,roads:l.roads.map(r=>r.id==='holly-lane-673004856'?{...r,name:main.name!}:r)}).has(id)).toBe(false);

@@ -313,7 +313,8 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
         }
       }
       // (Or one it comes out on just by where the map cuts that one: Goodmayes, Holly Lane. Not a turning head of the same street, nor at lights.)
-      if(!main&&!ring)for(const o of roadsNear(location.roads,end.x,end.z)){
+      // (Nor the way out of a roundabout, whose traffic goes on: Folkestone, Bouverie Road West.)
+      if(!main&&!ring&&!(piece.oneway&&rings.some(g=>meetsRing(g,piece.centreline[0]!))))for(const o of roadsNear(location.roads,end.x,end.z)){
         if(o===piece||o===whole?.on||o.level!==road.level||o.name===piece.name||!nearRoad(o,end.x,end.z,JOINED))continue;
         const s=sampleRoad(o,end.x,end.z),from=Math.min(s.along,roadLength(o)-s.along);
         if(s.distance>=JOINED||from<BY_CUT||from>=3||location.signals.some(g=>g.stops.some(q=>q.roadId===o.id&&Math.abs(q.along-s.along)<20)))continue;
