@@ -660,5 +660,6 @@
   "brook-street-156349379": {"node": 3912625109, "along": 33.5, "long": 36.1, "lights": "out"},
   "b1174-156364022": {"node": 3912625104, "along": 27.8, "long": 34.3, "lights": "out"},
   "a52-1380438326": {"node": 12779856634, "along": 4.6, "long": 38.2, "lights": "alone"},
-  "springfield-road-388298194": {"node": 3915100594, "along": 5.5, "long": 37.4, "lights": "alone"}
+  "springfield-road-388298194": {"node": 3915100594, "along": 5.5, "long": 37.4, "lights": "alone"},
+  "patrick-street-1388660616": {"node": 27070963, "along": 1.6, "long": 5.9}
 }
