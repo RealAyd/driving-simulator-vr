@@ -53,6 +53,8 @@ import data from './kerbClear.json';
  * telford-route-1 (-11.5, 14.4), (63.4, 7.3), (75.2, 3.7), (80.4, 2.4), (85.4, 0.7), and (529.5, -273.8), where a queue stood
  * short of it in a question's own car's way. Where it and the learner stood nose to nose, 40 s and more: guildford-route-1
  * (107.1, -245.8), and (-144.2, 147.5), (-151.2, 155.2), (-154.5, 159.1), (-170.6, 176.1), with the cyclist between two queues;
+ * for its sets 2 to 6 also (48.4, 183.7), which a bus stood inside of opposite Lock Road, (183.3, 107.6), (190.9, 100.5), (197.1, 92),
+ * all on Waterside Road, and (-83.5, 93.1), (-101.3, 106.7) on Old Farm Road;
  * nuneaton-route-1 (164.9, 106.2), (142.5, 89.6), and (549.9, -158.8), (191.6, 102.8), just inside roads the learner meets others at;
  * larne-route-1 (482.4, 52.9), at the mouth of Meetinghouse Street.
  */
