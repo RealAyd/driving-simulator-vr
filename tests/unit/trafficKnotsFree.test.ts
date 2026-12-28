@@ -18,3 +18,17 @@ it('one at its line with the learner turning in across it makes room (Airdrie, W
 it('a bus waits before the corner for the learner out past parked cars beyond it (Chesterfield, Infirmary Road)',async()=>{
   expect(await longestHeld('Chesterfield',2,220)).toBeLessThan(60);
 },180_000);
+// A bus stood half round its turn as the learner came by to turn in: its tail would have swung into the learner.
+it('a bus does not start its turn into a road the learner is coming along (Chesterfield, Sheffield Road)',async()=>{
+  expect(await longestHeld('Chesterfield',7,200)).toBeLessThan(30);
+},180_000);
+
+// Backed round the corner it came by, the learner was no longer ahead of it: it came straight up again, over and over.
+it('one that backs round a corner for the learner waits there until the learner has gone (Hawick, Kenilworth Avenue)',async()=>{
+  expect(await longestHeld('Hawick',2,260)).toBeLessThan(30);
+},180_000);
+
+// Its only way on was a few metres out to the edge of the area, where one stood already: it stood in the learner's way on.
+it('nobody takes a street that only leads to a full way out at the edge of the area (Londonderry, Gortin Manor)',async()=>{
+  expect(await longestHeld('Londonderry (Newbuildings)',1,130)).toBeLessThan(30);
+},180_000);
