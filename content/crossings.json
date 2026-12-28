@@ -578,5 +578,9 @@
   "brinnington-road-1436967809": {"node": 2889118000, "along": 4.9, "long": 17},
   "brinnington-road-1436967811": {"node": 13207208897, "along": 13.2, "long": 16.8},
   "water-street-26729884": {"node": 1368799431, "along": 3.7, "long": 8.7, "lights": "out"},
-  "portway-27376668": {"node": 8481242256, "along": 1.6, "long": 77.1}
+  "portway-27376668": {"node": 8481242256, "along": 1.6, "long": 77.1},
+  "market-square-31973279": {"node": 6530851054, "along": 1.6, "long": 61.2, "lights": "out"},
+  "beckenham-lane-1068192013": {"node": 420752284, "along": 1.6, "long": 15.2},
+  "kentish-way-1338825659": {"node": 420302546, "along": 1.6, "long": 37.8},
+  "plaistow-lane-109409550": {"node": 11307571334, "along": 21.6, "long": 26.6, "lights": "alone"}
 }
