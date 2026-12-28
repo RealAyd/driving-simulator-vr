@@ -5,6 +5,7 @@
   "briefing": "Oswestry: Shrewsbury Road and Salop Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app's assessment, not a DVSA result.",
   "start": [462,685,344],
   "through": [[16.7,-235.6],[-19.3,-270.9],[-89.5,-403.3],[-180.5,-551.6],[-230.9,-631.3],[-265.2,-685.5],[-236.3,-740],[-168.2,-753.5],[-97.7,-771.9],[-22.2,-784.8],[104.1,-843],[240.9,-720.1],[303.2,-574.6],[259.2,-473],[159.8,-395.9],[179.8,-300.8],[92.3,-212.2],[222,-106.7],[403,-78.6],[401.9,-69],[211.2,-110.5],[295.2,228.4],[466,696]],
+  "clear": [[229,127,14,407.6,461.6,222,106],[372,315,14,407.6,461.6,362,308]],
   "shifts": [[428.5,556.3,422.6,532,0.38]],
   "parked": [[167.7,29,318.3,"van","#166534"]],
   "actors": [
