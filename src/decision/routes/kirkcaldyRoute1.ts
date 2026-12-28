@@ -259,7 +259,7 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-570.2,536.5)},when:{actor:'miller-pedestrian',at:p(-612.1,555.7)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Miller Street.'},
-        held:{pause:{kind:'stop',at:p(-594.4,545.8)},when:{actor:'miller-pedestrian',at:p(-614.9,547.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-593.7,547.5)},when:{actor:'miller-pedestrian',at:p(-614.9,547.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
