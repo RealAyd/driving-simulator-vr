@@ -644,5 +644,7 @@
   "forty-hill-1391731324": {"node": 7576093327, "along": 1.6, "long": 4.2, "lights": "alone"},
   "dearsley-road-320848723": {"node": 1813517751, "along": 1.6, "long": 28.6, "lights": "out"},
   "dearsley-road-320848726": {"node": 3274980248, "along": 1.6, "long": 20.8, "lights": "out"},
-  "southbury-road-659494806": {"node": 6174627590, "along": 6.4, "long": 57.9}
+  "southbury-road-659494806": {"node": 6174627590, "along": 6.4, "long": 57.9},
+  "stafford-road-1089312232": {"node": 170852119, "along": 1.6, "long": 190.7, "lights": "alone"},
+  "stafford-road-684771764": {"node": 438633, "along": 1.6, "long": 83.2, "lights": "alone"}
 }
