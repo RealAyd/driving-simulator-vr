@@ -3,8 +3,8 @@
 //   node tools/centres/banned_turns.mjs <set ids|all> [--json file]     each ban a set's way breaks; exit 1 if any (half a second a set)
 //   node tools/centres/banned_turns.mjs --fetch [the map's answer, kept]     writes tools/centres/banned_turns.json again: after making a scene or a centre
 //
-//   node tools/centres/banned_turns.mjs --app [centre names;]     writes content/bannedTurns.json again from that (10 minutes): the same turns on each centre's own
-//                                                                roads, which a free drive's guide and a mock test leave out (src/world/bannedTurns.ts)
+//   node tools/centres/banned_turns.mjs --app [centres' or scenes' names;]     writes content/bannedTurns/ again from that (10 minutes): the same turns on each centre's
+//                                                                and set's own roads, which everyday cars, a free drive's guide and a mock test leave out (src/world/bannedTurns.ts)
 //
 // The bans are OpenStreetMap's (relations of type restriction; openstreetmap.org/relation/<number>), of every scene and every centre: which turn, from where
 // to where, for cars. Left out: those for lorries, buses or bicycles only. Marked and not looked for: `when`, only at certain times; `doubt`, the map's
@@ -68,10 +68,10 @@ if(args[0]==='--fetch'){
 }
 
 if(args[0]==='--app'){
-  const OUT='content/bannedTurns.json',some=args[1]?.split(';').filter(Boolean),E=await engine(),{RoadNetwork}=await E.L('/src/test/route.ts'),{buildArea}=await E.L('/src/generator/area.ts'),{finishPlace}=await E.L('/src/decision/finishPlace.ts'),{centreMap}=await E.L('/src/generator/centreMaps.ts'),{bansAt,turnsFor}=await E.L('/tools/centres/bannedTurns.mjs');
+  const DIR='content/bannedTurns',some=args[1]?.split(';').filter(Boolean),E=await engine(),{RoadNetwork}=await E.L('/src/test/route.ts'),{buildArea}=await E.L('/src/generator/area.ts'),{finishPlace}=await E.L('/src/decision/finishPlace.ts'),{centreMap}=await E.L('/src/generator/centreMaps.ts'),{bansAt,turnsFor}=await E.L('/tools/centres/bannedTurns.mjs');
   globalThis.__ASSET_VERSIONS__=Object.fromEntries(fs.readdirSync('public/sea').map(f=>[`sea/${f}`,'']));
-  const file=async url=>{const f=`public/${String(url).split('?')[0]}`;return fs.existsSync(f)?new Response(new Uint8Array(fs.readFileSync(f))):new Response(null,{status:404})},read=async f=>JSON.parse(gunzipSync(fs.readFileSync(f))),data=JSON.parse(fs.readFileSync(FILE,'utf8')),out=some&&fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')):{};
-  const {centreFile}=await E.L('/src/generator/area.ts');
+  const file=async url=>{const f=`public/${String(url).split('?')[0]}`;return fs.existsSync(f)?new Response(new Uint8Array(fs.readFileSync(f))):new Response(null,{status:404})},read=async f=>JSON.parse(gunzipSync(fs.readFileSync(f))),data=JSON.parse(fs.readFileSync(FILE,'utf8')),out=some?Object.assign({},...fs.readdirSync(DIR).map(f=>JSON.parse(fs.readFileSync(`${DIR}/${f}`,'utf8')))):{};
+  const {centreFile}=await E.L('/src/generator/area.ts'),made=new Set();
   for(const centre of JSON.parse(fs.readFileSync('public/centres/index.json','utf8')).centres){
     if(some&&!some.includes(centre))continue;
     const map=centreMap(centre),name=map?map.scene:centreFile(centre).replace('.json.gz','');
@@ -79,8 +79,20 @@ if(args[0]==='--app'){
     // (Where the map lies is said in the file's own description.)
     const own=(await read(`public/${map?'scenes':'centres'}/${name}.json.gz`)).location.description,turns=turnsFor(new RoadNetwork(location),bansAt({description:own},data));
     if(turns.length)out[name]=turns;else delete out[name];
+    made.add(name);
   }
-  fs.writeFileSync(OUT,`{\n${Object.keys(out).sort().map(k=>`${JSON.stringify(k)}:${JSON.stringify(out[k])}`).join(',\n')}\n}\n`);
+  // And every set's map, for its everyday traffic (a set's own way is as written); with the free drive's there, where it has that map too.
+  const {ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),each=new Map(ALL_ROUTES.map(r=>[r.scene,r]));
+  for(const [scene,route] of each){
+    if(some&&!some.includes(scene))continue;
+    if(!made.has(scene))delete out[scene];
+    const place=E.loadRoads(route),turns=turnsFor(new RoadNetwork(place,true),bansAt(place,data)),known=new Set((out[scene]??[]).map(w=>w.join(' ')));
+    const all=[...out[scene]??[],...turns.filter(w=>!known.has(w.join(' ')))].sort((a,b)=>a.join(' ')<b.join(' ')?-1:1);
+    if(all.length)out[scene]=all;
+  }
+  // (A file for each first letter: a place is opened with a few of the others, not with all.)
+  fs.rmSync(DIR,{recursive:true,force:true});fs.mkdirSync(DIR);
+  for(const letter of new Set(Object.keys(out).map(k=>k[0])))fs.writeFileSync(`${DIR}/${letter}.json`,`{\n${Object.keys(out).filter(k=>k[0]===letter).sort().map(k=>`${JSON.stringify(k)}:${JSON.stringify(out[k])}`).join(',\n')}\n}\n`);
   console.log(`${Object.keys(out).length} places, ${Object.values(out).reduce((n,t)=>n+t.length,0)} turns`);await E.vite.close();process.exit(0);
 }
 

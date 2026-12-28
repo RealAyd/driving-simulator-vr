@@ -1,7 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {bannedTurns,bansAt,middleOf} from '../../tools/centres/bannedTurns.mjs';
 import data from '../../tools/centres/banned_turns.json';
-import listed from '../../content/bannedTurns.json';
 import {centreMap} from '../../src/generator/centreMaps';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
 import {planMock} from '../../src/test/examiner';
@@ -12,7 +11,7 @@ import goodmayes from '../../content/locations/goodmayes.json';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {openFreeDrive} from './freeDrivePlace';
 // @ts-ignore (node, for the tests only)
-import {existsSync,readFileSync} from 'node:fs';
+import {existsSync,readFileSync,readdirSync} from 'node:fs';
 // @ts-ignore (node, for the tests only)
 import {gunzipSync} from 'node:zlib';
 
@@ -71,9 +70,9 @@ describe('turns the map says are banned',()=>{
 
   it('no entry that names a one-way street against its direction as the only way on is taken at its word: at Ashford no way on was left',()=>{
     // (By the maps of the places on the list: a scene's, or a centre's own.)
-    let looked=0;const wrong:string[]=[];
-    for(const file of Object.keys(listed)){
-      const at=['scenes','centres'].map(d=>`public/${d}/${file}.json.gz`).find(f=>existsSync(f))!,place=parseLocation(JSON.parse(gunzipSync(readFileSync(at)).toString()).location);
+    let looked=0;const wrong:string[]=[],lists=readdirSync('content/bannedTurns').flatMap((f:string)=>Object.keys(JSON.parse(readFileSync(`content/bannedTurns/${f}`,'utf8'))));
+    for(const file of lists){
+      const at=['scenes','centres'].map(d=>`public/${d}/${file}.json.gz`).find(f=>existsSync(f))! as string,place=parseLocation(JSON.parse(gunzipSync(readFileSync(at)).toString()).location);
       for(const b of bansAt(place,data) as unknown as {id:number;kind:string;ways:[number,number];to:{x:number;z:number}[]}[]){
         if(!b.kind.startsWith('only'))continue;looked++;
         const go={x:b.to.at(-1)!.x-b.to[0]!.x,z:b.to.at(-1)!.z-b.to[0]!.z};
@@ -93,8 +92,8 @@ describe('turns the map says are banned',()=>{
     const {net,place}=await placeOf('Barnstaple','centres/barnstaple');expect(place.bannedTurns?.length).toBeGreaterThan(0);
     const free=new RoadNetwork({...place,bannedTurns:undefined});let there=0;
     for(const [from,to] of place.bannedTurns!.filter(w=>w.length===2)){
-      const [id,way,at]=from!.split('|') as [string,string,string],dir=+way as 1|-1,road=net.location.roads.find(r=>r.id===id)!,pos={road,dir,along:Math.max(0,Math.min(net.length(road),+at-dir*30))};
-      const takes=(n:RoadNetwork,turn:'left'|'right')=>{const [a,b]=n.wayAhead(pos,turn).legs;return !!b&&Math.round(a!.to)===+at&&`${b.road.id}|${b.dir}|${Math.round(b.from)}`===to};
+      const [id,way,at]=from!.split('|') as [string,string,string],dir=+way as 1|-1,road=net.location.roads.find(r=>r.id.endsWith(id))!,pos={road,dir,along:Math.max(0,Math.min(net.length(road),+at-dir*30))};
+      const takes=(n:RoadNetwork,turn:'left'|'right')=>{const [a,b]=n.wayAhead(pos,turn).legs;return !!b&&Math.round(a!.to)===+at&&wayKey(b)===to};
       for(const turn of ['left','right'] as const){if(takes(free,turn))there++;expect(takes(net,turn)).toBe(false)}
     }
     expect(there).toBeGreaterThan(0);
