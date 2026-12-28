@@ -5,6 +5,8 @@
 const FROM=3,FIRST=10,WIDE=1.9;
 /** Or there, or this far on, within so long at its speed (seconds); slower than STANDS (m/s) it waits for the learner. */
 const REACH=16,SOON=5,STANDS=.3;
+/** Held for the learner ("learner") and slower than this (m/s), it lets them go: "go" is right, for it and for whoever has come up behind it (comingNear.ts has the same). */
+const LETS=1;
 /** Coming along the lane the car turns into, this near its middle (metres; and so much more a metre off, as the road bends), it counts wherever it goes from there: nobody
  * at the line can know that it turns off just short of them. The car is in that lane once it has turned so far, and turns no more (radians). */
 const IN_LANE=2.5,BENDS=.08,INTO=26,TURNED=.7,STRAIGHT=.12;
@@ -20,7 +22,7 @@ const turn=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
 export function inTheWay(car,at,traffic,comingNear){
   const all=[];for(let d=FROM;d<=INTO+5;d+=.5){const p=at(d),q=at(d+1);all.push({d,x:p.x,z:p.z,h:Math.atan2(q.x-p.x,p.z-q.z)})}
   const mine=all.filter(m=>m.d<=REACH),i=all.findIndex((m,i)=>i+10<all.length&&turn(m.h,car.heading)>=TURNED&&turn(m.h,all[i+10].h)<=STRAIGHT),into=i<0?null:{x:all[i].x,z:all[i].z,h:all[i+10].h};
-  const speeds=new Map(traffic.map(q=>[q.id,q.speed])),out=[],say=(q,secs,what)=>out.push({id:q.id,kind:q.kind,secs,seen:near.has(q.id),text:`${q.kind} ${q.id} ${what}, ${Math.hypot(q.x-car.x,q.z-car.z).toFixed(1)} m off at ${(q.speed*2.237).toFixed(0)} mph p(${q.x.toFixed(1)},${q.z.toFixed(1)}), ${near.has(q.id)?'the waiting for it ran out':'not seen by the app'}`});
+  const lets=q=>/^learner/.test(q.why??'')&&q.speed<LETS,speeds=new Map(traffic.map(q=>[q.id,lets(q)?0:q.speed])),out=[],say=(q,secs,what)=>out.push({id:q.id,kind:q.kind,secs,seen:near.has(q.id),text:`${q.kind} ${q.id} ${what}, ${Math.hypot(q.x-car.x,q.z-car.z).toFixed(1)} m off at ${(q.speed*2.237).toFixed(0)} mph p(${q.x.toFixed(1)},${q.z.toFixed(1)}), ${near.has(q.id)?'the waiting for it ran out':'not seen by the app'}`});
   // (All the app would wait for, not only the first: each found is put far off, and it is asked again.)
   const near=new Set();for(let l=traffic,q;q=comingNear(car,at,l);l=l.map(o=>o.id===q.id?{...o,x:o.x+1e5,way:[]}:o))near.add(q.id);
   for(const q of traffic){
@@ -29,7 +31,7 @@ export function inTheWay(car,at,traffic,comingNear){
     const dx=q.x-car.x,dz=q.z-car.z,cx=Math.sin(car.heading),cz=-Math.cos(car.heading);if(dx*cx+dz*cz<0&&Math.abs(dx*cz-dz*cx)<1.2&&turn(q.heading,car.heading)<SAME)continue;
     let on=null;for(const m of mine){if(m.d>FIRST)break;for(let k=-half;k<=half;k+=.5)if(Math.hypot(q.x+fx*k-m.x,q.z+fz*k-m.z)<WIDE){on=m;break}if(on)break}
     if(on){if(turn(on.h,q.heading)>=SAME||q.speed<LEAVES)say(q,0,'on the first metres of its way');continue}
-    if(q.speed<STANDS)continue;
+    if(q.speed<STANDS||lets(q))continue;
     // (Queued behind one that stands: it comes no nearer.)
     const lead=/^behind (\S+)/.exec(q.why??'')?.[1];if(lead&&(speeds.get(lead)??1)<STANDS)continue;
     let far=-half,was=q,secs=null;

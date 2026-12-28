@@ -49,6 +49,9 @@ describe('the set builder',()=>{
     expect(one({x:-2,z:-5,heading:Math.PI,speed:.4,way:[]}),'at its nose, hardly moving').toMatchObject([{seen:false,secs:0}]);
     // (It turns off just short of the car: nobody at the line can know. The app does not take it for coming.)
     expect(one({x:30,z:-4,heading:west,speed:10,way:[{x:24,z:-4},{x:16,z:-4},{x:14,z:-8},{x:14,z:-20}]}),'coming, and turning off before').toMatchObject([{seen:false}]);
+    // (One letting the car go, and the next come up behind it: "go" is right. Not one that has only begun to slow for it.)
+    const two=(speed:number)=>inTheWay(car,at,[{id:'a',kind:'van',halfLength:2.6,x:12,z:-4,heading:west,speed,why:'learner',way:run(12,-4,-1)},{id:'b',kind:'car',halfLength:2.2,x:22,z:-4,heading:west,speed:5,why:'behind a',way:run(22,-4,-1)}],comingNear);
+    expect(two(.9)).toEqual([]);expect(two(5).length).toBeGreaterThan(0);
     expect(one({x:90,z:-4,heading:west,speed:11,way:run(90,-4,-1)}),'8 s off').toEqual([]);
     expect(one({x:-35,z:-7.5,heading:east,speed:11,way:run(-35,-7.5,1)}),'in the far lane').toEqual([]);
     expect(one({x:-14,z:-4,heading:west,speed:9,way:run(-14,-4,-1)}),'going on ahead').toEqual([]);
