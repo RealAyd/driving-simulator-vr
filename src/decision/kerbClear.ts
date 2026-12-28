@@ -33,6 +33,7 @@ import data from './kerbClear.json';
  * chippenham-route-1 (796.3, 575.5); gateshead-route-1 (256.4, 803.3); enfield-innova-route-3 (1361.3, -1133.1), (1362.3, -1142.8),
  * (1362.9, -1148.7). (tools/centres/narrow_roads.mjs finds such places.) And one that crept by the
  * waiting learner's car, a hand's width off, to pass it: speke-liverpool-route-1 (-454.9, 55.4).
+ * On a bus's own side by a junction, so that it stood for cars coming, and the learner behind it: bedford-route-1 (365.4, -478.5), (359.8, -481.2), (354.9, -483.8).
  * Near a pull-up, where the car stood with its front or back out from the kerb because of them (pullUpKerb.test.ts):
  * birmingham-kings-heath-route-1 (220.5, 60.4); tunbridge-wells-route-1 (170.6, 152.2);
  * dunfermline-vine-route-1 (-716.2, 241.4); chelmsford-route-2 (-721.6, -1028.2); telford-route-1 (605.8, 20.8);
