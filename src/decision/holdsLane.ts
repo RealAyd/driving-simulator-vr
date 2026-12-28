@@ -4,6 +4,7 @@ import type {KerbFootprint} from '../world/townscape';
 import {placeRoutePoints} from './routePoints';
 import type {DecisionRoute} from './route';
 import {Way} from './stopLines';
+import type {Steps} from '../world/steps';
 
 /**
  * Where a question has the car stop by something parked, it stands in its lane, as a driver does: behind it, it goes out round it from there;
@@ -27,7 +28,7 @@ const STRAIGHT=1;
 
 type Parked=ReadonlyArray<Vec2&Partial<KerbFootprint>>;
 /** The way with those stops held in lane. `plan`: the way as planned past the given parked vehicles. */
-export function holdsLane(place:Location,route:DecisionRoute,way:Vec2[],vehicles:Parked,plan:(vehicles:Parked)=>Vec2[]):Vec2[]{
+export function*holdsLane(place:Location,route:DecisionRoute,way:Vec2[],vehicles:Parked,plan:(vehicles:Parked)=>Steps<Vec2[]>):Steps<Vec2[]>{
   const stops=route.challenges.flatMap(c=>c.stages.map(st=>c.place[st.id]!.pause).filter(p=>p.kind==='stop').map(p=>p.at));
   if(!vehicles.length||!stops.length)return way;
   let now=way;const done:number[]=[],points=placeRoutePoints(route,way),all=new Way(way);
@@ -43,8 +44,8 @@ export function holdsLane(place:Location,route:DecisionRoute,way:Vec2[],vehicles
     });
     const next=near.filter(q=>q.ahead),last=overMiddle(place,p,f,-9)>-CLEAR?near.filter(q=>!q.ahead):[];
     const base=now;
-    const holdsAt=(some:typeof near):Vec2[]|null=>{
-      const without=new Way(plan(vehicles.filter(v=>!some.some(q=>q.v===v))));
+    const holdsAt=function*(some:typeof near):Steps<Vec2[]|null>{
+      const without=new Way(yield*plan(vehicles.filter(v=>!some.some(q=>q.v===v))));
       /** The point of the way without them beside a point of the way with them. */
       const beside=(q:Vec2,d:Vec2,s:number)=>{
         let best:Vec2|null=null,least=6;
@@ -81,7 +82,7 @@ export function holdsLane(place:Location,route:DecisionRoute,way:Vec2[],vehicles
     };
     // What is ahead alone; what is behind only if it does not yet stand clear.
     for(const some of !last.length?[next]:!next.length?[last]:[next,[...next,...last],last]){
-      const held=some.length?holdsAt(some):null;if(!held)continue;
+      const held=some.length?yield*holdsAt(some):null;if(!held)continue;
       now=held;if(overMiddle(place,new Way(held).at(s0),f,-9)<=-CLEAR)break;
     }
   }

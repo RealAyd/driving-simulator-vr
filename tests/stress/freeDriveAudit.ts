@@ -139,6 +139,24 @@ export function auditTraffic(fd:FreeDrivePlace,seed:number,seconds:number):{faul
   return {faults:out,cars:seen,nearLearner:near/Math.max(1,steps)};
 }
 
+/** Where a side road is drawn to stop a little short of the road it comes out on, so that no give way line is painted there. */
+export function unlined(place:Location):Array<{id:string;at:Vec2;main:Road}>{
+  const lined=new Set(junctionMouths(place).map(m=>`${m.road.id} ${m.atEnd}`)),out:Array<{id:string;at:Vec2;main:Road}>=[];
+  for(const road of place.roads)for(const atEnd of road.oneway?[true]:[true,false]){
+    const line=road.centreline,at=atEnd?line.at(-1)!:line[0]!,from=atEnd?line.at(-2)!:line[1]!,long=Math.hypot(at.x-from.x,at.z-from.z);
+    if(lined.has(`${road.id} ${atEnd}`)||road.id.startsWith('service-'))continue;
+    if(place.signals.some(g=>g.stops.some(q=>q.roadId===road.id&&q.dir>0===atEnd)))continue;
+    if(place.roads.some(r=>r!==road&&[r.centreline[0]!,r.centreline.at(-1)!].some(p=>Math.hypot(p.x-at.x,p.z-at.z)<1)))continue;
+    const main=place.roads.find(r=>{
+      if(r===road||r.level!==road.level)return false;
+      const q=sampleRoad(r,at.x,at.z),side=(at.x-from.x)*q.direction.z-(at.z-from.z)*q.direction.x;
+      return q.distance>roadHalfWidth(r)+1.5&&q.distance<7&&Math.abs(Math.abs(q.lateral)-q.distance)<.1&&Math.abs(side)/long>.5&&side*q.lateral>0;
+    });
+    if(main)out.push({id:`unlined-${road.id}-${atEnd}`,at,main});
+  }
+  return out;
+}
+
 const GAP=2.2,SOFT=2.2;
 /** 1c: the drive itself: assisted steering, no signal, and a driver who obeys lights, lines and the cars ahead. */
 export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t:number;car:VehicleState;held:string;assist:FreeDriveAssist})=>void):{faults:Fault[];metres:number}{
@@ -146,7 +164,13 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
   let car:VehicleState={position:{...start.position},heading:start.heading,speed:0,steerAngle:0};
   const me={get pose():Pose{return {position:car.position,heading:car.heading}},get speed(){return car.speed}};
   const {traffic,signals,step}=trafficOf(fd,()=>me,seed),assist=new FreeDriveAssist(net,[...fd.kerb,...fd.furniture],LEARNER_CAR);
-  const mouths=junctionMouths(place).filter(m=>!m.edge||m.edge.length),rings=roundaboutRings(place),minis=place.junctions;
+  // (And where a side road comes out with no line painted, its end drawn short of the other (unlined): a driver looks there too.)
+  type Mouth={id:string;at:Vec2;reached:(p:Vec2,h:number)=>boolean};
+  const mouths:Mouth[]=[...junctionMouths(place).filter(m=>!m.edge||m.edge.length).map(m=>{const g=mouthLinePoint(m,0,m.road.oneway?0:roadHalfWidth(m.road)/2);
+      return {id:m.id,at:g,reached:(p:Vec2,h:number)=>Math.hypot(g.x-p.x,g.z-p.z)<=1.6&&g.dir.x*Math.sin(h)-g.dir.z*Math.cos(h)>=.6}}),
+    ...unlined(place).map(({id,at,main})=>{const into=(p:Vec2)=>sampleRoad(main,p.x,p.z).distance<roadHalfWidth(main)+.6;
+      // (By where its way comes on to the other: it may cut the corner, past the road's own end.)
+      return {id,at,reached:(p:Vec2)=>Math.hypot(at.x-p.x,at.z-p.z)<9&&into(p)&&!into(car.position)}})],rings=roundaboutRings(place),minis=place.junctions;
   let metres=0,kerbFor=0,midFor=0,offFor=0,stood=0,held='',lastHit='',waited=0,ended=false,longest={s:0,by:'',where:''};
   const passed=new Set<string>();
   const fault=(what:string,how:number,t:number,extra='')=>out.push({part:'drive',what,how,where:say(place,car.position,`${(car.speed*2.237).toFixed(0)} mph at ${t.toFixed(0)} s${extra?`, ${extra}`:''}`)});
@@ -157,6 +181,8 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
     // The speed to hold: the least of what each thing ahead allows.
     let limit=Math.min(11.2,(roadOf(place,me.pose)?.road.speedLimitMph??30)/2.237),by='';
     const stopIn=(room:number,why:string,v=0)=>{const allowed=Math.sqrt(Math.max(0,v*v+2*SOFT*Math.max(0,room)));const l=room<.3&&v<.3?0:allowed;if(l<limit){limit=l;by=why}};
+    // (Come round to the same line again: given way at again.)
+    for(const m of mouths)if(passed.has(m.id))if(Math.hypot(m.at.x-car.position.x,m.at.z-car.position.z)>30)passed.delete(m.id);
     const reach=Math.max(16,car.speed*car.speed/(2*SOFT)+14);
     for(let d=HALF_L;d<reach;d+=1){
       const p=a.pointAt(s0+d),q=a.pointAt(s0+d+.5),h=Math.atan2(q.x-p.x,-(q.z-p.z)),here:Pose={position:{x:p.x,y:0,z:p.z},heading:h};
@@ -168,14 +194,15 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
         if(Math.abs(on)<=.75&&!(l.state==='amber'&&car.speed*car.speed/(2*3.5)>d-HALF_L))stopIn(d-HALF_L-.6,`${l.state} light`);
       }
       for(const m of mouths){
-        const g=mouthLinePoint(m,0,m.road.oneway?0:roadHalfWidth(m.road)/2);
-        if(Math.hypot(g.x-p.x,g.z-p.z)>1.6||g.dir.x*Math.sin(h)-g.dir.z*Math.cos(h)<.6)continue;
+        if(!m.reached(p,h))continue;
         if(passed.has(m.id))continue;
         // Anyone on the way across within the next 4 s, or standing in it.
         const way=Array.from({length:10},(_,k)=>a.pointAt(s0+d+2+k*1.5));
         const coming=cars.some(c=>{const f=fwd(c.pose.heading);if(Math.cos(headingDelta(c.pose.heading,h))>.8)return false;
           return [0,1,2,3,4].some(k=>way.some(w=>Math.hypot(c.pose.position.x+f.x*c.speed*k-w.x,c.pose.position.z+f.z*c.speed*k-w.z)<3))});
-        if(d-HALF_L<1.5&&car.speed<1.5&&(!coming||waited>25)){passed.add(m.id);continue}
+        // (Tired of waiting it goes, but never out beside or into one that is there: nobody does. Warwick, Birmingham Road, beside a bus.)
+        const inWay=()=>way.some((w,k)=>{const v=way[k+1]??w,u=way[k+1]?w:way[k-1]!,here:Pose={position:{x:w.x,y:0,z:w.z},heading:Math.atan2(v.x-u.x,-(v.z-u.z))};return cars.some(c=>boxesOverlap(box('out',here,HALF_W+.6,HALF_L),box(c.id,c.pose,c.halfWidth,c.halfLength)))});
+        if(d-HALF_L<1.5&&car.speed<1.5&&(!coming||waited>25&&!inWay())){passed.add(m.id);continue}
         stopIn(d-HALF_L-.4,'the line');
       }
     }
