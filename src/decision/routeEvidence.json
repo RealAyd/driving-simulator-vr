@@ -119,7 +119,7 @@
   "challenges": []
  },
  "sheffield-middlewood-road-2": {
-  "share": 0.82,
+  "share": 0.78,
   "known": 0,
   "challenges": []
  },
@@ -195,7 +195,7 @@
   ]
  },
  "hendon-london-2": {
-  "share": 0.73,
+  "share": 0.67,
   "known": 2,
   "challenges": [
    "heywood-mini",
@@ -252,7 +252,7 @@
   ]
  },
  "chesterfield-2": {
-  "share": 0.85,
+  "share": 0.84,
   "known": 3,
   "challenges": [
    "leave-test-centre",
@@ -444,12 +444,11 @@
   ]
  },
  "kettering-2": {
-  "share": 0.96,
-  "known": 4,
+  "share": 0.83,
+  "known": 3,
   "challenges": [
    "pytchley-lane-emerge",
-   "barton-mini",
-   "windmill-lights",
+   "london-mini",
    "a509-roundabout"
   ]
  },
@@ -771,7 +770,7 @@
   ]
  },
  "bodmin-4": {
-  "share": 0.89,
+  "share": 0.9,
   "known": 2,
   "challenges": [
    "leave-test-centre",
@@ -1532,11 +1531,11 @@
   ]
  },
  "southampton-maybush-1": {
-  "share": 0.78,
+  "share": 0.75,
   "known": 4,
   "challenges": [
    "green-lane-pedestrian",
-   "upper-brownhill-right",
+   "upper-brownhill-left-walker",
    "romsey-crossing",
    "green-lane-right"
   ]
@@ -2637,12 +2636,12 @@
   ]
  },
  "high-wycombe-1": {
-  "share": 0.87,
+  "share": 0.89,
   "known": 5,
   "challenges": [
    "crest-road-lights",
    "holmers-farm-roundabout",
-   "cressex-lights",
+   "turnpike-left-walker",
    "marlow-mini",
    "marlow-hill-lights"
   ]
@@ -4032,7 +4031,7 @@
   ]
  },
  "nottingham-colwick-2": {
-  "share": 0.56,
+  "share": 0.52,
   "known": 2,
   "challenges": [
    "garnet-right",
@@ -4057,7 +4056,7 @@
   ]
  },
  "nottingham-colwick-5": {
-  "share": 0.79,
+  "share": 0.76,
   "known": 2,
   "challenges": [
    "meadow-pedestrian",
@@ -4205,11 +4204,10 @@
   ]
  },
  "monmouth-4": {
-  "share": 0.51,
-  "known": 2,
+  "share": 0.63,
+  "known": 1,
   "challenges": [
-   "a40-roundabout",
-   "dixton-roundabout"
+   "dixton-pedestrian"
   ]
  },
  "monmouth-5": {
@@ -5320,6 +5318,127 @@
   "challenges": [
    "flanshaw-field-right",
    "flanshaw-pedestrian"
+  ]
+ },
+ "newton-abbot-4": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "brunel-pull-up",
+   "collett-left"
+  ]
+ },
+ "carmarthen-2": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "bronwydd-pedestrian",
+   "bronwydd-pedestrian-2"
+  ]
+ },
+ "carmarthen-4": {
+  "share": 0.52,
+  "known": 1,
+  "challenges": [
+   "bronwydd-move-off"
+  ]
+ },
+ "wellingborough-5": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "queensway-move-off",
+   "brickhill-pedestrian"
+  ]
+ },
+ "wellingborough-6": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "queensway-pedestrian",
+   "northampton-mini"
+  ]
+ },
+ "southampton-maybush-2": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "romsey-pull-up",
+   "romsey-right"
+  ]
+ },
+ "southampton-maybush-4": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "romsey-crossing",
+   "romsey-pedestrian"
+  ]
+ },
+ "southampton-maybush-5": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "romsey-pedestrian",
+   "lancaster-move-off"
+  ]
+ },
+ "southampton-maybush-6": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "romsey-pedestrian",
+   "upper-brownhill-left-walker"
+  ]
+ },
+ "goodmayes-london-5": {
+  "share": 0.64,
+  "known": 3,
+  "challenges": [
+   "felbrigge-left-walker",
+   "goodmayes-pedestrian",
+   "high-lights"
+  ]
+ },
+ "wellingborough-2": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "pitt-right",
+   "brickhill-move-off"
+  ]
+ },
+ "widnes-5": {
+  "share": 0.61,
+  "known": 3,
+  "challenges": [
+   "hale-lights",
+   "ditchfield-meeting",
+   "ditchfield-lights"
+  ]
+ },
+ "worksop-3": {
+  "share": 0.83,
+  "known": 2,
+  "challenges": [
+   "claylands-pull-up",
+   "claylands-pedestrian"
+  ]
+ },
+ "worksop-4": {
+  "share": 0.87,
+  "known": 2,
+  "challenges": [
+   "gateford-lights",
+   "claylands-left-walker"
+  ]
+ },
+ "goodmayes-london-6": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "goodmayes-pull-up",
+   "kildowan-right-walker"
   ]
  }
 }

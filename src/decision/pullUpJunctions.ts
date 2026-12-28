@@ -44,9 +44,11 @@ export const PULL_UP_JUNCTIONS:ReadonlySet<string>=new Set([
   'sale-1/derbyshire-pull-up',
   'sheffield-handsworth-6/beighton-pull-up',
   'sidcup-london-1/ellenborough-pull-up',
+  'southampton-maybush-2/romsey-pull-up',
   'stafford-2/mahogany-pull-up',
   'tolworth-london-3/king-charles-pull-up',
   'upton-1/leeswood-pull-up',
   'warwick-wedgenock-house-1/cape-pull-up',
+  'wellingborough-5/queensway-pull-up',
   'worksop-6/gateford-pull-up'
 ]);
