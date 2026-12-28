@@ -1,0 +1,28 @@
+{
+ "centre": "widnes",
+ "scene": "widnes-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "widnes-5",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "said_late",
+     "what": [
+      "widnes-5/blundell-pull-up\t1.2 s left\tsaid 5 s before, at p(881.6,-225.6) 7.8 m/s; words 3.7 s\t61.3 s after the last question\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
+  },
+  {
+   "set": "widnes-6",
+   "why": "taken out after it was made: a bus of the traffic stands between the car and the parked van it is asked about (ditton-meeting)"
+  }
+ ],
+ "minutes": 113,
+ "on": "cc56023a2"
+}
