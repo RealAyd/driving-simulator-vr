@@ -41,8 +41,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'rockingham-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'stop',at:p(-56.7,-332.9)},when:{actor:'zebra-pedestrian',at:p(-51.9,-340)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'Stopping at the zebra crossing on Rockingham Road.'}},
   // (In the junction: the oncoming car, not the map, sets when the car gets there.)
-  'cowley-mill-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(286.3,329.6)},when:{actor:'oncoming-car',at:p(272.4,370.3)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction at the Cowley Mill Road lights to turn right. They are green.'}},
+  'cowley-mill-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(291.2,309.6)},when:{actor:'oncoming-car',at:p(271.1,376.4)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Cowley Mill Road lights on green.'}},
   'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(23.6,310.3)},lights:'red',when:{actor:'centre-pedestrian',at:p(-27.2,316)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the lights at the test centre on Cowley Mill Road. They are red.'}}
 };
@@ -56,6 +56,8 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // The test centre's road, Cowley Mill Road west, the Slough Road mini-roundabout, Saint John's Road, Rockingham Road,
   // Rockingham Bridge, New Windsor Street, How's Road, Wellington Road, Cowley Road, the Cowley Mill Road lights,
   // Cowley Mill Road and back into the test centre.
+  // (On Cowley Road past the Cowley Mill Road lights, on the side going away: nobody asked about, nor the car, comes along there.)
+  parked:[{x:273.3,z:386.6,headingDeg:193.8,kind:'car'},{x:271.7,z:392.9,headingDeg:193.8,kind:'car'},{x:270.2,z:399.2,headingDeg:193.8,kind:'car'}],
   through:pts([[-25,358],[-130,312],[-330,148],[-160,-222],[20,-388],[226,-362],[290,-285],[320,-42],[302,258],[170,318],[-27,372]]),
   // Pulled in to the kerb on Cowley Mill Road, between Wallingford Road and Ashley Road (room for the cyclist to pass).
   shifts:[{from:p(-166.8,312.2),to:p(-184.5,310.1),left:.5},
@@ -70,7 +72,7 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the zebra on Rockingham Road, from the pavement on the car's side across to the far one.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-53.6,-341.1],[-51.9,-340],[-47.8,-337.2],[-46.5,-336.4]])},
     {id:'cowley-car',name:'grey car',colour:'#555b63',speed:10,path:pts(COWLEY_CAR)},
-    {id:'oncoming-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ONCOMING_CAR)},
     // Across the mouth of the test centre's road at its crossing, on the red for Cowley Mill Road.
     {id:'centre-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,
       path:pts([[-19.5,316.5],[-21.5,316],[-25.5,316],[-29,316],[-33.5,316]])}
@@ -442,7 +444,8 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Cowley Road at the Cowley Mill Road lights, right on to Cowley Mill Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(313.7,177.5),
-      // (Set going as the car comes down Cowley Road, so it comes over the junction as the car waits to turn.)
+      // (Set going as the car comes down Cowley Road. Asked about 42 m short of where the two would meet, it is still 8 m short of there as the car
+      // stops in the junction to wait: nearer, it had gone by before.)
       starts:[{actor:'oncoming-car',at:p(310.4,217.6),delay:0}],
       // (Instructed before Walford Road and the lane opposite, so traffic is kept out of their mouths.)
       lights:p(287.3,319.1),lightsAll:true,

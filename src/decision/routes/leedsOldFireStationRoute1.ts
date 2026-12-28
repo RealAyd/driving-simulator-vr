@@ -468,8 +468,9 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       where:'Coldcotes Drive, right on to Oakwood Lane',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(234.8,-185.5),
-      // (Set going as the car comes along Coldcotes Drive, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'emerge-car',at:p(214,-179.1),delay:0}],
+      // (Set going as the car comes along Coldcotes Drive, so it is there whatever traffic held the car up on the way; not at once, so that one
+      // driving just ahead of the car is out before it comes near, and does not stand at the line giving way to it as the question is asked.)
+      starts:[{actor:'emerge-car',at:p(214,-179.1),delay:8}],
       endAt:p(331.1,-183.9),
       // (And the mini-roundabout at Wykebeck Valley Road 60 m on, kept quiet until the car is through it.)
       quietUntil:p(362.1,-138.2),

@@ -2,8 +2,8 @@
 // length, the share on confirmed and likely roads, the challenges at known junctions, spacing, and the mix; and the
 // review checks: "next road" instructions and the gaps marked unsafe (reviewChecks).
 //
-//   node tools/centres/check_route.mjs <route-id> [<route-id> …] [--evidence <slug>] [--origin <lat>,<lon>]
-//   node tools/centres/check_route.mjs --all --json src/decision/routeEvidence.json
+//   node tools/centres/check_route.mjs <route-id> [<route-id> …] [--evidence <slug>] [--origin <lat>,<lon>] [--one]
+//   node tools/centres/check_route.mjs --all --json src/decision/routeEvidence.json [--new]      --new: only those not in it yet
 //
 // The evidence file is content/sources/pass2/<slug>-evidence.json (slug: the route id without its "-N"). Known
 // junctions are placed with the scene's origin, from the scene file (build_scene.mjs records it) or --origin.
@@ -12,6 +12,8 @@
 //
 // The bar (the owner's decision, 12 December 2026): at least 50% on confirmed or likely roads and at least 2 of 8
 // challenges at known junctions, with a varied mix of challenge types rotated across the centre's routes. NOT MET for a route not in EXISTING_ROUTES; for those it is a warning.
+// One at a known junction is enough for a set the builder could make with no more (the owner, 26 December 2026): those whose result says so
+// (content/sets/results, one_known_junction); --one: the ones named here, their result not being there yet.
 // --all checks every route in DECISION_ROUTES; --json <file> also writes what the app shows of each route's evidence
 // (tools/centres/routeEvidence.mjs): routes without an evidence file are left out.
 import fs from 'node:fs';
@@ -28,6 +30,12 @@ const args=process.argv.slice(2);
 const opt=k=>{const i=args.indexOf(k);return i<0?null:args.splice(i,2)[1]};
 const evidenceArg=opt('--evidence'),originArg=opt('--origin'),jsonArg=opt('--json');
 const allArg=args.includes('--all');if(allArg)args.splice(args.indexOf('--all'),1);
+const oneArg=args.includes('--one');if(oneArg)args.splice(args.indexOf('--one'),1);
+/** How many of a route's challenges are at known junctions, at least. */
+const leastKnown=id=>{const f=`content/sets/results/${id}.json`;return oneArg||fs.existsSync(f)&&JSON.parse(fs.readFileSync(f,'utf8')).one_known_junction?1:2};
+const newArg=args.includes('--new');if(newArg)args.splice(args.indexOf('--new'),1);
+/** What the file has already (--new). */
+const kept=newArg&&jsonArg?JSON.parse(fs.readFileSync(jsonArg,'utf8')):{};
 if(!args.length&&!allArg){console.error('Usage: node tools/centres/check_route.mjs <route-id> [...] [--all] [--json <file>] [--evidence <slug>] [--origin <lat>,<lon>]');process.exit(2)}
 
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
@@ -40,7 +48,7 @@ const {TrafficSignals}=await vite.ssrLoadModule('/src/world/trafficSignals.ts');
 const HOLD_WITHIN=15;
 const {placeRoutePoints}=await vite.ssrLoadModule('/src/decision/routePoints.ts');
 // (Kept open to the end: the drive harness loads node modules as it goes.)
-if(allArg)args.push(...DECISION_ROUTES.map(r=>r.id).filter(id=>!args.includes(id)));
+if(allArg)args.push(...DECISION_ROUTES.map(r=>r.id).filter(id=>!args.includes(id)&&!kept[id]));
 
 const SPACING=300,PULL_UP_SPACING=130,KNOWN_NEAR=60,FEATURE_NEAR=35,SNAP=250;
 const MIX=['lights','roundabout','mini-roundabout','emerging-left','emerging-right','right-turn','crossing','pull-up','move-off'];
@@ -242,13 +250,13 @@ for(const id of args){
     if(EXISTING_ROUTES.has(id))console.log(`  REVIEW: ${r}`);else problems.push(r);
   }
   if(route.challenges.length!==challengesFor(id))problems.push(`${route.challenges.length} challenges, not ${challengesFor(id)}`);
-  if(junctionsKnown){console.log(`  At known junctions: ${known} of ${route.challenges.length}`);if(known<2)problems.push(`${known} of 8 at known junctions (at least 2)`)}
+  if(junctionsKnown){console.log(`  At known junctions: ${known} of ${route.challenges.length}`);if(known<leastKnown(id))problems.push(`${known} of 8 at known junctions (at least ${leastKnown(id)})`)}
   const missing=MIX.filter(m=>!types.includes(m));
   if(missing.length)console.log(`  Mix: not on this route: ${missing.join(', ')} (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)`);
   // The new bar: for routes built from 12 December 2026 (a warning for the routes already built).
   // (Known junctions not placed, no scene origin: counted as unknown, and for a new route not met.)
   const knownOrNull=junctionsKnown?known:null;
-  const below=!ev?['no evidence file']:[...belowNewBar(share,knownOrNull),...(knownOrNull===null&&!EXISTING_ROUTES.has(id)?['known junctions not placed (no scene origin)']:[])];
+  const below=!ev?['no evidence file']:[...belowNewBar(share,knownOrNull,leastKnown(id)),...(knownOrNull===null&&!EXISTING_ROUTES.has(id)?['known junctions not placed (no scene origin)']:[])];
   if(below.length){
     if(EXISTING_ROUTES.has(id)){if(ev){console.log(`  BELOW THE NEW BAR: ${below.join('; ')}`);belowBar.push({id,share,known:knownOrNull})}}
     else problems.push(...below.map(b=>`${b} (the bar for routes built from 12 December 2026)`));
@@ -258,6 +266,7 @@ for(const id of args){
   if(problems.length)failed=true;
 }
 if(belowBar.length)console.log(`\nBelow the new bar (existing routes, warnings): ${belowBar.map(b=>`${b.id} ${Math.round(b.share*100)}% ${b.known??'?'}/8`).join(', ')}`);
+if(newArg){const now={...kept,...out};for(const k of Object.keys(out))delete out[k];Object.assign(out,now)}
 if(jsonArg){fs.writeFileSync(jsonArg,JSON.stringify(out,null,1)+'\n');console.log(`\nWrote ${Object.keys(out).length} routes to ${jsonArg}`)}
 if(usedKnown.size)console.log(`\nKnown junctions used: ${[...usedKnown].map(([n,r])=>`${n} (${[...new Set(r)].join(', ')})`).join('; ')}`);
 await vite.close();

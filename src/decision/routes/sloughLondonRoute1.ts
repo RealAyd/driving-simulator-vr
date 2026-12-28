@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'station-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(788.7,-769.0)},when:{actor:'station-right-car',at:p(792.4,-734.9)},frame:{yaw:-50,pitch:40,shift:2},
     state:'At the end of Waterside Drive, at the edge of Station Road.'}},
-  'langley-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(706.1,-323.9)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'langley-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(707.1,-324.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Station Road. They are red.'}},
   'spencer-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(498.1,-254.6)},when:{actor:'spencer-roundabout-car',at:p(486.5,-278.9)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
@@ -134,7 +134,7 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(692.5,-262.4),
       quiet:[{x:726,z:-286,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(706.1,-323.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Station Road.'},
+        approach:{pause:{kind:'moving',at:p(707.1,-324.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Station Road.'},
         line:{pause:{kind:'stop',at:p(719.4,-308.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(719.4,-308.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
