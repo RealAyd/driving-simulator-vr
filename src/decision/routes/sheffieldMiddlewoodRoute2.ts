@@ -61,8 +61,8 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
   // The test centre's car park, Winn Gardens, Middlewood Road, Catch Bar Lane, Parkside Road, Penistone Road (North),
   // Halifax Road, Southey Green Road, Wordsworth Avenue (pulling up and moving off), Herries Road, Penistone Road North,
   // Owlerton Green, Bradfield Road, Middlewood Road, Winn Gardens and back into the car park.
-  through:pts([[-792,-607],[-546,-252],[-274,22],[-155,110],[-5,210],[-47,-585],[350,-962],[626,-933],[797,-661],[562,-179],[19,-326],[43,-79],
-    [175,806],[5,908],[-191,911],[-273,340],[-571,-283],[-822,-652],[-844,-772.8]]),
+  through:pts([[-792,-607],[-546,-252],[-274,22],[-155,110],[-5,210],[-47,-585],[350,-962],[626,-933],[797,-661],
+    [562,-179],[19,-326],[229,767],[-844,-772.8]]),
   // Pulled in to the kerb on Wordsworth Avenue (no cars parked, and no side roads, along this stretch).
   // (And a little wide of the corners turning right into Southey Green Road, on to Middlewood Road at Hillsborough and
   // back into the car park, as drivers do, not over their footways.)

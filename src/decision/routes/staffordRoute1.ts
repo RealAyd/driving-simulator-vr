@@ -67,6 +67,8 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // left too little room for the oncoming car going by).
   // And 0.8 m right through the left turn from Greyfriars Way into the way in at the end (as planned, the car's corner
   // crossed the inside kerb).
+  // (Two crossroads where everyday cars stood in knots, each waiting for another behind the learner's.)
+  clear:[{x:-700,z:-944,radius:18,from:p(-710.1,-1078.4),to:p(-690.4,-923.8)},{x:-521,z:-816,radius:22,from:p(-673.5,-881),to:p(-488.5,-822.2)}],
   shifts:[{from:p(-696.7,-364.6),to:p(-700.8,-387.3),left:.88},{from:p(-780,-1138.5),to:p(-738.6,-1150.1),left:.9},
     {from:p(-429,1062.6),to:p(-416,1069.1),left:-.8}],
   actors:[

@@ -32,7 +32,9 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
 6. **Ways.** Each prints what is wrong; `PART=1/4` splits it, `OUT=<file>` writes it down, `all` takes every route:
    `node tools/centres/car_line.mjs <ids>` (the learner's whole car in its lane; the planner sees to it, `src/decision/inLane.ts`),
    `node tools/centres/lanes.mjs <ids>` (the lane it is in at each line, of two or more: `src/world/roadLanes.ts`; the map's lanes and arrows
-   are in `content/roadLanes.json`: run `lane_tags.py` after making a scene),
+   are in `content/roadLanes.json`: run `lane_tags.py` after making a scene); road ends closed to cars are in `content/closedEnds.json`: run `closed_ends.mjs`, `--check` says when there are new ones,
+   `node tools/centres/banned_turns.mjs <ids|all>` (turns the map says are banned, no way may make one; `--fetch` and then `--app` after making a scene or a centre: `--app` writes what mock tests and the free drive's guide leave out;
+   what it finds stays out of the repository, which is public),
    the same as it is really driven: `DRIVEN=<ids> OUT=<folder> … drivenLine.test.ts`, then `car_line.mjs <ids> --driven <folder>`
    (the car cuts inside a corner planned too tight for it: `src/test/drivable.ts`),
    `node tools/centres/reds_seen.mjs <ids|all>` (lights it would go through at red: none),

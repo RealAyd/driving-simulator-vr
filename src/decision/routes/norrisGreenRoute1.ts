@@ -44,7 +44,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the central reserve's railings hide the north-going carriageway to the right until there.)
   'townsend-crossroads':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(6.2,181.6)},when:{actor:'townsend-car',at:p(12.5,204.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the edge of Townsend Avenue\'s north-going carriageway.'}},
-  'utting-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(201.9,417.9)},lights:'red',when:{actor:'utting-pedestrian',at:p(240.2,440.4)},frame:{yaw:0,pitch:52,shift:-6},
+  'utting-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(203.3,416.7)},lights:'red',when:{actor:'utting-pedestrian',at:p(240.2,440.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Parthenon Drive, the Utting Avenue East lights ahead. They are red.'}},
   // (At the line: the houses on the corner hide Parthenon Drive to the right until there.)
   'fairmead-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(187.2,380.5)},when:{actor:'fairmead-car',at:p(165.4,372)},frame:{yaw:-70,pitch:40,shift:-4},
