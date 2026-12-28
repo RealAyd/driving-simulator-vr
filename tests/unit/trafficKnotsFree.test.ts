@@ -32,3 +32,13 @@ it('one that backs round a corner for the learner waits there until the learner 
 it('nobody takes a street that only leads to a full way out at the edge of the area (Londonderry, Gortin Manor)',async()=>{
   expect(await longestHeld('Londonderry (Newbuildings)',1,130)).toBeLessThan(30);
 },180_000);
+
+// The same with the learner coming across from another arm of the junction.
+it('a bus does not start its turn as the learner comes across the junction beside it (Scarborough, Seamer Road)',async()=>{
+  expect(await longestHeld('Scarborough',2,130)).toBeLessThan(30);
+},180_000);
+
+// It stood at the edge of the area on a piece of road shorter than itself, its tail across the junction.
+it('a bus does not leave the area by a road shorter than itself (Abergavenny, Monmouth Road)',async()=>{
+  expect(await longestHeld('Abergavenny',1,150)).toBeLessThan(40);
+},180_000);

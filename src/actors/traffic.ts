@@ -242,6 +242,8 @@ const STANDING_ROOM=12;
 const QUEUE_OUT=120;
 /** Shorter than this, a way out to the edge of the area has room for one car to stand, and none behind it (metres). */
 const STUB_OUT=21;
+/** A long one needs this much road to stand at the edge of the area clear of the junction (metres). */
+const LONG_OUT=18;
 /** How far from the end of a road the junction there reaches, at the least (metres). */
 const NODE_CLEAR=4;
 /** The least of its road a car has behind it to back up (metres). At 4 m, a bus and a motorbike come out on to a road side by
@@ -302,7 +304,7 @@ const BIG_AHEAD=3;
 /** A hedge closing a road at the edge of the area is no further than this from the road's end (metres). */
 const HEDGE_NEAR=8;
 /** A long one waits at a corner for the learner coming this near along the road beyond it (metres). */
-const OUT_BEYOND=45;
+const OUT_BEYOND=45,INTO_TURN=30;
 /** From the bollard on a roundabout's island back to where the road is clear of the island, and room to pull in again (metres). */
 const ISLAND_LONG=20;
 /** Backing towards roadworks, one stops with its back this far from the first of their cones (metres). */
@@ -1427,6 +1429,12 @@ export class Traffic implements SimModule{
     // the queue for it stood back across the junction. Exeter, Alphinbrook Road.)
     const full=options.filter(o=>this.queuedOut(o,kind,learner));
     if(full.length<options.length)options=options.filter(o=>!full.includes(o));
+    // (Nor a long one out to the edge of the area by a piece shorter than itself: it stands at the end, its tail across the junction. Abergavenny,
+    // Monmouth Road; Portree.)
+    if(!this.options.careful&&isLong(kind)){
+      const fits=options.filter(o=>(o.at===undefined?roadLength(o.road):o.dir>0?roadLength(o.road)-o.at:o.at)>=LONG_OUT||this.waysOn(this.probe(o.road,o.dir),kind).length>0);
+      if(fits.length)options=fits;
+    }
     // (Off a road by a short piece, such as one arm of a triangle at a junction: not back on to it by the other end; nor into
     // a piece that leads only back.)
     const back=options.filter(o=>leg.cameBy===o.road&&leg.lengths.at(-1)!<SHORT||this.leadsBack(o.road,o.dir,leg.road!,o.at));
@@ -3102,7 +3110,8 @@ export class Traffic implements SimModule{
       // the corner. It came round and met the learner's car, and neither could back (Chesterfield, Infirmary Road, a bus).
       if(!this.options.careful&&isLong(car.kind)&&d.leg.road&&d.upcoming?.road&&remaining<30){
         const stop=this.toTurn(d,remaining)+1-car.halfLength;
-        if(stop>car.speed*car.speed/(2*BRAKE)-.5&&this.outBeyond(d.upcoming,car.halfWidth,learner,Math.abs(turnBetween(endDir(d.leg),startDir(d.upcoming)))>SIGNAL_TURN)){target=Math.min(target,Math.max(0,stop*.6));if(stop<3)why='learner passing'}
+        const swings=Math.abs(turnBetween(endDir(d.leg),startDir(d.upcoming)))>SIGNAL_TURN;
+        if(stop>car.speed*car.speed/(2*BRAKE)-.5&&(this.outBeyond(d.upcoming,car.halfWidth,learner,swings)||swings&&this.intoTurn(d,learner))){target=Math.min(target,Math.max(0,stop*.6));if(stop<3)why='learner passing'}
       }
       // A dead end (a cul-de-sac, or the edge of the area): stop short of it, pulled in and parked, and go only once the
       // learner cannot see (below).
@@ -3670,6 +3679,12 @@ export class Traffic implements SimModule{
   private ownComes(d:Driver,pose:Pose,halfLength:number):boolean{
     const h=d.car.pose.heading,dx=pose.position.x-d.car.pose.position.x,dz=pose.position.z-d.car.pose.position.z,on=dx*Math.sin(h)-dz*Math.cos(h);
     return Math.cos(pose.heading-h)<-.7&&on>-(d.car.halfLength+halfLength)&&on<OWN_COMES&&Math.abs(dx*Math.cos(h)+dz*Math.sin(h))<4;
+  }
+  /** Whether the learner is coming to the end of this one's road from elsewhere, its way across the junction beside a long one's turn: that one's tail
+   * would swing out into it as it goes by, and both stood (Scarborough, Seamer Road). */
+  private intoTurn(d:Driver,learner:{pose:Pose;speed:number}):boolean{
+    const end=d.leg.points.at(-1)!,p=learner.pose.position,h=learner.pose.heading,dx=end.x-p.x,dz=end.z-p.z,off=Math.hypot(dx,dz);
+    return this.learnerIdle<8&&off<INTO_TURN&&Math.cos(h-d.car.pose.heading)<.5&&(off<8||dx*Math.sin(h)-dz*Math.cos(h)>off*.7);
   }
   /** Whether the learner comes the other way along the start of a road, too far over for one this wide in its lane there to get by; `wide`: anywhere on
    * it, for one that swings out over both lanes turning in, and its tail with it (Chesterfield, Sheffield Road; Hawick). (Not once it has
