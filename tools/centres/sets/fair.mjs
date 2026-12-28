@@ -8,13 +8,18 @@ import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {cumOf,at} from '../draft/lib.mjs';
 
+/** From the middle of the learner's car to its nose (metres). */
+const NOSE=2.15;
 const plain=n=>(n??'').toLowerCase().replace(/^the /,'').replace(/[’']/g,'');
 /** Waiting to turn, the car comes on to the road it turns into no further on than this (metres): 8 to 13 mostly, 25 and more where it waited round a bend from it. */
 const ROAD_WITHIN=20;
+/** The line it waits at is the nearest across its lane, within this of its front (metres). */
+const AT_LINE=6;
 
 /** The faults of a set: {challenge,check,text}. `scene`: loadScene's; `path`: the car's planned way (decisionPath). */
 export function fair(K,route,scene,path){
   const {place}=scene,{withStops,placeRoutePoints}=K.over,app=withStops(place,route,path),points=placeRoutePoints(app,path),cum=cumOf(path),out=[],add=(c,check,text)=>out.push({challenge:c.id,check,text});
+  const head=s=>{const q=at(path,cum,Math.max(0,Math.min(cum.at(-1),s)));return Math.atan2(q.dx,-q.dz)};
   const {G}=K.over,under=s=>{const p=at(path,cum,s);let best=null;for(const r of G.roadsNear(place.roads,p.x,p.z)){const d=G.sampleRoad(r,p.x,p.z).distance;if(!best||d<best.d)best={d,r}}return best?.r??null};
   for(const c of app.challenges){
     const last=c.place[c.stages.at(-1).id].pause;if(last.kind!=='stop')continue;const s0=points.get(last.at);
@@ -24,6 +29,13 @@ export function fair(K,route,scene,path){
       while(s<s0+90&&s<cum.at(-1)){const r=under(s);if(r&&r!==own&&(!named||plain(r.name)===named))break;s+=.5}
       if(s-s0>ROAD_WITHIN&&s<s0+90)add(c,'far short of the turn',`waits ${Math.round(s-s0)} m before the road it turns into: that road cannot be seen beside it`);
     }
+  }
+  // ("At the give way line", where the road has a STOP sign: Oswestry 4, the end of Middleton Road.)
+  for(const c of app.challenges)for(const st of c.stages){
+    const q=c.place[st.id];if(q.pause.kind!=='stop'||!/give way line/i.test(`${q.state} ${st.explain}`))continue;
+    const s=points.get(q.pause.at),p=at(path,cum,s+NOSE),h=head(s);let line=null;
+    for(const m of K.controls.junctionMouths(place)){const o=K.controls.mouthPoint(m,0,m.road.oneway?0:m.road.lanes.width/2),d=Math.hypot(o.x-p.x,o.z-p.z);if(d<AT_LINE&&Math.cos(Math.atan2(o.dir.x,-o.dir.z)-h)>.7&&(!line||d<line.d))line={d,kind:m.kind}}
+    if(line?.kind==='stop'){add(c,'a STOP line',`${st.id}: "give way line", but the road has a STOP line there`);break}
   }
   return out;
 }

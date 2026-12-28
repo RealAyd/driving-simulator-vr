@@ -43,6 +43,7 @@ Each was in a set that had passed every check, and has a case or a test that fai
 | --- | --- | --- |
 | The way takes a turn the map bans for cars: the road graph (`graphOf` in `loops.mjs`) knows no turn restrictions, nor those over a short piece of road between | Several sets | `loops.mjs` has no such turn as a way on, and drops a way round that makes one over a short piece of road between; `check.mjs` asks `banned_turns.mjs` |
 | The car waits to turn far short of the opening, on a bend: no road beside it to be seen | Oxford Cowley 3 (25 m), Irvine 2 (36 m), Sunderland 2 (32 m) | `fair.mjs`: over 20 m from the wait to the road turned into |
+| "Give way line" said at a STOP line | Oswestry 4 | `offers.mjs` makes none at a STOP line (it was never told which lines are: `mouthsOf`); `fair.mjs` for any set |
 
 ## Known gaps
 
@@ -52,7 +53,6 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | --- | --- | --- |
 | An exit of a roundabout counts as another scenario than the next exit of it | Lichfield 4 | By the give way line and who is met, not the road left by, as `contentSets.test.ts` has it |
 | Two people step out at one place in one set | Omagh 3 (4 m apart, from either side) | Two of a kind within 25 m in a set |
-| "Give way line" said at a STOP line | Oswestry 4 | The mouth's kind (`junctionMouths`) against the words |
 | The person still crossing on green is beside the car, walking away | Loughborough 5 (1.4 m to the side) | Over 1 m from the car's middle, going away, as it is asked |
 | Everyday traffic stands between the car and what the question is about | Widnes 6 (a bus before the parked van) | A vehicle in the car's lane before it, as `tools/looks/marks.mjs` counts |
 | Practised by itself with traffic, a scenario asks "go" late with a car close by, or takes a minute or more to come | Southampton Maybush 4, Oxford Cowley 3 | `drive({}, <its index>, 30, <seed>, route)`, five seeds: when the first question comes, and who is near at "go" |
