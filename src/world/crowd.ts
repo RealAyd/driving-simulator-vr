@@ -6,6 +6,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import type {StreetLayout} from './streetscape';
 import type {SignPlan} from './signage';
 import {nearBuildings} from './townscape';
+import {aheadAtQuestions} from './routeWays';
 import {onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,onRoad,surfaceAt} from './roadGeometry';
 
 /**
@@ -26,7 +27,9 @@ export interface FigurePose{x:number;y:number;z:number;heading:number;stride:num
   look?:'left'|'right'}
 export interface Walker{kind:'walker';id:string;a:Vec2;b:Vec2;y:number;speed:number;offset:number;look:Appearance;child?:boolean;
   /** Away from the road (unit vector): the way they turn round by, never by way of the carriageway. */
-  out:Vec2}
+  out:Vec2;
+  /** One more for a busy set: drawn plain unless near, and never in full in another's place (peopleMesh.ts). */
+  extra?:boolean}
 export interface Stander{kind:'stander';id:string;x:number;z:number;y:number;heading:number;look:Appearance;child?:boolean;
   /** With someone, not waiting: no looking along the road. */
   talking?:boolean}
@@ -223,7 +226,7 @@ export function* crowdSteps(location:Location,layout:StreetLayout|null,signs:Sig
     const n=people.length;
     people.push({kind:'walker',id:`walker-${n}`,a:c.a,b:c.b,y:c.y,out:c.out,speed:1.15+rand()*.4,offset:rand()*60,...person(n*13+5,options.walkers>50&&n%8===3)});
   }
-  if(location.gather)yield* gather(location,location.gather,people,(p,margin=.45)=>onPavement(p,margin)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.4));
+  const more=!location.gather?[]:yield* gather(location,location.gather,people,(p,margin=.45)=>onPavement(p,margin)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.4));
   yield;
   // Some of them with a pram, a dog, a wheelchair or a cane (peopleWith/): where all of it has room.
   const paved=(x:number,z:number)=>surfaceAt(location,x,z)?.kind==='pavement',
@@ -235,6 +238,7 @@ export function* crowdSteps(location:Location,layout:StreetLayout|null,signs:Sig
   // (What stands there first: the ground takes the longest to look at.)
   giveThings(people,(p,r)=>!blocked(p,r+.02)&&!solid.at(p).some(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<b.far&&pointToBox(p.x,p.z,b.pose,b.w,b.d)<r)&&!nearBuilding(p,r+.05)&&!inShelter(p,r)
     &&onPavement(p)&&paved(p.x+r,p.z)&&paved(p.x-r,p.z)&&paved(p.x,p.z+r)&&paved(p.x,p.z-r));
+  people.push(...more);
   return people;
 }
 
@@ -252,12 +256,15 @@ const STRETCH={least:12,most:45,shops:20} as const;
 const CLEAR={crossing:8,way:8} as const;
 /** Two people side by side: how far apart. */
 const ABREAST=.62;
+/** More people at the questions of a busy set: on the free stretches this near ahead (metres), so many of them two abreast. */
+const AHEAD=30,TWOS=.4;
 
 /**
  * People round each of a route's scenarios, so its streets are as busy as streets are: on their own, in twos, with a
- * child, or stopped to talk. As the rest: scenery on the pavements, never in the road, never assessed.
+ * child, or stopped to talk. As the rest: scenery on the pavements, never in the road, never assessed. Gives those a busy set has besides
+ * (`extra`), who change nothing about the others.
  */
-function* gather(location:Location,{at:places,clear}:NonNullable<Location['gather']>,people:Person[],free:(p:Vec2,margin?:number)=>boolean):Steps{
+function* gather(location:Location,{at:places,clear,busy}:NonNullable<Location['gather']>,people:Person[],free:(p:Vec2,margin?:number)=>boolean):Steps<Person[]>{
   const rand=random(77),dist=(p:Vec2,q:Vec2)=>Math.hypot(p.x-q.x,p.z-q.z);
   const crossings=location.crossings.map(c=>pointAtAlong(location.roads.find(r=>r.id===c.roadId)!,c.along));
   const crossed=new Spots(CLEAR.crossing,crossings),ways=new Boxes(clear.flatMap(way=>way.map((b,i)=>{const a=way[i-1]??b;return {a,b,x0:Math.min(a.x,b.x)-CLEAR.way,x1:Math.max(a.x,b.x)+CLEAR.way,z0:Math.min(a.z,b.z)-CLEAR.way,z1:Math.max(a.z,b.z)+CLEAR.way}})),25);
@@ -342,4 +349,16 @@ function* gather(location:Location,{at:places,clear}:NonNullable<Location['gathe
       add({kind:'walker',id:`walker-${n}`,a:s.a,b:s.b,y:s.y,out:s.out,speed,offset,...person(n*13+5,false)});left--;
     }
   }
+  const more:Person[]=[],ahead=busy?aheadAtQuestions(location,AHEAD):()=>false,look=random(78);
+  for(const s of stretches){
+    if(s.taken||![s.a,middle(s),s.b].some(ahead))continue;
+    s.taken=true;
+    const n=more.length,speed=1.15+look()*.4,offset=look()*90,two=s.wide&&look()<TWOS,beside=(p:Vec2)=>({x:p.x+s.out.x*ABREAST,z:p.z+s.out.z*ABREAST});
+    const one=(a:Vec2,b:Vec2,i:number)=>more.push({kind:'walker',id:`more-${n+i}`,a,b,y:s.y,out:s.out,speed,offset,extra:true,...person((n+i)*13+9,false)});
+    one(s.a,s.b,0);
+    if(!two)continue;
+    for(const o of stretches)if(o.key===s.key&&o.from<s.to&&o.to>s.from)o.taken=true;
+    if([s.a,middle(s),s.b].every(p=>open(beside(p))))one(beside(s.a),beside(s.b),1);
+  }
+  return more;
 }

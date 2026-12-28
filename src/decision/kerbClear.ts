@@ -46,7 +46,14 @@ import data from './kerbClear.json';
  * further along did the traffic get by the learner in every drive: halifax-route-1 (10.5, 66.5), which hid them.
  * A garden hedge or wall of the app's own there is cut low: kings-lynn-route-1 (-1027.2, -993.7), before someone at the Tennyson Avenue lights.
  * Where oncoming traffic going out round it met a question's own car, or the learner's: dumbarton-route-1 (-179.1, -548.5);
- * nottingham-colwick-route-1, all eleven, along Private Road No. 3 (with some of them gone the jam was at the next).
+ * nottingham-colwick-route-1, all eleven, along Private Road No. 3 (with some of them gone the jam was at the next);
+ * crewe-route-1 (-127.8, 271.9), (-127.3, 281.9); enfield-innova-route-1 (579.1, -284.5); larne-route-1 (143.6, -491.5),
+ * (158, -500.1), (175.4, -510.3), all on The Roddens, and (-472, 355.5), (-483, 360.4), where a bus stood out;
+ * telford-route-1 (-11.5, 14.4), (63.4, 7.3), (75.2, 3.7), (80.4, 2.4), (85.4, 0.7), and (529.5, -273.8), where a queue stood
+ * short of it in a question's own car's way. Where it and the learner stood nose to nose, 40 s and more: guildford-route-1
+ * (107.1, -245.8), and (-144.2, 147.5), (-151.2, 155.2), (-154.5, 159.1), (-170.6, 176.1), with the cyclist between two queues;
+ * nuneaton-route-1 (164.9, 106.2), (142.5, 89.6), and (549.9, -158.8), (191.6, 102.8), just inside roads the learner meets others at;
+ * larne-route-1 (482.4, 52.9), at the mouth of Meetinghouse Street.
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
