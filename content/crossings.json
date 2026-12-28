@@ -705,5 +705,6 @@
   "hawksbill-way-911024803": {"node": 4717362214, "along": 7.9, "long": 59.7, "lights": "out"},
   "colorado-way-705680860": {"node": 10415811012, "along": 2.2, "long": 272.3, "lights": "alone"},
   "primary-link-705895726": {"node": 10414781708, "along": 7.1, "long": 21.3, "lights": "out"},
-  "water-lane-73889838": {"node": 12561323674, "along": 2.6, "long": 65.1, "lights": "alone"}
+  "water-lane-73889838": {"node": 12561323674, "along": 2.6, "long": 65.1, "lights": "alone"},
+  "ipsley-street-1345209882": {"node": 1631988876, "along": 49.9, "long": 56.6, "lights": "alone"}
 }
