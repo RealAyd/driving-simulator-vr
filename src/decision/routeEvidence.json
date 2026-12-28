@@ -1982,11 +1982,11 @@
   ]
  },
  "middlesbrough-1": {
-  "share": 0.89,
+  "share": 0.86,
   "known": 3,
   "challenges": [
    "sotherby-left",
-   "cargo-fleet-lights",
+   "cargo-fleet-left",
    "sotherby-east-pedestrian"
   ]
  },
