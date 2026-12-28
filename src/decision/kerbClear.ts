@@ -78,6 +78,8 @@ import data from './kerbClear.json';
  * birmingham-kings-heath-route-1 (289, -251.8), (304.3, -243.3).
  * Out round them, everyday cars stood nose to nose with a question's own car on Main Street, dumbarton-route-1 (-176.3, -574.7),
  * (-172.9, -606.3), or with the learner just before someone steps out in Moss Road, islay-island-route-1 (-80.1, 321.5).
+ * A row the learner stood a minute behind, one after another coming the other way, as the question was over: middlesbrough-route-1
+ * (-520.5, -233), (-526.9, -231.3), (-533, -229.8), (-542.4, -227.7).
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
