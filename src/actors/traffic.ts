@@ -194,6 +194,8 @@ interface Driver{
     askew?:boolean;
     /** More room wanted than the first time (the other could still not get by). */
     extra?:number}|undefined;
+  /** It backed, and has not yet gone by what is parked ahead of it. */
+  wentBack?:boolean;
   /** When it was last held up by the learner. */
   heldAt?:number;
   /** Tucked in, waiting for this one to come by (the learner, or a car's id) after backing up; and for how long. */
@@ -242,6 +244,8 @@ const PULL_IN=4;
 const NARROW=5.8;
 /** Backing up out of the learner's way: this fast (m/s), at most this far (m). */
 const BACK_SPEED=1.6,BACK_MAX=45;
+/** One that backed goes out round what is parked ahead of it, not over its corner, until the learner is this far gone by (metres). */
+const BACKED_FOR=40;
 /** How far on the learner's way is looked at for whether it would run into one backing for it (metres). */
 const RUNS_ON=2;
 /** One on its way through a junction leans no further over than this from it where that takes a wheel to the edge of the road (metres). */
@@ -3872,7 +3876,8 @@ export class Traffic implements SimModule{
       const streets=!!this.options.learnerWay;
       // (A cyclist everywhere: it rides by the kerb, in line with those parked there, and in free drive went straight through them. A bus too,
       // but by the learner standing: one went through eight in a row, 13 m from the learner. Gillingham.)
-      const inLine=streets||car.kind==='cycle'||isLong(car.kind)&&!(learnerStopped&&learnerAlong>-7&&learnerAlong<30);
+      // (Nor one that backed to tuck in behind one parked there, once the learner is by: out round it first, then on. It cut its corner off. Leicester.)
+      const inLine=streets||car.kind==='cycle'||isLong(car.kind)&&!(learnerStopped&&learnerAlong>-7&&learnerAlong<30)||!!d.wentBack&&learnerAlong<0;
       if(d.leg.lane>0)for(const q of obstacles){
         const dx=q.x-pos.x,dz=q.z-pos.z,along=dx*fwd.x+dz*fwd.z;
         if(along>=PASS_AHEAD||along<-8)continue;
@@ -3892,6 +3897,7 @@ export class Traffic implements SimModule{
         if(isLearner)learnerToPass={along,left};
       }
       if(!pass)d.heldBack=false;
+      if(learnerAlong<-BACKED_FOR||!pass&&learnerAlong<0)d.wentBack=false;
       if(pass){
         const {q,along,left,isLearner,qHalfLength}=pass;
         // Not yet out, and someone coming: wait behind it until they have passed. Once out alongside it, carry on
@@ -4845,6 +4851,7 @@ export class Traffic implements SimModule{
       d.lat+=Math.max(-SIDEWAYS*dt,Math.min(SIDEWAYS*dt,tuck-d.lat));
     }
     d.why=`backing for ${b.for}`;
+    d.wentBack=true;
     this.place(d);
     // Never into touch backing either (as on the move, above): a long body backing round a bend swings its front
     // across, so a bus that had pulled up beside the learner at the lights backed its front corner into it, in the
