@@ -453,6 +453,8 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'wood-green-london-1/leave-test-centre/line',
   'worcester-1/berkeley-crossing/green',
   'worksop-1/babbage-crossing/approach',
+  'worksop-4/claylands-left-walker/approach',
+  'worksop-4/gateford-lights/green',
   'worthing-1/shaftesbury-crossing/green',
   'yeovil-1/larkhill-crossing/green',
   'york-1/jockey-pedestrian/approach',
