@@ -96,6 +96,7 @@
       "starts": [["brickhill-left-car",487.4,202.8,0]],
       "endAt": [420.9,82.9],
       "quiet": [[468,86,18],[493,80,14]],
+      "laneClear": true,
       "place": {"approach":{"pause":["stop",468.1,85.9],"when":["brickhill-left-car",493.5,79.5],"frame":[-45,40],"state":"At the end of Lea Way, at the edge of Brickhill Road."},"clear":{"pause":["stop",468.1,85.9],"when":["brickhill-left-car",437.4,82.1],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
       "names": {"Main Street":"Brickhill Road"}},
