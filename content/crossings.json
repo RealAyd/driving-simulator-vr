@@ -605,5 +605,9 @@
   "greengate-east-610289248": {"node": 9813296817, "along": 12.4, "long": 19.3, "lights": "out"},
   "hollinwood-avenue-155008083": {"node": 1674550630, "along": 3.1, "long": 31, "lights": "out"},
   "hollinwood-avenue-633208371": {"node": 8622774181, "along": 22.8, "long": 28.7, "lights": "out"},
-  "greengate-1244086098": {"node": 8621384584, "along": 1.6, "long": 19.9}
+  "greengate-1244086098": {"node": 8621384584, "along": 1.6, "long": 19.9},
+  "parkway-20889444": {"node": 5142072394, "along": 1.6, "long": 22.9, "lights": "joined"},
+  "glebe-road-90721856": {"node": 3189144310, "along": 7, "long": 25.7, "lights": "out"},
+  "broomfield-road-1480711045": {"node": 3814948146, "along": 6.7, "long": 14.8, "lights": "out"},
+  "princes-road-1480778429": {"node": 26651397, "along": 1.6, "long": 8, "lights": "out"}
 }
