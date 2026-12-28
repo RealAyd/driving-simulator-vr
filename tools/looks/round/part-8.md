@@ -104,3 +104,26 @@ Part 8 of 8, ff872499c352268fdfdd92b6db0c4398566a90ac: 51 routes, 171 sheets, al
 | never asked | 3 | peterhead-1 7 on | - | The app crashes, two times of two: "reading 'thing'" of undefined in `PeopleWith.turnWheels`. `gearOf` lets go of the gear of someone drawn in the same step once 14 are kept (`KEPT`): any long drive on any route. Mended in 522636007: taken whole there, all 16 come and look right |
 | empty street | 1 | peterhead-1 3, 4 | - | Roundabout with one car |
 | subject covered | 1 | peterhead-1 13 | south-right-2 / approach | On 522636007, on its side: a lamp post stands before the red car asked about |
+
+## For a later version: another road's green beside the learner's red
+
+Fourteen approaches where, with the lamps dark beyond 45 degrees (8359e4ce1), another road's green still comes within 3 degrees of the learner's own red as
+they drive up or wait. None at a question; left as they are. Measured in a plain drive of each set on 3c87b793d, buildings and the windscreen pillar not
+counted. "Round": how far from straight ahead the learner sees the other head. Turning heads by hand would move the fault to the other road.
+
+| Set | Learner's stop, other stop | Seconds | Round | Metres off |
+| --- | --- | ---: | ---: | ---: |
+| bridgend-1 | signals-4-1, signals-4-5 | 7 | 1 | 49 |
+| birmingham-kingstanding-1 | signals-0-3, signals-0-10 | 14 | 25 | 73 |
+| grantham-somerby-2 | signals-1-0, signals-1-7 | 8.5 | 40 | 47 |
+| preston-1 | signals-2-3, signals-2-4 | 5.75 | 18 | 43 |
+| ashford-kent-1 | signals-18-4, signals-18-2 | 5 | 12 | 46 |
+| gloucester-3 | signals-3-2, signals-3-0 | 4.25 | 54 | 32 |
+| birmingham-kingstanding-5 | signals-0-3, signals-0-10 | 2.5 | 40 | 74 |
+| tolworth-london-3 | signals-5-8, signals-5-4 | 2.5 | 23 | 28 |
+| tolworth-london-2 | signals-5-8, signals-5-4 | 1.75 | 23 | 29 |
+| slough-london-1 | signals-6-1, signals-6-5 | 1.5 | 54 | 28 |
+| birmingham-kingstanding-4 | signals-3-7, signals-3-0 | 1.25 | 3 | 78 |
+| melton-mowbray-1 | signals-3-0, signals-3-3 | 0.75 | 47 | 28 |
+| enfield-innova-1 | signals-1-3, signals-1-6 | 0.25 | 20 | 32 |
+| bristol-kingswood-2 | signals-2-0, signals-2-1 | 0.25 | 43 | 36 |
