@@ -142,7 +142,7 @@ import {buildWorld,worldSteps} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,thinCarParks,townscapeSteps,type KerbFootprint} from '../world/townscape';
 import {finishSteps} from '../decision/finishPlace';
-import {setApart} from '../world/lightView';
+import {lightWays} from '../world/lightView';
 import {onCrossing} from '../world/zebraBeacons';
 import {clearSteps,settleSteps} from '../world/settleSpawn';
 import {STRETCH,all,inStretches,type Steps} from '../world/steps';
@@ -162,7 +162,7 @@ import {lookFirst} from '../actors/stepOut';
 import {takesUp} from '../world/peopleWith/takesUp';
 import {PeopleWith} from '../world/peopleWith/peopleWith';
 import {hasPatrols,patrolsReady,schoolPatrols,type SchoolPatrols} from '../world/peopleWith/schoolPatrols';
-import {buildSignalLights,type LightPole} from '../world/signalLights';
+import {SEAT,buildSignalLights,type LightPole} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
 import {loneTrees,plantTrees,woodFloors,type Woodland} from '../world/trees';
 import {NONE,personId,type LeftOut} from '../world/leaveOut';
@@ -1214,6 +1214,8 @@ export async function boot():Promise<void>{
   ];
   const observation=new ObservationTracker(observationTargets,()=>vehicle.pose,pose=>head.eyeWorld(pose),pose=>head.lookWorld(pose),events);
 
+  /** Where the driver sits, on the ground. */
+  const driverAt=()=>{const {position:p,heading:h}=vehicle.pose;return {x:p.x+Math.cos(h)*SEAT.right,z:p.z+Math.sin(h)*SEAT.right}};
   // ---- Exercise setup ----
   function buildExercise(source:Scenario,familiarisation=false):ExerciseRuntime{
     // Familiarisation keeps the exercise's place and road users but the car stays parked and nothing is assessed.
@@ -1257,7 +1259,7 @@ export async function boot():Promise<void>{
     const trafficSignals=place.signals.length+temporary.length>0&&Object.keys(scenario.signals).length===0?new TrafficSignals(place,temporary):null;
     // (A scenario's own road users stop at red too.)
     if(trafficSignals)for(const p of passers)p.signals=()=>trafficSignals.stops;
-    const signalLights=trafficSignals?buildSignalLights(scene,trafficSignals.stops.filter(s=>!isTemporary(s.group)),(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway',onCrossing(place),setApart(place)):null;
+    const signalLights=trafficSignals?buildSignalLights(scene,trafficSignals.stops.filter(s=>!isTemporary(s.group)),(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway',onCrossing(place),lightWays(place,scenario.assistPath),driverAt):null;
     lights=signalLights;lightPoles=signalLights?.poles??[];
     for(const pole of lightPoles)dynamicFootprints.push({id:pole.id,shape:()=>({kind:'circle',x:pole.x,z:pole.z,radius:.1})});
     const roadworks=works.length?buildRoadworks(scene,works,()=>trafficSignals?.stops??[]):null;
