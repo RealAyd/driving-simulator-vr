@@ -102,7 +102,7 @@
       "quiet": [[288,-391,18],[280,-420,14]],
       "place": {"approach":{"pause":["stop",288.2,-391.1],"when":["pavilion-green-west-right-car",280.4,-419.6],"frame":[60,40,4],"state":"At the end of Saltash Lane, at the edge of Pavilion Green West."},"clear":{"pause":["stop",288.2,-391.1],"when":["pavilion-green-west-right-car",306.2,-366],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"Pavilion Green West was clear","The Burroughs and Church Road":"Pavilion Green West","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Pavilion Green West","Church Road":"Pavilion Green West","blue van":"silver car","for the van":"for the silver car"}},
+      "names": {"Look right, left and right again, then go: the road was clear both ways":"Look right, left and right again, then go: the road was clear both ways, and the cars along the kerb on the left are parked","The Burroughs and Church Road were clear":"Pavilion Green West was clear","The Burroughs and Church Road":"Pavilion Green West","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Pavilion Green West","Church Road":"Pavilion Green West","blue van":"silver car","for the van":"for the silver car"}},
     {"id": "centre-right",
       "turn": "right",
       "title": "Right turn across oncoming traffic",
