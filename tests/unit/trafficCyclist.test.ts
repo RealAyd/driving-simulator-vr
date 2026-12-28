@@ -13,9 +13,9 @@ describe('Everyday cars and a cyclist ahead of them',()=>{
   type Inside={drivers:Driver[];legOf(r:unknown,dir:1|-1,at:undefined,kind:string):Driver['leg'];place(d:Driver):void;location:Location};
   /** A bus standing with its middle at `bus`, a cyclist at `cyclist` riding up behind it at 4 m/s, a car 45 m behind them at 11 m/s, all going
    * east: how far out over the middle of the road the car's side came, how far it was past the cyclist in the end, and whether it stood out there. */
-  const drive=(bus:number,cyclist:number,seconds:number)=>{
+  const drive=(bus:number,cyclist:number,seconds:number,lights?:{at:number;state:'red'|'green'})=>{
     const learner={pose:{position:{x:0,y:0,z:-60},heading:Math.PI},speed:0};
-    const traffic=new Traffic(place,{count:3,buses:1,cycles:1,parked:[],learner:()=>learner,seed:1,ways:()=>[],learnerWay:()=>null,oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as Inside;
+    const traffic=new Traffic(place,{count:3,buses:1,cycles:1,parked:[],learner:()=>learner,seed:1,ways:()=>[],learnerWay:()=>null,oncoming:true,careful:true,motorbikes:false,range:400,...(lights?{signals:()=>[{id:'lights',state:lights.state,lane:{x:lights.at,z:0},heading:Math.PI/2} as never]}:{})}),inside=traffic as unknown as Inside;
     traffic.fixedUpdate(1/60);
     const put=(kind:string,x:number,speed:number,dwell:number)=>{
       const d=inside.drivers.find(d=>d.car.kind===kind)!,leg=([1,-1] as const).map(dir=>inside.legOf(inside.location.roads[0],dir,undefined,kind)).find(l=>l.points.at(-1)!.x>l.points[0]!.x)!;
@@ -36,6 +36,13 @@ describe('Everyday cars and a cyclist ahead of them',()=>{
   it('one waiting behind a bus at its stop is not passed: no room to pull in',()=>{
     const r=drive(40,20,25);
     expect(r.stoodOut).toBe(0);expect(r.out).toBeLessThan(.1);expect(r.past).toBeLessThan(0);
+  });
+  // (Stafford 2, Doxey Road: cars pulled out round one at a red light in the middle of the road, stood beside them on the wrong side, and swung back in.)
+  it('one waiting at a red light in the middle of a road is not passed, nor one coming up to it',()=>{
+    for(const cyclist of [18,-10]){
+      const r=drive(150,cyclist,25,{at:22,state:'red'});
+      expect(r.stoodOut).toBe(0);expect(r.out).toBeLessThan(.1);expect(r.past).toBeLessThan(0);
+    }
   });
   it('one with the road clear ahead is',()=>{
     const r=drive(150,-60,16);
