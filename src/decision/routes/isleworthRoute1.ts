@@ -61,7 +61,9 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[485,-485],[585,-125],[285,345],[-401,498],[-629,193],[-590,-30],[-670,-230],[-590,-275],[-383,-407],[-115,-450],[246,-418],[165,-325]]),
   // Pulled in to the kerb on Whitton Dene, past the bend (no cars parked along it: room for the cyclist to pass).
   // And kept left into the Mogden Lane roundabout, clear of the bollard on the splitter island's nose.
-  shifts:[{from:p(25.6,390.6),to:p(7.3,402.6),left:.9},{from:p(-339.5,498.5),to:p(-369.5,500.1),left:.35},
+  // (Worton Road widens to two lanes only 31 m before the Twickenham Road lights: over into the right-hand one sooner, so that the wheels are clear of the
+  // line between the two at the question.)
+  shifts:[{from:p(679,-521.4),to:p(688,-523),left:-.7,ease:10},{from:p(25.6,390.6),to:p(7.3,402.6),left:.9},{from:p(-339.5,498.5),to:p(-369.5,500.1),left:.35},
     // Off the pavement at the exit corner.
     ],
   actors:[
