@@ -719,5 +719,7 @@
   "speke-road-942221802": {"node": 8725147561, "along": 1.6, "long": 23.5, "lights": "out"},
   "chequer-street-855122": {"node": 9629843682, "along": 9.6, "long": 16.7, "lights": "out"},
   "high-street-1068071451": {"node": 287836894, "along": 1.6, "long": 7.9},
-  "victoria-street-693748110": {"node": 1761640499, "along": 7.9, "long": 20.6, "lights": "out"}
+  "victoria-street-693748110": {"node": 1761640499, "along": 7.9, "long": 20.6, "lights": "out"},
+  "eccleshall-road-1268207756": {"node": 243325594, "along": 1.6, "long": 21.8, "lights": "alone"},
+  "snow-hill-245378403": {"node": 7953688258, "along": 24.2, "long": 31.4}
 }
