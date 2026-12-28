@@ -2,6 +2,7 @@ import type {Location,Vec2} from '../contracts';
 import {bend,fitting,Line,MOST,overMiddle,withBollards} from '../test/drivable';
 import type {KerbFootprint} from '../world/townscape';
 import {roadsNear,sampleRoad} from '../world/roadGeometry';
+import type {Steps} from '../world/steps';
 import {placeRoutePoints} from './routePoints';
 import type {DecisionRoute} from './route';
 import {withStops} from './stopLines';
@@ -28,7 +29,7 @@ const SAME=.8;
 
 type Parked=ReadonlyArray<Vec2&Partial<KerbFootprint>>;
 /** The way with those turns taken from its lane. */
-export function leftsFromLane(place:Location,route:DecisionRoute,way:Vec2[],parked:Parked):Vec2[]{
+export function*leftsFromLane(place:Location,route:DecisionRoute,way:Vec2[],parked:Parked):Steps<Vec2[]>{
   // (Where the car does stop: at its line, wherever the question's own point is.)
   const app=withStops(place,route,way),stops=app.challenges.flatMap(c=>c.stages.map(st=>c.place[st.id]!.pause)).filter(p=>p.kind==='stop');
   let now=way,standing:Parked|null=null;
@@ -49,6 +50,7 @@ export function leftsFromLane(place:Location,route:DecisionRoute,way:Vec2[],park
     const stood=-overMiddle(place,p,f,-9),clear=standing??=withBollards(place,parked),room=fitting(place,all,s0+6,clear),beside=fitting(place,all,s0-10,clear);
     let made:{before:Vec2[];first:number;curve:Vec2[];last:number}|null=null;
     for(let in_=Math.max(LEAST_IN,Math.min(MOST_IN,lane));in_>=CLEAR-.001&&!made;in_-=LESS){
+      yield;
       const across=in_-stood,line=(on:number):Vec2=>({x:p.x+f.x*on+left.x*across,z:p.z+f.z*on+left.z*across});
       // Up to the stop: over to there, and straight for the last of it.
       let up:{before:Vec2[];first:number}|null=null;
