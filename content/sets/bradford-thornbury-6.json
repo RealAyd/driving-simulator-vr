@@ -86,7 +86,7 @@
       "quiet": [[-560,-528,18],[-529,-552,14]],
       "place": {"approach":{"pause":["stop",-560.2,-528.2],"when":["moor-park-right-car",-529,-551.7],"frame":[-50,40,4],"state":"At the end of Grenfell Road, at the edge of Moor Park Drive."},"clear":{"pause":["stop",-560.2,-528.2],"when":["moor-park-right-car",-569.8,-529.1],"frame":[-10,26],"state":"Still at the give way line."}},
       "like": "brentwood-3/crescent-emerge",
-      "names": {"white car":"grey car","Crescent Road":"Moor Park Drive"}},
+      "names": {"Look right and left again, then go: the white car had gone by and Crescent Road was clear":"Look right and left again, then go: the grey car had gone by and Moor Park Drive was clear. The cars along the kerb on the right are parked","white car":"grey car","Crescent Road":"Moor Park Drive"}},
     {"id": "leeds-old-left-2",
       "turn": "left",
       "title": "Emerging, left turn",
