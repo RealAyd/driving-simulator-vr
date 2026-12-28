@@ -6,7 +6,7 @@ import {boxesOverlap,overlapDepth,type Box} from '../world/obstacles';
 import {pointToBox} from '../world/collisions';
 import {joinsJunction,throughMini,type MiniRoundabout} from '../world/miniRoundabout';
 import {layoutRoundabouts} from '../world/roundaboutLayout';
-import {ahead as round,aroundRing,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
+import {ahead as round,aroundRing,onceMore,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {laneMiddle,lanesFor,lanesOn,roundPoints} from '../world/roadLanes';
 import {closedEnd} from '../world/closedEnds';
 import {junctionMouths} from '../world/junctionControls';
@@ -78,6 +78,8 @@ interface Leg{points:Vec2[];lengths:number[];road:Road|null;dir:1|-1;cruise:numb
   came?:Vec2;
   /** Round a bigger roundabout: its lanes, and where each move out a lane begins (metres along). */
   ring?:RingLanes;shifts?:number[];
+  /** How often it has gone round once more, the learner standing where it was to move out. */
+  more?:number;
   /** Drawn where the car goes (its lane offset is 0), not along the middle of a road: the way through a mini-roundabout. */
   inLane?:boolean;
   /** The way it runs at each of its points (worked out when first driven). */
@@ -218,6 +220,8 @@ interface Driver{
   /** Let out of a narrow place by the learner waiting for it: on through whatever is kept clear (seconds left). */
   letOut?:number;
   /** Diagnostics: what it slowed for last. */
+  /** How long the learner has stood beside it (seconds) as it waits to move out a lane on a ring. */
+  besideStood?:number|undefined;
   why?:string}
 
 const HALF_LENGTH=2.2,HALF_WIDTH=.95,BUS={halfLength:5.75,halfWidth:1.275},CYCLE={halfLength:.9,halfWidth:.35},MOTORBIKE={halfLength:1.05,halfWidth:.5};
@@ -511,6 +515,9 @@ const BEHIND_STOOD=3.3;
 const IN_MOUTH=20,MOUTH_WAIT=20;
 /** A car with no way on chosen looks for one again this far before the end of its road (metres). */
 const TURN_ROOM=14;
+/** The learner standing this long (seconds) beside one that is to move out a lane on a ring is waiting for it: it goes. First, with this much room
+ * (metres) to the learner all through its move out, this long; or once more round, with this much, so often at most. */
+const BESIDE_STOOD=3,FIRST_CLEAR=1,MOVE_OUT=15,ROUND_CLEAR=.5,NEARER_ISLAND=.3,ROUNDS_MORE=2;
 /** It backs at least this far (metres): less, and the next one of a ring is in the same place again. */
 const ROOM_MADE=3;
 /** No further than this from where it stood a step before (metres), it has not been set anywhere else. */
@@ -1493,6 +1500,37 @@ export class Traffic implements SimModule{
       leg.lane=lane;d.via=undefined;d.bend=undefined;
     }
     leg.laneFor=to;
+  }
+
+  /** Whether its body keeps `room` metres from the learner's all the next `on` metres of its way, the learner staying where it is. */
+  private passesLearner(d:Driver,on:number,room:number,learner:{pose:Pose}):boolean{
+    const l=learner.pose,me={id:'learner',cx:l.position.x,cz:l.position.z,heading:l.heading,halfW:.9+room,halfD:2.15+room};
+    for(let s=d.s;s<=Math.min(d.s+on,d.leg.lengths.at(-1)!);s+=.75){
+      const p=this.bodyAt(d,s,d.lat);
+      if(boxesOverlap({id:d.car.id,cx:p.x,cz:p.z,heading:headingFromDirection(p.dir),halfW:d.car.halfWidth,halfD:d.car.halfLength},me))return false;
+    }
+    return true;
+  }
+
+  /** Once more round the ring in the lane it is in, before it moves out: where the ring has that lane all the way round and it goes by the learner
+   * with room, twice at most. */
+  private roundAgain(d:Driver,learner:{pose:Pose}):boolean{
+    const {leg,s}=d,ring=leg.ring!;
+    if((leg.more??0)>=ROUNDS_MORE)return false;
+    const p=this.at(leg,s),here={x:p.x,z:p.z},k=leg.lengths.findIndex(l=>l>s+.05);
+    if(k<1)return false;
+    // (A little nearer the island as it goes by the learner, where a bus's middle, inside its axles' way, would be close.)
+    for(const inward of [0,NEARER_ISLAND]){
+      const loop=onceMore(ring,p,inward);
+      if(!loop)return false;
+      const points=[...leg.points.slice(0,leg.lengths[k-1]!>s-.05?Math.max(1,k-1):k),here,...loop,here,...leg.points.slice(k)],lengths=[0];
+      for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]!+Math.hypot(points[i]!.x-points[i-1]!.x,points[i]!.z-points[i-1]!.z));
+      const longer=lengths.at(-1)!-leg.lengths.at(-1)!;
+      d.leg={...leg,points,lengths,shifts:leg.shifts!.map(x=>x>s?x+longer:x),more:(leg.more??0)+1,ways:waysFrom(points,startDir(leg),endDir(leg))};
+      if(this.passesLearner(d,MOVE_OUT,ROUND_CLEAR,learner)){d.besideStood=undefined;return true}
+      d.leg=leg;
+    }
+    return false;
   }
 
   private connector(from:Leg,to:Leg):Leg{
@@ -3432,6 +3470,7 @@ export class Traffic implements SimModule{
       // Round a bigger roundabout, about to move out a lane: not across a vehicle already in it, beside or just behind
       // (it goes by first; the move out begins once it has).
       const shift=d.leg.ring?d.leg.shifts?.find(x=>x>d.s+.3&&x<d.s+10):undefined;
+      let stands=false;
       if(shift!==undefined){
         // (Only those going round, not one waiting at a way in, its nose over the edge; not one following this car from behind it, waiting for it. One beside it, holding
         // back for it, still counts.)
@@ -3445,9 +3484,18 @@ export class Traffic implements SimModule{
           const reach=6+o.v+Math.max(0,o.v-car.speed)*Math.min(10,15/Math.max(1,car.speed));
           // (And ahead in it, within the 15 m the move takes, unless it is pulling away: not into a queue at the exit.)
           const ahead=o.v>car.speed+1?car.halfLength+2.5:16;
-          if(along>-reach&&along<ahead){target=Math.min(target,Math.max(0,(shift-d.s-.5)*.8));why=`letting ${o.id} by`}
+          if(along>-reach&&along<ahead){
+            // (The learner standing there is waiting for this one, as this one for the learner: neither went, up to 49 s. Stafford 1, Monmouth 1,
+            // Loughborough 2. After a little (the learner standing, or backing to make room), this one goes: first, where that is well clear of the learner, or else once more round in its own lane.)
+            if(o.id==='learner'&&learner.speed<.3){
+              stands=true;d.besideStood=(d.besideStood??0)+dt;
+              if(d.besideStood>BESIDE_STOOD&&(this.passesLearner(d,shift-d.s+MOVE_OUT,FIRST_CLEAR,learner)||this.roundAgain(d,learner)))continue;
+            }
+            target=Math.min(target,Math.max(0,(shift-d.s-.5)*.8));why=`letting ${o.id} by`;
+          }
         }
       }
+      if(!stands)d.besideStood=undefined;
       if(lightStop<Infinity)target=Math.min(target,Math.sqrt(2*2.5*Math.max(0,lightStop)));
       // Anything ahead but a vehicle followed (the learner, a line, a car to wait for): stop GAP short of it, as before.
       // A vehicle followed: the Intelligent Driver Model keeps the gap (below).
