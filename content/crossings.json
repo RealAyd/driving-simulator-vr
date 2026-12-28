@@ -621,5 +621,7 @@
   "colne-causeway-25538033": {"node": 27007555, "along": 1.6, "long": 77.9, "lights": "alone"},
   "saint-andrew-s-avenue-373066888": {"node": 540339952, "along": 1.6, "long": 29.5},
   "clingoe-hill-1472238430": {"node": 26560889, "along": 1.6, "long": 33.7},
-  "longford-road-42998097": {"node": 393376847, "along": 1.6, "long": 315.3, "lights": "out"}
+  "longford-road-42998097": {"node": 393376847, "along": 1.6, "long": 315.3, "lights": "out"},
+  "mill-street-504595127": {"node": 4947412928, "along": 1.6, "long": 168.5, "lights": "alone"},
+  "mill-street-719054257": {"node": 4947412923, "along": 1.6, "long": 95.2, "lights": "alone"}
 }
