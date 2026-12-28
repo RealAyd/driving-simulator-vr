@@ -590,9 +590,9 @@ export class DecisionRunner{
     return {path:this.path,s:this.carS(),...meets===null?{}:{meets}};
   }
   /** Where the next question is at something standing in the car's lane (parked for it, a bus at its stop, or roadworks) with somebody coming the other way, how far
-   * along the way that is (metres), from the end of the scenario before it: everyday traffic is kept from going ahead of the car to it. */
+   * along the way that is (metres), from the moment the car is told to go on in the scenario before it: everyday traffic is kept from going ahead of the car to it. */
   private meetsAt():number|null{
-    const c=this.ending||this.phase==='finished'?undefined:this.route.challenges[this.challenge];
+    const c=this.ending||this.phase==='finished'||this.released&&this.only!==null?undefined:this.route.challenges[this.challenge+(this.released?1:0)];
     if(!c)return null;
     let at=this.meeting.get(c);
     if(at===undefined){

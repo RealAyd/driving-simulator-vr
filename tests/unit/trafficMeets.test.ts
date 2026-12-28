@@ -38,18 +38,24 @@ describe('everyday traffic on the learner\'s way to a parked van with somebody c
   type Driver=Record<string,unknown>&{car:Traffic['cars'][number];leg:{points:Array<{x:number;z:number}>;lengths:number[];lane:number}};
   type Inside={drivers:Driver[];legOf(r:unknown,dir:1|-1,at:undefined,kind:string):Driver['leg'];place(d:Driver):void;location:Location};
   /** One comes up a side road at x = 400 as the learner stands at 330, one way: the seconds until it is out on the learner's road going east (60: it is not). */
-  const out=(meets:number|undefined)=>{
+  const out=(meets:number|undefined,more:{going?:boolean;behind?:boolean}={})=>{
     const learner={pose:{position:{x:330,y:0,z:-1.65},heading:Math.PI/2},speed:0};
-    const traffic=new Traffic({...town,roads:town.roads.filter(r=>r.id!=='side-400--1').map(r=>r.id==='main'?{...r,oneway:true}:r)},{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:2,ways:()=>[],keepClear:()=>[],learnerWay:()=>({path,s:learner.pose.position.x,...meets===undefined?{}:{meets}}),oncoming:true,careful:true,motorbikes:false,range:300}),inside=traffic as unknown as Inside;
+    const traffic=new Traffic({...town,roads:town.roads.filter(r=>r.id!=='side-400--1').map(r=>r.id==='main'?{...r,oneway:true}:r)},{count:more.behind?2:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:2,ways:()=>[],keepClear:()=>[],learnerWay:()=>({path,s:learner.pose.position.x,...meets===undefined?{}:{meets}}),oncoming:true,careful:true,motorbikes:false,range:300}),inside=traffic as unknown as Inside;
     traffic.fixedUpdate(1/60);
     const d=inside.drivers[0]!,side=inside.location.roads.find(r=>r.id==='side-400-1')!,leg=inside.legOf(side,-1,undefined,'car');
-    Object.assign(d,{leg,next:null,upcoming:undefined,s:leg.lengths.at(-1)!-40,lat:leg.lane,waited:0});d.car.visible=true;d.car.speed=5;inside.place(d);
+    Object.assign(d,{leg,next:null,upcoming:undefined,s:leg.lengths.at(-1)!-(more.going?14:40),lat:leg.lane,waited:0});d.car.visible=true;d.car.speed=more.going?1:5;inside.place(d);
+    // (It has stood at its own line and is on its way; or another comes up behind it.)
+    if(more.going)d.atLine='going';
+    const next=inside.drivers[1];if(next){Object.assign(next,{leg:inside.legOf(side,-1,undefined,'car'),next:null,upcoming:undefined,s:leg.lengths.at(-1)!-52,lat:leg.lane,waited:0});next.car.visible=true;next.car.speed=5;inside.place(next)}
     for(let t=0;t<60;t+=1/60){traffic.fixedUpdate(1/60);if(!d.car.visible)return -1;if(Math.abs(d.car.pose.position.z)<4&&Math.sin(d.car.pose.heading)>.9)return t}
     return 60;
   };
   it('gives way coming out of a side road just ahead, but not for ever',()=>{
     expect(out(700)).toBeGreaterThan(out(undefined)+15);
     expect(out(700)).toBeLessThan(60);
+    expect(out(700,{going:true})).toBeGreaterThan(20);
+    const queued=out(700,{behind:true});
+    expect(queued).toBeGreaterThan(out(undefined,{behind:true})+5);expect(queued).toBeLessThan(out(700)-10);
   });
   for(const [id,questions,from] of [['sheffield-handsworth-2',['retford-meeting'],'a parked van'],['monmouth-2',['monk-meeting','dixton-bus'],'a parked van and a bus at its stop']] as const)
     it(`is told of the question from the end of the one before it, and of no other (${from}, ${id})`,async()=>{
