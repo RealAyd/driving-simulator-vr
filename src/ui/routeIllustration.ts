@@ -11,8 +11,8 @@ export function drawRoute(canvas:HTMLCanvasElement,path:readonly Point[],roads:r
     if(!Number.isFinite(x)||!Number.isFinite(z))return false;
     left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,z);bottom=Math.max(bottom,z);
   }
-  // (The larger one has the map's credit along its foot: the way stays clear of it.)
-  const w=canvas.width,small=w===canvas.height,h=canvas.height-(small?0:46);
+  // (The larger one has the map's credit along its foot, a fifth of its height on a phone: the way stays clear of it.)
+  const w=canvas.width,small=w===canvas.height,h=canvas.height-(small?0:76);
   const scale=.82*Math.min(w/Math.max(1e-9,right-left),h/Math.max(1e-9,bottom-top));
   const X=(p:Point)=>w/2+(p.x-(left+right)/2)*scale;
   const Y=(p:Point)=>h/2+(p.z-(top+bottom)/2)*scale;

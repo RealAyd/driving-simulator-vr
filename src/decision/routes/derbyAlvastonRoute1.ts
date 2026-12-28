@@ -222,7 +222,7 @@ export const DERBY_ALVASTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Right turn across oncoming traffic',
       where:'Shardlow Road, right into Nunsfield Drive',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(187.27,-8.64),
+      instructAt:p(189.2,-10.1),
       // (Set going as the car comes along Shardlow Road, so it is there whatever held the car up on the way.)
       starts:[{actor:'oncoming-car',at:p(187.27,-8.64),delay:0}],
       endAt:p(215.66,76.83),
