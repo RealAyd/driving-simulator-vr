@@ -23,6 +23,14 @@ it.each([
 ] as [string,number,number,[number,number][]][])('no lamp post stands before a light: %s',async(route,x,z,eyes)=>{
   expect((await between(route,x,z,eyes)).hidden).toEqual([]);
 },60_000);
+// (Its place was looked for with the lights where they stood before some made way for a crossing.)
+it.each([
+  ['goodmayes-london-1',430.47,251.39,[[451.22,243.9],[464.91,240.85]]],
+  ['hendon-london-2',-662.92,674.01,[[-638.91,695.82],[-637.35,697.77]]],
+  ['canterbury-1',40.94,-291.28,[[29.44,-269.89]]],
+] as [string,number,number,[number,number][]][])('no street\'s name before a light where it stands now: %s',async(route,x,z,eyes)=>{
+  expect((await between(route,x,z,eyes)).hidden).toEqual([]);
+},60_000);
 it('a bus stop\'s flag hangs over the pavement where over the kerb it would hide a light: tottenham-1',async()=>{
   const {signs,layout,hidden}=await between('tottenham-1',-192.35,-537.14,[[-168.44,-537.23],[-163.48,-536.54],[-158.53,-535.85]]);
   expect(hidden).toEqual([]);
