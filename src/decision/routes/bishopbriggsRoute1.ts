@@ -427,7 +427,7 @@ export const BISHOPBRIGGS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(-660.1,303.9),
       starts:[{actor:'cadder-roundabout-car',at:p(-660.1,303.9),delay:0}],
       endAt:p(-747.3,326.8),
-      quiet:[{x:-752,z:367,radius:20},{x:-719,z:351,radius:14}],
+      quiet:[{x:-752,z:367,radius:20},{x:-722,z:354,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-711.0,345.0)},frame:{yaw:0,pitch:22},state:'On Crosshill Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-732.5,362.8)},when:{actor:'cadder-roundabout-car',at:p(-746.4,344.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
