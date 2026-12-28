@@ -85,7 +85,7 @@
       "quiet": [[867,936,16],[854,932,14],[851,929,18]],
       "place": {"approach":{"pause":["stop",867,935.8],"when":["mcturk-right-walker-pedestrian",851.6,932.8],"frame":[20,40,4],"state":"Waiting to turn right into Mcturk Road."},"clear":{"pause":["stop",867,935.8],"when":["mcturk-right-walker-pedestrian",855.1,930.8],"frame":[30,32],"state":"Still waiting to turn right."}},
       "like": "northampton-2/merthyr-turn",
-      "names": {"Merthyr Road":"Mcturk Road","Dallington Road":"Lamont Crescent"}},
+      "names": {"Look into Merthyr Road and along Dallington Road, then go: the pedestrian was across":"Look into Mcturk Road and along Lamont Crescent, then go: the pedestrian was across, and the car just past the junction is parked","Merthyr Road":"Mcturk Road","Dallington Road":"Lamont Crescent"}},
     {"id": "wylie-right",
       "turn": "right",
       "title": "Right turn across oncoming traffic",

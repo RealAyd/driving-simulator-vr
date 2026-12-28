@@ -465,7 +465,9 @@ export const PAISLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'pegasus-car',at:p(-139.7,-412.4),delay:5}],
       endAt:p(-213.0,-432.4),
       // The entry, the roundabout, Pegasus Avenue north, where the white car comes from, and Pegasus Avenue, where the car goes.
-      quiet:[{x:-187.5,z:-448.8,radius:14},{x:-191.9,z:-449.4,radius:34},{x:-186.4,z:-473.9,radius:24},{x:-214,z:-478,radius:24},{x:-213.0,z:-432.4,radius:16},{x:-186,z:-208,radius:18}],
+      quiet:[{x:-187.5,z:-448.8,radius:14},{x:-191.9,z:-449.4,radius:34},{x:-186.4,z:-473.9,radius:24},{x:-214,z:-478,radius:24},{x:-213.0,z:-432.4,radius:16},{x:-186,z:-208,radius:18},
+        // (The side road on Pegasus Avenue's bend: a car out of it went slowly ahead of the white car, which touched it at the next corner.)
+        {x:-268,z:-333.2,radius:7}],
       // (And until it is round the next corner: stopped there for a bus coming round, the car had the one behind drive up beside it.)
       quietUntil:p(-187,-175),
       place:{
