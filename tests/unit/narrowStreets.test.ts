@@ -80,6 +80,25 @@ describe('Taking turns past parked cars (Lynn Road, Oban)',()=>{
     expect(ahead!.who).toBe('');expect(ahead!.going).toBe(true);
   });
 
+  it('one coming out of a side road beside the parked cars waits at its mouth while the learner is to go (Durham 2, St John\'s Road: one after another came on for 75 s)',()=>{
+    const line=(at:(i:number)=>Vec2)=>Array.from({length:41},(_,i)=>at(i)),two={kind:'residential',lanes:{count:2,width:3},pavementWidth:1.8,oneway:false};
+    const road={...two,id:'r',centreline:line(i=>({x:0,z:-5*i}))} as unknown as Road,side={...two,id:'s',centreline:line(i=>({x:200-5*i,z:-100}))} as unknown as Road;
+    // (Parked on the learner's side either way of the side road's end: the learner's way goes out round them all as one.)
+    const path=Array.from({length:201},(_,i)=>({x:-1.5+1.7*Math.max(0,Math.min(1,(18-Math.abs(i-100))/6)),z:-i}));
+    const street=new NarrowPlaces([road,side],[-94,-106].map(z=>({x:-2.1,z,heading:0,halfWidth:.9,halfLength:2.2}))),step=()=>street.step({path,s:70,speed:3},.1);
+    const out=(left:number):Mover=>({id:'a',halfLength:2.2,speed:3,ways:[{road:side,dir:1,at:200-left,end:200,off:0},{road,dir:-1,at:100,end:0,off:left,mouth:left-3}]});
+    step();
+    const far=street.turn(out(25));
+    expect(far.going).toBe(false);
+    step();
+    const near=street.turn(out(8));
+    expect(near.who).toBe('learner');
+    // (Its front at the mouth, not beyond.)
+    expect(near.room).toBeCloseTo(8-3-2.2,5);
+    step();
+    expect(street.learnerStop()).toBeNull();
+  });
+
   it('nobody goes in to stand beside the parked car: not with red lights, or a queue, just beyond it',()=>{
     reset();places.step(null,1/60);
     expect(places.turn(on('a',-1,16,0,{stopAt:()=>16+5})).who).toBe('queue');

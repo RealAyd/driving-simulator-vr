@@ -333,7 +333,8 @@ export class NarrowPlaces{
     const places:Place[]=[];let going=false,out=0,ahead:Array<{part:Part;dir:Dir;line:number;end:number;start:number}>|null=null;
     for(const w of m.ways)for(const part of this.on(w.road)){
       if(m.worksOnly&&!part.works)continue;
-      const start=w.off+(w.dir>0?part.from-w.at:w.at-part.to),end=w.off+(w.dir>0?part.to-w.at:w.at-part.from)+(part.works?WORKS_OUT:0);
+      const end=w.off+(w.dir>0?part.to-w.at:w.at-part.from)+(part.works?WORKS_OUT:0);
+      let start=w.off+(w.dir>0?part.from-w.at:w.at-part.to);
       if(end<-m.halfLength-1&&!this.stillCrossing(part.place,m.id)||start>90)continue;
       // (Behind where it comes on to this road.)
       if(w.off>0&&end<=w.off)continue;
@@ -345,6 +346,9 @@ export class NarrowPlaces{
       let line=start-(w.dir>0?part.before:part.after)-m.halfLength;
       // (Its wait is off this road, before it, or with its back still in the junction: at the end of the one before.)
       if(w.mouth!==undefined&&w.mouth>=0&&line<w.off+m.halfLength+BACK_CLEAR||w.mouth!==undefined&&line<w.off)line=Math.min(line+m.halfLength,w.mouth)-m.halfLength;
+      // (The learner's runs past where it comes on to this road, from a side road: it begins there for this one, which waits at its mouth. Counted
+      // in it from 30 m back, one after another came on while the learner waited: Durham 2, St John's Road, 75 s.)
+      if(part.place.learner&&w.mouth!==undefined&&w.mouth>=0&&start<w.off){start=w.off;line=w.mouth-m.halfLength}
       // (One that runs on from this road into the next is one place still.)
       const same=ahead?.find(a=>a.part.place===part.place&&a.dir===dir);
       if(same){same.line=Math.min(same.line,line);same.start=Math.min(same.start,start);same.end=Math.max(same.end,end)}
