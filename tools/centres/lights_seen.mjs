@@ -11,7 +11,7 @@ const ids=process.argv.slice(2).filter(a=>!a.startsWith('--')&&a!==arg('--part')
 if(!ids.length){console.log('node tools/centres/lights_seen.mjs <route ids|all> [--part 1/4] [--list] [--json file]');process.exit(1)}
 const E=await engine(),L=E.L,{ALL_ROUTES}=await L('/src/decision/routes/index.ts'),F=await L('/src/decision/framing.ts'),{DecisionRunner}=await L('/src/decision/runner.ts'),{ringWays,routeParking}=await L('/src/decision/plan.ts');
 const {LEARNER_CAR}=await L('/src/vehicle/kinematics.ts'),{PassingVehicle}=await L('/src/actors/passingVehicle.ts'),{ownWays}=await L('/src/actors/ownWays.ts'),{withStops}=await L('/src/decision/stopLines.ts'),{actorDefs}=await L('/src/decision/actors.ts');
-const {TrafficSignals}=E,{polesOf}=await L('/src/world/lightView.ts'),{solidWidth}=await L('/src/world/signalLights.ts');
+const {TrafficSignals}=E,{lightWays}=await L('/src/world/lightView.ts'),{onRoad}=await L('/src/world/roadGeometry.ts'),{onCrossing}=await L('/src/world/zebraBeacons.ts'),{SHOWS,planSignalPoles,solidWidth}=await L('/src/world/signalLights.ts');
 /** The lamps' heights (signalLights.ts), the driver's eye in the car (right of its middle, behind it, up), how far round and up a driver
  * sees without turning the head, and how far off a lamp is still read (metres). */
 const LAMP={red:2.85,amber:2.55,green:2.25},SEAT={x:.35,y:1.2,z:.2},ROUND=Math.tan(50*Math.PI/180),UP=Math.tan(28*Math.PI/180),FAR=90;
@@ -20,9 +20,9 @@ const PIXELS=1.2,READ=4;
 const rows=[],near=(list,p,far)=>list.reduce((b,t)=>{const d=Math.hypot(t.x-p.x,t.z-p.z);return d<far&&(!b||d<b.d)?{t,d}:b},null)?.t??null;
 for(const written of ALL_ROUTES.filter(r=>(ids.includes('all')||ids.includes(r.id))&&r.challenges.some(c=>c.lights)).filter((_,i)=>i%of===part-1)){
   const S=await E.loadScene(written),P=S.place,path=E.decisionPath(P,written,S.keepClear);if(!path){console.log(`${written.id}: no way planned`);continue}
-  const r=withStops(P,written,path),signals=new TrafficSignals(P),stops=signals.stops,plan=polesOf(P),poles=[...plan.primaries,...plan.secondaries.filter(p=>!p.on)].map(p=>({x:p.x,z:p.z}));
+  const r=withStops(P,written,path),signals=new TrafficSignals(P),stops=signals.stops,plan=planSignalPoles(stops,(x,z)=>onRoad(P,x,z),onCrossing(P),lightWays(P,path)),poles=[...plan.primaries,...plan.secondaries.filter(p=>!p.on)].map(p=>({x:p.x,z:p.z}));
   // (The plan's stops are another run of the same lights.)
-  const live=new Map(stops.map(s=>[s.id,s])),heads=[...plan.primaries.map(p=>({...p,near:true})),...plan.secondaries].map(p=>({x:p.x,z:p.z,near:!!p.near,stop:live.get(p.stop.id)})).filter(h=>h.stop);
+  const live=new Map(stops.map(s=>[s.id,s])),heads=[...plan.primaries.map(p=>({...p,near:true})),...plan.secondaries].map(p=>({x:p.x,z:p.z,near:!!p.near,shows:p.shows??SHOWS,stop:live.get(p.stop.id)})).filter(h=>h.stop);
   const learner=()=>({pose:{position:{x:0,y:0,z:0},heading:0},halfWidth:.9,halfLength:2.15,speed:0}),actors=new Map(ownWays(P,actorDefs(r)).map(d=>[d.id,new PassingVehicle(d,learner)]));
   for(const a of actors.values())a.goneAtEnd=!r.actors.find(x=>x.id===a.id)?.parks;
   let car={x:0,z:0,heading:0,speed:0,steerAngle:0};
@@ -50,7 +50,7 @@ for(const written of ALL_ROUTES.filter(r=>(ids.includes('all')||ids.includes(r.i
     const mine=heads.filter(h=>h.stop.group===own.group&&Math.cos(h.stop.heading-own.heading)>.7).map(h=>({...h,at:local(h),lit:h.stop.state,back:local({x:h.x-Math.sin(h.stop.heading),z:h.z+Math.cos(h.stop.heading)})}));
     const see=(eye,shows,out=new Set(),pixels=null)=>mine.map(h=>{
       const p={x:h.at.x,y:LAMP[h.lit]??2.55,z:h.at.z},to={x:p.x-eye.x,z:p.z-eye.z},d=Math.hypot(to.x,to.z),n={x:h.back.x-h.at.x,z:h.back.z-h.at.z};
-      const why=-(to.x*n.x+to.z*n.z)/d<.25?'its side or back':shows(p,d)??(F.standsBetween(eye,p,seen.tall.filter(t=>!out.has(t.out)&&Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x-eye.x,t.z-eye.z)>.6))?'behind something':null);
+      const sx=h.at.x-SEAT.x,sz=h.at.z,hood=-(sx*n.x+sz*n.z)/Math.hypot(sx,sz)<h.shows,why=hood||-(to.x*n.x+to.z*n.z)/d<.25?'its side or back':shows(p,d)??(F.standsBetween(eye,p,seen.tall.filter(t=>!out.has(t.out)&&Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x-eye.x,t.z-eye.z)>.6))?'behind something':null);
       // (What is before it: the nearest of what a ray to it meets.)
       const by=why==='behind something'?seen.tall.filter(t=>!out.has(t.out)&&Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x-eye.x,t.z-eye.z)>.6&&F.standsBetween(eye,p,[t])).map(t=>t.says?'sign':t.faces?'light':t.leaves?'tree':t.sign?'plate':t.thin?'post':t.out?'user':'building'):[];
       return {near:h.near,d:+d.toFixed(0),lit:h.lit,why,px:pixels?+pixels(p,d,-(to.x*n.x+to.z*n.z)/d).toFixed(1):null,faces:+(-(to.x*n.x+to.z*n.z)/d).toFixed(2),x:+h.x.toFixed(1),z:+h.z.toFixed(1),...(by.length?{by:[...new Set(by)].join('+')}:{})};

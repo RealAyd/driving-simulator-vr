@@ -102,3 +102,14 @@ it('nor at a roundabout still busy, where the car waits at its own line, not a s
   expect(Math.abs(r.z+140)).toBeLessThan(1.2);
   expect(Math.abs(ring.travelled-28)).toBeLessThan(2);
 });
+
+it('one held for the learner lets the everyday car the learner is queued behind cross in front of it (Bradford Heaton 1, Toller Lane: that one stood off it, it stood for the learner, and the learner behind that one, 100 s)',()=>{
+  // (It goes once the way in front of the held one is not kept from it.)
+  const held=Object.assign(user([{x:50,z:-145},{x:-70,z:-145}],9,0),{speed:9,letsCross:false}),ring=startable(held);let off=Infinity;
+  const route=straight({[last.id]:{pause:{kind:'stop',at:at(-140)},when:{actor:'ring-car',at:{x:10,z:-145}}}},{starts:[{actor:'ring-car',at:at(-105),delay:0}]},[{...from.actors.find(a=>a.kind!=='pedestrian')!,id:'ring-car',speed:9,path:ring.path,waits:undefined}]);
+  const crossing=(why:string)=>(t:number)=>{if(held.letsCross)off=Math.min(off,t);return t<off?[{id:'traffic-1',x:0,z:-144,why}]:t<off+10?[{id:'traffic-1',x:0,z:-144-8*(t-off),speed:8}]:[]};
+  const r=drive(route,last.id,{who:ring,traffic:crossing('kept off')});
+  expect(r.asked).toBe(true);
+  expect(r.t).toBeLessThan(45);
+  expect(Math.abs(ring.travelled-40),'where the question has it').toBeLessThan(2);
+});

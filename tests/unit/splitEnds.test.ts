@@ -21,3 +21,7 @@ const from=async(route:string,road:string)=>{
 it('off one half of a split road, on along the road and not back by the other half, whatever each is called',async()=>{
   expect(await from('morden-london-1','a217-1482610145')).toEqual({ways:['reigate-avenue-1482610143'],chances:0});
 });
+// (Chelmsford, Rectory Lane: west, a few metres north, and back east, each a piece of its own in one junction. A bus came round there on the spot.)
+it('not right round within a junction drawn in short pieces, where another way goes on',async()=>{
+  expect(await from('chelmsford-2','chelmer-valley-road-897643332')).toEqual({ways:['chelmer-valley-road-897643334'],chances:0});
+});
