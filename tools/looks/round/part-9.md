@@ -2,6 +2,8 @@
 
 183 sets as a phone on its side shows them, six questions a sheet. The versions: the new sets at 87bbb272b, those changed since at 84f6dc137 (all with changed places, words or frames, and 20 of the 58 where only a circle came in), and 23 at 78a3b2592 (only their changed questions). Nothing that teaches wrong was found in the new sets. The finds below stood on the version named; some are mended since.
 
+The other 38 sets where only a circle came in, at 78a3b2592 (not among the 183): the 54 questions within 90 m of a new circle, nothing that teaches wrong.
+
 Everyday traffic in the way where the answer is to go (`atgo.mjs`): new sets 2 serious and 2 small in 916 questions, live 449e17128 0 and 2 in 231 (40 sets). The question's own road users (`--own`): only brentwood-2 q4, mended by taking the van out.
 
 Commonest: a parked car that looks like the next one coming where the answer is to go; "clear both ways" with somebody far off or outside the picture; the pedestrian said to be across just outside the right edge.
@@ -93,3 +95,5 @@ Commonest: a parked car that looks like the next one coming where the answer is 
 | 1 | worksop-3 | 15, 16 | 87bbb272b | The answer calls it "the black car", but it looks dark grey, plainly so close up at the right edge of question 16. |
 | 1 | worksop-4 | 2 | 84f6dc137 | The car has pulled up just before a side road on the left. By the road markings its nose is roughly 6 to 7 m from the corner (an estimate from the picture), inside the Highway Code's 10 m, while the row teaches "clear of the junctions". |
 | 1 | yeading-london-2 | 6 | 84f6dc137 | "The road was clear both ways", but an orange car (traffic-29, slowing, about 36 m off) is coming to the crossroads on the road opposite, at the right edge of the picture. It is on neither side of Willow Tree Lane, so the words are true of that road, yet a learner turning right sees it and is told nothing. |
+| 1 | bedford-4 | 8 | 78a3b2592 | A parked orange car up the road in the lane from the right faces the junction while the answer is "go"; not named. |
+| 1 | derby-alvaston-1 | 10 | 78a3b2592 | At "go: the green car had gone by" a brown car sets off from the arm opposite the mini-roundabout, 19 m away at 5 mph, no signal to be seen; were it to turn right it would come round before the learner. |
