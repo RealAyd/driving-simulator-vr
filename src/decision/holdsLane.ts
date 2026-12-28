@@ -8,7 +8,7 @@ import type {Steps} from '../world/steps';
 
 /**
  * Where a question has the car stop by something parked, it stands in its lane, as a driver does: behind it, it goes out round it from there;
- * just past it, it is back in by there. Moving over gently from 35 m before, it stood 10 cm from the middle line, along which it had come for
+ * just past it, it is back in by there, as it is by a question on the move. Moving over gently from 35 m before, it stood 10 cm from the middle line, along which it had come for
  * the last 10 m (the owner: "Learner Car on the divider line"); 14 m past a parked car, it was still half a metre over it.
  */
 
@@ -29,11 +29,12 @@ const STRAIGHT=1;
 type Parked=ReadonlyArray<Vec2&Partial<KerbFootprint>>;
 /** The way with those stops held in lane. `plan`: the way as planned past the given parked vehicles. */
 export function*holdsLane(place:Location,route:DecisionRoute,way:Vec2[],vehicles:Parked,plan:(vehicles:Parked)=>Steps<Vec2[]>):Steps<Vec2[]>{
-  const stops=route.challenges.flatMap(c=>c.stages.map(st=>c.place[st.id]!.pause).filter(p=>p.kind==='stop').map(p=>p.at));
+  // (The stops first; on the move it goes out round what is ahead as planned, and is only brought in from what it has gone by.)
+  const asked=route.challenges.flatMap(c=>c.stages.map(st=>c.place[st.id]!.pause)),stops=[...asked.filter(p=>p.kind==='stop'),...asked.filter(p=>p.kind==='moving')];
   if(!vehicles.length||!stops.length)return way;
   let now=way;const done:number[]=[],points=placeRoutePoints(route,way),all=new Way(way);
   const smooth=(t:number)=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)};
-  for(const at of stops){
+  for(const {at,kind} of stops){
     const s0=points.get(at);if(s0===undefined||done.some(d=>Math.abs(d-s0)<1))continue;done.push(s0);
     const p=all.at(s0),f=all.dir(s0);
     // (What the way itself goes past, the same way on: across the junction where it turns off, it is another road's.)
@@ -42,7 +43,7 @@ export function*holdsLane(place:Location,route:DecisionRoute,way:Vec2[],vehicles
       const dx=v.x-p.x,dz=v.z-p.z,on=dx*f.x+dz*f.z,left=dx*f.z-dz*f.x,far=Math.abs(on)-(v.halfLength??2.2)-LONG;
       return far>NEXT&&on<ON&&on>-BACK&&left<LEFT&&left>-RIGHT&&passes(v,on)?[{v,far,ahead:on>0}]:[];
     });
-    const next=near.filter(q=>q.ahead),last=overMiddle(place,p,f,-9)>-CLEAR?near.filter(q=>!q.ahead):[];
+    const next=kind==='stop'?near.filter(q=>q.ahead):[],last=overMiddle(place,p,f,-9)>-CLEAR?near.filter(q=>!q.ahead):[];
     const base=now;
     const holdsAt=function*(some:typeof near):Steps<Vec2[]|null>{
       const without=new Way(yield*plan(vehicles.filter(v=>!some.some(q=>q.v===v))));

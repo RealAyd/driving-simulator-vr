@@ -15,6 +15,7 @@ import {inLaneAtLines} from './atLine';
 import {apartAtHalves} from './halves';
 import {holdsLane} from './holdsLane';
 import {inLane,VEHICLE} from './inLane';
+import {leftsFromLane} from './leftTurn';
 import {roundBuses} from './roundBus';
 import {squareTurns} from './squareTurn';
 import {smoothed} from './smoothWay';
@@ -76,8 +77,8 @@ export function*decisionPathSteps(place:Location,route:DecisionRoute,parked:Read
     const smooth=smoothed(place,driven,route,beside);yield;
     return apartAtHalves(place,roundBuses(smooth,route),beside);
   };
-  // (Last of all, that nothing but the way out round what is parked is another: a longer way is sampled elsewhere, and turns far on came out otherwise.)
-  return yield*holdsLane(place,route,yield*past(vehicles),vehicles,past);
+  // (Last of all, that nothing but the way there is another: a longer way is sampled elsewhere, and turns far on came out otherwise.)
+  return yield*leftsFromLane(place,route,yield*holdsLane(place,route,yield*past(vehicles),vehicles,past),all);
 }
 
 /** Which way the learner is told to go at a line or a roundabout: what its scenario's title says, which is what is marked. */

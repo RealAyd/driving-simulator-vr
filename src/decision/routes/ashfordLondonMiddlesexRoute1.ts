@@ -361,7 +361,7 @@ export const ASHFORD_LONDON_MIDDLESEX_ROUTE_1:DecisionRoute=withTurnButtons(with
       id:'stanwell-lights',
       turn:'left',
       title:'Traffic lights, left turn',
-      where:'Stanwell Road, left at the lights on to Stanwell Road',
+      where:'Stanwell Road, left at the lights',
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(-317.8,-499.3),
       starts:[],
