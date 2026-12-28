@@ -45,6 +45,10 @@ import data from './kerbClear.json';
  * between the learner and someone stepping out, blackburn-with-darwen-route-1; a dark car right behind them, scarborough-, ipswich-,
  * newton-abbot-, newport-gwent-, ullapool-, kirkcaldy-, burgess-hill- and newtownards-route-1. Taken away, as at none of four places
  * further along did the traffic get by the learner in every drive: halifax-route-1 (10.5, 66.5), which hid them.
+ * Beside or just past where the learner waits for someone crossing, so that it stood out over the middle to pass them (28 December
+ * 2026): kirkcaldy-route-1 (-595.5, 548.6); middlesbrough-route-1 (-197.3, -268.5), (-191.1, -252);
+ * ludlow-route-1 (214, 370.3), (223.6, 366.9), (241.7, 361.1), (265.7, 355.9); leicester-cannock-street-route-1 (135.4, 234.3), (131.6, 249.9).
+ * Right behind them: newton-abbot-route-1 (-64.9, -231.4).
  * A garden hedge or wall of the app's own there is cut low: kings-lynn-route-1 (-1027.2, -993.7), before someone at the Tennyson Avenue lights.
  * Behind where the learner waits to turn out of Muir Wood Road, one lane left beside them: the queue behind it stood there, the cars turning
  * in stood for the queue, and the learner for those, 53 s: edinburgh-currie-route-1 (658.5, -246.3), (671.4, -232.5).

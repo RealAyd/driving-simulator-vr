@@ -189,14 +189,14 @@ export const BANFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Bellevue Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-311.4,482.5),
-      starts:[{actor:'bellevue-pedestrian',at:p(-311.4,482.5),delay:0}],
-      endAt:p(-406.0,453.6),
-      quiet:[{x:-371,z:465,radius:26}],
+      instructAt:p(-364.8,466),
+      starts:[{actor:'bellevue-pedestrian',at:p(-364.8,466),delay:0}],
+      endAt:p(-456.1,430.8),
+      quiet:[{x:-424.7,z:449.5,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-322.8,478.6)},when:{actor:'bellevue-pedestrian',at:p(-370.7,464.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-376.3,462.2)},when:{actor:'bellevue-pedestrian',at:p(-424.3,449.1)},frame:{yaw:0,pitch:28},
           state:'On Bellevue Road.'},
-        held:{pause:{kind:'stop',at:p(-355.3,469.0)},when:{actor:'bellevue-pedestrian',at:p(-369.3,459.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-409.5,455.3)},when:{actor:'bellevue-pedestrian',at:p(-422.2,444.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

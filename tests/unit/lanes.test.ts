@@ -205,6 +205,12 @@ describe('the way at a line and past what is parked',()=>{
     const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id===challenge)!.place['approach']!.pause.at)!;
     expect(-overMiddle(place,line.at(s),line.dir(s),-9),'from the middle line').toBeGreaterThan(.5);
   },60_000);
+  // Before: beside a parked car or just past it, it waited for them over the middle line, by up to 1.5 m.
+  for(const [id,challenge] of [['nuneaton-1','earls'],['ballater-1','invercauld'],['banff-1','bellevue'],['galashiels-1','currie'],['heckmondwike-1','birkhead'],['leicester-cannock-street-1','waterside'],['ludlow-1','foldgate'],['middlesbrough-1','south-bank'],['middlesbrough-1','telford'],['newport-gwent-1','avenue'],['oban-1','glenshellach'],['newton-abbot-1','quay'],['kirkcaldy-1','miller']] as const)it(`waits in its lane for someone crossing (${id}, ${challenge})`,async()=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
+    const s=placeRoutePoints(route,path).get(route.challenges.find(c=>c.id===`${challenge}-pedestrian`)!.place['held']!.pause.at)!;
+    expect(-overMiddle(place,line.at(s),line.dir(s),-9),'from the middle line').toBeGreaterThan(.4);
+  },60_000);
   // Before: over to the middle line, .1 m from it, 10 to 20 m before the road parts into two halves.
   for(const [id,challenge] of [['birmingham-kingstanding-1','dyas-crossing'],['tunbridge-wells-1','meadow-lights'],['norwich-peachman-way-1','peachman-north-pedestrian'],['sheffield-handsworth-1','furnace-lane-lights'],['arbroath-1','westway-crossing'],['stranraer-1','lewis-mini'],['barry-1','mileniwm-lights'],['salisbury-2','castle-roundabout'],['bedford-2','manton-crossing']] as const)it(`keeps to its lane up to where the road parts (${id})`,async()=>{
     const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
