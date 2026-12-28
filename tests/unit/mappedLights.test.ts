@@ -18,7 +18,6 @@ describe('lights the map has where a road is split in two',()=>{
     ['preston-route-2','riversway-512689918',-12.5,-41.4,1],
     ['preston-route-2','watery-lane-1308675996',24,-28.5,1],
     ['boston-route-1','south-square-1225531509',474.9,-518.8,1],
-    ['grantham-somerby-route-3','springfield-road-388298195',151.4,279.4,-1],
   ])('%s: %s has its own',async(scene,road,x,z,dir)=>{
     const place=await raw(scene);
     expect(lit(place,x,z).some(s=>s.road===road)).toBe(false);
@@ -28,9 +27,9 @@ describe('lights the map has where a road is split in two',()=>{
     const boston=parseLocation(await raw('boston-route-1')),again=parseLocation(structuredClone(boston));
     expect(lit(boston,474.9,-518.8)[0]!.set.stops.length).toBeGreaterThan(1);
     expect(again.signals.map(g=>g.stops.length)).toEqual(boston.signals.map(g=>g.stops.length));
-    const grantham=parseLocation(await raw('grantham-somerby-route-3')),own=lit(grantham,151.4,279.4)[0]!.set;
+    const whitby=parseLocation(await raw('whitby-route-1')),own=whitby.signals.find(g=>g.stops.some(s=>s.roadId==='bridge-street-5190493'))!;
     expect(own.id).toMatch(/^lights-\d+$/);
-    expect(own.stops.every(s=>s.roadId.includes('springfield-road'))).toBe(true);
+    expect(own.stops.every(s=>s.roadId.includes('bridge-street'))).toBe(true);
   });
   it('makes two sets for one junction one, so that they never let two streets go at once',async()=>{
     const place=await raw('durham-route-3'),before=place.signals.length,at=lit(parseLocation(place),1264.9,-1480.3)[0]!.set;
@@ -54,6 +53,19 @@ describe('lights the map has where a road is split in two',()=>{
     const l=parseLocation(await raw('maidstone-route-1'));
     expect(l.signals.flatMap(g=>g.stops).filter(s=>/-(28354975|305618656)$/.test(s.roadId))).toEqual([]);
     expect(lit(l,-143.7,-344.4).map(s=>s.road)).toEqual(['hayle-road-28354960']);
+  });
+  // Each end of a road with room for one car was made a crossing of its own, and both were green at once.
+  it.each([
+    ['grantham-somerby-route-3',['388298195','945443789']],['enfield-innova-route-4',['810324821','1391731326']],['folkestone-route-1',['5043936','5200418']],
+  ])('%s: no lights that let both ways go on to a road with room for one car',async(scene,ways)=>{
+    const place=parseLocation(await raw(scene)),there=(id:string)=>ways.some(w=>id.endsWith(`-${w}`));
+    expect(place.roads.some(r=>there(r.id))).toBe(true);
+    expect(place.signals.flatMap(g=>g.stops).filter(s=>there(s.roadId))).toEqual([]);
+  });
+  it('none where one road is only cut in two (Scarborough 1), nor on a piece no longer than a car and a half between two others (Lichfield 1)',async()=>{
+    expect(lit(parseLocation(await raw('scarborough-route-1')),119.8,52.5)).toEqual([]);
+    const at=(l:Location)=>l.signals.flatMap(g=>g.stops).filter(s=>s.roadId.endsWith('-820462264'));
+    expect(at(parseLocation(await raw('lichfield-route-1')))).toEqual([]);
   });
   it('leaves alone a road that does not go on there',async()=>{
     const place=await raw('preston-route-2');place.roads=place.roads.filter(r=>!r.id.endsWith('-1308675998'));
