@@ -31,7 +31,7 @@
     {"id": "hawthorn-grove-right",
       "turn": "right",
       "title": "Right turn across oncoming traffic",
-      "where": "Hawthorn Grove, right into Hawthorn Grove",
+      "where": "Hawthorn Grove, right into the side road",
       "instruction": "Take the next road on the right, please.",
       "instructAt": [304.6,-510.4],
       "starts": [["hawthorn-grove-right-car",304.6,-510.4,0]],
