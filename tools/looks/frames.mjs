@@ -15,7 +15,7 @@ if(keep)fs.mkdirSync(keep,{recursive:true});
 const values=new Set([arg('--part'),out,only,keep]),ids=process.argv.slice(2).filter(a=>!a.startsWith('--')&&!values.has(a)).flatMap(a=>a.split(','));
 if(!ids.length){console.log('node tools/looks/frames.mjs <route ids|all> [--part 1/4] [--json file] [--screen upright|side] [--keep folder]');process.exit(1)}
 const E=await engine(),L=E.L;
-const {ALL_ROUTES}=await L('/src/decision/routes/index.ts'),F=await L('/src/decision/framing.ts'),{DecisionRunner}=await L('/src/decision/runner.ts'),{ringWays,routeParking}=await L('/src/decision/plan.ts');
+const {ALL_ROUTES}=await L('/src/decision/routes/index.ts'),F=await L('/src/decision/framing.ts'),{DecisionRunner}=await L('/src/decision/runner.ts'),{rightWays,ringWays,routeParking}=await L('/src/decision/plan.ts');
 const {LEARNER_CAR}=await L('/src/vehicle/kinematics.ts'),{PassingVehicle}=await L('/src/actors/passingVehicle.ts'),{ownWays}=await L('/src/actors/ownWays.ts'),{withStops}=await L('/src/decision/stopLines.ts'),{actorDefs}=await L('/src/decision/actors.ts');
 const {TrafficSignals}=E,{polesOf}=await L('/src/world/lightView.ts'),{surfaceAt,insidePolygon}=await L('/src/world/roadGeometry.ts'),{layoutCrowd,personPose}=await L('/src/world/crowd.ts');
 const rows=[],kept=[],near=(list,p,far)=>list.reduce((b,t)=>{const d=Math.hypot(t.x-p.x,t.z-p.z);return d<far&&(!b||d<b.d)?{t,d}:b},null)?.t??null;
@@ -27,7 +27,7 @@ for(const written of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id
   for(const a of actors.values())a.goneAtEnd=!r.actors.find(x=>x.id===a.id)?.parks;
   let car={x:0,z:0,heading:0,speed:0,steerAngle:0};
   const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>car,actor:id=>actors.get(id),setSignal(){},say(){},freeze(){},paused(){},finished(){},signals:()=>stops,
-    lightHead:at=>near(poles,near(stops.map(s=>s.lane),at,12)??at,14)},ringWays(P,path));
+    lightHead:at=>near(poles,near(stops.map(s=>s.lane),at,12)??at,14)},ringWays(P,path),rightWays(P,path));
   const fixed=[...F.tallThings(P,S.layout,S.signs),...F.lightsInTheWay(poles),...F.inTheWay([...S.kerb,...routeParking(r)].map(c=>({...c,height:1.5}))),...F.inTheWay(layoutCrowd(P,S.layout,S.signs).map(p=>({...personPose(p,20),out:`person-${p.id}`,halfWidth:.25,halfLength:.25,height:1.75})))];
   // (Who is where when each question comes, on a drive.)
   let come=null;
