@@ -559,5 +559,7 @@
   "meadway-896772299": {"node": 4304302256, "along": 1.6, "long": 25.9, "lights": "out"},
   "east-meadway-431181879": {"node": 3702588709, "along": 1.6, "long": 86.2, "lights": "alone"},
   "cooks-lane-71306129": {"node": 2018264434, "along": 4.2, "long": 17.9, "lights": "alone"},
-  "queslett-road-431515235": {"node": 1215290941, "along": 1.6, "long": 33.6}
+  "queslett-road-431515235": {"node": 1215290941, "along": 1.6, "long": 33.6},
+  "stratford-road-627874684": {"node": 10280684314, "along": 6.2, "long": 312.9},
+  "a34-400592014": {"node": 133163912, "along": 1.6, "long": 45.4}
 }
