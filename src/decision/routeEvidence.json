@@ -5313,5 +5313,13 @@
    "flanshaw-pedestrian",
    "flanshaw-way-right"
   ]
+ },
+ "wakefield-4": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "flanshaw-field-right",
+   "flanshaw-pedestrian"
+  ]
  }
 }

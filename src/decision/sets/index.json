@@ -100,7 +100,7 @@
 {"key":"newport-gwent","centre":"Newport (Gwent)","place":173,"sets":[[1,"Newport (Gwent): Corporation Road and Lysaght Avenue",0]]},
 {"key":"worthing","centre":"Worthing","place":164,"sets":[[1,"Worthing: Shaftesbury Avenue and Goring Road",0]]},
 {"key":"barnsley","centre":"Barnsley","place":165,"sets":[[1,"Barnsley: Pogmoor Road and Gawber Road",0]]},
-{"key":"wakefield","centre":"Wakefield","place":166,"sets":[[1,"Wakefield: Dewsbury Road and Flanshaw Lane",0],[2,"Wakefield: Flanshaw Lane and Flanshaw Way",0,"","wakefield-route-1"],[3,"Wakefield: Albert Drive and Dewsbury Road",0,"","wakefield-route-1"],[5,"Wakefield: Flanshaw Lane and Albert Drive",0,"","wakefield-route-1"],[6,"Wakefield: Flanshaw Lane and Batley Road",0,"","wakefield-route-1"]]},
+{"key":"wakefield","centre":"Wakefield","place":166,"sets":[[1,"Wakefield: Dewsbury Road and Flanshaw Lane",0],[2,"Wakefield: Flanshaw Lane and Flanshaw Way",0,"","wakefield-route-1"],[3,"Wakefield: Albert Drive and Dewsbury Road",0,"","wakefield-route-1"],[4,"Wakefield: Flanshaw Lane and George A Green Road",0,"","wakefield-route-1"],[5,"Wakefield: Flanshaw Lane and Albert Drive",0,"","wakefield-route-1"],[6,"Wakefield: Flanshaw Lane and Batley Road",0,"","wakefield-route-1"]]},
 {"key":"chippenham","centre":"Chippenham","place":167,"sets":[[1,"Chippenham: Bristol Road and Woodlands Road",0]]},
 {"key":"leighton-buzzard-stanbridge-road","centre":"Leighton Buzzard (Stanbridge Road)","place":168,"sets":[[1,"Leighton Buzzard: Leighton Road and Stanbridge Road",0]]},
 {"key":"gateshead","centre":"Gateshead","place":159,"sets":[[1,"Gateshead: Wellington Road and Dunston Bank",0]]},
