@@ -32,6 +32,10 @@ describe('an end closed to cars',()=>{
       expect(t.waysOn(t.probe(road,-dir as 1|-1),'car').length,id).toBeGreaterThan(0);
     }
   },60_000);
+  it('is not one where our own map has the road going on (Stoke, Elder Road: narrowings mapped as pedestrian)',()=>{
+    for(const way of [4439249,231823543,231823547,231823549,231823553,231823557,231823558])for(const atEnd of [false,true])
+      expect(closedEnd({id:`elder-road-${way}`} as Road,atEnd),`${way}`).toBe(false);
+  });
   it('a car that comes to it stops short and stays on its own road',async()=>{
     for(const [set,id,dir] of ENDS){
       const t=await trafficOf(set),road=t.location.roads.find(r=>r.id===id)!,d=t.drivers[0]!;
