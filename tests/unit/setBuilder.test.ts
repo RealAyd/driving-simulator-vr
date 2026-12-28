@@ -1,4 +1,5 @@
 import {describe,expect,it} from 'vitest';
+import type {RouteLeg} from '../../src/test/route';
 
 /** The set builder (tools/centres/sets): faults it had, each found in sets it made. */
 const node=(m:string)=>import(/* @vite-ignore */ m);
@@ -20,6 +21,21 @@ describe('the set builder',()=>{
     const r=spawnSync('node',['--input-type=module','-e',`${line}\nconsole.log(JSON.stringify(wrong(${JSON.stringify(text)}).slice(0,3)))`],{encoding:'utf8'});
     expect(r.stdout,r.stderr).toContain('upper-brownhill-pedestrian');
   });
+  it('has no way on by a turn the map bans, nor a way round that makes one',async()=>{
+    const {RoadNetwork}=await import('../../src/test/route'),{parseLocation}=await import('../../src/contracts'),B=await import('../../tools/centres/bannedTurns.mjs'),{withoutBans}=await node('../../tools/centres/sets/centre.mjs'),{graphOf}=await node('../../tools/centres/sets/loops.mjs');
+    // (Goodmayes, with a ban made up for this: at a junction with two ways on and room before and after it, one of them.)
+    const place={...parseLocation((await import('../../content/locations/goodmayes.json')).default),description:'Made up (51.5, 0.1), 900 m'},start={x:place.spawn.position.x,z:place.spawn.position.z,headingDeg:place.spawn.headingDeg};
+    type Pos={road:RouteLeg['road'];dir:1|-1;along:number};type On={k:string;d:{along:number};o:{road:RouteLeg['road'];dir:1|-1;from:number}};type Graph={nodes:Map<string,{pos:Pos;on:On[]}>};
+    const free=new RoadNetwork(place),all=graphOf({net:free,start}) as Graph,room=(e:On)=>e.o.dir>0?free.length(e.o.road)-e.o.from:e.o.from;
+    const [from,there]=[...all.nodes].find(([,n])=>{const same=n.on.filter(e=>e.d.along===n.on[0]?.d.along);return same.length>1&&Math.abs(same[0]!.d.along-n.pos.along)>45&&same.every(e=>room(e)>45)})!;
+    const [one,other]=there.on.filter(e=>e.d.along===there.on[0]!.d.along) as [On,On],{pos}=there;
+    const legs=(e:On,before=45):RouteLeg[]=>[{road:pos.road,dir:pos.dir,from:e.d.along-pos.dir*before,to:e.d.along},{road:e.o.road,dir:e.o.dir,from:e.o.from,to:e.o.from+e.o.dir*45}];
+    const deg=(p:{x:number;z:number})=>[51.5-p.z/111320,.1+p.x/(111320*Math.cos(51.5*Math.PI/180))],[into,on]=legs(one,25) as [RouteLeg,RouteLeg];
+    const data={bans:[{id:1,kind:'no_left_turn',from:B.middleOf([into]).map(deg),via:[deg(B.middleOf([on])[0]!)],to:B.middleOf([on]).map(deg)}]};
+    const {net,banned}=withoutBans(B,RoadNetwork,place,data),ways=(graphOf({net,start}) as Graph).nodes.get(from)!.on.map(e=>e.k);
+    expect(there.on.map(e=>e.k)).toContain(one.k);expect(ways).not.toContain(one.k);expect(ways).toContain(other.k);
+    expect(banned(legs(one))).toHaveLength(1);expect(banned(legs(other))).toEqual([]);
+  },120_000);
   it('has one key for one turn, due north too',async()=>{
     // (The mini-roundabout on Brunel Road, gone over northwards: the same cyclist was in two sets, by 359 degrees and by 1.)
     const keys=new Set((await offered('newton-abbot')).map(o=>o.key)),there=[...keys].filter(k=>k.startsWith('mini-cyclist|5,15|')&&/\|(?:0|12)$/.test(k));
@@ -95,6 +111,10 @@ describe('the set builder',()=>{
     expect(found('edinburgh-currie-4',2)).toEqual([['2.0 m, 13 s',false]]);
     expect(found('edinburgh-currie-5',3.8)).toEqual([['3.8 m, 13 s',false]]);
   });
+  it('finds again what was wrong in old sets, and nothing in good ones (cases.mjs has each)',async()=>{
+    const {spawnSync}=await node('node:child_process'),r=spawnSync('node',['--max-old-space-size=2500','tools/centres/sets/cases.mjs'],{encoding:'utf8',maxBuffer:1<<26});
+    expect(r.stdout.split('\n').filter((l:string)=>/WRONG/.test(l)),r.stderr).toEqual([]);expect(r.status,r.stdout+r.stderr).toBe(0);
+  },600_000);
   it('refuses a turn with one after another coming, and has it with the lane kept clear (Grantham Somerby 5)',async()=>{
     const {spawnSync}=await node('node:child_process'),go=(...a:string[])=>spawnSync('node',['--max-old-space-size=2500','tools/centres/sets/practise.mjs','tools/centres/sets/cases/grantham-somerby-5.json','hill-left','--patterns','app,1,2',...a],{encoding:'utf8'});
     const as=go(),clear=go('--clear');

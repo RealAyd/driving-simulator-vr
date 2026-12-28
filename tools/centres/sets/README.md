@@ -35,6 +35,14 @@ A set not made: `--only 10 --seed 5 --ways 120` looks at other ways round.
 
 `<scratch>/<centre>.log.json` has every try and why it failed. A scenario's key (the junction, the way through it, the road user) is what "the same scenario" means.
 
+## Found in pictures and drives, and looked for now
+
+Each was in a set that had passed every check, and has a case or a test that fails without what looks for it.
+
+| What got through | Where it was | What finds it |
+| --- | --- | --- |
+| The way takes a turn the map bans for cars: the road graph (`graphOf` in `loops.mjs`) knows no turn restrictions, nor those over a short piece of road between | Several sets | `loops.mjs` has no such turn as a way on, and drops a way round that makes one over a short piece of road between; `check.mjs` asks `banned_turns.mjs` |
+
 ## Known gaps
 
 Found in the pictures of sets that had passed every check (27 and 28 December 2026). None is looked for yet; each set was taken out or mended by hand. To be built in once the lists are done, each with a case that fails without it.
@@ -57,7 +65,6 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | (Refused, no fault) At "go", a car out of the road opposite counts though it has a give way line still to come and the learner has not | Dorchester 6 | The give way line on its way (`junctionMouths`), where the learner turns off the main road |
 | At a pull-up and move-off the circle kept clear is too small on a busy street: traffic stands close as the car moves off | Seen on the arrival pages | Circles of 46 to 50 m at both, 42 now; larger ones at side roads on busy streets |
 | Two lanes one way before a question: everyday traffic stands beside the car | Seen on the arrival pages | A `clear` line from 250 m before |
-| The way takes a turn the map bans for cars: the road graph (`graphOf` in `loops.mjs`) knows no turn restrictions, nor those over a short piece of road between | Several sets | The bans in the graph; until then every new set through `banned_turns.mjs` |
 | After `reopen.mjs --without`, `run.mjs` may give a new set a number that was in use | Seen by list 02 | Numbers taken from every set the centre ever had |
 | `review_sheet.mjs` looks for the direction said no more than 2,500 m ahead | Seen by list 02 | As far as the next question |
 | The edge of a quiet circle stops an everyday car halfway round the corner into the other car's road, in that car's lane: nose to nose, 50 s and more | Inverness 3, Yeading 2 | The circle's edge against the corner; mended by the other car setting off a little later (`starts`) |
