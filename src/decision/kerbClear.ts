@@ -86,6 +86,7 @@ import data from './kerbClear.json';
  * chelmsford-route-2 (-540.7, -1067.5), (-545.1, -1066.5), and the grey car of its question keeps to its lane there.
  * A row the learner stood a minute behind, one after another coming the other way, as the question was over: middlesbrough-route-1
  * (-520.5, -233), (-526.9, -231.3), (-533, -229.8), (-542.4, -227.7).
+ * Past it a row coming up Barpool Road stood nose to nose with a question's own car, the learner behind that, 55 s: nuneaton-route-1 (-211.9, 287.4).
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
