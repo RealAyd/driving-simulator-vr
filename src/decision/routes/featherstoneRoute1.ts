@@ -475,6 +475,8 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       starts:[{actor:'northycote-car',at:p(46.4,-83.1),delay:0}],
       endAt:p(85.3,-137.0),
       quiet:[{x:118,z:-88,radius:22},{x:85,z:-83,radius:14}],
+      // (Cars from the right turn in here one after another: the wait for a gap ran out, and "go" was asked with one 11 to 27 m off.)
+      laneClear:true,
       place:{
         approach:{pause:{kind:'moving',at:p(76.3,-83.0)},frame:{yaw:0,pitch:22},state:'On Greenfield Lane, Cat and Kittens Lane ahead.'},
         line:{pause:{kind:'stop',at:p(107.1,-84.3)},when:{actor:'northycote-car',at:p(129.6,-67.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},

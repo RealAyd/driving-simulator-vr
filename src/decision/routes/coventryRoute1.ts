@@ -385,14 +385,14 @@ export const COVENTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'bayton-north-right',
       turn:'right',
       title:'Emerging, right turn',
-      where:'The end of Bayton Road, right on to Bayton Road',
+      where:'The end of Bayton Road, right',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(279.6,-688.9),
       starts:[{actor:'bayton-car',at:p(279.6,-688.9),delay:0}],
       endAt:p(344.9,-623.2),
       quiet:[{x:357,z:-658,radius:18},{x:341,z:-621,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(322.0,-674.3)},frame:{yaw:0,pitch:22},state:'On Bayton Road, Bayton Road ahead.'},
+        approach:{pause:{kind:'moving',at:p(322.0,-674.3)},frame:{yaw:0,pitch:22},state:'On Bayton Road, the end of the road ahead.'},
         line:{pause:{kind:'stop',at:p(347.9,-663.6)},when:{actor:'bayton-car',at:p(341,-620.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(347.9,-663.6)},when:{actor:'bayton-car',at:p(359.5,-667)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },

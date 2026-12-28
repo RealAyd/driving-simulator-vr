@@ -49,6 +49,8 @@ export const GOSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Gosforth: Sandy Lane and Great North Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:16,z:76,headingDeg:231},
   through:pts([[-548,4],[-794,-100],[-748,-372],[-790,-460],[-728,-445],[-800,-150],[-300,-12],[-120,76]]),
+  // (The junction at the end of the narrow road: cars let on into it stood there against the learner's, waiting for those behind it.)
+  clear:[{x:-749,z:-374,radius:18,from:p(-739.3,-476.8),to:p(-776.1,-366.1)}],
   shifts:[{from:p(-800.4,216.6),to:p(-813.3,219.1),left:0.8},{from:p(-416.6,-26.1),to:p(-388.6,-28.7),left:.78}],
   actors:[
     {id:'sandy-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SANDY_RIGHT_CAR)},
