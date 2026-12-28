@@ -45,6 +45,7 @@ Each was in a set that had passed every check, and has a case or a test that fai
 | The car waits to turn far short of the opening, on a bend: no road beside it to be seen | Oxford Cowley 3 (25 m), Irvine 2 (36 m), Sunderland 2 (32 m) | `fair.mjs`: over 20 m from the wait to the road turned into |
 | "Give way line" said at a STOP line | Oswestry 4 | `offers.mjs` makes none at a STOP line (it was never told which lines are: `mouthsOf`); `fair.mjs` for any set |
 | Two people step out at one place in one set | Omagh 3 (4 m apart, from either side) | `choose.mjs` keeps two of a kind 60 m apart in a set; `fair.mjs` refuses them under 20 m |
+| The other car's path turns too sharply at one point, on to a mini-roundabout: it snaps round on the spot | Lerwick 3 and 6 (114 degrees in 3 m) | `fair.mjs`: over 95 degrees within 3 m |
 
 ## Known gaps
 
@@ -58,7 +59,6 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | Practised by itself with traffic, a scenario asks "go" late with a car close by, or takes a minute or more to come | Southampton Maybush 4, Oxford Cowley 3 | `drive({}, <its index>, 30, <seed>, route)`, five seeds: when the first question comes, and who is near at "go" |
 | A "meeting" question is asked 6 m before the stop: held up a little, the car is standing | Grantham Somerby 5 and 6, Lowestoft 6 | Asked further back; the distances are being tried |
 | Cars parked just past a junction leave room for one: a queue there, or a car round them into a question's own | Lowestoft 4, Leicester Wigston 3 | Parked cars within 60 m past a junction the set goes through, on a road with room for one beside them |
-| The other car's path turns too sharply at one point, on to a mini-roundabout: it snaps round on the spot | Lerwick 3 and 6 (114 degrees in 3 m) | The change of heading between two neighbouring steps of a vehicle's path: over 60 degrees |
 | (Wasted tries, no fault let through) A turn where the car would stand too near the middle, or behind the line, is tried again with each kind of road user there | Maidstone (one place, four tries) | Such a fault bars every kind at that turn at once |
 | It pulls up in a crossroads, in the gap between the two halves of a dual carriageway | Crawley 2 (Horsham Road, 4 m from the edge of the road across, which has no name) | From the stop to the edge of any road across (over 35 degrees), named or not, either side: at least 10 m. All 50 other pull-ups of list 02 have it; bends of its own road left out (Newton Abbot 5) |
 | At "go", a car in the lane joined that turns off 12 to 20 m short of the car is let through: nobody at the line can know that it will | Omagh 3 | `UP_TO` in `atGo.mjs`, longer for one that is in that very lane now; then Edinburgh Currie 6, Loughborough 5 and Oswestry 5 again, which must stay clear |

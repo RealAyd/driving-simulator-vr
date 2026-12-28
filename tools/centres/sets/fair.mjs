@@ -10,6 +10,7 @@ import {cumOf,at} from '../draft/lib.mjs';
 
 /** From the middle of the learner's car to its nose (metres). */
 const NOSE=2.15;
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const plain=n=>(n??'').toLowerCase().replace(/^the /,'').replace(/[’']/g,'');
 /** Waiting to turn, the car comes on to the road it turns into no further on than this (metres): 8 to 13 mostly, 25 and more where it waited round a bend from it. */
 const ROAD_WITHIN=20;
@@ -17,6 +18,8 @@ const ROAD_WITHIN=20;
 const AT_LINE=6;
 /** Two of a kind along a straight in one set stop the car at least this far apart (metres). */
 const ONE_PLACE=20;
+/** Another vehicle turns no further than this (radians) within so many metres: 77 degrees at most in 1,013 paths of the builder's, 114 where it snapped round. */
+const SNAP=95*Math.PI/180,STEP=3;
 
 /** The faults of a set: {challenge,check,text}. `scene`: loadScene's; `path`: the car's planned way (decisionPath). */
 export function fair(K,route,scene,path){
@@ -42,6 +45,12 @@ export function fair(K,route,scene,path){
   // (From either side of the road, 4 m apart: Omagh 3. To a learner the same thing twice.)
   const met=app.challenges.filter(c=>/stepping out|meeting/i.test(c.title)).map(c=>({c,kind:/meeting/i.test(c.title)?'a van':'someone stepping out',p:c.place[c.stages.at(-1).id].pause.at}));
   met.forEach((a,i)=>{const b=met.slice(0,i).find(b=>b.kind===a.kind&&Math.hypot(a.p.x-b.p.x,a.p.z-b.p.z)<ONE_PLACE);if(b)add(a.c,'twice at one place',`${a.kind} again, ${Math.round(Math.hypot(a.p.x-b.p.x,a.p.z-b.p.z))} m from ${b.c.id}`)});
+  // (A car or bicycle that turns round on the spot, on to a mini-roundabout: Lerwick 3 and 6.)
+  for(const a of route.actors){
+    if(a.kind==='pedestrian')continue;const pc=cumOf(a.path);let most=null;
+    for(let s=STEP/2;s<pc.at(-1)-STEP/2;s+=.5){const u=at(a.path,pc,s-STEP/2),v=at(a.path,pc,s+STEP/2),t=Math.abs(wrap(Math.atan2(v.dx,-v.dz)-Math.atan2(u.dx,-u.dz)));if(!most||t>most.t)most={t,p:v}}
+    const c=route.challenges.find(c=>c.starts.some(s=>s.actor===a.id));if(most?.t>SNAP&&c)add(c,'snaps round',`${a.id} turns ${Math.round(most.t*180/Math.PI)} degrees within ${STEP} m at p(${Math.round(most.p.x)},${Math.round(most.p.z)})`);
+  }
   return out;
 }
 
