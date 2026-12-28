@@ -48,7 +48,7 @@
       "instructAt": [-440.8,-60.7],
       "starts": [["birdbrook-right-car",-440.8,-60.7,0]],
       "endAt": [-515.2,-164.3],
-      "quiet": [[-525,-116,18],[-519,-151,14]],
+      "quiet":[[-525,-116,18],[-519,-151,14],[-480,-88,38]],
       "place": {"approach":{"pause":["stop",-524.6,-116.2],"when":["birdbrook-right-car",-518.6,-150.6],"frame":[-50,40,4],"state":"At the end of Harleston Road, at the edge of Birdbrook Road."},"clear":{"pause":["stop",-524.6,-116.2],"when":["birdbrook-right-car",-531.4,-110.9],"frame":[-10,26],"state":"Still at the give way line."}},
       "like": "brentwood-3/crescent-emerge",
       "names": {"white car":"silver car","Crescent Road":"Birdbrook Road"}},

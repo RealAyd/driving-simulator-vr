@@ -89,7 +89,7 @@
     {"id": "saint-catherines-right",
       "turn": "right",
       "title": "Right turn across oncoming traffic",
-      "where": "Saint Catherine's Road, right into Saint Catherine's Road",
+      "where": "Saint Catherine's Road, right into the side road",
       "instruction": "Take the next road on the right, please.",
       "instructAt": [-1537.6,-327.2],
       "starts": [["saint-catherines-right-car",-1537.6,-327.2,0]],
@@ -104,10 +104,10 @@
       "where": "Somerby Hill, a van parked on your side",
       "instruction": "Follow the road ahead, please.",
       "instructAt": [-865.2,609.9],
-      "starts": [["somerby-hill-meeting-car",-805.1,638.7,0]],
+      "starts": [["somerby-hill-meeting-car",-805.1,638.7,4]],
       "endAt": [-686.5,670.4],
       "quiet": [[-724,662,40],[-663,676,36]],
-      "place": {"approach":{"pause":["moving",-753.9,655.4],"when":["somerby-hill-meeting-car",-727.4,665.1],"frame":[0,30],"state":"On Somerby Hill, a van parked on your side ahead."},"held":{"pause":["stop",-748,656.7],"when":["somerby-hill-meeting-car",-757.6,658.2],"frame":[0,26],"state":"Stopped behind the parked van."}},
+      "place": {"approach":{"pause":["moving",-757.6,654.3],"when":["somerby-hill-meeting-car",-712.7,668.3],"frame":[0,30],"state":"On Somerby Hill, a van parked on your side ahead."},"held":{"pause":["stop",-748,656.7],"when":["somerby-hill-meeting-car",-757.6,658.2],"frame":[0,26],"state":"Stopped behind the parked van."}},
       "like": "brentwood-1/queens-road-meeting",
       "names": {"black car":"silver car"}}
   ]

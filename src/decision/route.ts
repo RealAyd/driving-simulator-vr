@@ -28,6 +28,9 @@ export interface DecisionRoute{
   /** The car's way moved this far to the left of its lane (metres) from one point to the other, easing in and out
    * (over `ease` metres at each end; 14 without it): pulled in to the kerb to stop. */
   shifts?:readonly {from:Vec2;to:Vec2;left:number;ease?:number}[];
+  /** Everyday traffic keeps out of these circles while the car is on its way from one point to the other: where a bus at the line stands in the
+   * car's way in, say. Away from any challenge (there its own `quiet` does it), and Skip ahead goes on past it, which a long `quietUntil` stops. */
+  clear?:readonly {x:number;z:number;radius:number;from:Vec2;to:Vec2}[];
 }
 
 export interface RouteActor{

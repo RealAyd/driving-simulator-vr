@@ -409,7 +409,8 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(-599.6,108.7),
       starts:[{actor:'springfield-car',at:p(-606.5,125.8),delay:0}],
       endAt:p(-570.0,17.5),
-      quiet:[{x:-619,z:57,radius:22},{x:-605,z:90,radius:14}],
+      // (The end of Aintree Road too: a car waiting for the junction rolled out of it on to Springfield Lane, in the way of the question's own car.)
+      quiet:[{x:-619,z:57,radius:22},{x:-605,z:90,radius:14},{x:-585,z:36,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-602.9,100.6)},frame:{yaw:0,pitch:22},state:'On Fontwell Road, Springfield Lane ahead.'},
         line:{pause:{kind:'stop',at:p(-617.1,66.4)},when:{actor:'springfield-car',at:p(-589.6,39.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
