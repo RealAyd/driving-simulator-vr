@@ -219,15 +219,6 @@ const EDGE=.1,EDGE_COST=12;
 /** The road turned into left out of the picture; more in a wide one, where half of it is under the panel and it was so on one picture in
  * thirty. */
 const INTO_COST=5,INTO_COST_WIDE=7;
-/** The mouth of the road turned into, as points across its lanes at three depths (metres back from the place on it, and to the right of the way in). Behind walls for more
- * than `covered` in the usual picture, another is looked for where no more than `free` of it is: at a price for each part of it behind one or out of the picture (`cost`),
- * with no more than `spare` against it otherwise, and whoever is asked about no smaller than this much of what they were. (Aberystwyth 4, Skinner Street.) */
-const MOUTH={back:[4.5,2,0],across:[-1.5,0,1.5,3,4.5],covered:.5,free:.25,cost:9,spare:1.5,least:.75} as const;
-/** Those points, from the car's way in to it. */
-export const mouthOf=(into:Vec2,way:readonly Vec2[]):Vec3[]=>{
-  const p=way.at(-1)??{x:0,z:0},l=Math.hypot(into.x-p.x,into.z-p.z)||1,dx=(into.x-p.x)/l,dz=(into.z-p.z)/l;
-  return MOUTH.back.flatMap(d=>MOUTH.across.map(a=>({x:into.x-dx*d-dz*a,y:.2,z:into.z-dz*d+dx*a})));
-};
 /** Where the next one would come from left out of it (or else no picture holds the car and the road turned into). */
 const GONE_COST=20;
 /** How far round the car, the one asked about and the road turned into something can stand between them and a camera (metres). */
@@ -425,10 +416,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     return c+over*(subject.gone?.6:1);
   };
   // (Someone on foot, looked for again once the usual camera is known: `larger`, and what another may have against it at the most.)
-  // (The mouth of the road turned into, once the usual camera has it behind a wall: `open`.)
-  const mouth=into?mouthOf(into,subject.way??[]):[],houses=solid.filter(t=>!t.leaves),behind=new Map<Vec3,number>();
-  const mouthHid=(e:Vec3)=>behind.get(e)??behind.set(e,share(e,mouth,houses)).get(e)!;
-  let open=false,larger=false,within=Infinity,filled=Infinity,posts=Infinity,skyFrom=-Infinity,size=0,fill=0,sky=0;
+  let larger=false,within=Infinity,filled=Infinity,posts=Infinity,skyFrom=-Infinity,size=0,fill=0,sky=0;
   const cost=(base:number,from:{e:Eye;hides?:number},look:Vec3,lens:Lens,most:number):number=>{
     const e=from.e;
     if(base+(from.hides??0)>=most)return Infinity;
@@ -465,8 +453,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(small.length)c+=small.filter(t=>{const d=Math.hypot(t.x-e.x,t.z-e.z);if(d>NEAR_LENS+Math.max(t.halfWidth,t.halfDepth))return false;const q=on({x:t.x,y:(t.from+t.height)/2,z:t.z});return !!q&&Math.abs(q.x)<1.25&&q.y<free.top&&q.y>free.bottom-.6}).length*1.5;
     if(c>=most)return Infinity;
     fill=fillCost(fills(e,look,lens,free,round,bare,most-c));c+=fill;
-    if(c-base-size>within||fill>filled||larger&&postsAcross(e,look,lens)>posts)return Infinity;
-    return open?c+MOUTH.cost*(mouthHid(e)+mouth.filter(p=>!inside(on(p),free)).length/mouth.length):c;
+    return c-base-size>within||fill>filled||larger&&postsAcross(e,look,lens)>posts?Infinity:c;
   };
   /** How much of the free part's width the posts in it take: quick, for every camera tried. */
   const postsAcross=(e:Vec3,look:Vec3,lens:Lens):number=>{
@@ -526,22 +513,14 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     return best as Found|null;
   };
   const usually=search(null);
-  /** The usual camera, or where a wall there covers the road turned into, one that sees in. */
-  const seesIn=(was:Found):Shot=>{
-    if(!mouth.length||mouthHid(was.from.e)<=MOUTH.covered)return was.shot;
-    open=true;larger=false;within=was.against+MOUTH.spare;filled=posts=Infinity;skyFrom=-Infinity;
-    const found=search(null);
-    return found&&mouthHid(found.from.e)<=MOUTH.free&&(subject.gone||highIn(found)>=highIn(was)*MOUTH.least)?found.shot:was.shot;
-  };
-  if(!usually)return null;
-  if(!subject.foot||subject.gone)return seesIn(usually);
+  if(!usually||!subject.foot||subject.gone)return usually?.shot??null;
   larger=true;
   // (The usual one is where it starts from, at its price for someone on foot.)
   fill=0;
   const first={...usually,cost:cost(usually.base,usually.from,usually.shot.look,usually.lens,Infinity)};
   within=usually.against+FOOT.spare;filled=fill+FOOT.fill;skyFrom=Math.min(FOOT.sky,sky);posts=Math.max(FOOT.across,postsAcross(usually.from.e,usually.shot.look,usually.lens));
   const found=search(first)??usually;
-  return found.shot!==usually.shot&&(highIn(found)<highIn(usually)*FOOT.least||postsIn(found)>Math.max(FOOT.posts,postsIn(usually)))?seesIn(usually):seesIn(found);
+  return found.shot!==usually.shot&&(highIn(found)<highIn(usually)*FOOT.least||postsIn(found)>Math.max(FOOT.posts,postsIn(usually)))?usually.shot:found.shot;
 }
 
 /** Every camera tried, the nearest to a place's own framing first: how far round from it, how high, how far back and with which lens, and
