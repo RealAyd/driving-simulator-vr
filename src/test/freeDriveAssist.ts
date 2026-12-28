@@ -213,6 +213,7 @@ export class FreeDriveAssist{
     // roads meet at a point): another way, where there is one; otherwise the way ends before it, and the car stops
     // there instead of running wide off the road.
     const avoid=new Set<string>(without);
+    const next=this.net.after(before);if(next)pos={...pos,next};
     let turnAt:number|null=null,ends=false,path:Vec2[]=[],legs:RouteLeg[]=[],tight:number|null=null,tip:Tip|null=null,furthest=-1;
     let round:{path:Vec2[];legs:RouteLeg[];turnAt:number|null;ends:boolean;tight:null;tip:null;wide:true}|null=null;
     for(let tries=0;tries<OTHER_WAYS;tries++){
