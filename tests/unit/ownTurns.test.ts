@@ -16,6 +16,11 @@ describe('the turns the car makes by itself',()=>{
     expect(on(d.shown,t!.at)).toMatchObject({side,answer:false});
   },120_000);
 
+  it('straight into a turn the other way, its signal comes on just before it (Brentwood 6, round a mini-roundabout and left)',async()=>{
+    const d=await signalsAlong(of('brentwood-6')),t=d.turns.find((t,i)=>t.side==='left'&&d.turns[i-1]?.side==='right'&&t.at-d.turns[i-1]!.at<30)!;
+    expect(on(d.shown,t.at-4)).toMatchObject({side:'left',answer:false});
+  },120_000);
+
   it('no signal where the street bends and the car goes on along it (Lichfield 1, St John Street into The Friary)',async()=>{
     const d=await signalsAlong(of('lichfield-1'));
     expect(on(d.shown,1735)?.side).toBe('off');
