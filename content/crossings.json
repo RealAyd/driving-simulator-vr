@@ -498,5 +498,13 @@
   "hillingdon-road-50485990": {"node": 6333353212, "along": 19, "long": 24.6},
   "cowley-road-1073007879": {"node": 26975609, "along": 1.6, "long": 306.6, "lights": "alone"},
   "chippendale-waye-4408173": {"node": 12159804579, "along": 6.6, "long": 220.4, "lights": "alone"},
-  "mainwaring-road-154615646": {"node": 1671342378, "along": 174.1, "long": 175.7, "lights": "alone"}
+  "mainwaring-road-154615646": {"node": 1671342378, "along": 174.1, "long": 175.7, "lights": "alone"},
+  "high-road-leytonstone-11410430": {"node": 2751086025, "along": 11.9, "long": 14.7, "lights": "joined"},
+  "high-road-leytonstone-627289290": {"node": 2751096375, "along": 3.1, "long": 11.3, "lights": "joined"},
+  "gainsborough-road-1057041683": {"node": 2751086031, "along": 7.8, "long": 13.9, "lights": "joined"},
+  "high-road-leytonstone-1135804252": {"node": 5657597720, "along": 14.7, "long": 16.3, "lights": "alone"},
+  "lemna-road-1168421424": {"node": 615170837, "along": 11.3, "long": 15, "lights": "out"},
+  "hanbury-drive-1260526616": {"node": 5657597930, "along": 12, "long": 16.7},
+  "a1008-4967532": {"node": 9829202749, "along": 3.3, "long": 15.8},
+  "new-wanstead-1069078364": {"node": 12243620, "along": 1.6, "long": 11.6, "lights": "out"}
 }
