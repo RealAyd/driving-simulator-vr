@@ -1,0 +1,46 @@
+name: Light drives
+
+# For this branch only, and taken out again before its last commit: the sets in places where a stop line moves, driven.
+on:
+  push:
+    branches: [claude/looks-pavements]
+    paths: ['.github/workflows/light-drives.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: light-drives
+
+jobs:
+  drives:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {part: 1, routes: 'birmingham-garretts-green-1 birmingham-south-yardley-2 cardiff-llanishen-4 bredbury-manchester-2 birmingham-kingstanding-3 barnsley-1 ballymena-1 bromley-london-1 bury-manchester-1 barrow-in-furness-1 chelmsford-1 loughborough-1 loughborough-6 gillingham-3 enfield-innova-3 durham-2 stafford-1 glasgow-baillieston-2 clacton-on-sea-1 gosforth-1 taunton-1 edinburgh-musselburgh-1 irvine-2 irvine-6 newport-isle-of-wight-1 galashiels-1 newtownards-1 rochdale-manchester-1 coventry-1 nottingham-colwick-4 oxford-cowley-2 oxford-cowley-6 dumfries-1 newtown-1 fort-william-1'}
+          - {part: 2, routes: 'birmingham-garretts-green-2 cardiff-llanishen-1 bodmin-4 burton-on-trent-2 ballachulish-1 blackpool-1 basildon-1 barnet-london-1 atherton-manchester-2 brecon-1 chelmsford-2 loughborough-3 loughborough-2 grantham-somerby-2 kettering-1 durham-3 stafford-2 chichester-2 clacton-on-sea-2 sale-1 st-albans-1 chorley-1 irvine-3 hornchurch-london-1 steeton-1 crewe-1 redditch-1 middlesbrough-1 nottingham-colwick-1 nottingham-colwick-5 oxford-cowley-3 rotherham-1 greenock-1 haddington-1'}
+          - {part: 3, routes: 'birmingham-garretts-green-3 cardiff-llanishen-2 bristol-avonmouth-1 bedford-2 bishops-stortford-1 carlisle-1 cambridge-brookmount-court-1 birmingham-shirley-1 ashford-kent-1 callander-1 chelmsford-3 loughborough-4 isleworth-fleming-way-1 grantham-somerby-3 kettering-2 pontefract-1 chadderton-1 kings-lynn-1 swansea-1 glasgow-shieldhall-1 southport-liverpool-1 hamilton-1 irvine-4 cheltenham-1 dunfermline-vine-1 heckmondwike-1 featherstone-1 luton-1 nottingham-colwick-2 nottingham-colwick-6 oxford-cowley-4 macclesfield-1 hereford-1 llanelli-1'}
+          - {part: 4, routes: 'birmingham-south-yardley-1 cardiff-llanishen-3 bredbury-manchester-1 aylesbury-2 bridgend-1 boston-1 bolton-manchester-1 bury-st-edmunds-1 canterbury-1 aberfeldy-1 chelmsford-4 loughborough-5 isleworth-fleming-way-2 enfield-innova-1 preston-2 colchester-1 glasgow-baillieston-1 kings-lynn-2 slough-london-1 speke-liverpool-1 leighton-buzzard-stanbridge-road-1 irvine-1 irvine-5 stoke-on-trent-cobridge-1 stirling-1 northallerton-1 peterborough-1 southall-london-1 nottingham-colwick-3 oxford-cowley-1 oxford-cowley-5 northwich-1 kendal-oxenholme-road-1 montrose-1'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: |
+          mkdir out
+          one(){ if ROUTES=$1 npx vitest run --maxWorkers=1 --testTimeout=3600000 tests/unit/decisionDrive.centre.test.ts > out/$1.log 2>&1 && grep -aqE "[0-9] passed" out/$1.log; then echo "PASS $1"; else echo "FAIL $1"; touch failed; tail -60 out/$1.log; fi; }
+          export -f one
+          echo "$LIST" | tr ' ' '\n' | xargs -P4 -I{} bash -c 'one {}'
+          test ! -e failed
+        env:
+          LIST: ${{matrix.routes}}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drives-${{matrix.part}}
+          path: out
+          retention-days: 3
