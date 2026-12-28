@@ -515,6 +515,8 @@ const SINGLE_TRACK=2.2;
 const LINE_DECEL=3;
 /** One turning right looks for the learner coming on this long before it is there (seconds). */
 const COMES_ON=6;
+/** The learner's car on the move with its middle this near the nose of one at its give way line is let by first (metres). */
+const BY_NOSE=6;
 /** How far ahead (metres) traffic looks for a give way or STOP line to slow for. */
 const LINE_LOOKAHEAD=40;
 /** With the learner's car coming the other way, one makes up its mind where to go this far before a side road at the end of its piece of road (metres). */
@@ -3451,7 +3453,8 @@ export class Traffic implements SimModule{
           const toEdge=this.options.careful?Math.min(...mouth.main.map(r=>sampleRoad(r,nose.x,nose.z).distance-roadHalfWidth(r)))-EDGE_CLEAR:Infinity;
           const toLine=Math.min(remaining-Math.abs((d.leg.endAlong??0)-mouth.lineAlong)-car.halfLength,toEdge>-1?toEdge:Infinity);
           if(mouth.kind==='stop'&&car.speed<.15&&toLine<2.5)d.atLine='stopped';
-          const clear=!this.mainRoadComing(d,mouth.main,mouth.point,learner);
+          // (Nor, in a free drive, as the learner's car goes by its nose, turning in: it set off half a metre from it. Leeds, Brander Approach.)
+          const clear=!this.mainRoadComing(d,mouth.main,mouth.point,learner)&&!(!planned&&!this.options.careful&&this.learnerBeside(d,learner));
           // (Decided at the line, where the main road can be seen: not from further back, where a fast car may come.)
           if(clear&&(mouth.kind==='stop'?d.atLine==='stopped':toLine<2.5))d.atLine='going';
           // (Slowing in good time, gently, then creeping up to the line. The way clear but for the learner, turning in across its bows: it says so, and
@@ -4621,6 +4624,11 @@ export class Traffic implements SimModule{
     if((Math.abs(learner.speed)<.3||this.learnerIdle>5)&&d.waited>5||Math.abs(learner.speed)<least)return false;
     const lp=learner.pose.position,facing=Math.cos(learner.pose.heading-d.car.pose.heading)<-.5;
     return facing&&onRoad(lp)&&coming(lp,learner.pose.heading,Math.abs(learner.speed),2.15);
+  }
+  /** Whether the learner's car goes by close to this one's nose, on the move. */
+  private learnerBeside(d:Driver,learner:{pose:Pose;speed:number}):boolean{
+    const p=d.car.pose.position,h=d.car.pose.heading,dx=learner.pose.position.x-p.x,dz=learner.pose.position.z-p.z;
+    return learner.speed>.3&&Math.hypot(dx,dz)<d.car.halfLength+BY_NOSE&&dx*Math.sin(h)-dz*Math.cos(h)>-1;
   }
   /** Whether the learner comes the other way towards the turning at the end of this one's road, on the move, there within SAFE_GAP or so. */
   private learnerComing(d:Driver,learner:{pose:Pose;speed:number}):boolean{

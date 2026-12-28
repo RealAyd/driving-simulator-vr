@@ -12,3 +12,7 @@ const touched=async(centre:string,patterns:readonly number[],seconds:number)=>{
 it('a car turning right waits clear of the learner coming the other way (Penzance, Penalverne Place)',async()=>{
   expect(await touched('Penzance',[1],35)).toEqual([]);
 },120_000);
+
+it('one at its give way line does not set off as the learner turns in by its nose (Leeds, Brander Approach)',async()=>{
+  expect(await touched('Leeds (The Old Fire Station)',[1,2],25)).toEqual([]);
+},120_000);
