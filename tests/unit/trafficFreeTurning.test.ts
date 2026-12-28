@@ -35,3 +35,11 @@ it('one that met the learner nose to nose, askew at a corner, backs off it until
   expect(longest).toBeLessThan(15);
   expect(await touched('Ashford (London Middlesex)',[1],50)).toEqual([]);
 },120_000);
+
+it('one turning off beside the learner, close behind it, leans away and goes, its back swinging out no nearer (Exeter LGV, Yeoford Way)',async()=>{
+  for(const k of [8,19]){
+    let stood=0,longest=0;
+    auditDrive(await openFreeDrive('Exeter LGV',centreMap('Exeter LGV')),k,85,({t,car})=>{stood=t>5&&car.speed<.1?stood+1/60:0;longest=Math.max(longest,stood)});
+    expect(longest,`${k}`).toBeLessThan(15);
+  }
+},120_000);

@@ -228,6 +228,8 @@ const NARROW=5.8;
 const BACK_SPEED=1.6,BACK_MAX=45;
 /** How far on the learner's way is looked at for whether it would run into one backing for it (metres). */
 const RUNS_ON=2;
+/** One on its way through a junction leans no further over than this from it where that takes a wheel to the edge of the road (metres). */
+const LEANS=.2;
 /** One held up by the learner still is for this long after it could go on (s). */
 const HELD_ON=1;
 /** The learner standing for this long with the corner free is not coming (s). */
@@ -4148,10 +4150,12 @@ export class Traffic implements SimModule{
     if(over&&!nearer(lat,d.s))d.lat=lat;
     // (Held there a while by the learner standing askew beside it: over, away from the learner, where there is room, until it is by. Its
     // middle already past the learner's, it had nothing to back off from, and stood for good: Folkestone, Jointon Road.)
-    else if(!this.options.careful&&(d.waited>3||d.leans)&&this.learnerIdle>3&&d.leg.road){
+    else if(!this.options.careful&&(d.waited>3||d.leans)&&this.learnerIdle>3){
       const {x,z,dir}=this.bodyAt(d,d.s,lat0),l=learner.pose.position,away=lat0+((l.x-x)*dir.z-(l.z-z)*dir.x>0?-1:1)*SIDEWAYS*dt;
       const parked=this.parkedBy(d).some(q=>boxesOverlap(body(d.s,away,.1),{id:'parked',cx:q.x,cz:q.z,heading:q.heading??0,halfW:q.halfWidth??.9,halfD:q.halfLength??2.2}));
-      if(!nearer(away,d.s)&&!parked&&this.onRoad(d,away)){d.lat=away;d.leans=true}
+      // (And on its way through a junction, a hand's width: its back, swinging out as it turned off, came to within a few centimetres of the learner
+      // close behind, and the two stood for minutes. Exeter, Yeoford Way.)
+      if(!nearer(away,d.s)&&!parked&&(this.onRoad(d,away)||!d.leg.road&&Math.abs(away-laneOn(d.leg,d.s))<LEANS)){d.lat=away;d.leans=true}
     }
     car.speed=0;return true;
   }
