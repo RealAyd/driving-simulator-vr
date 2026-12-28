@@ -853,7 +853,8 @@ export class Traffic implements SimModule{
     if(!held)return;
     this.jamWith=held;
     this.jam.stood+=dt;
-    const who=this.jam.next(held.car.id,id=>headOf(id,why));
+    const queued=(id:string)=>{const c=this.drivers.find(q=>q.car.id===id)?.car;return !!c&&(c.pose.position.x-p.x)*fwd.x+(c.pose.position.z-p.z)*fwd.z<0&&Math.cos(c.pose.heading-learner.pose.heading)>.5};
+    const who=this.jam.next(held.car.id,id=>headOf(id,why,queued));
     if(who===null)return;
     this.retire(who,lastSeconds(this.jam.stood));
     // (The queue behind it backs as far: without room behind, it came on again at once.)
