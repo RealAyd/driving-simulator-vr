@@ -164,3 +164,33 @@ describe('traffic lights (Goodmayes, from the map)',()=>{
     }
   });
 });
+
+describe('two lines on one way in, close together',()=>{
+  // Northwards, the first line 18 m before the second, where a road crosses: `bend` (metres) is how far the road goes off to the side between them.
+  const lights=(bend:number)=>{
+    const like=goodmayes.roads.find(r=>r.name&&!r.oneway&&r.lanes.count===2)!,road=(id:string,centreline:Array<{x:number;z:number}>)=>({...structuredClone(like),id,name:id,oneway:false,ends:undefined,lanes:{...like.lanes,count:2,width:3},centreline});
+    const place={...structuredClone(goodmayes),buildings:[],junctions:[],crossings:[],furniture:[],parkedCars:[],areas:[],
+      roads:[road('main',[{x:0,z:100},{x:0,z:9},{x:bend,z:-9},{x:bend*6,z:-100}]),road('side',[{x:-100,z:-30},{x:100,z:-30}])],
+      signals:[{id:'set',kind:'junction',position:{x:0,z:-20},crossings:[],source:'test',stops:[{roadId:'main',along:88,dir:1,line:true},{roadId:'main',along:106,dir:1,line:true},{roadId:'side',along:80,dir:1,line:true}]}]} as unknown as typeof goodmayes;
+    const signals=new TrafficSignals(place),[first,next,side]=signals.stops as [typeof signals.stops[number],typeof signals.stops[number],typeof signals.stops[number]];
+    return {signals,first,next,side};
+  };
+  it.each([0,14])('the second is never red with the first green, and changes once the first is red (the road %i m to the side between them)',bend=>{
+    const {signals,first,next,side}=lights(bend);let greens=0,after=0;
+    for(let t=0;t<200;t+=.1){
+      const was=next.state;signals.fixedUpdate(.1);
+      if(first.state==='green'){greens++;expect(next.state,`${t.toFixed(1)} s`).toBe('green')}
+      if(was==='green'&&next.state==='amber'){after++;expect(first.state,`${t.toFixed(1)} s`).toBe('red')}
+      if(side.state==='green')expect([first.state,next.state]).toEqual(['red','red']);
+    }
+    expect(greens).toBeGreaterThan(100);expect(after).toBeGreaterThan(1);
+  });
+  it('held green for the learner at the first, the second is green as long',()=>{
+    const {signals,first,next}=lights(14);signals.hold(first.lane,'green');
+    for(let t=0;t<60;t+=.1){signals.fixedUpdate(.1);if(t>20)expect([first.state,next.state]).toEqual(['green','green'])}
+    // (Changed to red for a question: one that goes over the first at amber is over the second too.)
+    signals.hold(first.lane,'red');let red=0;
+    for(let t=0;t<12;t+=.1){signals.fixedUpdate(.1);if(first.state==='amber')expect(next.state).toBe('green');if(first.state==='red'&&!red)red=t}
+    expect(red).toBeGreaterThan(2);expect(next.state).toBe('red');
+  });
+});

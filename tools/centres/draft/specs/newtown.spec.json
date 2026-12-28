@@ -7,7 +7,7 @@
  "name": "Newtown",
  "scene": "newtown-route-1",
  "title": "Newtown: Canal Road and Pool Road",
- "doc": "Newtown, Canal Road and Pool Road: eight challenges on a loop from the test centre by Park Street: right on to New Church Street, the lights on New Road, a zebra crossing, pulling up and moving off on Canal Road, a pedestrian stepping out, right at the lights on to Pool Road, and right into Butterfly Lane across oncoming traffic.",
+ "doc": "Newtown, Canal Road and Pool Road: eight challenges on a loop from the test centre by Park Street: right on to New Church Street, the lights on New Road, a zebra crossing, right into Chapel Street across oncoming traffic, pulling up and moving off on Canal Road, a pedestrian stepping out, and right at the lights on to Pool Road.",
  "start": {
   "x": -413,
   "z": 348,
@@ -133,6 +133,14 @@
    "quietUntilS": 1560
   },
   {
+   "type": "right",
+   "id": "chapel-right",
+   "at": 1376,
+   "I": 1317,
+   "road": "Frankwell Street",
+   "to": "Chapel Street"
+  },
+  {
    "type": "pullup",
    "id": "canal-pull-up",
    "I": 2275,
@@ -172,31 +180,9 @@
    "I": 3730,
    "road": "Cambrian Way",
    "to": "Pool Road"
-  },
-  {
-   "type": "right",
-   "id": "butterfly-right",
-   "at": 4114,
-   "I": 4035,
-   "road": "New Road",
-   "to": "Butterfly Lane",
-   "quietMore": [
-    [
-     -280,
-     299,
-     36
-    ]
-   ],
-   "quietUntilS": 4240
   }
  ],
- "shifts": [
-  {
-   "fromS": 4177,
-   "toS": 4183,
-   "left": -0.6
-  }
- ],
+ "shifts": [],
  "traced": [
   "New Road",
   "Pool Road",

@@ -58,7 +58,7 @@
       "where": "Bell Lane, a van parked on your side",
       "instruction": "Follow the road ahead, please.",
       "instructAt": [1126.3,562.2],
-      "starts": [["bell-meeting-car",1060.5,567.7,4]],
+      "starts": [["bell-meeting-car",1060.5,567.7,0]],
       "endAt": [940.5,594.3],
       "quiet": [[978,586,40],[918,602,36]],
       "place": {"approach":{"pause":["moving",1008.1,580.2],"when":["bell-meeting-car",965,584.8],"frame":[0,30],"state":"On Bell Lane, a van parked on your side ahead."},"held":{"pause":["stop",1002.2,581.5],"when":["bell-meeting-car",1010.5,576.9],"frame":[0,26],"state":"Stopped behind the parked van."}},
