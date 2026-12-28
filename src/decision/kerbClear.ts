@@ -88,6 +88,7 @@ import data from './kerbClear.json';
  * (-520.5, -233), (-526.9, -231.3), (-533, -229.8), (-542.4, -227.7).
  * Past it a row coming up Barpool Road stood nose to nose with a question's own car, the learner behind that, 55 s: nuneaton-route-1 (-211.9, 287.4).
  * Just inside Morfa Bach, where one going in and one coming out could not pass, and Victoria Road stood behind them: rhyl-route-1 (-334.6, -142.1).
+ * Out round them a bus met a question's own car on Steventon Road, backed 35 s for it and touched it: ludlow-route-1 (21, 356.3), (20.2, 351.6), (18.4, 338.2).
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
