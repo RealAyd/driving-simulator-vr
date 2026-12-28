@@ -57,7 +57,8 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:-765,z:154.6,headingDeg:303},
   // The test centre's service road, Tudor Drive, Sutton Common Road, Forest Road, Love Lane, Glastonbury Road, Reigate
   // Avenue, Sutton Common Road, Woodstock Avenue, Elm Road West, Epsom Road and back into the service road.
-  through:pts([[-491,350],[-44,347],[138,403],[315,699],[150,830],[-150,650],[-450,400],[-599,151],[-531,-13],[-640,50],[-750,150]]),
+  through:pts([[-491,350],[-44,347],[138,403],[315,699],[-57,971],[-150,650],[-450,400],[-599,151],[-531,-13],
+    [-640,50],[-750,150]]),
   // Pulled in to the kerb on Forest Road, past Romany Gardens (no cars parked along it: room for the cyclist to pass).
   // (At the Tudor Drive lights, where the road bends at the line: the car's front corner was over the lane line.)
   shifts:[{from:p(-770.7,163.2),to:p(-764.8,164),left:.12,ease:6},{from:p(-66,362.8),to:p(-45.2,345.6),left:.35},
