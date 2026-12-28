@@ -1,0 +1,42 @@
+// Whether each question of a set can be seen and answered as it is asked: faults that passed every other check, each found in a set's pictures by a reader.
+// All of it from the map and the planned way, before any drive.
+//
+//   node tools/centres/sets/fair.mjs <set ids, or files of sets>
+//
+// A line a fault, and at the end the sets with one. `cases.mjs` has an old set for each, with the fault still in it.
+import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {cumOf,at} from '../draft/lib.mjs';
+
+const plain=n=>(n??'').toLowerCase().replace(/^the /,'').replace(/[’']/g,'');
+/** Waiting to turn, the car comes on to the road it turns into no further on than this (metres): 8 to 13 mostly, 25 and more where it waited round a bend from it. */
+const ROAD_WITHIN=20;
+
+/** The faults of a set: {challenge,check,text}. `scene`: loadScene's; `path`: the car's planned way (decisionPath). */
+export function fair(K,route,scene,path){
+  const {place}=scene,{withStops,placeRoutePoints}=K.over,app=withStops(place,route,path),points=placeRoutePoints(app,path),cum=cumOf(path),out=[],add=(c,check,text)=>out.push({challenge:c.id,check,text});
+  const {G}=K.over,under=s=>{const p=at(path,cum,s);let best=null;for(const r of G.roadsNear(place.roads,p.x,p.z)){const d=G.sampleRoad(r,p.x,p.z).distance;if(!best||d<best.d)best={d,r}}return best?.r??null};
+  for(const c of app.challenges){
+    const last=c.place[c.stages.at(-1).id].pause;if(last.kind!=='stop')continue;const s0=points.get(last.at);
+    // (Oxford Cowley 3, Irvine 2, Sunderland 2. At lights and roundabouts the line says where it waits.)
+    if(/turn|side road/i.test(c.title)&&!/lights|roundabout/i.test(c.title)){
+      const own=under(s0),to=/, (?:left|right) (?:at .+ )?(?:into|on to) (.+)$/.exec(c.where)?.[1],named=to&&!/side road|test centre/.test(to)&&plain(to);let s=s0+1;
+      while(s<s0+90&&s<cum.at(-1)){const r=under(s);if(r&&r!==own&&(!named||plain(r.name)===named))break;s+=.5}
+      if(s-s0>ROAD_WITHIN&&s<s0+90)add(c,'far short of the turn',`waits ${Math.round(s-s0)} m before the road it turns into: that road cannot be seen beside it`);
+    }
+  }
+  return out;
+}
+
+// (Not waited for here: judge.mjs takes this file in as well.)
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)look(process.argv.slice(2));
+async function look(ids){
+  if(!ids.length){console.log('node tools/centres/sets/fair.mjs <set ids, or files of sets>');process.exit(2)}
+  const {setEngine}=await import('./engine.mjs'),{judgeKit}=await import('./judge.mjs'),E=await setEngine(),K=await judgeKit(E),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts');let n=0;
+  for(const id of ids){
+    const r=id.endsWith('.json')?K.route(JSON.parse(fs.readFileSync(id,'utf8'))):ALL_ROUTES.find(q=>q.id===id);if(!r){console.log(`${id}: no such set`);n++;continue}
+    const scene=await E.loadScene(r),path=E.decisionPath(scene.place,r,scene.keepClear),l=path?fair(K.clearKit,r,scene,path):[{challenge:'-',check:'plan',text:'no way'}];
+    for(const f of l)console.log(`${id} ${f.challenge} [${f.check}] ${f.text}`);if(l.length)n++;
+  }
+  console.log(`${ids.length} sets, ${n} with a fault`);process.exit(n?1:0);
+}
