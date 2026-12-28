@@ -1,0 +1,20 @@
+{
+ "centre": "cardigan",
+ "scene": "cardigan-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 2,
+ "cars": [],
+ "left": [
+  {
+   "set": "cardigan-4",
+   "why": "taken out after it was made: a vehicle of the traffic is in the way where the answer is to go (greenland-meadows-left, feidrfair-left)"
+  },
+  {
+   "set": "cardigan-5",
+   "why": "taken out after it was made: a vehicle of the traffic is in the way where the answer is to go (greenland-meadows-left, feidrfair-left)"
+  }
+ ],
+ "minutes": 184,
+ "on": "cc56023a2"
+}
