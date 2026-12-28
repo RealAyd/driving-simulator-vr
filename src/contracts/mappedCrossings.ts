@@ -4,23 +4,22 @@ import mapped from '../../content/crossings.json';
 /**
  * Signal crossings that are on OpenStreetMap and that a place's file left out: the map has them where a road is split in two, or
  * close to a junction, and the lights and the stop line were there with nothing for people to cross on (the owner, December 2026:
- * "No pedestrian crossing at that point. So why are they headed there?"). By road (its id ends in the map's own way number):
+ * "No pedestrian crossing at that point. So why are they headed there?"). By road (its id ends in the map's own way number), one or more:
  * `node` the map's point, `along` how far along the road, `long` the road's length there, so that a road cut shorter by the edge
  * of another place is left alone (metres). `lights`: what the set by it is, where the file has it wrong: the crossing's `own`, its
  * stop lines put too far back; or a `junction`'s, whose traffic is let go before it comes to the crossing; `alone`: in mid-street, and the file
  * has no lights for it: a stop line of its own, in the set of the road's other half or one by itself; `out`: on the way out of a junction, whose lights have let the traffic go: it has no
- * stop line. Checked against the map with tools/centres/foot_spots.mjs --osm, or written from it by joint_crossings.py; never one that is not on it.
+ * stop line. Checked against the map with tools/centres/foot_spots.mjs --osm, or written from it by joint_crossings.py and rest_crossings.mjs; never one that is not on it.
  */
-const MAPPED:Readonly<Record<string,{node:number;along:number;long:number;lights?:string}>>=mapped;
+interface Mapped{node:number;along:number;long:number;lights?:string}
+const MAPPED:Readonly<Record<string,Mapped|readonly Mapped[]|undefined>>=mapped;
 /** A stop line of the crossing's own is this far before its middle (metres). */
 const LINE=3.5;
 /** Same length: within this (metres). A crossing already there is within NEAR of it; its lights are the set within LIGHTS of it. */
 const SAME=.6,NEAR=6,LIGHTS=45;
 
 export function addMappedCrossings(location:Location):Location{
-  for(const road of location.roads){
-    const c=MAPPED[road.id];
-    if(!c)continue;
+  for(const road of location.roads)for(const c of [MAPPED[road.id]??[]].flat() as Mapped[]){
     const line=road.centreline;let long=0,at=line[0]!;
     for(let i=1;i<line.length;i++){
       const a=line[i-1]!,b=line[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);

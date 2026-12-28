@@ -43,6 +43,8 @@ const SECOND=.4,MORE=-.5,PIECE=10;
 /** After the last direction the road carries on at least this far with no turn (metres): room to be asked to pull up, and to do it.
  * Without it a route counts this much less; so far on the way is planned. */
 const PULL_UP_ROOM=175,NO_ROOM=400,ONWARD=320;
+/** A way this long (metres) has at least so many directions, or counts so much less: another as long is taken before it. */
+const LONG=2000,FEW=5;
 /** The last direction has at least this much road after it (metres). */
 const ROAD_AFTER=20;
 
@@ -55,8 +57,9 @@ export function planMock(net:RoadNetwork,pos:RoadPos,length:number,seed:number,r
   let best:Route|null=null,most=-Infinity;
   for(let k=0;k<TRIES;k++){
     // (The usual mix first, no street again: in most towns that is a whole test.)
-    const {route,score}=ended(net,net.plan(pos,length+NO_ROOM,seed+k*7919,{canTurn:legs=>canTurn(net,legs),...(k<4?{}:{again:true})}));
+    const {route,score:worth}=ended(net,net.plan(pos,length+NO_ROOM,seed+k*7919,{canTurn:legs=>canTurn(net,legs),...(k<4?{}:{again:true})}));
     if(room>0&&!((route.steps[0]?.distance??0)>=room))continue;
+    const score=worth-(route.length>=LONG&&route.steps.length<FEW?NO_ROOM:0);
     if(score>most){best=route;most=score}
     if(most>=length*GOOD)break;
   }
@@ -78,7 +81,7 @@ function ended(net:RoadNetwork,route:Route):{route:Route;score:number}{
   route.steps.forEach((s,i)=>{
     const leg=ends.findIndex(e=>Math.abs(e-s.distance)<.5),next=route.legs[leg+1];
     if(leg<0||!next)return;
-    const legs=onward(net,{road:next.road,dir:next.dir,along:next.from});
+    const legs=onward(net,{road:next.road,dir:next.dir,along:next.from,next:net.after(route.legs.slice(0,leg+2))});
     // (Not with a turn into a road of a few metres: with no way beyond it the car drove past, to the end of the close, and stood there.)
     if(lengthOf(legs)<ROAD_AFTER)return;
     const score=worth[leg]!-(roomToPullUp(legs)?0:NO_ROOM);

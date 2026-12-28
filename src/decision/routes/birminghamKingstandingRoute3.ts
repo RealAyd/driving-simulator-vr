@@ -60,6 +60,8 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
     [-815,-719],[-588,-377],[-443,-229],[-334,-59]]),
   // Pulled in to the kerb on Shady Lane.
   shifts:[{from:p(-502.6,-971),to:p(-515.8,-954.7),left:.35}],
+  // Shady Lane, where a side road meets it: queues met nose to nose there and held the learner more than three minutes (pattern 14).
+  clear:[{x:-601,z:-845,radius:22,from:p(-470,-1014),to:p(-622,-831)}],
   actors:[
     {id:'left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LEFT_CAR)},
     {id:'hill-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(HILL_CAR)},

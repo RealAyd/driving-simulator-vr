@@ -479,7 +479,7 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(29.7,41.8),
       quiet:[{x:14,z:68,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-44.4,83.8)},when:{actor:'stretchgate-pedestrian',at:p(12.7,65.2)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-44.8,82.2)},when:{actor:'stretchgate-pedestrian',at:p(12.7,65.2)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Stretchgate Lane.'},
         held:{pause:{kind:'stop',at:p(-6.3,71.7)},when:{actor:'stretchgate-pedestrian',at:p(15.1,74.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
