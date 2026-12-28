@@ -51,7 +51,7 @@ export function inTheWay({speed,off,traffic,me,other}){
   return found;
 }
 
-/** Where a vehicle is later: along its road, on its own side of the middle and no nearer the one it says it is behind, on into the road that carries on from it, and no further than its end. */
+/** Where a vehicle is later: along its road, on its own side of the middle and no nearer the one it says it is behind, on into the road that carries on from it (never against a one-way road), and no further than its end. */
 export function driver(roads,G){
   const ends=roads.flatMap(r=>[[0,1],[1,-1]].map(([end,way])=>{const p=r.centreline.at(end?-1:0),q=r.centreline.at(end?-2:1);return {road:r,way,x:p.x,z:p.z,heading:headingOf({x:q.x-p.x,z:q.z-p.z})}}));
   const lengthOf=new Map(roads.map(r=>[r,r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i].x,p.z-r.centreline[i].z),0)]));
@@ -66,7 +66,7 @@ export function driver(roads,G){
       const room=way>0?lengthOf.get(r)-along:along;
       if(left<=room){along+=way*left;break}
       const p=r.centreline.at(way>0?-1:0),q=r.centreline.at(way>0?-2:1),out=headingOf({x:p.x-q.x,z:p.z-q.z});
-      const next=ends.filter(e=>e.road!==r&&Math.hypot(e.x-p.x,e.z-p.z)<1.5&&cos(e.heading,out)>.82).sort((a,b)=>cos(b.heading,out)-cos(a.heading,out))[0];
+      const next=ends.filter(e=>e.road!==r&&!(e.road.oneway&&e.way<0)&&Math.hypot(e.x-p.x,e.z-p.z)<1.5&&cos(e.heading,out)>.82).sort((a,b)=>cos(b.heading,out)-cos(a.heading,out))[0];
       if(!next){along=way>0?lengthOf.get(r):0;break}
       left-=room;r=next.road;way=next.way;along=way>0?0:lengthOf.get(r);
     }

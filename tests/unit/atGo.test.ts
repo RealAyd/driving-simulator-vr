@@ -35,6 +35,8 @@ describe('everyday traffic in the way at a question to go at (tools/looks/atgo.m
     expect(other(v,30,[v]).z).toBeCloseTo(50,1);
     const link={id:'l',centreline:[{x:0,z:0},{x:50,z:0}],lanes:{count:1,width:3.4},oneway:true},street={id:'s',centreline:[{x:100,z:0},{x:50,z:0}],lanes:{count:2,width:3},oneway:false};
     expect(driver([link,street],roadGeometry)({...v,z:0},2,[]).z).toBeCloseTo(-1.5,1);
+    const against={...street,centreline:[{x:100,z:0},{x:50,z:0}],oneway:true};
+    expect(driver([link,against],roadGeometry)({...v,z:0},2,[]).x).toBeCloseTo(50,1);
     expect(other({...v,why:'behind traffic-2'},5,[{id:'traffic-2',kind:'car',x:48,z:-1.5,heading:EAST,speed:0}]).x).toBeCloseTo(42,1);
   });
   it('knows two bodies near one another, and how far a learner gets',()=>{
