@@ -5440,5 +5440,15 @@
    "goodmayes-pull-up",
    "kildowan-right-walker"
   ]
+ },
+ "brentwood-5": {
+  "share": 0.84,
+  "known": 4,
+  "challenges": [
+   "junction-left-walker",
+   "warley-hill-pedestrian",
+   "drive-meeting",
+   "drive-left-walker"
+  ]
  }
 }
