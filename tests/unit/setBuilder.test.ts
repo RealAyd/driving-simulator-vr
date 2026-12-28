@@ -50,6 +50,21 @@ describe('the set builder',()=>{
     const {sameTurn}=await node('../../tools/centres/sets/keys.mjs'),there=['right|3,4|Tonbridge Road|Oakwood Road|2','right-cyclist|3,4|Tonbridge Road|Oakwood Road|2','right-walker|3,4|Tonbridge Road|Oakwood Road|2'],others=['right|3,4|Tonbridge Road|Oakwood Road|8','emerge-right|5,4|Tonbridge Road|Oakwood Road|2','walker|3,4|2','pull|3,4|2'];
     expect(sameTurn([there[0]],[...there,...others])).toEqual(there);expect(sameTurn(['walker|3,4|2'],[...there,...others]),'along a straight').toEqual([]);
   });
+  it('tries what cured such faults by hand, each no more often than it says (Cardigan 5, Inverness 3, Yeading 2, Grantham 4)',async()=>{
+    const {remedy}=await node('../../tools/centres/sets/remedies.mjs'),W={length:2000,at:(s:number)=>({x:0,z:-s,dx:0,dz:-1}),near:(p:{z:number})=>({s:-p.z,d:0})};
+    // (A straight way north; the car asked 1,000 m on.)
+    const offer=(title:string,more:object={})=>({challenge:{title,starts:[['c',0,-900,0]],quiet:[[0,-1010,14]],place:{q:{pause:['stop',0,-1000]}}},actors:[{id:'c',path:Array.from({length:21},(_,i)=>[50-5*i,-1010])}],...more}) as {challenge:{starts:unknown[];quiet:number[][]};clear?:number[][];tried?:object};
+    const van=offer('Meeting traffic'),front={check:'traffic',text:'approach: bus traffic-1 in front, 5 m on in its junction'};
+    expect(remedy(van,W,front)).toMatch(/road ahead/);expect(Math.max(...van.clear!.map(c=>-c[1]!))).toBeLessThan(1000);expect(Math.min(...van.clear!.map(c=>-c[1]!))).toBeLessThan(500);
+    expect(van.clear!.every(c=>c[4]===-360&&c[6]===-1000),'from 640 m before, to where it is asked').toBe(true);expect(remedy(van,W,front),'once').toBeNull();
+    const held=(who:string)=>({check:'traffic',text:`stands 53 s: 207.4 s (303.1, 414.9) held by stop (waiting for ${who})`}),end=offer('Emerging, left turn');
+    expect(remedy(end,W,held('c'))).toMatch(/45 m later/);expect(end.challenge.starts).toEqual([['c',0,-945,0]]);expect(remedy(end,W,held('c')),'too near the question').toBeNull();expect(remedy(offer('Emerging, left turn'),W,held('another'))).toBeNull();
+    const mini=offer('Mini-roundabout, ahead');expect(remedy(mini,W,{check:'at go',text:'clear: bus'})).toMatch(/on the right/);
+    // (They come along from the right, x from 50 down to -50: the circles go on straight back past where that way begins.)
+    expect(mini.challenge.quiet.slice(1).map(q=>q[0])).toEqual([25,60,95,130]);
+    expect(remedy(mini,W,{check:'at go',text:'clear: bus'})).toMatch(/on the right/);expect(mini.challenge.quiet).toHaveLength(8);expect(remedy(mini,W,{check:'at go',text:'clear: bus'})).toBeNull();
+    expect(remedy(offer('Emerging, left turn'),W,{check:'at go',text:'clear: car'}),'that one has its lane kept clear instead').toBeNull();
+  });
   it('has one key for one turn, due north too',async()=>{
     // (The mini-roundabout on Brunel Road, gone over northwards: the same cyclist was in two sets, by 359 degrees and by 1.)
     const keys=new Set((await offered('newton-abbot')).map(o=>o.key)),there=[...keys].filter(k=>k.startsWith('mini-cyclist|5,15|')&&/\|(?:0|12)$/.test(k));

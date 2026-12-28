@@ -18,6 +18,7 @@ import {AT_PLACE,sameTurn,tidy} from './keys.mjs';
 import {MOST,NEW_PLACES,newPlaces,placeOf} from './number.mjs';
 import {cornerOf,alongShift} from './ways.mjs';
 import {memory,ofCode} from './givenUp.mjs';
+import {remedy} from './remedies.mjs';
 
 const TRAFFIC=process.argv.includes('--traffic'),args=process.argv.slice(2).filter(a=>a!=='--traffic'),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]};
 const TO=+opt('to',MOST),ONLY=opt('only',null)?.split(',').map(Number),WAYS=+opt('ways',90),SEED=+opt('seed',1),OUT=opt('out','content/sets'),BAN=opt('ban',null),key=args[0];
@@ -161,6 +162,9 @@ for(const n of wanted){
     if(!faults.length){good={set,chosen,W,v,size:best.size,title,high,took};break}
     fs.mkdirSync(`${OUT}/failed`,{recursive:true});fs.writeFileSync(`${OUT}/failed/${id}-try${t+1}.json`,pretty(set));
     say(`${id} try ${t+1} (way ${v.no}, ${Math.round(W.length)} m${took.length?`; ${took.join(', ')}`:''}): ${faults.slice(0,4).map(f=>`${f.challenge??'-'} [${f.check}] ${f.text}`).join(' | ').slice(0,420)}`);
+    // (What has cured such a fault before: the same set once more, that changed. Only where every fault has something left to try.)
+    const cures=how&&DRIVES.includes(how)?faults.map(f=>{const i=set.challenges.findIndex(q=>q.id===f.challenge),o=i<0?null:named[i];return o&&!o.also?remedy(o,W,f):null}):[];
+    if(cures.length&&cures.every(Boolean)){say(`  once more: ${cures.join('; ')}`);v.tried--;tries.push({way:v.no,size:best.size,faults,cures});continue}
     // (Someone of the everyday traffic in the way at "go": the same set once more with the lane that car joins kept clear. After that the scenario is given up as any other.)
     const kept=faults.every(f=>f.check===AT_GO)?[...new Set(faults.map(f=>f.challenge))].map(c=>{const i=set.challenges.findIndex(q=>q.id===c);return i<0?null:named[i]}).filter(o=>o&&!o.also&&!o.challenge.laneClear):[];
     if(faults.length&&kept.length){kept.forEach(o=>{o.challenge.laneClear=true});say(`  once more with the lane kept clear: ${kept.map(o=>o.challenge.id).join(', ')}`);v.tried--;tries.push({way:v.no,size:best.size,faults});continue}
