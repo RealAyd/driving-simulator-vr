@@ -653,5 +653,6 @@
   "high-street-1436567792": {"node": 13369341622, "along": 76.2, "long": 83.3, "lights": "out"},
   "easterhouse-road-60310276": {"node": 10100896938, "along": 130.5, "long": 137.7, "lights": "alone"},
   "tertiary-475111165": {"node": 4183579553, "along": 1.6, "long": 33.5, "lights": "alone"},
-  "tertiary-475111166": {"node": 4183579551, "along": 1.6, "long": 41.9, "lights": "alone"}
+  "tertiary-475111166": {"node": 4183579551, "along": 1.6, "long": 41.9, "lights": "alone"},
+  "sandy-lane-694122715": {"node": 6516776871, "along": 1.6, "long": 692.8}
 }
