@@ -7,7 +7,7 @@ import {CAR_MODELS,PARKED_CAR_COLOURS,fewerParked,kerbCarModels,parkedSize,type 
 import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
 import {treeParts} from './trees';
-import {hideTogether,lightViews,polesOf,postHidesLight,type LightView} from './lightView';
+import {hideTogether,lightViews,polesOf,postHidesLight,roundViews,type LightView} from './lightView';
 import {KERB_ROOM,roadWithin,zebraBeacons} from './zebraBeacons';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
 import {backFromKerb,areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,onRoad,surfaceAt} from './roadGeometry';
@@ -140,6 +140,8 @@ const TREE_ROOM=1.8,AWAY:readonly Vec2[]=[1,2,3,4,5,6,7,8].flatMap(d=>Array.from
 const distanceToLine=(p:Vec2,line:readonly Vec2[])=>line.slice(1).reduce((n,b,i)=>{
   const a=line[i]!,dx=b.x-a.x,dz=b.z-a.z,k=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));return Math.min(n,Math.hypot(a.x+dx*k-p.x,a.z+dz*k-p.z))},Infinity);
 const STOP_BACK=1.5;
+/** Where a lamp stands that would hide a light: metres along the kerb from its own place, and back from it; the second where none of the first will do. */
+const PAST=[[1.5,1],[-1.5,1],[3,1],[-3,1],[5,.45],[-5,.45],[7,.45],[-7,.45]],PAST_WIDER=[[0,1.4],[1.5,1.4],[-1.5,1.4],[3,1.4],[-3,1.4],[5,1],[-5,1],[7,1],[-7,1],[9,.45],[-9,.45],[11,.45],[-11,.45]];
 /** A bus stop's flag beside its pole (metres): how wide, how high and from where, how far its middle is from the pole, and the pole's height. */
 export const BUS_FLAG={width:.5,height:.78,bottom:2.25,out:.27,pole:3.1};
 /** As far along the kerb as a stop makes way for a traffic light it would stand before (metres), and in what steps. */
@@ -511,6 +513,8 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   // (Nor does it stand before the lamps of the lights a driver is coming to: Portsmouth 1, Southampton Road, from 37 m to 15 m.)
   const nearOnes=views.filter(v=>v.lanes);
   const stands=(p:Vec2)=>!posts.near(p,.9)&&!roadWithin(location,p,KERB_ROOM),seenPast=(p:Vec2)=>!postHidesLight(nearOnes,p);
+  // (Those who come to it round a sharp corner or by another road too, where a lamp has such a place.)
+  const roundOnes=nearOnes.length?[...nearOnes,...roundViews(location)]:[],seenRound=(p:Vec2)=>!postHidesLight(roundOnes,p);
   for(const road of location.roads){
     yield;
     if(road.pavementWidth<=0)continue;
@@ -537,10 +541,10 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
       let p=clear(s,side,half+.45);
       if(!p||lit.near(p,spacing*.6))continue;
       const first=p;
-      if(!stands(p)||!seenPast(p)){
+      if(!stands(p)||!seenRound(p)){
         const free=[[0,.6],[0,.8],[1.5,.45],[-1.5,.45],[1.5,.7],[-1.5,.7],[3,.45],[-3,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).filter(q=>q&&stands(q));
-        const past=()=>[[1.5,1],[-1.5,1],[3,1],[-3,1],[5,.45],[-5,.45],[7,.45],[-7,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).find(q=>q&&stands(q)&&seenPast(q));
-        p=free.find(q=>seenPast(q!))??past()??(stands(p)?p:free[0]??p);
+        const past=(seen:(p:Vec2)=>boolean,places=PAST)=>places.filter(([d])=>Math.abs(d!)<8||s+d!>4&&s+d!<length-4).map(([d,back])=>clear(s+d!,side,half+back!)).find(q=>q&&stands(q)&&seen(q));
+        p=free.find(q=>seenRound(q!))??past(seenRound)??past(seenRound,PAST_WIDER)??free.find(q=>seenPast(q!))??past(seenPast)??(stands(p)?p:free[0]??p);
       }
       const heading=headingFromDirection({x:p.direction.z*side,z:-p.direction.x*side});
       lit.add(first);

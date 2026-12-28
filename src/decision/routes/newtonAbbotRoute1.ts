@@ -253,15 +253,15 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Pedestrian stepping out',
       where:'Quay Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-199.2,-199.9),
+      instructAt:p(-317.6,-207.8),
       // (Set going from close in: the direction is given well back, before the bridge.)
-      starts:[{actor:'quay-pedestrian',at:p(-31.8,-231.7),delay:0}],
-      endAt:p(-30.6,-336.6),
-      quiet:[{x:-164,z:-214,radius:16},{x:-20,z:-307,radius:26}],
+      starts:[{actor:'quay-pedestrian',at:p(-155.2,-219),delay:0}],
+      endAt:p(-39.2,-232.5),
+      quiet:[{x:-280.5,z:-202.4,radius:16},{x:-69.9,z:-226.7,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-9.7,-262.9)},when:{actor:'quay-pedestrian',at:p(-23.7,-305.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-115.6,-232.2)},when:{actor:'quay-pedestrian',at:p(-70.6,-230.5)},frame:{yaw:0,pitch:28},
           state:'On Quay Road.'},
-        held:{pause:{kind:'stop',at:p(-15.4,-286.9)},when:{actor:'quay-pedestrian',at:p(-15.7,-308.0)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-90.8,-231)},when:{actor:'quay-pedestrian',at:p(-69.5,-222.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

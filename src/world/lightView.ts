@@ -19,18 +19,18 @@ const LAMPS=[2.25,2.55,2.85],LAMP=.11;
 
 const lengthOf=(road:Road)=>road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
 /** The road traffic was on before this one, going `dir`: the one that ends where it begins and runs straightest on into it. */
-function before(location:Location,road:Road,dir:1|-1):{road:Road;dir:1|-1}|null{
+function before(location:Location,road:Road,dir:1|-1,round:boolean,named:number):{road:Road;dir:1|-1}|null{
   const end=dir>0?road.centreline[0]!:road.centreline.at(-1)!,here=pointAtAlong(road,dir>0?0:lengthOf(road)).direction;
   let best:{road:Road;dir:1|-1;straight:number}|null=null;
-  for(const r of roadsNear(location.roads,end.x,end.z))if(r!==road&&r.level===road.level)for(const way of r.oneway?[1] as const:[1,-1] as const){
+  for(const r of roadsNear(location.roads,end.x,end.z))if(r!==road&&(round||r.level===road.level))for(const way of r.oneway?[1] as const:[1,-1] as const){
     const last=way>0?r.centreline.at(-1)!:r.centreline[0]!;
     if(Math.hypot(last.x-end.x,last.z-end.z)>.5)continue;
-    const d=pointAtAlong(r,way>0?lengthOf(r):0).direction,straight=(d.x*here.x+d.z*here.z)*dir*way+(r.name!==undefined&&r.name===road.name?.1:0);
-    if(straight>.7&&(!best||straight>best.straight))best={road:r,dir:way,straight};
+    const d=pointAtAlong(r,way>0?lengthOf(r):0).direction,straight=(d.x*here.x+d.z*here.z)*dir*way+(r.name!==undefined&&r.name===road.name?named:0);
+    if(straight>(round?.3:.7)&&(!best||straight>best.straight))best={road:r,dir:way,straight};
   }
   return best;
 }
-const wayIn=(location:Location,stop:LiveStop):{eyes:Vec2[];lanes:Vec2[][]}=>{
+const wayIn=(location:Location,stop:LiveStop,round=false,named=.1):{eyes:Vec2[];lanes:Vec2[][]}=>{
   const out:Vec2[]=[],lanes:Vec2[][]=[],fx=Math.sin(stop.heading),fz=-Math.cos(stop.heading);
   // (`from`: how far before the line this piece of the road is left behind.)
   let at:{road:Road;dir:1|-1}|null=stop,s0=stop.along,from=0;
@@ -40,7 +40,7 @@ const wayIn=(location:Location,stop:LiveStop):{eyes:Vec2[];lanes:Vec2[][]}=>{
     while(at){
       const room:number=at.dir>0?s0:lengthOf(at.road)-s0;
       if(d-from<=room)break;
-      from+=room;at=before(location,at.road,at.dir);
+      from+=room;at=before(location,at.road,at.dir,round,named);
       if(at)s0=at.dir>0?lengthOf(at.road):0;
     }
     const road=at?.road??stop.road,dir=at?.dir??stop.dir,off=road.oneway?0:road.lanes.width/2;
@@ -63,6 +63,12 @@ export function lightViews(location:Location,plan:SignalPolePlan=polesOf(locatio
   };
   return [...plan.primaries.map(({stop,x,z})=>({stop,light:{x,z},...wayIn(location,stop)})),...plan.secondaries.map(({stop,x,z})=>({stop,light:{x,z},eyes:seats(stop)}))];
 }
+/** The near lights as `lightViews` has them, by those too who come to them round a sharp corner or off a bridge, and, where two roads run into one, along either: the
+ * straighter, and the street of the same name. */
+export const roundViews=(location:Location):(LightView&{lanes:Vec2[][]})[]=>polesOf(location).primaries.map(({stop,x,z})=>{
+  const {eyes,lanes}=wayIn(location,stop,true),same=wayIn(location,stop,true,.4);
+  return {stop,light:{x,z},eyes,lanes:[...lanes,...same.lanes]};
+});
 const plans=new WeakMap<Location['roads'],SignalPolePlan>();
 /** Where a place's lights stand (once a place: its signals are settled before it is built). */
 export function polesOf(location:Location):SignalPolePlan{

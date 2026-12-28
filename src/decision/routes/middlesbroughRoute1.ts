@@ -125,9 +125,9 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-218.8,-312.6),
       quiet:[{x:-198,z:-278,radius:26},{x:-209,z:-318,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-183.1,-235.3)},when:{actor:'telford-pedestrian',at:p(-199.4,-277.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-184.4,-234.8)},when:{actor:'telford-pedestrian',at:p(-199.4,-277.1)},frame:{yaw:0,pitch:28},
           state:'On Telford Road.'},
-        held:{pause:{kind:'stop',at:p(-191.4,-258.7)},when:{actor:'telford-pedestrian',at:p(-195.7,-278.6)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-192.8,-258.2)},when:{actor:'telford-pedestrian',at:p(-195.7,-278.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -168,14 +168,14 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Pedestrian stepping out',
       where:'South Bank Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-391.3,-266.7),
-      starts:[{actor:'south-bank-pedestrian',at:p(-391.3,-266.7),delay:0}],
-      endAt:p(-512.7,-237.3),
-      quiet:[{x:-469,z:-248,radius:26},{x:-424,z:-258,radius:24}],
+      instructAt:p(-439.3,-252.9),
+      starts:[{actor:'south-bank-pedestrian',at:p(-439.3,-252.9),delay:0}],
+      endAt:p(-561.6,-227.2),
+      quiet:[{x:-517.4,z:-236,radius:26},{x:-472.6,z:-246.9,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-425.2,-257.8)},when:{actor:'south-bank-pedestrian',at:p(-468.7,-246.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-473.5,-245.4)},when:{actor:'south-bank-pedestrian',at:p(-517.2,-234.9)},frame:{yaw:0,pitch:28},
           state:'On South Bank Road.'},
-        held:{pause:{kind:'stop',at:p(-449.7,-253.1)},when:{actor:'south-bank-pedestrian',at:p(-469.8,-250.8)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-497.7,-239.3)},when:{actor:'south-bank-pedestrian',at:p(-518.1,-238.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
