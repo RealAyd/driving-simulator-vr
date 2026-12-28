@@ -12,10 +12,11 @@ import type {Road} from '../../src/contracts';
  */
 it('one that comes to the end of a road beside the learner\'s waits for the learner to go by',async()=>{
   type P={x:number;z:number};type Leg={points:P[];lengths:number[];lane:number;road:Road|null;exit?:unknown};
-  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='farnborough-2')!),learner={pose:{position:{x:9000,y:0,z:9000},heading:0},speed:0};
+  // (The map has only a cycle path on from that end, so nobody goes over it now: closedEnds.test.ts. Here it is taken for an open one, by another way's number.)
+  const loaded=await loadScene(ALL_ROUTES.find(r=>r.id==='farnborough-2')!),place={...loaded.place,roads:loaded.place.roads.map(r=>r.id==='farnborough-road-4433219'?{...r,id:'farnborough-road-open'}:r)},learner={pose:{position:{x:9000,y:0,z:9000},heading:0},speed:0};
   const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,careful:true,oncoming:true,range:20_000}) as unknown as
     {location:{roads:Road[]};drivers:Array<Record<string,unknown>&{leg:Leg;car:{visible:boolean;speed:number;halfWidth:number;halfLength:number;pose:{position:P;heading:number}}}>;legOf(r:Road,dir:1|-1,from:undefined,kind:string):Leg;place(d:unknown):void;fixedUpdate(dt:number):void};
-  const road=(id:string)=>traffic.location.roads.find(r=>r.id===id)!,beside=road('farnborough-road-4433219'),main=road('farnborough-road-154333081');
+  const road=(id:string)=>traffic.location.roads.find(r=>r.id===id)!,beside=road('farnborough-road-open'),main=road('farnborough-road-154333081');
   const d=traffic.drivers[0]!,dt=1/60;
   // (All the way along it: now and then one turns off part-way.)
   let leg=traffic.legOf(beside,-1,undefined,'car');while(leg.exit)leg=traffic.legOf(beside,-1,undefined,'car');
