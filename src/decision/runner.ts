@@ -148,7 +148,7 @@ const START_SLACK=1,START_LEAD_S=2.5,START_LEAD_M=30,START_FAR=30,NEARER_CLEAR=3
 /** One coming the other way in its own lane, at least OWN_LANE metres to the side of the road user's way, only goes by: it need be no
  * further off than this (metres). At 30, as for any other, a road user was put up to 90 m further back for every car passing it
  * (Isleworth 2, 10 s at the line in place of 2; Bodmin 4, 12 s). */
-const PASSING_CLEAR=10,OWN_LANE=2;
+const PASSING_CLEAR=10,OWN_LANE=2,OTHER_ROAD=9;
 /** Nor nearer the learner's car than this (metres): one coming up behind appeared in the mirror a car's length or two off, or
  * on top of the car (Llantrisant 1, Ashford Middlesex 1). */
 const NEARER_CAR=40,DRIVING_ON=1;
@@ -164,7 +164,9 @@ const NOT_OFF=.5;
 const BEHIND_FROM=20,BEHIND_BESIDE=6;
 /** With everyday traffic where it would be set down, one held back so waits for that to go by, up to HELD_S seconds, rather
  * than start over HELD_BACK seconds of its travel further off (Hendon 1: 24 s at the kerb for a cyclist from 180 m back). */
-const HELD_S=6,HELD_BACK=2;
+const HELD_S=6,HELD_BACK=2,HOLD_FROM=80;
+/** Everyday traffic keeps this far (metres) round where one coming up behind is set down, from this far before the car's stop. */
+const PASSER_ROOM=14,PASSER_FROM=120;
 /** One set going for the challenge after (a cyclist, as the car pulls up, for when it moves off again): due this much
  * later (seconds), for the direction to be heard and the mirrors looked in. */
 const NEXT_SLACK=2.5;
@@ -1674,17 +1676,20 @@ export class DecisionRunner{
     }
     const key=`${c.id}/${id}`,held=this.held.get(key)??0;let hold=this.setBack.has(id);
     // (Set going only as the car comes to its stop, too: Farnborough 1, 10 s for the cyclist.)
-    if(!hold&&def.kind!=='pedestrian'&&def.speed<CRUISE&&moment.place.pause.kind==='stop'){
-      const stop=this.s(moment.place.pause.at),to=moment.place.when!.at,e=this.assist.pointAt(stop-3),f=this.assist.pointAt(stop),q=pointAt(x.path,mark),r=pointAt(x.path,mark+3);
-      hold=stop-s<BEHIND_BESIDE&&Math.hypot(to.x-f.x,to.z-f.z)<NEARER_CAR&&(to.x-f.x)*(f.x-e.x)+(to.z-f.z)*(f.z-e.z)<0&&(r.x-q.x)*(f.x-e.x)+(r.z-q.z)*(f.z-e.z)>6;
-    }
+    if(!hold&&def.kind!=='pedestrian'&&def.speed<CRUISE&&moment.place.pause.kind==='stop')hold=this.s(moment.place.pause.at)-s<HOLD_FROM&&this.comesFromBehind(moment.place);
+    const waiting=hold&&held<HELD_S;
     for(let at=mark-lead,free=NaN;at>1;at-=2){
       const q=pointAt(x.path,at);
       if(Math.hypot(car.x-q.x,car.z-q.z)<=NEARER_CAR)continue;
       if(Number.isNaN(free))free=at;
-      if(hold&&held<HELD_S&&free-at>def.speed*HELD_BACK){this.held.set(key,held+1/60);return null}
-      if(traffic.every(o=>{const d=Math.hypot(o.x-q.x,o.z-q.z);return d>NEARER_CLEAR||d>PASSING_CLEAR&&(this.passesBy(o,x.path,at)||def.kind!=='pedestrian'&&this.waitsBehind(o,x.path,at))}))return at;
+      // (While the car still drives to its stop the wait costs nothing: only stood there is it counted.)
+      if(waiting&&free-at>def.speed*HELD_BACK){this.held.set(key,held+(car.speed>DRIVING_ON?0:1/60));return null}
+      // (Nor behind an everyday car on the same way that stops short of the learner's: they came up behind it and stood there. Atherton 5,
+      // Gibfield Park Way; Guildford 2, Moorfield Road.)
+      if(waiting&&traffic.some(o=>this.onWayAhead(o,x.path,at,mark)))continue;
+      if(traffic.every(o=>{const d=Math.hypot(o.x-q.x,o.z-q.z);return d>NEARER_CLEAR||d>PASSING_CLEAR&&(this.passesBy(o,x.path,at)||def.kind!=='pedestrian'&&this.waitsBehind(o,x.path,at)||hold&&this.offWay(o,x.path,at))}))return at;
     }
+    if(waiting){this.held.set(key,held+(car.speed>DRIVING_ON?0:1/60));return null}
     return def.kind!=='pedestrian'&&car.speed>DRIVING_ON&&Math.hypot(car.x-from.x,car.z-from.z)<NEARER_CAR?null:0;
   }
 
@@ -1702,6 +1707,20 @@ export class DecisionRunner{
   private waitsBehind(o:{x:number;z:number;speed:number;why?:string},path:readonly Vec2[],at:number):boolean{
     const q=pointAt(path,at),b=pointAt(path,at+1),l=Math.hypot(b.x-q.x,b.z-q.z)||1,d=Math.hypot(o.x-q.x,o.z-q.z);
     return (o.speed<CLEARING_SPEED||o.why==='junction kept clear')&&((o.x-q.x)*(b.x-q.x)+(o.z-q.z)*(b.z-q.z))/l<-.7*d;
+  }
+  /** Whether an everyday car near a spot along a road user's way (metres) is on another road beside it: a stream on one 18 m off kept them from
+   * being set down at all (Guildford 5, Woking Road). */
+  private offWay(o:{x:number;z:number},path:readonly Vec2[],at:number):boolean{
+    for(let d=Math.max(0,at-NEARER_CLEAR);d<=at+NEARER_CLEAR;d+=2){const p=pointAt(path,d);if(Math.hypot(p.x-o.x,p.z-o.z)<OTHER_ROAD)return false}
+    return true;
+  }
+  /** Whether an everyday car is on a road user's way between two places along it (metres), going the same way. */
+  private onWayAhead(o:{x:number;z:number;heading:number},path:readonly Vec2[],from:number,to:number):boolean{
+    for(let d=from;d<to;d+=2){
+      const p=pointAt(path,d);if(Math.hypot(p.x-o.x,p.z-o.z)>OWN_LANE)continue;
+      const n=pointAt(path,d+1);return (n.x-p.x)*Math.sin(o.heading)-(n.z-p.z)*Math.cos(o.heading)>0;
+    }
+    return false;
   }
   /** Whether an everyday car is so near where a road user's way begins that the two would touch (START_ROOM metres). */
   private besideStart(o:{x:number;z:number;heading:number;halfWidth?:number;halfLength?:number},path:readonly Vec2[]):boolean{
@@ -1832,8 +1851,37 @@ export class DecisionRunner{
     // stream of it crossing in front of the car standing at the line.)
     if(this.ending)return [...this.nextJunctions(),...this.streamClear(),...this.wayAhead()];
     const s=this.route.clear?this.carS():0,clear=(this.route.clear??[]).filter(k=>s>=this.s(k.from)&&s<=this.s(k.to)+5);
-    return [...this.inHand().flatMap(c=>c.quiet),...clear,...this.nextJunctions(),...this.wayOut(),...this.stream?this.streamClear():[]];
+    return [...this.inHand().flatMap(c=>c.quiet),...this.passersRoom(),...clear,...this.nextJunctions(),...this.wayOut(),...this.stream?this.streamClear():[]];
   }
+
+  /** Room behind the learner's car for whoever comes up from behind as it stands at the kerb: everyday traffic waits further back than they
+   * are set down (NEARER_CAR from the car, PASSING_CLEAR from traffic), until they have set off. At the edge of the quiet circle it stood on
+   * the very spot, and they came from the start of their way, or up behind it: 16 to 22 s at the kerb (Birmingham Shirley 1, Union Road;
+   * Nottingham Colwick 6, Victoria Road). */
+  private passersRoom():ReadonlyArray<{x:number;z:number;radius:number}>{
+    const list=this.only!==null?[this.route.challenges[this.only]!]:this.route.challenges,s=this.carS(),out:Array<{x:number;z:number;radius:number}>=[];
+    for(const c of list)for(const q of Object.values(c.place)){
+      if(q.pause.kind!=='stop'||!q.when)continue;
+      const def=this.route.actors.find(a=>a.id===q.when!.actor),x=this.scene.actor(q.when.actor),stop=this.s(q.pause.at);
+      if(!def||def.kind==='pedestrian'||def.waits||x?.started||s<stop-PASSER_FROM||s>stop+1||!this.comesFromBehind(q))continue;
+      const p=this.assist.pointAt(Math.max(0,stop-NEARER_CAR));
+      out.push({x:p.x,z:p.z,radius:PASSER_ROOM});
+    }
+    return out;
+  }
+  /** Whether the road user of a moment the car stands for comes up from behind it, going its way. */
+  private comesFromBehind(place:StagePlace):boolean{
+    let v=this.fromBehind.get(place);
+    if(v===undefined){
+      const stop=this.s(place.pause.at),to=place.when!.at,e=this.assist.pointAt(stop-3),f=this.assist.pointAt(stop),path=this.scene.actor(place.when!.actor)?.path;
+      if(!path)return false;
+      const mark=this.actorAt(place.when!.actor,to),q=pointAt(path,mark),r=pointAt(path,mark+3);
+      v=Math.hypot(to.x-f.x,to.z-f.z)<NEARER_CAR&&(to.x-f.x)*(f.x-e.x)+(to.z-f.z)*(f.z-e.z)<0&&(r.x-q.x)*(f.x-e.x)+(r.z-q.z)*(f.z-e.z)>6;
+      this.fromBehind.set(place,v);
+    }
+    return v;
+  }
+  private readonly fromBehind=new Map<StagePlace,boolean>();
 
   /** The colours the car's next decisions name a road user by: of the challenges in hand and the one to come. */
   named():readonly ColourName[]{
