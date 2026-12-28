@@ -65,9 +65,10 @@ export const DECISION_TOUR:readonly TourStep[]=[
   {target:'#decision-drag-hint',title:'Look around',text:'Drag anywhere on the picture to swing the camera round the car, and up or down, to spot every hazard.'}
 ];
 
-/** The first Scenarios drive: it is seen from behind the car; the driver's seat is the learner's choice. */
+/** The first Scenarios drive, by a link too (its start card does not say how a drive goes): the car drives itself, and is seen from
+ * behind; the driver's seat is the learner's choice. */
 export const SCENARIO_VIEW_TOUR:readonly TourStep[]=[
-  {target:'#hud-behind',title:'Your view',text:'Scenarios start behind the car. Tap the camera to drive from the driver\'s seat instead, and again to come back. Your choice is kept, and the marking is the same.'}
+  {target:'#hud-behind',title:'Your view',text:'The car drives itself. Scenarios start behind the car. Tap the camera to drive from the driver\'s seat instead, and again to come back. Your choice is kept, and the marking is the same.'}
 ];
 
 const visible=(el:Element|null):el is HTMLElement=>{

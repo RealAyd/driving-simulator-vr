@@ -61,8 +61,8 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
   // The test centre's car park, Winn Gardens, Middlewood Road, Catch Bar Lane, Parkside Road, Penistone Road (North),
   // Halifax Road, Southey Green Road, Wordsworth Avenue (pulling up and moving off), Herries Road, Penistone Road North,
   // Owlerton Green, Bradfield Road, Middlewood Road, Winn Gardens and back into the car park.
-  through:pts([[-792,-607],[-546,-252],[-274,22],[-155,110],[-5,210],[-47,-585],[350,-962],[626,-933],[797,-661],[562,-179],[19,-326],[43,-79],
-    [175,806],[5,908],[-191,911],[-273,340],[-571,-283],[-822,-652],[-844,-772.8]]),
+  through:pts([[-792,-607],[-546,-252],[-274,22],[-155,110],[-5,210],[-47,-585],[350,-962],[626,-933],[797,-661],
+    [562,-179],[19,-326],[229,767],[-844,-772.8]]),
   // Pulled in to the kerb on Wordsworth Avenue (no cars parked, and no side roads, along this stretch).
   // (And a little wide of the corners turning right into Southey Green Road, on to Middlewood Road at Hillsborough and
   // back into the car park, as drivers do, not over their footways.)
@@ -420,7 +420,9 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(800.9,-679.1),delay:0}],
       endAt:p(778.8,-530.7),
-      quiet:[{x:788,z:-590,radius:50}],
+      // (Ahead no further than at the pull-up: a cyclist coming the other way, in it before the question's own cyclist set off, was let on
+      // and beside the car as it stopped. And the road behind, for the one coming up.)
+      quiet:[{x:788,z:-590,radius:34},{x:796,z:-630,radius:18}],
       place:{
         check:{pause:{kind:'stop',at:p(787.6,-590.1)},when:{actor:'cyclist',at:p(788.9,-611.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},

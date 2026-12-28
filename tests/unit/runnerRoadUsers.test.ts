@@ -57,6 +57,35 @@ describe('road users a question is about',()=>{
     expect(most).toBeLessThan(mark);
   });
 
+  // Brentwood 1, Queen's Road (the car's speed every half second, as traced but for half a second longer at the most): a cyclist ahead of it pulled on for a moment and slowed again,
+  // the car with it. The oncoming car a question on the move is about hurried to keep up, could not slow as fast, and was 2.2 m past its point.
+  it('has not hurried past its point when the car, behind everyday traffic, speeds up for a moment and slows again',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const st=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[st.id]!,MARK=86.35,SPEEDS=[3.06,3.12,3.56,4.69,5.72,6.4,4.2,3,3,3];
+    const past=(speeds:readonly number[],from0:number)=>{
+      const route:DecisionRoute={...from,start:{x:0,z:-100,headingDeg:0},actors:[{id:'grey-car',name:'grey car',colour:'#9ca3af',speed:8.83,path:[{x:3,z:-300},{x:3,z:0}]}],challenges:[
+        {...first,id:'meeting',stages:[{...st,safe:'approach' as const}],instructAt:at(-101),endAt:at(-190),quiet:[],place:{[st.id]:{...place,pause:{kind:'moving' as const,at:at(-150)},when:{actor:'grey-car',at:{x:3,z:-300+MARK}}}},starts:[{actor:'grey-car',at:at(-101),delay:0}]}]};
+      const grey={started:true,present:true,travelled:68.85,speed:.8,pace:null as number|null,path:[{x:3,z:-300},{x:3,z:0}],pose:{position:{x:3,y:0,z:-231.28},heading:Math.PI},setTiming:still,reset:still};
+      const speedAt=(t:number)=>{const k=Math.min(speeds.length-1.001,t*2),i=Math.floor(k);return speeds[i]!+(speeds[i+1]!-speeds[i]!)*(k-i)};
+      let z=from0,t=0,asked=false,own=.8;
+      const runner=new DecisionRunner(route,line(at(0),at(-400),40),LEARNER_CAR,{car:()=>({x:0,z,heading:0,speed:speedAt(t),steerAngle:0}),actor:()=>grey,setSignal:still,say:still,freeze:still,finished:still,retire:still,waveOn:still,
+        traffic:()=>[{id:'traffic-1',x:0,z:z-7,heading:0,speed:speedAt(t),halfWidth:.3,halfLength:.9,why:''}],paused:(q:object|null)=>{if(q)asked=true}} as unknown as RunnerScene);
+      runner.begin(null);
+      for(;t<15&&!asked;t+=1/60){
+        runner.controls();runner.update();if(asked)break;
+        z-=speedAt(t)/60;own+=Math.max(-1.5/60,Math.min(2.5/60,(grey.pace??8.83)-own));grey.travelled+=own/60;grey.pose.position.z=-300+grey.travelled;
+      }
+      expect(asked).toBe(true);
+      return grey.travelled-MARK;
+    };
+    for(const z of [-131,-133]){
+      expect(past(SPEEDS,z),`from ${z}`).toBeLessThan(2);
+      expect(past(SPEEDS,z),`from ${z}`).toBeGreaterThan(-2);
+    }
+    // (Rolling up at one speed, it is there as the car is.)
+    expect(Math.abs(past([3.06,3.06],-133))).toBeLessThan(1);
+  });
+
   // Colchester 2, Fingringhoe Road: a bus came up 20 m behind at 12.9 m/s, and the car braked for it, from 10.7 to 2.8 m/s.
   describe('a bus coming up behind',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
@@ -631,17 +660,19 @@ describe('road users a question is about',()=>{
     const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
       challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'cyclist',at:at(-90)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'cyclist',at:at(starts),delay:0}]}]};
     // An everyday car 60 m behind the learner's, which goes by as that pulls up, or stands there.
-    const set=(goesBy:boolean)=>{
-      let put=NaN,near=NaN,follower=60;
-      const cyclist={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:still,startFrom:(on:number)=>{put=150-on;near=Math.abs(put-follower)}};
-      drive(route,line(at(0),at(-400),40),{cyclist},go.id,40,()=>[{id:'traffic-1',x:0,z:follower,heading:0,speed:goesBy?10:0,halfWidth:.9,halfLength:2.2,why:''}],z=>{follower=z>-80?z+60:goesBy?follower-10/60:follower});
-      return {put,near};
+    const set=(goesBy:boolean,behind=60)=>{
+      let put=NaN,near=NaN,ahead=NaN,follower=behind;
+      const cyclist={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:still,startFrom:(on:number)=>{put=150-on;ahead=follower-put;near=Math.abs(ahead)}};
+      drive(route,line(at(0),at(-400),40),{cyclist},go.id,40,()=>[{id:'traffic-1',x:0,z:follower,heading:0,speed:goesBy?10:0,halfWidth:.9,halfLength:2.2,why:''}],z=>{follower=z>-80||!goesBy?z+behind:follower-10/60});
+      return {put,near,ahead};
     };
-    const by=set(true),stands=set(false);
+    const by=set(true),stands=set(false,55);
     expect(by.put+90,'metres it has to come').toBeLessThan(65);
     expect(by.near,'metres from the everyday car').toBeGreaterThan(30);
     expect(stands.put,'set down all the same').not.toBeNaN();
-    expect(stands.near).toBeGreaterThan(30);
+    // (One that stands, kept off the question, stays behind them: not back to the start of their way for it. Wellingborough 1, 27 s at the kerb.)
+    expect(stands.put+90,'metres it has to come, one standing there').toBeLessThan(65);
+    expect(stands.ahead,'metres in front of the one that stands').toBeGreaterThan(10);
   });
 
   it('one held for the learner\'s car in front of it, that car stood behind them short of its stop, goes on after a while (Chelmsford 1, Hamlet Road: 1,898 s)',()=>{

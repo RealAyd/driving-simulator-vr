@@ -13,11 +13,12 @@ export function evidenceEntry({share,known,challenges}){
   return {share:Math.round(share*100)/100,known,challenges:Object.keys(challenges)};
 }
 
-/** Below the new bar: the reasons (none: met). known null: not placed (no scene origin), not judged here. */
-export function belowNewBar(share,known){
+/** Below the new bar: the reasons (none: met). known null: not placed (no scene origin), not judged here. `least`: one is enough
+ * where no way round makes a set with two (the owner, 26 December 2026). */
+export function belowNewBar(share,known,least=NEW_BAR.known){
   const out=[];
   if(Math.round(share*100)<NEW_BAR.share*100)out.push(`${Math.round(share*100)}% on confirmed or likely roads (at least ${NEW_BAR.share*100}%)`);
-  if(known!==null&&known<NEW_BAR.known)out.push(`${known} of 8 at known junctions (at least ${NEW_BAR.known})`);
+  if(known!==null&&known<least)out.push(`${known} of 8 at known junctions (at least ${least})`);
   return out;
 }
 

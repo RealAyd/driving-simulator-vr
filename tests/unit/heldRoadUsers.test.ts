@@ -65,6 +65,15 @@ it('a road user the car is to give way to waits short of its point while the car
   expect(ring.travelled-60).toBeLessThan(2);
 });
 
+it.each([[55,-120,-145],[70,-105,-145],[85,-90,-144],[85,-90,-145]])('nor does it run on past its point when the car, still rolling up, is about to stand short of its line behind somebody (Dumbarton 1, the end of Main Street: 2 m past): %i m off as the car is at %i, the one ahead at %i',(off,car,tail)=>{
+  // (At full speed as the car comes to a stand: it has to begin to slow while the car still rolls.)
+  const ring=startable(Object.assign(user([{x:10+off,z:-145},{x:-70,z:-145}],9,0),{speed:9}));
+  const route=straight({[last.id]:{pause:{kind:'stop',at:at(-140)},when:{actor:'ring-car',at:{x:10,z:-145}}}},{starts:[{actor:'ring-car',at:at(car),delay:0}]},[{...from.actors.find(a=>a.kind!=='pedestrian')!,id:'ring-car',speed:9,path:ring.path,waits:undefined}]);
+  const r=drive(route,last.id,{who:ring,traffic:t=>t<40?[{id:'traffic-1',x:0,z:tail}]:t<50?[{id:'traffic-1',x:0,z:tail-8*(t-40),speed:8}]:[]});
+  expect(r.asked).toBe(true);
+  expect(Math.abs(ring.travelled-off)).toBeLessThan(2);
+});
+
 it('and while an earlier question of the same stop is still to come',()=>{
   const cyclist=user([{x:4,z:-60},{x:4,z:-300}],7,1),mark={x:4,z:-130};
   const route=straight({[first.id]:{pause:{kind:'stop',at:at(-140)}},[last.id]:{pause:{kind:'stop',at:at(-140)},when:{actor:'rider',at:mark}}},{quiet:[{x:0,z:-165,radius:12}]},[{...from.actors.find(a=>a.kind!=='pedestrian')!,id:'rider',speed:7,path:cyclist.path,waits:undefined}]);
@@ -92,4 +101,15 @@ it('nor at a roundabout still busy, where the car waits at its own line, not a s
   expect(r.asked).toBe(true);
   expect(Math.abs(r.z+140)).toBeLessThan(1.2);
   expect(Math.abs(ring.travelled-28)).toBeLessThan(2);
+});
+
+it('one held for the learner lets the everyday car the learner is queued behind cross in front of it (Bradford Heaton 1, Toller Lane: that one stood off it, it stood for the learner, and the learner behind that one, 100 s)',()=>{
+  // (It goes once the way in front of the held one is not kept from it.)
+  const held=Object.assign(user([{x:50,z:-145},{x:-70,z:-145}],9,0),{speed:9,letsCross:false}),ring=startable(held);let off=Infinity;
+  const route=straight({[last.id]:{pause:{kind:'stop',at:at(-140)},when:{actor:'ring-car',at:{x:10,z:-145}}}},{starts:[{actor:'ring-car',at:at(-105),delay:0}]},[{...from.actors.find(a=>a.kind!=='pedestrian')!,id:'ring-car',speed:9,path:ring.path,waits:undefined}]);
+  const crossing=(why:string)=>(t:number)=>{if(held.letsCross)off=Math.min(off,t);return t<off?[{id:'traffic-1',x:0,z:-144,why}]:t<off+10?[{id:'traffic-1',x:0,z:-144-8*(t-off),speed:8}]:[]};
+  const r=drive(route,last.id,{who:ring,traffic:crossing('kept off')});
+  expect(r.asked).toBe(true);
+  expect(r.t).toBeLessThan(45);
+  expect(Math.abs(ring.travelled-40),'where the question has it').toBeLessThan(2);
 });

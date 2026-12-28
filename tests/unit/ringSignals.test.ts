@@ -5,7 +5,7 @@ import {ALL_ROUTES} from '../../src/decision/routes';
 import {DecisionRunner,type RunnerScene} from '../../src/decision/runner';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {LEARNER_CAR} from '../../src/vehicle/kinematics';
-import {drive} from './decisionDrive';
+import {drive,loadScene} from './decisionDrive';
 import {actorDefs} from '../../src/decision/actors';
 import {PassingVehicle} from '../../src/actors/passingVehicle';
 import type {PassingVehicleActorDef} from '../../src/contracts';
@@ -96,4 +96,14 @@ describe("a set's car that keeps to its road round a bend does not signal",()=>{
     for(let i=0;i<60*60;i++){car.fixedUpdate(1/60);seen.add(car.indicating)}
     expect(car.travelled).toBeGreaterThan(140);expect([...seen]).toEqual(['off']);
   });
+});
+
+// A road in line with a piece of a ring far away was taken for a few metres of that ring: the car signalled left there, to leave it.
+describe('a roundabout on the way is one the car goes round',()=>{
+  it.each(['hendon-london-1','hendon-london-6','grantham-somerby-3','leighton-buzzard-stanbridge-road-1'])('%s',async id=>{
+    const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,ways=ringWays(place,path);
+    expect(ways.length).toBeGreaterThan(0);
+    // (`from` is on the ring, a little before the way in.)
+    for(const w of ways){const p=along(path,w.on);expect(Math.hypot(p.x-w.from.x,p.z-w.from.z),`${id} at ${Math.round(w.on)} m`).toBeLessThan(60)}
+  },120_000);
 });

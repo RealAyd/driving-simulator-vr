@@ -45,6 +45,8 @@ export const WINCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Winchester route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:92,z:122,headingDeg:180},
   through:pts([[95,180],[125,205],[75,350],[2,640],[20,814],[100,817],[243,400],[362,-20],[405,-250],[485,-500],[440,-580],[300,-616],[100,-567],[-150,-494],[-235,-440],[-150,-398],[0,-370],[112,-325],[184,-294],[150,-126],[147,0],[140,160],[105,185],[92,135]]),
+  // (The junctions at the ends of two narrow roads: cars let on into them stood there against the learner's, waiting for those behind it.)
+  clear:[{x:-46,z:787,radius:20,from:p(-7.8,662.6),to:p(-18.9,802.7)},{x:-128,z:-401,radius:20,from:p(-238.1,-445.6),to:p(-107.7,-401.9)}],
   shifts:[{from:p(-44.3,783.6),to:p(-39.8,789.3),left:-0.4},{from:p(-47.2,-521.0),to:p(-71.0,-513.6),left:0.5}],
   actors:[
     {id:'centre-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CENTRE_RIGHT_CAR)},
