@@ -472,7 +472,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(1757.6,-1089.7)},frame:{yaw:0,pitch:22},state:'On the A27, the Meadow Way roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(1789.9,-1095.9)},when:{actor:'ring-car',at:p(1803.4,-1075.8)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(1789.9,-1095.9)},when:{actor:'ring-car',at:p(1800.9,-1107.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(1789.9,-1095.9)},when:{actor:'ring-car',at:p(1807.8,-1116.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
