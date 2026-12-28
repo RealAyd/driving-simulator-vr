@@ -46,6 +46,9 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:422.8,z:-233,headingDeg:312},
   through:pts([[398,-258],[339,-481],[312,-723],[183,-857],[198,-726],[178,-624],[21,-423],[-87,-225],[-139,-232],[-250,-215],[-256,-227],[-139,-232],[-87,-225],[66,-225],[204,-301],[265,-376],[380,-275]]),
   shifts:[{from:p(-168.7,-236.3),to:p(-143.8,-235.1),left:.5}],
+  // (Charlestown Road, past the parked cars either side of the bend: with everyday cars coming in from the far end as the learner came, two queues
+  // stood head-on between them, the learner in one for five minutes.)
+  clear:[{x:197,z:-700,radius:18,from:p(312,-717),to:p(198,-690)}],
   actors:[
     {id:'divinity-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DIVINITY_RIGHT_CAR)},
     {id:'charlestown-left-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHARLESTOWN_LEFT_PEDESTRIAN)},

@@ -176,7 +176,7 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       instructAt:p(-114.2,-208.3),
       starts:[{actor:'woodpark-roundabout-car',at:p(-114.2,-208.3),delay:0}],
       endAt:p(-34.2,-302.5),
-      quiet:[{x:-70,z:-313,radius:15},{x:-84,z:-281,radius:14}],
+      quiet:[{x:-70,z:-313,radius:22},{x:-84,z:-281,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-87.1,-271.5)},frame:{yaw:0,pitch:22},state:'On Woodpark Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-78.9,-298.4)},when:{actor:'woodpark-roundabout-car',at:p(-51.6,-306.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

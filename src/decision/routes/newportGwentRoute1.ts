@@ -295,15 +295,15 @@ export const NEWPORT_GWENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Pedestrian stepping out',
       where:'Lysaght Avenue, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-71.9,-116.9),
-      starts:[{actor:'avenue-pedestrian',at:p(-71.9,-116.9),delay:0}],
-      endAt:p(-114.5,-155.8),
+      instructAt:p(-123.6,-176.9),
+      starts:[{actor:'avenue-pedestrian',at:p(-123.6,-176.9),delay:0}],
+      endAt:p(-79.3,-212),
       quietUntil:p(-49.8,-270.3),
-      quiet:[{x:-104,z:-147,radius:30},{x:19,z:-126,radius:45},{x:-59,z:-121,radius:50},{x:-130,z:-172,radius:40},{x:-91,z:-200,radius:40},{x:-43,z:-222,radius:45}],
+      quiet:[{x:-87.9,z:-201.2,radius:30},{x:19,z:-126,radius:45},{x:-122.7,z:-164.5,radius:50},{x:-130,z:-172,radius:40},{x:-91,z:-200,radius:40},{x:-43,z:-222,radius:45}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-81.3,-124.1)},when:{actor:'avenue-pedestrian',at:p(-106.2,-144.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-116.6,-187.1)},when:{actor:'avenue-pedestrian',at:p(-90.6,-203.3)},frame:{yaw:0,pitch:28},
           state:'On Lysaght Avenue.'},
-        held:{pause:{kind:'stop',at:p(-90.4,-131.9)},when:{actor:'avenue-pedestrian',at:p(-99.7,-151.0)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-107.9,-194.8)},when:{actor:'avenue-pedestrian',at:p(-83.9,-196.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
