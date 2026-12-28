@@ -1,7 +1,12 @@
 // Whether "Skip ahead" can put the learner's car down on one of the set's own road users, still on its way from the question just answered (Birmingham Kingstanding 5 as it
 // first was: the red car, 12 s after the answer, where the car is put). By the way as it is planned, so in seconds: without everyday traffic the learner is always too near
 // by then for it to show, and with it only a drive that watches the place without pressing finds it (list 01, 28 December 2026).
+import fs from 'node:fs';
 import {cumOf,at} from '../draft/lib.mjs';
+
+/** Places the plan names and drives have shown clear, the button watched all the while: {set, scenario, planned, nearest, on}. `nearest`: the least distance of the set's road
+ * users from where the car would be put, while the button is there (metres); `on`: the commit driven. It holds only as long as the plan says the same (`planned`): changed, the set is driven again. */
+const DRIVEN=JSON.parse(fs.readFileSync(new URL('./skipDriven.json',import.meta.url),'utf8'));
 
 /** As src/decision/runner.ts has them: over SKIP_MIN to go before it is offered (metres), set down so far before the next question comes in hand, or before the end of the way
  * (END_SHORT of which is not driven); a question is in hand to so far past its end. */
@@ -26,11 +31,16 @@ export function setDownOn(route,path,points){
       const {when,stands}=last,soonest=takes(from-stands),until=takes(to-SKIP_MIN-stands);
       const along=[0];for(let j=1;j<a.path.length;j++)along.push(along[j-1]+Math.hypot(a.path[j].x-a.path[j-1].x,a.path[j].z-a.path[j-1].z));
       const near=p=>a.path.reduce((b,q,j)=>{const d=Math.hypot(q.x-p.x,q.z-p.z);return d<b.d?{d,j}:b},{d:Infinity,j:0}),there=spots.map(near).sort((x,y)=>x.d-y.d)[0],secs=(along[there.j]-along[near(when.at).j])/a.speed;
-      if(there.d<ON&&secs>soonest-BEFORE&&secs-until<AFTER)out.push({challenge:c.id,actor:a.id,text:`${a.id} is ${there.d.toFixed(1)} m from where Skip ahead puts the car p(${spots[0].x.toFixed(1)},${spots[0].z.toFixed(1)}), ${secs.toFixed(0)} s after the question (it can be pressed from ${soonest.toFixed(0)} to ${until.toFixed(0)} s)`});
+      if(there.d<ON&&secs>soonest-BEFORE&&secs-until<AFTER)out.push({challenge:c.id,actor:a.id,planned:`${there.d.toFixed(1)} m, ${secs.toFixed(0)} s`,text:`${a.id} is ${there.d.toFixed(1)} m from where Skip ahead puts the car p(${spots[0].x.toFixed(1)},${spots[0].z.toFixed(1)}), ${secs.toFixed(0)} s after the question (it can be pressed from ${soonest.toFixed(0)} to ${until.toFixed(0)} s)`});
     }
   }
   return out;
 }
 
-/** The same for one set: `K`: judgeKit's. */
-export function skipOn(K,route,place,path){const app=K.withStops(place,route,path);return setDownOn(app,path,K.overKit.placeRoutePoints(app,path))}
+/** The same for one set, `K`: judgeKit's. One that drives have shown clear has `driven`, and is no fault. */
+export function skipOn(K,route,place,path){
+  const app=K.withStops(place,route,path);
+  return setDownOn(app,path,K.overKit.placeRoutePoints(app,path)).map(f=>{const driven=DRIVEN.find(d=>d.set===route.id&&d.scenario===f.challenge&&d.planned===f.planned);return driven?{...f,driven}:f});
+}
+/** As a line: what is known of one that is no fault. */
+export const sayDriven=f=>`${f.challenge} [skip ahead] planned ${f.planned}; driven on ${f.driven.on}: never nearer than ${f.driven.nearest} m`;
