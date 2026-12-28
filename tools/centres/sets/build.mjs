@@ -14,7 +14,7 @@ import {atTurn,choose,family,spots,TWO} from './choose.mjs';
 import {writeSet,titleOf,pretty} from './write.mjs';
 import {judgeKit,knownShare,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
 import {num} from './centre.mjs';
-import {MOST} from './number.mjs';
+import {MOST,NEW_PLACES,newPlaces,placeOf} from './number.mjs';
 import {cornerOf,alongShift} from './ways.mjs';
 import {memory,ofCode} from './givenUp.mjs';
 
@@ -71,7 +71,9 @@ function roadsOf(r){
 /** Whom a question is about, lower than this in the picture on a phone (pixels), is named in the log: to be looked at. */
 const LOW=16;
 const seen=new Map(),see=list=>list.forEach(q=>seen.set(q,(seen.get(q)??0)+1));
-const standsOf=set=>set.challenges.forEach(c=>{const f=familyOf(c),q=Object.values(c.place).at(-1).pause;if(STRAIGHTS.has(f))stood.push({f,at:{x:q[1],z:q[2]}});if(atTurn(f))turns.push({set:set.id,at:{x:q[1],z:q[2]},turn:c.turn})});
+/** Every place the centre's sets have so far (number.mjs). */
+const places=new Set(C.sets.flatMap(r=>r.challenges.map(placeOf)));
+const standsOf=set=>set.challenges.forEach(c=>{places.add(placeOf(c));const f=familyOf(c),q=Object.values(c.place).at(-1).pause;if(STRAIGHTS.has(f))stood.push({f,at:{x:q[1],z:q[2]}});if(atTurn(f))turns.push({set:set.id,at:{x:q[1],z:q[2]},turn:c.turn})});
 const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')):[]),failed=new Map(),loopsDone=C.sets.map(roadsOf),log={centre:key,sets:[],ways:0};
 const done=new Set(C.sets.map(r=>num(r.id)));
 // A set without its notes (made on another machine): worked out again, from where its scenarios are. Not that it was driven: check.mjs does that anew.
@@ -124,9 +126,11 @@ for(const n of wanted){
         const out=new Set([...apart.get(v.no)??[],...v.offers.filter(o=>near(v.W,o)).map(o=>o.key)]),stamp=`${n}|${apartBy}|${atKnown}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
         v.best??={};const slot=size+(many?'+':'');if(v.best[slot]?.stamp!==stamp)v.best[slot]={stamp,b:choose(v.W,v.offers,{atKnown,shares:sharesOn(v.W),count:size,most:many,used,banned,had,knownEach:knownLeft/left,exclude:out,sets:loopsDone.length,...(apartBy===CLOSER?{width:600}:{rare,seen,width:180})})};
         const b=v.best[slot].b;if(!b)continue;
+        // (Little that is new to the centre: no set at all.)
+        if(newPlaces(b.l.flatMap(o=>[o.challenge,...o.also?[o.also.challenge??o.also]:[]]),places).length<NEW_PLACES)continue;
         // (Its own streets, where there are others; and no longer than it need be.)
-        // (A way much like another set's loses to one that is not, however good its scenarios.)
-        const like=Math.max(0,...loopsDone.map(done=>v.round.legs.reduce((s,l)=>s+(done.has(`${l.road.id}|${l.dir}`)?Math.abs(l.to-l.from):0),0)/v.W.length)),sc=b.sc-12*like*like-.55*Math.max(0,v.W.length/1000-4)-(v.tried??0)*1.2;
+        // (A way much like another set's, or on roads the others have between them, loses to one that is not, however good its scenarios.)
+        const like=Math.max(0,...loopsDone.map(done=>v.round.legs.reduce((s,l)=>s+(done.has(`${l.road.id}|${l.dir}`)?Math.abs(l.to-l.from):0),0)/v.W.length)),old=v.round.legs.reduce((s,l)=>s+(loopsDone.some(done=>done.has(`${l.road.id}|${l.dir}`))?Math.abs(l.to-l.from):0),0)/v.W.length,sc=b.sc-12*like*like-24*old*old-.55*Math.max(0,v.W.length/1000-4)-(v.tried??0)*1.2;
         if(!best||sc>best.sc)best={v,b,sc,size};
       }
       if(best)break;
