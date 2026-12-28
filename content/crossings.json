@@ -636,5 +636,6 @@
   "quarryheads-lane-422092231": {"node": 1599241121, "along": 1.6, "long": 22.4, "lights": "out"},
   "stockton-road-422092233": {"node": 4232499352, "along": 1.6, "long": 21.1, "lights": "out"},
   "toll-house-road-502115342": {"node": 275032989, "along": 1.6, "long": 17.8, "lights": "out"},
-  "toll-house-road-675851442": {"node": 4926950660, "along": 1.6, "long": 11.1, "lights": "out"}
+  "toll-house-road-675851442": {"node": 4926950660, "along": 1.6, "long": 11.1, "lights": "out"},
+  "newhailes-road-1459380578": {"node": 9342163834, "along": 14.5, "long": 19.5, "lights": "out"}
 }
