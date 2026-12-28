@@ -11,5 +11,5 @@ const args=process.argv.slice(2),CLEAR=args.includes('--clear')&&!!args.splice(a
 if(!id){console.log('node tools/centres/sets/practise.mjs <set file> <scenario> [--patterns app,1,2] [--clear]');process.exit(2)}
 const E=await setEngine(),K=await judgeKit(E),set=JSON.parse(fs.readFileSync(file,'utf8'));let bad=0;
 if(CLEAR)for(const c of set.challenges)if(c.id===id)c.laneClear=true;
-for(const p of P){const l=await practised(K,K.route(set),id,p==='app'?undefined:+p);if(l.length)bad++;console.log(`${p}: ${l.map(f=>f.text).join(' | ')||'clear'}`)}
+for(const p of P){const l=await practised(K,K.route(set),id,p==='app'?undefined:+p);if(l.length)bad++;console.log(`${p}: ${l.map(f=>f.text).join(' | ')||'nobody'}`)}
 await E.vite.close();process.exit(bad?1:0);

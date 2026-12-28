@@ -47,6 +47,8 @@ describe('the set builder',()=>{
     expect(one({x:35,z:-4,heading:west,speed:11,way:run(35,-4,-1)}),'from the right, 3 s off').toMatchObject([{seen:true}]);
     expect(one({x:12,z:-4,heading:west,speed:3,kind:'cycle',halfLength:.9,way:run(12,-4,-1)}),'a bicycle').toHaveLength(1);
     expect(one({x:-2,z:-5,heading:Math.PI,speed:.4,way:[]}),'at its nose, hardly moving').toMatchObject([{seen:false,secs:0}]);
+    // (It turns off just short of the car: nobody at the line can know. The app does not take it for coming.)
+    expect(one({x:30,z:-4,heading:west,speed:10,way:[{x:24,z:-4},{x:16,z:-4},{x:14,z:-8},{x:14,z:-20}]}),'coming, and turning off before').toMatchObject([{seen:false}]);
     expect(one({x:90,z:-4,heading:west,speed:11,way:run(90,-4,-1)}),'8 s off').toEqual([]);
     expect(one({x:-35,z:-7.5,heading:east,speed:11,way:run(-35,-7.5,1)}),'in the far lane').toEqual([]);
     expect(one({x:-14,z:-4,heading:west,speed:9,way:run(-14,-4,-1)}),'going on ahead').toEqual([]);
@@ -55,7 +57,7 @@ describe('the set builder',()=>{
   it('refuses a turn with one after another coming, and has it with the lane kept clear (Grantham Somerby 5)',async()=>{
     const {spawnSync}=await node('node:child_process'),go=(...a:string[])=>spawnSync('node',['--max-old-space-size=2500','tools/centres/sets/practise.mjs','tools/centres/sets/cases/grantham-somerby-5.json','hill-left','--patterns','app,1,2',...a],{encoding:'utf8'});
     const as=go(),clear=go('--clear');
-    expect(as.status,as.stdout+as.stderr).toBe(1);expect(as.stdout).toMatch(/^app: .*the waiting for it ran out/m);
-    expect(clear.stdout,clear.stderr).toBe('app: clear\n1: clear\n2: clear\n');expect(clear.status).toBe(0);
+    expect(as.status,as.stdout+as.stderr).toBe(1);expect(as.stdout).toMatch(/^app: .* s, .* m off at \d+ mph/m);
+    expect(clear.stdout,clear.stderr).toBe('app: nobody\n1: nobody\n2: nobody\n');expect(clear.status).toBe(0);
   },400_000);
 });
