@@ -48,6 +48,8 @@ export const REDHILL_AERODROME_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   start:{x:580.3,z:-253.7,headingDeg:260},
   through:pts([[-375,260],[-538,-76],[-725,-160],[-920,-240],[-883,-209],[-832,-90],[-759,71],[-609,112],[-564,133],[-375,260],[112,118],[590,-215]]),
   shifts:[{from:p(-600.5,132.9),to:p(-589.7,138.8),left:-0.35},{from:p(-450.0,180.6),to:p(-458.1,157.0),left:.5}],
+  // (Yeoman Way, narrow between parked cars: those coming in from Spencer Way met those going up it, the learner among them, 57 s.)
+  clear:[{x:-612,z:102,radius:42,from:p(-722.4,90.7),to:p(-540,122.5)}],
   actors:[
     {id:'kings-mill-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(KINGS_MILL_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
