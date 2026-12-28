@@ -85,6 +85,8 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'brentwood-1/station-crossing/green',
   'brentwood-3/weald-crossing/green',
   'brentwood-4/junction-road-left/approach',
+  'brentwood-5/junction-left-walker/approach',
+  'brentwood-5/warley-hill-pedestrian/approach',
   'brentwood-6/kings-pedestrian/approach',
   'brentwood-6/william-hunter-crossing/green',
   'bridlington-1/quay-road-crossing/green',

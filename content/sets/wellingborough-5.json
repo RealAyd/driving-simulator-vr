@@ -99,7 +99,7 @@
       "quiet": [[436,434,14],[401,453,22],[532,361,16]],
       "place": {"approach":{"pause":["stop",435.8,433.6],"when":["chaucer-right-car",400.8,453],"frame":[-10,40,-4],"state":"Waiting to turn right into Chaucer Road."},"clear":{"pause":["stop",435.8,433.6],"when":["chaucer-right-car",442,426.8],"frame":[40,32],"state":"Still waiting to turn right."}},
       "like": "islay-island-1/hawthorn-right",
-      "names": {"blue car":"white car","Hawthorn Lane":"Chaucer Road"}},
+      "names": {"Check Hawthorn Lane is clear, then turn: the blue car had gone by":"Check Chaucer Road is clear, then turn: the white car had gone by, and the cars along the kerb past the junction are parked","blue car":"white car","Hawthorn Lane":"Chaucer Road"}},
     {"id": "queensway-right",
       "turn": "right",
       "title": "Emerging, right turn",

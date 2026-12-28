@@ -99,7 +99,7 @@
       "quiet": [[-324,84,18],[-345,95,14]],
       "place": {"approach":{"pause":["stop",-323.6,83.8],"when":["south-left-car",-344.5,94.7],"frame":[-45,40],"state":"At the end of Willis Wynd, at the edge of South Street."},"clear":{"pause":["stop",-323.6,83.8],"when":["south-left-car",-292.3,85.3],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"white car":"blue car","Main Street":"Langtongate"}},
+      "names": {"white car":"blue car","coming along Main Street from the right": "coming from the right", "on Main Street": "on the road", "Main Street was clear": "the road was clear"}},
     {"id": "easter-meeting",
       "turn": "right",
       "title": "Meeting traffic",
