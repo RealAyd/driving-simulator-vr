@@ -1,6 +1,7 @@
 import type {Location,Road,Seconds,SignalGroup,SimModule} from '../contracts';
 import {pointAtAlong,roadHalfWidth} from './roadGeometry';
 import {dividerOf} from './roadLanes';
+import {follows} from './signalLines';
 import type {TemporaryLights} from './roadworks/lights';
 
 /**
@@ -35,6 +36,8 @@ export interface LiveStop{
    * that comes to the line may be (metres). */
   lane:{x:number;z:number};reach:number;
   state:Aspect;
+  /** Those of a set with the same number are green together. */
+  stage:number;
 }
 
 /** The least a way may be from the middle of a stop line and still come to it (metres). */
@@ -53,6 +56,8 @@ const parting=(a:LiveStop,b:LiveStop):boolean=>{
   const x=b.lane.x-a.lane.x,z=b.lane.z-a.lane.z,fx=Math.sin(a.heading),fz=-Math.cos(a.heading),left=x*fz-z*fx,off=Math.atan2(Math.sin(b.heading-a.heading),Math.cos(b.heading-a.heading));
   return left>1.5&&left<12&&Math.abs(x*fx+z*fz)<8&&off<0&&off>-PARTING;
 };
+/** A second line of a set this near beyond the first (metres), and nobody waits between them. */
+const NEXT_LINE=25;
 /** A held set's every stop green. */
 const ALL_GREEN=-2;
 /** Two ways into a set face each other when their headings are more than this far apart (cosine: 120°). */
@@ -64,6 +69,8 @@ export class TrafficSignals implements SimModule{
   readonly id='traffic-signals';
   readonly stops:LiveStop[]=[];
   private readonly sets:Array<{group:SignalGroup;offset:number;cycle:number;segments:Segment[];stages:number[];stops:LiveStop[];
+    /** The lines just before each one on the same way in. */
+    firsts:number[][];
     /** At roadworks: held at the end of a red for all while somebody is still between the lines, and for how long now (seconds). */
     waits?:TemporaryLights;held?:number;from?:number}>=[];
   private time=0;
@@ -80,7 +87,7 @@ export class TrafficSignals implements SimModule{
         // The middle of the lanes this way: left of travel is (hz, −hx).
         const half=roadHalfWidth(road),from=road.oneway?-half:dividerOf(road)*s.dir,off=(half+from)/2;
         live.push({id:`${group.id}-${i}`,group:group.id,road,along:s.along,dir:s.dir,line:s.line,x:p.x,z:p.z,heading:Math.atan2(hx,-hz),
-          lane:{x:p.x+hz*off,z:p.z-hx*off},reach:Math.max(AT_LINE,(half-from)/2+.3),state:'red'});
+          lane:{x:p.x+hz*off,z:p.z-hx*off},reach:Math.max(AT_LINE,(half-from)/2+.3),state:'red',stage:0});
       });
       // Stages: approaches along one line together (headings within about 30° of every other in the stage, either
       // way along the line).
@@ -106,7 +113,7 @@ export class TrafficSignals implements SimModule{
         if(!split.includes(left)){axes.splice(left,1);split.forEach((k,n)=>{if(k>left)split[n]=k-1})}
       }
       if(works){axes.length=live.length;live.forEach((_,i)=>{split[i]=i})}
-      const stages=split;
+      const stages=split;live.forEach((s,i)=>{s.stage=split[i]!});
       const segments:Segment[]=[];
       let t=0;
       const push=(dur:number,stage:number,aspect:Aspect)=>{t+=dur;segments.push({until:t,stage,aspect})};
@@ -119,7 +126,8 @@ export class TrafficSignals implements SimModule{
       if(group.kind==='crossing'||group.crossings.length>0)push(PEOPLE[group.kind],-1,'red');
       // Each set at its own point in the cycle (fixed per set, so an attempt can be repeated).
       const offset=(g*37.3)%t;
-      this.sets.push({group,offset,cycle:t,segments,stages,stops:live,...(works?{waits:works,held:0,from:offset}:{})});
+      const firsts=live.map((b,j)=>works?[]:live.flatMap((a,i)=>i!==j&&Math.abs(a.x-b.x)<NEXT_LINE+1&&Math.abs(a.z-b.z)<NEXT_LINE+1&&follows(location,a,b,NEXT_LINE)?[i]:[]));
+      this.sets.push({group,offset,cycle:t,segments,stages,stops:live,firsts,...(works?{waits:works,held:0,from:offset}:{})});
       this.stops.push(...live);
     });
     this.update(0,true);
@@ -172,7 +180,13 @@ export class TrafficSignals implements SimModule{
     for(const [k,set] of this.sets.entries()){
       const green=this.held.get(k),t=(this.time+set.offset)%set.cycle,at=Math.max(0,set.segments.findIndex(s=>t<s.until)),seg=set.segments[at]!;
       const want=set.stops.map((_,i):Aspect=>green?(green.includes(ALL_GREEN)?!this.keptRed.has(set.stops[i]!):green.includes(set.stages[i]!))?'green':'red':seg.stage===set.stages[i]?seg.aspect:'red');
+      // (Two lines on one way in, close together: whoever is let over the first is let over the second too. Red beyond the first's green, the
+      // road bending between them, it filled the room there: Barrow 1, 57 s. And it changes once the first is red, for those on their way
+      // between them: one stopped at it on the crossing, and it and the pedestrian stood for each other. Belfast 1, Boucher Road.)
+      const own=[...want];
+      set.firsts.forEach((firsts,i)=>{for(const k of firsts)if(own[i]!=='green'&&(own[k]==='green'||own[k]==='red-amber'))want[i]=own[k]!});
       set.stops.forEach((stop,i)=>{
+        if(!jump&&stop.state==='green'&&want[i]!=='green'&&set.firsts[i]!.some(k=>set.stops[k]!.state==='green'||set.stops[k]!.state==='amber')){this.shown.set(stop,(this.shown.get(stop)??0)+dt);return}
         const to=jump?want[i]!:this.change(set.stops,want,i,(this.shown.get(stop)??0)+dt,green?Infinity:seg.until-t,!set.waits||this.through(set.waits,set.stops,stop,!!green));
         this.shown.set(stop,jump?green?0:t-(set.segments[at-1]?.until??0):to===stop.state?(this.shown.get(stop)??0)+dt:0);
         stop.state=to;
