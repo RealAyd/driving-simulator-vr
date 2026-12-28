@@ -637,5 +637,12 @@
   "stockton-road-422092233": {"node": 4232499352, "along": 1.6, "long": 21.1, "lights": "out"},
   "toll-house-road-502115342": {"node": 275032989, "along": 1.6, "long": 17.8, "lights": "out"},
   "toll-house-road-675851442": {"node": 4926950660, "along": 1.6, "long": 11.1, "lights": "out"},
-  "newhailes-road-1459380578": {"node": 9342163834, "along": 14.5, "long": 19.5, "lights": "out"}
+  "newhailes-road-1459380578": {"node": 9342163834, "along": 14.5, "long": 19.5, "lights": "out"},
+  "ordnance-road-8787563": {"node": 7483503633, "along": 1.6, "long": 716.1, "lights": "out"},
+  "hertford-road-228960025": {"node": 590810, "along": 12.4, "long": 20.4, "lights": "out"},
+  "hertford-road-800194050": {"node": 4293640952, "along": 1.6, "long": 12.4, "lights": "out"},
+  "forty-hill-1391731324": {"node": 7576093327, "along": 1.6, "long": 4.2, "lights": "alone"},
+  "dearsley-road-320848723": {"node": 1813517751, "along": 1.6, "long": 28.6, "lights": "out"},
+  "dearsley-road-320848726": {"node": 3274980248, "along": 1.6, "long": 20.8, "lights": "out"},
+  "southbury-road-659494806": {"node": 6174627590, "along": 6.4, "long": 57.9}
 }
