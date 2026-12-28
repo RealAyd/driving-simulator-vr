@@ -22,7 +22,7 @@ Exception, the owner's decision: the home screen keeps its line ("Learn Faster /
 ## Commands
 
 ```sh
-npm run build          # typecheck, check public/routes is up to date, build to dist-sim
+npm run build          # typecheck, check public/routes is up to date, build to dist-sim, draw every set's way (tools/routes/shapes.mjs)
 npm run sets           # write public/routes after changing a route or a set
 npx vitest run         # unit and server tests
 npm run build:server   # server typecheck + build
