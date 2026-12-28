@@ -89,7 +89,7 @@
     {"id": "saint-catherines-right",
       "turn": "right",
       "title": "Right turn across oncoming traffic",
-      "where": "Saint Catherine's Road, right into Saint Catherine's Road",
+      "where": "Saint Catherine's Road, right into the side road",
       "instruction": "Take the next road on the right, please.",
       "instructAt": [-1537.6,-327.2],
       "starts": [["saint-catherines-right-car",-1537.6,-327.2,0]],
