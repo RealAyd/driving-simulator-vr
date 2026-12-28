@@ -1135,6 +1135,8 @@ export class Traffic implements SimModule{
     }
     return out;
   }
+  /** What is parked within reach of a way looked at from here. */
+  private parkedRound(p:Vec2):TrafficOptions['parked']{return this.options.parked.filter(q=>Math.abs(q.x-p.x)<THROUGH_REACH&&Math.abs(q.z-p.z)<THROUGH_REACH)}
   /** How far left of the middle of the road one drives at a point of it: in its lane, or as far out as takes it by what is parked there or just ahead. */
   private outRound(p:Vec2&{dir:Vec2},lane:number,car:{halfWidth:number;halfLength:number},parked:TrafficOptions['parked']):number{
     let lat=lane;
@@ -1225,9 +1227,8 @@ export class Traffic implements SimModule{
       // (One held is let on only with a little more room. Its way and the learner's just about 2.6 m apart, the answer changed several times a
       // second, and at each "never" it crept on, until it stood in the circle with nothing to hold it: Malton 1, Peasey Hills Road.)
       // (Out round what is parked along it: a car's way kept it clear in its lane of the question's own, coming the other way; it pulled out by a
-      // parked car, into that one's lane, and the two stood nose to nose at the junction, a queue behind it. Edinburgh Currie 4, Bedford 3.)
-      const at=d.car.pose.position,parked=this.options.parked.filter(q=>Math.abs(q.x-at.x)<THROUGH_REACH&&Math.abs(q.z-at.z)<THROUGH_REACH);
-      d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH,parked),d.car,d.car.speed,Math.max(d.leg.cruise*.8,1),d.goes==='meets'?HELD_APART:0);d.goesAge=0;
+      // parked car, into that one's lane, and the two stood nose to nose at the junction, a queue behind it. Edinburgh Currie 4.)
+      d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH,this.parkedRound(d.car.pose.position)),d.car,d.car.speed,Math.max(d.leg.cruise*.8,1),d.goes==='meets'?HELD_APART:0);d.goesAge=0;
       // (Its lights red: it will not be through before anyone.)
       if(d.goes==='before'&&d.red)d.goes='meets';
     }
@@ -1625,10 +1626,11 @@ export class Traffic implements SimModule{
       }
     }
     // Any other at a junction kept clear: by a way that never comes near the learner's or a scenario road user's, where
-    // there is one (it then goes on through, rather than wait at the edge).
-    if(!leading&&this.options.ways&&this.inQuiet(end)){
-      const size=sizeOf(kind);
-      const ways=pick.map(o=>{const to=o.make(),d={leg,s:Math.max(0,leg.lengths.at(-1)!-20),upcoming:to} as unknown as Driver;return {to,goes:this.meeting(this.wayAhead(d,THROUGH_REACH),size,leg.cruise,Math.max(leg.cruise,1))}});
+    // there is one (it then goes on through, rather than wait at the edge). (One leading the learner, too, with no way straight on: it turned
+    // by lot into the road the question's own came along, round a parked car, and the two stood nose to nose. Lanark 5, Quarryknowe.)
+    if(this.options.ways&&this.inQuiet(end)){
+      const size=sizeOf(kind),parked=this.parkedRound(end);
+      const ways=pick.map(o=>{const to=o.make(),d={leg,s:Math.max(0,leg.lengths.at(-1)!-20),upcoming:to,car:size} as unknown as Driver;return {to,goes:this.meeting(this.wayAhead(d,THROUGH_REACH,parked),size,leg.cruise,Math.max(leg.cruise,1))}});
       const by=ways.filter(w=>w.goes==='never'),from=by.length?by:ways;
       return this.inItsLane(leg,from[Math.floor(this.rand()*from.length)]!.to,kind,learner);
     }
