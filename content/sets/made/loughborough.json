@@ -1,0 +1,54 @@
+{
+ "centre": "loughborough",
+ "scene": "loughborough-route-1",
+ "had": 2,
+ "made": 4,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "loughborough-5",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "solidWays",
+     "what": [
+      "× loughborough-5 11769ms",
+      "AssertionError: expected [ Array(1) ] to deeply equal []"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "loughborough-6",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "arrivals",
+     "what": [
+      "7.1 loughborough-6             leicester-lights/green: Traffic lights, right turn  leicester-lights-pedestrian 6 m ahead, 1 m right, 0 m/s"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "loughborough-5",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "solidWays",
+     "what": [
+      "× loughborough-5 10594ms",
+      "AssertionError: expected [ Array(1) ] to deeply equal []"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "loughborough-5",
+   "why": "taken out after it was made: looked at: the lights have turned green, but the person crossing is not in front of the car, 1.4 m to the left and leaving (jubilee-lights)"
+  }
+ ],
+ "minutes": 271,
+ "on": "169b1eda9"
+}
