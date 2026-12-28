@@ -1,5 +1,5 @@
 import type {Block,Location,Vec2} from '../contracts';
-import {RoadNetwork} from '../test/route';
+import {RoadNetwork,type Route} from '../test/route';
 import {planLanes,routeLanePath,type Told} from '../test/routePath';
 import {pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {junctionMouths} from '../world/junctionControls';
@@ -24,11 +24,13 @@ import {shifted,toKerb} from './shifts';
 import type {DecisionRoute} from './route';
 
 /** The roads a route drives, in order: planned through its points, as a mock test route is. */
-function routeLegs(place:Location,route:DecisionRoute){
+function*routeLegsSteps(place:Location,route:DecisionRoute):Steps<Route|null>{
   const net=new RoadNetwork(place),start=net.locate(route.start.x,route.start.z,route.start.headingDeg*Math.PI/180);
   // (Searched as far as a long route needs: a test route runs to several kilometres.)
-  return start&&net.planThrough(start,route.through,20,PLAN_REACH);
+  yield;
+  return start&&(yield*net.planThroughSteps(start,route.through,20,PLAN_REACH));
 }
+const routeLegs=(place:Location,route:DecisionRoute)=>inOneGo(routeLegsSteps(place,route));
 
 type Planned=ReturnType<typeof routeLegs>;
 
@@ -58,7 +60,7 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
 }
 /** The same with places to pause: seconds of work on a slow phone, done while the loading screen is up. */
 export function*decisionPathSteps(place:Location,route:DecisionRoute,parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>=[]):Steps<Vec2[]|null>{
-  const planned=routeLegs(place,route);
+  const planned=yield*routeLegsSteps(place,route);
   if(!planned)return null;
   yield;
   // (Round what is parked. An island's posts are inLane's: steered a metre clear of each, the car was over the middle line.)

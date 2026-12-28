@@ -523,7 +523,9 @@ export class RoadNetwork{
    * shortest search, then planned as a test route (the examiner's words, the legs to steer), carrying on up to 80 m
    * past the last point. Null when the points cannot be reached in that order (one-way streets kept to).
    */
-  planThrough(start:RoadPos,through:readonly Vec2[],near=20,reach=4000):Route|null{
+  planThrough(start:RoadPos,through:readonly Vec2[],near=20,reach=4000):Route|null{return all(this.planThroughSteps(start,through,near,reach))}
+  /** The same with places to pause. */
+  *planThroughSteps(start:RoadPos,through:readonly Vec2[],near=20,reach=4000):Steps<Route|null>{
     // Points of `through` from index `wp` passed driving `road` one way from `a` to `b` (how many).
     // (A road nowhere near the next point passes none: told from the box round it, without walking along it.)
     const boxes=new Map<Road,[number,number,number,number]>();
@@ -549,7 +551,7 @@ export class RoadNetwork{
     // (Kept in order as each is put in, after those that cost the same: sorting them all again each time took seconds.)
     const put=(s:State)=>{let a=0,b=open.length;while(a<b){const m=(a+b)>>1;if(open[m]!.cost<=s.cost)a=m+1;else b=m}open.splice(a,0,s)};
     while(open.length){
-      const s=open.shift()!;
+      const s=open.shift()!;yield;
       if(s.cost>reach)break;
       const L=len(s.pos.road),toEnd=s.pos.dir>0?L:0;
       if(passes(s.pos.road,s.pos.dir,s.pos.along,toEnd,s.wp)===through.length){
