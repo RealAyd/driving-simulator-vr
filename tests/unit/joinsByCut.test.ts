@@ -1,7 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
-import {junctionMouths} from '../../src/world/junctionControls';
+import {junctionMouths,mouthLine} from '../../src/world/junctionControls';
+import {roadHalfWidth,sampleRoad} from '../../src/world/roadGeometry';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
@@ -25,6 +26,14 @@ describe('a side road that comes out on another just by where the map cuts that 
   });
   it('not the way out of a roundabout, whose traffic goes on (Folkestone, Bouverie Road West)',async()=>{
     for(const file of ['scenes/folkestone-route-1','centres/folkestone'])expect(lined(await place(file)).has('mouth-bouverie-road-west-1431674618-end'),file).toBe(false);
+  });
+  it('its line runs along the main road as that goes on past the cut, across nobody\'s way there (Stirling, Park Avenue)',async()=>{
+    const l=await place('centres/stirling'),m=lined(l).get('mouth-park-avenue-106331560-end')!,line=mouthLine(m,0,1,0,40).flat();
+    expect(line.length).toBeGreaterThan(2);expect(m.main2).toBeTruthy();
+    for(const r of [m.main,m.main2!])for(const q of line)expect(sampleRoad(r,q.x,q.z).distance,r.name).toBeGreaterThan(roadHalfWidth(r)-.3);
+  });
+  it('none beside a roundabout cut off by the edge of the map (Eastbourne, Lottbridge Drove)',async()=>{
+    expect(lined(await place('centres/eastbourne')).has('mouth-lottbridge-drove-150275278-end')).toBe(false);
   });
   it('not where both are one street (a turning head, a bend), nor where the road it meets has lights there',async()=>{
     const l=await place('scenes/goodmayes-london-route-1'),id='mouth-holly-lane-673004856-end',main=lined(l).get(id)!.main,end=l.roads.find(r=>r.id==='holly-lane-673004856')!.centreline.at(-1)!;
