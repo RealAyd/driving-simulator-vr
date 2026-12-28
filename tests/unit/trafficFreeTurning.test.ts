@@ -1,0 +1,26 @@
+import {expect,it} from 'vitest';
+import {centreMap} from '../../src/generator/centreMaps';
+import {auditDrive} from '../stress/freeDriveAudit';
+import {openFreeDrive} from './freeDrivePlace';
+
+/** What a free drive of so many seconds touches, for each of these patterns of everyday traffic. */
+const touched=async(centre:string,patterns:readonly number[],seconds:number)=>{
+  const fd=await openFreeDrive(centre,centreMap(centre));
+  return patterns.flatMap(k=>auditDrive(fd,k,seconds).faults.filter(f=>/road user/.test(f.what)).map(f=>`${k}: ${f.what} ${f.where}`));
+};
+
+it('a car turning right waits clear of the learner coming the other way (Penzance, Penalverne Place)',async()=>{
+  expect(await touched('Penzance',[1],35)).toEqual([]);
+},120_000);
+
+it('one at its give way line does not set off as the learner turns in by its nose (Leeds, Brander Approach)',async()=>{
+  expect(await touched('Leeds (The Old Fire Station)',[1,2],25)).toEqual([]);
+},120_000);
+
+it('the free drives\' own driver sees one coming the way it is about to turn (Omagh, Mullaghmenagh Park Road)',async()=>{
+  expect(await touched('Omagh',[1,2],25)).toEqual([]);
+},120_000);
+
+it('one waits short of where a road parts in two at a point for the learner coming out of the other half (Exeter LGV, Yeoford Way)',async()=>{
+  expect(await touched('Exeter LGV',[1],37)).toEqual([]);
+},120_000);
