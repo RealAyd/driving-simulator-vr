@@ -1,6 +1,6 @@
-commit dbc00e6faed248d4674faaff7b20af75537e476b
+commit 7baf80b65d38a125a4f688b23754550c4173dbf9
 before 449e171286fda85e5579d39e09cd099a6cc01d0f
-routes rhyl-1,lanark-6,pinner-london-1,stevenage-1,barnet-london-1,hereford-1,cumnock-4,cumnock-5,irvine-6,irvine-2,knaresborough-1,norwich-peachman-way-1,gateshead-1,bedford-6,lowestoft-mobbs-way-6,pwllheli-1,bedford-3,hendon-london-1,loughborough-6
+routes newton-abbot-6,inverness-longman-drive-3,yeading-london-2
 checks 0
 others round
 machines 14
