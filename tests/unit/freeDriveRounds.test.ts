@@ -95,4 +95,12 @@ describe('a free drive with no signal given',()=>{
     expect(Math.max(...each)).toBe(1);
     expect(each.at(-1)).toBe(0);
   },120_000);
+  it('works out a way along more than a kilometre of road without going over all that is parked at every point of it (felt as a hitch: Chichester)',async()=>{
+    const {net,kerb,furniture}=await openFreeDrive('Chichester',centreMap('Chichester'));let read=0;
+    // (What is parked, each look at one counted.)
+    const parked=[...kerb,...furniture].map(c=>Object.defineProperty({...c},'x',{enumerable:true,get(){read++;return c.x}})),assist=new FreeDriveAssist(net,parked,LEARNER_CAR);
+    assist.update({position:{x:1511,y:0,z:-902},heading:-.04},'off',9);
+    expect(assist.assist.length).toBeGreaterThan(1000);
+    expect(read/parked.length).toBeLessThan(400);
+  },120_000);
 });

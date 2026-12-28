@@ -67,8 +67,12 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
   // cut the corner over the island's kerb. Moved 1 m right where Avonmouth Road narrows to one lane east of Cook Street
   // (the line kept to the left kerb).
   shifts:[{from:p(-601.1,-160.2),to:p(-608.0,-127.9),left:0.64},{from:p(232,-681.3),to:p(224.3,-678.4),left:1.2},{from:p(-324,1090.5),to:p(-317,1090),left:-1}],
+  // (The bend of Merebank Road with cars parked at its kerb, room for one: a queue coming the other way met the white car there, going on ahead of
+  // the learner's car after the first question, and neither had room to let the other by for a minute and a half. They wait beyond it, from when the
+  // learner is out on the road: sooner, a cyclist came by as "go" was asked. And out of the roundabout nobody comes at them where the two ways meet.)
+  clear:[{x:686,z:-1099,radius:34,from:p(549.4,-969),to:p(706.7,-1124.6)},{x:754,z:-1176,radius:14,from:p(655.8,-1061),to:p(747,-1176.4)}],
   actors:[
-    {id:'merebank-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEREBANK_CAR)},
+    {id:'merebank-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEREBANK_CAR),signals:[{from:p(759.5,-1196.8),to:p(759.6,-1267.9),side:'left'}]},
     {id:'ring-car',name:'green car',colour:'#16a34a',speed:8,path:pts(RING_CAR)},
     {id:'kwl-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(KWL_CAR)},
     // Along Saint Andrews Road from behind the car at the kerb, past it, and on south.

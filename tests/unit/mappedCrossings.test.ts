@@ -1,6 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
 import {pointAtAlong} from '../../src/world/roadGeometry';
+import {addMappedCrossings} from '../../src/contracts/mappedCrossings';
 import {oneStopLine} from '../../src/world/signalLines';
 
 const node=(m:string):Promise<any>=>import(/* @vite-ignore */ m);
@@ -43,9 +44,34 @@ describe('signal crossings the map has near the end of a piece of road',()=>{
     oneStopLine(without);
     expect(on(without,c.roadId)).toHaveLength(1);
   });
+  it.each([
+    ['tottenham-route-1','signal-8274235894'],
+    ['wanstead-london-route-1','signal-2751086031'],
+  ])('%s: one at a junction whose lights stand further off, or are put there from the map, is in their set and gets no line more',async(scene,id)=>{
+    const l=parseLocation(await raw(scene)),sets=l.signals.filter(g=>g.crossings.includes(id)),road=l.crossings.find(c=>c.id===id)!.roadId;
+    expect(sets.map(g=>g.kind)).toEqual(['junction']);
+    const before=on(l,road).length;
+    oneStopLine(l);
+    expect(l.signals.filter(g=>g.crossings.includes(id))).toHaveLength(1);
+    expect(on(l,road).length).toBeLessThanOrEqual(before);
+  });
   it('is never there twice',async()=>{
     const once=parseLocation(await raw('gillingham-route-1')),twice=parseLocation(structuredClone(once));
     expect(twice.crossings.length).toBe(once.crossings.length);
     expect(twice.signals.map(g=>g.stops.length)).toEqual(once.signals.map(g=>g.stops.length));
+  });
+});
+
+describe('more than one on a road',()=>{
+  it('each is put where the road is as long as the map had it',async()=>{
+    const {default:mapped}=await import('../../content/crossings.json'),two=Object.entries(mapped).find(([,v])=>Array.isArray(v)&&v.length>1);
+    expect(two).toBeDefined();
+    const [road,list]=two! as unknown as [string,Array<{node:number;along:number;long:number}>];
+    const place=await raw('barry-route-1');
+    // (Another place may have the road cut shorter: only those written for that length.)
+    for(const long of new Set(list.map(c=>c.long))){
+      place.roads=[{...place.roads[0]!,id:road,oneway:false,centreline:[{x:0,z:0},{x:long,z:0}]}];place.crossings=[];place.signals=[];
+      expect(addMappedCrossings(place).crossings.map(c=>[c.id,c.along])).toEqual(list.filter(c=>Math.abs(c.long-long)<=.6).map(c=>[`signal-${c.node}`,c.along]));
+    }
   });
 });
