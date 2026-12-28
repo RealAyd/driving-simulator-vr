@@ -597,10 +597,11 @@ export class DecisionRunner{
    */
   private withTurns(rings:DecisionRunner['leaves'],turns:readonly WayTurn[]):DecisionRunner['leaves']{
     type Lit={from:number;to:number;side:'left'|'right'};
-    const answers:Lit[]=[],asks:number[]=[],spans=this.route.challenges.map(c=>{
+    const answers:Lit[]=[],asks:number[]=[],ahead:number[]=[],spans=this.route.challenges.map(c=>{
       const at=c.stages.map(st=>this.s(c.place[st.id]!.pause.at));let now:Omit<Lit,'to'>|undefined;
       for(const [i,st] of c.stages.entries()){
         if(asksSignal(st))asks.push(at[i]!);
+        if(FOLLOWS_ROAD.test(c.instruction))ahead.push(at[i]!);
         const side=[...st.accepted[0]??[]].reverse().map(a=>ACTION_SIGNAL[a]).find(Boolean);
         if(!side||side===now?.side)continue;
         if(now)answers.push({...now,to:at[i]!});
@@ -614,8 +615,9 @@ export class DecisionRunner{
     const own=turns.flatMap(t=>{
       if(answers.some(a=>a.side===t.side&&a.from<=t.at+TURN_NEAR&&a.to>=t.at-ENDS_BY))return [];
       if((t.by<BENDS_ON||t.unsaid)&&spans.some(c=>c.ahead&&c.from-TURN_NEAR<=t.at&&c.to+TURN_NEAR>=t.at))return [];
+      // (Off by the next question that asks for a signal, or says to follow the road ahead. Boston 1, the zebra as the bend ends.)
       const before=[...answers,...rings.filter(r=>r.side!==t.side&&(r.on===undefined||r.on<t.at))].filter(a=>a.from<t.at).map(a=>a.to);
-      const from=Math.max(t.from,...before),to=Math.min(t.to,...asks.filter(a=>a>t.at));
+      const from=Math.max(t.from,...before),to=Math.min(t.to,...[...asks,...ahead].filter(a=>a>t.at));
       return from<to?[{from,to,side:t.side,turn:t.at}]:[];
     });
     return [...rings,...own];
