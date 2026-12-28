@@ -45,8 +45,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'crowley-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-624.3,530.6)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-677.1,519.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Crowley Way, the crossing before the St Andrews roundabout just ahead, at red.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'kwl-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-454.1,-858.9)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction to turn right into Kings Weston Lane. The lights are green.'}}
+  'kwl-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-468.1,-805.8)},when:{actor:'sta-car',at:p(-449.8,-878.8)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Kings Weston Lane lights on green.'}}
 };
 
 export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -76,7 +76,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
     {id:'mini-car',name:'yellow car',colour:'#facc15',speed:7,path:pts(MINI_CAR)},
     // On the crossing over Crowley Way, from the pavement on the car's left across to the central reserve.
     {id:'crowley-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-677.7,522.4],[-677.4,521],[-677.1,519.5],[-676.8,517.9],[-676.5,516.3],[-676.2,514.8],[-675.9,513.4]])},
-    {id:'sta-car',name:'grey car',colour:'#6b7280',speed:10,path:pts(STA_CAR)}
+    {id:'sta-car',name:'grey car',colour:'#6b7280',speed:8,path:pts(STA_CAR)}
   ],
   challenges:[
     {
@@ -535,8 +535,9 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       where:'Saint Andrews Road at the Kings Weston Lane lights, right into Kings Weston Lane',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-502.5,-653.9),
-      // (Set going as the car comes up to the lights, so it comes over the junction as the car waits to turn.)
-      starts:[{actor:'sta-car',at:p(-502.5,-653.9),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 45 m short of where the two would meet, it is still 6 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'sta-car',at:p(-494.8,-699.2),delay:0}],
       lights:p(-465.9,-815.7),lightsAll:true,
       endAt:p(-378.9,-818.3),
       // (And the right turn from Merebank Road's arm on the way back, kept clear until the car is round it: in traffic,
