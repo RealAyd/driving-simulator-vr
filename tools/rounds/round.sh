@@ -5,6 +5,8 @@
 # <list>: a set on each line. <folder>: made if it is not there; started again with the same one, it goes on where it stopped.
 # It works in a checkout of its own in <folder>/tree. KINDS="p4 p14 skip own" (own: the app's own traffic) unless said otherwise.
 # The bench rules are judged on, patterns nobody mended a set for: KINDS="p52 p61 p77" with tools/rounds/blind-55.txt.
+# The last round: KINDS="own" with own-<session>.txt, the sets on offer in four parts of the same length (p4, p14 and Skip: tools/final-pass).
+# (Results stay on the machine: this repository is public, and tables of drives go by message.)
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 commit=$1 list=$(realpath "$2"); mkdir -p "$3/logs"; out=$(realpath "$3"); at=${4:-3}
