@@ -1,6 +1,6 @@
 name: Light drives
 
-# For this branch only, and taken out again before its last commit: the sets in places where a stop line moves, driven.
+# For this branch only, and taken out again before its last commit: the sets in places where a stop line moves, driven, all three lots together.
 on:
   push:
     branches: [claude/looks-pavements]
