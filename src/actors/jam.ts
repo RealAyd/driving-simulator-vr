@@ -46,12 +46,15 @@ export class Jam{
 export const lastSeconds=(stood:number):boolean=>stood>JAM_AFTER-LAST_SECONDS;
 
 /** Whoever holds the one that holds this one, and so on: the head of a jam. (Two or more in a ring: the last of them.) `why`: what
- * each is waiting for; undefined: nobody about. */
-export function headOf(id:string,why:(id:string)=>string|undefined):string{
-  const met=new Set([id]);
+ * each is waiting for; undefined: nobody about. `queued`: whether one stands behind the learner. Where it all comes back to the learner
+ * by the queue behind them, it is the one waited for in that queue, not the first of it, who cannot go before the learner does: asked
+ * first, that one lost 8 s of the time there is, the learner stood 47 s (Gosforth 1, Winchester 1). */
+export function headOf(id:string,why:(id:string)=>string|undefined,queued:(id:string)=>boolean=()=>false):string{
+  const met=new Set([id]);let wanted=id;
   for(;;){
     const next=/^(?:behind|crossing|blocked by|facing|waiting for|letting|backing for) (\S+)/.exec(why(id)??'')?.[1];
-    if(!next||met.has(next)||why(next)===undefined)return id;
+    if(!next||met.has(next)||why(next)===undefined)return queued(id)&&queued(wanted)&&/^learner/.test(why(id)??'')?wanted:id;
+    if(!why(id)!.startsWith('behind '))wanted=next;
     met.add(id=next);
   }
 }
