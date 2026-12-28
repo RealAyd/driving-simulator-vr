@@ -252,7 +252,7 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(57.4,947.5),delay:0}],
       endAt:p(24.9,909.4),
       selfCancel:false,
-      quiet:[{x:25,z:909,radius:36}],
+      quiet:[{x:25,z:909,radius:36},{x:72,z:945,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(41.3,928.2)},frame:{yaw:-15,pitch:28},state:'On the road off Lisburn Road.'},
         stopped:{pause:{kind:'stop',at:p(24.9,909.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -308,7 +308,8 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(57.4,947.5),delay:0}],
       endAt:p(1.2,884.5),
       quietUntil:p(-31.4,906.4),
-      quiet:[{x:25,z:909,radius:42}],
+      // (And the corner the cyclist comes round: a row of cars going the other way there kept them, and the car stood at the kerb for them, 49 s.)
+      quiet:[{x:25,z:909,radius:42},{x:72,z:945,radius:18}],
       place:{
         check:{pause:{kind:'stop',at:p(24.9,909.4)},when:{actor:'cyclist',at:p(39.7,924.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},

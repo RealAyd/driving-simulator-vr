@@ -408,15 +408,15 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Invercauld Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-257.9,-525.4),
-      starts:[{actor:'invercauld-pedestrian',at:p(-257.9,-525.4),delay:0}],
-      endAt:p(-328.1,-455.7),
-      quietUntil:p(-352.0,-429.3),
-      quiet:[{x:-303,z:-482,radius:26},{x:-321,z:-462,radius:42}],
+      instructAt:p(-249.2,-533.9),
+      starts:[{actor:'invercauld-pedestrian',at:p(-249.2,-533.9),delay:0}],
+      endAt:p(-320.6,-465),
+      quietUntil:p(-352,-429.3),
+      quiet:[{x:-294.6,z:-490.6,radius:26},{x:-312.9,z:-470.7,radius:42}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-267.9,-518.3)},when:{actor:'invercauld-pedestrian',at:p(-301.3,-481.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-258,-525.4)},when:{actor:'invercauld-pedestrian',at:p(-292.9,-489.9)},frame:{yaw:0,pitch:28},
           state:'On Invercauld Road.'},
-        held:{pause:{kind:'stop',at:p(-291.3,-493.8)},when:{actor:'invercauld-pedestrian',at:p(-306.6,-486.0)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-282.3,-501.7)},when:{actor:'invercauld-pedestrian',at:p(-297.8,-494.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
