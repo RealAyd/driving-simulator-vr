@@ -662,5 +662,7 @@
   "a52-1380438326": {"node": 12779856634, "along": 4.6, "long": 38.2, "lights": "alone"},
   "springfield-road-388298194": {"node": 3915100594, "along": 5.5, "long": 37.4, "lights": "alone"},
   "patrick-street-1388660616": {"node": 27070963, "along": 1.6, "long": 5.9},
-  "haldane-avenue-21077414": {"node": 2324071097, "along": 1.6, "long": 51.6, "lights": "alone"}
+  "haldane-avenue-21077414": {"node": 2324071097, "along": 1.6, "long": 51.6, "lights": "alone"},
+  "auchincampbell-road-26794005": {"node": 3220378581, "along": 6.1, "long": 25.7, "lights": "alone"},
+  "muir-street-1390004696": {"node": 11415371429, "along": 5.5, "long": 21.8, "lights": "out"}
 }
