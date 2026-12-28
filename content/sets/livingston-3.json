@@ -78,7 +78,7 @@
       "quiet": [[669,92,18],[675,121,14]],
       "place": {"approach":{"pause":["stop",669.2,92.3],"when":["uphall-station-right-car",675.4,120.6],"frame":[60,40,4],"state":"At the end of South Village, at the edge of Uphall Station Road."},"clear":{"pause":["stop",669.2,92.3],"when":["uphall-station-right-car",645.1,69.2],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"Pumpherston Road was clear","The Burroughs and Church Road":"Pumpherston Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Pumpherston Road","Church Road":"Pumpherston Road","blue van":"red car","for the van":"for the red car"}},
+      "names": {"The Burroughs and Church Road were clear": "The road was clear", "on The Burroughs and Church Road": "on the road", "coming along Church Road from the left": "coming from the left", "comes along Church Road from the left": "comes from the left", "look left along Church Road": "look left along the road", "anything coming up The Burroughs": "anything coming up the road", "close, going on down The Burroughs in the lane": "close, in the lane", "blue van": "red car", "for the van": "for the red car"}},
     {"id": "uphall-station-pedestrian",
       "title": "Pedestrian stepping out",
       "where": "Uphall Station Road, someone stepping out",
