@@ -524,5 +524,6 @@
   "jewry-street-227656384": {"node": 1056724869, "along": 6.6, "long": 30.1, "lights": "out"},
   "thompson-avenue-101292017": {"node": 443959, "along": 1.6, "long": 45.9, "lights": "alone"},
   "windermere-drive-238195814": {"node": 2468229516, "along": 33.2, "long": 34.8, "lights": "alone"},
-  "woodgreen-drive-1556489154": {"node": 14156611315, "along": 1.6, "long": 33.6}
+  "woodgreen-drive-1556489154": {"node": 14156611315, "along": 1.6, "long": 33.6},
+  "the-parkway-1351009659": {"node": 8758161447, "along": 4.9, "long": 27.8, "lights": "alone"}
 }
