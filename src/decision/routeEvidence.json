@@ -4205,11 +4205,10 @@
   ]
  },
  "monmouth-4": {
-  "share": 0.51,
-  "known": 2,
+  "share": 0.63,
+  "known": 1,
   "challenges": [
-   "a40-roundabout",
-   "dixton-roundabout"
+   "dixton-pedestrian"
   ]
  },
  "monmouth-5": {
