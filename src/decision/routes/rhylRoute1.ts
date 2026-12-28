@@ -50,6 +50,8 @@ export const RHYL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:-503,z:71,headingDeg:221},
   through:pts([[-692,32],[-688,-194],[-567,-300],[-368,-221],[-10,-34],[213,70],[396,65],[692,28],[692,28],[396,65],[213,70],[-55,-62],[-357,-96],[-400,143],[-406,301],[-521,240],[-496,61]]),
   shifts:[{from:p(333.6,69.9),to:p(358.4,66.8),left:0.5}],
+  // The ends of Clwyd Avenue and Gamlin Street on Marsh Road: everyday cars came out there ahead of the car, and one was in the junction as the lights were asked about.
+  clear:[{x:-742,z:-129,radius:10,from:p(-722.4,-2.9),to:p(-749.2,-142.8)},{x:-683,z:-180,radius:10,from:p(-722.4,-2.9),to:p(-688.6,-195.2)}],
   actors:[
     {id:'victoria-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(VICTORIA_EMERGE_CAR)},
     {id:'vale-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(VALE_CROSSING_PEDESTRIAN)},

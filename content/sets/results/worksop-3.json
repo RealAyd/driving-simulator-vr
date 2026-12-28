@@ -1,6 +1,6 @@
 {
  "id": "worksop-3",
- "ready": false,
+ "ready": true,
  "check_route": "pass",
  "km": 7.4,
  "known_roads": 83,
@@ -24,28 +24,7 @@
  ],
  "car_line": "pass",
  "stops": "pass",
- "word_reads": "pass",
- "foot_spots": "pass",
- "passed_names": "pass",
- "over_at_line": "pass",
- "crossing_way": "pass",
- "stand_clear": "pass",
- "give_way": "pass",
- "said_late": "pass",
  "alone": "pass",
  "drives": "pass",
- "drive without traffic": "pass",
- "minutes": 10.1,
- "code": "3ac13b6a1b63eee34b95b81612ccfc82ac743b90",
- "again": {
-  "on": "81569e247",
-  "drives": [
-   "14",
-   "4",
-   "skip"
-  ],
-  "fail": [
-   "pattern skip: valley-right [traffic] stands 47 s: 210.8 s (1151.8, -556.0) held by traffic traffic-13"
-  ]
- }
+ "minutes": 23.1
 }

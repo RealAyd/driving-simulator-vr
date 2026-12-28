@@ -84,7 +84,7 @@
       "instructAt": [-397.7,421.1],
       "starts": [["willis-right-car",-397.7,421.1,0]],
       "endAt": [-473.1,325.4],
-      "quiet": [[-494,350,14],[-512,315,22],[-398,421,16]],
+      "quiet": [[-494,350,14],[-512,315,22],[-398,421,16],[-466,377,16]],
       "place": {"approach":{"pause":["stop",-493.7,349.8],"when":["willis-right-car",-512.3,314.8],"frame":[-10,40,-4],"state":"Waiting to turn right into Willis Road."},"clear":{"pause":["stop",-493.7,349.8],"when":["willis-right-car",-485.6,355.4],"frame":[40,32],"state":"Still waiting to turn right."}},
       "like": "islay-island-1/hawthorn-right",
       "names": {"blue car":"red car","Hawthorn Lane":"Willis Road"}},

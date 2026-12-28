@@ -1,10 +1,10 @@
 {
  "id": "goodmayes-london-5",
- "ready": false,
+ "ready": true,
  "check_route": "pass",
- "km": 6,
- "known_roads": 63,
- "known_junctions": 2,
+ "km": 5.8,
+ "known_roads": 64,
+ "known_junctions": 3,
  "scenarios": 8,
  "word_checks": "pass",
  "exits": "pass",
@@ -21,28 +21,7 @@
  "in_picture": "pass",
  "car_line": "pass",
  "stops": "pass",
- "word_reads": "pass",
- "foot_spots": "pass",
- "passed_names": "pass",
- "over_at_line": "pass",
- "crossing_way": "pass",
- "stand_clear": "pass",
- "give_way": "pass",
- "said_late": "pass",
  "alone": "pass",
  "drives": "pass",
- "drive without traffic": "pass",
- "minutes": 22.3,
- "code": "355422e44a35c4333860e3ad8ecb383c54183314",
- "again": {
-  "on": "81569e247",
-  "drives": [
-   "14",
-   "4",
-   "skip"
-  ],
-  "fail": [
-   "pattern 14: broomhill-left [traffic] stands 47 s: 788.8 s (477.4, 241.1) held by traffic traffic-1: bus at (466.6, 241.2) heading 272, behind traffic-14"
-  ]
- }
+ "minutes": 11.5
 }

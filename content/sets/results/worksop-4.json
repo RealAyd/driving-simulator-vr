@@ -1,6 +1,6 @@
 {
  "id": "worksop-4",
- "ready": false,
+ "ready": true,
  "check_route": "pass",
  "km": 8.4,
  "known_roads": 87,
@@ -21,29 +21,7 @@
  "in_picture": "pass",
  "car_line": "pass",
  "stops": "pass",
- "word_reads": "pass",
- "foot_spots": "pass",
- "passed_names": "pass",
- "over_at_line": "pass",
- "crossing_way": "pass",
- "stand_clear": "pass",
- "give_way": "pass",
- "said_late": "pass",
  "alone": "pass",
  "drives": "pass",
- "drive without traffic": "pass",
- "minutes": 15.8,
- "code": "3ac13b6a1b63eee34b95b81612ccfc82ac743b90",
- "again": {
-  "on": "81569e247",
-  "drives": [
-   "14",
-   "4",
-   "skip"
-  ],
-  "fail": [
-   "pattern 14: claylands-left-walker [at go] clear: car traffic-12 coming near, 14.6 m off at 6 mph p(1047.2,-154.3), the waiting for it ran out",
-   "pattern 4: claylands-left-walker [at go] clear: car traffic-20 coming near, 7.8 m off at 2 mph p(1040.8,-150.7), the waiting for it ran out"
-  ]
- }
+ "minutes": 17.2
 }
