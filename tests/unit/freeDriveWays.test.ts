@@ -7,12 +7,12 @@ import {centreMap} from '../../src/generator/centreMaps';
 import listed from '../../content/freeDriveWays.json';
 
 /**
- * Two free drives were over after about 550 m, the road at an end at the edge of the area, where another way goes on for longer: with no
+ * Some free drives were over after 550 to 970 m, the road at an end at the edge of the area, where another way goes on for longer: with no
  * signal on that one is taken (content/freeDriveWays.json). A signal for the way left out is followed all the same.
  */
-it('the free drives of Exeter LGV and Warwick go on past the road that soon runs out',async()=>{
+it('the free drives of Exeter LGV, Warwick, Rochdale and Rotherham go on past the road that soon runs out',async()=>{
   let signalled=0;
-  for(const [centre,least] of [['Exeter LGV',1500],['Warwick (Wedgenock House)',700]] as const){
+  for(const [centre,least] of [['Exeter LGV',1500],['Warwick (Wedgenock House)',700],['Rochdale (Manchester)',1500],['Rotherham',1500]] as const){
     const {place,start,net,kerb,furniture}=await openFreeDrive(centre,centreMap(centre)),assist=new FreeDriveAssist(net,[...kerb,...furniture],LEARNER_CAR),dt=1/60;
     let car:VehicleState={position:{...start.position},heading:start.heading,speed:0,steerAngle:0},metres=0,stood=0;
     for(let t=0;t<300&&metres<least&&stood<2;t+=dt){
