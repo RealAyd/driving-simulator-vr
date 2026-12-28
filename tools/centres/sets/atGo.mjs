@@ -5,11 +5,16 @@
 const FROM=3,FIRST=10,WIDE=1.9;
 /** Or there, or this far on, within so long at its speed (seconds); slower than STANDS (m/s) it waits for the learner. */
 const REACH=16,SOON=5,STANDS=.3;
+/** Held for the learner ("learner") and slower than this (m/s), it lets them go: "go" is right, for it and for whoever has come up behind it (comingNear.ts has the same). */
+const LETS=1;
 /** Coming along the lane the car turns into, this near its middle (metres; and so much more a metre off, as the road bends), it counts wherever it goes from there: nobody
- * at the line can know that it turns off just short of them. The car is in that lane once it has turned so far, and turns no more (radians). */
-const IN_LANE=2.5,BENDS=.08,INTO=26,TURNED=.7,STRAIGHT=.12;
+ * at the line can know that it turns off just short of them. Its own way does come up to there, though, this near (metres): one on another street that the lane's line,
+ * drawn straight back, happens to cross is none of theirs (Edinburgh Currie 6: a car on Kirkgate, 20 m behind Riccarton Mains Road). The car is in that lane once it has turned so far, and turns no more (radians). */
+const UP_TO=12,IN_LANE=2.5,BENDS=.08,INTO=26,TURNED=.7,STRAIGHT=.12;
 /** Leaving the same way as the car is to go (radians between them), at this or faster (m/s): no hindrance. */
 const SAME=Math.PI/3,LEAVES=1.5;
+/** How long a vehicle's known way is (metres). */
+const far_=way=>way.reduce((s,p,i)=>i?s+Math.hypot(p.x-way[i-1].x,p.z-way[i-1].z):0,0);
 const turn=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
 
 /**
@@ -20,7 +25,7 @@ const turn=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
 export function inTheWay(car,at,traffic,comingNear){
   const all=[];for(let d=FROM;d<=INTO+5;d+=.5){const p=at(d),q=at(d+1);all.push({d,x:p.x,z:p.z,h:Math.atan2(q.x-p.x,p.z-q.z)})}
   const mine=all.filter(m=>m.d<=REACH),i=all.findIndex((m,i)=>i+10<all.length&&turn(m.h,car.heading)>=TURNED&&turn(m.h,all[i+10].h)<=STRAIGHT),into=i<0?null:{x:all[i].x,z:all[i].z,h:all[i+10].h};
-  const speeds=new Map(traffic.map(q=>[q.id,q.speed])),out=[],say=(q,secs,what)=>out.push({id:q.id,kind:q.kind,secs,seen:near.has(q.id),text:`${q.kind} ${q.id} ${what}, ${Math.hypot(q.x-car.x,q.z-car.z).toFixed(1)} m off at ${(q.speed*2.237).toFixed(0)} mph p(${q.x.toFixed(1)},${q.z.toFixed(1)}), ${near.has(q.id)?'the waiting for it ran out':'not seen by the app'}`});
+  const lets=q=>/^learner/.test(q.why??'')&&q.speed<LETS,speeds=new Map(traffic.map(q=>[q.id,lets(q)?0:q.speed])),out=[],say=(q,secs,what)=>out.push({id:q.id,kind:q.kind,secs,seen:near.has(q.id),text:`${q.kind} ${q.id} ${what}, ${Math.hypot(q.x-car.x,q.z-car.z).toFixed(1)} m off at ${(q.speed*2.237).toFixed(0)} mph p(${q.x.toFixed(1)},${q.z.toFixed(1)}), ${near.has(q.id)?'the waiting for it ran out':'not seen by the app'}`});
   // (All the app would wait for, not only the first: each found is put far off, and it is asked again.)
   const near=new Set();for(let l=traffic,q;q=comingNear(car,at,l);l=l.map(o=>o.id===q.id?{...o,x:o.x+1e5,way:[]}:o))near.add(q.id);
   for(const q of traffic){
@@ -29,7 +34,7 @@ export function inTheWay(car,at,traffic,comingNear){
     const dx=q.x-car.x,dz=q.z-car.z,cx=Math.sin(car.heading),cz=-Math.cos(car.heading);if(dx*cx+dz*cz<0&&Math.abs(dx*cz-dz*cx)<1.2&&turn(q.heading,car.heading)<SAME)continue;
     let on=null;for(const m of mine){if(m.d>FIRST)break;for(let k=-half;k<=half;k+=.5)if(Math.hypot(q.x+fx*k-m.x,q.z+fz*k-m.z)<WIDE){on=m;break}if(on)break}
     if(on){if(turn(on.h,q.heading)>=SAME||q.speed<LEAVES)say(q,0,'on the first metres of its way');continue}
-    if(q.speed<STANDS)continue;
+    if(q.speed<STANDS||lets(q))continue;
     // (Queued behind one that stands: it comes no nearer.)
     const lead=/^behind (\S+)/.exec(q.why??'')?.[1];if(lead&&(speeds.get(lead)??1)<STANDS)continue;
     let far=-half,was=q,secs=null;
@@ -42,7 +47,11 @@ export function inTheWay(car,at,traffic,comingNear){
     const ahead=mine.find(m=>Math.hypot(m.x-q.x,m.z-q.z)<WIDE&&turn(m.h,q.heading)<SAME);if(ahead&&q.speed>=LEAVES)continue;
     if(secs===null&&into&&turn(q.heading,into.h)<SAME){
       const lx=Math.sin(into.h),lz=-Math.cos(into.h),ex=into.x-q.x,ez=into.z-q.z,back=ex*lx+ez*lz,side=Math.abs(ex*lz-ez*lx);
-      if(back>0&&side<IN_LANE+BENDS*back&&(back-half)/q.speed<=SOON)secs=Math.max(0,back-half)/q.speed;
+      // (Its way is known so far only: a fast one goes on straight from its end, as far as it still comes in that time.)
+      const way=[q,...q.way??[]],[u,v]=way.slice(-2),l=v?Math.hypot(v.x-u.x,v.z-u.z):0,more=l>.1?Math.max(0,q.speed*SOON+half-far_(way)):0;
+      for(let m=2;m<=more;m+=2)way.push({x:v.x+(v.x-u.x)/l*m,z:v.z+(v.z-u.z)/l*m});
+      const up=way.some(p=>Math.hypot(p.x-into.x,p.z-into.z)<=UP_TO);
+      if(up&&back>0&&side<IN_LANE+BENDS*back&&(back-half)/q.speed<=SOON)secs=Math.max(0,back-half)/q.speed;
     }
     if(secs!==null)say(q,secs,`on its way in ${secs.toFixed(1)} s`);
     else if(near.has(q.id))say(q,SOON,'coming near');
