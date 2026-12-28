@@ -142,9 +142,10 @@ export const mark=set=>createHash('sha256').update(JSON.stringify({...set,id:''}
 /** The three drives with everyday traffic (tests/unit/decisionDrive.centre.test.ts has the same three, and the same rules): the one most sets fail in first. */
 export const TRAFFIC=['4','14','skip'];
 
-/** One scenario practised by itself among everyday traffic (`seed`: its pattern; none: the app's own): what is wrong as it is asked to go. */
-export async function practised(K,route,id,seed){
+/** One scenario practised by itself among everyday traffic (`seed`: its pattern; none: the app's own): what is wrong as it is asked to go. `near`: given the nearest vehicle on the move at "go" (metres). */
+export async function practised(K,route,id,seed,near){
   const {E,D}=K,{place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=await D.asDriven(route),r=await D.drive({},as.challenges.findIndex(c=>c.id===id),30,seed,as);
+  near?.(Math.min(...r.pauses.filter(p=>p.at.stage.safe==='go').flatMap(p=>p.traffic.filter(q=>q.speed>=1).map(q=>Math.hypot(q.x-p.car.position.x,q.z-p.car.position.z)))));
   return r.pauses.flatMap(p=>pauseWrong(K,p,true,path)).filter(f=>f.check===AT_GO);
 }
 

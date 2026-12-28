@@ -3,7 +3,7 @@
 //
 //   node tools/centres/sets/turns.mjs <set ids, or files> --out <file> [--patterns app,1,2,4,7,14,3,5,21] [--part 1/3]
 //
-// All the turns in the first pattern (`app`: the app's own), then all in the next. A line each in <file>, DONE and FOUND; stopped, the same command carries on.
+// All the turns in the first pattern (`app`: the app's own), then all in the next. A line each in <file>, DONE (with the nearest vehicle on the move at "go") and FOUND; stopped, the same command carries on.
 // 20 to 60 seconds a turn, on one processor.
 import fs from 'node:fs';
 import {setEngine} from './engine.mjs';
@@ -17,8 +17,8 @@ const TURN=/emerging|leaving|right turn|left turn|roundabout|turn (?:left|right)
 let found=0;
 for(const p of P)for(const r of routes)for(const c of r.challenges){
   if(!TURN.test(c.title)||!c.stages.some(s=>s.safe==='go'&&c.place[s.id].pause.kind==='stop')||done.has(`${r.id} ${c.id} ${p}`))continue;
-  const l=await practised(K,r,c.id,p==='app'?undefined:+p);found+=l.length;
-  fs.appendFileSync(OUT,`${[...l.map(f=>`FOUND ${r.id} ${c.id} ${p}: ${f.text}`),`DONE ${r.id} ${c.id} ${p}`].join('\n')}\n`);
+  let near=Infinity;const l=await practised(K,r,c.id,p==='app'?undefined:+p,m=>near=m);found+=l.length;
+  fs.appendFileSync(OUT,`${[...l.map(f=>`FOUND ${r.id} ${c.id} ${p}: ${f.text}`),`DONE ${r.id} ${c.id} ${p} ${Number.isFinite(near)?`${near.toFixed(0)} m`:'-'}`].join('\n')}\n`);
 }
 console.log(`${routes.length} sets, ${found} times somebody in the way`);
 await E.vite.close();process.exit(found?1:0);
