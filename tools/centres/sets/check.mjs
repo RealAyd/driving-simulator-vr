@@ -30,9 +30,11 @@ const lines=(text,id)=>text.split('\n').filter(x=>x.startsWith(`${id}/`)||x.star
  * take), and what each said. A set they say nothing of is well only if the tool got to its end. */
 const said=new Map(),all=(tool,...a)=>{const k=[tool,...a].join(' ');if(!said.has(k))said.set(k,node(tool,...a));return said.get(k)},shared=f=>path.join(dir,`${f}-${ids[0]}-${ids.length}`);
 
-/** What the sheet may say of a good set, and why it is right all the same. */
+/** What the sheet may say of a good set, and why it is right all the same (and of which set, where it is true of that one only). */
 const REASONS=[
 [/^names "Select Drive": not a road in this scene$/,'the gear, not a road'],
+[/^says right, the car goes ahead \(-15°\)$/,'right out of the test centre on to Orion Way, which bends back to the left at once','kettering-2'],
+[/^names "Lord's Hill": not a road in this scene$/,"the place: Lord's Hill Centre, and its roundabout",'southampton-maybush-1'],
 ];
 
 for(const id of ids){
@@ -47,7 +49,7 @@ for(const id of ids){
     // (A set may be without one: choose.mjs.)
     note('pull_up_junctions',r.ok&&n<2&&l.length===n&&!bad.length,l.length===n&&n<2?bad:[`${n} pull-ups, ${l.length} looked at`])}
   {const r=all('tools/centres/review_sheet.mjs',...ids,'--out',shared('sheet')),l=fs.existsSync(`${shared('sheet')}/${id}.md`)?fs.readFileSync(`${shared('sheet')}/${id}.md`,'utf8').split('\n').filter(x=>x.startsWith('?? ')).map(x=>x.slice(3)):['no sheet'];
-    const left=l.filter(x=>!REASONS.some(([re])=>re.test(x)));note('review_sheet',r.ok&&!left.length,left);if(l.length>left.length)out.explained=l.filter(x=>!left.includes(x)).map(x=>`${x} (${REASONS.find(([re])=>re.test(x))[1]})`)}
+    const left=l.filter(x=>!REASONS.some(([re,,only])=>re.test(x)&&(!only||only===id)));note('review_sheet',r.ok&&!left.length,left);if(l.length>left.length)out.explained=l.filter(x=>!left.includes(x)).map(x=>`${x} (${REASONS.find(([re,,only])=>re.test(x)&&(!only||only===id))[1]})`)}
   {const r=all('tools/centres/sets/kerb.mjs',...ids),l=r.text.split('\n').filter(x=>x.startsWith(`${id}:`));note('kerbClear',l.length===1&&l[0]===`${id}: 0 parked cars in the way`,l.length?l:['not looked at'])}
   for(const [k,f,e] of [['vehicleWays','vehicleWays','WAYS'],['solidWays','solidWays','SOLID']]){const r=test(f,{[e]:id});note(k,r.ok,wrong(r.text))}
   {const r=test('arrivals',{ARRIVALS:id,OUT:tmp('arrivals')}),p=run('python3',['-I','tools/centres/arrivals.py',tmp('arrivals'),'--all']),l=p.text.split('\n').filter(x=>/^ {2,}[\d.-]+ /.test(x)).map(x=>x.trim());note('arrivals',r.ok&&p.ok&&!l.length,l);

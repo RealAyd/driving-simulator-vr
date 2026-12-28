@@ -120,6 +120,8 @@ export function drivenWrong(K,r,route,path,{traffic=false,skip=false,cut=false}=
 const SCREENS=[['phone',844,390,381],['computer',1280,720,345]].map(([name,w,h,panel])=>[name,{left:2*panel/w-1,right:1,bottom:-1,top:1-120/h},{halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*h/w)}]);
 /** Someone on foot is at least this high in the picture on a phone (pixels of its 390): smaller, they are not found at a first look. */
 const FOOT_HIGH=24;
+/** Questions published before there was such a rule, in sets that became data since: asked from where they always were. */
+const FOOT_BEFORE=new Set(['hendon-london-2/colindale-crossing','high-wycombe-1/cressex-zebra','southampton-maybush-1/green-lane-pedestrian','southampton-maybush-1/romsey-crossing']);
 /** Questions whose road user the app cannot get into its picture, on a phone or a computer, or not large enough. */
 async function unseen(K,route,run){
   const F=await K.E.L('/src/decision/framing.ts'),{place,layout}=await K.D.loadScene(route),tall=F.tallThings(place,layout),out=[];
@@ -131,7 +133,7 @@ async function unseen(K,route,run){
       if(name!=='phone')continue;
       const s=shot??F.ownShot(frame),[foot,top]=q.subject.up??[.1,1.6],on=y=>F.onScreen(F.shotEye(s),s.look,{x:q.subject.at.x,y,z:q.subject.at.z},F.lensOf(s,lens))?.y??0,high=Math.round((on(top)-on(foot))*390/2);
       K.sizes?.push({id:p.at.challenge.id,stage:p.at.stage.id,foot:!!q.subject.foot,high});
-      if(q.subject.foot&&high<FOOT_HIGH)out.push(fault(p.at.challenge.id,'picture',`${p.at.stage.id}: ${high} pixels high on a phone, under ${FOOT_HIGH}`))}
+      if(q.subject.foot&&high<FOOT_HIGH&&!FOOT_BEFORE.has(`${route.id}/${p.at.challenge.id}`))out.push(fault(p.at.challenge.id,'picture',`${p.at.stage.id}: ${high} pixels high on a phone, under ${FOOT_HIGH}`))}
   }
   return out;
 }
