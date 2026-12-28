@@ -600,6 +600,8 @@ const SHORT_OF_IT=2;
 /** The learner has stood in one place this long (seconds): whoever has too, within so far of its nose (metres), is in its way, whatever for. It is
  * then asked by the same rule, first when it has stood JAM_AFTER. */
 const STOOD_LONG=JAM_AFTER-RETIRE_AFTER,BEFORE_NOSE=5;
+/** A road goes on at least this far either side of where another crosses it (metres), or it ends there; and lights this near are for it. */
+const OPEN_ROAD=8,LIT=25;
 /** Backed this far to make room (metres), the learner is somewhere else. */
 const BACKED_OFF=12;
 /** So many of the queue behind it back with it. */
@@ -1774,13 +1776,19 @@ export class Traffic implements SimModule{
     return {points:[a,b],lengths:[0,Math.hypot(b.x-a.x,b.z-a.z)],road,dir,cruise:0,lane:0,endNode:dir>0?nb:na};
   }
 
-  /** Whether a point is within `margin` metres of the box round a road: the quick question before how far it is from it. */
-  private nearBox(road:Road,p:Vec2,margin:number):boolean{
+  /** The box round a road: least and most x, least and most z. */
+  private boxOf(road:Road):[number,number,number,number]{
     let b=this.boxes.get(road);
     if(!b){
       const x=road.centreline.map(q=>q.x),z=road.centreline.map(q=>q.z);
       this.boxes.set(road,b=[Math.min(...x),Math.max(...x),Math.min(...z),Math.max(...z)]);
     }
+    return b;
+  }
+  private boxesMeet(a:Road,b:Road):boolean{const p=this.boxOf(a),q=this.boxOf(b);return p[0]<=q[1]&&q[0]<=p[1]&&p[2]<=q[3]&&q[2]<=p[3]}
+  /** Whether a point is within `margin` metres of the box round a road: the quick question before how far it is from it. */
+  private nearBox(road:Road,p:Vec2,margin:number):boolean{
+    const b=this.boxOf(road);
     return p.x>b[0]-margin&&p.x<b[1]+margin&&p.z>b[2]-margin&&p.z<b[3]+margin;
   }
   private readonly boxes=new Map<Road,[number,number,number,number]>();
@@ -2961,6 +2969,8 @@ export class Traffic implements SimModule{
     const learner=this.options.learner();
     this.time+=dt;
     this.afresh();
+    // (Looked for as the drive begins, not in the middle of it.)
+    if(!this.options.careful)void this.openCrossings;
     this.updateLearnerOn(learner,dt);
     {
       const lp=learner.pose.position,a=this.learnerAnchor;
@@ -3188,7 +3198,9 @@ export class Traffic implements SimModule{
       // A scenario's own road user on the move, its way across this car's ahead (at a junction or not, as mapped): where
       // the two would meet within a few seconds, this car stops short of its way. (They keep to their paths and give way
       // to no one but the learner; this car gives way to them, as to the learner.)
-      for(const o of this.others){
+      // (And for the learner coming to a crossroads with no line on either road.)
+      const across=!planned&&!this.options.careful&&this.learnerAcross(d,learner,fwd);
+      for(const o of across?[...this.others,{id:'learner',pose:learner.pose,speed:learner.speed,halfLength:2.15}]:this.others){
         if(o.speed<.3)continue;
         const op=o.pose.position,gx=Math.sin(o.pose.heading),gz=-Math.cos(o.pose.heading);
         const cross=fwd.x*gz-fwd.z*gx;
@@ -4461,6 +4473,42 @@ export class Traffic implements SimModule{
       // leaves. Held for that, one stood across Harpers roundabout for half a minute: Chorley 1.)
       .filter(o=>!(o.way&&isLong(car.kind)&&(o.pose.position.x-pos.x)*Math.sin(car.pose.heading)-(o.pose.position.z-pos.z)*Math.cos(car.pose.heading)<0))
       .filter(o=>Math.hypot(o.pose.position.x-pos.x,o.pose.position.z-pos.z)<car.halfLength+o.halfLength+reach+2);
+  }
+
+  /** Where two roads cross with no line, no lights and no junction drawn: nobody has priority there. By road. */
+  private get openCrossings():ReadonlyMap<Road,ReadonlyArray<Vec2&{other:Road}>>{
+    if(this.crossings)return this.crossings;
+    const found=new Map<Road,Array<Vec2&{other:Road}>>(),roads=this.location.roads;
+    const inside=(r:Road,p:Vec2)=>{const {along}=sampleRoad(r,p.x,p.z);return along>OPEN_ROAD&&along<roadLength(r)-OPEN_ROAD};
+    for(const [i,a] of roads.entries())for(const b of roads.slice(i+1)){
+      if(a.level!==b.level||!this.boxesMeet(a,b))continue;
+      for(let j=1;j<a.centreline.length;j++)for(let k=1;k<b.centreline.length;k++){
+        const p=a.centreline[j-1]!,q=a.centreline[j]!;
+        // (The piece's own middle no further from the other road's box than half the piece: else they are nowhere near.)
+        if(k===1&&!this.nearBox(b,{x:(p.x+q.x)/2,z:(p.z+q.z)/2},Math.hypot(q.x-p.x,q.z-p.z)/2+1))break;
+        const u=b.centreline[k-1]!,v=b.centreline[k]!;
+        const ax=q.x-p.x,az=q.z-p.z,bx=v.x-u.x,bz=v.z-u.z,cross=ax*bz-az*bx;if(Math.abs(cross)<.35*Math.hypot(ax,az)*Math.hypot(bx,bz))continue;
+        const t=((u.x-p.x)*bz-(u.z-p.z)*bx)/cross,w=((u.x-p.x)*az-(u.z-p.z)*ax)/cross;
+        if(t<0||t>=1||w<0||w>=1)continue;
+        const c={x:p.x+ax*t,z:p.z+az*t};
+        if(!inside(a,c)||!inside(b,c)||this.lights.some(l=>Math.hypot(l.x-c.x,l.z-c.z)<LIT)||this.minis.some(m=>Math.hypot(m.position.x-c.x,m.position.z-c.z)<m.radius+LIT/2))continue;
+        for(const [road,other] of [[a,b],[b,a]] as const)(found.get(road)??found.set(road,[]).get(road)!).push({...c,other});
+      }
+    }
+    return this.crossings=found;
+  }
+  private crossings?:ReadonlyMap<Road,ReadonlyArray<Vec2&{other:Road}>>;
+  /**
+   * Whether the learner comes to a crossroads without priority on the other road, this car to the same one: it drove on at 19 mph into the
+   * learner's way, looking for nobody. Leeds, Sutherland Road at Clifton Terrace.
+   */
+  private learnerAcross(d:Driver,learner:{pose:Pose},fwd:Vec2):boolean{
+    const p=d.car.pose.position,l=learner.pose.position,lx=Math.sin(learner.pose.heading),lz=-Math.cos(learner.pose.heading);
+    if(!d.leg.road||Math.hypot(p.x-l.x,p.z-l.z)>70)return false;
+    return !!this.openCrossings.get(d.leg.road)?.some(c=>{
+      const dx=c.x-p.x,dz=c.z-p.z,ex=c.x-l.x,ez=c.z-l.z;
+      return dx*fwd.x+dz*fwd.z>0&&Math.abs(dx*fwd.z-dz*fwd.x)<5&&ex*lx+ez*lz>-3&&Math.abs(ex*lz-ez*lx)<5&&sampleRoad(c.other,l.x,l.z).distance<roadHalfWidth(c.other);
+    });
   }
 
   /**

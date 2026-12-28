@@ -60,6 +60,9 @@ it('a mock test does not end behind a bus that waits for others (Warwick, Haywoo
   for(const [centre,seed,seconds] of [['Warwick (Wedgenock House)',2,240],['Wanstead (London)',1,400]] as const)
     expect(driveMock(await openFreeDrive(centre,centreMap(centre)),seed,{seconds}).stood,centre).toEqual([]);
 },180_000);
+it('at a crossroads with no line on either road an everyday car lets the learner by who comes along the other (Leeds, Sutherland Road at Clifton Terrace)',async()=>{
+  expect(driveMock(await openFreeDrive('Leeds',centreMap('Leeds')),1,{seconds:235}).hit).toEqual([]);
+},120_000);
 it('the head of a jam is whoever holds the others; round a ring, the last of them',()=>{
   const why:Record<string,string>={a:'behind b',b:'waiting for c (gap)',c:'kept off',x:'behind y',y:'letting x by',z:'behind gone'};
   expect(['a','c','x','z'].map(id=>headOf(id,q=>why[q]))).toEqual(['c','c','y','z']);
