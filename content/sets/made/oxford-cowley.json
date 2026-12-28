@@ -1,0 +1,28 @@
+{
+ "centre": "oxford-cowley",
+ "scene": "oxford-cowley-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "oxford-cowley-3",
+   "why": "taken out after it was made: steps off near a crossing"
+  },
+  {
+   "set": "oxford-cowley-3",
+   "why": "taken out after it was made: looked at: the car waits to turn right 25 m before the junction, on a bend"
+  },
+  {
+   "set": "oxford-cowley-3",
+   "why": "taken out after it was made: looked at: the car waits to turn right 25 m before the junction, on a bend, as in the one before"
+  },
+  {
+   "set": "oxford-cowley-3",
+   "why": "taken out after it was made: looked at: practised by itself, one scenario stands half a minute to over two minutes in a narrow road before its question"
+  }
+ ],
+ "minutes": 101,
+ "on": "169b1eda9"
+}
