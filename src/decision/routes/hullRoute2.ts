@@ -43,8 +43,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'beverley-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-607.5,24)},lights:'red',when:{actor:'beverley-pedestrian',at:p(-620.5,-5.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Beverley Road. The lights are red.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'clough-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-723.1,-399.2)},when:{actor:'oncoming-car',at:p(-718.5,-431.9)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction to turn right on to Clough Road. The lights are green.'}},
+  'clough-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-723.5,-385.6)},when:{actor:'oncoming-car',at:p(-718.5,-442.9)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Clough Road lights on green.'}},
   // (Waiting to turn: the pedestrian is already crossing the end of Reservoir Road.)
   'reservoir-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(573.5,-284.9)},when:{actor:'mouth-pedestrian',at:p(590,-292.1)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting on Clough Road to turn left into Reservoir Road.'}}
@@ -73,7 +73,7 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the signal crossing on Beverley Road, from the pavement on the car's left across to the far one.
     {id:'beverley-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,
       path:pts([[-624.2,-3.7],[-622.3,-4.4],[-620.5,-5.1],[-618.6,-5.8],[-616.7,-6.5],[-614.9,-7.2],[-613,-7.9]])},
-    {id:'oncoming-car',name:'grey car',colour:'#6b7280',speed:10,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#6b7280',speed:8,path:pts(ONCOMING_CAR)},
     // Along the pavement of Clough Road, across the end of Reservoir Road.
     {id:'mouth-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',
       path:pts([[578,-291.8],[582,-291.9],[586,-292],[590,-292.1],[594,-292.2],[598,-292.3],[602,-292.4]])}
@@ -460,7 +460,8 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Beverley Road at the Clough Road lights, right on to Clough Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-721.4,-327.4),
-      // (Set going as the car comes up to the lights, so it comes over the junction as the car waits to turn.)
+      // (Set going as the car comes up to the lights. Asked about 36 m short of where the two would meet, it is still 8 m short of there as the car
+      // stops in the junction to wait.)
       starts:[{actor:'oncoming-car',at:p(-721.4,-327.4),delay:0}],
       lights:p(-721.4,-395.6),lightsAll:true,
       endAt:p(-690.1,-405.3),

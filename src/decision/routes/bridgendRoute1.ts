@@ -33,8 +33,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting on Bradfield Road to turn right into Westfield Avenue.'}},
   'leonard-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-114.0,49.7)},when:{actor:'park-car',at:p(-144.9,50.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of St. Leonard\'s Road, at the edge of Park Street.'}},
-  'angel-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(425.2,89.4)},when:{actor:'angel-car',at:p(441.5,131.4)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction to turn right into Stryd y Dwr. The lights are green.'}}
+  'angel-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(419.9,77.3)},when:{actor:'angel-car',at:p(441,130.5)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the lights on Angel Street on green.'}}
 };
 
 export const BRIDGEND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -53,7 +53,7 @@ export const BRIDGEND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'westfield-pedestrian',name:'pedestrian',colour:'#1e3a8a',speed:1.3,kind:'pedestrian',waits:true,path:pts(WESTFIELD_PEDESTRIAN)},
     {id:'park-car',name:'white car',colour:'#f1f5f9',speed:8,path:pts(PARK_CAR)},
     {id:'park-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PARK_PEDESTRIAN)},
-    {id:'angel-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ANGEL_CAR)}
+    {id:'angel-car',name:'grey car',colour:'#555b63',speed:8,path:pts(ANGEL_CAR)}
   ],
   challenges:[
     {
@@ -479,8 +479,9 @@ export const BRIDGEND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Angel Street, right at the lights into Stryd y Dwr',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(384.3,-2.9),
-      // (Set going as the car comes down Angel Street, so it comes over the junction as the car waits to turn.)
-      starts:[{actor:'angel-car',at:p(390.3,12.0),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 38 m short of where the two would meet, it is still 10 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'angel-car',at:p(384.4,-2.9),delay:0}],
       lights:p(422.7,87.2),lightsAll:true,
       endAt:p(396.4,101.1),
       // The junction, Angel Street south, where the grey car comes from, Angel Street north, where it goes, Stryd y Dwr
