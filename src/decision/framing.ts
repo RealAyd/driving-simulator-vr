@@ -171,7 +171,11 @@ const SEEN=.1,SEEN_WIDE=.055,SEEN_COST=1.3,TINY=.75,TINY_COST=2.5;
 const FOOT={big:1.4,cost:8,spare:.3,posts:.0399,across:.05,least:1.08,fill:.02,sky:.045};
 /** TRIAL. Still under `under` (about 24 pixels high on a phone; of `SEEN`), they are looked for once more, with a longer lens and from lower down;
  * so many cameras are tried, and so many of them looked at closely (as `MOUTH.looks`). A light that could be read stays whole and readable. */
-const SMALL={under:1.045,lens:[.3,.22],lensCost:[.9,1.1],pitch:[8,11,14],spare:.3,fill:.02,sky:.045,least:1.15,across:.05,posts:.0399,looks:8000,tries:100};
+const SMALL={under:1.045,lens:[.3,.22],lensCost:[.9,1.1],pitch:[8,11,14],turns:[5,-5,15,-15],spare:.3,fill:.02,sky:.045,least:1.15,across:.05,posts:.0399,looks:12000,tries:100};
+/** And there, anywhere in the picture, the part under the question too: no post, sign or trunk this near the camera (metres), nor before any part of
+ * whoever is asked about. What anyone of the crowd costs who is behind a post, or this near and cut by the edge of the picture. (Grantham 4,
+ * Harrowby Lane; Horsforth 1, Low Lane; Dundee 1, Harefield Road.) */
+const TIDY={near:8,behind:.6,within:25,cut:.6,by:15};
 /** The head of a traffic light, from its lowest lamp's rim to its top (metres; `lightsInTheWay`), and half its width. */
 const LIGHT_HEAD={foot:2.1,top:3.05,half:.2};
 /** The sky line this far down the free part of the picture at least (a share of its height), and what a picture without costs. */
@@ -465,6 +469,35 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   };
   /** Looked for once more (`SMALL`): the lights that stay as they are, and what is left to try. */
   let tiny:{lights:Tall[];looks:number;tries:number}|null=null;
+  const upright=tall.filter(t=>!t.low&&(t.thin||t.sign)),people=tall.filter(t=>t.small&&t.out&&t.halfDepth<.4&&t.from===0);
+  const across=(e:Vec3,p:Vec2,ks:readonly number[],hs:readonly number[]):Vec3[]=>{const d=Math.hypot(p.x-e.x,p.z-e.z)||1;return ks.flatMap(k=>hs.map(y=>({x:p.x-(p.z-e.z)/d*k,y,z:p.z+(p.x-e.x)/d*k})))};
+  /** Whether `leaveOut` takes it out of the picture for what it hides or how near it is (worked out once for each place). */
+  const goneBy=new Map<Vec3,Map<Box,boolean>>(),gone=(e:Vec3,t:Box):boolean=>{
+    if(!t.out&&!(t.back&&turnedAway(e,t)))return false;
+    const by=goneBy.get(e)??goneBy.set(e,new Map()).get(e)!,known=by.get(t);if(known!==undefined)return known;
+    const now=distanceTo(e,t)<(t.out?CUT_BY:LIGHT_BACK.near)||[...OUTLINE,...across(e,at,[-.7,0,.7],[.28,.85,1.42])].some(p=>hidden(e,p,[t]));
+    by.set(t,now);return now;
+  };
+  /** What stands before whoever is asked about, and before each of the crowd (the same however the camera there is turned). */
+  const veils=new Map<Vec3,{him:boolean;them:Map<Box,boolean>}>(),veiled=(e:Vec3)=>veils.get(e)??veils.set(e,{him:upright.some(t=>hidden(e,{x:at.x,y:1,z:at.z},[{...t,halfWidth:t.halfWidth+.4,halfDepth:t.halfDepth+.4,reach:t.reach+.6}])&&!gone(e,t)&&across(e,at,[-.25,-.12,0,.12,.25],[.2,.6,1,1.4,1.7]).some(p=>hidden(e,p,[t]))),them:new Map()}).get(e)!;
+  const screen:Free={left:-1,right:1,bottom:-1,top:1};
+  /** What the picture has against it by `TIDY` (Infinity: not to be taken). */
+  const untidy=(e:Vec3,look:Vec3,lens:Lens):number=>{
+    const on=viewFrom(e,look,lens),wide=Math.tan(lens.halfAcross)*(free.right-free.left);
+    // (Left out for its width, `TAKES`: only in the part nothing is over.)
+    for(const t of upright){const d=Math.hypot(t.x-e.x,t.z-e.z);if(d>TIDY.near)continue;const seen=POST_AT.filter(y=>y<=t.height).map(y=>on({x:t.x,y,z:t.z}));
+      if(seen.some(q=>inside(q,screen))&&!gone(e,t)&&!(t.out&&t.halfWidth*2/(d*wide)>(t.halfWidth>.2?TAKES.trunk:TAKES.post)&&seen.some(q=>inside(q,free))))return Infinity}
+    const by=veiled(e);if(by.him)return Infinity;
+    let c=0;
+    for(const t of people){
+      const d=Math.hypot(t.x-e.x,t.z-e.z);if(d>TIDY.within||d<CUT_BY||Math.hypot(t.x-at.x,t.z-at.z)<1)continue;
+      const shows=across(e,t,[-.2,.2],[.05,.9,1.7]).map(p=>inside(on(p),screen)),some=shows.some(Boolean);if(!some||gone(e,t))continue;
+      if(d<TIDY.by&&shows.includes(false))c+=TIDY.cut;
+      let veil=by.them.get(t);if(veil===undefined)by.them.set(t,veil=across(e,t,[-.2,0,.2],[.4,1,1.6]).some(p=>hidden(e,p,upright.filter(o=>Math.hypot(o.x-e.x,o.z-e.z)<d&&!gone(e,o)))));
+      if(veil)c+=TIDY.behind;
+    }
+    return c;
+  };
   const lights=tall.filter(t=>t.small&&!t.sign&&t.faces?.length);
   /** Whether a light's head is whole in the picture from there, its lamps to be read and nothing that stays before it. */
   const reads=({from:{e},shot,lens}:Sight,t:Tall):boolean=>{
@@ -501,6 +534,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(open&&!open.sees({from,shot:{look},lens})||tiny&&!tiny.lights.every(t=>reads({from,shot:{look},lens},t)))return Infinity;
     if(from.hides===undefined)from.hides=hides(e);
     c+=from.hides;
+    if(tiny&&c<most)c+=untidy(e,look,lens);
     if(c>=most)return Infinity;
     // Behind the learner's own car: not seen.
     const mid=on(middle),low=on({x:at.x,y:foot,z:at.z});
@@ -625,7 +659,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const now=found.shot!==usually.shot&&(highIn(found)<highIn(usually)*FOOT.least||postsIn(found)>Math.max(FOOT.posts,postsIn(usually)))?usually:found;
   if(highIn(now)*Math.tan(now.lens.halfUp)/Math.tan(now.lens.halfAcross)<large*SMALL.under){
     within=filled=posts=Infinity;skyFrom=-Infinity;fill=0;
-    const from={...now,cost:cost(now.base,now.from,now.shot.look,now.lens,Infinity)};
+    const has=untidy(now.from.e,now.shot.look,now.lens),from={...now,cost:cost(now.base,now.from,now.shot.look,now.lens,Infinity)+(Number.isFinite(has)?has:0)};
     within=from.cost-now.base-size+SMALL.spare;filled=fill+SMALL.fill;skyFrom=Math.min(SMALL.sky,sky);posts=Math.max(SMALL.across,postsAcross(now.from.e,now.shot.look,now.lens));
     tiny={lights:lights.filter(t=>reads(now,t)),looks:SMALL.looks,tries:SMALL.tries};
     const near=search(from)??now;tiny=null;
@@ -642,7 +676,7 @@ function cameras(up:boolean,high:number,wide=false,small=false):Camera[]{
   const key=`${up} ${high} ${wide} ${small}`,known=lists.get(key);if(known)return known;
   const all:Camera[]=[];let id=small?1e5:0;
   // (Drawn closer, further back is no smaller: it costs less.)
-  for(const turn of TURNS)for(const pitch of small?[...SMALL.pitch,...PITCHES]:PITCHES)for(const back of BACKS){
+  for(const turn of small?[...TURNS,...SMALL.turns]:TURNS)for(const pitch of small?[...SMALL.pitch,...PITCHES]:PITCHES)for(const back of BACKS){
     if(small)SMALL.lens.forEach((_,n)=>all.push({base:Math.abs(turn)/(up?22:45)+Math.abs(pitch-high)/14+(back-BACKS[0]!)/7+SMALL.lensCost[n]!,turn,pitch,back,k:CLOSER.length+WIDER.length-1+n,id}));
     (wide?WIDER:CLOSER).forEach((_,n)=>{const k=wide&&n?CLOSER.length+n-1:n;all.push({base:Math.abs(turn)/(up?22:45)+Math.abs(pitch-high)/14+(back-BACKS[0]!)/(k&&!wide?7:3.5)+(wide?WIDER_COST:CLOSER_COST)[n]!,turn,pitch,back,k,id})});
     id++;
