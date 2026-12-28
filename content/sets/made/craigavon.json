@@ -1,0 +1,57 @@
+{
+ "centre": "craigavon",
+ "scene": "craigavon-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 1,
+ "cars": [],
+ "left": [
+  {
+   "set": "craigavon-4",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 60,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 9,
+    "two_shared": 0,
+    "faulty": 14
+   },
+   "tries": 2
+  },
+  {
+   "set": "craigavon-5",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 60,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 9,
+    "two_shared": 0,
+    "faulty": 14
+   },
+   "tries": 1
+  },
+  {
+   "set": "craigavon-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 60,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 9,
+    "two_shared": 0,
+    "faulty": 14
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 26,
+ "on": "169b1eda9"
+}
