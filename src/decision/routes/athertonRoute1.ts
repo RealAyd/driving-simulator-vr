@@ -59,6 +59,9 @@ export const ATHERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-252,-312],[-60,-385],[0,-330],[218,-125],[440,55],[330,140],[150,215],[-260,370],[-367,300],[-420,-180],[-380,-280],[-262,-312],[-240,-268]]),
   // Pulled in to the kerb on Gibfield Park Way (no side roads along it here: room for the cyclist to pass).
   shifts:[{from:p(-415.7,139.3),to:p(-417.7,114.4),left:.5}],
+  // (The roundabout with Gibfield Park Avenue, kept clear a little sooner: a car that came on just before went round outside the learner's, and once
+  // level each waited for the other, 41 s.)
+  clear:[{x:-439,z:-260,radius:30,from:p(-418.9,-73.4),to:p(-453.4,-255.7)}],
   actors:[
     {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(EXIT_CAR)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(MINI_CAR)},
