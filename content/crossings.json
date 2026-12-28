@@ -623,5 +623,8 @@
   "clingoe-hill-1472238430": {"node": 26560889, "along": 1.6, "long": 33.7},
   "longford-road-42998097": {"node": 393376847, "along": 1.6, "long": 315.3, "lights": "out"},
   "mill-street-504595127": {"node": 4947412928, "along": 1.6, "long": 168.5, "lights": "alone"},
-  "mill-street-719054257": {"node": 4947412923, "along": 1.6, "long": 95.2, "lights": "alone"}
+  "mill-street-719054257": {"node": 4947412923, "along": 1.6, "long": 95.2, "lights": "alone"},
+  "dockhead-333480742": {"node": 12198998524, "along": 16.1, "long": 23.1, "lights": "out"},
+  "church-crescent-4757269": {"node": 30988494, "along": 1.6, "long": 108.4, "lights": "out"},
+  "st-mary-s-street-4858139": {"node": 27278146, "along": 1.6, "long": 195.2}
 }
