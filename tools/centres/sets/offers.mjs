@@ -1,7 +1,7 @@
 // Every scenario a way round has room for, each set up in full (where it is said, where the car waits, who comes and
 // where they are at each question) and thrown out here if the streets do not bear it. What reviewers found wrong in the
 // drafted routes (December 2026) is each a test below, so the drives only see what is right on the map.
-import {tidy} from './keys.mjs';
+import {tidy,turnedInto} from './keys.mjs';
 import {cumOf,at,project,dist,hdg,roadAt} from '../draft/lib.mjs';
 import {CARS,PEOPLE,ORDINAL,marking} from './kinds.mjs';
 import {KNOWN_NEAR} from './centre.mjs';
@@ -121,6 +121,8 @@ export function offers(E,C,W,X){
       if(!laneRight(stop,dir)){why(tag,'in the wrong lane');continue}
       // (Turning right out of a one-way street an examiner wants the car on its right; ours keeps to its middle.)
       if(dir==='right'&&W.road(stop).oneway){why(tag,'right out of a one-way street');continue}
+      // (Its name for both: "at the end of Middleton Road, at the edge of Middleton Road".)
+      if(A&&B===A){why(tag,'out on to a road of the same name');continue}
       const said=starting?2:say(stop);if(said===null){why(tag,'no room to say it');continue}
       const R=side(35,150,a=>a.canIn),L=side(-150,-35,a=>a.canIn),Ro=side(35,150,a=>a.canOut),Lo=side(-150,-35,a=>a.canOut);
       const opposite=ahead&&!ahead.road.oneway?ahead:null;
@@ -160,7 +162,7 @@ export function offers(E,C,W,X){
     if(said===null&&same.length){instruction=`Take the second road on the ${dir}, please.`;said=say(stop,(same[1]??-9)+5);if(said!==null&&said>same[0]-12)said=null;if(said!==null&&sides(said,m.s-9).filter(q=>q.side===dir&&q.road!==m.to.road.id).length!==1)said=null}
     if(endsAtCentre){instruction=`Turn ${dir} into the test centre, please.`;said??=say(stop)}
     if(said===null){why(tag,'no room to say it');continue}
-    const to=endsAtCentre?'the test centre':B,where=`${cap(the(A))}, ${dir} into ${the(to)}`,ID=`${slug(to==='the test centre'?'centre':B)}-${dir}`;
+    const to=endsAtCentre?'the test centre':turnedInto(A,B),where=`${cap(the(A))}, ${dir} into ${the(to)}`,ID=`${slug(to==='the test centre'?'centre':B)}-${dir}`;
     if(dir==='right'){
       const inn=arms.filter(a=>Math.abs(a.rel)<40&&a.canIn).sort((a,b)=>Math.abs(a.rel)-Math.abs(b.rel))[0],outn=arms.filter(a=>Math.abs(a.rel)>140&&a.canOut)[0];
       if(inn&&outn)for(const [kind,who,colour,speed] of [['right',...nextCar(),speedOn(inn.road)],['right-cyclist','cyclist','#15803d',5.8]]){
@@ -180,9 +182,9 @@ export function offers(E,C,W,X){
         const wc=cumOf(walk),spot=s=>{const p=at(walk,wc,s);return {x:p.x,z:p.z}},mine=project(walk,wc,W.at(cross.s)).s;
         // (Asked as they come up to the car's side of the road, and again when they are well past it.)
         const t={wait:spot(Math.max(1.9,mine-2.4)),gone:spot(Math.min(wc.at(-1)-.4,mine+2.9))};
-        if(mine+2.6<wc.at(-1)&&mine>2.6)waitFor({id:`${ID}-walker`,kind,turn:dir,title:dir==='left'?'Left turn, someone crossing the side road':'Right turn into a side road',where:`${cap(the(A))}, ${dir} into ${the(B)}`,said,instruction,stop,end,
+        if(mine+2.6<wc.at(-1)&&mine>2.6)waitFor({id:`${ID}-walker`,kind,turn:dir,title:dir==='left'?'Left turn, someone crossing the side road':'Right turn into a side road',where:`${cap(the(A))}, ${dir} into ${the(turnedInto(A,B))}`,said,instruction,stop,end,
           who:'pedestrian',users:'pedestrian',colour:PEOPLE[n%4],speed:1.3,path:walk,t,sTurn:m.s,frames:dir==='left'?[[15,40,-2],[15,30]]:[[20,40,4],[30,32]],
-          states:[`Waiting to turn ${dir} into ${the(B)}.`,`Still waiting to turn ${dir}.`],more:dir==='left'?{first:{panel:'right'}}:{},quiet:[[W.at(stop),16],[q,14],...(dir==='right'?[[W.at(m.s+12),18]]:[])],mark:marking(kind,{road:the(A),to:the(B)}),key:`${kind}|${ways(m)}`});
+          states:[`Waiting to turn ${dir} into ${the(turnedInto(A,B))}.`,`Still waiting to turn ${dir}.`],more:dir==='left'?{first:{panel:'right'}}:{},quiet:[[W.at(stop),16],[q,14],...(dir==='right'?[[W.at(m.s+12),18]]:[])],mark:marking(kind,{road:the(A),to:the(turnedInto(A,B))}),key:`${kind}|${ways(m)}`});
       }
     }
   }
@@ -260,8 +262,8 @@ export function offers(E,C,W,X){
         const [who,colour]=nextCar(),path=drive(E,C,inn,outn,115,90);if(!path||!stands(wait,tag))continue;
         const t=timed(path,9,wait,AWAY.across,{reach:m.s-wait+8,clear:8});if(!t||roadOf(t.wait)!==opposite)continue;
         const said2=say(Math.min(wait,ask+15),Math.max(0,...before.map(q=>q+16)));if(said2===null)continue;
-        waitFor({id,kind:'lights-oncoming',turn:'right',title:'Traffic lights, right turn',where:`${cap(the(A))}, right at the lights into ${the(B)}`,said:said2,instruction:'At the traffic lights, turn right, please.',stop:wait,end,who,colour,speed:9,path,t,sTurn:m.s,
-          frames:[[0,32,-4],[30,32]],states:[`Waiting in the junction to turn right into ${the(B)}. The lights are green.`,'Still waiting in the junction. The lights are green.'],quiet:[[G,24],[t.wait,20]],mark:marking('lights-oncoming',{who,opposite:the(opposite),to:the(B)}),
+        waitFor({id,kind:'lights-oncoming',turn:'right',title:'Traffic lights, right turn',where:`${cap(the(A))}, right at the lights into ${the(turnedInto(A,B))}`,said:said2,instruction:'At the traffic lights, turn right, please.',stop:wait,end,who,colour,speed:9,path,t,sTurn:m.s,
+          frames:[[0,32,-4],[30,32]],states:[`Waiting in the junction to turn right into ${the(turnedInto(A,B))}. The lights are green.`,'Still waiting in the junction. The lights are green.'],quiet:[[G,24],[t.wait,20]],mark:marking('lights-oncoming',{who,opposite:the(opposite),to:the(turnedInto(A,B))}),
           more:{all:{lights:L}},key:`lights-oncoming|${ways(m)}`});
         continue;
       }
@@ -279,13 +281,13 @@ export function offers(E,C,W,X){
       const actor=`${id}-pedestrian`,where_=pt(W.at(stop)),across=pt(spot(wc.at(-1)-.4)),shot=dir==='left'?{panel:'right'}:{};
       // (Turning: to stop at the red, then to wait on green. Going ahead: only that they are still on the way over.)
       add({id,kind:`lights-${dir??'ahead'}`,key:`lights|${Math.round(G.x/12)},${Math.round(G.z/12)}|${Math.round(st.heading/30)}|${dir??'ahead'}`,said,stops:dir?[ask,stop]:[stop],end,goes:dir,turnAt:m?.s,
-        challenge:{id,...(dir?{turn:dir}:{}),title:dir==='left'?'Traffic lights, turn left':dir?'Traffic lights, right turn':'Pedestrian crossing',where:dir?`${cap(the(A))}, ${dir} at the lights on to ${the(B)}`:`${cap(the(A))}, the lights at ${the(other)}`,
+        challenge:{id,...(dir?{turn:dir}:{}),title:dir==='left'?'Traffic lights, turn left':dir?'Traffic lights, right turn':'Pedestrian crossing',where:dir?`${cap(the(A))}, ${dir} at the lights on to ${the(turnedInto(A,B))}`:`${cap(the(A))}, the lights at ${the(other)}`,
           instruction:dir?`At the traffic lights, turn ${dir}, please.`:'At the traffic lights, follow the road ahead, please.',instructAt:pt(W.at(said)),starts:[[actor,...pt(W.at(from)),0]],lights:L,endAt:pt(W.at(end)),quiet,
           place:dir?{approach:{pause:['moving',...pt(W.at(ask))],lights:'red',frame:[0,44,dir==='right'?4:-4],state:`Approaching the lights on ${the(A)}. They are red.`},
             green:{pause:['stop',...where_],lights:'red',when:[actor,...pt(spot(reach))],...shot,frame:dir==='left'?[0,30]:[0,36,4],state:'At the stop line. The lights have turned green.'},
             clear:{pause:['stop',...where_],when:[actor,...across],...shot,frame:dir==='left'?[20,30]:[0,36,4],state:'Still at the stop line, on green.'}}
             :{green:{pause:['stop',...where_],lights:'green',when:[actor,...pt(spot(reach))],panel:'right',frame:[0,44,4],state:'Stopped at the lights. They have just turned green.'}},
-          ...marking(`lights-${dir??'ahead'}`,{road:the(A),to:B?the(B):''})},
+          ...marking(`lights-${dir??'ahead'}`,{road:the(A),to:B?the(turnedInto(A,B)):''})},
         actors:[{id:actor,name:'pedestrian',colour:PEOPLE[Math.round(s)%4],speed:1.3,kind:'pedestrian',path:walk.map(pt)}]});
     }
   }
