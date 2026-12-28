@@ -1499,7 +1499,7 @@ export class Traffic implements SimModule{
 
   /** On a road of several lanes, over to the one for where the car goes at its end, once nobody is beside it there; from the lane it
    * is in where there is no room any more. */
-  private takeLane(d:Driver,learner:{pose:Pose}):void{
+  private takeLane(d:Driver,learner:{pose:Pose;speed?:number}):void{
     const {leg,car}=d,to=d.upcoming,road=leg.road;
     if(!road||!to||car.kind==='cycle'||lanesOn(road,leg.dir)<2)return;
     const turn=this.bendOf(d),into=turn?this.into(d,turn):-Infinity,reach=isLong(car.kind)?wheelsOf('bus')[0]+1:0;
@@ -1512,10 +1512,12 @@ export class Traffic implements SimModule{
       if(leg.lengths.at(-1)!-d.s<Math.max(LANE_LAST,Math.abs(lane-d.lat)/SIDEWAYS*car.speed*.7+2))return;
       const h=car.pose.heading,fx=Math.sin(h),fz=-Math.cos(h),over=lane-d.lat;
       const beside=(p:Vec2,long:number,gains=0)=>{const dx=p.x-car.pose.position.x,dz=p.z-car.pose.position.z,along=dx*fx+dz*fz,left=dx*fz-dz*fx;return Math.abs(along)<car.halfLength+long+LANE_ROOM+(along<0?gains:0)&&left*over>0&&Math.abs(left-over)<road.lanes.width*.8};
-      if(beside(learner.pose.position,HALF_LENGTH)||this.drivers.some(o=>o!==d&&o.car.visible&&beside(o.car.pose.position,o.car.halfLength))||
-        // (Nor with a question's own coming up in that lane, to be beside it before it is over: 6 m behind its back and 5 m/s the faster, it was moved over into.
+      /** How much one going this way faster gains on this car while it goes over (metres). */
+      const gains=(o:{pose:Pose},speed:number)=>Math.max(0,speed*Math.cos(o.pose.heading-h)-car.speed)*Math.abs(over)/SIDEWAYS;
+      if(beside(learner.pose.position,HALF_LENGTH,gains(learner,learner.speed??0))||this.drivers.some(o=>o!==d&&o.car.visible&&beside(o.car.pose.position,o.car.halfLength))||
+        // (Nor with the learner or a question's own coming up in that lane, to be beside it before it is over: 6 m behind its back and 5 m/s the faster, it was moved over into.
         // Paisley 1, Pegasus Avenue.)
-        this.others.some(o=>beside(o.pose.position,o.halfLength,Math.max(0,o.speed*Math.cos(o.pose.heading-h)-car.speed)*Math.abs(over)/SIDEWAYS)))return;
+        this.others.some(o=>beside(o.pose.position,o.halfLength,gains(o,o.speed))))return;
       leg.lane=lane;d.via=undefined;d.bend=undefined;
     }
     leg.laneFor=to;
