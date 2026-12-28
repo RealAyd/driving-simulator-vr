@@ -89,8 +89,6 @@ export interface RunnerScene{
   /** Where the car is to wait for traffic coming through a narrow place ahead (past parked cars, room for one): its
    * front, in metres along its way, and who for; null: on it goes. */
   narrowStop?():{at:number;who:string}|null;
-  /** Whether everyday traffic that a road user stood in the way of is going through that one's way now. */
-  letsThrough?(id:string):boolean;
   /** Waves on a background road user the car has stood waiting for a while (each waiting for the other). */
   waveOn?(id:string):void;
   /** Takes a background road user off the road (it comes back elsewhere): the last resort when it and the car are
@@ -1006,11 +1004,6 @@ export class DecisionRunner{
     return line;
   }
 
-  /** One held for its moment stands until an everyday car let through its way is out of it. */
-  private untilThrough():void{
-    if(!this.scene.letsThrough)return;
-    for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x?.started&&'pace' in x&&(x.speed??1)<.1&&this.scene.letsThrough(a.id))x.pace=0}
-  }
   /**
    * A road user on wheels whose moments are over goes on as traffic does: no faster than it can stop behind whoever is on its way.
    * (It kept to its path at its own speed, into the back of a car at red lights: Chesterfield 1, the way out of the Sheffield Road
@@ -1337,7 +1330,6 @@ export class DecisionRunner{
       for(const n of this.inHand())if(this.route.challenges.indexOf(n)>this.challenge)this.paceFor(n,n.stages[0]!.id,s,car.speed);
     }
     this.behindTraffic();
-    this.untilThrough();
     this.showWaiting();
     this.holdLights();
     // At the end of the route: pulled up at its end, or stood a moment short of it (behind traffic there).
