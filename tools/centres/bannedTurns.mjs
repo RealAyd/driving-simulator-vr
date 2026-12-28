@@ -38,3 +38,43 @@ export function bannedTurns(way,bans){
   }
   return out.sort((a,b)=>a.s-b.s);
 }
+
+/** The banned turns of a place as the app's road network has its roads (Location.bannedTurns): from each road that comes to one, the junction and
+ * the roads taken from there that make it, no more of them than it takes. `net`: a RoadNetwork without any. */
+export function turnsFor(net,bans){
+  const out=new Map(),key=(road,dir,at)=>`${road.id}|${dir}|${Math.round(at)}`,L=r=>net.length(r);
+  for(const b of bans){
+    const back=Math.min(BACK,long(b.from)*.8),f=along([...b.from].reverse(),back),span=Math.max(0,...b.via.map(p=>far(p,b.via[0])))*1.5+BACK*2+BEYOND+12;
+    // Where a way by these legs breaks the ban; `open`: too short yet to say.
+    const breaks=legs=>bannedTurns(middleOf(legs),[b]).length>0,length=legs=>legs.reduce((s,l)=>s+Math.abs(l.to-l.from),0);
+    for(const road of net.location.roads)for(const dir of road.oneway?[1]:[1,-1]){
+      const line=dir>0?road.centreline:[...road.centreline].reverse();let at=null,s=0;
+      for(let i=1;i<line.length;i++){const p=line[i-1],q=line[i],l=far(p,q);if(!l)continue;const u=Math.max(0,Math.min(1,((f.x-p.x)*(q.x-p.x)+(f.z-p.z)*(q.z-p.z))/l/l)),d=Math.hypot(p.x+(q.x-p.x)*u-f.x,p.z+(q.z-p.z)*u-f.z);
+        if(d<=NEAR&&((q.x-p.x)*-f.dx+(q.z-p.z)*-f.dz)/l>ON_WAY&&(!at||d<at.d))at={d,s:s+l*u};s+=l}
+      if(!at)continue;
+      const from=dir>0?at.s:L(road)-at.s;
+      // Every way on from there, as far as it takes to tell: true (all that follow break it), false (none does), or the ones that do.
+      const ways=(pos,legs,deep)=>{
+        const got=[];
+        for(const d of net.decisions(pos)){
+          const leg={road:pos.road,from:pos.along,to:d.along};
+          if(length(legs)+Math.abs(d.along-pos.along)>span)break;
+          for(const o of d.options){
+            const next={road:o.road,dir:o.dir,along:o.from},whole=[...legs,leg,{road:o.road,from:o.from,to:o.dir>0?L(o.road):0}],k=key(o.road,o.dir,o.from);
+            const on=length(whole)>span||deep>4?null:ways(next,[...legs,leg],deep+1);
+            // (Past what it takes, or nowhere to go from its end.)
+            const here=breaks(whole);
+            got.push({at:key(pos.road,pos.dir,d.along),k,all:on===null||!on.length?here:on.every(w=>w.all===true),some:on===null||!on.length?[]:on});
+          }
+        }
+        return got;
+      };
+      const put=(way,list)=>{for(const w of list)if(w.all)out.set([...way,w.k].join(' '),[...way,w.k]);else put([...way,w.k],w.some)};
+      for(const w of ways({road,dir,along:from-dir*.5},[],0)){if(w.all)out.set(`${w.at} ${w.k}`,[w.at,w.k]);else put([w.at,w.k],w.some)}
+    }
+  }
+  // (One already banned by its first turns says it all.)
+  const all=[...out.values()].sort((a,b)=>a.length-b.length),kept=[];
+  for(const w of all)if(!kept.some(k=>k.length<w.length&&k.every((x,i)=>x===w[i])))kept.push(w);
+  return kept.sort((a,b)=>a.join(' ')<b.join(' ')?-1:1);
+}
