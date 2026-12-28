@@ -50,6 +50,7 @@ describe('the set builder',()=>{
     // (It turns off just short of the car: nobody at the line can know.)
     expect(one({x:30,z:-4,heading:west,speed:10,way:[{x:24,z:-4},{x:16,z:-4},{x:8,z:-4},{x:6,z:-8},{x:6,z:-20}]}),'coming, and turning off before').toHaveLength(1);
     expect(one({x:36,z:-6,heading:west+.4,speed:9,way:Array.from({length:20},(_,i)=>({x:36-1.8*i,z:-6-.8*i}))}),'on another street that crosses the line of the lane').toEqual([]);
+    expect(one({x:38,z:-4,heading:west+.22,speed:11,way:Array.from({length:26},(_,i)=>({x:38-1.9*i,z:-4-.42*i}))}),'on a road alongside, 10 m off as it comes by').toEqual([]);
     // (One letting the car go, and the next come up behind it: "go" is right. Not one that has only begun to slow for it.)
     const two=(speed:number)=>inTheWay(car,at,[{id:'a',kind:'van',halfLength:2.6,x:12,z:-4,heading:west,speed,why:'learner',way:run(12,-4,-1)},{id:'b',kind:'car',halfLength:2.2,x:22,z:-4,heading:west,speed:5,why:'behind a',way:run(22,-4,-1)}],comingNear);
     expect(two(.9)).toEqual([]);expect(two(5).length).toBeGreaterThan(0);
@@ -64,9 +65,9 @@ describe('the set builder',()=>{
     const {setDownOn}=await node('../../tools/centres/sets/skipAhead.mjs');
     // (A straight way north, 600 m: a question at 100 m, the next in hand at 500 m, so the car is put down 320 m on. The other sets off as the question comes.)
     const path=Array.from({length:301},(_,i)=>({x:0,z:-2*i})),p=(m:number)=>({x:0,z:-m});
-    const one=(speed:number,x:number,more:object={},quiet?:number)=>{
+    const one=(speed:number,x:number,more:object={},quiet?:number,later=false)=>{
       const a={id:'a',speed,path:Array.from({length:121},(_,i)=>({x,z:-100-4*i})),...more},s=(id:string,at:number,when:object|undefined,rest:object)=>({id,starts:[],instructAt:p(at),endAt:p(at+20),stages:[{id:'q'}],place:{q:{pause:{at:p(at)},when}},...rest});
-      const challenges=[s('k',100,{actor:'a',at:{x,z:-100}},{starts:[{actor:'a',at:p(60)}],...(quiet?{quietUntil:p(quiet)}:{})}),s('n',500,undefined,{starts:[]})],points=new Map<object,number>();
+      const challenges=[s('k',100,{actor:'a',at:{x,z:-100}},{starts:[{actor:'a',at:p(60)}],...(quiet?{quietUntil:p(quiet)}:{})}),...(later?[s('m',240,undefined,{starts:[]})]:[]),s('n',later?600:500,undefined,{starts:[]})],points=new Map<object,number>();
       for(const c of challenges)for(const q of [c.instructAt,c.endAt,(c as {quietUntil?:object}).quietUntil??c.endAt,c.place.q.pause.at,...c.starts.map(t=>(t as {at:object}).at)])points.set(q,-(q as {z:number}).z);
       return setDownOn({challenges,actors:[a]},path,points) as object[];
     };
@@ -74,6 +75,8 @@ describe('the set builder',()=>{
     expect(one(12,8),'on the other side').toEqual([]);
     expect(one(60,.5,{},160),'long gone').toEqual([]);
     expect(one(4,.5),'not there yet').toEqual([]);
+    // (Skipped after the question that follows: 11 s after its own the car is there, 9 s before the button is. Nottingham Colwick 4.)
+    expect(one(30,.5,{},undefined,true),'of the question before').toEqual([]);
     expect(one(12,.5,{parks:true}),'one that stays where it is').toEqual([]);
   });
   it('refuses a turn with one after another coming, and has it with the lane kept clear (Grantham Somerby 5)',async()=>{

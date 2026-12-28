@@ -17,11 +17,13 @@ export function setDownOn(route,path,points){
   for(const [i,c] of C.entries()){
     const next=C[i+1],to=next?Math.min(S(next.instructAt)-QUIET_BEFORE,...next.starts.map(q=>S(q.at)))-SKIP_LEAD:cum.at(-1)-END_SHORT-SKIP_END,from=S(c.quietUntil??c.endAt)+IN_HAND;
     if(!(to-from>SKIP_MIN))continue;
-    const stands=S(c.place[c.stages.at(-1).id].pause.at),soonest=takes(from-stands),until=takes(to-SKIP_MIN-stands),spots=[at(path,cum,to),at(path,cum,Math.min(cum.at(-1),to+AHEAD))];
+    const spots=[at(path,cum,to),at(path,cum,Math.min(cum.at(-1),to+AHEAD))];
     for(const a of route.actors){
       // (A move-off's passer is set going by the pull-up before it: its moment is looked for in every question since the one that starts it. One that parks stays there.)
       const first=C.findIndex(q=>q.starts.some(s=>s.actor===a.id));if(a.parks||first<0||first>i)continue;
-      const when=C.slice(first,i+1).flatMap(q=>q.stages.map(s=>q.place[s.id].when)).filter(w=>w?.actor===a.id).at(-1);if(!when)continue;
+      const last=C.slice(first,i+1).flatMap(q=>q.stages.map(s=>({when:q.place[s.id].when,stands:S(q.place[q.stages.at(-1).id].pause.at)}))).filter(w=>w.when?.actor===a.id).at(-1);if(!last)continue;
+      // (Both counted from that question, not from the one before the skip: it may be a later one, and the other long gone.)
+      const {when,stands}=last,soonest=takes(from-stands),until=takes(to-SKIP_MIN-stands);
       const along=[0];for(let j=1;j<a.path.length;j++)along.push(along[j-1]+Math.hypot(a.path[j].x-a.path[j-1].x,a.path[j].z-a.path[j-1].z));
       const near=p=>a.path.reduce((b,q,j)=>{const d=Math.hypot(q.x-p.x,q.z-p.z);return d<b.d?{d,j}:b},{d:Infinity,j:0}),there=spots.map(near).sort((x,y)=>x.d-y.d)[0],secs=(along[there.j]-along[near(when.at).j])/a.speed;
       if(there.d<ON&&secs>soonest-BEFORE&&secs-until<AFTER)out.push({challenge:c.id,actor:a.id,text:`${a.id} is ${there.d.toFixed(1)} m from where Skip ahead puts the car p(${spots[0].x.toFixed(1)},${spots[0].z.toFixed(1)}), ${secs.toFixed(0)} s after the question (it can be pressed from ${soonest.toFixed(0)} to ${until.toFixed(0)} s)`});

@@ -9,8 +9,9 @@ const REACH=16,SOON=5,STANDS=.3;
 const LETS=1;
 /** Coming along the lane the car turns into, this near its middle (metres; and so much more a metre off, as the road bends), it counts wherever it goes from there: nobody
  * at the line can know that it turns off just short of them. Its own way does come up to there, though, this near (metres): one on another street that the lane's line,
- * drawn straight back, happens to cross is none of theirs (Edinburgh Currie 6: a car on Kirkgate, 20 m behind Riccarton Mains Road). The car is in that lane once it has turned so far, and turns no more (radians). */
-const UP_TO=12,IN_LANE=2.5,BENDS=.08,INTO=26,TURNED=.7,STRAIGHT=.12;
+ * drawn straight back, happens to cross is none of theirs (Edinburgh Currie 6: a car on Kirkgate, 20 m behind Riccarton Mains Road), nor one that
+ * is this far to its side there (metres), on a road alongside (West Wickham 4: Glebe Way, 12 m from the road by its shops). The car is in that lane once it has turned so far, and turns no more (radians). */
+const UP_TO=12,BESIDE=5,IN_LANE=2.5,BENDS=.08,INTO=26,TURNED=.7,STRAIGHT=.12;
 /** The other way to the lane joined; and one has turned from where it heads (radians between them). */
 const OTHER_WAY=Math.PI*2/3,TURNS=Math.PI/4;
 /** Leaving the same way as the car is to go (radians between them), at this or faster (m/s): no hindrance. */
@@ -54,7 +55,7 @@ export function inTheWay(car,at,traffic,comingNear){
       // (Its way is known so far only: a fast one goes on straight from its end, as far as it still comes in that time.)
       const way=[q,...q.way??[]],[u,v]=way.slice(-2),l=v?Math.hypot(v.x-u.x,v.z-u.z):0,more=l>.1?Math.max(0,q.speed*SOON+half-far_(way)):0;
       for(let m=2;m<=more;m+=2)way.push({x:v.x+(v.x-u.x)/l*m,z:v.z+(v.z-u.z)/l*m});
-      const up=way.some(p=>Math.hypot(p.x-into.x,p.z-into.z)<=UP_TO);
+      const up=way.some(p=>{const x=into.x-p.x,z=into.z-p.z;return Math.hypot(x,z)<=UP_TO&&Math.abs(x*lz-z*lx)<BESIDE});
       if(up&&back>0&&side<IN_LANE+BENDS*back&&(back-half)/q.speed<=SOON)secs=Math.max(0,back-half)/q.speed;
     }
     if(secs!==null)say(q,secs,`on its way in ${secs.toFixed(1)} s`);
