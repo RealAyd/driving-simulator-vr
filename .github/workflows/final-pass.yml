@@ -12,7 +12,7 @@ permissions:
 
 # (A new start stops the one before, unless its commit's message says [beside]: that one runs next to it.)
 concurrency:
-  group: ${{contains(github.event.head_commit.message,'[more]')&&'final-pass-more'||contains(github.event.head_commit.message,'[try]')&&'final-pass-try'||contains(github.event.head_commit.message,'[dip]')&&'final-pass-dip'||contains(github.event.head_commit.message,'[watch]')&&'final-pass-watch'||contains(github.event.head_commit.message,'[beside]')&&'final-pass-beside'||'final-pass'}}
+  group: ${{contains(github.event.head_commit.message,'[extra]')&&'final-pass-extra'||contains(github.event.head_commit.message,'[more]')&&'final-pass-more'||contains(github.event.head_commit.message,'[try]')&&'final-pass-try'||contains(github.event.head_commit.message,'[dip]')&&'final-pass-dip'||contains(github.event.head_commit.message,'[watch]')&&'final-pass-watch'||contains(github.event.head_commit.message,'[beside]')&&'final-pass-beside'||'final-pass'}}
   cancel-in-progress: true
 
 jobs:
