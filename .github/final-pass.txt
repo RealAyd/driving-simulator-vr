@@ -1,5 +1,5 @@
-commit 9c3078693c560408010fb631d89bd347ff8959fa
-routes halifax-1,hendon-london-3,mallaig-1
+commit 8a6d35118ad1bfdcbc8110f39d1b1dc7c7b6dfcb
+routes featherstone-1
 others sets3
 machines 1
 note the mended sets, every pattern
