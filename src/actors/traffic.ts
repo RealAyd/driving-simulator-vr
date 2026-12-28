@@ -317,8 +317,6 @@ function intoTurn({from,via,to,turn}:NonNullable<Driver['bend']>,leg:Leg,s:numbe
 }
 /** From a two-way road into a one-way street with no other carriageway beside it, over this far (metres). */
 const STREET_EASE=7;
-/** Too fast for a cyclist where there is another way (mph). */
-const isFast=(road:Road)=>(road.speedLimitMph??30)>40;
 /** Buses keep to roads with a centre line and lanes this wide (metres): not a test centre's or a shop's own road. */
 const busRoad=(road:Road)=>road.markings.centre!=='none'&&road.lanes.width>=3;
 /** Room between the middles of two cars passing each other where a road splits (metres). */
@@ -899,18 +897,14 @@ export class Traffic implements SimModule{
       return;
     }
     // The end of the road, its way on chosen and near enough to signal for: another, if that is the car's.
-    // (At a roundabout any other way out, the first of them: round it they are across nobody's way.)
     const n=leg.endNode;
-    if(leg.exit||n<0||room<SIGNAL_ROOM||room>SIGNAL_AHEAD||!d.upcoming?.road||this.inQuiet(leg.points.at(-1)!,CLEAR_OF))return;
-    const ring=this.ringAt(n);
-    if(!ring&&this.nodes[n]!.junction&&this.minis[n])return;
+    if(leg.exit||n<0||room<SIGNAL_ROOM||room>SIGNAL_AHEAD||!d.upcoming?.road||this.ringAt(n)||this.nodes[n]!.junction&&this.minis[n]||this.inQuiet(leg.points.at(-1)!,CLEAR_OF))return;
     const startAt=(o:{road:Road;dir:1|-1;at?:number})=>o.at??(o.dir>0?0:roadLength(o.road));
-    const roundTo=(o:{road:Road;dir:1|-1;at?:number})=>round(ring!,project(ring!,leg.points.at(-1)!).along,project(ring!,pointAtAlong(o.road,startAt(o))).along);
     if(off(d.upcoming.road,d.upcoming.dir,d.upcoming.dir>0?0:roadLength(d.upcoming.road)))return;
     const other=this.waysOn(leg,'cycle').filter(o=>{
       const t=pointAtAlong(o.road,startAt(o)).direction,turn=turnBetween(endDir(leg),{x:t.x*o.dir,z:t.z*o.dir});
-      return (ring?o.road!==road:turn<SIGNAL_TURN&&turn>-LEFT_MOST)&&fits(o.road,o.dir)&&off(o.road,o.dir,startAt(o));
-    }).sort((a,b)=>ring?+isFast(a.road)-+isFast(b.road)||roundTo(a)-roundTo(b):0)[0];
+      return turn<SIGNAL_TURN&&turn>-LEFT_MOST&&fits(o.road,o.dir)&&off(o.road,o.dir,startAt(o));
+    })[0];
     if(!other)return;
     d.upcoming=other.make();d.signal=this.signalFor(leg,d.upcoming);d.turnsOff=leg;
   }
@@ -1202,7 +1196,7 @@ export class Traffic implements SimModule{
     let a1=dir>0?len:0,exit:Leg['exit'];
     const back=this.comesBack(road);
     for(const e of (this.sideRoads.get(road)??[]).filter(e=>dir>0?e.along>a0+10:e.along<a0-10).sort((p,q)=>dir*(p.along-q.along))){
-      if(isBig(kind)||bus&&!busRoad(e.road)||cycle&&isFast(e.road)&&!isFast(road)||this.closedTo(e.road,e.dir)||this.privateWay(e.road))continue;
+      if(isBig(kind)||bus&&!busRoad(e.road)||this.closedTo(e.road,e.dir)||this.privateWay(e.road))continue;
       // (Nor one that leads almost straight back.)
       const on=pointAtAlong(road,e.along).direction,off=pointAtAlong(e.road,e.dir>0?0:roadLength(e.road)).direction;
       if((on.x*off.x+on.z*off.z)*dir*e.dir<=-UTURN_COS)continue;
@@ -1536,9 +1530,6 @@ export class Traffic implements SimModule{
     if(outOfSight.length)pick=outOfSight;
     // (Every one a dead end, in sight: the longest, not a few metres past the junction.)
     else if(pick.length>1){const far=(o:typeof pick[number])=>o.at===undefined?roadLength(o.road):o.dir>0?roadLength(o.road)-o.at:o.at;pick=[pick.reduce((a,b)=>far(b)>far(a)?b:a)]}
-    // (A cyclist not on to a fast road where there is another way: brought in only on slow ones, they rode for minutes along a dual
-    // carriageway, the learner behind them. Tilbury 1, Dock Approach Road.)
-    if(kind==='cycle'){const slow=pick.filter(o=>!isFast(o.road));if(slow.length)pick=slow}
     // Seldom down the learner's road towards it (oncoming traffic is kept for junctions): another way where there is one.
     const end=leg.points.at(-1)!;
     const away=pick.filter(o=>!this.towardsLearner(o.road,o.dir,end,learner));
