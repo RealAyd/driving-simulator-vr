@@ -8,7 +8,7 @@
 //
 // The bans are OpenStreetMap's (relations of type restriction; openstreetmap.org/relation/<number>), of every scene and every centre: which turn, from where
 // to where, for cars. Left out: those for lorries, buses or bicycles only. Marked and not looked for: `when`, only at certain times; `doubt`, the map's
-// entry and its drawing do not agree. The app does not read that file, only its own. This is what the map says, not a sign seen.
+// entry and its drawing do not agree, or the only way on it leaves is one-way against it. The app does not read that file, only its own. This is what the map says, not a sign seen.
 // The repository is public: what this finds on our ways goes in no file, test or commit here.
 // Map data (c) OpenStreetMap contributors, ODbL.
 import fs from 'node:fs';
@@ -51,8 +51,18 @@ if(args[0]==='--fetch'){
   for(const url of SERVERS){if(text)break;try{const t=execFileSync('curl',['-sS','--compressed','-m','400','-A','route-tools/1.0','--data-urlencode',`data=${ASK}`,url],{maxBuffer:1<<29}).toString();if(JSON.parse(t).elements.length>1000)text=t}catch{console.log(`no answer from ${url}`)}}
   if(!text){console.log('no answer: try again later');process.exit(2)}
   if(kept&&!fs.existsSync(kept))fs.writeFileSync(kept,text);
-  const map=JSON.parse(text),places=['public/scenes','public/centres'].flatMap(d=>fs.readdirSync(d).filter(f=>f.endsWith('.json.gz')).map(f=>{const m=/\((-?[\d.]+), (-?[\d.]+)\), (\d+) m/.exec(gunzipSync(fs.readFileSync(`${d}/${f}`)).toString('utf8',0,6000));return {lat:+m[1],lon:+m[2],half:m[3]/2}}));
+  // (One-way streets of our maps, by their way: the point each begins at.)
+  const oneway=new Map(),map=JSON.parse(text),places=['public/scenes','public/centres'].flatMap(d=>fs.readdirSync(d).filter(f=>f.endsWith('.json.gz')).map(f=>{
+    const l=JSON.parse(gunzipSync(fs.readFileSync(`${d}/${f}`))).location,m=/\((-?[\d.]+), (-?[\d.]+)\), (\d+) m/.exec(l.description),lat=+m[1],lon=+m[2],kx=111320*Math.cos(lat*Math.PI/180),at=p=>[lat-p.z/111320,lon+p.x/kx];
+    for(const r of l.roads)if(r.oneway){const way=/-(\d{4,})(?:-[^-]*)?$/.exec(r.id)?.[1];if(way)oneway.set(+way,[...oneway.get(+way)??[],[at(r.centreline[0]),at(r.centreline.at(-1))]])}
+    return {lat,lon,half:m[3]/2};
+  }));
   const bans=bansOf(map.elements,places);
+  // (Only one way on, and that a street one-way towards the junction: the way out beside it is meant. Ashford, Elwick Road.)
+  for(const b of bans)if(b.kind.startsWith('only')&&!b.doubt){
+    const go=[b.to.at(-1)[1]-b.to[0][1],b.to.at(-1)[0]-b.to[0][0]],k=Math.cos(b.to[0][0]*Math.PI/180);
+    if(oneway.get(b.ways[1])?.some(([a,z])=>go[0]*(z[1]-a[1])*k*k+go[1]*(z[0]-a[0])<0))b.doubt='the only way on is one-way against it';
+  }
   fs.writeFileSync(FILE,`{"date":"${map.osm3s.timestamp_osm_base.slice(0,10)}","source":"OpenStreetMap contributors, ODbL","bans":[\n${bans.map(b=>JSON.stringify(b)).join(',\n')}\n]}\n`);
   console.log(`${bans.length} bans at our places; ${bans.filter(b=>b.when).length} at certain times, ${bans.filter(b=>b.doubt).length} doubtful`);process.exit(0);
 }

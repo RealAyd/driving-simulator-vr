@@ -1,6 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {bannedTurns,bansAt,middleOf} from '../../tools/centres/bannedTurns.mjs';
 import data from '../../tools/centres/banned_turns.json';
+import listed from '../../content/bannedTurns.json';
 import {centreMap} from '../../src/generator/centreMaps';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
 import {planMock} from '../../src/test/examiner';
@@ -11,7 +12,7 @@ import goodmayes from '../../content/locations/goodmayes.json';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {openFreeDrive} from './freeDrivePlace';
 // @ts-ignore (node, for the tests only)
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 // @ts-ignore (node, for the tests only)
 import {gunzipSync} from 'node:zlib';
 
@@ -66,6 +67,26 @@ describe('turns the map says are banned',()=>{
       expect(again.steps.find(s=>s.to.road.id===to.road.id&&Math.abs(s.distance-distance)<1)?.say.toLowerCase()).toContain(say.toLowerCase().slice(1));told++;
     }
     expect(told).toBeGreaterThan(0);
+  },60_000);
+
+  it('no entry that names a one-way street against its direction as the only way on is taken at its word: at Ashford no way on was left',()=>{
+    // (By the maps of the places on the list: a scene's, or a centre's own.)
+    let looked=0;const wrong:string[]=[];
+    for(const file of Object.keys(listed)){
+      const at=['scenes','centres'].map(d=>`public/${d}/${file}.json.gz`).find(f=>existsSync(f))!,place=parseLocation(JSON.parse(gunzipSync(readFileSync(at)).toString()).location);
+      for(const b of bansAt(place,data) as unknown as {id:number;kind:string;ways:[number,number];to:{x:number;z:number}[]}[]){
+        if(!b.kind.startsWith('only'))continue;looked++;
+        const go={x:b.to.at(-1)!.x-b.to[0]!.x,z:b.to.at(-1)!.z-b.to[0]!.z};
+        for(const r of place.roads)if(r.oneway&&r.id.endsWith(`-${b.ways[1]}`)){const c=r.centreline,e=c.at(-1)!;if((e.x-c[0]!.x)*go.x+(e.z-c[0]!.z)*go.z<0)wrong.push(`${file} ${b.id}`)}
+      }
+    }
+    expect(looked).toBeGreaterThan(100);
+    expect(wrong).toEqual([]);
+  },60_000);
+
+  it('at Ashford\'s Elwick Road the way out towards the town is one to take',async()=>{
+    const {net}=await placeOf('Ashford (Kent)','centres/ashford-kent'),road=net.location.roads.find(r=>r.id==='elwick-road-685228999')!;
+    expect(net.wayAhead({road,dir:-1,along:net.length(road)},null).legs[1]?.road.id).toBeDefined();
   },60_000);
 
   it('a signal for one is not followed: Barnstaple, back out of Chaddiford Lane',async()=>{

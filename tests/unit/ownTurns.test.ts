@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {DECISION_ROUTES} from '../../src/decision/routes';
-import {signalsAlong,type Shown} from './ownTurns';
+import {checkSignals,signalsAlong,type Shown} from './ownTurns';
 
 const of=(id:string)=>DECISION_ROUTES.find(r=>r.id===id)!,on=(shown:readonly Shown[],s:number)=>shown.find(v=>v.from<=s&&v.to>=s);
 
@@ -16,6 +16,11 @@ describe('the turns the car makes by itself',()=>{
     expect(on(d.shown,t!.at)).toMatchObject({side,answer:false});
   },120_000);
 
+  it('straight into a turn the other way, its signal comes on just before it (Brentwood 6, round a mini-roundabout and left)',async()=>{
+    const d=await signalsAlong(of('brentwood-6')),t=d.turns.find((t,i)=>t.side==='left'&&d.turns[i-1]?.side==='right'&&t.at-d.turns[i-1]!.at<30)!;
+    expect(on(d.shown,t.at-4)).toMatchObject({side:'left',answer:false});
+  },120_000);
+
   it('no signal where the street bends and the car goes on along it (Lichfield 1, St John Street into The Friary)',async()=>{
     const d=await signalsAlong(of('lichfield-1'));
     expect(on(d.shown,1735)?.side).toBe('off');
@@ -24,6 +29,13 @@ describe('the turns the car makes by itself',()=>{
   it('a turn a question tells of, with no signal among its answers, has one (Halifax 1, Spring Hall Lane)',async()=>{
     const d=await signalsAlong(of('halifax-1')),t=d.turns.find(t=>Math.abs(t.at-384)<15)!;
     expect(on(d.shown,t.at)).toMatchObject({side:'left',answer:false});
+  },120_000);
+
+  it('off by a question that says to follow the road ahead, asked as the bend ends (Boston 1, the zebra crossing)',async()=>{
+    const d=await signalsAlong(of('boston-1')),q=d.questions.find(q=>Math.abs(q.at-2029)<10)!;
+    expect(q.c.instruction).toContain('Follow the road ahead');
+    expect(on(d.shown,q.at-5)?.side,'round the bend').toBe('right');
+    expect(on(d.shown,Math.ceil(q.at)+1)?.side,'at the question').toBe('off');
   },120_000);
 
   it('the wrong signal a learner chose stays until it goes off by itself, and only then does the car give its own',async()=>{
@@ -36,3 +48,6 @@ describe('the turns the car makes by itself',()=>{
     expect(on(wrong.shown,t.at)).toMatchObject({side:t.side,answer:false});
   },120_000);
 });
+
+// (One set in eight; all of them with the whole drives: decisionDrive.signals.*.)
+describe('the car signals for every turn it makes, and for nothing else',()=>checkSignals(0,8));
