@@ -32,7 +32,10 @@ for(const m of xml.matchAll(/<node\s([^>]*?)(\/>|>([\s\S]*?)<\/node>)/g)){
   nodes.set(attr(a,'id'),{id:attr(a,'id'),lat:+attr(a,'lat'),lon:+attr(a,'lon'),tags:m[3]?tagsOf(m[3]):{}});
 }
 for(const m of xml.matchAll(/<way\s([^>]*)>([\s\S]*?)<\/way>/g)){
-  ways.push({id:attr(' '+m[1],'id'),nds:[...m[2].matchAll(/<nd ref="(\d+)"/g)].map(n=>n[1]),tags:tagsOf(m[2])});
+  const w={id:attr(' '+m[1],'id'),nds:[...m[2].matchAll(/<nd ref="(\d+)"/g)].map(n=>n[1]),tags:tagsOf(m[2])};
+  // (One way against the way it is drawn: turned round. Newtown, Frankwell Street.)
+  if(w.tags.oneway==='-1'){w.nds.reverse();w.tags.oneway='yes';w.turned=true}
+  ways.push(w);
 }
 const P=n=>xy(n.lat,n.lon);
 const inside=(p,margin=0)=>Math.abs(p.x)<=HALF+margin&&Math.abs(p.z)<=HALF+margin;
@@ -89,7 +92,7 @@ for(const w of ways){
       surfaceHeight:0,pavementWidth:w.tags.highway==='living_street'?1.5:2,kerbHeight:.12,
       // Residential streets in the UK mostly have no centre line; through roads have a dashed one.
       markings:{centre:count>=2&&!oneway&&!['residential','living_street','unclassified'].includes(w.tags.highway)?'dashed':'none',centreFrom:0,edges:false},
-      _way:w.id,_class:w.tags.highway
+      _way:w.id,_class:w.tags.highway,...(w.turned?{_turned:true}:{})
     });
     roadNodes.set(roadId,nodesRun.map(n=>n.id));
   });
@@ -173,7 +176,7 @@ for(const ref of signalNodes){
     const ids=roadNodes.get(road.id),a=alongOf(road.centreline,P(nodes.get(ref))),L=a.length;
     // (The map often splits a road exactly at its lights: they are for the piece that comes to them, just inside its end.)
     const arrives=dir=>ids.at(dir>0?-1:0)===ref,inside=dir=>dir>0?L-1:1;
-    if(way==='forward'||way==='backward'){const dir=way==='forward'?1:-1;addStop(road,arrives(dir)?inside(dir):a.along,dir,true);continue}
+    if(way==='forward'||way==='backward'){const dir=(way==='forward')!==!!road._turned?1:-1;addStop(road,arrives(dir)?inside(dir):a.along,dir,true);continue}
     // No direction: on the junction node itself, a stop line 10 m back on each road into it; mid-road (a crossing),
     // both ways at the node.
     const junctionNode=on.length>1;
@@ -424,7 +427,7 @@ const location={
   sources:[{title:'OpenStreetMap',licence:'ODbL 1.0, © OpenStreetMap contributors',url:'https://www.openstreetmap.org/copyright',
     notes:`API 0.6 map call, bbox ${bbox}, ${sourceNote} ${date}.`}],
   reviewStatus:'unreviewed',
-  roads:roads.map(({_way,_class,...r})=>r),
+  roads:roads.map(({_way,_class,_turned,...r})=>r),
   blocks,crossings,junctions,signals,buildings,trees,ground:'grass',areas,furniture,townLampSpacing:32,streetParking:.3,spawn
 };
 return {location,summary:`${id}: ${filled.length} approximate houses and parade units added (${named.size} named businesses from map points); ${roads.length} roads, ${junctions.length} mini-roundabouts, ${crossings.filter(c=>c.kind==='zebra').length} zebras, ${crossings.filter(c=>c.kind==='signal').length} signal crossings, ${signals.length} sets of traffic lights, ${buildings.length} buildings, ${trees.length} trees, ${areas.length} areas, ${furniture.filter(f=>f.kind==='bus-stop').length} bus stops, ${furniture.filter(f=>f.kind==='fuel-station').length} petrol stations, ${blocks.length} edge barriers; start on ${sr.name??sr.id}`};

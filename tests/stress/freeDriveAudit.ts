@@ -158,6 +158,8 @@ export function unlined(place:Location):Array<{id:string;at:Vec2;main:Road}>{
 }
 
 const GAP=2.2,SOFT=2.2;
+/** One closer than a metre is not kept up with, but left to go first: side by side into a narrower road, it rolled on into it. Worcester, Woodgreen Drive. */
+const TOO_NEAR=1-GAP;
 /** The room a careful driver leaves a cyclist it goes by at up to 30 mph (metres; the Highway Code, rule 163). */
 const BY_CYCLE=1.5;
 /** 1c: the drive itself: assisted steering, no signal, and a driver who obeys lights, lines and the cars ahead. */
@@ -182,7 +184,7 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
     const a=assist.assist,s0=a.progress(car.position.x,car.position.z),cars=(traffic?.cars??[]).filter(c=>c.visible&&Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<60);
     // The speed to hold: the least of what each thing ahead allows.
     let limit=Math.min(11.2,(roadOf(place,me.pose)?.road.speedLimitMph??30)/2.237),by='';
-    const stopIn=(room:number,why:string,v=0)=>{const allowed=Math.sqrt(Math.max(0,v*v+2*SOFT*Math.max(0,room)));const l=room<.3&&v<.3?0:allowed;if(l<limit){limit=l;by=why}};
+    const stopIn=(room:number,why:string,v=0)=>{const allowed=Math.sqrt(Math.max(0,v*v+2*SOFT*Math.max(0,room)));const l=room<.3&&v<.3||room<TOO_NEAR?0:allowed;if(l<limit){limit=l;by=why}};
     // (Come round to the same line again: given way at again.)
     for(const m of mouths)if(passed.has(m.id))if(Math.hypot(m.at.x-car.position.x,m.at.z-car.position.z)>30)passed.delete(m.id);
     const reach=Math.max(16,car.speed*car.speed/(2*SOFT)+14);

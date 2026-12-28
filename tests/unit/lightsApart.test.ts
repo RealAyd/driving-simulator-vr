@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest';
 import {ALL_ROUTES} from '../../src/decision/routes';
-import {headOf,hides,polesOf,setApart} from '../../src/world/lightView';
+import {headOf,hides,polesOf,lightWays} from '../../src/world/lightView';
 import {onRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {planSignalPoles} from '../../src/world/signalLights';
 import {TrafficSignals} from '../../src/world/trafficSignals';
@@ -28,5 +28,5 @@ it.each([
 it('the lights drawn stand where they are planned to, and two of one colour side by side stay as they are: chelmsford-2',async()=>{
   const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='chelmsford-2')!),stops=new TrafficSignals(place).stops,on=(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway';
   const at=(p:{x:number;z:number}[])=>p.map(({x,z})=>[x,z]);
-  expect(at(planSignalPoles(stops,on,onCrossing(place),setApart(place)).primaries)).toEqual(at(planSignalPoles(stops,on,onCrossing(place)).primaries));
+  expect(at(planSignalPoles(stops,on,onCrossing(place),lightWays(place)).primaries)).toEqual(at(planSignalPoles(stops,on,onCrossing(place)).primaries));
 },60_000);
