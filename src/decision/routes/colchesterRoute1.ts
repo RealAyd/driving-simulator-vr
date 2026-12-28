@@ -36,8 +36,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'old-heath-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(78.9,504.1)},when:{actor:'zebra-pedestrian',at:p(69.5,479.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Old Heath Road, the zebra crossing just ahead.'}},
   // (In the junction's mouth: waiting to turn, with the oncoming car in view.)
-  'old-heath-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-625,-231.1)},when:{actor:'oncoming-car',at:p(-651.9,-258.1)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting at the lights to turn right into Wimpole Road. The lights are green.'}},
+  'old-heath-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-602.2,-212)},when:{actor:'oncoming-car',at:p(-680.9,-273.7)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Old Heath Road lights on green.'}},
   // (At the line: the houses on the corner hide Hythe Hill to the right until there.)
   'port-lane-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-296.6,-698.4)},when:{actor:'emerge-car',at:p(-274.2,-701.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Port Lane.'}},
@@ -69,7 +69,7 @@ export const COLCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[68.3,479.8],[76.7,477]])},
     // Along Old Heath Road from behind the car at the kerb, past it, and on towards Recreation Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:8,path:pts(ONCOMING_CAR)},
     {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EMERGE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     {id:'mini-car',name:'white car',colour:'#e8eaed',speed:7,path:pts(MINI_CAR)}
@@ -326,8 +326,9 @@ export const COLCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Old Heath Road at the lights with Military Road and Bourne Road, right into Wimpole Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-539.9,-161.5),
-      // (Set going as the car comes up to the lights, so it comes over the junction as the car waits to turn.)
-      starts:[{actor:'oncoming-car',at:p(-563.4,-180.2),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 58 m short of where the two would meet, it is still 8 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'oncoming-car',at:p(-545.5,-166),delay:0}],
       lights:p(-627,-233.2),lightsAll:true,
       endAt:p(-631.3,-278.2),
       // Harsnett Road and Port Lane have cars parked along them, with no room to meet traffic: kept quiet until the car
