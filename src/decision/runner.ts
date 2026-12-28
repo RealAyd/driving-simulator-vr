@@ -313,6 +313,8 @@ const STREAM_CLEAR=10;
 const STREAM_LONG=15;
 /** Or anywhere, by so many going by one after another: at a mini-roundabout, from the side that gives way to it, 65 s (Shrewsbury 1). */
 const STREAM_OF=4;
+/** What stands in the car's lane at a question is this far past where it is asked, from and to, and this near the car's way (metres). */
+const IN_LANE_FROM=10,IN_LANE_WITHIN=80,IN_LANE=4;
 /** How far round the car that spot reaches (metres). */
 const STREAM_RADIUS=24;
 /** Still held this long (seconds), the car backs up this far (metres) to make room; again after as long, this often. */
@@ -582,7 +584,28 @@ export class DecisionRunner{
 
   get state(){return this.phase}
   /** The car's way and how far along it the car is (metres): what everyday traffic takes turns with at narrow places. */
-  way():{path:readonly Vec2[];s:number}|null{return this.phase==='finished'?null:{path:this.path,s:this.carS()}}
+  way():{path:readonly Vec2[];s:number;meets?:number}|null{
+    if(this.phase==='finished')return null;
+    const meets=this.meetsAt();
+    return {path:this.path,s:this.carS(),...meets===null?{}:{meets}};
+  }
+  /** Where the next question is at something standing in the car's lane (parked for it, a bus at its stop, or roadworks) with somebody coming the other way, how far
+   * along the way that is (metres), from the moment the car is told to go on in the scenario before it: everyday traffic is kept from going ahead of the car to it. */
+  private meetsAt():number|null{
+    const c=this.ending||this.phase==='finished'||this.released&&this.only!==null?undefined:this.route.challenges[this.challenge+(this.released?1:0)];
+    if(!c)return null;
+    let at=this.meeting.get(c);
+    if(at===undefined){
+      const first=c.place[c.stages[0]!.id];at=null;
+      if(first?.when&&first.pause.kind==='moving'){
+        const from=this.s(first.pause.at);
+        for(const q of [...this.route.parked??[],...this.route.works??[],...this.route.actors.filter(x=>x.id===c.passes).map(x=>x.path[0]!)])for(let d=IN_LANE_FROM;d<=IN_LANE_WITHIN&&at===null;d+=2){const p=this.assist.pointAt(from+d);if(Math.hypot(p.x-q.x,p.z-q.z)<IN_LANE)at=from+d}
+      }
+      this.meeting.set(c,at);
+    }
+    return at;
+  }
+  private readonly meeting=new Map<ChallengeDef,number|null>();
   /** Diagnostics: what last held the car to its speed (a bend, a stop, a road user, traffic, a junction, lights). */
   heldBy='';
   /** Each cyclist's speed at the last step (to tell one slowing). */
