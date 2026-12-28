@@ -194,7 +194,7 @@ export const BANFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-456.1,430.8),
       quiet:[{x:-424.7,z:449.5,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-376.3,462.2)},when:{actor:'bellevue-pedestrian',at:p(-424.3,449.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-377,464.6)},when:{actor:'bellevue-pedestrian',at:p(-424.3,449.1)},frame:{yaw:0,pitch:28},
           state:'On Bellevue Road.'},
         held:{pause:{kind:'stop',at:p(-409.5,455.3)},when:{actor:'bellevue-pedestrian',at:p(-422.2,444.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
