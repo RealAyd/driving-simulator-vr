@@ -18,20 +18,23 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 9
+      max-parallel: 4
       matrix:
-        part: [1,2,3,4,5,6,7,8,9,10]
+        part: [1,2,3,4]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: tools/measure/run.sh "$PART" 10
+      - run: tools/measure/passer.sh "$PART" 4
         env:
           PART: ${{matrix.part}}
           OUT: /tmp/measure
+          BEFORE: 449e171286fda85e5579d39e09cd099a6cc01d0f
       - uses: actions/upload-artifact@v4
         if: always()
         with:
