@@ -1,0 +1,152 @@
+# set-id pattern stand SECONDS WHEN (x, z) held by WHOM | commit: where the learner stood longest, for the lines of stands-40-47.txt (whole, as the drive wrote it)
+cardiff-llanishen-2 p14 stand 46.85 743.2 s (58.3, 443.9) held by traffic traffic-1: bus at (164.7, 434.7) heading 286,  | f2ea73818
+gosforth-1 p14 stand 46.78 533.9 s (-748.2, -379.4) held by traffic traffic-10: car at (-628.0, -315.4) heading 189,  | f2ea73818
+winchester-1 p14 stand 46.68 189.8 s (-44.4, 783.2) held by traffic traffic-10 | f2ea73818
+edinburgh-currie-3 p14 stand 44.3 254.4 s (892.2, -99.1) held by road user | 15c31dd78
+guildford-3 p14 stand 44.02 262.2 s (9.7, 55.4) held by traffic traffic-4: car at (95.3, 176.1) heading 337, stop line | f2ea73818
+aylesbury-4 p14 stand 43.83 799.2 s (-340.1, 600.9) held by traffic traffic-22 | e5e953d5c
+birmingham-south-yardley-1 p14 stand 43.83 176.5 s (169.0, -479.0) held by traffic traffic-29 | f2ea73818
+bodmin-4 p14 stand 43.83 191.9 s (314.4, -45.7) held by traffic traffic-19 | f2ea73818
+cumnock-1 p14 stand 43.83 674.6 s (-919.8, -840.2) held by traffic traffic-21 | f2ea73818
+lowestoft-mobbs-way-4 p14 stand 43.83 927.4 s (-1036.1, -290.0) held by traffic traffic-5 | ba645a61c
+nottingham-colwick-4 p14 stand 43.58 421.4 s (-173.1, -345.4) held by traffic traffic-23 | 18ff2bcd2
+chelmsford-2 p14 stand 43.4 688.7 s (-508.6, -1073.5) held by traffic traffic-13 | f2ea73818
+durham-1 p14 stand 41.73 124.4 s (745.1, 169.3) held by traffic traffic-5: car at (738.1, 166.1) heading 294,  | f2ea73818
+edinburgh-currie-4 p14 stand 41.6 408.8 s (-945.8, 793.1) held by narrow (traffic-14): car at (-989.9, 709.4) heading 22,  | 550c4435e
+tolworth-london-2 p14 stand 41.45 147.5 s (156.1, -285.3) held by traffic traffic-0: bus at (15.7, -226.8) heading 60,  | f2ea73818
+bradford-heaton-1 p14 stand 41.27 199.7 s (-473.4, -47.6) held by traffic traffic-26 | f2ea73818
+enfield-innova-3 p14 stand 41.27 271.3 s (-19.2, -1476.6) held by traffic traffic-11 | f2ea73818
+craigavon-1 p14 stand 41.08 210.2 s (184.7, -776.0) held by traffic traffic-16 | f2ea73818
+uxbridge-london-1 p14 stand 41.03 189.8 s (-223.6, 409.8) held by traffic traffic-0 | f2ea73818
+belvedere-london-1 p14 stand 40.97 573.5 s (631.0, -545.6) held by traffic traffic-25: car at (630.6, -538.7) heading 9, backing for learner | e739d9df4
+birmingham-kings-heath-1 p14 stand 40.93 137.6 s (311.8, 57.9) held by traffic traffic-14: car at (316.8, 53.9) heading 176, behind traffic-11 | 550c4435e
+hereford-1 p14 stand 40.92 275.5 s (927.6, 330.3) held by traffic traffic-25 | f2ea73818
+worksop-1 p14 stand 40.92 415.4 s (1031.4, -154.7) held by traffic traffic-5 | f2ea73818
+monmouth-4 p14 stand 40.88 871.6 s (1112.8, -848.5) held by traffic traffic-19 | ba645a61c
+nottingham-colwick-2 p14 stand 40.88 1064.9 s (-89.5, -311.3) held by traffic traffic-19 | 18ff2bcd2
+inverness-longman-drive-1 p14 stand 40.87 206.5 s (238.7, 409.1) held by traffic traffic-5 | f2ea73818
+aylesbury-6 p14 stand 40.82 389.0 s (722.1, -716.8) held by traffic traffic-0 | e5e953d5c
+bala-1 p14 stand 40.82 407.4 s (-202.7, 91.3) held by traffic traffic-11 | f2ea73818
+bangor-1 p14 stand 40.82 392.8 s (-530.2, -813.7) held by traffic traffic-10 | f2ea73818
+basingstoke-1 p14 stand 40.82 104.3 s (92.2, -42.0) held by traffic traffic-20 | f2ea73818
+bedford-6 p14 stand 40.82 701.2 s (441.0, -134.6) held by traffic traffic-13: car at (391.9, -267.8) heading 359,  | 3e4ef888a
+birmingham-kingstanding-6 p14 stand 40.82 868.0 s (-481.8, -358.4) held by traffic traffic-24 | 550c4435e
+birmingham-south-yardley-2 p14 stand 40.82 551.7 s (705.6, 1006.4) held by traffic traffic-1 | ecec518b1
+brentwood-2 p14 stand 40.82 352.6 s (-1037.8, -98.2) held by traffic traffic-3 | f2ea73818
+bridlington-1 p14 stand 40.82 320.5 s (641.2, -380.1) held by traffic traffic-29 | f2ea73818
+cardiff-llanishen-4 p14 stand 40.82 1219.2 s (839.3, 395.5) held by traffic traffic-1 | f2ea73818
+cardigan-1 p14 stand 40.82 702.6 s (626.4, -381.6) held by traffic traffic-4 | f2ea73818
+edinburgh-currie-2 p14 stand 40.82 401.3 s (-379.3, 381.5) held by traffic traffic-25 | 550c4435e
+edinburgh-currie-5 p14 stand 40.82 354.5 s (656.4, -311.5) held by traffic traffic-11 | 550c4435e
+gillingham-4 p14 stand 40.82 730.6 s (-791.1, 813.8) held by traffic traffic-3 | f2ea73818
+gloucester-4 p14 stand 40.82 1178.4 s (139.0, -575.3) held by traffic traffic-4 | e5e953d5c
+grantham-somerby-2 p14 stand 40.82 251.8 s (-536.8, -34.3) held by traffic traffic-0 | f2ea73818
+guildford-2 p14 stand 40.82 247.3 s (181.2, 109.0) held by traffic traffic-29 | f2ea73818
+huddersfield-1 p14 stand 40.82 172.6 s (373.1, -559.2) held by traffic traffic-24 | f2ea73818
+hull-1 p14 stand 40.82 70.8 s (-532.7, 580.3) held by traffic traffic-3 | f2ea73818
+leicester-wigston-2 p14 stand 40.82 421.9 s (377.5, -413.9) held by traffic traffic-19 | e739d9df4
+lowestoft-mobbs-way-1 p14 stand 40.82 83.1 s (218.6, -69.9) held by traffic traffic-14 | e739d9df4
+lowestoft-mobbs-way-2 p14 stand 40.82 829.5 s (849.3, -459.1) held by traffic traffic-28 | ba645a61c
+monmouth-5 p14 stand 40.82 607.7 s (-457.5, 875.3) held by traffic traffic-22 | 3e4ef888a
+plymouth-1 p14 stand 40.82 131.0 s (-12.7, -385.0) held by traffic traffic-0 | 3e4ef888a
+sevenoaks-1 p14 stand 40.82 146.2 s (166.6, 594.8) held by traffic traffic-1 | f2ea73818
+sevenoaks-2 p14 stand 40.82 544.4 s (161.9, -300.3) held by traffic traffic-28 | e441cec30
+sevenoaks-3 p14 stand 40.82 961.0 s (201.7, -244.9) held by traffic traffic-15 | ba645a61c
+sevenoaks-4 p14 stand 40.82 1046.2 s (-510.2, -398.3) held by traffic traffic-1 | 15c31dd78
+sevenoaks-5 p14 stand 40.82 712.9 s (-287.3, -53.2) held by traffic traffic-29 | ba645a61c
+sevenoaks-6 p14 stand 40.82 256.3 s (-289.1, 206.1) held by traffic traffic-12: car at (-381.4, 307.4) heading 337,  | ba645a61c
+sheffield-handsworth-3 p14 stand 40.82 226.6 s (-82.4, -750.2) held by traffic traffic-11 | d63a6f5bd
+sheffield-handsworth-5 p14 stand 40.82 624.1 s (-787.3, 874.7) held by traffic traffic-11 | e5e953d5c
+slough-london-1 p14 stand 40.82 583.0 s (321.2, 789.8) held by traffic traffic-10 | f2ea73818
+stafford-1 p14 stand 40.82 550.0 s (-523.0, -817.7) held by traffic traffic-23 | f2ea73818
+stevenage-1 p14 stand 40.82 138.0 s (347.0, 388.7) held by traffic traffic-1 | f2ea73818
+stornoway-1 p14 stand 40.82 481.4 s (49.5, -449.8) held by traffic traffic-22 | f2ea73818
+tolworth-london-1 p14 stand 40.82 156.0 s (116.8, 370.1) held by traffic traffic-1 | f2ea73818
+tolworth-london-3 p14 stand 40.82 442.2 s (-180.0, -198.6) held by traffic traffic-2 | f2ea73818
+worcester-1 p14 stand 40.82 189.7 s (1105.6, 153.6) held by traffic traffic-10 | f2ea73818
+worthing-1 p14 stand 40.82 256.9 s (320.6, 597.0) held by traffic traffic-16 | f2ea73818
+brentwood-3 p14 stand 40.67 349.4 s (369.4, -674.1) held by traffic traffic-17 | f2ea73818
+gloucester-2 p14 stand 40.45 1314.0 s (81.3, -532.5) held by road user | 15c31dd78
+burton-on-trent-2 p14 stand 40.02 191.6 s (-140.4, -332.9) held by traffic traffic-9 | f2ea73818
+nuneaton-1 p4 stand 46.85 546.5 s (287.2, 24.8) held by traffic traffic-22 | e5e953d5c
+gloucester-4 p4 stand 45.85 464.3 s (222.9, -547.2) held by traffic traffic-18: car at (319.9, -680.5) heading 38,  | e5e953d5c
+bedford-3 p4 stand 43.83 343.2 s (497.2, -111.8) held by traffic traffic-19 | 3e4ef888a
+birmingham-kings-heath-1 p4 stand 43.83 142.7 s (311.7, 58.0) held by traffic traffic-26 | 550c4435e
+cambridge-brookmount-court-1 p4 stand 43.83 565.2 s (-403.8, -308.7) held by traffic traffic-27 | a5eef8a9d
+durham-2 p4 stand 43.83 1119.9 s (-748.2, 71.2) held by traffic traffic-22 | a5eef8a9d
+enfield-innova-4 p4 stand 43.83 1142.7 s (-162.3, -744.4) held by traffic traffic-23 | a5eef8a9d
+guildford-3 p4 stand 43.83 442.5 s (47.8, 25.3) held by traffic traffic-6 | a5eef8a9d
+huddersfield-1 p4 stand 43.83 481.7 s (200.6, -42.7) held by traffic traffic-25 | a5eef8a9d
+leicester-wigston-3 p4 stand 43.83 524.2 s (-792.7, 962.8) held by traffic traffic-0 | 907e2e999
+leighton-buzzard-stanbridge-road-1 p4 stand 43.83 422.5 s (-905.5, 16.5) held by traffic traffic-24 | cd1fca8e1
+nottingham-colwick-4 p4 stand 43.83 447.5 s (-173.0, -345.1) held by traffic traffic-28 | 18ff2bcd2
+pembroke-dock-2 p4 stand 43.83 668.8 s (-498.1, 438.7) held by traffic traffic-28 | a5eef8a9d
+sunderland-1 p4 stand 43.83 244.4 s (-235.7, 125.8) held by traffic traffic-25 | a5eef8a9d
+stafford-1 p4 stand 43.63 984.8 s (905.9, -192.7) held by traffic traffic-0 | a5eef8a9d
+lowestoft-mobbs-way-6 p4 stand 43.33 298.3 s (244.3, 681.5) held by traffic traffic-15: car at (253.9, 653.7) heading 197, backing for learner | 15c31dd78
+cardigan-1 p4 stand 42 631.7 s (625.6, -381.2) held by traffic traffic-29: car at (628.3, -370.4) heading 148, behind traffic-17 | a5eef8a9d
+sevenoaks-2 p4 stand 41.82 639.1 s (156.2, -301.7) held by traffic traffic-10: car at (103.4, -446.9) heading 227, behind traffic-3 | e441cec30
+sevenoaks-4 p4 stand 41.68 129.7 s (163.9, 129.8) held by traffic traffic-1: bus at (75.3, 234.1) heading 111,  | 15c31dd78
+worksop-1 p4 stand 41.37 679.5 s (1143.6, 740.8) held by traffic traffic-16 | a5eef8a9d
+sheffield-handsworth-5 p4 stand 41.33 527.4 s (107.6, 761.9) held by traffic traffic-11 | e5e953d5c
+stevenage-1 p4 stand 40.98 194.5 s (271.1, 409.3) held by traffic traffic-19 | a5eef8a9d
+sheffield-handsworth-2 p4 stand 40.83 172.2 s (-355.6, -667.9) held by traffic traffic-1 | e5e953d5c
+ashford-kent-1 p4 stand 40.82 196.1 s (564.0, -100.2) held by traffic traffic-0 | a5eef8a9d
+bala-1 p4 stand 40.82 401.9 s (-202.7, 91.3) held by traffic traffic-24 | a5eef8a9d
+basildon-1 p4 stand 40.82 94.6 s (-239.0, -40.6) held by traffic traffic-2 | a5eef8a9d
+bedford-2 p4 stand 40.82 266.1 s (83.5, 460.5) held by traffic traffic-20 | 3e4ef888a
+bedford-5 p4 stand 40.82 239.4 s (-61.0, 172.3) held by traffic traffic-0 | 3e4ef888a
+birmingham-garretts-green-1 p4 stand 40.82 541.1 s (562.6, 386.6) held by traffic traffic-18 | a5eef8a9d
+birmingham-kingstanding-2 p4 stand 40.82 442.0 s (255.9, -444.5) held by traffic traffic-16 | a5eef8a9d
+bletchley-2 p4 stand 40.82 63.4 s (-515.3, 49.2) held by traffic traffic-16 | a5eef8a9d
+boston-1 p4 stand 40.82 54.9 s (-65.3, 185.8) held by traffic traffic-2: cycle at (33.9, 172.5) heading 79,  | a5eef8a9d
+bradford-heaton-1 p4 stand 40.82 131.8 s (-342.7, -58.3) held by traffic traffic-18 | a5eef8a9d
+brentwood-3 p4 stand 40.82 603.4 s (-7.4, 153.0) held by traffic traffic-23: car at (1.1, 171.8) heading 174,  | a5eef8a9d
+bristol-kingswood-1 p4 stand 40.82 616.5 s (-273.0, 130.4) held by traffic traffic-0 | 6fde04a10
+bromley-london-1 p4 stand 40.82 313.4 s (588.9, -201.8) held by traffic traffic-0 | a5eef8a9d
+cardiff-llanishen-2 p4 stand 40.82 513.8 s (269.4, 319.9) held by traffic traffic-8 | a5eef8a9d
+enfield-innova-2 p4 stand 40.82 298.6 s (-241.3, -274.0) held by traffic traffic-1 | a5eef8a9d
+enniskillen-1 p4 stand 40.82 454.0 s (-23.6, -106.8) held by traffic traffic-1 | a5eef8a9d
+featherstone-1 p4 stand 40.82 367.6 s (-456.3, 513.7) held by traffic traffic-1 | 8a6d35118
+gateshead-1 p4 stand 40.82 328.0 s (-346.4, 617.7) held by traffic traffic-0 | a5eef8a9d
+glasgow-baillieston-2 p4 stand 40.82 149.0 s (496.7, 246.7) held by traffic traffic-1 | a5eef8a9d
+grantham-somerby-5 p4 stand 40.82 760.8 s (-1216.2, -1034.7) held by traffic traffic-19 | d63a6f5bd
+guildford-2 p4 stand 40.82 744.4 s (-40.0, 234.2) held by traffic traffic-29 | a5eef8a9d
+guildford-4 p4 stand 40.82 236.3 s (-105.9, -170.9) held by traffic traffic-16 | a5eef8a9d
+haddington-1 p4 stand 40.82 101.3 s (359.2, 32.6) held by traffic traffic-13 | a5eef8a9d
+hendon-london-5 p4 stand 40.82 395.0 s (730.9, 239.7) held by traffic traffic-1 | d63a6f5bd
+huddersfield-2 p4 stand 40.82 310.5 s (-346.1, -359.9) held by traffic traffic-17 | a5eef8a9d
+kings-lynn-2 p4 stand 40.82 255.9 s (-1047.1, 828.6) held by traffic traffic-1 | a5eef8a9d
+lanark-5 p4 stand 40.82 985.7 s (-13.7, -198.1) held by traffic traffic-6 | e5e953d5c
+lanark-6 p4 stand 40.82 611.4 s (68.8, 56.2) held by traffic traffic-0 | 15c31dd78
+letchworth-1 p4 stand 40.82 91.5 s (204.7, 166.4) held by traffic traffic-8 | a5eef8a9d
+lowestoft-mobbs-way-4 p4 stand 40.82 706.0 s (-860.2, 692.6) held by traffic traffic-0 | ba645a61c
+macclesfield-1 p4 stand 40.82 565.9 s (-103.1, 362.2) held by traffic traffic-0 | 3e4ef888a
+newtown-1 p4 stand 40.82 483.8 s (579.0, -518.4) held by traffic traffic-27 | a5eef8a9d
+northallerton-1 p4 stand 40.82 289.3 s (512.6, -373.6) held by traffic traffic-1 | a5eef8a9d
+nottingham-colwick-2 p4 stand 40.82 824.9 s (-875.9, 277.6) held by traffic traffic-15 | 18ff2bcd2
+nottingham-colwick-6 p4 stand 40.82 803.5 s (-501.4, -531.0) held by traffic traffic-14 | e5e953d5c
+pwllheli-1 p4 stand 40.82 180.7 s (254.3, -800.4) held by traffic traffic-5 | a5eef8a9d
+sevenoaks-3 p4 stand 40.82 276.8 s (219.7, -236.8) held by traffic traffic-22 | ba645a61c
+sevenoaks-5 p4 stand 40.82 958.7 s (185.0, 600.8) held by traffic traffic-18 | ba645a61c
+sevenoaks-6 p4 stand 40.82 267.2 s (-121.2, 252.6) held by traffic traffic-0 | ba645a61c
+sheffield-handsworth-6 p4 stand 40.82 698.9 s (728.8, -15.1) held by traffic traffic-3 | e5e953d5c
+slough-london-1 p4 stand 40.82 739.4 s (786.2, 12.6) held by traffic traffic-0 | a5eef8a9d
+tolworth-london-3 p4 stand 40.82 444.7 s (-186.7, -210.8) held by traffic traffic-26 | a5eef8a9d
+tunbridge-wells-1 p4 stand 40.82 324.2 s (-231.2, 292.9) held by traffic traffic-1 | a5eef8a9d
+uxbridge-london-1 p4 stand 40.82 160.7 s (-223.8, 407.0) held by traffic traffic-0 | a5eef8a9d
+warrington-2 p4 stand 40.82 309.8 s (-245.2, -104.1) held by traffic traffic-1 | a5eef8a9d
+warwick-wedgenock-house-1 p4 stand 40.82 221.2 s (498.8, 368.5) held by traffic traffic-16 | a5eef8a9d
+west-wickham-london-3 p4 stand 40.82 452.1 s (899.2, -117.3) held by traffic traffic-1 | a5eef8a9d
+wood-green-london-2 p4 stand 40.82 299.6 s (-310.6, -187.4) held by traffic traffic-16 | a5eef8a9d
+worcester-1 p4 stand 40.82 250.5 s (1104.8, 154.2) held by traffic traffic-2 | a5eef8a9d
+worthing-1 p4 stand 40.82 262.0 s (296.2, 598.9) held by traffic traffic-26 | a5eef8a9d
+hereford-1 p4 stand 40.78 369.3 s (663.4, -94.7) held by traffic traffic-11 | a5eef8a9d
+lowestoft-mobbs-way-5 p4 stand 40.78 76.6 s (206.6, -67.2) held by traffic traffic-3: cycle at (213.6, -69.4) heading 77, behind traffic-12 | e739d9df4
+hendon-london-3 p4 stand 40.43 332.8 s (789.5, -30.9) held by traffic traffic-22 | 3e4ef888a
+alnwick-1 p4 stand 40.42 118.7 s (116.9, -82.5) held by traffic traffic-11 | a5eef8a9d
+fraserburgh-1 p4 stand 40.3 160.2 s (-98.2, -161.3) held by traffic traffic-0 | a5eef8a9d
+barrow-in-furness-1 p4 stand 40.05 777.5 s (-419.7, 677.8) held by traffic traffic-14 | a5eef8a9d
+lanark-4 p4 stand 40.05 1233.3 s (1168.0, 699.3) held by traffic traffic-0 | e5e953d5c
+worksop-2 p4 stand 40.05 1094.0 s (-760.1, -729.1) held by traffic traffic-28 | a5eef8a9d
+burton-on-trent-2 p4 stand 40.02 191.6 s (-140.4, -332.9) held by traffic traffic-18 | a5eef8a9d
