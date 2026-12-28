@@ -144,6 +144,13 @@ const hash=(x:number,z:number,k:number)=>{let h=Math.imul(Math.round(x*10)+k*791
 /** What kind a tree is, from where it stands: mostly broad-leaved, the tall narrow ones conifers more often; no conifer
  * beside a road. */
 export const kindOf=(t:Tree):TreeKind=>{const k=hash(t.x,t.z,1);return !t.street&&k<(t.height>4.6*t.radius?.34:.1)?'conifer':k<.6?'broad':'fine'};
+/** A tree as it stands in the way of a view, foot to top: its stem, and its crown in slices as wide as it is there (`foot`, `top` as shares of its height,
+ * `half` of its radius). A conifer is widest near the ground; a broad crown is narrow at its foot. */
+const SLICES:Record<'conifer'|'other',readonly {foot:number;top:number;half:number}[]>={
+  conifer:[{foot:.1,top:.35,half:.85},{foot:.35,top:.65,half:.6},{foot:.65,top:1,half:.3}],
+  other:[{foot:.27,top:.35,half:.5},{foot:.35,top:.9,half:.8},{foot:.9,top:1,half:.5}]};
+export const treeParts=(t:Tree):{half:number;from:number;to:number}[]=>
+  [{half:.2,from:0,to:t.height*.35},...SLICES[kindOf(t)==='conifer'?'conifer':'other'].map(c=>({half:t.radius*c.half,from:t.height*c.foot,to:t.height*c.top}))];
 /** Its own green: a little lighter, darker, yellower or bluer; now and then a tree on its own is a copper beech. */
 function greenOf(t:Tree,alone:boolean):V3{
   if(alone&&hash(t.x,t.z,5)<.012)return [1,.62,.6];

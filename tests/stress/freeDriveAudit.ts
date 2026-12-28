@@ -199,9 +199,10 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
         if(!m.reached(p,h))continue;
         if(passed.has(m.id))continue;
         // Anyone on the way across within the next 4 s, or standing in it.
+        // (Looked for every half second of that: 8 m on from one second to the next, one coming fell between. Omagh, Mullaghmenagh Park Road.)
         const way=Array.from({length:10},(_,k)=>a.pointAt(s0+d+2+k*1.5));
         const coming=cars.some(c=>{const f=fwd(c.pose.heading);if(Math.cos(headingDelta(c.pose.heading,h))>.8)return false;
-          return [0,1,2,3,4].some(k=>way.some(w=>Math.hypot(c.pose.position.x+f.x*c.speed*k-w.x,c.pose.position.z+f.z*c.speed*k-w.z)<3))});
+          return [0,.5,1,1.5,2,2.5,3,3.5,4].some(k=>way.some(w=>Math.hypot(c.pose.position.x+f.x*c.speed*k-w.x,c.pose.position.z+f.z*c.speed*k-w.z)<3))});
         // (Tired of waiting it goes, but never out beside or into one that is there: nobody does. Warwick, Birmingham Road, beside a bus.)
         const inWay=()=>way.some((w,k)=>{const v=way[k+1]??w,u=way[k+1]?w:way[k-1]!,here:Pose={position:{x:w.x,y:0,z:w.z},heading:Math.atan2(v.x-u.x,-(v.z-u.z))};return cars.some(c=>boxesOverlap(box('out',here,HALF_W+.6,HALF_L),box(c.id,c.pose,c.halfWidth,c.halfLength)))});
         if(d-HALF_L<1.5&&car.speed<1.5&&(!coming||waited>25&&!inWay())){passed.add(m.id);continue}

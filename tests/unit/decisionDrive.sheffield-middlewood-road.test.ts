@@ -1,13 +1,15 @@
 import {everyButtonPasses} from './everyButton';
 import {describe,expect,it} from 'vitest';
 import {decisionPath} from '../../src/decision/plan';
-import {SHEFFIELD_MIDDLEWOOD_ROUTE_1} from '../../src/decision/routes/sheffieldMiddlewoodRoute1';
-import {SHEFFIELD_MIDDLEWOOD_ROUTE_2} from '../../src/decision/routes/sheffieldMiddlewoodRoute2';
 import {assessStage} from '../../src/decision/assess';
 import {TURN_BUTTONS} from '../../src/decision/turnButtons';
 import type {DecisionRoute} from '../../src/decision/route';
+import {published} from './routesWanted';
 import {asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
+
+/** As learners get them. */
+const SHEFFIELD_MIDDLEWOOD_ROUTE_1=published('sheffield-middlewood-road-1'),SHEFFIELD_MIDDLEWOOD_ROUTE_2=published('sheffield-middlewood-road-2');
 
 /** Sheffield (Middlewood Road)'s decision routes driven headless (as tests/unit/decisionDrive.test.ts drives Brentwood
  * and Chelmsford): every pause of each route driven right, in order. */
