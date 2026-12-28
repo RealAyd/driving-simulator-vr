@@ -424,6 +424,8 @@ const HALF_WIDTH=.9;
 const TRAFFIC_GAP=3.5;
 /** And kept at least this far from it sideways (metres, beyond a quarter-metre allowance on the car's width). */
 const TRAFFIC_MARGIN=.3;
+/** This far off its way (metres), the car's own body is looked at too, on its way back over so many metres. */
+const RUNS_WIDE=.3,WIDE_FOR=5;
 /** This much nearer the line one behind goes along, within the next 12 m (metres): the car is moving out in front of it. */
 const MOVES_OUT=.5;
 /** Traffic moving more than this off the car's way (radians), either way, is turning across it (not following it round
@@ -882,6 +884,7 @@ export class DecisionRunner{
     // A narrow place ahead with someone coming through: waited for short of it, where they can come by.
     const narrow=this.scene.narrowStop?.();
     if(narrow)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,narrow.at-s-HALF_LENGTH-.2)),`narrow (${narrow.who})`);
+    const offWay=Math.hypot(car.x-here.x,car.z-here.z);
     const cycleSpeeds=new Map<string,number>(),narrowRoom=!!this.scene.narrowStop;
     for(const q of this.scene.traffic?.()??[]){
       // (A cyclist, by its size: its speed now, to tell next step whether it is slowing.)
@@ -936,6 +939,13 @@ export class DecisionRunner{
           v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-TRAFFIC_GAP)),`traffic ${q.id}`);
           break;
         }
+      }
+      // (And by where its own body is, if that is off its way, and comes back to it: a tight turn at full lock it takes wider than its way goes. By that alone
+      // there was 1.5 m to one that had just stopped beside it, and they touched: Knaresborough 1, York Road into Wetherby Road. Already as near: on, out of there.)
+      if(offWay>RUNS_WIDE&&Math.hypot(q.x-car.x,q.z-car.z)<HALF_LENGTH+other.halfLength+WIDE_FOR){
+        const body=(d:number)=>{const p=ahead(d),r=ahead(d+1),w=Math.min(1,2*(1-d/WIDE_FOR)),on=Math.atan2(r.x-p.x,-(r.z-p.z)),h=car.heading-Math.atan2(ahead(1).x-here.x,-(ahead(1).z-here.z));
+          return {x:p.x+(car.x-here.x)*w,z:p.z+(car.z-here.z)*w,heading:on+Math.atan2(Math.sin(h),Math.cos(h))*w,halfWidth:HALF_WIDTH,halfLength:HALF_LENGTH}};
+        if(!nearer(body(0),other,TRAFFIC_MARGIN))for(let d=.5;d<WIDE_FOR;d+=.5)if(nearer(body(d),other,TRAFFIC_MARGIN)){v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-1.5)),`traffic ${q.id}`);break}
       }
     }
     this.cycleSpeeds=cycleSpeeds;
