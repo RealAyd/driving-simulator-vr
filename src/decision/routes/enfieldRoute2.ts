@@ -471,11 +471,11 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
               message:'Signal left so the drivers on Eleanor Cross Road know what you are doing.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming along Station Road from the right was close, in the lane you were joining. Wait for it to pass. The examiner had to stop the car.'}}
+              message:'The red car coming along Eleanor Cross Road from the right was close, in the lane you were joining. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-left','give-way'],['signal-left','look-right','give-way'],['look-right','look-left','signal-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Signal left and wait: the red car coming along Station Road from the right was close, in the lane you join.'
+          explain:'Signal left and wait: the red car coming along Eleanor Cross Road from the right was close, in the lane you join.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

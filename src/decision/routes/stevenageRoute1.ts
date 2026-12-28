@@ -60,6 +60,9 @@ export const STEVENAGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Fairview Road north to the Julian's Road mini-roundabout, Julian's Road east, the Old Town one-way system, High Street
   // south, Drapers Way, Primett Road south, and the way back in to the car park.
   through:pts([[113,115],[140,63],[200,115],[260,265],[330,355],[240,420],[115,420],[65,139],[-20,-25],[-270,-35],[-300,-285],[-210,-425],[-40,-380],[0,-400],[60,-440],[95,-335],[150,-85],[140,63],[115,95],[113,115],[110,125],[107,160]]),
+  // (Letchmore Road past the Pound Avenue mini-roundabout: an everyday car ahead turned into it and stood on the ring against the question's red car. And the end of Primett Road,
+  // where the silver car goes on past the test centre: one coming out there drove into it.)
+  clear:[{x:329,z:322,radius:14,from:p(205.9,117.2),to:p(324.6,290.1)},{x:99,z:28,radius:14,from:p(168.1,6.8),to:p(107,158)}],
   // Pulled in to the kerb on Fairview Road (driven once only, no side roads along this stretch, and room for the cyclist
   // to pass).
   shifts:[{from:p(116.7,71.9),to:p(113.3,73.8),left:-.6},{from:p(-306.2,-326.2),to:p(-311.4,-347.6),left:.5},
