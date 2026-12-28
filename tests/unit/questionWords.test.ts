@@ -1,6 +1,8 @@
 import {expect,it} from 'vitest';
 import {examinerPhrases} from '../../src/audio/phrases';
+import {noticeOf} from '../../src/decision/notice';
 import {ALL_ROUTES} from '../../src/decision/routes';
+import {SCENARIO_VIEW_TOUR} from '../../src/ui/tutorial';
 
 const all=ALL_ROUTES.flatMap(r=>r.challenges.map(c=>({id:`${r.id}/${c.id}`,c})));
 const find=(id:string)=>all.find(x=>x.id===id)!.c;
@@ -32,4 +34,19 @@ it('gives no speed the car may not be doing, and does not call a car at the left
 it('starts every set in the same words: scenarios, not decisions or challenges',()=>{
   for(const r of ALL_ROUTES)expect(r.briefing,r.id).toMatch(/^.+: scenarios\n\nThe car drives itself\. At each scenario the scene stops: /);
   expect(ALL_ROUTES.length).toBeGreaterThan(400);
+});
+
+it('has the notice of every set for its start card, whole: whose map, no confirmed test route, no official result',()=>{
+  for(const r of ALL_ROUTES){
+    const notice=noticeOf(r.briefing);
+    expect(r.briefing.endsWith(`\n\n${notice}`),r.id).toBe(true);
+    expect(notice,r.id).toMatch(/built from OpenStreetMap data/i);
+    expect(notice,r.id).toMatch(/not a confirmed test route|Your test route may differ/);
+    expect(notice,r.id).toMatch(/not a DVS?A result\.$/);
+    expect(notice,r.id).not.toMatch(/The car drives itself|[\u2013\u2014]/);
+  }
+});
+
+it('says in the tutorial that the car drives itself, as the start card does not',()=>{
+  expect(SCENARIO_VIEW_TOUR.map(s=>s.text).join(' ')).toMatch(/^The car drives itself\. /);
 });

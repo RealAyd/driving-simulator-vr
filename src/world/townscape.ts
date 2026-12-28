@@ -6,7 +6,7 @@ import {WORK} from '../actors/vehicleKinds';
 import {CAR_MODELS,PARKED_CAR_COLOURS,fewerParked,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
-import {polesOf} from './lightView';
+import {lightViews,polesOf,postHidesLight} from './lightView';
 import {onCrossingEnd} from './crossingEnds';
 import {KERB_ROOM,roadWithin,zebraBeacons} from './zebraBeacons';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
@@ -469,7 +469,9 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   const nearJunction=(p:Vec2,extra:number)=>location.junctions.some(j=>Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius+extra);
   // (What else has a post of its own: a lamp stands beside it, not in it.)
   const lights=location.signals.length?polesOf(location):null,posts=new Spots<Vec2>(4,[...town.busStops,...out.items,...zebraBeacons(location),...(lights?[...lights.primaries,...lights.secondaries]:[])]);
-  const stands=(p:Vec2)=>!posts.near(p,.9)&&!roadWithin(location,p,KERB_ROOM)&&!onCrossingEnd(location,p,LAMP_ROOM);
+  // (Nor does it stand before the lamps of the lights a driver is coming to: Portsmouth 1, Southampton Road, from 37 m to 15 m.)
+  const views=lights?lightViews(location,lights).filter(v=>v.lanes):[];
+  const stands=(p:Vec2)=>!posts.near(p,.9)&&!roadWithin(location,p,KERB_ROOM)&&!onCrossingEnd(location,p,LAMP_ROOM),seenPast=(p:Vec2)=>!postHidesLight(views,p);
   for(const road of location.roads){
     yield;
     if(road.pavementWidth<=0)continue;
@@ -496,7 +498,11 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
       let p=clear(s,side,half+.45);
       if(!p||lit.near(p,spacing*.6))continue;
       const first=p;
-      if(!stands(p))p=[[0,.6],[0,.8],[1.5,.45],[-1.5,.45],[1.5,.7],[-1.5,.7],[3,.45],[-3,.45],[4.5,.45],[-4.5,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).find(q=>q&&stands(q))??p;
+      if(!stands(p)||!seenPast(p)){
+        const free=[[0,.6],[0,.8],[1.5,.45],[-1.5,.45],[1.5,.7],[-1.5,.7],[3,.45],[-3,.45],[4.5,.45],[-4.5,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).filter(q=>q&&stands(q));
+        const past=()=>[[1.5,1],[-1.5,1],[3,1],[-3,1],[5,.45],[-5,.45],[7,.45],[-7,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).find(q=>q&&stands(q)&&seenPast(q));
+        p=free.find(q=>seenPast(q!))??past()??(stands(p)?p:free[0]??p);
+      }
       const heading=headingFromDirection({x:p.direction.z*side,z:-p.direction.x*side});
       lit.add(first);
       out.lamps.push({x:p.x,z:p.z,heading,y:road.surfaceHeight+road.kerbHeight,...(p===first?{}:{first:{x:first.x,z:first.z}})});
