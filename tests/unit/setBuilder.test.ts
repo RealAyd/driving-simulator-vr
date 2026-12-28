@@ -55,8 +55,26 @@ describe('the set builder',()=>{
     expect(two(.9)).toEqual([]);expect(two(5).length).toBeGreaterThan(0);
     expect(one({x:90,z:-4,heading:west,speed:11,way:run(90,-4,-1)}),'8 s off').toEqual([]);
     expect(one({x:-35,z:-7.5,heading:east,speed:11,way:run(-35,-7.5,1)}),'in the far lane').toEqual([]);
+    // (An older app takes that one for coming: the lists' branches have it.)
+    let asked=0;expect(inTheWay(car,at,[{id:'t',kind:'car',halfLength:2.2,why:'',x:-35,z:-7.5,heading:east,speed:11,way:run(-35,-7.5,1)}],(_c:unknown,_a:unknown,l:object[])=>asked++?null:l[0])).toEqual([]);
     expect(one({x:-14,z:-4,heading:west,speed:9,way:run(-14,-4,-1)}),'going on ahead').toEqual([]);
     expect(one({x:0,z:9,heading:0,speed:2,way:[{x:0,z:7},{x:0,z:5}]}),'behind the car').toEqual([]);
+  });
+  it('refuses a car of the set on its way through where Skip ahead puts the learner down (Birmingham Kingstanding 5)',async()=>{
+    const {setDownOn}=await node('../../tools/centres/sets/skipAhead.mjs');
+    // (A straight way north, 600 m: a question at 100 m, the next in hand at 500 m, so the car is put down 320 m on. The other sets off as the question comes.)
+    const path=Array.from({length:301},(_,i)=>({x:0,z:-2*i})),p=(m:number)=>({x:0,z:-m});
+    const one=(speed:number,x:number,more:object={},quiet?:number)=>{
+      const a={id:'a',speed,path:Array.from({length:121},(_,i)=>({x,z:-100-4*i})),...more},s=(id:string,at:number,when:object|undefined,rest:object)=>({id,starts:[],instructAt:p(at),endAt:p(at+20),stages:[{id:'q'}],place:{q:{pause:{at:p(at)},when}},...rest});
+      const challenges=[s('k',100,{actor:'a',at:{x,z:-100}},{starts:[{actor:'a',at:p(60)}],...(quiet?{quietUntil:p(quiet)}:{})}),s('n',500,undefined,{starts:[]})],points=new Map<object,number>();
+      for(const c of challenges)for(const q of [c.instructAt,c.endAt,(c as {quietUntil?:object}).quietUntil??c.endAt,c.place.q.pause.at,...c.starts.map(t=>(t as {at:object}).at)])points.set(q,-(q as {z:number}).z);
+      return setDownOn({challenges,actors:[a]},path,points) as object[];
+    };
+    expect(one(12,.5),'there as it is pressed, 18 s after').toMatchObject([{challenge:'k',actor:'a'}]);
+    expect(one(12,8),'on the other side').toEqual([]);
+    expect(one(60,.5,{},160),'long gone').toEqual([]);
+    expect(one(4,.5),'not there yet').toEqual([]);
+    expect(one(12,.5,{parks:true}),'one that stays where it is').toEqual([]);
   });
   it('refuses a turn with one after another coming, and has it with the lane kept clear (Grantham Somerby 5)',async()=>{
     const {spawnSync}=await node('node:child_process'),go=(...a:string[])=>spawnSync('node',['--max-old-space-size=2500','tools/centres/sets/practise.mjs','tools/centres/sets/cases/grantham-somerby-5.json','hill-left','--patterns','app,1,2',...a],{encoding:'utf8'});
