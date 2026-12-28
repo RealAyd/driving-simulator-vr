@@ -165,6 +165,8 @@ interface Driver{
   deadEnd?:false|number|undefined;
   /** Moving over, away from the learner standing askew beside it, until it is by. */
   leans?:true|undefined;
+  /** Stood just past the learner standing beside it: a little further on it is clear of them. */
+  leaves?:boolean|undefined;
   /** Along the current leg, where it reaches a mapped ring's outer edge (worked out at the ring; cleared with each leg). */
   ringEdge?:number|undefined;
   /** At the end of a side road (give way or STOP lines) or turning right: stopped at the line (STOP), or going. */
@@ -263,7 +265,7 @@ const BACK_ROOM=2;
 /** The shortest road a car backs on to round a corner (metres). */
 const BACK_ROAD=4;
 /** Two going opposite ways have passed each other once their middles are this far by (of their two half lengths). */
-const PASSED=.6,/** (Past the learner's car: a hand's width all the same.) */PASSED_PADS=[.3,.25,.04,0] as const;
+const PASSED=.6,/** (Past the learner's car: a hand's width all the same.) */PASSED_PADS=[.3,.25,.04,0] as const,/** (Leaving it behind.) */LEAVES_PADS=[.27,.04,0] as const;
 /** Backing out from beside another it may brush it by this much (metres): side by side on a bend a centimetre apart, its front
  * swung a hair towards the other as it backed, every step of it was refused, and the two stood there for good. */
 const BRUSH=.05,/** (Once refused this long, seconds.) */REFUSED=1.5;
@@ -3113,6 +3115,7 @@ export class Traffic implements SimModule{
       const against=Math.hypot(learner.pose.position.x-pos.x,learner.pose.position.z-pos.z)<car.halfLength+3&&boxesOverlap({id:car.id,cx:pos.x,cz:pos.z,heading:car.pose.heading,halfW:car.halfWidth,halfD:car.halfLength},
         {id:'learner',cx:learner.pose.position.x,cz:learner.pose.position.z,heading:learner.pose.heading,halfW:.9,halfD:2.15});
       const wavedOn=(d.wavedByLearner??0)>0||against;
+      d.leaves=false;
       if((d.wavedByLearner??0)>0)d.wavedByLearner=d.wavedByLearner!-dt;
       if(this.options.careful&&Math.hypot(learner.pose.position.x-pos.x,learner.pose.position.z-pos.z)<12){
         // (More room from a learner standing still: one turning past its corner keeps well clear of it.)
@@ -3124,7 +3127,11 @@ export class Traffic implements SimModule{
           return {id:car.id,cx:q.x+q.dir.z*d.lat,cz:q.z-q.dir.x*d.lat,heading:headingFromDirection(q.dir),halfW:car.halfWidth+pad,halfD:car.halfLength+pad};
         };
         const them={id:'learner',cx:learner.pose.position.x,cz:learner.pose.position.z,heading:learner.pose.heading,halfW:.9,halfD:2.15};
-        for(const k of [.5,1.5,3])if(boxesOverlap(me(k),them)){if(k-.5<gap){gap=Math.max(0,k-.5);why='learner';leadSpeed=0;following=false}break}
+        // (Stood just past the learner standing beside it, going the same way: a little further on is clear of it, so on it goes. Each
+        // stood for the other, 44 s: South Yardley 1.)
+        d.leaves=car.speed<CRAWL&&learner.speed<.3&&!!d.leg.road&&Math.cos(them.heading-car.pose.heading)>.9&&
+          (them.cx-pos.x)*Math.sin(car.pose.heading)-(them.cz-pos.z)*Math.cos(car.pose.heading)<-(car.halfLength+them.halfD)*PASSED&&![1.5,3].some(k=>boxesOverlap(me(k),them));
+        if(!d.leaves)for(const k of [.5,1.5,3])if(boxesOverlap(me(k),them)){if(k-.5<gap){gap=Math.max(0,k-.5);why='learner';leadSpeed=0;following=false}break}
       }
       // The learner: followed when moving; when stopped in this lane, passed like a parked car (below) once there is room.
       const lx=learner.pose.position.x-pos.x,lz=learner.pose.position.z-pos.z;
@@ -3986,7 +3993,7 @@ export class Traffic implements SimModule{
         if(into){d.s=s;d.lat=lat}
       }
       if(into)why=`blocked by ${into}`;
-      const touch=!into&&this.intoTouch(car,wasPose,car.pose,learner,edging);
+      const touch=!into&&this.intoTouch(car,wasPose,car.pose,learner,edging,d.leaves);
       if(into||touch){Object.assign(d,was);car.pose=wasPose;car.speed=0;d.why=into?why:`kept off${why?` (${why})`:''}`;
         // (Counted here too: put back as it was, it never got to make room. Two turning right across each other from opposite roads, Macclesfield 1,
         // and three in a ring, Larne 1, Pound Street, stood till the last resort.)
@@ -4098,7 +4105,7 @@ export class Traffic implements SimModule{
       const q=this.bodyAt(d,s,lat);
       return {id:car.id,cx:q.x,cz:q.z,heading:headingFromDirection(q.dir),halfW:car.halfWidth+pad,halfD:car.halfLength+pad};
     };
-    const near=this.bodiesNear(car,learner,edging,car.speed*dt),box=(o:typeof near[number])=>({id:o.id,cx:o.pose.position.x,cz:o.pose.position.z,heading:o.pose.heading,halfW:o.halfWidth,halfD:o.halfLength});
+    const near=this.bodiesNear(car,learner,edging,car.speed*dt,d.leaves),box=(o:typeof near[number])=>({id:o.id,cx:o.pose.position.x,cz:o.pose.position.z,heading:o.pose.heading,halfW:o.halfWidth,halfD:o.halfLength});
     // (Already in a road user's way: let on out of it, as below.)
     const inWay=new Set(near.filter(o=>o.way&&o.pads.some(pad=>boxesOverlap(body(d.s,lat0,pad),box(o)))).map(o=>o.id));
     // (Out of it only where a few metres on it is out of it. Standing or at a crawl with its nose in the way of one on the
@@ -4194,9 +4201,9 @@ export class Traffic implements SimModule{
    * Whether moving this car's body from one pose to another brings it nearer the learner's, or a scenario road user's,
    * than KEEP_OFF, and nearer than it was.
    */
-  private intoTouch(car:TrafficCar,from:Pose,to:Pose,learner:{pose:Pose},edging:boolean):boolean{
+  private intoTouch(car:TrafficCar,from:Pose,to:Pose,learner:{pose:Pose},edging:boolean,leaves=false):boolean{
     const body=(p:Pose,pad:number)=>({id:car.id,cx:p.position.x,cz:p.position.z,heading:p.heading,halfW:car.halfWidth+pad,halfD:car.halfLength+pad});
-    const near=this.bodiesNear(car,learner,edging,1),box=(o:typeof near[number])=>({id:o.id,cx:o.pose.position.x,cz:o.pose.position.z,heading:o.pose.heading,halfW:o.halfWidth,halfD:o.halfLength});
+    const near=this.bodiesNear(car,learner,edging,1,leaves),box=(o:typeof near[number])=>({id:o.id,cx:o.pose.position.x,cz:o.pose.position.z,heading:o.pose.heading,halfW:o.halfWidth,halfD:o.halfLength});
     // (Already in a road user's way: let on out of it, not held there to be run into.)
     const inWay=new Set(near.filter(o=>o.way&&o.pads.some(pad=>boxesOverlap(body(from,pad),box(o)))).map(o=>o.id));
     for(const o of near){
@@ -4309,13 +4316,13 @@ export class Traffic implements SimModule{
   }
 
   /** The learner and a scenario's own road users within reach of this car, each with the room kept from it (KEEP_OFF). */
-  private bodiesNear(car:TrafficCar,learner:{pose:Pose},edging:boolean,reach:number){
+  private bodiesNear(car:TrafficCar,learner:{pose:Pose},edging:boolean,reach:number,leaves=false){
     const pos=car.pose.position;
     const others=this.others;
     // (All but past the learner's car, going the other way or standing a while, on is away from it: as near as it was, but no nearer
     // than a hand's width. Its tail came 2 to 5 cm from it: Leicester Wigston 2, Bristol Kingswood 1.)
     const p=learner.pose.position,h=car.pose.heading,side=Math.cos(learner.pose.heading-h),passed=(side<-.7||side>.7&&this.learnerIdle>5)&&(p.x-pos.x)*Math.sin(h)-(p.z-pos.z)*Math.cos(h)<-(car.halfLength+2.15)*PASSED;
-    return [{id:'learner',pose:learner.pose,halfWidth:.9,halfLength:2.15,pads:(edging?this.options.careful?KEEP_OFF.edgingCareful:KEEP_OFF.edging:passed?PASSED_PADS:KEEP_OFF.learner) as readonly number[],way:false,v:0},
+    return [{id:'learner',pose:learner.pose,halfWidth:.9,halfLength:2.15,pads:(leaves?LEAVES_PADS:edging?this.options.careful?KEEP_OFF.edgingCareful:KEEP_OFF.edging:passed?PASSED_PADS:KEEP_OFF.learner) as readonly number[],way:false,v:0},
       ...others.map(o=>({id:o.id,pose:o.pose,halfWidth:o.halfWidth??(o.halfLength>1?.9:.3),halfLength:o.halfLength,pads:KEEP_OFF.other as readonly number[],way:false,v:o.speed})),
       // (Not where its way runs this car's way: one ahead on it is followed by it, as it follows traffic, and held back
       // it would be run into from behind. Unless it is closer than the road user can stop for it (braking at 4 m/s²,
