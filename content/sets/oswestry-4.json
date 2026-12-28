@@ -86,7 +86,7 @@
       "instructAt": [182.2,-577.6],
       "starts": [["cherry-tree-right-car",182.2,-577.6,0]],
       "endAt": [133.6,-683.3],
-      "quiet": [[114,-669,14],[103,-708,22],[182,-578,16]],
+      "quiet": [[114,-669,14],[130,-629,16],[103,-708,22],[182,-578,16]],
       "place": {"approach":{"pause":["stop",114.1,-669.2],"when":["cherry-tree-right-car",103.5,-708.4],"frame":[-10,40,-4],"state":"Waiting to turn right into Cherry Tree Drive."},"clear":{"pause":["stop",114.1,-669.2],"when":["cherry-tree-right-car",119.4,-661.1],"frame":[40,32],"state":"Still waiting to turn right."}},
       "like": "islay-island-1/hawthorn-right",
       "names": {"blue car":"silver car","Hawthorn Lane":"Cherry Tree Drive"}},
