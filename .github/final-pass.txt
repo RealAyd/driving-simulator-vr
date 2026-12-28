@@ -1,5 +1,5 @@
-commit e441cec30bd56e92b7c060d45779e0806276ec94
-routes lanark-3,monmouth-3,monmouth-5,sevenoaks-2
+commit 9c3078693c560408010fb631d89bd347ff8959fa
+routes halifax-1,hendon-london-3,mallaig-1
 others sets3
-machines 2
+machines 1
 note the mended sets, every pattern
