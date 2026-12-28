@@ -89,6 +89,10 @@ import data from './kerbClear.json';
  * (-520.5, -233), (-526.9, -231.3), (-533, -229.8), (-542.4, -227.7).
  * Past it a row coming up Barpool Road stood nose to nose with a question's own car, the learner behind that, 55 s: nuneaton-route-1 (-211.9, 287.4).
  * Just inside Morfa Bach, where one going in and one coming out could not pass, and Victoria Road stood behind them: rhyl-route-1 (-334.6, -142.1).
+ * Facing the learner, or the junction, on the side the next car would come on, so that in the picture they stood for one coming as the
+ * answer was to go (28 December 2026): irvine-route-1 (-29.4, 971), (-51.9, 969.1), at Symington Place; newton-abbot-route-1 (41, -207.4),
+ * (39, -193.3), at the end of Brunel Road, and (365.6, -355.7), (367.7, -360.9), behind the learner in Collett Way; dorchester-route-1
+ * (281.9, -422.4), (279.6, -427.1), at the end of Saltash Lane.
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
