@@ -1,0 +1,10 @@
+#!/bin/bash
+# The bench: bench.sh <part> <parts>. The sets of bench.txt on patterns nobody mended for or looked at ($SEEDS), once with each version named in $VERSIONS. Which ones, and what they are: measure.yml. W: without.
+# (each a commit in the variable of that name: the same base without, and with one rule). A row for each drive in $OUT/rows-<version>-<part>.jsonl (bench.py). Its parts, 6 at once: measure.yml.
+unset PART FORCE_COLOR; export NO_COLOR=1 O=${OUT:-/tmp/measure} N=$1; unset OUT; HERE=$PWD; mkdir -p "$O/logs"
+for v in $VERSIONS; do [[ $v == [ON] ]] && { echo "$v is taken: another letter for a version"; exit 1; }; git worktree add -q --detach "/tmp/$v" "${!v}" && ln -s "$HERE/node_modules" "/tmp/$v/node_modules" && (cd "/tmp/$v" && python3 "$HERE/tools/measure/bench.py" tests/unit/decisionDrive.centre.test.ts tests/unit/bench.test.ts && python3 "$HERE/tools/measure/hook.py" src/actors/traffic.ts tests/unit/bench.test.ts) || exit 1; done
+one(){ cd "/tmp/$1" || exit 1; ROUTES=$2 ROWS="$O/rows-$1-$N.jsonl" timeout 5400 npx vitest run tests/unit/bench.test.ts -t 'traffic .pattern' > "$O/logs/$1-$2.txt" 2>&1; grep -qE 'Tests +3 passed' "$O/logs/$1-$2.txt" && echo "done $*" || echo "BROKE $*"; }
+export -f one
+while read -r r; do for v in $VERSIONS; do echo "$v $r"; done; done < tools/measure/bench.txt | awk -v p="$1" -v n="$2" -v k="$(wc -w <<< "$VERSIONS")" 'int((NR-1)/k)%n==p%n' | xargs -P 4 -L 1 bash -c 'one "$0" "$1"' | tee "$O/log-$1.txt"
+grep -h '"why":"[^"]' "$O"/rows-*.jsonl | cut -c1-300
+! grep -q BROKE "$O/log-$1.txt"
