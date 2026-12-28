@@ -18,3 +18,6 @@ export function routesWanted(ids:string|undefined,centre?:string):DecisionRoute[
   if(none.length)throw new Error(`no such route: ${none.join(', ')}`);
   return ALL_ROUTES.filter(r=>wanted.includes(r.id));
 }
+/** A route as learners get it: with the owner's rules and the crossings' timing, positions as in its file (public/routes). Driven as written, a set was
+ * another drive than theirs (Morden 2 with Skip ahead). */
+export const published=(id:string):DecisionRoute=>routesWanted(id)[0]!;

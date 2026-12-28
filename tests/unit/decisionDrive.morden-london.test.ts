@@ -3,11 +3,13 @@ import {describe,expect,it} from 'vitest';
 import {assessStage} from '../../src/decision/assess';
 import {decisionPath} from '../../src/decision/plan';
 import {TURN_BUTTONS} from '../../src/decision/turnButtons';
-import {MORDEN_ROUTE_1} from '../../src/decision/routes/mordenRoute1';
-import {MORDEN_ROUTE_2} from '../../src/decision/routes/mordenRoute2';
 import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
+import {published} from './routesWanted';
 import {asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
+
+/** As learners get them. */
+const MORDEN_ROUTE_1=published('morden-london-1'),MORDEN_ROUTE_2=published('morden-london-2');
 
 /** The Morden (London) pilot routes: the authoring rules every route keeps (tests/unit/decision.test.ts), and each
  * route driven headless with the right answers, without and with background traffic, and with Skip ahead. */

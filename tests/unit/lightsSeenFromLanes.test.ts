@@ -22,6 +22,10 @@ it.each([
 it.each([
   ['portsmouth-1',-647.29,-453.1,[[-624.32,-443.56],[-620.62,-440.2],[-616.92,-436.84]]],
   ['livingston-1',-913.82,95.24,[[-933.82,111.29],[-938.21,113.68],[-942.6,115.98]]],
+  ['rochdale-manchester-1',-693.42,787.84,[[-684.75,808.13],[-683.13,812.84],[-681.29,817.49]]],
+  // (Their way in comes down off a bridge.)
+  ['macclesfield-1',-85.14,369.62,[[-76.74,345.49],[-74.59,340.97],[-72.45,336.46]]],
+  ['skipton-1',-253.36,-968.46,[[-276.76,-957.87],[-281.53,-956.38],[-286.3,-954.89]]],
 ] as [string,number,number,[number,number][]][])('no lamp post stands before a light: %s',async(route,x,z,eyes)=>{
   expect((await between(route,x,z,eyes)).hidden).toEqual([]);
 },60_000);
@@ -30,6 +34,10 @@ it.each([
   ['goodmayes-london-1',430.47,251.39,[[451.22,243.9],[464.91,240.85]]],
   ['hendon-london-2',-662.92,674.01,[[-638.91,695.82],[-637.35,697.77]]],
   ['canterbury-1',40.94,-291.28,[[29.44,-269.89]]],
+  // (No place clear of the light within the usual reach of the corner; then two whose way in turns sharply.)
+  ['sheffield-middlewood-road-1',1067.34,990.12,[[1089.81,1011.56],[1092.99,1015.42],[1096.18,1019.27]]],
+  ['chadderton-1',556.91,592.14,[[539.76,606.97],[536.14,610.42],[532.75,613.74]]],
+  ['pembroke-dock-1',1176.38,772.95,[[1193.42,784.53],[1195.56,789.08],[1197.7,793.6]]],
 ] as [string,number,number,[number,number][]][])('no street\'s name before a light where it stands now: %s',async(route,x,z,eyes)=>{
   expect((await between(route,x,z,eyes)).hidden).toEqual([]);
 },60_000);
