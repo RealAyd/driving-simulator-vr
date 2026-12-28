@@ -4196,6 +4196,7 @@ export async function boot():Promise<void>{
       const hideSkip=skipping||!(decision&&runtime.scenario.id===decision.scenarioId&&session.state==='running'&&decision.runner.skipTo!==null);
       if(skipButton.hidden!==hideSkip)skipButton.hidden=hideSkip;
       if(hideSkip)skipWanted=false;else if(skipWanted)skipAhead();
+      if(skipButton.disabled!==skipWanted)skipButton.disabled=skipWanted;
       // Stopping unusually early: the pedestrian waits; prompt the learner on.
       const trigger=runtime.zones.stats.get('pedestrian-trigger');
       stoppedEarlyFor=trigger&&!trigger.entered&&vehicle.state.speed<.15?stoppedEarlyFor+dt:0;
