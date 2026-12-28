@@ -140,6 +140,8 @@ export function auditTraffic(fd:FreeDrivePlace,seed:number,seconds:number):{faul
 }
 
 const GAP=2.2,SOFT=2.2;
+/** The room a careful driver leaves a cyclist it goes by at up to 30 mph (metres; the Highway Code, rule 163). */
+const BY_CYCLE=1.5;
 /** 1c: the drive itself: assisted steering, no signal, and a driver who obeys lights, lines and the cars ahead. */
 export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t:number;car:VehicleState;held:string;assist:FreeDriveAssist})=>void):{faults:Fault[];metres:number}{
   const {place,start,net}=fd,out:Fault[]=[],dt=1/60;
@@ -160,8 +162,11 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
     const reach=Math.max(16,car.speed*car.speed/(2*SOFT)+14);
     for(let d=HALF_L;d<reach;d+=1){
       const p=a.pointAt(s0+d),q=a.pointAt(s0+d+.5),h=Math.atan2(q.x-p.x,-(q.z-p.z)),here:Pose={position:{x:p.x,y:0,z:p.z},heading:h};
-      for(const c of cars)if(boxesOverlap(box('way',here,HALF_W+.25,.5),box(c.id,c.pose,c.halfWidth,c.halfLength))){
-        const along=Math.cos(headingDelta(c.pose.heading,h));stopIn(d-HALF_L-GAP,`${c.kind} ahead`,along>.7?c.speed:0);
+      for(const c of cars){
+        const along=Math.cos(headingDelta(c.pose.heading,h));
+        // (A cyclist riding on ahead is gone by with room to spare, or followed: Stranraer, Cairnryan Road, where the road bends in to a narrower one.)
+        if(!boxesOverlap(box('way',here,HALF_W+(c.kind==='cycle'&&along>.7&&c.speed>1?BY_CYCLE:.25),.5),box(c.id,c.pose,c.halfWidth,c.halfLength)))continue;
+        stopIn(d-HALF_L-GAP,`${c.kind} ahead`,along>.7?c.speed:0);
       }
       for(const l of signals?.stops??[])if(l.state!=='green'&&Math.hypot(l.lane.x-p.x,l.lane.z-p.z)<Math.max(2.5,roadHalfWidth(l.road))&&Math.cos(headingDelta(l.heading,h))>.8){
         const on=(p.x-l.lane.x)*Math.sin(l.heading)-(p.z-l.lane.z)*Math.cos(l.heading);
