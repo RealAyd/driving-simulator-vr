@@ -536,5 +536,8 @@
   "mealhouse-lane-1254670637": {"node": 6481173013, "along": 20.5, "long": 25},
   "oxford-road-900767752": {"node": 8367270249, "along": 20.2, "long": 25.9, "lights": "out"},
   "a82-951826323": {"node": 855017802, "along": 1.6, "long": 193.7, "lights": "alone"},
-  "st-patrick-s-link-road-1102946707": {"node": 10982412251, "along": 83.8, "long": 89.8, "lights": "alone"}
+  "st-patrick-s-link-road-1102946707": {"node": 10982412251, "along": 83.8, "long": 89.8, "lights": "alone"},
+  "meadway-918688532": {"node": 9415800556, "along": 1.6, "long": 13},
+  "wood-street-1180225072": {"node": 3718634783, "along": 1.6, "long": 99.1, "lights": "alone"},
+  "wood-street-1055844960": {"node": 9519596587, "along": 5.8, "long": 15.7, "lights": "out"}
 }
