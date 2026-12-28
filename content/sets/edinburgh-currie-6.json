@@ -30,6 +30,7 @@
       "like": "barnsley-1/intake-left",
       "names": {"Intake Lane":"Pentland View"}},
     {"id": "dolphin-left",
+      "laneClear": true,
       "turn": "left",
       "title": "Emerging, left turn",
       "where": "The end of Dolphin Gardens East, left at the crossroads on to Dolphin Avenue",
