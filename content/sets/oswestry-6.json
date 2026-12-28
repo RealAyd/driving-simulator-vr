@@ -87,7 +87,7 @@
       "quiet": [[745,-818,18],[772,-820,14]],
       "place": {"approach":{"pause":["stop",745.3,-818.5],"when":["middleton-left-car",771.8,-820.2],"frame":[-45,40],"state":"At the end of Wilfred Owen Road, at the edge of Middleton Road."},"clear":{"pause":["stop",745.3,-818.5],"when":["middleton-left-car",717.3,-832.9],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"white car":"grey car","Main Street":"Middleton Road"}},
+      "names": {"Look right and left again, then go: the white car had gone by":"Look right and left again, then go: the grey car had gone by, and the pickup and the car along the kerb on the right are parked","white car":"grey car","Main Street":"Middleton Road"}},
     {"id": "middleton-mini",
       "turn": "right",
       "title": "Mini-roundabout, turn right",
