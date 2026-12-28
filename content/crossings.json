@@ -630,5 +630,11 @@
   "linburn-road-1006842356": {"node": 277765862, "along": 1.6, "long": 330, "lights": "alone"},
   "dunlin-drive-75038352": {"node": 614021, "along": 1.6, "long": 29.1, "lights": "alone"},
   "dunlin-drive-75038241": {"node": 885820762, "along": 1.6, "long": 30.9, "lights": "alone"},
-  "tertiary-75038245": {"node": 885820764, "along": 1.6, "long": 27.3, "lights": "alone"}
+  "tertiary-75038245": {"node": 885820764, "along": 1.6, "long": 27.3, "lights": "alone"},
+  "elvet-moor-502115300": {"node": 12059564617, "along": 1.6, "long": 19.2, "lights": "out"},
+  "church-street-146658785": {"node": 21301316, "along": 195.7, "long": 197.3, "lights": "out"},
+  "quarryheads-lane-422092231": {"node": 1599241121, "along": 1.6, "long": 22.4, "lights": "out"},
+  "stockton-road-422092233": {"node": 4232499352, "along": 1.6, "long": 21.1, "lights": "out"},
+  "toll-house-road-502115342": {"node": 275032989, "along": 1.6, "long": 17.8, "lights": "out"},
+  "toll-house-road-675851442": {"node": 4926950660, "along": 1.6, "long": 11.1, "lights": "out"}
 }
