@@ -20,12 +20,14 @@ if(!folder){console.log('node tools/centres/rest_crossings.mjs <folder with the 
 const LOOK=new Set(`346316383 346316387 20943930 11729626766 3191021807 6661647108 14269525056 2130915430 12304619272 12304619273 4604611830 4604611831
   10052038405 14367889809 7274257358 411498609 71824742 33249327 9210796656 3920894528 3920894518 11300417101 972616947 31014888 1813517744 1813517747 11300417105 2037495672 2578163247 411498612 12304293388`.split(/\s+/));
 /** With these the everyday traffic of one drive comes in another order and knots or touches a car further on (Derby, Alvaston 2: the first three;
- * Hamilton 1, Heckmondwike 1, Wellingborough 1, Grantham Somerby 6, Guildford 2, Bristol Kingswood 6, St Helens (Liverpool) 1 and Gosforth 1: one each): not until that is mended. */
-const KNOT=new Set(['13955639418','391670129','836518997','11240904576','8287112795','13248046122','3915104175','132439394','459883403','9330132775','250200313']);
+ * Hamilton 1, Heckmondwike 1, Wellingborough 1, Grantham Somerby 6, Guildford 2, Bristol Kingswood 6, St Helens (Liverpool) 1, Gosforth 1 and Bromley 1: one each): not until that is mended. */
+const KNOT=new Set(['13955639418','391670129','836518997','11240904576','8287112795','13248046122','3915104175','132439394','459883403','9330132775','250200313','11307571334']);
 /** At a junction whose lights have their middle further off, or that joint_lights.py puts there: they join those. On the way out of one, though the map's
  * roads do not meet at a point there: no line. And not even with `--also`: its traffic has no light on the map, there is
  * no room for a line, or it lies where two carriageways run into one another. */
-const JOINED=new Set(['8274235894','9210788604','2751086025','2751096375','2751086031','10030259046']),OUTWARD=new Set(['6983259389','6983239081','6983239071','615170837','8367270249']),NOT_YET=new Set(['6201047550','850634173','25445065','18353406','763652250','9064595018','8415369716','319196808','2083250333','27508907','1576873685','1644086834']);
+const JOINED=new Set(['8274235894','9210788604','2751086025','2751096375','2751086031','10030259046']),OUTWARD=new Set(['6983259389','6983239081','6983239071','615170837','8367270249','1368799431']),NOT_YET=new Set(['6201047550','850634173','25445065','18353406','763652250','9064595018','8415369716','319196808','2083250333','27508907','1576873685','1644086834','14040807935']);
+/** Its line is past the crossing in the scene: it gets one before it. */
+const BEFORE=new Set(['420752284']);
 /** With an end that runs on to a road where there is no crossing (often the other half is one of those left for later): not yet. */
 const HALF=new Set(`
   30190134 31472871 60705921 265055271 292623067 322850256 381948199 410163693 1056724863 1224191791 1369449560 1439299034
@@ -71,11 +73,13 @@ for(const f of fs.readdirSync('public/scenes').filter(f=>f.endsWith('.json.gz'))
     if(!also&&!set.crossings.length&&!set.studs?.length&&set.kind==='junction'){say('later: the first of its lights');continue}
     // The ways traffic comes to it on: both at lights in mid-road; at a junction, towards that, which is at the nearer end.
     const lit=way=>stops.some(p=>{const px=p.x-x,pz=p.z-z,on=(px*u.dx+pz*u.dz)*way;return (p.hx*u.dx+p.hz*u.dz)*way>.7&&on>-30&&on<14&&Math.abs(px*u.dz-pz*u.dx)<6});
-    const ways=(!set||set.kind==='crossing'?[1,-1]:[s<long/2?-1:1]).filter(w=>!r.oneway||w>0);
+    // (With `--also`, by where the lights are: the nearer end is not always theirs, and out of the junction there is no line.)
+    const to=set?(set.position.x-x)*u.dx+(set.position.z-z)*u.dz:0;
+    const ways=(!set||set.kind==='crossing'?[1,-1]:[also&&Math.abs(to)>4?Math.sign(to):s<long/2?-1:1]).filter(w=>!r.oneway||w>0);
     const allLit=ways.every(lit);
     if(!allLit&&!also){say('later: no light for its traffic');continue}
     say('put');crossings.push({x,z,dx:u.dx,dz:u.dz,oneway:!!r.oneway});
-    const e={node:+n,along:+Math.max(END,Math.min(long-END,s)).toFixed(1),long:+long.toFixed(1),...(also&&JOINED.has(n)?{lights:'joined'}:!set?{lights:'alone'}:allLit||OUTWARD.has(n)?{lights:'out'}:{})};
+    const e={node:+n,along:+Math.max(END,Math.min(long-END,s)).toFixed(1),long:+long.toFixed(1),...(also&&JOINED.has(n)?{lights:'joined'}:!set?{lights:'alone'}:allLit&&!BEFORE.has(n)||OUTWARD.has(n)?{lights:'out'}:{})};
     if(all(r.id).some(o=>o.node===e.node&&Math.abs(o.long-e.long)<.6))continue;
     out[r.id]=[...all(r.id),e];if(out[r.id].length===1)out[r.id]=out[r.id][0];
     put.push({scene,road:r.id,oneway:!!r.oneway,name:r.name,...e,x:+x.toFixed(1),z:+z.toFixed(1)});
