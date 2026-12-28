@@ -36,7 +36,7 @@ jobs:
           VERSIONS: W P
           SEEDS: 52,61,77
           W: 7baf80b65d38a125a4f688b23754550c4173dbf9
-          P: 6f65312ed9d57575a9a8644a415d4fc05863fe25
+          P: 1c38fcbbd46335d4a6aeacddf0ea285faf28a7ed
       - uses: actions/upload-artifact@v4
         if: always()
         with:
