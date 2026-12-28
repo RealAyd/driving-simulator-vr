@@ -1,8 +1,10 @@
+import {closedEnd} from '../world/closedEnds';
 import type {Location,Road,Vec2} from '../contracts';
 import {leftLane} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {joinsJunction} from '../world/miniRoundabout';
+import runsOut from '../../content/freeDriveWays.json';
 import {ahead as roundFrom,project,ringLanes,type RingLanes} from '../world/roundaboutLanes';
 import {Boxes,Spots} from '../world/spots';
 import {all,type Steps} from '../world/steps';
@@ -96,6 +98,8 @@ export interface Behind{swing:number;leg?:RouteLeg}
 /** A way taken at a junction: the road, the way along it and where it is joined. */
 export const wayKey=(o:{road:Road;dir:1|-1;from:number})=>`${o.road.id}|${o.dir}|${Math.round(o.from)}`;
 const NONE:ReadonlySet<string>=new Set();
+/** Ways a free drive does not take of itself, by place: the road and the direction driven (content/freeDriveWays.json). A signal for one is followed. */
+const RUNS_OUT=runsOut as Readonly<Record<string,readonly string[]>>;
 
 interface Option{road:Road;dir:1|-1;from:number;angle:number;
   /** The turn measured further along the new road (20 m): a road that bends straight back is a U-turn in effect. */
@@ -144,7 +148,8 @@ export class RoadNetwork{
     for(const other of location.roads){
       if(other.centreline.length<2)continue;
       for(const [end,dir] of [[other.centreline[0]!,1],[other.centreline.at(-1)!,-1]] as const){
-        if(dir<0&&other.oneway)continue;
+        // (Nor in over an end closed to cars.)
+        if(dir<0&&other.oneway||this.shut(other,dir>0?-1:1))continue;
         for(const {road,list,length:L} of boxes.at(end)){
           if(other===road||other.level!==road.level)continue;
           const at=sampleRoad(road,end.x,end.z);
@@ -153,6 +158,11 @@ export class RoadNetwork{
       }
     }
     for(const list of this.sideRoads.values())list.sort((p,q)=>p.along-q.along);
+  }
+
+  /** Whether a road is closed to cars where it ends, going this way along it, and meets no other road there (world/closedEnds.ts). */
+  private shut(road:Road,dir:1|-1):boolean{
+    return closedEnd(road,dir>0)&&!this.ends[this.roadNodes.get(road)![dir>0?1:0]]!.some(e=>e.road!==road);
   }
 
   length(road:Road){return len(road)}
@@ -207,7 +217,8 @@ export class RoadNetwork{
     for(const e of this.ends[node]!)if(e.road!==road)options.push(optionFrom(e,endAlong));
     // T-junction: the road ends at the side of a through road.
     const end=pointAtAlong(road,endAlong);
-    for(const other of this.location.roads){
+    // (Not over an end closed to cars: bollards, or only a path on. Warwick, the old Birmingham Road.)
+    if(!this.shut(road,dir))for(const other of this.location.roads){
       if(other===road||other.level!==road.level||!nearRoad(other,end.x,end.z,7))continue;
       const at=sampleRoad(other,end.x,end.z);
       if(at.distance>7||at.along<3||at.along>len(other)-3)continue;
@@ -523,7 +534,9 @@ export class RoadNetwork{
    * shortest search, then planned as a test route (the examiner's words, the legs to steer), carrying on up to 80 m
    * past the last point. Null when the points cannot be reached in that order (one-way streets kept to).
    */
-  planThrough(start:RoadPos,through:readonly Vec2[],near=20,reach=4000):Route|null{
+  planThrough(start:RoadPos,through:readonly Vec2[],near=20,reach=4000):Route|null{return all(this.planThroughSteps(start,through,near,reach))}
+  /** The same with places to pause. */
+  *planThroughSteps(start:RoadPos,through:readonly Vec2[],near=20,reach=4000):Steps<Route|null>{
     // Points of `through` from index `wp` passed driving `road` one way from `a` to `b` (how many).
     // (A road nowhere near the next point passes none: told from the box round it, without walking along it.)
     const boxes=new Map<Road,[number,number,number,number]>();
@@ -549,7 +562,7 @@ export class RoadNetwork{
     // (Kept in order as each is put in, after those that cost the same: sorting them all again each time took seconds.)
     const put=(s:State)=>{let a=0,b=open.length;while(a<b){const m=(a+b)>>1;if(open[m]!.cost<=s.cost)a=m+1;else b=m}open.splice(a,0,s)};
     while(open.length){
-      const s=open.shift()!;
+      const s=open.shift()!;yield;
       if(s.cost>reach)break;
       const L=len(s.pos.road),toEnd=s.pos.dir>0?L:0;
       if(passes(s.pos.road,s.pos.dir,s.pos.along,toEnd,s.wp)===through.length){
@@ -595,14 +608,18 @@ export class RoadNetwork{
    * `slowing`: metres the car needs to slow for a turning; one signalled nearer than that is passed (at a road's end,
    * where the way also goes straight on), since the car would run wide off the road trying to take it.
    */
-  wayAhead(pos:RoadPos,turn:'left'|'right'|null,metres=220,from=8,slowing=0,avoid:ReadonlySet<string>=NONE):{legs:RouteLeg[];turnAt:number|null;ends:boolean}{
+  wayAhead(pos:RoadPos,turn:'left'|'right'|null,metres=220,from=8,slowing=0,avoid:ReadonlySet<string>=NONE,toTurning=false):{legs:RouteLeg[];turnAt:number|null;ends:boolean}{
     const legs:RouteLeg[]=[];
     // (A way whose every end is the edge of the area leads on for a while, then stops: one with no end is taken before it.)
-    const endless=(o:Option)=>this.reach(o)>=LEADS_ON,free=(o:Option)=>!avoid.has(wayKey(o));
+    const short=RUNS_OUT[this.place.id]??[],endless=(o:Option)=>this.reach(o)>=LEADS_ON,
+      // (With no signal on, nor by one that soon runs out at the edge of the area where another goes on for longer.)
+      free=(o:Option)=>!avoid.has(wayKey(o))&&(!!want||!short.includes(`${o.road.id}|${o.dir}`));
     const side=(o:Option)=>Math.abs(o.angle)<.6?null:o.angle>0?'right':'left';
     let at=pos,driven=0,want=turn,turnAt:number|null=null,ends=false;
-    // (Further while the turning signalled is still to come.)
-    while((driven<metres||want&&driven<700)&&legs.length<16){
+    // (Further while the turning signalled is still to come; or, `toTurning`, on a road that only ends, to where it is left: known only once the car was
+    // on that road, the side road off it was too near to slow for, and the car went on to the end. Hexham, Bowman Drive.)
+    const further=()=>driven<metres||driven<700&&(!!want||toTurning&&this.roomAhead(at)<Infinity);
+    while(further()&&legs.length<16){
       const ds=this.decisions(at);
       let taken:{d:Decision;o:Option}|null=null;
       // The road ahead running into a dead end or the edge of the area (nothing leads on from its end): the last side
@@ -641,7 +658,7 @@ export class RoadNetwork{
       if(want&&side(taken.o)===want){want=null;turnAt=driven}
       at={road:taken.o.road,dir:taken.o.dir,along:taken.o.from};
       // Stopped at a junction: some of the road beyond it too (a path ending at a corner would not turn into it).
-      if(!(driven<metres||want&&driven<700)||legs.length>=16){
+      if(!further()||legs.length>=16){
         const room=at.dir>0?len(at.road)-at.along:at.along;
         legs.push({road:at.road,dir:at.dir,from:at.along,to:at.along+at.dir*Math.min(80,room)});
       }

@@ -36,7 +36,7 @@ function before(location:Location,s:Spot):Spot|null{
     for(const dir of [1,-1] as const){
       if(road.oneway&&dir<0)continue;
       const last=dir>0?road.centreline.at(-1)!:road.centreline[0]!;
-      if(Math.hypot(last.x-end.x,last.z-end.z)>.5)continue;
+      if(Math.abs(last.x-end.x)>.5||Math.hypot(last.x-end.x,last.z-end.z)>.5)continue;
       const spot:Spot={road,along:dir>0?length(road):0,dir},straight=along(place(spot).dir,here)+(road.name===s.road.name?.1:0);
       if(straight>.85&&(!best||straight>best.straight))best={spot,straight};
     }
@@ -55,6 +55,13 @@ function back(location:Location,s:Spot,metres:number):Spot{
     left-=room;at=prev;
   }
   return at;
+}
+
+/** Whether whoever goes over the line `first` comes along the same road, round its bends, to the line `next` within so many metres. */
+export function follows(location:Location,first:Spot,next:Spot,within:number):boolean{
+  if(first.road===next.road)return first.dir===next.dir&&(next.along-first.along)*first.dir>1&&(next.along-first.along)*first.dir<=within;
+  for(let m=1;m<=within;m++){const at=back(location,next,m);if(at.road===first.road&&at.dir===first.dir&&Math.abs(at.along-first.along)<=.6)return true}
+  return false;
 }
 
 /** How far `to` is ahead of a line going its way (metres), when it is on the same way in; null when it is not. */
@@ -307,6 +314,8 @@ function lined(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road
       // (Lights in mid-road mapped a long way back from their crossing: the line is at it, not a car or two before. Wood Green, High Road.)
       if(group.kind==='crossing'&&!beyond.length&&near.length&&near.every(({by})=>by<-EARLY&&by>-BEYOND)){near[0]!.s.at=line;near[0]!.s.line=true}
       if(beyond.length||near.some(({by})=>by<=.01&&by>-BEYOND))continue;
+      // (The map's data says it is on the way out: no stop is made up for it.)
+      if(c.out)continue;
       // (No stop for it that way. Coming from the junction, none is wanted: its lights have let that traffic go. Going to it, or at a
       // crossing on its own, the traffic has to stop.)
       const p=place(middle),off=(q:Vec2)=>Math.hypot(q.x-p.at.x,q.z-p.at.z);

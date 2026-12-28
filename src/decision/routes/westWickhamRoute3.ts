@@ -115,7 +115,8 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Pulled in to the kerb on Prestons Road (no side roads along it, no cars parked in the scene). (Back into the
   // Glebe Way roundabout by Glebe Way from Croydon Road, not by Addington Road: the planned line from Addington Road
   // runs over the splitter island's bollard, with the kerb too close to move it.)
-  shifts:[{from:p(967.7,97.1),to:p(955.2,118.7),left:.35}],
+  // (Out to the left round the end of the side road's middle line, which it cut by up to 2 m.)
+  shifts:[{from:p(-670.9,-193.5),to:p(-677.3,-196.2),left:0.7,ease:5},{from:p(967.7,97.1),to:p(955.2,118.7),left:.35}],
   actors:[
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // Across the Croydon Road signal crossing from the left, on the red.

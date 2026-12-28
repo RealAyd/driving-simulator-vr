@@ -86,7 +86,7 @@
       "instructAt": [-876.3,-690.7],
       "starts": [["kildare-right-car",-876.3,-690.7,0]],
       "endAt": [-802.2,-623.4],
-      "quiet": [[-819,-642,18],[-822,-671,14]],
+      "quiet": [[-819,-642,18],[-822,-671,14],[-871,-683,13]],
       "place": {"approach":{"pause":["stop",-818.9,-642.3],"when":["kildare-right-car",-821.8,-670.8],"frame":[60,40,4],"state":"At the end of Hall Place, at the edge of Kildare Road."},"clear":{"pause":["stop",-818.9,-642.3],"when":["kildare-right-car",-798.5,-616.3],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
       "names": {"The Burroughs and Church Road were clear":"Kildare Road was clear","The Burroughs and Church Road":"Kildare Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Kildare Road","Church Road":"Kildare Road","blue van":"black car","for the van":"for the black car"}},
@@ -106,10 +106,10 @@
       "where": "Hyndford Road, a van parked on your side",
       "instruction": "Follow the road ahead, please.",
       "instructAt": [256.8,156.9],
-      "starts": [["hyndford-meeting-car",315,189.3,0]],
+      "starts": [["hyndford-meeting-car",315,189.3,4]],
       "endAt": [421.3,251.2],
       "quiet": [[389,231,40],[441,264,36]],
-      "place": {"approach":{"pause":["moving",362,215.9],"when":["hyndford-meeting-car",384.7,232.7],"frame":[0,30],"state":"On Hyndford Road, a van parked on your side ahead."},"held":{"pause":["stop",367.2,218.9],"when":["hyndford-meeting-car",357.7,217.5],"frame":[0,26],"state":"Stopped behind the parked van."}},
+      "place": {"approach":{"pause":["moving",362.0,216.0],"when":["hyndford-meeting-car",405,245.2],"frame":[0,30],"state":"On Hyndford Road, a van parked on your side ahead."},"held":{"pause":["stop",367.2,218.9],"when":["hyndford-meeting-car",357.7,217.5],"frame":[0,26],"state":"Stopped behind the parked van."}},
       "like": "brentwood-1/queens-road-meeting",
       "names": {"black car":"blue car"}}
   ]

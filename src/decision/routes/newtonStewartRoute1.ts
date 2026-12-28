@@ -258,7 +258,9 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       starts:[{actor:'cyclist',at:p(-561.3,-111.9),delay:0}],
       endAt:p(-525.6,-59.9),
       selfCancel:false,
-      quiet:[{x:-526,z:-60,radius:36},{x:-561,z:-111,radius:48}],
+      // (The second, here and as it moves off, is the road the cars coming towards it wait on: nearer, one was let through and slowed for
+      // the side road just past the car, still beside it as the question came.)
+      quiet:[{x:-526,z:-60,radius:36},{x:-497,z:10,radius:30},{x:-561,z:-111,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-539.9,-80.5)},frame:{yaw:-15,pitch:28},state:'On St Couan\'s Road.'},
         stopped:{pause:{kind:'stop',at:p(-525.6,-59.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -314,7 +316,7 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       starts:[{actor:'cyclist',at:p(-561.3,-111.9),delay:0}],
       endAt:p(-506.9,-30.4),
       quietUntil:p(-484.2,2.6),
-      quiet:[{x:-526,z:-60,radius:42}],
+      quiet:[{x:-526,z:-60,radius:42},{x:-497,z:10,radius:30}],
       place:{
         check:{pause:{kind:'stop',at:p(-525.6,-59.9)},when:{actor:'cyclist',at:p(-538.6,-76.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},

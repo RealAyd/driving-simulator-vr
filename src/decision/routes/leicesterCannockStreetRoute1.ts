@@ -364,9 +364,9 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
       quietUntil:p(-1.5,167),
       quiet:[{x:140.9,z:218.2,radius:26},{x:141,z:160,radius:18},{x:2,z:157,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(128.5,271.7)},when:{actor:'waterside-pedestrian',at:p(139.3,217.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(126.7,271.2)},when:{actor:'waterside-pedestrian',at:p(139.3,217.7)},frame:{yaw:0,pitch:28},
           state:'On Waterside Road.'},
-        held:{pause:{kind:'stop',at:p(137,233.6)},when:{actor:'waterside-pedestrian',at:p(146.2,219.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(136,233.4)},when:{actor:'waterside-pedestrian',at:p(146.2,219.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

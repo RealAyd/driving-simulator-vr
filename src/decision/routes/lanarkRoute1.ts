@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'high-street-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1129.4,-523.1)},lights:'red',when:{actor:'high-street-crossing-pedestrian',at:p(-1084.5,-529.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On High Street, the crossing just ahead.'}},
-  'woodstock-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-747.2,-549.2)},when:{actor:'woodstock-zebra-pedestrian',at:p(-785.7,-516.7)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
+  'woodstock-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-747.7,-550.2)},when:{actor:'woodstock-zebra-pedestrian',at:p(-785.7,-516.7)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
     state:'On Woodstock Road, the crossing just ahead.'}},
   'ladyacre-return-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-622.1,-254.6)},when:{actor:'ladyacre-return-roundabout-car',at:p(-630.2,-232.4)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
@@ -366,7 +366,7 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-788.8,-501.1),
       quiet:[{x:-790,z:-521,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-747.2,-549.2)},frame:{yaw:0,pitch:24},state:'On Woodstock Road, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-747.7,-550.2)},frame:{yaw:0,pitch:24},state:'On Woodstock Road, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-782.3,-526.1)},when:{actor:'woodstock-zebra-pedestrian',at:p(-789.0,-520.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-782.3,-526.1)},when:{actor:'woodstock-zebra-pedestrian',at:p(-794.2,-525.8)},frame:{yaw:0,pitch:30},
