@@ -4392,6 +4392,17 @@ export class Traffic implements SimModule{
     return !behind(learner,2.15)&&!this.drivers.some(o=>o!==d&&o.car.visible&&behind(o.car.pose.position,o.car.halfLength))&&!this.others.some(o=>behind(o.pose.position,o.halfLength));
   }
 
+  /** How far left of the middle of the road one keeps at a point of it: this far, or as far out as takes it by what is parked there or just ahead. */
+  private outRound(p:Vec2&{dir:Vec2},lane:number,car:{halfWidth:number;halfLength:number},parked:TrafficOptions['parked']):number{
+    let lat=lane;
+    for(const q of parked){
+      const dx=q.x-p.x,dz=q.z-p.z,on=dx*p.dir.x+dz*p.dir.z,left=dx*p.dir.z-dz*p.dir.x;
+      if(on<-((q.halfLength??2.2)+car.halfLength+.5)||on>PASS_AHEAD||left<=.4||left>=lane+3.2)continue;
+      lat=Math.min(lat,left-(q.halfWidth??.9)-car.halfWidth-.35);
+    }
+    return lat;
+  }
+
   /**
    * How far along its way (metres, to its middle) this car would first be in the way of a scenario's road user on the move,
    * by the ways they both go: Infinity where they do not meet, or one of them is well through before the other comes.
@@ -4403,8 +4414,11 @@ export class Traffic implements SimModule{
     const v=Math.max(car.speed,3),step=way.length>1?Math.hypot(way[1]!.position.x-way[0]!.position.x,way[1]!.position.z-way[0]!.position.z):1.5;
     // (`both`: the first place the two would be at together.)
     let from=Infinity,to=0,first=Infinity,last=0,both=Infinity;
+    const parked=d.leg.road&&way.length?this.options.parked.filter(q=>Math.abs(q.x-pos.x)<REACH+PASS_AHEAD&&Math.abs(q.z-pos.z)<REACH+PASS_AHEAD):[];
     for(let k=0;k<=REACH&&d.s+k<=end;k+=STEP){
-      const q=this.wayAt(d,d.s+k),x=q.x+q.dir.z*d.lat,z=q.z-q.dir.x*d.lat;let mine:Box|null=null;
+      // (Where it will be across the road, not where it is: out round what is parked further on. In its lane, it was clear of the question's own coming the other
+      // way; it pulled out as the two met, and they stood nose to nose. Cumnock 4, Holmhead Road.)
+      const q=this.wayAt(d,d.s+k),lat=parked.length?Math.min(d.lat,this.outRound(q,d.lat,car,parked)):d.lat,x=q.x+q.dir.z*lat,z=q.z-q.dir.x*lat;let mine:Box|null=null;
       for(const [i,w] of way.entries()){
         const dx=w.position.x-x,dz=w.position.z-z,reach=car.halfLength+o.halfLength+.5;
         if(dx*dx+dz*dz>reach*reach)continue;
