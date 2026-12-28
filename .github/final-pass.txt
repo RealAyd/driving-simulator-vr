@@ -1,5 +1,5 @@
-commit 8a6d35118ad1bfdcbc8110f39d1b1dc7c7b6dfcb
-routes featherstone-1
+commit 907e2e999ebb6e7580ea63f63735b2633d280d1d
+routes bristol-kingswood-6,leicester-wigston-3
 others sets3
-machines 1
+machines 2
 note the mended sets, every pattern
