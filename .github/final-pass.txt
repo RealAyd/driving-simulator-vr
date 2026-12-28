@@ -1,5 +1,5 @@
-commit 3e4ef888a1b7e563e78a1cf6d1b7884a467d41f3
-routes bedford-1,bedford-2,bedford-3,bedford-4,bedford-5,bedford-6,plymouth-1,macclesfield-1
+commit f75368263a4109c03d66ec59316ad2da077c23ad
+routes leicester-wigston-5
 others sets3
-machines 3
+machines 1
 note the mended sets, every pattern
