@@ -82,6 +82,7 @@
       "instructAt": [1471.3,117.2],
       "starts": [["bridport-left-car",1471.3,117.2,0]],
       "endAt": [1410,7],
+      "laneClear": true,
       "quiet": [[1456,-2,18],[1479,-15,14]],
       "place": {"approach":{"pause":["stop",1456,-2.1],"when":["bridport-left-car",1478.9,-14.9],"frame":[-45,40],"state":"At the end of Gloucester Road, at the edge of Bridport Road."},"clear":{"pause":["stop",1456,-2.1],"when":["bridport-left-car",1425.5,2.1],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
