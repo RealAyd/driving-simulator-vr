@@ -1,0 +1,57 @@
+{
+ "centre": "sunderland",
+ "scene": null,
+ "had": 1,
+ "made": 2,
+ "sevens": 2,
+ "cars": [],
+ "left": [
+  {
+   "set": "sunderland-4",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 174,
+    "out": 0,
+    "as_is": 1,
+    "none_known": 1,
+    "any_distance": 1,
+    "repeats": 31,
+    "two_shared": 2,
+    "faulty": 3
+   },
+   "tries": 3
+  },
+  {
+   "set": "sunderland-5",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 174,
+    "out": 0,
+    "as_is": 1,
+    "none_known": 1,
+    "any_distance": 1,
+    "repeats": 32,
+    "two_shared": 2,
+    "faulty": 4
+   },
+   "tries": 1
+  },
+  {
+   "set": "sunderland-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 174,
+    "out": 0,
+    "as_is": 1,
+    "none_known": 1,
+    "any_distance": 1,
+    "repeats": 32,
+    "two_shared": 2,
+    "faulty": 4
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 3,
+ "on": "c0f8057cd"
+}
