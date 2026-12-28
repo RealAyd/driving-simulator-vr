@@ -674,5 +674,7 @@
   "kingsley-road-4759551": {"node": 14163525826, "along": 6.5, "long": 18.5, "lights": "alone"},
   "twickenham-road-609642681": {"node": 4810135354, "along": 4.1, "long": 12.6, "lights": "out"},
   "london-road-1018620659": {"node": 249564357, "along": 26.7, "long": 29.8, "lights": "alone"},
-  "oxenholme-road-100116882": {"node": 5582117794, "along": 7.2, "long": 181.6, "lights": "out"}
+  "oxenholme-road-100116882": {"node": 5582117794, "along": 7.2, "long": 181.6, "lights": "out"},
+  "holdenby-1432293755": {"node": 10304467123, "along": 1.6, "long": 13.7, "lights": "alone"},
+  "boughton-1546262005": {"node": 12809321371, "along": 1.6, "long": 4.1, "lights": "alone"}
 }
