@@ -48,6 +48,8 @@ export const MERTHYR_TYDFIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   start:{x:333.8,z:600.4,headingDeg:137},
   through:pts([[421,694],[455,729],[532,661],[470,600],[300,440],[80,290],[-60,150],[-140,30],[-137,-80],[-300,-290],[-480,-540],[-585,-760],[-565,-815],[-540,-800],[-450,-670],[-310,-550],[-160,-300],[-110,-270],[-51,-230],[-62,-150],[-85,-90],[-135,0],[-140,30],[-60,150],[80,290],[300,440],[500,630],[530,664],[455,729],[400,672],[340,610]]),
   shifts:[{from:p(451.2,723.2),to:p(462.3,720.0),left:-0.5},{from:p(290.2,416.9),to:p(270.9,401.1),left:0.5}],
+  // Where the road out of the test centre turns: a row of everyday cars coming in met the car on its way out, and stood against it.
+  clear:[{x:462,z:722,radius:14,from:p(393.5,663.1),to:p(488.9,696.8)}],
   actors:[
     {id:'merthyr-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MERTHYR_LEFT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

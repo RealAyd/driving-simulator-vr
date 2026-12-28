@@ -4,6 +4,7 @@
   "scene": "wellingborough-route-1",
   "briefing": "Wellingborough: Northampton Road and Oakley Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app's assessment, not a DVSA result.",
   "start": [15,90,181],
+  "clear": [[695,217,18,690,365,724.5,187.4]],
   "through": [[126,144.2],[298.7,436.9],[509.3,695.9],[536.1,727.5],[575.6,768.2],[605.4,771.1],[751.8,662.6],[943.1,456.1],[946.7,336.4],[769.8,426.1],[617.2,308],[678.3,239.2],[770.8,219.3],[834,225.1],[932.1,243.2],[913.8,125.2],[985,181.9],[1091.4,260.8],[1057.2,309.8],[1043.3,336.4],[1020.5,357.1],[943.1,456.1],[835.8,546.9],[562.2,366.4],[353.2,84.8],[233.9,110.9],[126,144.2],[15,103]],
   "shifts": [[239.2,239.3,244.5,263.7,0.38]],
   "actors": [

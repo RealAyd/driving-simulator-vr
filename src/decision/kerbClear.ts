@@ -34,6 +34,7 @@ import data from './kerbClear.json';
  * (1362.9, -1148.7). (tools/centres/narrow_roads.mjs finds such places.) And one that crept by the
  * waiting learner's car, a hand's width off, to pass it: speke-liverpool-route-1 (-454.9, 55.4).
  * On a bus's own side by a junction, so that it stood for cars coming, and the learner behind it: bedford-route-1 (365.4, -478.5), (359.8, -481.2), (354.9, -483.8).
+ * Facing the junction from the right, it looked like the next one coming as the way was clear: livingston-route-1 (161.6, -964.6).
  * Near a pull-up, where the car stood with its front or back out from the kerb because of them (pullUpKerb.test.ts):
  * birmingham-kings-heath-route-1 (220.5, 60.4); tunbridge-wells-route-1 (170.6, 152.2);
  * dunfermline-vine-route-1 (-716.2, 241.4); chelmsford-route-2 (-721.6, -1028.2); telford-route-1 (605.8, 20.8);
@@ -88,7 +89,6 @@ import data from './kerbClear.json';
  * (-520.5, -233), (-526.9, -231.3), (-533, -229.8), (-542.4, -227.7).
  * Past it a row coming up Barpool Road stood nose to nose with a question's own car, the learner behind that, 55 s: nuneaton-route-1 (-211.9, 287.4).
  * Just inside Morfa Bach, where one going in and one coming out could not pass, and Victoria Road stood behind them: rhyl-route-1 (-334.6, -142.1).
- * Out round them a bus met a question's own car on Steventon Road, backed 35 s for it and touched it: ludlow-route-1 (21, 356.3), (20.2, 351.6), (18.4, 338.2).
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));

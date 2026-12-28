@@ -93,7 +93,7 @@
       "instructAt": [59,159.1],
       "starts": [["old-farm-left-car",59,159.1,0]],
       "endAt": [-36.9,68.1],
-      "quiet": [[9,55,18],[31,42,14]],
+      "quiet": [[9,55,18],[31,42,14],[-37,65,13]],
       "place": {"approach":{"pause":["stop",8.6,54.8],"when":["old-farm-left-car",30.6,41.6],"frame":[-45,40],"state":"At the end of Lock Road, at the edge of Old Farm Road."},"clear":{"pause":["stop",8.6,54.8],"when":["old-farm-left-car",-21.7,61.7],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
       "names": {"white car":"black car","Main Street":"Old Farm Road"}},
