@@ -592,5 +592,6 @@
   "parsonage-street-1098488598": {"node": 33177471, "along": 1.6, "long": 9.4, "lights": "alone"},
   "wash-lane-1446106225": {"node": 7714976617, "along": 1.6, "long": 20.3, "lights": "alone"},
   "st-andrews-street-north-61829980": {"node": 1091639977, "along": 16.2, "long": 23.4, "lights": "alone"},
-  "compiegne-way-43178171": {"node": 21388541, "along": 4.5, "long": 192.7, "lights": "alone"}
+  "compiegne-way-43178171": {"node": 21388541, "along": 4.5, "long": 192.7, "lights": "alone"},
+  "bridge-street-37100054": {"node": 287843438, "along": 1.6, "long": 71.5, "lights": "out"}
 }
