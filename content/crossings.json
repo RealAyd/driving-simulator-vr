@@ -708,5 +708,7 @@
   "water-lane-73889838": {"node": 12561323674, "along": 2.6, "long": 65.1, "lights": "alone"},
   "ipsley-street-1345209882": {"node": 1631988876, "along": 49.9, "long": 56.6, "lights": "alone"},
   "john-street-779124201": {"node": 8564494426, "along": 9.1, "long": 14.5},
-  "john-street-1459605248": {"node": 8564494427, "along": 7.1, "long": 24.1}
+  "john-street-1459605248": {"node": 8564494427, "along": 7.1, "long": 24.1},
+  "fitzwilliam-road-1284835576": {"node": 8321087307, "along": 1.6, "long": 24, "lights": "out"},
+  "fitzwilliam-road-1284835578": {"node": 8321087308, "along": 1.6, "long": 11.8, "lights": "out"}
 }
