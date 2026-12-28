@@ -4,7 +4,7 @@ import {kindOf} from '../../src/world/trees';
 import {describe,expect,it} from 'vitest';
 import {BUS_SIZE,BUS_TALL} from '../../src/actors/bus';
 import {BUS_MODELS} from '../../src/assets/carSpecs';
-import {frameQuestion,fromCar,inTheWay,leaveOut,lensOf,lightsInTheWay,onScreen,shotEye,standsBetween,tallThings,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
+import {frameQuestion,fromCar,inTheWay,leaveOut,lensOf,lightsInTheWay,mouthOf,onScreen,shotEye,standsBetween,tallThings,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
 
 /** The screens the Simulator is used on: a phone on its side with the panel at the left, one held upright with the panel
  * underneath, and a computer. */
@@ -247,5 +247,20 @@ describe('someone on foot, far up the road',()=>{
     expect(seen.foot).toBe(true);expect(fromCar({position:{x:0,y:0,z:0},heading:0},about(ahead,false),[]).subject.foot).toBeUndefined();
     // (Gone by, there is nobody to be seen larger.)
     expect(frameQuestion(frame,{...about(ahead,true),gone:true},free,l)).toEqual(frameQuestion(frame,{...about(ahead,false),gone:true},free,l));
+  });
+
+  // (Aberystwyth 4, Skinner Street: a house on the corner between the car and the street on its left.)
+  const street=[8,12,16,20,24].map(d=>({x:-d,z:-8})),row=(x:number,z:number,wide:number,deep:number):Tall=>({x,z,halfWidth:wide,halfDepth:deep,heading:0,height:7,from:0}),houses=[row(-10.4,13.5,6.1,16.5),row(15,2,6,23)];
+  const turning={at:{x:-6.2,z:-5.2},meets:{x:-6.2,z:-7.2},way:[{x:0,z:-3},{x:-.3,z:-5},{x:-1.4,z:-6.6},{x:-3,z:-7.8},{x:-6,z:-8.2}],into:{x:-11,z:-8},gone:true};
+  const sees=(shot:Shot,free:Free,l:Lens,houses:Tall[])=>mouthOf(street).filter(p=>{const q=onScreen(shotEye(shot),shot.look,p,lensOf(shot,l));return !!q&&q.x>=free.left&&q.x<=free.right&&q.y>=free.bottom&&q.y<=free.top&&!standsBetween(shotEye(shot),p,houses)}).length/25;
+  it('a wall over the road turned into: a camera that sees into it, the car still large; with the road in sight, or far off, the usual one',()=>{
+    const [,free,l]=SCREENS[0]!,frame={yaw:15,pitch:30},usual=frameQuestion(frame,turning,free,l,houses)!,shot=frameQuestion(frame,{...turning,street},free,l,houses)!;
+    expect(sees(usual,free,l,houses)).toBeLessThan(.5);
+    expect(sees(shot,free,l,houses)).toBeGreaterThan(sees(usual,free,l,houses)+.25);
+    const wide=(q:Shot)=>{const x=CAR.map(p=>onScreen(shotEye(q),q.look,p,lensOf(q,l))!.x);return Math.max(...x)-Math.min(...x)};
+    expect(wide(shot)).toBeGreaterThan(wide(usual)*.6);
+    // (Nothing before it; and the turn a long way on yet.)
+    expect(frameQuestion(frame,{...turning,street},free,l,[])).toEqual(frameQuestion(frame,turning,free,l,[]));
+    expect(frameQuestion(frame,{...turning,street:street.map(p=>({x:p.x,z:p.z-25}))},free,l,houses)).toEqual(usual);
   });
 });

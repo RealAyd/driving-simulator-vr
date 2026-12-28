@@ -181,7 +181,7 @@ const LIGHTS_SAID=/\b(?:are|is|at|on|to|turned|gone|stay) (?:red|green|amber)\b(
 /** A light's lamps, from the lowest to the highest (metres above the road). A place asked about, with nothing to say where: this
  * far ahead. The car has turned once its heading is TURNED (radians) from now, within TURN_REACH metres; the road it turned
  * into is shown INTO metres on. */
-const RING_NEAR=9,LIGHT_UP:readonly [number,number]=[2.1,3.05],PLACE_AHEAD=16,TURNED=.75,TURN_REACH=62,INTO=9;
+const RING_NEAR=9,LIGHT_UP:readonly [number,number]=[2.1,3.05],PLACE_AHEAD=16,TURNED=.75,TURN_REACH=62,INTO=9,STREET=[6,10,14,18,22] as const;
 /** Where the next one would come from is shown where it would cross the car's next this many metres, if it would. */
 const GONE_REACH=30;
 /** How much of the car's way ahead (metres) a road user it waits for must be clear of to count as gone by. */
@@ -2384,7 +2384,7 @@ export class DecisionRunner{
     const c=this.route.challenges[this.challenge],place=c?.place[this.stage];
     if(!c||!place)return null;
     const s=this.carS(),ahead=samples(this.path,s,s+SUBJECT_AHEAD),way=samples(this.path,s+3,s+12),into=this.turnsInto(c,s),light=this.lightAhead(c,s);
-    const seen={way,into,...(light?{also:[{...light,...(LIGHTS_SAID.test(place.state)?{y:(LIGHT_UP[0]+LIGHT_UP[1])/2,told:true}:{y:LIGHT_UP[0]})}]}:{})};
+    const seen={way,into,...(into?{street:this.streetOf(s)}:{}),...(light?{also:[{...light,...(LIGHTS_SAID.test(place.state)?{y:(LIGHT_UP[0]+LIGHT_UP[1])/2,told:true}:{y:LIGHT_UP[0]})}]}:{})};
     // (Where there is nothing to wait for, whoever is on their way for the next question is not what this one is about: the
     // cyclist still far behind as the car pulls up.)
     const decides=['wait','go'].includes(c.stages.find(x=>x.id===this.stage)?.safe??'');
@@ -2406,7 +2406,8 @@ export class DecisionRunner{
       if(met===null)continue;
       return {at:on(Math.max(0,met-(def.kind==='pedestrian'?2:COMES_FROM))),meets:on(met),...seen,gone:true};
     }
-    return this.focus(c,s,way,into,light,seen.also?.filter(p=>'told' in p)??[]);
+    const at=this.focus(c,s,way,into,light,seen.also?.filter(p=>'told' in p)??[]);
+    return at.into&&seen.street?{...at,street:seen.street}:at;
   }
 
   /** Whether the stage in hand is about this road user though its way is clear of the car's: one to wait for (signalling to turn
@@ -2445,6 +2446,11 @@ export class DecisionRunner{
     if(/^(pulling up|moving off)/i.test(c.title))return null;
     const at=this.turnAt(s);
     return at===null||at>this.s(c.endAt)+2*INTO?null:this.assist.pointAt(at+INTO);
+  }
+  /** The car's way on along that road, STREET metres past the turn: what is to be looked into. */
+  private streetOf(s:number):Vec2[]{
+    const at=this.turnAt(s);
+    return at===null?[]:STREET.map(d=>this.assist.pointAt(at+d));
   }
   /** The head of the challenge's own lights, ahead of the car and near enough to matter. */
   private lightAhead(c:ChallengeDef,s:number):Vec2|null{
