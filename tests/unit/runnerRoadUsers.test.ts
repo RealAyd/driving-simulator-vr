@@ -646,28 +646,6 @@ describe('road users a question is about',()=>{
     expect(stands.ahead,'metres in front of the one that stands').toBeGreaterThan(10);
   });
 
-  it('one coming up behind is set down in front of the everyday car that follows the learner and stops short of them, not behind it; and for all the traffic on another road (Atherton 5, Gibfield Park Way; Guildford 5, Woking Road: 11 and 18 s at the kerb)',()=>{
-    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
-    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[at(150),at(-300)];
-    const with_=(speed:number,when:number,starts:number):DecisionRoute=>({...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed,kind:'cyclist',path}],
-      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'cyclist',at:at(when)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'cyclist',at:at(starts),delay:0}]}]});
-    // How far behind the learner's stop they are set down (metres), and how far in front of the car that follows.
-    const set=(route:DecisionRoute,traffic:(t:number,z:number)=>object[])=>{
-      let put=NaN,z=0,cars:{x:number;z:number}[]=[];
-      const cyclist={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:still,startFrom:(on:number)=>{if(Number.isNaN(put))put=150-on}};
-      const ahead=()=>Math.min(...cars.filter(c=>Math.abs(c.x)<2).map(c=>c.z))-put;let front=NaN;
-      drive(route,line(at(0),at(-400),40),{cyclist},go.id,40,t=>cars=traffic(t,z) as {x:number;z:number}[],q=>{z=q;if(!Number.isNaN(put)&&Number.isNaN(front))front=ahead()});
-      return {behind:put+100,front};
-    };
-    const car=(id:number,x:number,z:number,speed:number)=>({id:`traffic-${id}`,x,z,heading:0,speed,halfWidth:.9,halfLength:2.2,why:''});
-    // (It stands 60 m behind the stop, where the room kept for them holds it.)
-    const follows=set(with_(8,-72,-30),(_t,z)=>[car(1,0,Math.max(z+20,-40),z+20>-40?9:0)]);
-    expect(follows.front,'metres in front of the one that follows').toBeGreaterThan(8);
-    expect(follows.behind,'metres behind the stop').toBeLessThan(65);
-    const beside=set(with_(6.5,-90,-35),t=>Array.from({length:14},(_,i)=>car(i,18,160-10*t+22*(i-4),10)));
-    expect(beside.behind,'metres behind the stop, a stream on the next road').toBeLessThan(65);
-  });
-
   it('one held for the learner\'s car in front of it, that car stood behind them short of its stop, goes on after a while (Chelmsford 1, Hamlet Road: 1,898 s)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;

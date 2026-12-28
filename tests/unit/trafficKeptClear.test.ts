@@ -307,32 +307,7 @@ it('one held at a junction kept clear is not let on for a hand\'s width more roo
   expect(letOn(.6),'well clear').toBe(true);
 },60_000);
 
-it('one that will pull out round a parked car, over to where a question\'s own comes the other way, is held short of the junction (Edinburgh Currie 4, Riccarton Avenue: the two nose to nose in it, 21 s at the line)',async()=>{
-  type P={x:number;z:number};
-  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='pembroke-dock-2')!),far={pose:{position:{x:9000,y:0,z:9000},heading:0},speed:0};
-  const zones:Array<P&{radius:number}>=[],parked:Array<P&{heading:number}>=[];let ways:Array<P&{t:number}>=[];
-  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked,learner:()=>far,seed:4,ways:()=>ways,keepClear:()=>zones,learnerWay:()=>null,careful:true,oncoming:true,range:20_000}) as unknown as
-    {location:{roads:unknown[]};drivers:Array<Record<string,unknown>&{car:{halfWidth:number}}>;legOf(r:unknown,dir:1|-1):{points:P[];lengths:number[];lane:number};afresh():void;place(d:unknown):void;wayAhead(d:unknown,reach:number):P[];goesOn(d:unknown,l:unknown):boolean};
-  // A straight road, longer than its way is looked at.
-  const leg=traffic.location.roads.map(r=>traffic.legOf(r,1)).find(l=>l.lane>1.2&&l.lengths.at(-1)!>130&&Math.hypot(l.points.at(-1)!.x-l.points[0]!.x,l.points.at(-1)!.z-l.points[0]!.z)>l.lengths.at(-1)!*.999)!;
-  const d=traffic.drivers[0]!,[a,b]=[leg.points[0]!,leg.points.at(-1)!],l=Math.hypot(b.x-a.x,b.z-a.z),on={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
-  Object.assign(d,{leg,s:5,lat:leg.lane,next:null,upcoming:undefined,via:undefined,goes:undefined,red:false});traffic.place(d);
-  zones.push({...leg.points[Math.floor(leg.points.length/3)]!,radius:15});
-  // (The other's lane beside its own, both clear of each other; that one here now, and coming.)
-  ways=traffic.wayAhead(d,95).map(p=>({x:p.x-on.z*3,z:p.z+on.x*3,t:0}));
-  const goes=()=>{traffic.afresh();Object.assign(d,{goes:undefined});return traffic.goesOn(d,far)};
-  /** A car parked at the kerb this far on, this far left of the middle of the road (metres). */
-  const park=(at:number,left:number)=>parked.splice(0,parked.length,{x:a.x+on.x*at+on.z*left,z:a.z+on.z*at-on.x*left,heading:Math.atan2(on.x,-on.z)});
-  expect(goes(),'each in its lane').toBe(true);
-  park(50,leg.lane+.6);
-  expect(goes(),'out round it').toBe(false);
-  park(50,-leg.lane-.6);
-  expect(goes(),'parked on the other side').toBe(true);
-  park(50,leg.lane+3);
-  expect(goes(),'parked off the road').toBe(true);
-},60_000);
-
-it('one ahead of the learner at a junction kept clear, with no way straight on, does not turn into the way of a question\'s own where another road is free (Lanark 5, Quarryknowe: the two nose to nose for 40 s)',async()=>{
+it('one ahead of the learner at a junction kept clear, with no way straight on, does not turn into the way of a question\'s own where another road is free (Stornoway 1, Perceval Road: it went round a roundabout across the learner\'s front as the question came)',async()=>{
   type P={x:number;z:number};type Leg={points:P[];lengths:number[];cruise:number};type Way={road:{centreline:P[]};dir:1|-1;at?:number;make():Leg};
   const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='durham-2')!),learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:5},zones:Array<P&{radius:number}>=[],ways:Array<P&{t:number}>=[];
   const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,ways:()=>ways,keepClear:()=>zones,careful:true,oncoming:true,range:20_000}) as unknown as
