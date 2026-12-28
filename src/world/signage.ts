@@ -8,7 +8,7 @@ import {all,type Steps} from './steps';
 import {nearRoad,roadsNear,clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,onRoad,surfaceAt} from './roadGeometry';
 import {canopyPlaces} from './fuelStations';
 import {junctionMouths,schoolFrontages} from './junctionControls';
-import {hides,lightViews,polesOf,type LightView} from './lightView';
+import {hides,hidesInALane,lightViews,polesOf,type LightView} from './lightView';
 import {layoutRoundabouts,standingBollards} from './roundaboutLayout';
 import {roadLength,toLine} from './roadParts';
 import {planSignalPoles} from './signalLights';
@@ -126,6 +126,8 @@ const CHEVRON_ROOM=.65;
 const BESIDE_LIGHT=.15;
 /** Right before a light's face: this near (metres), over the height its lamps are at. */
 const BEFORE_LIGHT=2.5,LAMPS_FOOT=2.1,LAMPS_TOP=3;
+/** From this many of the places on the way in, 2.5 m apart, a sign with nowhere else to stand may hide the lamps. */
+const GOES_BY=2;
 /** Petrol station canopy: the depth of its edge fascia, and where the pump islands stand (share of its length out
  * from the middle; metres either side of the centre line). */
 export const CANOPY_FASCIA=.9,PUMP_ALONG=.32,PUMP_APART=1;
@@ -199,13 +201,13 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   // Not between the drivers coming to lights and the near one, nor right beside it as they see it (lightView.ts).
   const views:LightView[]=location.signals.length?lightViews(location):[];
   // (Nor, but for a name plate, right before its face, whoever looks: a car waiting in the junction to turn right looks at it from nowhere on its way in. Leeds, York Road.)
-  // (`near`: not where a sign has no other place at all.)
+  // (`near`: not where a sign has no other place at all; there it may pass before the lamps for a moment.)
   let near=true;
   const before=(v:LightView,p:Vec2,from:number,to:number)=>{
     const dx=p.x-v.light.x,dz=p.z-v.light.z;
     return Math.hypot(dx,dz)<BEFORE_LIGHT&&-dx*Math.sin(v.stop.heading)+dz*Math.cos(v.stop.heading)>.2&&from<LAMPS_TOP&&to>LAMPS_FOOT;
   };
-  const hidesLight=(p:Vec2,normal:Vec2,width:number,from:number,to:number,of=views)=>of.some(v=>Math.hypot(v.light.x-p.x,v.light.z-p.z)<45&&(near&&of===views&&before(v,p,from,to)||hides(v,{x:p.x,z:p.z,half:width/2+BESIDE_LIGHT,from,to,normal})>0));
+  const hidesLight=(p:Vec2,normal:Vec2,width:number,from:number,to:number,of=views)=>of.some(v=>Math.hypot(v.light.x-p.x,v.light.z-p.z)<45&&(near&&of===views&&before(v,p,from,to)||hides(v,{x:p.x,z:p.z,half:width/2+BESIDE_LIGHT,from,to,normal})>(near?0:GOES_BY)||near&&hidesInALane(v,{x:p.x,z:p.z,half:width/2,from,to,normal})));
   // What a sign may stand behind, and the signs already placed that it may stand before: of the places with room for it, the first where
   // it is seen all the way by those who come to it and hides none of those (else where the least is hidden).
   const things:Thing[]=[...lamps.map(l=>({x:l.x,z:l.z,half:.09,from:0,to:6})),
@@ -475,7 +477,8 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   }
 
   // ---- Bus stops: a flag across the traffic on a tall pole, and a shelter where one is mapped. ----
-  for(const s of stops)busStopSigns(plan,s,p=>onPavement(p)&&clearOfBuildings(p,.3));
+  // (Its flag hangs over the pavement where over the kerb it would be before a light's lamps, which are as high: Tottenham 1, the A10.)
+  for(const s of stops)busStopSigns(plan,s,p=>onPavement(p)&&clearOfBuildings(p,.3),(p,from,to,width)=>hidesLight(p,{x:-s.traffic.x,z:-s.traffic.z},width,from,to));
 
   // ---- Businesses (map data only): each named shop's fascia in its chain's or its trade's colours, a name board
   // on the road side of a store set back behind its car park (and of a named church or school), a chemist's green
@@ -602,10 +605,11 @@ function nameBoardWall(location:Location,walls:readonly import('./townscape').To
 }
 
 /** A bus stop's flag and timetable on its pole, and its shelter if mapped. */
-function busStopSigns(plan:SignPlan,s:BusStop,fits:(p:Vec2)=>boolean):void{
+function busStopSigns(plan:SignPlan,s:BusStop,fits:(p:Vec2)=>boolean,hidesLight:(p:Vec2,from:number,to:number,width:number)=>boolean):void{
   // Flag on the road side of the pole, square to the traffic so drivers see its face on approach.
   const flagW=.5,flagH=.78,bottom=2.25;
-  const c={x:s.x-s.out.x*.27,z:s.z-s.out.z*.27};
+  const over=(k:number)=>({x:s.x+s.out.x*k,z:s.z+s.out.z*k}),kerb=over(-.27),behind=over(.27);
+  const c=hidesLight(kerb,bottom,bottom+flagH,flagW)&&!hidesLight(behind,bottom,bottom+flagH,flagW)?behind:kerb;
   plan.panels.push({id:`${s.id}-flag`,face:{kind:'bus-flag',name:s.name??'Bus stop',indicator:s.indicator??null},x:c.x,y:s.y+bottom+flagH/2,z:c.z,
     normal:{x:-s.traffic.x,z:-s.traffic.z},width:flagW,height:flagH,twoSided:true,round:false,
     posts:[{x:s.x,z:s.z,y:s.y,height:3.1,radius:.045}],placement:'mapped stop position (OSM node), pole at the back of the kerb'});

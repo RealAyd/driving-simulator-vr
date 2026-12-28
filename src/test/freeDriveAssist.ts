@@ -6,7 +6,7 @@ import type {IndicatorState} from '../vehicle/indicators';
 import {wayKey,type RoadNetwork,type RoadPos,type RouteLeg} from './route';
 import {ownWay} from './ownWay';
 import {routeLanePath} from './routePath';
-import {pointAtAlong,surfaceAt} from '../world/roadGeometry';
+import {pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from '../world/roadGeometry';
 
 /**
  * Assisted steering when there is no set route (free driving): the lane of the road the car is on, out past parked
@@ -55,24 +55,69 @@ export class FreeDriveAssist{
     const end=route.length-route.progress(x,z),last=legs.at(-1)!;
     // Worked out from where the route ends, not from where the car is, along the legs before it too: a roundabout begun there is gone
     // round (from inside one, the way went straight over its island), a corner there rounded.
-    const before:RouteLeg[]=[];
+    this.signal=signal;this.spent=false;
+    const to=this.goOn({road:last.road,dir:last.dir,along:last.to},legs,pose,signal==='off'?null:signal,speed,end);
+    // (With no way on to join, from where the car is.)
+    this.joined={legs,end:to??0,past:to===null};
+    if(to===null)this.update(pose,signal,speed);
+  }
+
+  /** The legs of the way it is on, and which of them the car has come to. */
+  private legs:readonly RouteLeg[]=[];
+  private leg=0;
+
+  /** Where the car is on its legs; `ring`: between two of them, on a roundabout (its ring is no road of the network's). */
+  private onLegs(pose:Pose):{pos:RoadPos;ring:boolean}|null{
+    const p=pose.position,fx=Math.sin(pose.heading),fz=-Math.cos(pose.heading);
+    const on=(l:RouteLeg)=>{
+      const along=Math.max(Math.min(l.from,l.to),Math.min(Math.max(l.from,l.to),sampleRoad(l.road,p.x,p.z).along)),q=pointAtAlong(l.road,along);
+      const d=Math.hypot(q.x-p.x,q.z-p.z);
+      // (How ill it fits: off its middle, and not going its way.)
+      return {along,d,ill:d+ASKEW_LEG*(1-(q.direction.x*fx+q.direction.z*fz)*l.dir),begun:Math.abs(along-l.from)>AT_LEG_END};
+    };
+    if(!this.legs[this.leg])return null;
+    // On to the next that fits better, of those the car is well on to: off a side road it can still be beside the road it left, and a leg of a
+    // few metres between two roundabouts can be driven by without having been on it.
+    for(let n=1,by=0;by<LEGS_ON&&n<this.legs.length-this.leg;n++){
+      const o=this.legs[this.leg+n]!,then=on(o);by+=Math.abs(o.to-o.from);
+      if(then.begun&&then.d<roadHalfWidth(o.road)&&then.ill<on(this.legs[this.leg]!).ill){this.leg+=n;n=0;by=0}
+    }
+    const l=this.legs[this.leg]!,next=this.legs[this.leg+1],here=on(l),pos={road:l.road,dir:l.dir,along:here.along};
+    if(next&&Math.abs(here.along-l.to)<=AT_LEG_END){
+      const a=pointAtAlong(l.road,l.to),b=pointAtAlong(next.road,next.from);
+      if(Math.hypot(a.x-b.x,a.z-b.z)>RING_APART)return {pos:{...pos,along:l.to},ring:true};
+    }
+    return {pos,ring:false};
+  }
+
+  /**
+   * Goes on from `pos` by a new way, worked out along the legs that lead up to it, if the car is on that (not already past where it leaves a
+   * roundabout). `room`: metres before the car is there; `round`: metres it can be past there, on the roundabout.
+   * How far on this way that place is (metres), or null: it is not taken.
+   */
+  private goOn(pos:RoadPos,legs:readonly RouteLeg[],pose:Pose,turn:'left'|'right'|null,speed:number,room=0,round=0):number|null{
+    const {x,z}=pose.position,before:RouteLeg[]=[];
     for(let i=legs.length-1,m=0;i>=0&&m<LEAD_IN;i--){
       const l=legs[i]!,long=Math.abs(l.to-l.from),used=Math.min(long,LEAD_IN-m);
       before.unshift({...l,from:l.to-l.dir*used});m+=used;
     }
-    this.signal=signal;this.spent=false;
-    const way=this.wayFrom({road:last.road,dir:last.dir,along:last.to},pose.heading,signal==='off'?null:signal,speed,end,before);
+    const way=this.wayFrom(pos,pose.heading,turn,speed,room,before);
+    const path=way.tight===null?way.path:way.path.slice(0,way.tight+1),lead=leadOf(before),from=nearest(path,pose.position,lead+round),a=path[from],b=path[from+1];
+    if(!a||!b||path.length-from<3)return null;
+    const l=Math.hypot(b.x-a.x,b.z-a.z)||1;
+    // (Before a route's end it is on the right roads, if in another lane than this way begins in.)
+    if(!room&&(Math.hypot(a.x-x,a.z-z)>ON_IT||((b.x-a.x)*Math.sin(pose.heading)-(b.z-a.z)*Math.cos(pose.heading))/l<ALONG_IT))return null;
+    // (Nor one that ends before the car can have stopped.)
+    if((way.ends||way.tight!==null)&&pathLength(path.slice(from))-STOP_SHORT<speed*speed/(2*END_BRAKING))return null;
+    const at=nearest(path,pointAtAlong(pos.road,pos.along),lead),to=at>from?pathLength(path.slice(from,at+1)):0;
     this.from={x,z};
-    const path=way.tight===null?way.path:way.path.slice(0,way.tight+1),from=nearest(path,pose.position,LEAD_IN);
-    const ends=nearest(path,pointAtAlong(last.road,last.to),LEAD_IN+ROUNDED),to=pathLength(path.slice(from,ends+1));
-    // (With no way on to join, from where the car is.)
-    this.joined={legs,end:to,past:path.length-from<2};
-    if(this.joined.past){this.update(pose,signal,speed);return}
     this.assist.setPath([{x,z},...path.slice(from+1)]);
     this.assist.placedAt(0);
     this.planned=true;
     this.turnAt=way.turnAt===null?null:way.turnAt+to;
     this.ends=way.ends||way.tight!==null;
+    this.legs=way.legs;this.leg=0;
+    return to;
   }
 
   /** Once a frame: the way ahead kept up to date. `speed` (m/s): a turning signalled is not one too near to slow for. */
@@ -85,8 +130,10 @@ export class FreeDriveAssist{
     // signal cancelled, or the next one given, a moment early).
     // (Looked at bit by bit: one way and then the other, an S at a junction, is a turn though it ends up as it began.)
     const turning=onPath&&this.assist.length-along>TURN_AHEAD&&[4,8,12].some(d=>Math.abs(this.assist.turnBetween(along-TURN_BEHIND,along+d))>TURNING);
-    const changed=signal!==this.signal;
-    if(signal!==this.signal&&!turning){this.signal=signal;this.spent=false}
+    const before={signal:this.signal,spent:this.spent},changed=signal!==this.signal,here=onPath?this.onLegs(pose):null;
+    // (A way it could not take from there is asked for again a little further on; meanwhile the one it is on is kept up as before.)
+    const asks=changed&&!(this.kept?.signal===signal&&onPath&&Math.hypot(this.kept.x-x,this.kept.z-z)<ASK_AGAIN);
+    if(asks&&!turning){this.signal=signal;this.spent=false}
     else{
       // (The way goes straight on from there as it is: worked out again just past the turning, on the bend out of it or still on the
       // roundabout, the car swung round for another road, over the kerb.)
@@ -98,13 +145,25 @@ export class FreeDriveAssist{
     }
     this.from={x,z};
     const turn=this.signal==='off'||this.spent?null:this.signal;
+    // On its way: from the place on its road it has come to, by a way it is on. On a roundabout the one signalled if that exit is still to
+    // come (signalling left, else the next it can take). With none it can take, as before for now.
+    if(here){
+      const legs=[...this.legs.slice(0,this.leg),{...this.legs[this.leg]!,to:here.pos.along}];
+      const go=(t:typeof turn)=>this.goOn(here.pos,legs,pose,t,speed,0,here.ring?ROUND_IT:0)!==null;
+      if(go(turn)||here.ring&&turn==='left'&&go(null))return;
+      if(this.assist.length-along>TURN_AHEAD){
+        if(this.signal!==before.signal){this.kept={signal,x,z};this.signal=before.signal;this.spent=before.spent;return}
+        // (Running short, and none found along its roads: from where the car stands, while there is still room to stop.)
+        if(here.ring)return;
+      }
+    }
     // From where the car is; at the very end of a road (the map has the street carry on as another road that the
     // junctions do not join), from the road just ahead of the car instead.
-    let plan:{path:Vec2[];turnAt:number|null;ends:boolean}|null=null;
+    let plan:{path:Vec2[];legs:RouteLeg[];turnAt:number|null;ends:boolean}|null=null;
     for(const ahead of [0,6,12]){
       const pos=this.net.locate(x+Math.sin(pose.heading)*ahead,z-Math.cos(pose.heading)*ahead,pose.heading,true);
       if(!pos)continue;
-      let {path,turnAt,ends,tight}=this.wayFrom(pos,pose.heading,turn,speed);
+      let {path,legs,turnAt,ends,tight}=this.wayFrom(pos,pose.heading,turn,speed);
       if(path.length<2)continue;
       // (With no other way to take from the start, it is taken as it is, if the car can make it: a hairpin it cannot is stopped
       // before, not driven off the road at. Newtownards, Rathmullan Drive.)
@@ -113,7 +172,7 @@ export class FreeDriveAssist{
       // (The road just ahead only where it carries on the car's way: one that doubles back from the end of this road,
       // two roads meeting at a point on the edge of the area, is no way on, and the car ran off the road trying.)
       if(ahead>0&&plan){const a=path[0]!,b=path[1]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1;if(((b.x-a.x)*Math.sin(pose.heading)-(b.z-a.z)*Math.cos(pose.heading))/l<CARRIES_ON)continue}
-      plan={path,turnAt,ends};
+      plan={path,legs,turnAt,ends};
       if(pathLength(path)>=15)break;
     }
     if(!plan)return;
@@ -132,29 +191,30 @@ export class FreeDriveAssist{
     this.planned=true;
     this.turnAt=turnAt;
     this.ends=plan.ends;
+    this.legs=plan.legs;this.leg=0;
   }
   /**
    * The way on from a place on a road, one the car can drive; `room` metres before the car is there. `before`: the legs that lead up to it
    * (the way is worked out along them too, and given with them). `tight`: where on it a turn no car can make begins.
    */
-  private wayFrom(pos:RoadPos,heading:number,turn:'left'|'right'|null,speed:number,room=0,before:readonly RouteLeg[]=[]):{path:Vec2[];turnAt:number|null;ends:boolean;tight:number|null}{
+  private wayFrom(pos:RoadPos,heading:number,turn:'left'|'right'|null,speed:number,room=0,before:readonly RouteLeg[]=[]):{path:Vec2[];legs:RouteLeg[];turnAt:number|null;ends:boolean;tight:number|null}{
     // (Room to slow to a turning's speed with gentle braking: a turning nearer than that is passed, the next taken.)
     // A turn no car can make (back round a gap in a dual carriageway's central reservation, a hairpin where two
     // roads meet at a point): another way, where there is one; otherwise the way ends before it, and the car stops
     // there instead of running wide off the road.
     const avoid=new Set<string>();
-    let turnAt:number|null=null,ends=false,path:Vec2[]=[],tight:number|null=null,furthest=-1;
+    let turnAt:number|null=null,ends=false,path:Vec2[]=[],legs:RouteLeg[]=[],tight:number|null=null,furthest=-1;
     for(let tries=0;tries<OTHER_WAYS;tries++){
       const way=this.net.wayAhead(pos,turn,undefined,undefined,Math.max(0,Math.max(0,speed*speed-TURN_SPEED*TURN_SPEED)/(2*TURN_BRAKING)-room),avoid);
       const onRoad=(x:number,z:number)=>surfaceAt(this.net.location,x,z)?.kind==='carriageway';
-      const all=ownWay(this.net.place,routeLanePath(before.length?joinLegs(before,way.legs):way.legs,this.parked,this.net.location.junctions,onRoad),this.parked);
+      const along=before.length?joinLegs(before,way.legs):way.legs,all=ownWay(this.net.place,routeLanePath(along,this.parked,this.net.location.junctions,onRoad),this.parked);
       // (Up to there it is the route's, driven as it is.)
-      const led=before.length?Math.max(0,nearest(all,pointAtAlong(pos.road,pos.along),LEAD_IN+ROUNDED)-ROUNDED):0,line=all.slice(led);
+      const led=before.length?Math.max(0,nearest(all,pointAtAlong(pos.road,pos.along),leadOf(before))-ROUNDED):0,line=all.slice(led);
       // (Also where it goes off nearly back the way the car came at its very start: at the tip of that island.)
       const bad=line.length<2?null:!led&&turnsBack(heading,line)?0:tooTight(line);
       // The one that goes furthest before the car must stop (the first of those that lead on).
       const goes=bad===0?SOME_WAY:bad!==null?pathLength(line.slice(0,bad+1)):way.ends?pathLength(line):Infinity;
-      if(goes>furthest){furthest=goes;({turnAt,ends}=way);path=all;tight=bad===null?null:bad+led}
+      if(goes>furthest){furthest=goes;({turnAt,ends}=way);path=all;legs=along;tight=bad===null?null:bad+led}
       // (The turning signalled is the driver's own choice; a bend before it, or with none to take, is not: signalling left off a
       // roundabout, the car stood for good before a hairpin back round its island. Chichester, The Street.)
       if(bad===null||way.turnAt!==null&&way.turnAt-TURN_AT<pathLength(line.slice(0,bad+1)))break;
@@ -164,9 +224,11 @@ export class FreeDriveAssist{
       if(!into||avoid.has(wayKey(into)))break;
       avoid.add(wayKey(into));
     }
-    return {path,turnAt,ends,tight};
+    return {path,legs,turnAt,ends,tight};
   }
   private planned=false;
+  /** The signal given where the way it asks for could not be taken, and where that was. */
+  private kept:{signal:IndicatorState;x:number;z:number}|null=null;
   /** Where the car was when the way ahead was last worked out. */
   private from:Vec2|null=null;
   /** The way ahead stops at a dead end or the edge of the area (a cul-de-sac, or a road the map data stops on). */
@@ -208,12 +270,23 @@ export class FreeDriveAssist{
 /** Over so many metres before a route's end the way on from it is known, the car this near the route (metres). */
 const JOIN_BEFORE=60,JOIN_WITHIN=2;
 /** The way on is worked out along so much of the route before its end (metres); a corner there begins so many points sooner. */
-const LEAD_IN=90,ROUNDED=4;
+const LEAD_IN=90,ROUNDED=4,ROUND_MORE=20;
+/** Two legs this far apart have a roundabout between them; the car has come to the end of one within so much (metres). */
+const RING_APART=6,AT_LEG_END=1;
+/** Legs so far further on are looked at (metres); one the other way along its road is this much worse, twice over (metres). */
+const LEGS_ON=60,ASKEW_LEG=6;
+/** A way is one the car is on: this near it (metres), looked for so much further round a roundabout, and going its way (the cosine). */
+const ON_IT=2,ROUND_IT=150,ALONG_IT=.8;
 /** Legs and those that go on from their end, the road they meet on in one. */
 const joinLegs=(before:readonly RouteLeg[],on:readonly RouteLeg[]):RouteLeg[]=>{
   const last=before.at(-1)!,first=on[0];
   return first&&first.road===last.road&&first.dir===last.dir?[...before.slice(0,-1),{...last,to:first.to},...on.slice(1)]:[...before,...on];
 };
+/** How far along the way the end of the legs before it is at most (metres): round a roundabout between two of them it is longer than they are. */
+const leadOf=(before:readonly RouteLeg[])=>before.slice(1).reduce((n,l,i)=>{
+  const a=pointAtAlong(before[i]!.road,before[i]!.to),b=pointAtAlong(l.road,l.from),apart=Math.hypot(a.x-b.x,a.z-b.z);
+  return n+(apart>RING_APART?Math.PI*apart+ROUND_MORE:0);
+},LEAD_IN+ROUNDED);
 /** The point of a path nearest to a place (its index), in its first `within` metres. */
 const nearest=(path:readonly Vec2[],place:Vec2,within=Infinity):number=>{
   let near=0,best=Infinity;
@@ -233,6 +306,8 @@ const ROUND_TURN=1.75,ROUND_BEHIND=7,ROUND_AHEAD=5,ROUND_SPEED=3.4;
 const SLOWING=1.5;
 /** The road just ahead carries on the car's way when it starts within about 60° of the car's heading (the cosine). */
 const CARRIES_ON=.5;
+/** A way that could not be taken is asked for again this much further on (metres). */
+const ASK_AGAIN=8;
 /** The way ahead is worked out again no sooner than this much further on (metres). */
 const AGAIN=2;
 /** A way that begins this far from the car begins somewhere else (metres). */
