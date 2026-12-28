@@ -669,5 +669,6 @@
   "common-road-24321864": {"node": 28089624, "along": 133, "long": 134.6, "lights": "out"},
   "yazor-road-1572055319": {"node": 386186222, "along": 1.6, "long": 169.2, "lights": "alone"},
   "high-street-292194248": {"node": 2957309373, "along": 1.6, "long": 134.7, "lights": "out"},
-  "high-street-292194238": {"node": 31388142, "along": 1.6, "long": 12.9, "lights": "out"}
+  "high-street-292194238": {"node": 31388142, "along": 1.6, "long": 12.9, "lights": "out"},
+  "annick-road-964725583": {"node": 8923587967, "along": 1.6, "long": 12.8, "lights": "alone"}
 }
