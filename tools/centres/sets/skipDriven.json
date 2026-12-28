@@ -1,0 +1,5 @@
+[
+ {"set":"bristol-kingswood-5","scenario":"pound-right","planned":"0.2 m, 11 s","nearest":25.9,"on":"449e17128"},
+ {"set":"edinburgh-currie-4","scenario":"lanark-road-west-right","planned":"3.8 m, 13 s","nearest":35.3,"on":"449e17128"},
+ {"set":"irvine-4","scenario":"annick-left","planned":"3.5 m, 13 s","nearest":30,"on":"51b738ea1"}
+]

@@ -52,7 +52,7 @@ export async function onTheMap(K,route){
   for(const o of overAtLine(K.overKit,route,S,path))out.push(fault(o.challenge,'over the middle',`${o.stage}: ${sayOver(o)}`));
   if(K.known){const share=knownShare(place,path,K.known);if(share<50)out.push(fault(null,'known roads',`${share}% on known roads`))}
   for(const f of standClear(K.clearKit,route,S,path))out.push(fault(f.challenge,f.check,f.text));
-  for(const f of skipOn(K,route,place,path))out.push(fault(f.challenge,'skip ahead',f.text));
+  for(const f of skipOn(K,route,place,path))if(!f.driven)out.push(fault(f.challenge,'skip ahead',f.text));
   for(const f of K.onFoot(place,K.withStepsOff(place,route))){
     const [,c,s]=f.id.split('/'),said=route.challenges.find(q=>q.id===c).stages.find(q=>q.id===s).explain;
     if(f.is==='still')out.push(fault(c,'on foot',`${s}: still in the road as the answer is to go`));

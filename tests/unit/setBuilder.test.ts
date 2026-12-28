@@ -79,6 +79,19 @@ describe('the set builder',()=>{
     expect(one(30,.5,{},undefined,true),'of the question before').toEqual([]);
     expect(one(12,.5,{parks:true}),'one that stays where it is').toEqual([]);
   });
+  it('lets a place through that drives have shown clear, as long as the plan of it is the same',async()=>{
+    const {skipOn}=await node('../../tools/centres/sets/skipAhead.mjs'),path=Array.from({length:301},(_,i)=>({x:0,z:-2*i})),p=(m:number)=>({x:0,z:-m});
+    // (Edinburgh Currie 4, by its own line in skipDriven.json: 3.8 m, 13 s.)
+    const found=(id:string,x:number)=>{
+      const q=p(100),n=p(500),c=(cid:string,at:object,when?:object)=>({id:cid,starts:when?[{actor:'a',at:q}]:[],instructAt:at,endAt:at===q?p(120):n,stages:[{id:'q'}],place:{q:{pause:{at},when}}});
+      const route={id,actors:[{id:'a',speed:220/13,path:Array.from({length:121},(_,i)=>({x,z:-100-4*i}))}],challenges:[c('lanark-road-west-right',q,{actor:'a',at:{x,z:-100}}),c('n',n)]};
+      const K={withStops:(_:unknown,r:unknown)=>r,overKit:{placeRoutePoints:(r:typeof route)=>new Map<object,number>(r.challenges.flatMap(k=>[k.instructAt,k.endAt,k.place.q.pause.at]).map(o=>[o,-(o as {z:number}).z]))}};
+      return (skipOn(K,route,null,path) as {planned:string;driven?:object}[]).map(f=>[f.planned,!!f.driven]);
+    };
+    expect(found('edinburgh-currie-4',3.8)).toEqual([['3.8 m, 13 s',true]]);
+    expect(found('edinburgh-currie-4',2)).toEqual([['2.0 m, 13 s',false]]);
+    expect(found('edinburgh-currie-5',3.8)).toEqual([['3.8 m, 13 s',false]]);
+  });
   it('refuses a turn with one after another coming, and has it with the lane kept clear (Grantham Somerby 5)',async()=>{
     const {spawnSync}=await node('node:child_process'),go=(...a:string[])=>spawnSync('node',['--max-old-space-size=2500','tools/centres/sets/practise.mjs','tools/centres/sets/cases/grantham-somerby-5.json','hill-left','--patterns','app,1,2',...a],{encoding:'utf8'});
     const as=go(),clear=go('--clear');
