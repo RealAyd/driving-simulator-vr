@@ -33,5 +33,5 @@ it('a car stood just past the learner standing beside it drives on, no nearer th
   const from={...d.car.pose.position};let least=Infinity;
   for(let k=0;k<8*60;k++){traffic.fixedUpdate(1/60);least=Math.min(least,gapBetween(box(d.car.pose,d.car.halfWidth,d.car.halfLength),box(learner.pose,.9,2.15)))}
   expect(Math.hypot(d.car.pose.position.x-from.x,d.car.pose.position.z-from.z)).toBeGreaterThan(5);
-  expect(least).toBeGreaterThan(.25);
+  expect(least).toBeGreaterThan(.26);
 },60_000);
