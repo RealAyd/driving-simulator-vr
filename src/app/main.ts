@@ -192,7 +192,7 @@ import type {DecisionRoute} from '../decision/route';
 import {findSet,listedCentres,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
 import {SetLoader} from '../decision/sets/load';
 import {easeWheel} from '../cockpit/wheelSmoothing';
-import {approachLanes,decisionPath,junctionDiscs,laneTaken,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
+import {approachLanes,decisionPath,decisionPathSteps,junctionDiscs,laneTaken,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
 import {commitFor,rightAnswer} from '../decision/commit';
 import {FIRST_EXITS} from '../decision/firstExits';
 import {actorDefs} from '../decision/actors';
@@ -1027,6 +1027,11 @@ export async function boot():Promise<void>{
   const wayOf=(route:DecisionRoute)=>{
     if(planned?.route!==route||planned.location!==place||planned.cars!==kerbCars)planned={route,location:place,cars:kerbCars,path:decisionPath(place,route,[...kerbCars,...furniture])};
     return planned.path;
+  };
+  /** Worked out while the loading screen is up, the page going on: seconds of it on a slow phone, and with Start already there it stood still. */
+  const planWay=async(route:DecisionRoute)=>{
+    const location=place,cars=kerbCars,path=await paced(decisionPathSteps(place,route,[...cars,...furniture]));
+    planned={route,location,cars,path};
   };
   const routeSeed=Number(new URLSearchParams(location.search).get('routeSeed'))||null;
   if(new URLSearchParams(location.search).get('driver')==='1')
@@ -3185,7 +3190,8 @@ export async function boot():Promise<void>{
   // ---- Drive anywhere: an area built on the phone round a test centre, postcode or place ----
   const areaStatus=byId('area-status');
   let building=false;
-  const openArea=async(request:import('../generator/area').AreaRequest)=>{
+  /** `last`: what else is made ready on the place before the loading screen goes. */
+  const openArea=async(request:import('../generator/area').AreaRequest,last?:()=>Promise<void>)=>{
     if(building||session.state!=='ready')return;
     building=true;
     // (The Google backdrop belongs to one Scenarios route: gone when any place is opened, put back by openDecision.)
@@ -3212,7 +3218,8 @@ export async function boot():Promise<void>{
         scenarios.set(lessonScenario.id,lessonScenario);
         // (A staged scene, a decision test's: its own exercise whichever card it was opened from.)
         EXERCISES[l.id]=request.stage?{scenario:sc.id,...(request.set?{notice:noticeOf(sc.briefing)}:{})}:{scenario:sc.id,test:mockTest.id,lesson:lessonScenario.id};
-        await loadLocation(l.id,rep,50,100,!!request.set);
+        await loadLocation(l.id,rep,50,last?96:100,!!request.set);
+        if(last){await rep(96,'Your route');await last()}
         // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
         const begin=(await request.stage)?.start?.position;
         // (A prebuilt scene gives its origin in its description.)
@@ -4012,7 +4019,7 @@ export async function boot():Promise<void>{
     const centre=TEST_CENTRES.find(t=>t.name===set.centre);
     if(centre)void followWeather({lat:centre.lat,lon:centre.lon});
     // (No label: the scene's own name, which the pack is checked against.)
-    const id=await openArea({label:'',lat:0,lon:0,scene:set.scene,testCentre:true,stage,set:set.id});
+    const id=await openArea({label:'',lat:0,lon:0,scene:set.scene,testCentre:true,stage,set:set.id},async()=>planWay(await fetched));
     const route=id?await fetched:null;
     // (The start button as the Driving Practice app words it.)
     if(id&&id===place.id){lastPreview.set(set.centre,set.id);renderDashboard()}
