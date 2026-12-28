@@ -79,11 +79,16 @@ describe('the set builder',()=>{
     expect(one({x:-2,z:-5,heading:Math.PI,speed:.4,way:[]}),'at its nose, hardly moving').toMatchObject([{seen:false,secs:0}]);
     // (It turns off just short of the car: nobody at the line can know.)
     expect(one({x:30,z:-4,heading:west,speed:10,way:[{x:24,z:-4},{x:16,z:-4},{x:8,z:-4},{x:6,z:-8},{x:6,z:-20}]}),'coming, and turning off before').toHaveLength(1);
+    expect(one({x:34,z:-4,heading:west,speed:10,way:[{x:28,z:-4},{x:22,z:-4},{x:20,z:-8},{x:20,z:-20}]}),'in that lane, and turning off 16 m short (Omagh 3)').toHaveLength(1);
+    expect(one({x:34,z:-8,heading:west+.1,speed:10,way:[{x:28,z:-6},{x:22,z:-4},{x:20,z:-8},{x:20,z:-20}]}),'not in it yet, and turning off as far short').toEqual([]);
     expect(one({x:36,z:-6,heading:west+.4,speed:9,way:Array.from({length:20},(_,i)=>({x:36-1.8*i,z:-6-.8*i}))}),'on another street that crosses the line of the lane').toEqual([]);
     expect(one({x:38,z:-4,heading:west+.22,speed:11,way:Array.from({length:26},(_,i)=>({x:38-1.9*i,z:-4-.42*i}))}),'on a road alongside, 10 m off as it comes by').toEqual([]);
     // (One letting the car go, and the next come up behind it: "go" is right. Not one that has only begun to slow for it.)
     const two=(speed:number)=>inTheWay(car,at,[{id:'a',kind:'van',halfLength:2.6,x:12,z:-4,heading:west,speed,why:'learner',way:run(12,-4,-1)},{id:'b',kind:'car',halfLength:2.2,x:22,z:-4,heading:west,speed:5,why:'behind a',way:run(22,-4,-1)}],comingNear);
     expect(two(.9)).toEqual([]);expect(two(5).length).toBeGreaterThan(0);
+    // (Right off a road going north, into one going east; out of the road opposite that, going east too, comes a car with a give way line still before it: Dorchester 6.)
+    const off=(d:number)=>d<4?{x:0,z:-d}:{x:d-4,z:-4},out={id:'t',kind:'car',halfLength:2.2,why:'',x:-22,z:-4,heading:east,speed:7,way:run(-22,-4,1)},line={x:-6,z:-4,heading:east},go=(lines:object[])=>(inTheWay(car,off,[out],comingNear,lines) as object[]).length;
+    expect(go([])).toBe(1);expect(go([line]),'it waits at its line').toBe(0);expect(go([line,{x:0,z:-1,heading:0}]),'the learner has one as well').toBe(1);
     expect(one({x:90,z:-4,heading:west,speed:11,way:run(90,-4,-1)}),'8 s off').toEqual([]);
     expect(one({x:-35,z:-7.5,heading:east,speed:11,way:run(-35,-7.5,1)}),'in the far lane').toEqual([]);
     // (An older app takes that one for coming: the lists' branches have it.)

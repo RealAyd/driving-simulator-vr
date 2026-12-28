@@ -90,8 +90,10 @@ export function gonePast(car,who,next){
   const fx=Math.sin(car.heading),fz=-Math.cos(car.heading),side=q=>(q.z-car.z)*fx-(q.x-car.x)*fz,now=side(who),then=side(next);
   return Math.abs(now)>STILL&&Math.abs(then)>Math.abs(now)&&now*then>0?Math.abs(now):null;
 }
+/** The give way and stop lines of a place, each in the middle of its lane. */
+const linesIn=(K,place)=>K.clearKit.controls.junctionMouths(place).map(m=>{const q=K.clearKit.controls.mouthPoint(m,0,m.road.oneway?0:m.road.lanes.width/2);return {x:q.x,z:q.z,heading:Math.atan2(q.dir.x,-q.dir.z)}});
 /** What is wrong as one question comes. */
-export function pauseWrong(K,p,traffic,path,route){
+export function pauseWrong(K,p,traffic,path,route,lines){
   const out=[],f=(check,text)=>out.push(fault(p.at.challenge.id,check,text)),w=K.D.misplaced(p),colour=K.D.miscoloured(p);
   if(colour)f('pause',String(colour));
   if(p.at.place.pause.kind==='stop'?p.car.speed>=.06:p.car.speed<=1.5)f('pause',`${p.at.stage.id}: at ${p.car.speed.toFixed(2)} m/s`);
@@ -101,18 +103,18 @@ export function pauseWrong(K,p,traffic,path,route){
   if(o){const cum=cumOf(a.path),s=project(a.path,cum,o).s,by=gonePast({...p.car.position,heading:p.car.heading},o,at(a.path,cum,Math.min(cum.at(-1),s+1)));if(by!==null)f('gone by',`${p.at.stage.id}: ${a.id} is ${by.toFixed(1)} m to the side of the car, walking away`)}
   if(traffic&&p.quiet.length)f('traffic',`${p.at.stage.id}: ${p.quiet.join(', ')} in its junction`);
   // ("Go", and one of the everyday traffic in the way: a learner who waits is right.)
-  if(traffic&&p.at.stage.safe==='go'){const cum=cumOf(path),l=inTheWay({...p.car.position,heading:p.car.heading},d=>at(path,cum,Math.min(cum.at(-1),p.along+d)),p.traffic,K.comingNear);if(l.length)f(AT_GO,`${p.at.stage.id}: ${l[0].text}`)}
+  if(traffic&&p.at.stage.safe==='go'){const cum=cumOf(path),l=inTheWay({...p.car.position,heading:p.car.heading},d=>at(path,cum,Math.min(cum.at(-1),p.along+d)),p.traffic,K.comingNear,lines);if(l.length)f(AT_GO,`${p.at.stage.id}: ${l[0].text}`)}
   return out;
 }
 
 /** A drive as tests/unit/decisionDrive.centre.test.ts judges it, each thing wrong on its own. `cut`: ended at the first of them, so nothing of its end. */
-export function drivenWrong(K,r,route,path,{traffic=false,skip=false,cut=false}={}){
+export function drivenWrong(K,r,route,path,{traffic=false,skip=false,cut=false,lines}={}){
   const out=[],f=(c,check,text)=>out.push(fault(c,check,text)),keys=route.challenges.flatMap(c=>K.asked(c).map(s=>[c.id,s.id]));
   const got=r.pauses.map(p=>`${p.at.challenge.id}/${p.at.stage.id}`);
   if(!r.result&&!cut){const i=keys.findIndex((k,n)=>got[n]!==k.join('/'));f(keys[Math.max(0,i)]?.[0]??null,'drive',`does not finish: ${r.pauses.length} of ${keys.length} questions, held by ${r.heldBy}`);return out}
   if(!cut&&(!r.result.passed||r.result.faults.length))f(r.result.faults[0]?.challenge??null,'drive',`right answers marked: ${r.result.faults.map(x=>x.title).join(', ')}`);
   if(!cut)keys.forEach((k,i)=>{if(got[i]!==k.join('/')&&!out.some(x=>x.check==='order'))f(k[0],'order',`question ${i+1} is ${got[i]}, not ${k.join('/')}`)});
-  for(const p of r.pauses)out.push(...pauseWrong(K,p,traffic,path,route));
+  for(const p of r.pauses)out.push(...pauseWrong(K,p,traffic,path,route,lines));
   const spot=t=>{const m=/\((-?[\d.]+), (-?[\d.]+)\)/.exec(t);return m?{x:+m[1],z:+m[2]}:null},where=t=>{const p=spot(t);return p&&nearest(route,p)};
   if(r.closest<=2.2)f(whose(route,r.closestWho.split(' at ')[0]),'too near',`${r.closest.toFixed(2)} m: ${r.closestWho}`);
   for(const t of r.offAt.filter((t,i)=>!i||dist(spot(t),spot(r.offAt[i-1]))>15))out.push({...fault(where(t),'off the road',t),at:spot(t)});
@@ -160,7 +162,7 @@ export const TRAFFIC=['4','14','skip'];
 export async function practised(K,route,id,seed,near){
   const {E,D}=K,{place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=await D.asDriven(route),r=await D.drive({},as.challenges.findIndex(c=>c.id===id),30,seed,as);
   near?.(Math.min(...r.pauses.filter(p=>p.at.stage.safe==='go').flatMap(p=>p.traffic.filter(q=>q.speed>=1).map(q=>Math.hypot(q.x-p.car.position.x,q.z-p.car.position.z)))));
-  return r.pauses.flatMap(p=>pauseWrong(K,p,true,path)).filter(f=>f.check===AT_GO);
+  return r.pauses.flatMap(p=>pauseWrong(K,p,true,path,route,linesIn(K,place))).filter(f=>f.check===AT_GO);
 }
 
 /** The set driven: `how`: plain, 4 or 14 (traffic patterns), skip, or alone (each scenario by itself). */
@@ -178,8 +180,9 @@ export async function driven(K,route,how){
   }
   // (With traffic a drive takes minutes: it ends at the first thing wrong, by the same rules. Only one that goes to its end can pass.)
   const seed=how==='plain'?undefined:how==='skip'?4:+how;if(Number.isNaN(seed))throw new Error(`${how}: no such drive (plain, alone, skip, or a traffic pattern's number)`);
-  const traffic=how==='plain'?0:30,rules={traffic:traffic>0,skip:how==='skip'};let asked=0,cut=false;
-  const wrong=s=>{const now=s.wrong||s.closest<=2.2||s.closestTraffic<=.25||s.longestStand>=47||s.pauses.slice(asked).some(p=>pauseWrong(K,p,true,path).length);asked=s.pauses.length;return cut=!!now};
+  const traffic=how==='plain'?0:30,rules={traffic:traffic>0,skip:how==='skip',lines:linesIn(K,place)};let asked=0,cut=false;
+  const wrong=s=>{const now=s.wrong||s.closest<=2.2||s.closestTraffic<=.25||s.longestStand>=47||s.pauses.slice(asked).some(p=>pauseWrong(K,p,true,path,as,rules.lines).length);asked=s.pauses.length;return cut=!!now};
   const r=await D.drive({},null,traffic,seed,as,how==='skip',traffic?wrong:undefined);
-  return [...drivenWrong(K,r,as,path,{...rules,cut}),...(how==='plain'?await unseen(K,route,r):[])];
+  const found=drivenWrong(K,r,as,path,{...rules,cut});if(cut&&!found.length)throw new Error(`${how}: ended early, and nothing is wrong`);
+  return [...found,...(how==='plain'?await unseen(K,route,r):[])];
 }

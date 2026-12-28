@@ -54,6 +54,8 @@ Each was in a set that had passed every check, and has a case or a test that fai
 | After `reopen.mjs --without`, a run on a commit where the centre is finished still takes those sets for there: one set fewer, the later ones numbered up | Seen by list 02 | `run.mjs` stops there and says which commit to work on |
 | `review_sheet.mjs` looks for the direction said no more than 2,500 m ahead | Seen by list 02 | It places each direction as the app does (`placeRoutePoints`), however long the gap |
 | (Wasted tries, no fault let through) A turn where the car would stand too near the middle, or behind the line, is tried again with each kind of road user there | Maidstone (one place, four tries) | `build.mjs`: every kind at that turn is given up at once (`sameTurn`) |
+| At "go", a car in the lane joined that turns off 12 to 20 m short of the car is let through: nobody at the line can know that it will | Omagh 3 | `atGo.mjs`: one in that very lane counts though it turns off up to 22 m short |
+| (Refused, no fault) At "go", a car out of the road opposite counts though it has a give way line still to come and the learner has not | Dorchester 6 | `atGo.mjs` knows the give way and stop lines: one with a line still to come does not count where the learner has none |
 
 ## Known gaps
 
@@ -64,8 +66,6 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | An exit of a roundabout counts as another scenario than the next exit of it | Lichfield 4 | By the give way line and who is met, not the road left by, as `contentSets.test.ts` has it |
 | Practised by itself with traffic, a scenario asks "go" late with a car close by, or takes a minute or more to come | Southampton Maybush 4, Oxford Cowley 3 | `drive({}, <its index>, 30, <seed>, route)`, five seeds: when the first question comes, and who is near at "go" |
 | Cars parked just past a junction leave room for one: a queue there, or a car round them into a question's own | Lowestoft 4, Leicester Wigston 3 | Parked cars within 60 m past a junction the set goes through, on a road with room for one beside them |
-| At "go", a car in the lane joined that turns off 12 to 20 m short of the car is let through: nobody at the line can know that it will | Omagh 3 | `UP_TO` in `atGo.mjs`, longer for one that is in that very lane now; then Edinburgh Currie 6, Loughborough 5 and Oswestry 5 again, which must stay clear |
-| (Refused, no fault) At "go", a car out of the road opposite counts though it has a give way line still to come and the learner has not | Dorchester 6 | The give way line on its way (`junctionMouths`), where the learner turns off the main road |
 | At a pull-up and move-off the circle kept clear is too small on a busy street: traffic stands close as the car moves off | Seen on the arrival pages | Circles of 46 to 50 m at both, 42 now; larger ones at side roads on busy streets |
 | Two lanes one way before a question: everyday traffic stands beside the car | Seen on the arrival pages | A `clear` line from 250 m before |
 | The edge of a quiet circle stops an everyday car halfway round the corner into the other car's road, in that car's lane: nose to nose, 50 s and more | Inverness 3, Yeading 2 | The circle's edge against the corner; mended by the other car setting off a little later (`starts`) |
