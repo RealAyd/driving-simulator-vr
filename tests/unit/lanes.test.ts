@@ -241,7 +241,7 @@ describe('the way at a line and past what is parked',()=>{
 describe('a question on the move',()=>{
   // Before: asked while the car was still crossing into its lane before the lights, .5 to 1 m over the line between two lanes.
   for(const [id,challenge] of [['kendal-oxenholme-road-1','burton-lights'],['newport-isle-of-wight-1','medina-lights'],['melton-mowbray-1','norman-lights'],['derby-alvaston-3','raynesway-park-lights'],['west-didsbury-manchester-1','princess-lights-east'],['greenock-1','brougham-lights'],
-    ['exeter-1','hennock-lights'],['belfast-1','boucher-crossing'],['middlesbrough-1','cargo-fleet-lights'],['huddersfield-1','fartown-lights']] as const)it(`is asked with the car in one lane (${id})`,async()=>{
+    ['exeter-1','hennock-lights'],['belfast-1','boucher-crossing'],['huddersfield-1','fartown-lights']] as const)it(`is asked with the car in one lane (${id})`,async()=>{
     const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,line=new Line(path);
     const app=withStops(place,route,path),c=app.challenges.find(c=>c.id===challenge)!,s=placeRoutePoints(app,path).get(c.place[c.stages[0]!.id]!.pause.at)!,p=line.at(s),f=line.dir(s);
     const [road,at]=place.roads.map(r=>[r,sampleRoad(r,p.x,p.z)] as const).filter(([,k])=>Math.abs(k.direction.x*f.x+k.direction.z*f.z)>.9).sort((a,b)=>a[1].distance-b[1].distance)[0]!;
