@@ -539,5 +539,6 @@
   "st-patrick-s-link-road-1102946707": {"node": 10982412251, "along": 83.8, "long": 89.8, "lights": "alone"},
   "meadway-918688532": {"node": 9415800556, "along": 1.6, "long": 13},
   "wood-street-1180225072": {"node": 3718634783, "along": 1.6, "long": 99.1, "lights": "alone"},
-  "wood-street-1055844960": {"node": 9519596587, "along": 5.8, "long": 15.7, "lights": "out"}
+  "wood-street-1055844960": {"node": 9519596587, "along": 5.8, "long": 15.7, "lights": "out"},
+  "dodworth-road-167925664": {"node": 11033532941, "along": 4.8, "long": 14.3}
 }
