@@ -522,5 +522,7 @@
   "jewry-street-2786022": {"node": 2363062380, "along": 6.1, "long": 26.1, "lights": "out"},
   "jewry-street-4261480": {"node": 1056724866, "along": 7.3, "long": 13.9},
   "jewry-street-227656384": {"node": 1056724869, "along": 6.6, "long": 30.1, "lights": "out"},
-  "thompson-avenue-101292017": {"node": 443959, "along": 1.6, "long": 45.9, "lights": "alone"}
+  "thompson-avenue-101292017": {"node": 443959, "along": 1.6, "long": 45.9, "lights": "alone"},
+  "windermere-drive-238195814": {"node": 2468229516, "along": 33.2, "long": 34.8, "lights": "alone"},
+  "woodgreen-drive-1556489154": {"node": 14156611315, "along": 1.6, "long": 33.6}
 }
