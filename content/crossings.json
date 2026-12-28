@@ -647,5 +647,8 @@
   "southbury-road-659494806": {"node": 6174627590, "along": 6.4, "long": 57.9},
   "stafford-road-1089312232": {"node": 170852119, "along": 1.6, "long": 190.7, "lights": "alone"},
   "stafford-road-684771764": {"node": 438633, "along": 1.6, "long": 83.2, "lights": "alone"},
-  "a82-4049873": {"node": 254878064, "along": 1.6, "long": 530.5}
+  "a82-4049873": {"node": 254878064, "along": 1.6, "long": 530.5},
+  "bridge-place-5891197": {"node": 13369341620, "along": 4.2, "long": 66.3, "lights": "out"},
+  "island-street-33919686": {"node": 13369341621, "along": 133.9, "long": 139.1, "lights": "out"},
+  "high-street-1436567792": {"node": 13369341622, "along": 76.2, "long": 83.3, "lights": "out"}
 }
