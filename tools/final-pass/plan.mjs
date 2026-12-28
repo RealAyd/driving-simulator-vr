@@ -52,7 +52,7 @@ if(/^(p14|p4|p4skip|skip)$/.test(process.argv[5]??'')){
   // (All but these routes, where some are named: checked by themselves, or still to be mended.)
   const not=(process.argv[3]||'').split(',').filter(Boolean),rest=r=>not.length?{...r,cmd:r.cmd.replace(/ROUTES=part:(\d+)\/(\d+)/,'ROUTES={others $1/$2}')}:r;
   const ways={p14:'pattern 14\\)',p4:'pattern 4\\)',p4skip:'pattern 4\\)|with Skip ahead',skip:'with Skip ahead'};
-  console.log(JSON.stringify(process.argv[5].split('+').flatMap(w=>PARTS.filter(p=>/^drives-\d/.test(p.name)).map(p=>({name:`${w}-${p.name.slice(7)}`,browser:false,...(not.length?{not}:{}),run:p.run.map(rest).map(r=>({...r,cmd:`${r.cmd} -t '${ways[w]}'`}))})))));process.exit(0);
+  console.log(JSON.stringify(process.argv[5].split('+').flatMap(w=>PARTS.filter(p=>/^drives-\d/.test(p.name)).map(p=>({name:`${w}-${p.name.slice(7)}`,browser:false,...(not.length?{not}:{}),run:p.run.map(rest).map(r=>({...r,cmd:`${r.cmd} -t '${ways[w]}'`}))}))).filter(p=>new RegExp(process.argv[2]||'.').test(p.name))));process.exit(0);
 }
 const routes=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(',').filter(Boolean):null,data=process.argv[6]?dataOf(process.argv[6].split(',').filter(Boolean)):[],from=routes?[...partsOf(routes,process.argv[4]),...data,...process.argv[5]?others(routes,process.argv[5]):[]]:process.argv[3]==='all'?PARTS.filter(p=>/^drives/.test(p.name)):PARTS;
 const only=process.argv[2]?new RegExp(process.argv[2]):/./,some=from.filter(p=>only.test(p.name));
