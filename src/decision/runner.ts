@@ -1849,7 +1849,8 @@ export class DecisionRunner{
     // (And the junctions just ahead of the car: traffic coming to one waits for the car to go through, rather than a
     // stream of it crossing in front of the car standing at the line.)
     if(this.ending)return [...this.nextJunctions(),...this.streamClear(),...this.wayAhead()];
-    return [...this.inHand().flatMap(c=>c.quiet),...this.nextJunctions(),...this.wayOut(),...this.stream?this.streamClear():[]];
+    const s=this.route.clear?this.carS():0,clear=(this.route.clear??[]).filter(k=>s>=this.s(k.from)&&s<=this.s(k.to)+5);
+    return [...this.inHand().flatMap(c=>c.quiet),...clear,...this.nextJunctions(),...this.wayOut(),...this.stream?this.streamClear():[]];
   }
 
   /** The colours the car's next decisions name a road user by: of the challenges in hand and the one to come. */

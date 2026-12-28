@@ -60,5 +60,6 @@ export function placeRoutePoints(route:DecisionRoute,path:readonly Vec2[]):Map<V
     put(c.quietUntil,at.get(c.endAt)!-BEFORE_LAST_END);
     lastEnd=at.get(c.endAt)!;
   }
+  for(const k of route.clear??[]){put(k.from,-Infinity);put(k.to,at.get(k.from)!)}
   return at;
 }
