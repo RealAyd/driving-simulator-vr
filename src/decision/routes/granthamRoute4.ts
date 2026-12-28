@@ -212,7 +212,7 @@ export const GRANTHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'mini-car',at:p(-1258.6,-1293.3),delay:0}],
       endAt:p(-1061.7,-1296.6),
       // The mini-roundabout, New Beacon Road and Uplands Drive to the right, and Harrowby Lane ahead.
-      quiet:[{x:-1103,z:-1287,radius:14},{x:-1118,z:-1272,radius:16},{x:-1085,z:-1270,radius:12},{x:-1080,z:-1296,radius:14}],
+      quiet:[{x:-1103,z:-1287,radius:14},{x:-1118,z:-1272,radius:16},{x:-1141,z:-1246,radius:22},{x:-1166,z:-1215,radius:24},{x:-1194,z:-1182,radius:24},{x:-1085,z:-1270,radius:12},{x:-1080,z:-1296,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1158.7,-1295.6)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-1118.6,-1296.1)},when:{actor:'mini-car',at:p(-1114.3,-1279.3)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
