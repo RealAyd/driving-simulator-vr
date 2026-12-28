@@ -88,6 +88,12 @@ node tools/looks/questions.cjs goodmayes-london-1 oban-1 lanark-1 --out <folder>
 
 Run it in the background: it says a line for each route as it is done. About 2 minutes a route, three side by side, so 40 seconds a route; about 3 GB of memory each. `--side=2` on a smaller machine: more than three run out of memory, and the page crashes. Run a route that failed again, on its own. The ids are in `src/decision/routes/index.ts`; one that does not exist is answered with those like it. It serves `dist-sim` itself (or uses what answers at `--base`): build again after merging, and not while it runs.
 
+Is an everyday car in the way where the answer is to go? Over all the sets in the folder, with how many in a hundred:
+
+```sh
+node tools/looks/atgo.mjs <folder>
+```
+
 | In the folder | |
 | --- | --- |
 | `<route>-sheet-1.jpg` ... | The questions in order, six a sheet: scenario and stage, what the examiner says, the picture down to where the question's panel begins, the right answer (green), what was marked by numbers (red). The road user the question is about is ringed |

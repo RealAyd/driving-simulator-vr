@@ -95,7 +95,9 @@ async function shoot(browser,id,place,folder){
         if(i===3)say(id,`${file} is blank`);
       }
       writeFileSync(join(folder,file),b);return file};
-    const row=place.line({...await run(instant),screen:LYING?'side':'upright',file:await take(`${id}-${n}.jpg`,W,H)});
+    const now=await run(instant),row=place.line({...now,screen:LYING?'side':'upright',file:await take(`${id}-${n}.jpg`,W,H)});
+    // (Everyday traffic within 90 m, for atgo.mjs.)
+    row.around=now.traffic.map(t=>({id:t.id,kind:t.kind,x:+t.x.toFixed(2),z:+t.z.toFixed(2),heading:+t.heading.toFixed(3),speed:+t.speed.toFixed(2),why:t.why}));
     if(o.people){
       // (Those it is about who are there still.)
       const who=row.subject.filter(s=>on.has(s.id)&&!s.gone);row.clear=[];
