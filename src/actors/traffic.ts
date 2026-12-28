@@ -496,6 +496,8 @@ const CORNER=3.5;
 const THROUGH_REACH=95,WAY_APART=2.6,WELL_BEFORE=2,THROUGH_EVERY=.2;
 /** One already held is let on with this much more room than that (metres). */
 const HELD_APART=.4;
+/** Two points of the others' ways no further apart than this (metres) are on the same way. */
+const SAME_WAY=3;
 /** Its way through is followed over no more pieces of road and junctions than this. */
 const THROUGH_LEGS=10;
 /** How far ahead of a car its way is told (metres). */
@@ -1233,6 +1235,15 @@ export class Traffic implements SimModule{
   /** Whether a way ever comes near the learner's or a scenario road user's, for a car this size, now going this fast (`more`: kept this much further from them, metres). */
   private meeting(way:readonly WayPoint[],car:{halfWidth:number;halfLength:number;kind?:TrafficCar['kind'];as?:WorkId|undefined},now:number,cruise:number,more=0):'never'|'before'|'meets'{
     const apart=WAY_APART-HALF_WIDTH+car.halfWidth+more,others=this.ways,zones=this.zonesDue(others);
+    // (Their middles further apart than that, but not their bodies, one or both of them turning: let on to a mini-roundabout with .1 m to spare, one stood half
+    // way round it for the question's own, across that one's way. Loughborough 1, Park Road.)
+    const reach=Math.max(apart,car.halfLength+HALF_LENGTH+WAY_HALF),heads=this.headsOf(others);
+    const bodies=(i:number,p:WayPoint,q:TimedPoint)=>{
+      const h=heads.get(q),u=way[i-1]??p,w=way[i+1]??p;
+      if(h===undefined||u===w)return false;
+      const heading=Math.atan2(w.x-u.x,u.z-w.z);
+      return Math.cos(h-heading)<=.7&&boxesOverlap({id:'car',cx:p.x,cz:p.z,heading,halfW:car.halfWidth+more/2,halfD:car.halfLength},{id:'way',cx:q.x,cz:q.z,heading:h,halfW:WAY_HALF,halfD:HALF_LENGTH});
+    };
     // (`late`: still in a circle when somebody comes into it. Past the learner's way in good time, one was still going
     // round the roundabout in the picture when the question came: Stafford 2, Broad Eye.)
     let near:'never'|'before'='never',v=now,t=0,d=0,late=false;
@@ -1244,7 +1255,8 @@ export class Traffic implements SimModule{
       const off=t+2*car.halfLength/Math.max(v,1)+WELL_BEFORE;
       if(!late)late=zones.some(z=>off+OUT_BY>z.t&&Math.hypot(z.x-p.x,z.z-p.z)<z.radius);
       for(const q of others){
-        if(Math.abs(q.x-p.x)>apart||Math.abs(q.z-p.z)>apart||Math.hypot(q.x-p.x,q.z-p.z)>apart)continue;
+        if(Math.abs(q.x-p.x)>reach||Math.abs(q.z-p.z)>reach)continue;
+        if(Math.hypot(q.x-p.x,q.z-p.z)>apart&&!bodies(i,p,q))continue;
         if(q.h!==undefined){const a=way[i+1]?p:way[i-1]??p,b=way[i+1]??p,dx=b.x-a.x,dz=b.z-a.z;if(dx*Math.sin(q.h)-dz*Math.cos(q.h)<.5*Math.hypot(dx,dz))continue}
         if(off>q.t)return 'meets';
         if(late)return 'meets';
@@ -1254,6 +1266,16 @@ export class Traffic implements SimModule{
     }
     return near;
   }
+  /** Which way each point of the others' ways is driven, by the points before and after it on the same way. */
+  private headsOf(others:ReadonlyArray<TimedPoint>):ReadonlyMap<TimedPoint,number>{
+    if(this.heads?.of!==others){
+      const by=new Map<TimedPoint,number>(),on=(a:TimedPoint|undefined,b:TimedPoint)=>!!a&&Math.hypot(a.x-b.x,a.z-b.z)<SAME_WAY;
+      others.forEach((q,i)=>{const u=on(others[i-1],q)?others[i-1]!:q,w=on(others[i+1],q)?others[i+1]!:q;if(u!==w)by.set(q,Math.atan2(w.x-u.x,u.z-w.z))});
+      this.heads={of:others,by};
+    }
+    return this.heads.by;
+  }
+  private heads:{of:ReadonlyArray<TimedPoint>;by:ReadonlyMap<TimedPoint,number>}|null=null;
   /** The circles kept clear, each with when anyone first comes into it (seconds from now; worked out again as the ways are). */
   private zonesDue(others:ReadonlyArray<TimedPoint>):ReadonlyArray<{x:number;z:number;radius:number;t:number}>{
     if(this.due?.of!==others)this.due={of:others,zones:this.zones.map(c=>({...c,t:others.reduce((t,q)=>q.t<t&&Math.hypot(q.x-c.x,q.z-c.z)<c.radius?q.t:t,Infinity)}))};
