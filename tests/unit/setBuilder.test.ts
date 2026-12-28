@@ -26,4 +26,16 @@ describe('the set builder',()=>{
     expect(there).toEqual(['mini-cyclist|5,15|Brunel Road|Brunel Road|0']);
     expect([...keys].filter(k=>/^[^|]*\|[^|]*\|[^|]*\|[^|]*\|12$/.test(k))).toEqual([]);
   },300_000);
+  it('names no road twice where one is turned into from another of its name',async()=>{
+    // (Longman Drive goes off Longman Drive: "Look into Longman Drive and along Longman Drive, then go".)
+    const all=await offered('inverness-longman-drive'),roads=(o:Offered)=>/^(?:The end of )?(.+?), (?:left|right)(?: at the (?:lights|crossroads))? (?:into|on to) (.+)$/.exec(o.where)?.slice(1)??[];
+    expect(all.filter(o=>roads(o)[0]!==undefined&&roads(o)[0]===roads(o)[1]).map(o=>o.where)).toEqual([]);
+    const off=all.filter(o=>/^Longman Drive, (?:left|right) into the side road$/.test(o.where));
+    expect(off.length).toBeGreaterThan(0);
+    for(const o of off){
+      expect(o.states[0]).toMatch(/into the side road\.$/);
+      const put=Object.values(o.names).filter(n=>/Longman Drive|side road/.test(n));
+      expect(new Set(put).size,`${o.key} ${put}`).toBe(put.length);
+    }
+  },300_000);
 });
