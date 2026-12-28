@@ -17,7 +17,8 @@ for(const [what,link] of LINKS)test(`G91: ${what} opened by a link has no home t
   test.setTimeout(400_000);
   await page.goto(`/?tiles=0&go=${link}`);
   await expect(page.locator('#exercise-detail')).toBeVisible({timeout:300_000});
-  await expect(page.locator('#busy')).toBeHidden({timeout:60_000});
+  // (A lesson's card opens before its place is loaded: the whole load is waited for here.)
+  await expect(page.locator('#busy')).toBeHidden({timeout:300_000});
   // (Longer than a tour waits before it shows.)
   await page.waitForTimeout(1500);
   expect(await tours(page)).toEqual([]);

@@ -46,6 +46,8 @@ import data from './kerbClear.json';
  * newton-abbot-, newport-gwent-, ullapool-, kirkcaldy-, burgess-hill- and newtownards-route-1. Taken away, as at none of four places
  * further along did the traffic get by the learner in every drive: halifax-route-1 (10.5, 66.5), which hid them.
  * A garden hedge or wall of the app's own there is cut low: kings-lynn-route-1 (-1027.2, -993.7), before someone at the Tennyson Avenue lights.
+ * Behind where the learner waits to turn out of Muir Wood Road, one lane left beside them: the queue behind it stood there, the cars turning
+ * in stood for the queue, and the learner for those, 53 s: edinburgh-currie-route-1 (658.5, -246.3), (671.4, -232.5).
  * Where oncoming traffic going out round it met a question's own car, or the learner's: dumbarton-route-1 (-179.1, -548.5);
  * yeovil-route-1 (-229.7, -924.5), on the bend of Higher Eastern Hill;
  * morden-route-1 (105.4, 307.9), (110.1, 305.8), at the mouth of Hartland Road, where a bus turning in stood for the queue coming out, the learner
@@ -60,7 +62,11 @@ import data from './kerbClear.json';
  * all on Waterside Road, and (-83.5, 93.1), (-101.3, 106.7) on Old Farm Road;
  * nuneaton-route-1 (164.9, 106.2), (142.5, 89.6), and (549.9, -158.8), (191.6, 102.8), just inside roads the learner meets others at;
  * larne-route-1 (482.4, 52.9), at the mouth of Meetinghouse Street; plymouth-route-1 (-9.6, -384.6), the first of four, where one
- * after another came through and the car ahead of the learner's never had its turn.
+ * after another came through and the car ahead of the learner's never had its turn;
+ * lowestoft-mobbs-way-route-1 (-982.6, -394.4) to (-936.4, -412.1), just past the end of Wood Lane: one going round them met a question's own car;
+ * leicester-wigston-route-1 (-765.5, 949.2), (-745.7, 942.3), just past the end of Sycamore Street: a stream past them held the learner there.
+ * Over the middle to pass them, a question's own car stood nose to nose with one turning out of Henlow Road:
+ * birmingham-kings-heath-route-1 (289, -251.8), (304.3, -243.3).
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
