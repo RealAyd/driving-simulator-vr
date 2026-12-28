@@ -25,8 +25,8 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   'rectory-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-123.0,-485.5)},when:{actor:'mini-car',at:p(-98.0,-488.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'chigwell-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(831.1,480.1)},when:{actor:'oncoming-car',at:p(843.1,507.1)},frame:{yaw:0,pitch:36,shift:-4},
-    state:'Waiting at the Chigwell Lane lights to turn right into Border\'s Lane. The lights are green.'}},
+  'chigwell-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(819.5,458.4)},when:{actor:'oncoming-car',at:p(858.7,533.7)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Chigwell Lane lights on green.'}},
   'borders-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(234.1,362.4)},lights:'red',when:{actor:'borders-pedestrian',at:p(197.2,353.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Border\'s Lane, the signal crossing just ahead, at red.'}},
   'traps-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-86.8,401.1)},when:{actor:'traps-car',at:p(-124.3,387.3)},frame:{yaw:-30,pitch:40,shift:-4},
@@ -52,7 +52,7 @@ export const LOUGHTON_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {id:'church-hill-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHURCH_HILL_PEDESTRIAN)},
     {id:'mini-car',name:'green car',colour:'#166534',speed:7,path:pts(MINI_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:8,path:pts(ONCOMING_CAR)},
     {id:'borders-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts(BORDERS_PEDESTRIAN)},
     {id:'traps-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(TRAPS_CAR)},
     {id:'high-road-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HIGH_ROAD_CAR)}
@@ -286,14 +286,16 @@ export const LOUGHTON_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       where:'Rectory Lane at the Chigwell Lane lights, right into Border\'s Lane',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(782.9,363.5),
-      starts:[{actor:'oncoming-car',at:p(782.9,363.5),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 52 m short of where the two would meet, it is still 15 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'oncoming-car',at:p(787.5,374.4),delay:0}],
       lights:p(823.1,468),lightsAll:true,
       endAt:p(792.3,506.8),
       // The junction, Chigwell Lane beyond it, where the grey car comes from, the way into Border's Lane, where the car
       // goes, and Rectory Lane behind the car, where the grey car goes. Kept off Barrington Green, the road beside Rectory
       // Lane to the east: its traffic waits at its one-way end (839, 475) for the junction to clear, and a wider circle
       // had it standing in the picture (traffic pattern 4).
-      quiet:[{x:826,z:486,radius:12},{x:848,z:512,radius:20},{x:870,z:555,radius:18},{x:812,z:497,radius:16},{x:812,z:457,radius:12}],
+      quiet:[{x:826,z:486,radius:12},{x:848,z:512,radius:20},{x:835,z:463,radius:9},{x:870,z:555,radius:18},{x:812,z:497,radius:16},{x:812,z:457,radius:12},{x:860,z:536,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(812.3,443.3)},frame:{yaw:0,pitch:20},state:'Approaching the Chigwell Lane lights on green.'},
         centre:{pause:{kind:'stop',at:p(831.1,480.1)},when:{actor:'oncoming-car',at:p(843.1,507.1)},frame:{yaw:0,pitch:32},

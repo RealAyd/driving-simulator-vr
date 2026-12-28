@@ -38,8 +38,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'baldinnie-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(221.8,-29.8)},when:{actor:'aberdalgie-car',at:p(216.1,-45.0)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the end of Baldinnie Road.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'easterhouse-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(505.6,406.9)},when:{actor:'oncoming-car',at:p(507.5,446.4)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction at the Easterhouse Road lights to turn right. The lights are green.'}},
+  'easterhouse-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(504.4,390.9)},when:{actor:'oncoming-car',at:p(508.2,448.2)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'On Easterhouse Road off the bridge, the lights ahead on green.'}},
   // (Where the car waits: turning into Parkway Court, the person crossing its end in view.)
   'parkway-court-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(197.7,478.8)},when:{actor:'court-pedestrian',at:p(185.3,468.6)},frame:{yaw:-10,pitch:34,shift:-2},
     state:'On Springhill Parkway, turning right into Parkway Court. Someone is crossing its end.'}}
@@ -71,7 +71,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
     {id:'bogbain-car',name:'red car',colour:'#dc2626',speed:6,waits:true,yields:true,path:pts(BOGBAIN_CAR),
       signals:[{from:p(-224.0,-487.2),to:p(-211.6,-473.0),side:'right'}]},
     {id:'aberdalgie-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ABERDALGIE_CAR)},
-    {id:'oncoming-car',name:'black car',colour:'#1f2328',speed:11,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'black car',colour:'#1f2328',speed:8,path:pts(ONCOMING_CAR)},
     // Along Springhill Parkway's pavement, across the end of Parkway Court from east to west.
     {id:'court-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[194.6,470.0],[192.6,469.7],[190.6,469.4],[188.6,469.1],[186.6,468.8],[185.3,468.6],[183.3,468.3],[181.3,468.0],[178.8,467.6]])}
   ],
@@ -409,13 +409,15 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       where:'Easterhouse Road at the Springhill Parkway lights, right into Springhill Parkway',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(497.5,337.8),
+      // (Set going as the car comes up to the lights. Asked about 38 m short of where the two would meet, it is still 8 m short of there as the car
+      // stops in the junction to wait.)
       starts:[{actor:'oncoming-car',at:p(497.5,337.8),delay:0}],
       lights:p(504.6,401.2),
       endAt:p(477.8,408.9),
       // (And Springhill Parkway on round its roundabout to Parkway Court, kept clear until the car is off the
       // roundabout: held on the ring by traffic, the car took the tight way off it on to the pavement's corner.)
       quietUntil:p(240.3,481.5),
-      quiet:[{x:505,z:410,radius:20},{x:515,z:470,radius:28},{x:500,z:380,radius:18},{x:470,z:404,radius:16},{x:385,z:385,radius:24},{x:330,z:440,radius:28},{x:286,z:485,radius:32}],
+      quiet:[{x:505,z:410,radius:20},{x:515,z:470,radius:28},{x:500,z:380,radius:18},{x:470,z:404,radius:16},{x:385,z:385,radius:24},{x:330,z:440,radius:28},{x:286,z:485,radius:32},{x:507,z:436,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(501.5,366.9)},frame:{yaw:0,pitch:20},state:'On Easterhouse Road off the bridge, the lights ahead on green.'},
         centre:{pause:{kind:'stop',at:p(505.6,406.9)},when:{actor:'oncoming-car',at:p(507.5,446.4)},frame:{yaw:0,pitch:32},
