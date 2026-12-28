@@ -1,0 +1,16 @@
+{
+ "centre": "irvine",
+ "scene": "irvine-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "irvine-2",
+   "why": "taken out after it was made: looked at: waits to turn left into Adams Walk some 30 m before it (adams-walk-left-walker)"
+  }
+ ],
+ "minutes": 199,
+ "on": "169b1eda9"
+}
