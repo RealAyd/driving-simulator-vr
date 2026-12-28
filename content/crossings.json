@@ -540,5 +540,17 @@
   "meadway-918688532": {"node": 9415800556, "along": 1.6, "long": 13},
   "wood-street-1180225072": {"node": 3718634783, "along": 1.6, "long": 99.1, "lights": "alone"},
   "wood-street-1055844960": {"node": 9519596587, "along": 5.8, "long": 15.7, "lights": "out"},
-  "dodworth-road-167925664": {"node": 11033532941, "along": 4.8, "long": 14.3}
+  "dodworth-road-167925664": {"node": 11033532941, "along": 4.8, "long": 14.3},
+  "ashburner-way-1110022159": {"node": 10154813132, "along": 1.6, "long": 14.2},
+  "hindpool-road-685733883": {"node": 3460941111, "along": 1.6, "long": 12.1, "lights": "alone"},
+  "hindpool-road-1109041588": {"node": 3451318958, "along": 1.6, "long": 25.3, "lights": "alone"},
+  "ironworks-road-1110022161": {"node": 394913375, "along": 1.6, "long": 11.3, "lights": "out"},
+  "duke-street-338676000": {"node": 3457975806, "along": 1.6, "long": 54},
+  "greengate-street-1110410529": {"node": 482362239, "along": 1.6, "long": 21.4, "lights": "alone"},
+  "greengate-street-1110410526": {"node": 5220071136, "along": 1.6, "long": 7.7, "lights": "out"},
+  "greengate-street-1110410527": {"node": 5220071138, "along": 4.7, "long": 10.7},
+  "rawlinson-street-1110410528": {"node": 5220071139, "along": 7.8, "long": 10.5, "lights": "out"},
+  "abbey-road-1429931718": {"node": 10156759253, "along": 6.4, "long": 22.7, "lights": "alone"},
+  "holker-street-1110316771": {"node": 13932512540, "along": 8.9, "long": 15.8},
+  "abbey-road-1110316776": {"node": 13932512531, "along": 15.6, "long": 23.2}
 }
