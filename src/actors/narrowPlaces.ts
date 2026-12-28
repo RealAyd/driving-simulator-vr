@@ -374,7 +374,8 @@ export class NarrowPlaces{
       const chain=[a];
       for(let k=i+1;k<ahead.length&&ahead[k]!.line<chain.at(-1)!.end+m.halfLength+1;k++)chain.push(ahead[k]!);
       const w=p.waits.get(m.id),time=w&&w.seen>=this.tick-1?w.time:0;
-      const who=this.refused(m,chain,time,ahead[i+chain.length]);
+      // (The learner's own, not closed now, is no matter to anyone: it stood for the real one at the same parked cars, and that was not looked at.)
+      const who=this.refused(m,chain,time,ahead.slice(i+chain.length).find(n=>!n.part.place.learner||this.closed.includes(n.part.place)));
       if(who!==null){
         // (With no room beyond it, it is not in line for a turn.)
         if(who==='queue')p.waits.delete(m.id);
