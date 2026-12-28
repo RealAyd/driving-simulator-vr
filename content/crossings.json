@@ -566,5 +566,6 @@
   "coventry-road-141925715": {"node": 260441462, "along": 1.6, "long": 310},
   "anchor-street-985303865": {"node": 923905574, "along": 1.6, "long": 17.8, "lights": "alone"},
   "station-road-54117416": {"node": 1719290709, "along": 1.6, "long": 18.6, "lights": "alone"},
-  "station-road-1290036762": {"node": 247077229, "along": 3.1, "long": 16.3, "lights": "alone"}
+  "station-road-1290036762": {"node": 247077229, "along": 3.1, "long": 16.3, "lights": "alone"},
+  "amy-johnson-way-76994751": {"node": 12619181724, "along": 13.4, "long": 19.1}
 }
