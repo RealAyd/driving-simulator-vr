@@ -56,7 +56,8 @@ import data from './kerbClear.json';
  * for its sets 2 to 6 also (48.4, 183.7), which a bus stood inside of opposite Lock Road, (183.3, 107.6), (190.9, 100.5), (197.1, 92),
  * all on Waterside Road, and (-83.5, 93.1), (-101.3, 106.7) on Old Farm Road;
  * nuneaton-route-1 (164.9, 106.2), (142.5, 89.6), and (549.9, -158.8), (191.6, 102.8), just inside roads the learner meets others at;
- * larne-route-1 (482.4, 52.9), at the mouth of Meetinghouse Street.
+ * larne-route-1 (482.4, 52.9), at the mouth of Meetinghouse Street; plymouth-route-1 (-9.6, -384.6), the first of four, where one
+ * after another came through and the car ahead of the learner's never had its turn.
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
