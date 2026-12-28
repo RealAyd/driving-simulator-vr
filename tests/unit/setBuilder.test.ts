@@ -3,6 +3,14 @@ import {describe,expect,it} from 'vitest';
 /** The set builder (tools/centres/sets): faults it had, each found in sets it made. */
 const node=(m:string)=>import(/* @vite-ignore */ m);
 
+interface Offered{key:string;kind:string;where:string;states:string[];names:Record<string,string>}
+/** All the builder would offer at a centre, on some thirty ways round its real streets (half a minute). */
+async function offered(key:string):Promise<Offered[]>{
+  const {spawnSync}=await node('node:child_process'),r=spawnSync('node',['--max-old-space-size=2500','tools/centres/sets/offered.mjs',key],{encoding:'utf8',maxBuffer:1<<28});
+  expect(r.status,r.stderr).toBe(0);
+  return r.stdout.trim().split('\n').map((l:string)=>JSON.parse(l));
+}
+
 describe('the set builder',()=>{
   it('knows which scenario a failed check names, so that it is not made again',async()=>{
     const {spawnSync}=await node('node:child_process'),{readFileSync}=await node('node:fs');
@@ -12,4 +20,10 @@ describe('the set builder',()=>{
     const r=spawnSync('node',['--input-type=module','-e',`${line}\nconsole.log(JSON.stringify(wrong(${JSON.stringify(text)}).slice(0,3)))`],{encoding:'utf8'});
     expect(r.stdout,r.stderr).toContain('upper-brownhill-pedestrian');
   });
+  it('has one key for one turn, due north too',async()=>{
+    // (The mini-roundabout on Brunel Road, gone over northwards: the same cyclist was in two sets, by 359 degrees and by 1.)
+    const keys=new Set((await offered('newton-abbot')).map(o=>o.key)),there=[...keys].filter(k=>k.startsWith('mini-cyclist|5,15|')&&/\|(?:0|12)$/.test(k));
+    expect(there).toEqual(['mini-cyclist|5,15|Brunel Road|Brunel Road|0']);
+    expect([...keys].filter(k=>/^[^|]*\|[^|]*\|[^|]*\|[^|]*\|12$/.test(k))).toEqual([]);
+  },300_000);
 });
