@@ -1532,11 +1532,11 @@
   ]
  },
  "southampton-maybush-1": {
-  "share": 0.78,
+  "share": 0.75,
   "known": 4,
   "challenges": [
    "green-lane-pedestrian",
-   "upper-brownhill-right",
+   "upper-brownhill-left-walker",
    "romsey-crossing",
    "green-lane-right"
   ]
