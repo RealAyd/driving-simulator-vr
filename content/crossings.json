@@ -494,5 +494,8 @@
   "a243-133063250": {"node": 12087662633, "along": 6.9, "long": 83.9, "lights": "alone"},
   "hook-road-1096976242": {"node": 12087662636, "along": 1.6, "long": 30.9, "lights": "alone"},
   "high-road-1071922405": {"node": 8274235894, "along": 5.4, "long": 15.5, "lights": "joined"},
-  "lordship-lane-1160960377": {"node": 529071827, "along": 7.9, "long": 20.6}
+  "lordship-lane-1160960377": {"node": 529071827, "along": 7.9, "long": 20.6},
+  "hillingdon-road-50485990": {"node": 6333353212, "along": 19, "long": 24.6},
+  "cowley-road-1073007879": {"node": 26975609, "along": 1.6, "long": 306.6, "lights": "alone"},
+  "chippendale-waye-4408173": {"node": 12159804579, "along": 6.6, "long": 220.4, "lights": "alone"}
 }
