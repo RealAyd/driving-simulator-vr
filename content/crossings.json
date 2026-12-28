@@ -682,5 +682,7 @@
   "blackfriars-road-234964505": {"node": 313151876, "along": 7.1, "long": 50.4, "lights": "out"},
   "blackfriars-street-1328349396": {"node": 12289868243, "along": 1.6, "long": 16.1, "lights": "out"},
   "trunk-link-534387308": {"node": 13887872, "along": 1.6, "long": 22.2, "lights": "out"},
-  "hockliffe-road-137682940": {"node": 462422418, "along": 1.6, "long": 18.6, "lights": "alone"}
+  "hockliffe-road-137682940": {"node": 462422418, "along": 1.6, "long": 18.6, "lights": "alone"},
+  "pembrey-road-115638341": {"node": 14320636391, "along": 6.7, "long": 449.9, "lights": "alone"},
+  "hall-street-918163241": {"node": 631878531, "along": 6.8, "long": 23.6, "lights": "alone"}
 }
