@@ -1,6 +1,6 @@
-commit 7baf80b65d38a125a4f688b23754550c4173dbf9
+commit 8a67222c25fa45441efda121d19fa63ca729eb00
 before 449e171286fda85e5579d39e09cd099a6cc01d0f
-routes newton-abbot-6,inverness-longman-drive-3,yeading-london-2
+routes macclesfield-1,ludlow-1,leeds-colton-mill-1,derby-alvaston-1,atherton-manchester-4,barnstaple-2,duns-6,cardigan-5,dorchester-5,dorchester-1,dorchester-2,barnstaple-3,burton-on-trent-2,monmouth-4,cumnock-1,preston-2,sevenoaks-2,hendon-london-3,sheffield-handsworth-2
 checks 0
 others round
 machines 14
