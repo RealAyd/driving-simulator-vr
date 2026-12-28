@@ -74,6 +74,7 @@
       "instructAt": [1355.3,236.6],
       "starts": [["damers-left-car",1355.3,236.6,0]],
       "endAt": [1333.4,102.8],
+      "laneClear": true,
       "quiet": [[1378,118,18],[1404,120,14]],
       "place": {"approach":{"pause":["stop",1378.3,118.3],"when":["damers-left-car",1404.2,120.2],"frame":[-45,40],"state":"At the end of Windsor Road, at the edge of Damers Road."},"clear":{"pause":["stop",1378.3,118.3],"when":["damers-left-car",1349.9,106.3],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
