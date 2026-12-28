@@ -301,7 +301,7 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-345.2,113.7),
       quiet:[{x:-558,z:87,radius:30},{x:-389,z:97,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-428,90.9)},when:{actor:'temeside-pedestrian',at:p(-388.4,94.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-427.8,89)},when:{actor:'temeside-pedestrian',at:p(-388.4,94.8)},frame:{yaw:0,pitch:28},
           state:'On Temeside.'},
         held:{pause:{kind:'stop',at:p(-404.2,92.5)},when:{actor:'temeside-pedestrian',at:p(-389.9,100.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -419,7 +419,7 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(194.1,377.3)},when:{actor:'foldgate-pedestrian',at:p(231.8,363.8)},frame:{yaw:0,pitch:28},
           state:'On Foldgate Lane.'},
-        held:{pause:{kind:'stop',at:p(217.6,371.8)},when:{actor:'foldgate-pedestrian',at:p(233.6,370.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(217.2,370.2)},when:{actor:'foldgate-pedestrian',at:p(233.6,370.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

@@ -19,7 +19,7 @@ Along Church Road, left round the Clockhouse Lane roundabout, back by Parkland G
 | 3 | Pull up on Parkland Grove | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Emerging right: Parkland Grove on to Church Road | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 6 | Traffic lights, left: Stanwell Road on to Stanwell Road | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
+| 6 | Traffic lights, left: Stanwell Road | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
 | 7 | Mini-roundabout, left: Stanwell Road at the Fordbridge Road mini-roundabout | A blue car from the right | Mirrors, signal left; look right, give way; look right, go |
 | 8 | Zebra crossing: Fordbridge Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 

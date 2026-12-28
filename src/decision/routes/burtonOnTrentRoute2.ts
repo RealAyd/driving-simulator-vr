@@ -69,6 +69,8 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
     {from:p(-133.5,-319.6),to:p(-115.0,-320.2),left:1.0}
   ],
   // (No pull-in to the kerb for the stop on Clays Lane: the car stops in its lane, and the grey car goes out round it.)
+  // (On to the Eighth Avenue mini-roundabout: an everyday car ahead of the learner stood behind the question's cyclist, who waited for the learner, 39 s.)
+  clear:[{x:-144,z:-340,radius:24,from:p(34,-384.4),to:p(-126.7,-320.1)}],
   actors:[
     {id:'park-cyclist',name:'cyclist',colour:'#15803d',speed:5.5,kind:'cyclist',path:pts(PARK_CYCLIST)},
     {id:'yard-car',name:'grey car',colour:'#6b7280',speed:6,waits:true,path:pts(YARD_CAR)},

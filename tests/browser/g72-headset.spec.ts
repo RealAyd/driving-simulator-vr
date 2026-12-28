@@ -5,6 +5,8 @@ import {expect,test,type Page} from '@playwright/test';
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
 const IWER=fs.readFileSync(new URL('../../node_modules/iwer/build/iwer.min.js',import.meta.url),'utf8');
 const enter=async(page:Page,url:string)=>{
+  // (What is waited for here and in the tests takes a slow machine up to three and a half minutes in all.)
+  test.setTimeout(240_000);
   await page.addInitScript(`${IWER};(()=>{const x=new IWER.XRDevice(IWER.metaQuest3);x.installRuntime({forceInstall:true});window.headset=x})();
     Object.defineProperty(navigator,'webdriver',{get:()=>false});for(const k of ['dp-tour-home','dp-tour-place'])localStorage.setItem(k,'1')`);
   await page.goto(url);

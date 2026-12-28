@@ -15,6 +15,9 @@ export interface SignalPolePlan{
   secondaries:Array<{stop:LiveStop;x:number;z:number;on:LiveStop|null}>;
 }
 
+/** Moves the near lights that stand before one another a little (lightView.ts), to where `stands` allows a pole. */
+export type SetApart=(primaries:SignalPolePlan['primaries'],stands:(x:number,z:number)=>boolean)=>void;
+
 /** Where a driver stopped at the line sits: behind it, and right of the lane's middle (metres); and how far to the side a light across
  * the junction may be to be in view of them (as a tangent: 40 degrees). */
 export const SEAT={back:2.7,right:.35};
@@ -25,7 +28,7 @@ const IN_VIEW=.84;
  * opposing light's pole where that is in view, else on a pole of its own past the line, far right or left, wherever it
  * is off the road; with none of these in view, the one nearest to it.
  */
-export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean,crossed?:(x:number,z:number)=>boolean):SignalPolePlan{
+export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean,crossed?:(x:number,z:number)=>boolean,apart?:SetApart):SignalPolePlan{
   // (A pole is 11 cm across: clear of the road by a little more.)
   const clear=(x:number,z:number)=>![[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]].some(([dx,dz])=>onRoad(x+dx!,z+dz!));
   // (Best as far back from the kerb all round as on a straight road, and not where people walk on to a crossing: looked for where
@@ -48,6 +51,7 @@ export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:num
     }
     primaries.push(at?{stop,...at,pole:true}:{stop,x:stop.x+lx*side+fx*.8,z:stop.z+lz*side+fz*.8,pole:false});
   }
+  apart?.(primaries,best);
   const secondaries:SignalPolePlan['secondaries']=[];
   for(const stop of stops){
     const fx=Math.sin(stop.heading),fz=-Math.cos(stop.heading),half=roadHalfWidth(stop.road);
@@ -102,7 +106,7 @@ export interface LightPole{id:string;x:number;z:number;faces:ReadonlyArray<{x:nu
  * three-aspect head facing the traffic, its lamps lit by the current state, and a white stop line across the lane
  * for each way in (signalLines.ts). Project-owned geometry; the lamps glow (emissive).
  */
-export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean,crossed?:(x:number,z:number)=>boolean):{update():void;poles:LightPole[];
+export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean,crossed?:(x:number,z:number)=>boolean,apart?:SetApart):{update():void;poles:LightPole[];
   /** Not drawn until told otherwise: those poles with all on them (`lightId`). */
   leaveOut(out:LeftOut):void;
   /** The lamps lit now, near (x, z): where and what colour. */
@@ -134,7 +138,7 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     const world=parent.computeWorldMatrix(true);
     heads.push({stop,pole,square:square(parent.position),lamps:ASPECTS.map((_,i)=>Matrix.Translation(0,2.85-i*.3,-LAMP_OUT).multiply(world)),shown:null});
   };
-  const plan=planSignalPoles(stops,onRoad,crossed);
+  const plan=planSignalPoles(stops,onRoad,crossed,apart);
   const primaries=new Map<LiveStop,{x:number;z:number;node:TransformNode}>();
   for(const {stop,x,z,pole:standing} of plan.primaries){
     const half=roadHalfWidth(stop.road);

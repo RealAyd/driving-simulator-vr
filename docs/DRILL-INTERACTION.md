@@ -91,6 +91,10 @@ learner what to look at.
 - **Better than theirs:** the junction is shown from above in a small inset while the learner chooses, with the
   chosen lane lit. A wrong choice in Practice is shown on that inset ("Left lane goes to the first and second exits").
 
+- **Turns nobody asks about:** in Scenarios the car signals for them itself, about 4 s before (50 m in town), past any side
+  road on the same side and never over a question still to be answered (`src/decision/ownTurns.ts`). A turn whose right
+  answer has no signal counts as the car's own; the question and its marks stay as they are.
+
 ### Looking is real, and it goes to what matters
 
 - **Every look turns the head to that place:** mirrors, blind spots, right, left. The scene is really there: the car

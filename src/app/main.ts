@@ -105,6 +105,7 @@ import {lookDone,sweepFor,sweepKind,sweepPlan,type SweepUser} from '../cockpit/l
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
 import {DriverHead,SHOULDER_POINTS} from '../cockpit/seat';
 import {warmUp} from '../engine/warm';
+import {FirstDraws,TinyPicture,inPicture} from '../engine/firstDraws';
 import {applyPose,configureScene,groundAt,onGround,setGround} from '../engine/babylonAdapter';
 import {Camera,Engine,FreeCamera,Matrix,Quaternion,Scene,TransformNode,Vector3} from '../engine/babylon';
 import {BodyMotion} from '../cockpit/bodyMotion';
@@ -141,6 +142,7 @@ import {buildWorld,worldSteps} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,thinCarParks,townscapeSteps,type KerbFootprint} from '../world/townscape';
 import {finishSteps} from '../decision/finishPlace';
+import {setApart} from '../world/lightView';
 import {onCrossing} from '../world/zebraBeacons';
 import {clearSteps,settleSteps} from '../world/settleSpawn';
 import {STRETCH,all,inStretches,type Steps} from '../world/steps';
@@ -191,7 +193,7 @@ import type {DecisionRoute} from '../decision/route';
 import {findSet,listedCentres,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
 import {SetLoader} from '../decision/sets/load';
 import {easeWheel} from '../cockpit/wheelSmoothing';
-import {approachLanes,decisionPath,junctionDiscs,laneTaken,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
+import {approachLanes,decisionPath,decisionPathSteps,junctionDiscs,laneTaken,rightWays,ringWays,routeBlocks,startRoads,streetFurniture,turnsOn} from '../decision/plan';
 import {commitFor,rightAnswer} from '../decision/commit';
 import {FIRST_EXITS} from '../decision/firstExits';
 import {actorDefs} from '../decision/actors';
@@ -329,18 +331,26 @@ export async function boot():Promise<void>{
   /** The pictures of the street drawn so far; and until each mirror has had its turn since the `from`th (a second at most: none are
    * drawn in a hidden tab), so that a loading card never goes from in front of the place before. */
   let pictures=0;
-  const whole=async(from:number,seen:(share:number)=>void)=>{for(const end=performance.now()+1000;pictures-from<quality.mirrorUpdateInterval&&performance.now()<end;){seen((pictures-from)/quality.mirrorUpdateInterval);await drawn()}};
+  const whole=async(first:{readonly share:number},seen:(share:number)=>void)=>{
+    for(let end=performance.now()+3000,was=0;firstDraws.on&&performance.now()<end&&!document.hidden;await drawn())if(first.share>was){seen((was=first.share)*FIRST);end=performance.now()+3000}
+    firstDraws.stop();still.ask();
+    const from=pictures;
+    for(const end=performance.now()+1000;pictures-from<quality.mirrorUpdateInterval&&performance.now()<end;){seen(FIRST+(1-FIRST)*(pictures-from)/quality.mirrorUpdateInterval);await drawn()}
+  };
   /** The work is so much of the bar, the first pictures the rest: the first of all takes a slow phone seconds. It comes to 100% as the card goes. */
   const TO_DRAW=92;
-  /** Shows the loading screen (1–100%), lets the browser draw it, runs `work` (which reports as it goes), hides it. */
+  /** What waits for the loading screen to go, in turn. */
+  const whenShown:Array<()=>void>=[];
+  /** Shows the loading screen (1–100%), lets the browser draw it, runs `work` (which reports as it goes), hides it. A drive begun behind it
+   * stands still until it has gone: nothing is asked, said or driven where nobody sees it. */
   const withLoading=async<T,>(text:string,work:(report:Report)=>T|Promise<T>):Promise<T>=>{
-    busyText.textContent=text;busyStep.textContent='';busyBox.hidden=false;
+    busyText.textContent=text;busyStep.textContent='';busyBox.hidden=false;clock.hold('loading');
     await report(1);
     try{
       const result=await work((percent,step)=>report(percent*TO_DRAW/100,step));
-      still.ask();const from=pictures;await report(TO_DRAW);await whole(from,share=>void report(TO_DRAW+(100-TO_DRAW)*share));void report(100);
+      const first=firstDraws.begin();await report(TO_DRAW);await whole(first,share=>void report(TO_DRAW+(100-TO_DRAW)*share));void report(100);
       return result;
-    }finally{busyBox.hidden=true}
+    }finally{busyBox.hidden=true;clock.hold('loading',false);for(const f of whenShown.splice(0))f()}
   };
   /** Above none while a place is being built: the last picture stays behind the loading screen (drawing half a street takes time from it). */
   let laying=0;
@@ -471,6 +481,8 @@ export async function boot():Promise<void>{
 
   installNightLight();installWetAndWhite();
   const scene=new Scene(engine);
+  /** What the first picture shows is drawn a thing at a time before it (firstDraws.ts): so much of the wait for it. */
+  const firstDraws=new FirstDraws(new TinyPicture(scene,engine)),FIRST=.8;
   configureScene(scene);
   // Day or night, dry or rain: from the address (?time=night, ?weather=rain), else the driver's own choice, else by day
   // (driving tests are) and dry or raining as it is now where the drive is (?weather=live asks for that even under test automation, which otherwise drives in
@@ -1017,6 +1029,11 @@ export async function boot():Promise<void>{
     if(planned?.route!==route||planned.location!==place||planned.cars!==kerbCars)planned={route,location:place,cars:kerbCars,path:decisionPath(place,route,[...kerbCars,...furniture])};
     return planned.path;
   };
+  /** Worked out while the loading screen is up, the page going on: seconds of it on a slow phone, and with Start already there it stood still. */
+  const planWay=async(route:DecisionRoute)=>{
+    const location=place,cars=kerbCars,path=await paced(decisionPathSteps(place,route,[...cars,...furniture]));
+    planned={route,location,cars,path};
+  };
   const routeSeed=Number(new URLSearchParams(location.search).get('routeSeed'))||null;
   if(new URLSearchParams(location.search).get('driver')==='1')
     void DriverBody.load(scene,cockpit.root,head.seat.eye,...(new URLSearchParams(location.search).get('driverModel')?[`assets/models/people/${new URLSearchParams(location.search).get('driverModel')}.glb`]:[])).then(d=>{driverBody=d;if(d)cockpit.hideSimpleArms()});
@@ -1240,7 +1257,7 @@ export async function boot():Promise<void>{
     const trafficSignals=place.signals.length+temporary.length>0&&Object.keys(scenario.signals).length===0?new TrafficSignals(place,temporary):null;
     // (A scenario's own road users stop at red too.)
     if(trafficSignals)for(const p of passers)p.signals=()=>trafficSignals.stops;
-    const signalLights=trafficSignals?buildSignalLights(scene,trafficSignals.stops.filter(s=>!isTemporary(s.group)),(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway',onCrossing(place)):null;
+    const signalLights=trafficSignals?buildSignalLights(scene,trafficSignals.stops.filter(s=>!isTemporary(s.group)),(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway',onCrossing(place),setApart(place)):null;
     lights=signalLights;lightPoles=signalLights?.poles??[];
     for(const pole of lightPoles)dynamicFootprints.push({id:pole.id,shape:()=>({kind:'circle',x:pole.x,z:pole.z,radius:.1})});
     const roadworks=works.length?buildRoadworks(scene,works,()=>trafficSignals?.stops??[]):null;
@@ -3174,7 +3191,8 @@ export async function boot():Promise<void>{
   // ---- Drive anywhere: an area built on the phone round a test centre, postcode or place ----
   const areaStatus=byId('area-status');
   let building=false;
-  const openArea=async(request:import('../generator/area').AreaRequest)=>{
+  /** `last`: what else is made ready on the place before the loading screen goes. */
+  const openArea=async(request:import('../generator/area').AreaRequest,last?:()=>Promise<void>)=>{
     if(building||session.state!=='ready')return;
     building=true;
     // (The Google backdrop belongs to one Scenarios route: gone when any place is opened, put back by openDecision.)
@@ -3201,7 +3219,8 @@ export async function boot():Promise<void>{
         scenarios.set(lessonScenario.id,lessonScenario);
         // (A staged scene, a decision test's: its own exercise whichever card it was opened from.)
         EXERCISES[l.id]=request.stage?{scenario:sc.id,...(request.set?{notice:noticeOf(sc.briefing)}:{})}:{scenario:sc.id,test:mockTest.id,lesson:lessonScenario.id};
-        await loadLocation(l.id,rep,50,100,!!request.set);
+        await loadLocation(l.id,rep,50,last?96:100,!!request.set);
+        if(last){await rep(96,'Your route');await last()}
         // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
         const begin=(await request.stage)?.start?.position;
         // (A prebuilt scene gives its origin in its description.)
@@ -3246,7 +3265,8 @@ export async function boot():Promise<void>{
     // (?passed=0 or 1: the traffic waited for always still to come, or always gone by; tests pin it.)
     const passed=new URLSearchParams(location.search).get('passed');
     const driven=asked&&withPassedTraffic(withStops(place,asked,path),passed==='0'?()=>1:passed==='1'?()=>0:Math.random,path);
-    decision=driven&&path?{route:driven,scenarioId:scenario.id,runner:new DecisionRunner(driven,path,vehicle.params,decisionScene,ringWays(place,path)),practice:null,frozen:false,result:null}:null;
+    const rings=driven&&path?ringWays(place,path):[];
+    decision=driven&&path?{route:driven,scenarioId:scenario.id,runner:new DecisionRunner(driven,path,vehicle.params,decisionScene,rings,rightWays(place,path),turnsOn(place,path,rings)),practice:null,frozen:false,result:null}:null;
     // (Following the learner's car, a road user keeps a gap behind it rather than only braking for it. The runner
     // shows a car waiting at a junction while its challenge is in hand.)
     // (Background traffic ahead is followed too; and a road user at the end of its way turns off, out of the way.)
@@ -3920,29 +3940,36 @@ export async function boot():Promise<void>{
     decisionPanel.reset();
     decision.runner.begin(decision.practice,from);
     // (The first Scenarios drive: the camera button, and that the driver's seat is there for the choosing.)
-    setTimeout(()=>{if(decision&&!decision.frozen&&session.state==='running'&&!tutorial.active)tutorial.startOnce('scenario-view',SCENARIO_VIEW_TOUR)},1500);
+    // (Still behind the loading screen by then: as that goes, before the driving tour, which waits for it too.)
+    const viewTour=()=>{
+      if(!busyBox.hidden)whenShown.push(viewTour);
+      else if(decision&&!decision.frozen&&session.state==='running'&&!tutorial.active)tutorial.startOnce('scenario-view',SCENARIO_VIEW_TOUR);
+    };
+    setTimeout(viewTour,1500);
     // (Background traffic brought in again round where the car now starts, clear of the junctions in hand.)
     runtime?.traffic?.reset();
     driveView();
   };
   /** Skip ahead: behind a short fade the car is put before the next scenario (or the end), and traffic brought in round it. */
   const skipButton=byId<HTMLButtonElement>('skip-ahead'),skipFade=byId('skip-fade');
-  let skipping=false;
+  let skipping=false,skipWanted=false;
   const skipAhead=()=>{
-    if(skipping||!decision||session.state!=='running')return;
-    const p=decision.runner.skipPose();
-    if(!p)return;
+    if(skipping||!decision||session.state!=='running'||decision.runner.skipTo===null)return;
+    // (One of the scenario's road users just there: as soon as they are by, from the frame loop.)
+    skipWanted=!decision.runner.skipPose();
+    if(skipWanted)return;
     skipping=true;skipButton.hidden=true;skipFade.hidden=false;
     requestAnimationFrame(()=>skipFade.classList.add('on'));
     setTimeout(()=>{
-      if(decision&&session.state==='running'&&decision.runner.skipPose()){
+      const p=decision&&session.state==='running'?decision.runner.skipPose():null;
+      if(p&&decision){
         vehicle.setSpawn({position:{x:p.x,y:0,z:p.z},heading:p.heading});
         vehicle.reset();
         buildNear(p);
         decision.runner.skipped();
         runtime?.traffic?.reset();
         driveView();
-      }
+      }else skipWanted=true;
       skipFade.classList.remove('on');
       setTimeout(()=>{skipFade.hidden=true;skipping=false},350);
     },350);
@@ -3996,7 +4023,7 @@ export async function boot():Promise<void>{
     const centre=TEST_CENTRES.find(t=>t.name===set.centre);
     if(centre)void followWeather({lat:centre.lat,lon:centre.lon});
     // (No label: the scene's own name, which the pack is checked against.)
-    const id=await openArea({label:'',lat:0,lon:0,scene:set.scene,testCentre:true,stage,set:set.id});
+    const id=await openArea({label:'',lat:0,lon:0,scene:set.scene,testCentre:true,stage,set:set.id},async()=>planWay(await fetched));
     const route=id?await fetched:null;
     // (The start button as the Driving Practice app words it.)
     if(id&&id===place.id){lastPreview.set(set.centre,set.id);renderDashboard()}
@@ -4169,6 +4196,8 @@ export async function boot():Promise<void>{
       // Skip ahead: offered on a long way between a decision test's challenges.
       const hideSkip=skipping||!(decision&&runtime.scenario.id===decision.scenarioId&&session.state==='running'&&decision.runner.skipTo!==null);
       if(skipButton.hidden!==hideSkip)skipButton.hidden=hideSkip;
+      if(hideSkip)skipWanted=false;else if(skipWanted)skipAhead();
+      if(skipButton.disabled!==skipWanted)skipButton.disabled=skipWanted;
       // Stopping unusually early: the pedestrian waits; prompt the learner on.
       const trigger=runtime.zones.stats.get('pedestrian-trigger');
       stoppedEarlyFor=trigger&&!trigger.entered&&vehicle.state.speed<.15?stoppedEarlyFor+dt:0;
@@ -4375,6 +4404,7 @@ export async function boot():Promise<void>{
         }
       }
     }
+    if(firstDraws.on&&!viewer.active&&!xr.active){firstDraws.step(()=>inPicture(scene,camera,mirrors));perfOverlay?.end();return}
     if(!draw){perfOverlay?.end();return}
     if(!moving)still.drew(performance.now(),seenFrom,covered);
     scene.render();pictures++;
