@@ -4,6 +4,7 @@
   "scene": "duns-route-1",
   "briefing": "Duns: Bridgend and Easter Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app's assessment, not a DVSA result.",
   "start": [-448.4,34.9,41],
+  "clear": [[-207,190,20,-274,228,-229.2,144.2]],
   "through": [[-132.8,-106.8],[-88,-37.8],[-122.5,-9],[-151.3,17.8],[-197.3,52.9],[-196.8,236.3],[-257.2,155.1],[-231.7,110.5],[-197.3,52.9],[-151.3,17.8],[-122.5,-9],[-88,-37.8],[-51,-37],[5.9,34.2],[265.1,129.9],[513.1,173.7],[425.8,217.8],[502.5,190.9],[265.1,129.9],[5.9,34.2],[-51,-37],[-88,-37.8],[-117.8,-13.1],[-155.3,-19.8],[-241.4,-21.9],[-249.8,-85.1],[-235.7,-146.7],[-123.1,-306.7],[45.9,-308.8],[13.2,-144.9],[-132.8,-106.8],[-272.4,-67.8],[-331.8,-28]],
   "shifts": [[176.8,105.1,201.1,110.6,0.53]],
   "actors": [
