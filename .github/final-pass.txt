@@ -1,5 +1,5 @@
-commit e723000523fc9d5a816d24c3fdaecc4034463b8c
-live 7cd563feb23bfc764c512deac166cb4e224052d2
-others p14
-machines 8
-note early round on the next version: every set in pattern 14
+commit 18ff2bcd29db85c3b48bddda5d9d730d2c138587
+routes atherton-manchester-3,atherton-manchester-4,atherton-manchester-5,atherton-manchester-6,grantham-somerby-5,grantham-somerby-6,lowestoft-mobbs-way-2,lowestoft-mobbs-way-3,lowestoft-mobbs-way-4,lowestoft-mobbs-way-5,lowestoft-mobbs-way-6,leicester-wigston-3,leicester-wigston-4,leicester-wigston-5,leicester-wigston-6,nottingham-colwick-2,nottingham-colwick-3,nottingham-colwick-4
+others sets
+machines 2
+note the new sets by themselves, every pattern
