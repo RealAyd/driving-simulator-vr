@@ -34,9 +34,9 @@ jobs:
         env:
           PART: ${{matrix.part}}
           OUT: /tmp/measure
-          VERSIONS: T
+          VERSIONS: C
           SEEDS: 112,135,144
-          T: 18b9fbe9c6684259f48c61f9a5ea56724467974b
+          C: 60a54fa2855e703b9ca2aca1d06f7e7353314061
       - uses: actions/upload-artifact@v4
         if: always()
         with:
