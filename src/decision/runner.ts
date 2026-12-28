@@ -66,6 +66,7 @@ export interface RunnerActor{
   /** On the road (false once gone at the end of its path). */
   readonly present?:boolean;
   readonly speed?:number;
+  readonly size?:{halfWidth:number;halfLength:number};
 }
 
 export interface RunnerScene{
@@ -329,6 +330,8 @@ const RETURN_CLEAR=90;
 /** Skip ahead (the learner's choice, on a long way between challenges): offered with more than SKIP_MIN path metres
  * to go to where the car would be put, SKIP_LEAD before the next challenge comes in hand (or the end of the route). */
 const SKIP_MIN=80,SKIP_LEAD=30,SKIP_END=70;
+/** Put there, the car is clear of the route's own road users for this long (s), this far lengthways and to the side (metres), as it sets off (m/s²). */
+const LAND_FOR=4,LAND_ENDS=2,LAND_SIDES=.3,LAND_SETS_OFF=2;
 /** Pulling out from the start: the road joined, this far along the way (metres), kept clear this wide (metres) until
  * the car is this far along. */
 const START_JOIN=22,START_RADIUS=24,START_CLEAR=45;
@@ -655,13 +658,29 @@ export class DecisionRunner{
   }
   /** Where the last Skip ahead put the car (path metres). */
   private skipAt:number|null=null;
-  /** The car's place and heading after Skip ahead (null: nothing to skip). */
+  /** The car's place and heading after Skip ahead (null: nothing to skip, or one of the route's own is there now). */
   skipPose():{x:number;z:number;heading:number}|null{
     const far=this.skipTo;
     if(far===null)return null;
     const to=this.standAtS(far);
+    if(this.landsOnSomeone(to))return null;
     this.skipAt=to;
     return this.poseAt(to);
+  }
+  /** Whether one of the route's own is where the car would be put (path metre `s`), or comes by there as it sets off: put down in the
+   * green car going round, at Paisley 1's Griffin Avenue. (Everyday traffic is brought in again round it.) */
+  private landsOnSomeone(s:number):boolean{
+    const facing=(p:Vec2,q:Vec2)=>Math.atan2(q.x-p.x,-(q.z-p.z));
+    return this.route.actors.some(a=>{
+      const x=this.scene.actor(a.id);
+      if(!x?.started||x.present===false)return false;
+      const size=x.size??{halfWidth:1.2,halfLength:2.4};
+      for(let t=0;t<=LAND_FOR;t+=.25){
+        const me=this.poseAt(s+LAND_SETS_OFF*t*t/2),on=x.travelled+(x.speed??0)*t,p=t?pointAt(x.path,on):x.pose.position,h=facing(pointAt(x.path,on-.5),pointAt(x.path,on+.5));
+        if(nearer({...me,halfWidth:HALF_WIDTH+LAND_SIDES,halfLength:HALF_LENGTH+LAND_ENDS},{x:p.x,z:p.z,heading:h,...size},0))return true;
+      }
+      return false;
+    });
   }
   /** After the car is put there: nothing held over from where it was. */
   skipped():void{
