@@ -93,6 +93,7 @@ import data from './kerbClear.json';
  * answer was to go (28 December 2026): irvine-route-1 (-29.4, 971), (-51.9, 969.1), at Symington Place; newton-abbot-route-1 (41, -207.4),
  * (39, -193.3), at the end of Brunel Road, and (365.6, -355.7), (367.7, -360.9), behind the learner in Collett Way; dorchester-route-1
  * (281.9, -422.4), (279.6, -427.1), at the end of Saltash Lane.
+ * Out round them a bus met a question's own car on Steventon Road, backed 35 s for it and touched it: ludlow-route-1 (21, 356.3), (20.2, 351.6), (18.4, 338.2).
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));

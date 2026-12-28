@@ -81,6 +81,8 @@ export const DERBY_ALVASTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
     // Leaving the Raynesway Park roundabout for Belmore Way on the way back: wide of the street name sign on the
     // nose between the roundabout and the narrow way out.
     {from:p(197.5,-527),to:p(186,-532),left:.3}],
+  // Brackens Lane, from before the learner is near: everyday cars going into it met the question's green car coming out, and one touched it.
+  clear:[{x:-502,z:686,radius:20,from:p(-240.4,543.9),to:p(-454.5,716.9)}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
