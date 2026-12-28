@@ -1,5 +1,5 @@
 // The last round of a version: every set named, driven once in pattern 4, once in 14 and once with Skip ahead, in the order of the list.
-// final-pass.txt: `others round`, `routes <every set on offer, those to be known first in front>`, `checks <how many of them go first>`.
+// final-pass.txt: `others round`, `routes <every set on offer, those to be known first in front>`, `checks <how many of them go first>[,<how many last>]`.
 // The parts of those in front come first, and each part is about as long as the next (by the length of the sets' ways).
 import {readFileSync,readdirSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -20,7 +20,7 @@ export function lengths(dir='public/routes'){
   return out;
 }
 /** The parts, each drive in one of them, as `way set` for run.mjs to make a command of. */
-export function round(ids,first,long){
+export function round(ids,first,last,long){
   const twice=ids.filter((id,i)=>ids.indexOf(id)!==i),none=ids.filter(id=>!long.has(id));
   if(twice.length||none.length)throw new Error(`named twice: ${twice.join()}; no such set: ${none.join()}`);
   const wave=(some,name)=>{
@@ -30,7 +30,8 @@ export function round(ids,first,long){
     return parts;
   };
   // (A command for each drive, the longest first: three at once end nearly together.)
-  return [...wave(ids.slice(0,first),'first'),...wave(ids.slice(first),'rest')].map(p=>({name:p.name,browser:false,run:p.drives.map(d=>`${d.way} ${d.id}`),minutes:Math.round(p.s/180)}));
+  const end=ids.length-last;
+  return [...wave(ids.slice(0,first),'first'),...wave(ids.slice(first,end),'rest'),...wave(ids.slice(end),'last')].map(p=>({name:p.name,browser:false,run:p.drives.map(d=>`${d.way} ${d.id}`),minutes:Math.round(p.s/180)}));
 }
 /** The command of one line of a part. */
 export const commandOf=line=>{const [way,ids]=line.split(' ');return {tool:'drives',cmd:`ROUTES=${ids} ${vitest('unit/decisionDrive.centre')} -t '${WAYS[way].test}'`}};

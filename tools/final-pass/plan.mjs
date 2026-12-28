@@ -15,9 +15,9 @@ function dataOf(ids){
   return [0,1].map(k=>({name:`data-${k+1}`,run:runs.filter((_,i)=>i%2===k)}));
 }
 
-// (`round` for the others: every set named, in patterns 4 and 14 and with Skip ahead, the first so many of them first; round.mjs.)
+// (`round` for the others: every set named, in patterns 4 and 14 and with Skip ahead, the first so many of them first and the last so many last; round.mjs.)
 if(process.argv[5]==='round'){
-  const parts=round((process.argv[3]||'').split(',').filter(Boolean),Number(process.argv[4]||0),lengths());
+  const [first,last]=`${process.argv[4]||0},0`.split(',').map(Number),parts=round((process.argv[3]||'').split(',').filter(Boolean),first,last,lengths());
   await new Promise(done=>process.stdout.write(JSON.stringify(parts.filter(p=>new RegExp(process.argv[2]||'.').test(p.name)))+'\n',done));process.exit(0);
 }
 // (`watch` for the others: no checks, only what the screen says while a set opens on GitHub's machine; watch.spec.ts.)
