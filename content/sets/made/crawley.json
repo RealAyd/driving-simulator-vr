@@ -1,0 +1,65 @@
+{
+ "centre": "crawley",
+ "scene": "crawley-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 2,
+ "cars": [],
+ "left": [
+  {
+   "set": "crawley-2",
+   "why": "taken out after it was made: a pull-up in the gap between the two halves of a dual carriageway, inside a crossroads"
+  },
+  {
+   "set": "crawley-2",
+   "why": "taken out after it was made: a pull-up at the crossroads with the dual carriageway"
+  },
+  {
+   "set": "crawley-4",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 201,
+    "out": 33,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 2,
+    "two_shared": 0,
+    "faulty": 19
+   },
+   "tries": 3
+  },
+  {
+   "set": "crawley-5",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 201,
+    "out": 33,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 2,
+    "two_shared": 0,
+    "faulty": 19
+   },
+   "tries": 1
+  },
+  {
+   "set": "crawley-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 201,
+    "out": 33,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 2,
+    "two_shared": 0,
+    "faulty": 19
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 122,
+ "on": "c0f8057cd"
+}
