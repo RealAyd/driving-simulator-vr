@@ -22,6 +22,8 @@ if [ ! -e "$out/tree/node_modules" ]; then
   # (The packages already here, where they are the same.)
   if [ -d "$repo/node_modules" ] && cmp -s "$repo/package-lock.json" "$out/tree/package-lock.json"; then ln -s "$repo/node_modules" "$out/tree/node_modules"; else (cd "$out/tree" && npm ci --silent); fi
 fi
+# (Kept from another version, vitest's modules miss the set files that are new.)
+[ -e "$out/drives.txt" ] || (cd "$out/tree" && npx vitest --clearCache > /dev/null 2>&1) || true
 python3 "$here/checks.py" "$out/tree"
 touch "$out/drives.txt"
 # (What could not be driven is tried again.)
