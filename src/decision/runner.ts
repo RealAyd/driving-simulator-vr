@@ -94,6 +94,8 @@ export interface RunnerScene{
   /** Takes a background road user off the road (it comes back elsewhere): the last resort when it and the car are
    * stuck face to face with no way past. */
   retire?(id:string,inView?:boolean,by?:string):void;
+  /** Whether the learner can see a background road user now: in the picture, or, from the driver's seat, in a mirror. */
+  watched?(id:string):boolean;
   /** The junctions on the place's roads (mini-roundabouts and roundabouts, as discs; a roundabout with its lanes). */
   junctions?():ReadonlyArray<{x:number;z:number;radius:number;ring?:RingLanes}>;
   /** The driver looks that way, before the car goes on by itself (null: ahead again). */
@@ -313,7 +315,7 @@ const STREAM_CLEAR=10;
 const STREAM_LONG=15;
 /** Or anywhere, by so many going by one after another: at a mini-roundabout, from the side that gives way to it, 65 s (Shrewsbury 1). */
 const STREAM_OF=4;
-/** So many at most go at once from the queue behind the learner, out of sight behind the first of it. */
+/** So many at most go at once from the queue behind the learner, where the learner sees none of them. */
 const HIDDEN=3;
 /** How far round the car that spot reaches (metres). */
 const STREAM_RADIUS=24;
@@ -1178,12 +1180,13 @@ export class DecisionRunner{
     // Longer still (no room behind to back into either): the one at the head of the jam makes way or turns off.
     const queued=(id:string)=>{const q=find(id);return !!q&&!this.isAheadOf(q)&&Math.cos(q.heading-car.heading)>.5};
     const who=this.jam.next(held,id=>headOf(id,x=>{const q=find(x);return q&&(q.why??'')},queued));
-    // (One further back in the queue behind the learner is hidden by the first of it: gone at once, and those
+    // (One further back in the queue behind the learner, where the learner does not see it: gone at once, and those
     // after it, who would only roll up into its place.)
     if(who===null)return;
-    if(!queued(who)||!(find(who)?.why??'').startsWith('behind ')){this.makeWay(who);return}
-    // (Asked, and asked again: the second time it goes, where the learner could see it too: Traffic.retire.)
-    for(let id:string|undefined=who,k=0;id&&k<HIDDEN;id=traffic.find(q=>q.why===`behind ${id}`&&queued(q.id))?.id,k++){this.makeWay(id);this.scene.retire?.(id,true)}
+    const unseen=(id:string)=>queued(id)&&this.scene.watched?.(id)===false;
+    if(!unseen(who)||!(find(who)?.why??'').startsWith('behind ')){this.makeWay(who);return}
+    // (Asked, and asked again: the second time it goes, near the learner too: Traffic.retire.)
+    for(let id:string|undefined=who,k=0;id&&k<HIDDEN;id=traffic.find(q=>q.why===`behind ${id}`&&unseen(q.id))?.id,k++){this.makeWay(id);this.scene.retire?.(id,true)}
   }
 
   /**
