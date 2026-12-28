@@ -10,7 +10,7 @@ import {skipOn} from './skipAhead.mjs';
 import {fair} from './fair.mjs';
 
 /** The scenarios with a fault, by set: at the road before the one the words name, or another as it says. */
-const WANT={'cases/sheffield-handsworth-4':['meetinghouse-right-walker'],'cases/sheffield-handsworth-5':['meetinghouse-left-walker'],'cases/edinburgh-currie-3':['palmer-left-walker'],
+const WANT={'cases/sheffield-handsworth-4':['meetinghouse-right-walker','meetinghouse-right-walker far short of the turn'],'cases/sheffield-handsworth-5':['meetinghouse-left-walker','meetinghouse-left-walker far short of the turn'],'cases/edinburgh-currie-3':['palmer-left-walker','palmer-left-walker far short of the turn'],
   'cases/nottingham-colwick-3':['victoria-pedestrian near a crossing'],'cases/nottingham-colwick-6':['victoria-pedestrian near a crossing'],
   'cases/hendon-london-4':['brent-mini words'],
   'cases/bristol-kingswood-3':['broad-lights behind the line'],
@@ -20,7 +20,7 @@ const WANT={'cases/sheffield-handsworth-4':['meetinghouse-right-walker'],'cases/
   'cases/oxford-cowley-3':['glebelands-right-walker far short of the turn'],
   'cases/oswestry-4':['salop-left a STOP line'],
   'cases/omagh-3':['derry-pedestrian-2 twice at one place'],
-  'cases/lerwick-3':['knab-mini snaps round'],
+  'cases/lerwick-3':['knab-mini snaps round','scalloway-left-2 skip ahead'],
   'cases/crawley-2':['horsham-pull-up pulls up at a junction'],
   'cases/oxford-cowley-3-first':['glebelands-right far short of the turn','glebelands-right too far off'],
   'brentwood-1':[],'brentwood-2':[],'loughborough-1':[],'loughborough-2':[],'grantham-somerby-4':[]};
