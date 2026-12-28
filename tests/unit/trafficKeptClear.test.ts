@@ -306,3 +306,24 @@ it('one held at a junction kept clear is not let on for a hand\'s width more roo
   for(let k=0;k<3;k++)expect(letOn(.1),'held').toBe(false);
   expect(letOn(.6),'well clear').toBe(true);
 },60_000);
+
+it('one stopping for a junction kept clear stops though it rolls a little over its edge (Bury (Manchester) 1, Bell Lane: held by nothing once in, it sped up into the picture)',async()=>{
+  type P={x:number;z:number};type Leg={points:P[];lengths:number[];lane:number};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='cambridge-brookmount-court-1')!),learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:0},zones:Array<P&{radius:number}>=[];
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,ways:()=>[],keepClear:()=>zones,careful:true,oncoming:true,range:20_000}) as unknown as
+    {location:{roads:unknown[]};afresh():void;goesOn(d:unknown):boolean;drivers:Array<Record<string,unknown>&{s:number;goes?:string;car:{visible:boolean;speed:number;pose:{position:P;heading:number}}}>;probe(r:unknown,dir:1|-1):Leg;place(d:unknown):void;fixedUpdate(dt:number):void};
+  const d=traffic.drivers[0]!,long=(l:Leg)=>l.lengths.at(-1)!,straight=(l:Leg)=>Math.hypot(l.points.at(-1)!.x-l.points[0]!.x,l.points.at(-1)!.z-l.points[0]!.z)>long(l)*.995;
+  const leg=traffic.location.roads.map(r=>traffic.probe(r,1)).find(l=>long(l)>320&&straight(l))!;
+  Object.assign(d,{leg:{...leg,cruise:10},s:165,lat:leg.lane,next:null,upcoming:undefined,via:undefined,bend:undefined,waited:0,goes:undefined});d.car.speed=5;d.car.visible=true;traffic.place(d);
+  const {position:p,heading:h}=d.car.pose;
+  // (The learner stands at the side road beyond, and sees it.)
+  learner.pose={position:{x:p.x+Math.sin(h)*40+Math.cos(h)*20,y:0,z:p.z-Math.cos(h)*40+Math.sin(h)*20},heading:h-Math.PI/2};
+  // (Its edge right ahead of its middle, and its way through meeting somebody's.)
+  zones.push({x:p.x+Math.sin(h)*20.5,z:p.z-Math.cos(h)*20.5,radius:20});traffic.afresh();
+  traffic.goesOn=q=>{(q as {goes?:string}).goes='meets';return false};
+  for(let i=0;i<240;i++)traffic.fixedUpdate(1/60);
+  expect(d.car.visible).toBe(true);
+  expect(d.car.speed).toBeLessThan(.1);
+  expect(d.s).toBeGreaterThan(165.6);
+  expect(d.s).toBeLessThan(170);
+},60_000);
