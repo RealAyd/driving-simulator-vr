@@ -1,0 +1,27 @@
+{
+ "id": "wakefield-4",
+ "ready": true,
+ "check_route": "pass",
+ "km": 5,
+ "known_roads": 59,
+ "known_junctions": 2,
+ "scenarios": 8,
+ "word_checks": "pass",
+ "exits": "pass",
+ "first_exits": "pass",
+ "pull_up_junctions": "pass",
+ "review_sheet": "pass",
+ "explained": [
+  "names \"Select Drive\": not a road in this scene (the gear, not a road)"
+ ],
+ "kerbClear": "pass",
+ "vehicleWays": "pass",
+ "solidWays": "pass",
+ "arrivals": "pass",
+ "in_picture": "pass",
+ "car_line": "pass",
+ "stops": "pass",
+ "alone": "pass",
+ "drives": "pass",
+ "minutes": 12.7
+}

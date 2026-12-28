@@ -185,6 +185,16 @@ describe('two lines on one way in, close together',()=>{
     }
     expect(greens).toBeGreaterThan(100);expect(after).toBeGreaterThan(1);
   });
+  // Ashford, Canterbury Road: one-way beyond a corner of 41°. The second stayed red, 48 s, for the learner let over the first.
+  it.each([[false,true],[true,false]])('round a corner between two roads too, where no other leads there (another: %s)',(another,together)=>{
+    const like=goodmayes.roads.find(r=>r.name&&!r.oneway&&r.lanes.count===2)!,road=(id:string,centreline:Array<{x:number;z:number}>,oneway=false)=>({...structuredClone(like),id,name:id,oneway,ends:undefined,lanes:{...like.lanes,count:2,width:3},centreline});
+    const place={...structuredClone(goodmayes),buildings:[],junctions:[],crossings:[],furniture:[],parkedCars:[],areas:[],
+      roads:[road('main',[{x:0,z:100},{x:0,z:0}]),road('on',[{x:0,z:0},{x:66,z:-75}],true),...another?[road('other',[{x:-100,z:0},{x:0,z:0}],true)]:[]],
+      signals:[{id:'set',kind:'junction',position:{x:0,z:-5},crossings:[],source:'test',stops:[{roadId:'main',along:92,dir:1,line:true},{roadId:'on',along:11,dir:1,line:true}]}]} as unknown as typeof goodmayes;
+    const signals=new TrafficSignals(place),[first,next]=signals.stops as [typeof signals.stops[number],typeof signals.stops[number]];let apart=0,greens=0;
+    for(let t=0;t<200;t+=.1){signals.fixedUpdate(.1);if(first.state==='green'){greens++;if(next.state!=='green')apart++}}
+    expect(greens).toBeGreaterThan(100);expect(apart===0).toBe(together);
+  });
   it('held green for the learner at the first, the second is green as long',()=>{
     const {signals,first,next}=lights(14);signals.hold(first.lane,'green');
     for(let t=0;t<60;t+=.1){signals.fixedUpdate(.1);if(t>20)expect([first.state,next.state]).toEqual(['green','green'])}
