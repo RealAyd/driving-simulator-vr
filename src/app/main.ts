@@ -338,15 +338,18 @@ export async function boot():Promise<void>{
   };
   /** The work is so much of the bar, the first pictures the rest: the first of all takes a slow phone seconds. It comes to 100% as the card goes. */
   const TO_DRAW=92;
-  /** Shows the loading screen (1–100%), lets the browser draw it, runs `work` (which reports as it goes), hides it. */
+  /** What waits for the loading screen to go, in turn. */
+  const whenShown:Array<()=>void>=[];
+  /** Shows the loading screen (1–100%), lets the browser draw it, runs `work` (which reports as it goes), hides it. A drive begun behind it
+   * stands still until it has gone: nothing is asked, said or driven where nobody sees it. */
   const withLoading=async<T,>(text:string,work:(report:Report)=>T|Promise<T>):Promise<T>=>{
-    busyText.textContent=text;busyStep.textContent='';busyBox.hidden=false;
+    busyText.textContent=text;busyStep.textContent='';busyBox.hidden=false;clock.hold('loading');
     await report(1);
     try{
       const result=await work((percent,step)=>report(percent*TO_DRAW/100,step));
       const first=firstDraws.begin();await report(TO_DRAW);await whole(first,share=>void report(TO_DRAW+(100-TO_DRAW)*share));void report(100);
       return result;
-    }finally{busyBox.hidden=true}
+    }finally{busyBox.hidden=true;clock.hold('loading',false);for(const f of whenShown.splice(0))f()}
   };
   /** Above none while a place is being built: the last picture stays behind the loading screen (drawing half a street takes time from it). */
   let laying=0;
@@ -3928,7 +3931,12 @@ export async function boot():Promise<void>{
     decisionPanel.reset();
     decision.runner.begin(decision.practice,from);
     // (The first Scenarios drive: the camera button, and that the driver's seat is there for the choosing.)
-    setTimeout(()=>{if(decision&&!decision.frozen&&session.state==='running'&&!tutorial.active)tutorial.startOnce('scenario-view',SCENARIO_VIEW_TOUR)},1500);
+    // (Still behind the loading screen by then: as that goes, before the driving tour, which waits for it too.)
+    const viewTour=()=>{
+      if(!busyBox.hidden)whenShown.push(viewTour);
+      else if(decision&&!decision.frozen&&session.state==='running'&&!tutorial.active)tutorial.startOnce('scenario-view',SCENARIO_VIEW_TOUR);
+    };
+    setTimeout(viewTour,1500);
     // (Background traffic brought in again round where the car now starts, clear of the junctions in hand.)
     runtime?.traffic?.reset();
     driveView();
