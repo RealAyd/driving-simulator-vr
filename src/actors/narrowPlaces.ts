@@ -379,7 +379,9 @@ export class NarrowPlaces{
         // (With no room beyond it, it is not in line for a turn.)
         // (In line at each of them, not at the first alone: the way back of the learner's own trip past the same parked car came first, and
         // those coming, who take turns at the other, never knew it waited. Plymouth 1: 60 s.)
-        for(const c of chain)if(who==='queue')c.part.place.waits.delete(m.id);
+        // (Nor one that waits for the learner: those ahead of the learner go through before it, and stood for this one, the learner behind
+        // them, while this one stood for the learner. Preston 1: 40 s.)
+        for(const c of chain)if(who==='queue'||who==='learner')c.part.place.waits.delete(m.id);
         else c.part.place.waits.set(m.id,{dir:c.dir,seen:this.tick,time:a.line<4&&m.speed<1?time+this.dt:time});
         return {room:Math.max(0,a.line),who,going,out,places};
       }
