@@ -66,6 +66,9 @@ export const BELVEDERE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Abbey Wood Road (as planned, it cut over the inside corner's pavement and its street name posts).
   shifts:[{from:p(944.2,-255.1),to:p(950.2,-252.8),left:-.6},{from:p(-275.4,-459),to:p(-255.6,-461.7),left:.5},
     {from:p(-996.5,-376),to:p(-984,-391.5),left:2},{from:p(634.4,533.6),to:p(624.6,540.2),left:.4}],
+  // (Left out of Heron Hill into Upper Abbey Road: a bus at the line there, just past a bend, stood with its nose where the car turns in. Each
+  // waited for the other, 47 s.)
+  clear:[{x:530,z:-288,radius:16,from:p(608,-484),to:p(535.3,-289.2)}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     // On the zebra on Woolwich Road, from the pavement on the car's side across to the far one.

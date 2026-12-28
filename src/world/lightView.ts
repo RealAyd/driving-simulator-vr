@@ -91,6 +91,12 @@ export const headOf=(p:{x:number;z:number;stop:LiveStop}):Upright=>({x:p.x,z:p.z
 const IN_A_LANE=3;
 /** Whether an upright hides the near light for a good part of the way in, in any lane. */
 export const hidesInALane=(view:LightView,u:Upright):boolean=>view.lanes?.some(eyes=>hides({...view,eyes},u)>=IN_A_LANE)??false;
+/** Whether what is put up at `at` as one (a sign and its posts) is before the near light for a good part of the way in, in any lane, or before a far one from the line. */
+export const hideTogether=(views:readonly LightView[],at:Vec2,parts:(facing:Vec2)=>readonly Upright[]):boolean=>views.some(v=>{
+  if(Math.hypot(v.light.x-at.x,v.light.z-at.z)>=TO+5)return false;
+  const own=parts({x:Math.sin(v.stop.heading),z:-Math.cos(v.stop.heading)});
+  return (v.lanes?[v.eyes,...v.lanes]:[v.eyes]).some(eyes=>eyes.filter(e=>own.some(u=>hides({...v,eyes:[e]},u)>0)).length>=(v.lanes?IN_A_LANE:1));
+});
 /** Whether a lamp post at `p` does. */
 export const postHidesLight=(views:readonly LightView[],p:Vec2):boolean=>views.some(v=>Math.hypot(v.light.x-p.x,v.light.z-p.z)<TO+5&&
   hidesInALane(v,{x:p.x,z:p.z,half:.09,from:0,to:6,normal:{x:Math.sin(v.stop.heading),z:-Math.cos(v.stop.heading)}}));
