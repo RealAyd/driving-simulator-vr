@@ -36,10 +36,10 @@ if(process.argv[5]==='each'){
   const all=process.argv[3].split(','),tests=all.filter(d=>!d.includes(':')),runs=all.filter(d=>d.includes(':')).map(d=>d.split(':')).map(([id,p])=>({tool:'drives',cmd:`ROUTES=${id} npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=7200000 -t '${p==='skip'?'with Skip ahead':`pattern ${p}\\)`}'`})),n=Math.ceil(runs.length/3);
   console.log(JSON.stringify([...Array.from({length:n},(_,k)=>({name:`each-${k+1}`,browser:false,run:runs.filter((_,i)=>i%n===k)})),...tests.map(f=>({name:`browser-${f}`,browser:true,run:[{tool:'browser',cmd:`npx playwright test ${f}`}]}))]));process.exit(0);
 }
-// (`sets` for the others: these routes alone, in every pattern, six to a machine: new ones, soon known. `browser+sets`: the browser suite before them.)
-if(/^(browser\+)?sets$/.test(process.argv[5]??'')){
-  const all=process.argv[3].split(','),six=Array.from({length:Math.ceil(all.length/6)},(_,k)=>all.slice(6*k,6*k+6));
-  console.log(JSON.stringify([...process.argv[5]==='sets'?[]:PARTS.filter(p=>p.browser).map(p=>({name:p.name,browser:true,run:p.run})),...six.map((ids,k)=>({name:`sets-${k+1}`,browser:false,run:[0,1,2].map(j=>ids.slice(2*j,2*j+2)).filter(two=>two.length).map(two=>({tool:'drives',cmd:`ROUTES=${two.join(',')} npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=7200000`}))}))]));process.exit(0);
+// (`sets` for the others: these routes alone, in every pattern, six to a machine: new ones, soon known. `sets3`: three to a machine. `browser+sets`: the browser suite before them.)
+if(/^(browser\+)?sets3?$/.test(process.argv[5]??'')){
+  const all=process.argv[3].split(','),n=process.argv[5].endsWith('3')?3:6,six=Array.from({length:Math.ceil(all.length/n)},(_,k)=>all.slice(n*k,n*k+n));
+  console.log(JSON.stringify([...process.argv[5].startsWith('sets')?[]:PARTS.filter(p=>p.browser).map(p=>({name:p.name,browser:true,run:p.run})),...six.map((ids,k)=>({name:`sets-${k+1}`,browser:false,run:[0,1,2].map(j=>ids.slice(n/3*j,n/3*j+n/3)).filter(two=>two.length).map(two=>({tool:'drives',cmd:`ROUTES=${two.join(',')} npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=7200000`}))}))]));process.exit(0);
 }
 // (`final` for the others: every set once in pattern 14 and once in pattern 4, the named sets' own drives, the browser suite, and then Skip ahead.)
 if(process.argv[5]==='final'){
