@@ -673,5 +673,6 @@
   "annick-road-964725583": {"node": 8923587967, "along": 1.6, "long": 12.8, "lights": "alone"},
   "kingsley-road-4759551": {"node": 14163525826, "along": 6.5, "long": 18.5, "lights": "alone"},
   "twickenham-road-609642681": {"node": 4810135354, "along": 4.1, "long": 12.6, "lights": "out"},
-  "london-road-1018620659": {"node": 249564357, "along": 26.7, "long": 29.8, "lights": "alone"}
+  "london-road-1018620659": {"node": 249564357, "along": 26.7, "long": 29.8, "lights": "alone"},
+  "oxenholme-road-100116882": {"node": 5582117794, "along": 7.2, "long": 181.6, "lights": "out"}
 }
