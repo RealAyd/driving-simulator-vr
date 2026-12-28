@@ -169,7 +169,7 @@ export class RoadGround{
       this.put(road,{at,tarmac:[],parts:rings.map(ring=>({part:'tarmac' as const,y:road.surfaceHeight,ring})),kerbs:[]});
     }
     const ends=crossingEnds(location);
-    this.paving=ends.filter(e=>e.raised).flatMap(e=>e.rings.map(ring=>({ring,...box(ring),asked:0})));
+    this.paving=[...new Set(ends.filter(e=>e.raised).flatMap(e=>e.rings))].map(ring=>({ring,...box(ring),asked:0}));
     for(const i of trafficIslands(location))this.trafficIsland(i);
     for(const {at,ring,road} of filledSlivers(location)){
       this.lay(ring);
@@ -204,7 +204,9 @@ export class RoadGround{
       const owner=arms[0]!.road,list=this.joints.get(owner);
       if(list)list.push(...joints);else this.joints.set(owner,joints);
     }
-    for(const e of ends)this.crossingEnd(e);
+    // (The ways between two ends once, not from both.)
+    const paved=new Set<Vec2[]>();
+    for(const e of ends){this.crossingEnd({...e,rings:e.rings.filter(r=>!paved.has(r))});for(const r of e.rings)paved.add(r)}
   }
 
   /** The paving at a crossing's end, level with the road: what no road takes of it, cut through raised grass, a kerb down both sides. */
@@ -497,6 +499,19 @@ export class RoadGround{
   private thin({a,b,out}:KerbFace):boolean{
     const x=b.x-a.x,z=b.z-a.z,l=Math.hypot(x,z)||1,road=(t:number,back:number)=>this.bare(a.x+x*t-out.x*back,a.z+z*t-out.z*back);
     return [.1,.5,.9].every(t=>road(t,THIN))||l<NARROW&&road(-AROUND/l,AROUND)&&road(1+AROUND/l,AROUND);
+  }
+
+  /** The squares of this size that a road's pieces are in, from and to: also those of an island or a corner laid with it, which may reach
+   * further than the road itself. */
+  squares(road:Road,size:number):{i0:number;i1:number;j0:number;j1:number}{
+    const m=roadHalfWidth(road)+Math.max(road.pavementWidth,...(road.pavementProfile??[]).flatMap(p=>[p.left,p.right]))+1,k=(v:number)=>Math.floor(v/size);
+    const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z);
+    const out={i0:k(Math.min(...xs)-m),i1:k(Math.max(...xs)+m),j0:k(Math.min(...zs)-m),j1:k(Math.max(...zs)+m)};
+    for(const {at} of this.joints.get(road)??[]){
+      const i=k(at.x),j=k(at.z);
+      out.i0=Math.min(out.i0,i);out.i1=Math.max(out.i1,i);out.j0=Math.min(out.j0,j);out.j1=Math.max(out.j1,j);
+    }
+    return out;
   }
 
   of(road:Road,here:((x:number,z:number)=>boolean)|null=null,longest=Infinity):GroundPieces{

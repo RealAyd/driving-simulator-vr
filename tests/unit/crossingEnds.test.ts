@@ -35,12 +35,12 @@ it('the way over a dual carriageway is paved in the middle, level with the road,
 },60_000);
 
 it('a crossing that comes on to a traffic island\'s grass is paved there, as high as the grass and in its place',async()=>{
-  // (Right over it to the crossing on the other side in Chesterfield; a landing in Sheffield; two landings joined in St Helens; a way aside in Wolverhampton.)
-  for(const [scene,id,way] of [['chesterfield-route-2','signal-7529362066',1],['sheffield-middlewood-road-route-1','signal-4313778388',1],['st-helens-liverpool-routes','signal-1662586521',2],['wolverhampton-route-1','signal-1635409844',3]] as const){
+  // (Right over it to the crossing on the other side in Chesterfield; a landing in Sheffield; one piece round two landings in St Helens; a way aside in Wolverhampton.)
+  for(const [scene,id,way,joined] of [['chesterfield-route-2','signal-7529362066',1,true],['sheffield-middlewood-road-route-1','signal-4313778388',1,false],['st-helens-liverpool-routes','signal-1662586521',1,true],['wolverhampton-route-1','signal-1635409844',3,true]] as const){
     const l=await place(scene),end=crossingEnds(l).find(e=>e.id===id&&e.raised)!;
     expect(end,scene).toBeDefined();
     expect(Math.min(end.rings.length,3),scene).toBe(way);
-    expect(!!end.to,scene).toBe(way>1);
+    expect(!!end.to,scene).toBe(joined);
     // (People walk there at the height of the grass, and so do they now.)
     expect(surfaceAt(l,end.at.x,end.at.z)?.kind,scene).toBe('island');
     const ground=new RoadGround(l),laid=l.roads.flatMap(r=>ground.of(r).patches).filter(p=>Math.hypot(p.ring[0]!.x-end.at.x,p.ring[0]!.z-end.at.z)<40),high=(p:Vec2)=>laid.filter(q=>(q.part==='grass'||q.part==='pavement')&&insidePolygon(p,q.ring));

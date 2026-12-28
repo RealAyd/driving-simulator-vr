@@ -17,6 +17,9 @@ if(!folder){console.log('node tools/centres/rest_crossings.mjs <folder with the 
  * stands where people walk on. */
 const LOOK=new Set(`346316383 346316387 20943930 11729626766 3191021807 6661647108 14269525056 2130915430 12304619272 12304619273 4604611830 4604611831
   10052038405 14367889809 7274257358 411498609 71824742 33249327 9210796656 3920894528 3920894518 11300417101 972616947 31014888 1813517744 1813517747 11300417105 2037495672 2578163247 411498612 12304293388`.split(/\s+/));
+/** With these the everyday traffic of one drive comes in another order and knots at a junction further on (Derby, Alvaston 2): not until that
+ * is mended. */
+const KNOT=new Set(['13955639418','391670129','836518997']);
 /** With an end that runs on to a road where there is no crossing (often the other half is one of those left for later): not yet. */
 const HALF=new Set(`
   30190134 31472871 60705921 265055271 292623067 322850256 381948199 410163693 1056724863 1224191791 1369449560 1439299034
@@ -49,6 +52,7 @@ for(const f of fs.readdirSync('public/scenes').filter(f=>f.endsWith('.json.gz'))
   for(const [n,{r,s,long,x,z}] of [...found].sort((a,b)=>b[1].foot-a[1].foot)){
     const u=spot(r.id,s),say=k=>{kinds[k]=(kinds[k]??0)+1};
     if(LOOK.has(n)){say('later: to be looked at');continue}
+    if(KNOT.has(n)){say('later: the traffic knots');continue}
     if([[s,r.centreline[0]],[long-s,r.centreline.at(-1)]].some(([to,e])=>to<EDGE&&!place.roads.some(o=>o!==r&&o.centreline.some(p=>Math.hypot(p.x-e.x,p.z-e.z)<1)))){say('at the edge of the place');continue}
     if(HALF.has(n)){say('later: an end is on no pavement');continue}
     if(crossings.some(c=>Math.hypot(c.x-x,c.z-z)<NEAR&&Math.abs(c.dx*u.dx+c.dz*u.dz)>.8)){say('another is there');continue}

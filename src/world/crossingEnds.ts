@@ -11,8 +11,8 @@ import {insidePolygon,pointAtAlong,roadHalfWidth,surfaceAt} from './roadGeometry
  * knows nothing of it.
  */
 export interface CrossingEnd{id:string;road:Road;side:1|-1;at:Vec2;
-  /** The paving, in pieces with no inside corners, the first at the crossing's own end; what a road or an island takes of it is cut
-   * off where it is laid. */
+  /** The paving, in pieces with no inside corners; what a road or an island takes of it is cut off where it is laid. Two ends with a way
+   * between them have the same pieces. */
   rings:Vec2[][];
   /** On a traffic island or a roundabout's: as high as its grass. */
   raised:boolean;
@@ -20,6 +20,8 @@ export interface CrossingEnd{id:string;road:Road;side:1|-1;at:Vec2;
   to?:string}
 export interface Crossed{id:string;roadId:string;along:number;width:number}
 
+/** The paving begins this far under the kerb (metres). */
+const KERB=.1;
 /** The widest ground paved all the way over; how deep a landing is; the widest traffic island paved right over where no other crossing
  * faces this one, and how far apart two crossings on to one are joined straight over its grass at most; looked for this often; and what is under a crossing's end when it
  * needs none, looked at this far past the kerb (metres). */
@@ -37,6 +39,12 @@ function near(shape:readonly Vec2[],p:Vec2,far:number):boolean{
 }
 const area=(ring:readonly Vec2[])=>ring.reduce((n,p,i)=>{const q=ring[(i+1)%ring.length]!;return n+p.x*q.z-q.x*p.z},0)/2;
 const facing=(ring:Vec2[])=>area(ring)<0?[...ring].reverse():ring;
+/** The outline round some places, with no inside corners. */
+function around(places:readonly Vec2[]):Vec2[]{
+  const all=[...places].sort((a,b)=>a.x-b.x||a.z-b.z),turn=(a:Vec2,b:Vec2,c:Vec2)=>(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
+  const half=(of:readonly Vec2[])=>{const out:Vec2[]=[];for(const p of of){while(out.length>1&&turn(out[out.length-2]!,out[out.length-1]!,p)<=1e-6)out.pop();out.push(p)}out.pop();return out};
+  return facing([...half(all),...half([...all].reverse())]);
+}
 
 /** Every crossing marked on the road: those the map has, and the studs at lights in mid-road where it has none. */
 export const marked=(location:Location):Crossed[]=>[...location.crossings,...location.signals.flatMap(g=>(g.studs??[]).map((c,i)=>({...c,id:`${g.id}-studs-${i}`})))];
@@ -68,21 +76,26 @@ export function crossingEnds(location:Location):readonly CrossingEnd[]{
     for(const side of [-1,1] as const){
       const at=(out:number,on=0):Vec2=>({x:p.x-d.z*side*(half+out)+d.x*on,z:p.z+d.x*side*(half+out)+d.z*on});
       const foot=FOOT.map(o=>under(at(o)));
-      if(foot[0]!=='grass'||foot.includes('foot'))continue;
+      // (Where the kerb is only just further out than the road's own, on a bend: from there.)
+      const first=foot[0]==='road'&&foot[1]==='grass'?1:0;
+      if(foot[first]!=='grass'||foot.includes('foot'))continue;
       // As far as the ground is grass, along its middle and both its sides; and a little on, under the next kerb or to be cut by the next road.
-      const reach=(on:number)=>{for(let o=EVERY;o<=WIDEST;o+=EVERY){const u=under(at(o,on));if(u!=='grass')return {o,u}}return null};
+      const reach=(on:number)=>{for(let o=first?FOOT[1]:EVERY;o<=WIDEST;o+=EVERY){const u=under(at(o,on));if(u!=='grass')return {o,u}}return null};
       const ways=[-c.width/2,0,c.width/2].map(reach),over=ways[1],deep=over&&over.u!=='other'?Math.max(...ways.map(w=>w&&w.u!=='other'?w.o:0)):Math.min(LANDING,...ways.map(w=>w?.u==='other'?w.o-EVERY:LANDING));
-      const o=at(FOOT[0]),raised=surfaceAt(location,o.x,o.z)?.kind==='island';
+      const o=at(FOOT[first]!),raised=surfaceAt(location,o.x,o.z)?.kind==='island';
       if(deep>=EVERY)ends.push({c,road,side,d,at,deep,meets:over?.u==='road'||raised,raised});
     }
   }
-  const all=ends.map((e):CrossingEnd=>{
-    const box=(deep:number)=>facing([e.at(-.1,-e.c.width/2),e.at(deep,-e.c.width/2),e.at(deep,e.c.width/2),e.at(-.1,e.c.width/2)]);
-    const faced=e.meets?opposite(e,ends):null,other=faced&&faced.on>ASIDE.from?faced.end:null,under=looker(e.at(0),ASIDE.to+WIDEST);
+  const ways=new Map<End,{way:Way;to:End}>(),all=ends.map((e):CrossingEnd=>{
+    const box=(deep:number)=>facing([e.at(-KERB,-e.c.width/2),e.at(deep,-e.c.width/2),e.at(deep,e.c.width/2),e.at(-KERB,e.c.width/2)]);
+    const faced=e.meets?opposite(e,ends):null,other=faced&&faced.end,under=looker(e.at(0),ASIDE.to+WIDEST);
     // (Straight over a traffic island only where it is narrow, or the other half's crossing is there; else a landing, and a way from it.)
-    const deep=e.raised&&e.deep>OVER&&!(faced&&!other)?LANDING:e.deep;
-    const way=other&&aside(e,other,under)||(e.raised&&deep<=LANDING?over({...e,deep},ends,under):null);
-    return {id:e.c.id,road:e.road,side:e.side,at:e.at(Math.min(deep,way?way.own:deep)/2),rings:way?[box(way.own),...way.rings]:[box(deep)],raised:e.raised,...(way?{to:way.to.c.id}:{})};
+    const deep=e.raised&&e.deep>OVER&&!(faced&&faced.on<=ASIDE.from)?LANDING:e.deep;
+    // (Two ends that go to one another have the one way between them.)
+    const back=other&&ways.get(other)?.to===e?ways.get(other)!.way:null;
+    const way=back??(faced&&other?faced.on>ASIDE.from?aside(e,other,under):straight(e,other):null)??(e.raised&&deep<=LANDING?over({...e,deep},ends,under):null);
+    if(way)ways.set(e,{way,to:way.ends[0]===e||way.ends[0].c===e.c&&way.ends[0].side===e.side?way.ends[1]:way.ends[0]});
+    return {id:e.c.id,road:e.road,side:e.side,at:e.at(Math.min(deep,way?way.own:deep)/2),rings:way?way.rings:[box(deep)],raised:e.raised,...(way?{to:ways.get(e)!.to.c.id}:{})};
   });
   known.set(location.roads,{crossings:location.crossings,areas:location.areas,all});
   return all;
@@ -110,38 +123,57 @@ function opposite(e:End,ends:readonly End[]):{end:End;on:number}|null{
   return best&&{end:best,on:least};
 }
 
-interface Way{own:number;rings:Vec2[][];to:End}
-/** The way between two ends over the grass between their roads: how deep the first's own paving is then, and the pieces from it to the
- * other's. Null where the grass does not go all the way, or leaves no room for one. */
+/** The paving that two ends share: its pieces, how deep it is at the ends at least, and which they are. */
+interface Way{own:number;rings:Vec2[][];ends:[End,End]}
+/** Two crossings that face one another: one piece from kerb to kerb, straight at its sides where they are not quite in line. */
+function straight(e:End,o:End):Way{
+  const mouth=(q:End)=>[-1,1].map(k=>q.at(-KERB,k*q.c.width/2));
+  return {own:Math.min(e.deep,o.deep),rings:[around([...mouth(e),...mouth(o)])],ends:[e,o]};
+}
+/** The way between two ends over the grass between their roads: the first's own paving, the way, and the other's, each as far as the way's
+ * other side, so that their edges meet. Null where the grass does not go all the way, or leaves no room for one. */
 function aside(e:End,o:End,under:(q:Vec2)=>Under):Way|null{
-  const a=e.at(e.deep/2),b=o.at(o.deep/2),l=Math.hypot(b.x-a.x,b.z-a.z),on=Math.sign((b.x-a.x)*e.d.x+(b.z-a.z)*e.d.z)||1,back=e.c.width/2,past=o.c.width/2;
-  const long=Math.abs((b.x-a.x)*e.d.x+(b.z-a.z)*e.d.z),n=Math.max(2,Math.ceil((long+back+past)/ASIDE.piece)),out={x:-e.d.z*e.side,z:e.d.x*e.side};
-  if(l<.1)return null;
-  const cuts:Array<[Vec2,Vec2]>=[];
-  let own=e.deep;
-  for(let k=0;k<=n;k++){
-    const s=-back+(long+back+past)*k/n,t=Math.max(0,Math.min(1,s/long));
+  const a=e.at(e.deep/2),b=o.at(o.deep/2),on=Math.sign((b.x-a.x)*e.d.x+(b.z-a.z)*e.d.z)||1,back=e.c.width/2,past=o.c.width/2;
+  const long=Math.abs((b.x-a.x)*e.d.x+(b.z-a.z)*e.d.z),out={x:-e.d.z*e.side,z:e.d.x*e.side};
+  if(long<.1)return null;
+  // (Cut at the sides of both crossings, and every piece's length between them.)
+  const from=Math.min(back,long-past),to=Math.max(back,long-past),n=Math.max(1,Math.ceil((to-from)/ASIDE.piece));
+  const at=[-back,...Array.from({length:n+1},(_,k)=>from+(to-from)*k/n).filter(s=>s>-back+.05&&s<long+past-.05),long+past];
+  const rooms:Array<{m:Vec2;near:number;far:number}>=[];
+  for(const s of at){
+    const t=Math.max(0,Math.min(1,s/long));
     // (Between the two middles, as far along as this; straight on past them.)
     const m={x:a.x+(b.x-a.x)*t+e.d.x*on*(s-t*long),z:a.z+(b.z-a.z)*t+e.d.z*on*(s-t*long)};
     if(under(m)!=='grass')return null;
     const edge=(way:number)=>{for(let w=.1;w<=WIDEST;w+=.1){const u=under({x:m.x+out.x*way*w,z:m.z+out.z*way*w});if(u!=='grass')return u==='road'?w:null}return null};
     const near=edge(-1),far=edge(1);
     if(near===null||far===null)return null;
-    const spare=near+far-2*ASIDE.edge>=ASIDE.roomy?ASIDE.edge:ASIDE.tight,lo=-near+spare,hi=far-spare;
-    if(hi-lo<ASIDE.least)return null;
-    const c=(lo+hi)/2,w=Math.min(ASIDE.wide,hi-lo)/2,at=(v:number):Vec2=>({x:m.x+out.x*v,z:m.z+out.z*v});
-    cuts.push([at(c-w),at(c+w)]);
-    // (The crossing's own paving goes as far as the way's other side.)
-    if(s<=back)own=Math.min(own,(m.x+out.x*(c+w)-e.at(0).x)*out.x+(m.z+out.z*(c+w)-e.at(0).z)*out.z);
+    rooms.push({m,near,far});
   }
-  const rings:Vec2[][]=[];
-  for(let k=0;k<n;k++)rings.push(facing([cuts[k]![0],cuts[k+1]![0],cuts[k+1]![1],cuts[k]![1]]));
-  return own<ASIDE.least?null:{own,rings,to:o};
+  // (The same grass left beside it all the way.)
+  const spare=rooms.every(r=>r.near+r.far-2*ASIDE.edge>=ASIDE.roomy)?ASIDE.edge:ASIDE.tight,wide=Math.min(ASIDE.wide,...rooms.map(r=>r.near+r.far-2*spare));
+  if(wide<ASIDE.least)return null;
+  const cuts=rooms.map(({m,near,far}):[Vec2,Vec2]=>{const c=(far-near)/2,p=(v:number)=>({x:m.x+out.x*v,z:m.z+out.z*v});return [p(c-wide/2),p(c+wide/2)]});
+  const deep=(q:End,p:Vec2)=>{const k=q.at(0);return ((p.x-k.x)*-q.d.z+(p.z-k.z)*q.d.x)*q.side};
+  // Each crossing's own paving: from its kerb to the way's other side, where the way passes its sides.
+  const near=(s:number)=>cuts[at.reduce((k,v,i)=>Math.abs(v-s)<Math.abs(at[k]!-s)?i:k,0)]!;
+  const own=(q:End,side:0|1,...along:number[])=>{const edge=along.map(s=>near(s)[side]);return {ring:around([...[-1,1].map(k=>q.at(-KERB,k*q.c.width/2)),...edge]),deep:Math.min(...edge.map(p=>deep(q,p)))}};
+  const mine=own(e,1,-back,back),its=own(o,0,long-past,long+past);
+  // (The way ends along the crossings' own sides, not square across: no tooth where they are not quite in line.)
+  const ending=(q:End,k:number,side:0|1)=>{
+    const cut=cuts[k]!,c=cut[side],corner=[-1,1].map(w=>q.at(-KERB,w*q.c.width/2)).reduce((m,p)=>Math.hypot(p.x-c.x,p.z-c.z)<Math.hypot(m.x-c.x,m.z-c.z)?p:m);
+    const x=c.x-corner.x,z=c.z-corner.z,l=x*x+z*z||1,f=cut[1-side]!,t=Math.max(0,Math.min(1,((f.x-corner.x)*x+(f.z-corner.z)*z)/l));
+    cut[1-side]={x:corner.x+x*t,z:corner.z+z*t};
+  };
+  ending(e,0,1);ending(o,cuts.length-1,0);
+  const rings=cuts.slice(1).map((c,k)=>around([...cuts[k]!,...c]));
+  return Math.min(mine.deep,its.deep)<ASIDE.least?null:{own:Math.min(mine.deep,its.deep),rings:[mine.ring,...rings,its.ring],ends:[e,o]};
 }
 
-/** The way from a landing on a traffic island straight over its grass to the landing of the nearest other crossing that comes on to it. */
+/** The way from a landing on a traffic island over its grass to the landing of the nearest other crossing that comes on to it: one piece
+ * round the two, with straight sides. */
 function over(e:End,ends:readonly End[],under:(q:Vec2)=>Under):Way|null{
-  const a=e.at(e.deep*.7);
+  const box=(q:End)=>{const deep=Math.min(LANDING,q.deep);return [q.at(-KERB,-q.c.width/2),q.at(deep,-q.c.width/2),q.at(deep,q.c.width/2),q.at(-KERB,q.c.width/2)]},a=e.at(Math.min(LANDING,e.deep)*.7);
   let best:Way|null=null,least=JOINED;
   for(const o of ends){
     if(o.road===e.road||!o.raised)continue;
@@ -150,7 +182,7 @@ function over(e:End,ends:readonly End[],under:(q:Vec2)=>Under):Way|null{
     const w=Math.min(ASIDE.wide,e.c.width,o.c.width)/2,x=(b.x-a.x)/l,z=(b.z-a.z)/l,at=(t:number,v:number):Vec2=>({x:a.x+x*t-z*v,z:a.z+z*t+x*v}),n=Math.ceil(l/.5);
     if(!Array.from({length:n+1},(_,k)=>l*k/n).every(t=>[-w,0,w].every(v=>{const u=under(at(t,v));return u==='grass'||u==='road'&&v!==0&&(t<w||t>l-w)})))continue;
     // (Its corners at the landings may reach over the kerb: what the road takes of it is cut off.)
-    least=l;best={own:e.deep,rings:[facing([at(0,-w),at(l,-w),at(l,w),at(0,w)])],to:o};
+    least=l;best={own:Math.min(LANDING,e.deep),rings:[around([...box(e),...box(o)])],ends:[e,o]};
   }
   return best;
 }
