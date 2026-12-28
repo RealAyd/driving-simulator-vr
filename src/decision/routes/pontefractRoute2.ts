@@ -82,7 +82,8 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(352.9,115.3),
       starts:[{actor:'turning-car',at:p(352.9,115.3),delay:0}],
       endAt:p(381.4,151.0),
-      quiet:[{x:351,z:146,radius:16},{x:290,z:140,radius:24},{x:326,z:147,radius:22},{x:370,z:150,radius:22},{x:350,z:118,radius:14}],
+      // (And further up Whistler Drive to the left: one was passing the junction as the question came.)
+      quiet:[{x:351,z:146,radius:16},{x:290,z:140,radius:24},{x:326,z:147,radius:22},{x:370,z:150,radius:22},{x:405,z:152,radius:20},{x:350,z:118,radius:14}],
       place:{
         line:{pause:{kind:'stop',at:p(351.6,141.8)},when:{actor:'turning-car',at:p(331.2,142.9)},frame:{yaw:-70,pitch:32},
           state:'At the end of the test centre\'s way out, at the edge of Whistler Drive.'},
