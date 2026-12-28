@@ -101,12 +101,13 @@ import {RouteSummary} from '../assessment/routeSummary';
 import {ViewPracticeSummary} from '../assessment/viewPractice';
 import {STEERING_RATIO,buildCockpit} from '../cockpit/cockpitModel';
 import {ALL_MIRRORS,Mirror} from '../cockpit/mirror';
+import {inMirrors,outline} from '../cockpit/watched';
 import {lookDone,sweepFor,sweepKind,sweepPlan,type SweepUser} from '../cockpit/lookAround';
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
 import {DriverHead,SHOULDER_POINTS} from '../cockpit/seat';
 import {warmUp} from '../engine/warm';
 import {applyPose,configureScene,groundAt,onGround,setGround} from '../engine/babylonAdapter';
-import {Camera,Engine,FreeCamera,Matrix,Quaternion,Scene,TransformNode,Vector3} from '../engine/babylon';
+import {Camera,Engine,FreeCamera,Frustum,Matrix,Quaternion,Scene,TransformNode,Vector3} from '../engine/babylon';
 import {BodyMotion} from '../cockpit/bodyMotion';
 import {FixedStepClock} from '../engine/clock';
 import {PerfProbe} from '../engine/perfProbe';
@@ -3844,6 +3845,14 @@ export async function boot():Promise<void>{
     trafficWay:id=>runtime?.traffic?.way(id)??[],
     waveOn:id=>runtime?.traffic?.waveOn(id),
     retire:(id,inView,by)=>runtime?.traffic?.retire(id,inView,by),
+    watched:id=>{
+      const cars=(runtime?.traffic?.cars??[]).filter(c=>c.visible),c=cars.find(q=>q.id===id);
+      // (In a headset or a phone viewer the head turns any way.)
+      if(!c||viewer.active||xr.active)return true;
+      const at=(q:typeof c)=>({x:q.pose.position.x,z:q.pose.position.z,heading:q.pose.heading,halfWidth:q.halfWidth,halfLength:q.halfLength}),planes=Frustum.GetPlanes(camera.getTransformationMatrix());
+      if(outline(at(c)).some(p=>[.2,1.6,3].some(y=>planes.every(q=>q.dotCoordinate(new Vector3(p.x,c.pose.position.y+y,p.z))>=0))))return true;
+      return !behind&&inMirrors(vehicle.pose,at(c),cars.filter(q=>q!==c).map(at));
+    },
     signals:()=>runtime?.trafficSignals?.stops??[],
     lightHead:at=>{
       const near=<T extends {x:number;z:number}>(list:readonly T[],p:{x:number;z:number},far:number)=>list.reduce<{t:T;d:number}|null>((b,t)=>{const d=Math.hypot(t.x-p.x,t.z-p.z);return d<far&&(!b||d<b.d)?{t,d}:b},null)?.t??null;
