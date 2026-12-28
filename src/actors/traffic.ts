@@ -1883,8 +1883,11 @@ export class Traffic implements SimModule{
       const same:Array<{along:number;back:number;speed:number}>=[];
       for(const o of this.drivers){
         if(o===d||!o.car.visible||o.car.kind==='cycle')continue;
-        const dx=o.car.pose.position.x-pos.x,dz=o.car.pose.position.z-pos.z,along=dx*fwd.x+dz*fwd.z;
-        if(along<=0||along>90||Math.abs(dx*fwd.z-dz*fwd.x)>3.5||Math.sin(o.car.pose.heading)*fwd.x-Math.cos(o.car.pose.heading)*fwd.z<.5)continue;
+        // (On this road, along it: straight ahead, a queue round a bend in it was not seen, and one more went in between two narrow
+        // places where there was no room left. Craigavon 1, Charlestown Road.)
+        const dx=o.car.pose.position.x-pos.x,dz=o.car.pose.position.z-pos.z,here=!!d.leg.road&&o.leg.road===d.leg.road&&o.leg.dir===d.leg.dir;
+        const along=here?d.leg.dir*(o.leg.endAlong!-d.leg.endAlong!)-(o.leg.lengths.at(-1)!-o.s)+left:dx*fwd.x+dz*fwd.z;
+        if(along<=0||along>90||!here&&(Math.abs(dx*fwd.z-dz*fwd.x)>3.5||Math.sin(o.car.pose.heading)*fwd.x-Math.cos(o.car.pose.heading)*fwd.z<.5))continue;
         same.push({along,back:along-o.car.halfLength,speed:o.car.speed});
         if(o.car.speed<1)back=Math.min(back,along-o.car.halfLength);
       }
