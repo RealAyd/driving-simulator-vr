@@ -46,7 +46,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Stambourne Way.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
   'glebe-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-457.6,-413.9)},when:{actor:'lights-car',at:p(-453.8,-441.7)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right on to Glebe Way. The lights are green.'}}
+    state:'Waiting in the junction to turn right on to Glebe Way. The light behind you is green.'}}
 };
 
 export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
