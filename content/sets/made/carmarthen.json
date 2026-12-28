@@ -2,8 +2,8 @@
  "centre": "carmarthen",
  "scene": "carmarthen-route-1",
  "had": 1,
- "made": 3,
- "sevens": 2,
+ "made": 2,
+ "sevens": 1,
  "cars": [],
  "left": [
   {
@@ -35,6 +35,10 @@
     "faulty": 66
    },
    "tries": 1
+  },
+  {
+   "set": "carmarthen-3",
+   "why": "taken out after it was made: five kinds of question, where a set has six"
   }
  ],
  "minutes": 142,
