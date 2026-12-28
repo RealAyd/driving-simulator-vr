@@ -1,7 +1,7 @@
-commit b1840651e54539137bdc3bc5bf83f2498bb275ae
+commit 0b9d8951a322556530c88e3c9b9d928a9c546c41
 before 449e171286fda85e5579d39e09cd099a6cc01d0f
-routes bradford-thornbury-2,aberystwyth-park-avenue-5,duns-3,barnstaple-4,chester-1,goodmayes-london-3,goodmayes-london-4,ballater-6,widnes-3,widnes-5
+routes swindon-6,guildford-3,goodmayes-london-2,nottingham-colwick-2,nottingham-colwick-3,golspie-4,golspie-6,livingston-3,oswestry-4,oswestry-6,rhyl-1,edinburgh-currie-4,lichfield-5
 checks 0
 others round
-machines 4
-note ten mended sets in patterns 4 and 14 and with Skip ahead, beside the last round
+machines 5
+note mended sets in patterns 4 and 14 and with Skip ahead, beside the last round
