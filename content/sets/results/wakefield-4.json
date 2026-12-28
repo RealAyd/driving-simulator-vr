@@ -2,8 +2,8 @@
  "id": "wakefield-4",
  "ready": true,
  "check_route": "pass",
- "km": 7.1,
- "known_roads": 55,
+ "km": 5,
+ "known_roads": 59,
  "known_junctions": 2,
  "scenarios": 8,
  "word_checks": "pass",
@@ -29,6 +29,5 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 2.4,
- "code": "3ac13b6a1b63eee34b95b81612ccfc82ac743b90"
+ "minutes": 22.3
 }
