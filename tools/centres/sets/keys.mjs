@@ -11,3 +11,5 @@ export function tidy(key){
   else if(n===5&&/^-?\d+$/.test(p[4]))p[4]=round(p[4],12);
   return p.join('|');
 }
+/** What the words call the road turned into: where it has the name of the one the car is on, no sentence names one road twice. */
+export const turnedInto=(from,to)=>to===from?'the side road':to;
