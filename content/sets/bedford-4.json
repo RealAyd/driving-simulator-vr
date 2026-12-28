@@ -59,7 +59,7 @@
       "where": "The end of Plover Way, left on to Curlew Crescent",
       "instruction": "At the end of the road, turn left, please.",
       "instructAt": [216.3,-421.8],
-      "starts": [["curlew-left-car",216.3,-421.8,0]],
+      "starts": [["curlew-left-car",216.3,-421.8,7]],
       "endAt": [167.6,-481.8],
       "quiet": [[211,-501,18],[226,-518,14]],
       "place": {"approach":{"pause":["stop",211,-500.8],"when":["curlew-left-car",225.8,-518.1],"frame":[-45,40],"state":"At the end of Plover Way, at the edge of Curlew Crescent."},"clear":{"pause":["stop",211,-500.8],"when":["curlew-left-car",181,-489.5],"frame":[10,26],"state":"Still at the give way line."}},
