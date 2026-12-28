@@ -23,12 +23,14 @@ if [ ! -e "$out/tree/node_modules" ]; then
 fi
 python3 "$here/checks.py" "$out/tree"
 touch "$out/drives.txt"
-while read -r set _; do for k in ${KINDS:-p4 p14 skip own}; do [ -z "$set" ] || grep -q "^[A-Z]* *$set $k |" "$out/drives.txt" || echo "$set $k"; done; done < "$list" > "$out/todo"
+# (What could not be driven is tried again.)
+sed -i "/^NOT /d" "$out/drives.txt"
+while read -r set _; do for k in ${KINDS:-p4 p14 skip own}; do [ -z "$set" ] || grep -Eq "^(ok|RED) +$set $k [|]" "$out/drives.txt" || echo "$set $k"; done; done < "$list" > "$out/todo"
 echo "$(wc -l < "$out/todo") drives to do, $at at once"
 export out
 xargs -r -P"$at" -L1 bash -c '
   was=$SECONDS; cd "$out/tree"
   ROUND_SET=$0 ROUND_KIND=$1 ROUND_OUT="$out/logs/$0-$1.line" npx vitest run tests/unit/zz-round.test.ts --testTimeout=5400000 > "$out/logs/$0-$1.log" 2>&1 || true
-  if [ -s "$out/logs/$0-$1.line" ]; then line="$(cat "$out/logs/$0-$1.line")"; cat "$out/logs/$0-$1.line.json" >> "$out/rows.jsonl"; rm -f "$out/logs/$0-$1.line" "$out/logs/$0-$1.line.json" "$out/logs/$0-$1.log"; else line="RED $0 $1 | NOT DRIVEN: $(grep -m1 -E "Error" "$out/logs/$0-$1.log" | cut -c1-200)"; fi
+  if [ -s "$out/logs/$0-$1.line" ]; then line="$(cat "$out/logs/$0-$1.line")"; cat "$out/logs/$0-$1.line.json" >> "$out/rows.jsonl"; rm -f "$out/logs/$0-$1.line" "$out/logs/$0-$1.line.json" "$out/logs/$0-$1.log"; else line="NOT $0 $1 | NOT DRIVEN: $(grep -m1 -E "Error" "$out/logs/$0-$1.log" | cut -c1-200)"; fi
   echo "$line | took $((SECONDS-was)) s" | tee -a "$out/drives.txt"' < "$out/todo"
-echo "$(wc -l < "$out/drives.txt") drives, $(grep -c "^RED" "$out/drives.txt" || true) red; $out/drives.txt"
+echo "$(wc -l < "$out/drives.txt") drives, $(grep -c "^RED" "$out/drives.txt" || true) red, $(grep -c "^NOT" "$out/drives.txt" || true) not driven; $out/drives.txt"
