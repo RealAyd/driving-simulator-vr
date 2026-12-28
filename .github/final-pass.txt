@@ -1,5 +1,5 @@
-commit cd1fca8e1d9ef259b0b29a7f35a0361b5781344a
-routes high-wycombe-1,aylesbury-5,hendon-london-1,hendon-london-6,grantham-somerby-3,leighton-buzzard-stanbridge-road-1
+commit 15c31dd78e0ac2b45a04456997e5ad7a3458e545
+routes gloucester-2,lanark-6,lowestoft-mobbs-way-6,grantham-somerby-6,sevenoaks-4,edinburgh-currie-3
 others sets3
 machines 2
 note the mended sets, every pattern
