@@ -17,8 +17,10 @@ const start=async(page:Page)=>{
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
 };
-/** Whether the drive's own time goes on. */
+/** Whether the drive's own time goes on, looked at for a moment: for a drive that is to stand still. (One that goes on can look so too, where a picture takes longer than this.) */
 const moves=async(page:Page)=>{const t=await read(page,'simTime()');await page.waitForTimeout(1200);return await read(page,'simTime()')>t};
+/** For one that is to go on: until it does. */
+const goesOn=async(page:Page)=>{const t=await read(page,'simTime()');await expect.poll(()=>read(page,'simTime()'),{timeout:30_000}).toBeGreaterThan(t)};
 /** Answers as the model does (in the page, as fast as the questions come) until `until` holds. */
 const answer=(page:Page,until:string)=>page.waitForFunction(until=>{
   const D=(window as any).__drivingPractice,d=D.decision(),press=(q:string)=>(document.querySelector(q) as HTMLElement|null)?.click();
@@ -42,7 +44,7 @@ test.describe('on a phone',()=>{
     expect(await page.evaluate(()=>(window as any).over)).toBeUndefined();
     expect(await moves(page)).toBe(false);
     await page.click('.tour-skip');
-    expect(await moves(page)).toBe(true);
+    await goesOn(page);
   });
 });
 
@@ -110,7 +112,7 @@ test('G71: a page the browser kept for Back comes back as it was',async({page})=
   await page.evaluate(()=>{for(const t of ['pagehide','pageshow'])window.dispatchEvent(new PageTransitionEvent(t,{persisted:true}))});
   await pick(page,'moving-off');
   await start(page);
-  expect(await moves(page)).toBe(true);
+  await goesOn(page);
   expect(await read(page,'sceneStats().meshes')).toBeGreaterThan(10);
 });
 
