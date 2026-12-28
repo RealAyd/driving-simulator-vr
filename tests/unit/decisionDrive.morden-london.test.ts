@@ -113,8 +113,9 @@ function drivenRight(r:Run,route:DecisionRoute){
   expect(r.pauses.map(keyOf)).toEqual(PAUSES[route.id]);
   asDepicted(r,route);
   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
-  // (Box to box: none of the question's own touches the learner's car, or comes within half a metre.)
+  // (Box to box: none of the question's own comes within half a metre of the learner's car, or someone on foot within .2 m of it as it stands.)
   expect(r.closestOwn,r.closestOwnWho).toBeGreaterThan(.5);
+  expect(r.closestWalker,r.closestWalkerWho).toBeGreaterThan(.2);
   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
   expect(r.redRun,r.redAt.join('; ')).toBe(0);
   expect(r.fixedHits).toEqual([]);

@@ -207,7 +207,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   runner.begin(only);
   background?.reset();
   let closest=Infinity,offRoad=0,closestWho='',redRun=0,stood=0,longestStand=0,met=0,standAt='',nearSum=0,nearSteps=0,aheadSum=0;
-  let closestOwn=Infinity,closestOwnWho='';
+  let closestOwn=Infinity,closestOwnWho='',closestWalker=Infinity,closestWalkerWho='';
+  const onFoot=new Set(route.actors.filter(a=>a.kind==='pedestrian').map(a=>a.id));
   let closestTraffic=Infinity,closestTrafficWho='';const fixedHits:string[]=[];const offAt:string[]=[];const retired:string[]=[];const redAt:string[]=[];const metWho:string[]=[];
   /** Everyday traffic caught out by a light: over its line at red, and the hardest any braked for one (m/s²). */
   const caughtAtRed:string[]=[],lineBy=new Map<string,number>(),speedBy=new Map<string,number>();let hardestForLights=0,hardestAt='';
@@ -247,7 +248,11 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       if(!a.started||!a.present)continue;
       const p=a.pose.position,far=Math.hypot(p.x-me.x,p.z-me.z)-Math.hypot(a.size.halfWidth,a.size.halfLength)-Math.hypot(me.halfWidth,me.halfLength);
       const g=far>1?far:gapBetween(me,{x:p.x,z:p.z,heading:a.pose.heading,...a.size});
-      if(g<closestOwn){closestOwn=g;closestOwnWho=`${a.id} at ${t.toFixed(1)} s (${p.x.toFixed(1)}, ${p.z.toFixed(1)}) ${a.speed.toFixed(1)} m/s; the car (${me.x.toFixed(1)}, ${me.z.toFixed(1)}) ${car.speed.toFixed(1)} m/s`}
+      // (Someone walking by the front of the car that stands and waits for them is counted apart.)
+      const walks=onFoot.has(a.id)&&car.speed<.05;
+      if(g>=(walks?closestWalker:closestOwn))continue;
+      const who=`${a.id} at ${t.toFixed(1)} s (${p.x.toFixed(1)}, ${p.z.toFixed(1)}) ${a.speed.toFixed(1)} m/s; the car (${me.x.toFixed(1)}, ${me.z.toFixed(1)}) ${car.speed.toFixed(1)} m/s`;
+      if(walks){closestWalker=g;closestWalkerWho=who}else{closestOwn=g;closestOwnWho=who}
     }
     for(const c of others()){
       // (No nearer than this, whichever way they face: most are streets away, and measured no further.)
@@ -305,7 +310,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   // (Where each road user ended up, and what held the car last: diagnostics for a drive that did not finish.)
   const final=Object.fromEntries([...actors].map(([id,a])=>[id,`(${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) ${a.started?'started':'waiting'} ${a.speed.toFixed(1)} m/s, pace ${a.pace===null?'-':a.pace.toFixed(2)}, travelled ${a.travelled.toFixed(1)}`]));
   const near=others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<60).map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)}) ${c.speed.toFixed(1)} ${background!.reasons().find(x=>x.id===c.id)?.why}`);
-  return {caughtAtRed,hardestForLights,hardestAt,wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,saidAt,signals,closest,closestWho,closestOwn,closestOwnWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
+  return {caughtAtRed,hardestForLights,hardestAt,wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,saidAt,signals,closest,closestWho,closestOwn,closestOwnWho,closestWalker,closestWalkerWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
 }
 
 /** An everyday vehicle near a question: where it is, and the way it is about to drive. */

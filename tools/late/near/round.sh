@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # drives-1's round.sh (claude/drives-1, tools/rounds) with one check more: how near a question's own road users come to the learner's car,
-# box to box (.5 m or less: RED, `own`). For a version that has not that check itself: near.patch is laid into its checkout.
+# box to box (.5 m or less: RED, `own`; someone on foot by the car standing: .2 m). For a version that has not that check itself: near.patch is laid into its checkout.
 # Every set of a list driven on one version, with the checks of its own decisionDrive.centre.test.ts: a line for each drive in
 # <folder>/drives.txt, and more of it (each stand of 3 s, each question, cars gone, cars into parked ones) in <folder>/rows.jsonl.
 #   cd <a clone of this repository>; bash tools/rounds/round.sh <commit> <list> <folder> [how many at once: 3]

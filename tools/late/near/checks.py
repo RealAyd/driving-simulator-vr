@@ -58,6 +58,7 @@ it('x',async()=>{
   ask('faults',()=>expect(JSON.stringify(r.result?.faults??'no result')).toBe('[]'));
   ask('in the junction',()=>expect(r.pauses.flatMap(p=>p.quiet.map(q=>`${keyOf(p)} ${p.t.toFixed(1)} s ${q}`)).join('; ')).toBe(''));
   ask('own',()=>expect(r.closestOwn,r.closestOwnWho).toBeGreaterThan(.5));
+  ask('own, on foot',()=>expect(r.closestWalker,r.closestWalkerWho).toBeGreaterThan(.2));
   ask('touches',()=>expect(r.metWho.join('; ')).toBe(''));
   ask('near',()=>expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25));
   ask('stands',()=>expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2));
@@ -65,7 +66,7 @@ it('x',async()=>{
   if(!wrong.length)ask('traffic',()=>trafficRight(r));
   if(skip)ask('skips',()=>NOTHING_TO_SKIP.has(id)?expect(r.skips).toBe(0):expect(r.skips).toBeGreaterThan(0));
   const asks=r.pauses.map(p=>({q:keyOf(p),t:r1(p.t),v:r1(p.car.speed),kind:p.at.place.pause.kind}));
-  writeFileSync(env('ROUND_OUT')!+'.json',JSON.stringify({set:id,pattern:kind,red:wrong,stand:r1(r.longestStand),standAt:r.standAt,closest:+r.closestTraffic.toFixed(2),closestWho:r.closestTrafficWho,own:+r.closestOwn.toFixed(2),ownWho:r.closestOwnWho,met:r.metWho,seconds:r1(r.driven),stands,asks,gone,into:[...into.values()]})+'\n');
+  writeFileSync(env('ROUND_OUT')!+'.json',JSON.stringify({set:id,pattern:kind,red:wrong,stand:r1(r.longestStand),standAt:r.standAt,closest:+r.closestTraffic.toFixed(2),closestWho:r.closestTrafficWho,own:+r.closestOwn.toFixed(2),ownWho:r.closestOwnWho,walker:+r.closestWalker.toFixed(2),walkerWho:r.closestWalkerWho,met:r.metWho,seconds:r1(r.driven),stands,asks,gone,into:[...into.values()]})+'\n');
   writeFileSync(env('ROUND_OUT')!,`${wrong.length?'RED':'ok '} ${id} ${kind} | stand ${r.longestStand.toFixed(1)} s at ${r.standAt.replace(/\s+/g,' ').slice(0,90)} | closest ${r.closestTraffic.toFixed(2)} m | drive ${Math.round(r.driven)} s | asked standing ${asks.filter(a=>a.v<.1).length} of ${asks.length}${wrong.length?' | '+wrong.join(' || '):''}`);
 },5_400_000);
 """)
