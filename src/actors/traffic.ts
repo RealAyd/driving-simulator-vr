@@ -289,6 +289,8 @@ const laneOn=(leg:Leg,s:number)=>leg.road?laneAt(leg,s):leg.lane;
 const BIG_AHEAD=3;
 /** A hedge closing a road at the edge of the area is no further than this from the road's end (metres). */
 const HEDGE_NEAR=8;
+/** A long one waits at a corner for the learner coming this near along the road beyond it (metres). */
+const OUT_BEYOND=45;
 /** From the bollard on a roundabout's island back to where the road is clear of the island, and room to pull in again (metres). */
 const ISLAND_LONG=20;
 /** Backing towards roadworks, one stops with its back this far from the first of their cones (metres). */
@@ -3073,6 +3075,12 @@ export class Traffic implements SimModule{
           target=Math.min(target,Math.max(0,(stop-.3)*.6));if(stop<2)why=`waiting for ${by.car.id}`;
         }
       }
+      // Round a corner on to a street the learner is coming along, out past what is parked there, with no room for both: a long one waits short of
+      // the corner. It came round and met the learner's car, and neither could back (Chesterfield, Infirmary Road, a bus).
+      if(!this.options.careful&&isLong(car.kind)&&d.leg.road&&d.upcoming?.road&&remaining<30){
+        const stop=this.toTurn(d,remaining)+1-car.halfLength;
+        if(stop>car.speed*car.speed/(2*BRAKE)-.5&&this.outBeyond(d.upcoming,car.halfWidth,learner)){target=Math.min(target,Math.max(0,stop*.6));if(stop<3)why='learner passing'}
+      }
       // A dead end (a cul-de-sac, or the edge of the area): stop short of it, pulled in and parked, and go only once the
       // learner cannot see (below).
       if(d.leg.road&&remaining<40){
@@ -3637,6 +3645,16 @@ export class Traffic implements SimModule{
     const h=d.car.pose.heading,dx=pose.position.x-d.car.pose.position.x,dz=pose.position.z-d.car.pose.position.z,on=dx*Math.sin(h)-dz*Math.cos(h);
     return Math.cos(pose.heading-h)<-.7&&on>-(d.car.halfLength+halfLength)&&on<OWN_COMES&&Math.abs(dx*Math.cos(h)+dz*Math.sin(h))<4;
   }
+  /** Whether the learner comes the other way along the start of a road, too far over for one this wide in its lane there to get by. (Not once it has
+   * stood a while: it may be waiting for this one.) */
+  private outBeyond(to:Leg,halfWidth:number,learner:{pose:Pose;speed:number}):boolean{
+    const road=to.road!,p=learner.pose.position;
+    if(this.learnerIdle>8||!this.nearBox(road,p,6))return false;
+    const q=sampleRoad(road,p.x,p.z),from=to.points[0]!,along=(q.along-sampleRoad(road,from.x,from.z).along)*to.dir,left=-q.lateral*to.dir;
+    if(q.distance>roadHalfWidth(road)||along<0||along>OUT_BEYOND||(q.direction.x*Math.sin(learner.pose.heading)-q.direction.z*Math.cos(learner.pose.heading))*to.dir>-.7)return false;
+    return Math.abs(left-to.lane)<halfWidth+.9+.15;
+  }
+
   /** Whether nothing stands close behind it, to ease back a little. */
   private roomBehind(d:Driver):boolean{
     const p=d.car.pose.position,h=d.car.pose.heading,fx=Math.sin(h),fz=-Math.cos(h),learner=this.options.learner().pose.position;

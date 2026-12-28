@@ -13,3 +13,8 @@ async function longestHeld(centre:string,seed:number,seconds:number){
 it('one at its line with the learner turning in across it makes room (Airdrie, West Kirk Street)',async()=>{
   expect(await longestHeld('Airdrie',9,130)).toBeLessThan(25);
 },120_000);
+
+// The learner came down the street out past two parked cars as a bus turned in at the corner ahead of it, and neither could back.
+it('a bus waits before the corner for the learner out past parked cars beyond it (Chesterfield, Infirmary Road)',async()=>{
+  expect(await longestHeld('Chesterfield',2,220)).toBeLessThan(60);
+},180_000);
