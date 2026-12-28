@@ -458,7 +458,8 @@ export const ENNISKILLEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(316.0,-131.4),
       starts:[{actor:'coa-roundabout-back-car',at:p(316.0,-131.4),delay:0}],
       endAt:p(434.1,-173.5),
-      quiet:[{x:398,z:-142,radius:14},{x:357,z:-128,radius:14},{x:366,z:-129,radius:18}],
+      // (The whole ring: one let on from the south-west went three quarters round it, behind the red car, and out in front of the learner's.)
+      quiet:[{x:398,z:-142,radius:22},{x:357,z:-128,radius:14},{x:366,z:-129,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(347.4,-125.8)},frame:{yaw:0,pitch:22},state:'On Lower Chanterhill Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(374.7,-131.9)},when:{actor:'coa-roundabout-back-car',at:p(395.3,-115.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
