@@ -1,0 +1,42 @@
+{
+ "centre": "carmarthen",
+ "scene": "carmarthen-route-1",
+ "had": 1,
+ "made": 3,
+ "sevens": 2,
+ "cars": [],
+ "left": [
+  {
+   "set": "carmarthen-5",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 136,
+    "out": 90,
+    "as_is": 0,
+    "none_known": 13,
+    "any_distance": 0,
+    "repeats": 2,
+    "two_shared": 2,
+    "faulty": 66
+   },
+   "tries": 1
+  },
+  {
+   "set": "carmarthen-6",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 136,
+    "out": 90,
+    "as_is": 0,
+    "none_known": 13,
+    "any_distance": 0,
+    "repeats": 2,
+    "two_shared": 2,
+    "faulty": 66
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 142,
+ "on": "169b1eda9"
+}
