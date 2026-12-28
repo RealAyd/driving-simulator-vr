@@ -4827,8 +4827,21 @@ export class Traffic implements SimModule{
     const lp=learner.pose.position;
     // (Careful: wherever the learner comes from towards the mouth, not only along the main road as mapped: a split
     // carriageway's other half joins it there.)
-    return (!!this.options.careful||on(lp))&&coming(lp,learner.pose.heading,Math.abs(learner.speed),2.15);
+    return (!!this.options.careful||on(lp)||this.piecesOf(main,point).some(r=>sampleRoad(r,lp.x,lp.z).distance<roadHalfWidth(r)+1))&&coming(lp,learner.pose.heading,Math.abs(learner.speed),2.15);
   }
+  /** The other pieces the same road goes on by, as far as one coming from there matters (80 m): drawn in short ones, the learner 20 m off along it
+   * was on none that the side road comes out on, and was pulled out in front of. Galashiels, Greenbank Street. */
+  private piecesOf(main:readonly Road[],point:Vec2):readonly Road[]{
+    const key=`${main[0]!.id}|${Math.round(point.x)}|${Math.round(point.z)}`;let found=this.pieces.get(key);
+    if(!found){
+      const ends=(r:Road)=>[r.centreline[0]!,r.centreline.at(-1)!],all:Road[]=[...main];
+      for(let i=0;i<all.length;i++)for(const e of ends(all[i]!))if(all[i]!.name&&Math.hypot(e.x-point.x,e.z-point.z)<80)
+        for(const r of this.location.roads)if(r.name===all[i]!.name&&!all.includes(r)&&roadLength(r)>0&&ends(r).some(q=>Math.hypot(q.x-e.x,q.z-e.z)<1))all.push(r);
+      this.pieces.set(key,found=all.slice(main.length));
+    }
+    return found;
+  }
+  private readonly pieces=new Map<string,readonly Road[]>();
 
   /** How far on (metres) to stop short of a road across this one, where the car ahead stands too near past it to stand behind; null: no need. */
   private noRoomPast(d:Driver):number|null{
