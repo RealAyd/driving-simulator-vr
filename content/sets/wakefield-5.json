@@ -87,7 +87,7 @@
       "quiet": [[109,-773,18],[109,-800,14]],
       "place": {"approach":{"pause":["stop",108.7,-773.5],"when":["laithes-view-left-car",109.4,-799.8],"frame":[-45,40],"state":"At the end of Willow Road, at the edge of Laithes View."},"clear":{"pause":["stop",108.7,-773.5],"when":["laithes-view-left-car",96,-745.4],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"white car":"blue car","Main Street":"Willow View"}},
+      "names": {"white car":"blue car","coming along Main Street from the right": "coming from the right", "on Main Street": "on the road", "Main Street was clear": "the road was clear"}},
     {"id": "willow-right",
       "turn": "right",
       "title": "Emerging, right turn",

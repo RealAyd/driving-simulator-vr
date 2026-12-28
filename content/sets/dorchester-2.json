@@ -27,7 +27,7 @@
       "starts": [["ringhill-left-walker-pedestrian",170.5,-140.8,0]],
       "endAt": [249.7,-230.6],
       "quiet": [[231,-194,16],[250,-207,14]],
-      "place": {"approach":{"pause":["stop",230.9,-194.5],"when":["ringhill-left-walker-pedestrian",247.6,-207],"frame":[15,40,-2],"state":"Waiting to turn left into Ringhill Street.","panel":"right"},"clear":{"pause":["stop",230.9,-194.5],"when":["ringhill-left-walker-pedestrian",252.1,-207.2],"frame":[15,30],"state":"Still waiting to turn left."}},
+      "place": {"approach":{"pause":["stop",241,-198.5],"when":["ringhill-left-walker-pedestrian",247.6,-207],"frame":[15,40,-2],"state":"Waiting to turn left into Ringhill Street.","panel":"right"},"clear":{"pause":["stop",241,-198.5],"when":["ringhill-left-walker-pedestrian",252.1,-207.2],"frame":[15,30],"state":"Still waiting to turn left."}},
       "like": "barnsley-1/intake-left",
       "names": {"Intake Lane":"Ringhill Street"}},
     {"id": "peverell-avenue-east-meeting",

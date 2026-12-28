@@ -107,8 +107,8 @@
       "starts": [["longman-right-cyclist",-161.2,42.3,0]],
       "endAt": [-66.5,-52.2],
       "quiet": [[-94,-58,14],[-73,-80,22],[-161,42,16]],
-      "place": {"approach":{"pause":["stop",-93.9,-57.8],"when":["longman-right-cyclist",-72.7,-79.9],"frame":[-10,40,-4],"state":"Waiting to turn right into Longman Drive."},"clear":{"pause":["stop",-93.9,-57.8],"when":["longman-right-cyclist",-91.3,-55.8],"frame":[40,32],"state":"Still waiting to turn right."}},
+      "place": {"approach":{"pause":["stop",-93.9,-57.8],"when":["longman-right-cyclist",-72.7,-79.9],"frame":[-10,40,-4],"state":"Waiting to turn right into the side road."},"clear":{"pause":["stop",-93.9,-57.8],"when":["longman-right-cyclist",-91.3,-55.8],"frame":[40,32],"state":"Still waiting to turn right."}},
       "like": "bradford-thornbury-1/rushton-right",
-      "names": {"coming along Leeds Road towards you":"coming towards you","Lower Rushton Road":"Longman Drive"}}
+      "names": {"coming along Leeds Road towards you":"coming towards you","Lower Rushton Road": "the side road"}}
   ]
 }
