@@ -96,8 +96,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(376.3,638.6)},when:{actor:'leave-test-centre-pedestrian',at:p(370.7,625.7)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left on to Glebe Way.'}},
   // (In the junction: the oncoming car, not the map, sets when the car gets there.)
-  'glebe-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(98.5,541.2)},when:{actor:'high-car',at:p(62.7,531.3)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right into Station Road. The lights are green.'}},
+  'glebe-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(114.1,544.3)},when:{actor:'high-car',at:p(56.8,530.2)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Glebe Way lights on green.'}},
   'station-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(110.9,126.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the station lights on Station Road. They are red.'}},
   // (At the line: the roundabout's island hides the car coming round until there.)
@@ -126,7 +126,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
   shifts:[{from:p(200.9,559.6),to:p(206,567),left:1.3,ease:10},{from:p(-238.4,-281.3),to:p(-267.2,-313.2),left:0.6}],
   actors:[
     {id:'leave-test-centre-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GLEBE_PEDESTRIAN)},
-    {id:'high-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HIGH_CAR)},
+    {id:'high-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HIGH_CAR)},
     // Behind the car along South Eden Park Road, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
@@ -204,8 +204,9 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       where:'Glebe Way at the Glebe Way, High Street and Station Road lights, right into Station Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(162.4,553.3),
-      // (Set going with the direction, so it comes along High Street as the car waits in the junction.)
-      starts:[{actor:'high-car',at:p(162.4,553.3),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 37 m short of where the two would meet, it is still 8 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'high-car',at:p(162.4,553.4),delay:0}],
       lights:p(104.7,542.2),lightsAll:true,
       endAt:p(93.8,489.1),
       // The junction, High Street opposite, where the oncoming blue car comes from, and Station Road to the right.

@@ -32,8 +32,8 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
-  'bridge-end-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-538.5,-34.9)},when:{actor:'springfield-car',at:p(-576.3,-24.5)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right on to London Road. The lights are green.'}},
+  'bridge-end-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-504.9,-29.7)},when:{actor:'springfield-car',at:p(-605.8,-10.7)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the London Road lights on green.'}},
   // (At the line: the building on the corner hides the crossing until there.)
   'wharf-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'stop',at:p(-785,-604.1)},lights:'green',when:{actor:'wharf-pedestrian',at:p(-813,-619.3)},frame:{yaw:25,pitch:44,shift:-4},
     state:'Stopped at the Wharf Road lights. They have just turned green.'}},
@@ -67,7 +67,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {x:-1183,z:-598,radius:28,from:p(-1019.1,-597.8),to:p(-1172.5,-564.9)},{x:40,z:105,radius:55,from:p(-305.9,-7.4),to:p(153.2,174.5)}],
   actors:[
     {id:'gate-car',name:'white car',colour:'#e5e7eb',speed:14,path:pts(GATE_CAR)},
-    {id:'springfield-car',name:'green car',colour:'#15803d',speed:9,path:pts(SPRINGFIELD_CAR)},
+    {id:'springfield-car',name:'green car',colour:'#15803d',speed:8,path:pts(SPRINGFIELD_CAR)},
     // On the Wharf Road crossing, late on the lights: from the kerb across the road, towards the car's lane (from the car's own
     // side the shop on the corner hid them until the car had turned).
     {id:'wharf-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-817.4,-623.7],[-808.4,-614.7]])},
@@ -141,8 +141,9 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Bridge End Road at the London Road lights, right on to London Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-454.4,-9.6),
-      // (Set going as the car comes up to the lights, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'springfield-car',at:p(-482.6,-20.1),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 62 m short of where the two would meet, it is still 10 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'springfield-car',at:p(-475.1,-18.2),delay:0}],
       // (Held green for the car and Springfield Road opposite only: with the whole set green, London Road's traffic came
       // into the junction beside the car.)
       lights:p(-514.6,-32.5),
@@ -150,7 +151,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Springfield Road opposite, where the oncoming car comes from, and London Road, where the car turns.
       // (The junction's circle small enough to leave out the other ways' stop lines: a car waiting at its red there is not
       // in the picture's way.)
-      quiet:[{x:-540,z:-33,radius:12},{x:-590,z:-15,radius:30}],
+      quiet:[{x:-540,z:-33,radius:12},{x:-590,z:-15,radius:30},{x:-557,z:-33,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-482.6,-20.1)},frame:{yaw:0,pitch:20},state:'Approaching the London Road lights on green.'},
         centre:{pause:{kind:'stop',at:p(-538.5,-34.9)},when:{actor:'springfield-car',at:p(-576.3,-24.5)},frame:{yaw:0,pitch:32},

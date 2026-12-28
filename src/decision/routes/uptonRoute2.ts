@@ -33,8 +33,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'arrowe-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-338.1,-25.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-334.8,-52.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Arrowe Park Road. The lights are red.'}},
   // (In the junction: the oncoming car, not the map, sets when the car gets there.)
-  'ford-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-360,-340.2)},when:{actor:'moreton-car',at:p(-352.99,-362.06)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right into Ford Road. The lights are green.'}},
+  'ford-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-357.4,-307.8)},when:{actor:'moreton-car',at:p(-359.1,-398.7)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Ford Road lights on green.'}},
   'upton-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(391.9,-379.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Upton Road lights. They are red.'}},
   'houghton-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(218.2,35.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
@@ -60,7 +60,7 @@ export const UPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'leave-van',name:'blue van',colour:'#1e4a7a',speed:10,path:pts(LEAVE_VAN)},
     // On the crossing over Arrowe Park Road, from the right-hand kerb across the car's lane, on the red.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-333.2,-52.5],[-344,-52.5]])},
-    {id:'moreton-car',name:'grey car',colour:'#555b63',speed:10,path:pts(MORETON_CAR)},
+    {id:'moreton-car',name:'grey car',colour:'#555b63',speed:8,path:pts(MORETON_CAR)},
     // Behind the car along Ford Road, past it at the kerb, and on towards Hannay Close.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)}
@@ -196,7 +196,8 @@ export const UPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Arrowe Park Road at the Ford Road lights, right into Ford Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-354.4,-265.5),
-      // (Set going as the car comes up to wait, so it is there whatever held the car up on the way.)
+      // (Set going as the car comes up to the lights. Asked about 54 m short of where the two would meet, it is still 8 m short of there as the car
+      // stops in the junction to wait.)
       starts:[{actor:'moreton-car',at:p(-354.4,-265.5),delay:0}],
       lights:p(-357.3,-336.2),lightsAll:true,
       endAt:p(-318.8,-333.7),
