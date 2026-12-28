@@ -512,5 +512,9 @@
   "old-budbrooke-road-1429239567": {"node": 2619861594, "along": 14.4, "long": 17.5},
   "vittle-drive-921240383": {"node": 8553171198, "along": 17.8, "long": 24.1},
   "wood-green-road-636969818": {"node": 574762565, "along": 1.6, "long": 89.9},
-  "hardwick-road-3012956": {"node": 1515224648, "along": 1.6, "long": 309.8, "lights": "alone"}
+  "hardwick-road-3012956": {"node": 1515224648, "along": 1.6, "long": 309.8, "lights": "alone"},
+  "princess-road-701379158": {"node": 25445136, "along": 5.4, "long": 491.4},
+  "barlow-moor-road-1005276793": {"node": 9210788604, "along": 4.3, "long": 15.8, "lights": "joined"},
+  "lapwing-lane-1455808872": {"node": 6983259389, "along": 17.7, "long": 20.5, "lights": "out"},
+  "palatine-road-1455808875": [{"node": 6983239081, "along": 3.2, "long": 42.1, "lights": "out"}, {"node": 6983239071, "along": 38.3, "long": 42.1, "lights": "out"}]
 }
