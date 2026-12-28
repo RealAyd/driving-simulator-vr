@@ -1,9 +1,9 @@
-"""A round on the bench (blind-55.txt, p52 p61 p77) in short, and beside another one.
+"""A round on the bench (blind-55.txt, three patterns: KINDS, else p52 p61 p77) in short, and beside another one.
   python3 table.py <folder>/rows.jsonl [<the other's short table, as this prints it, or its rows.jsonl>]
 A line for each set, numbered as in blind-55.txt; each drive: longest stand s/closest m/drive s, *n: stands of 20 s or more, !: red.
 With another: only the sets whose drives differ (without > with), then both in sums. What a rule brings and takes away is for whoever reads it."""
 import json,os,re,sys
-P=['p52','p61','p77'];SETS=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'blind-55.txt')).read().split()
+P=os.environ.get('KINDS','p52 p61 p77').split();SETS=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'blind-55.txt')).read().split()
 f=lambda x:('%g'%x).lstrip('0') or '0'
 def short(r):
     n=sum(x['s']>=20 for x in r['stands']);return f"{r['stand']:g}/{f(r['closest'])}/{round(r['seconds'])}"+(f'*{n}' if n else '')+('!' if r['red'] else '')

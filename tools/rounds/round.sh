@@ -4,7 +4,8 @@
 #   cd <a clone of this repository>; bash tools/rounds/round.sh <commit> <list> <folder> [how many at once: 3]
 # <list>: a set on each line. <folder>: made if it is not there; started again with the same one, it goes on where it stopped.
 # It works in a checkout of its own in <folder>/tree. KINDS="p4 p14 skip own" (own: the app's own traffic) unless said otherwise.
-# The bench rules are judged on, patterns nobody mended a set for: KINDS="p52 p61 p77" with tools/rounds/blind-55.txt.
+# The bench rules are judged on, patterns nobody mended a set for: KINDS="p52 p61 p77" with tools/rounds/blind-55.txt
+# (for the version after 71a370c54: "p88 p97 p103"). table.py sets two of them side by side.
 # The last round: KINDS="own" with own-<session>.txt, the sets on offer in four parts of the same length (p4, p14 and Skip: tools/final-pass).
 # (Results stay on the machine: this repository is public, and tables of drives go by message.)
 set -euo pipefail
