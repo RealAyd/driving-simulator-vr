@@ -1,6 +1,6 @@
 {
  "id": "goodmayes-london-6",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 4.8,
  "known_roads": 68,
@@ -33,5 +33,16 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 1.6,
- "code": "355422e44a35c4333860e3ad8ecb383c54183314"
+ "code": "355422e44a35c4333860e3ad8ecb383c54183314",
+ "again": {
+  "on": "81569e247",
+  "drives": [
+   "14",
+   "4",
+   "skip"
+  ],
+  "fail": [
+   "pattern 14: green-pedestrian [traffic] stands 47 s: 1013.8 s (413.4, 277.4) held by traffic traffic-26: car at (413.5, 281.6) heading 331, letting learner by"
+  ]
+ }
 }

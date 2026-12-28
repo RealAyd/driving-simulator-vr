@@ -1,6 +1,6 @@
 {
  "id": "goodmayes-london-5",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 6,
  "known_roads": 63,
@@ -33,5 +33,16 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 22.3,
- "code": "355422e44a35c4333860e3ad8ecb383c54183314"
+ "code": "355422e44a35c4333860e3ad8ecb383c54183314",
+ "again": {
+  "on": "81569e247",
+  "drives": [
+   "14",
+   "4",
+   "skip"
+  ],
+  "fail": [
+   "pattern 14: broomhill-left [traffic] stands 47 s: 788.8 s (477.4, 241.1) held by traffic traffic-1: bus at (466.6, 241.2) heading 272, behind traffic-14"
+  ]
+ }
 }
