@@ -281,7 +281,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   const wereViews=location.signals.length?lightViews(location,planSignalPoles(new TrafficSignals(location).stops,(x,z)=>onRoad(location,x,z))):[];
   /** Whether a plate, its two posts counted with it, is before a near light for a good part of the way in, in any lane, or before a far one from the line. */
   // (From near the lights as they stand, round a corner too; and from the line, the far ones.)
-  const allViews=views.length?[...views,...roundViews(location)]:[];
+  const round=views.length?roundViews(location):[],allViews=[...views,...round];
   const plateHides=(of:readonly LightView[],c:Vec2,posts:readonly Vec2[],normal:Vec2,width:number,least?:number)=>hideTogether(of,c,facing=>[
     {...c,half:width/2,from:PLATE_BOTTOM,to:PLATE_BOTTOM+PLATE_HEIGHT,normal},...posts.map(p=>({...p,half:.035,from:0,to:PLATE_BOTTOM+PLATE_HEIGHT,normal:facing}))],least);
   /** How much nearer a place is to another street with a name than to the one a plate names (metres); 0: its own is the nearest. */
@@ -320,11 +320,13 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
     // for more than a moment, the nearest place that is clear for them too, on its own street, or a little further off; else as good as there is.)
     // (On its own street, or as near it as with no lights there: at a tight corner another may be nearer.)
     let usual=0;
-    const free=views.length?find([],false):null;if(free)usual=astray(free.c,text)+.01;
     let at=find(views,!!views.length)??(views.length?find(views,false):null);
-    if(views.length&&(!at||plateHides(allViews,at.c,at.ends2,left(e.into),width,A_MOMENT+1)||astray(at.c,text)>usual)){
+    if(views.length){
+      // (Looked for only where it may matter: how near its own street it would be with no lights.)
+      const off=at?astray(at.c,text):Infinity;
+      if(off>0){const free=find([],false);usual=free?astray(free.c,text)+.01:0}
       const near=at??find([],true);
-      at=near&&(find(allViews,true)??find(allViews,false)??find(allViews,false,PLATE_WIDER)??near);
+      if(near&&(off>usual||plateHides(round,near.c,near.ends2,left(e.into),width,A_MOMENT+1)))at=find(allViews,true)??find(allViews,false)??find(allViews,false,PLATE_WIDER)??near;
     }
     if(!at)continue;
     const {c,ends2,d,side}=at,y=height(c);
