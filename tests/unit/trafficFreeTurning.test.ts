@@ -1,0 +1,14 @@
+import {expect,it} from 'vitest';
+import {centreMap} from '../../src/generator/centreMaps';
+import {auditDrive} from '../stress/freeDriveAudit';
+import {openFreeDrive} from './freeDrivePlace';
+
+/** What a free drive of so many seconds touches, for each of these patterns of everyday traffic. */
+const touched=async(centre:string,patterns:readonly number[],seconds:number)=>{
+  const fd=await openFreeDrive(centre,centreMap(centre));
+  return patterns.flatMap(k=>auditDrive(fd,k,seconds).faults.filter(f=>/road user/.test(f.what)).map(f=>`${k}: ${f.what} ${f.where}`));
+};
+
+it('a car turning right waits clear of the learner coming the other way (Penzance, Penalverne Place)',async()=>{
+  expect(await touched('Penzance',[1],35)).toEqual([]);
+},120_000);
