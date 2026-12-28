@@ -39,7 +39,7 @@
       "quiet": [[29,-372,18],[48,-385,14]],
       "place": {"approach":{"pause":["stop",29.3,-371.8],"when":["teindhill-green-left-car",47.8,-385.5],"frame":[-45,40],"state":"At the end of Tannage Brae, at the edge of Teindhill Green."},"clear":{"pause":["stop",29.3,-371.8],"when":["teindhill-green-left-car",-1,-364.4],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"white car":"red car","Main Street":"Preston Road"}},
+      "names": {"white car": "red car", "coming along Main Street from the right": "coming from the right", "on Main Street": "on the road", "Main Street was clear": "the road was clear"}},
     {"id": "gourlays-wynd-right",
       "turn": "right",
       "title": "Right turn across oncoming traffic",

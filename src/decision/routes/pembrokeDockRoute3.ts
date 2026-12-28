@@ -202,7 +202,7 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
             {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Military Road',
               message:'Before you turn, look into the road you are turning into (on your right): someone may be crossing it.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The black car had gone by and nothing more was coming up Ferry Road: this was the time to turn.'}}
+              message:'The black car had gone by and nothing more was coming the other way: this was the time to turn.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
