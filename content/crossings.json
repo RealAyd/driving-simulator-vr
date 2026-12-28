@@ -600,5 +600,9 @@
   "cowley-road-49061985": {"node": 21260520, "along": 1.6, "long": 13.4},
   "longport-116500357": {"node": 26132968, "along": 1.6, "long": 37.9, "lights": "alone"},
   "longport-116500382": {"node": 1313173413, "along": 1.6, "long": 98.2, "lights": "alone"},
-  "broad-street-1209369586": {"node": 21638517, "along": 1.6, "long": 84.1, "lights": "alone"}
+  "broad-street-1209369586": {"node": 21638517, "along": 1.6, "long": 84.1, "lights": "alone"},
+  "maes-y-coed-road-4968816": {"node": 3722081943, "along": 1.6, "long": 12.6},
+  "caerphilly-road-1098320974": {"node": 5501457781, "along": 6.7, "long": 23.3},
+  "t-glas-avenue-1094382256": {"node": 10023133627, "along": 3.4, "long": 19.4},
+  "t-glas-road-1095233051": {"node": 10030259046, "along": 39.8, "long": 42.7, "lights": "joined"}
 }
