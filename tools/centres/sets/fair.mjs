@@ -20,6 +20,8 @@ const AT_LINE=6;
 const ONE_PLACE=20;
 /** Another vehicle turns no further than this (radians) within so many metres: 77 degrees at most in 1,013 paths of the builder's, 114 where it snapped round. */
 const SNAP=95*Math.PI/180,STEP=3;
+/** Whoever the car waits for at a turn is no further off than this as it is asked (metres): 44 at most in 629 of the builder's. */
+const IN_SIGHT=48;
 /** A car pulls up at least this far from the edge of any road that goes across its own (metres; the Highway Code, rule 243), one over 35 degrees from its way. */
 const CLEAR_OF=10,ACROSS=Math.sin(35*Math.PI/180);
 
@@ -67,6 +69,12 @@ export function fair(K,route,scene,path){
       });
     }
     if(near&&near.gap<CLEAR_OF)add(c,'pulls up at a junction',`stops ${near.gap.toFixed(1)} m from the edge of ${near.name}, which goes across`);
+  }
+  // (A right turn asked with the car it waits for a speck far up the road: Bedford 3, Lowestoft 5, Oxford Cowley 3.)
+  for(const c of app.challenges){
+    const st=c.stages[0],q=c.place[st.id];if(!q.when||q.pause.kind!=='stop'||st.safe==='go'||!/turn|roundabout/i.test(c.title))continue;
+    const a=route.actors.find(a=>a.id===q.when.actor),p=at(path,cum,points.get(q.pause.at)),d=Math.hypot(q.when.at.x-p.x,q.when.at.z-p.z);
+    if(a&&a.kind!=='pedestrian'&&d>IN_SIGHT)add(c,'too far off',`${st.id}: ${a.id} is ${Math.round(d)} m off as it is asked`);
   }
   return out;
 }

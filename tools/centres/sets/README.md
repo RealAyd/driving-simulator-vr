@@ -47,6 +47,7 @@ Each was in a set that had passed every check, and has a case or a test that fai
 | Two people step out at one place in one set | Omagh 3 (4 m apart, from either side) | `choose.mjs` keeps two of a kind 60 m apart in a set; `fair.mjs` refuses them under 20 m |
 | The other car's path turns too sharply at one point, on to a mini-roundabout: it snaps round on the spot | Lerwick 3 and 6 (114 degrees in 3 m) | `fair.mjs`: over 95 degrees within 3 m |
 | It pulls up in a crossroads, in the gap between the two halves of a dual carriageway | Crawley 2 (Horsham Road, 4 m from the edge of the road across, which has no name) | `fair.mjs`: under 10 m to the edge of any road across, one the map has below a bridge too (the picture has them level) |
+| The question comes with the other car still far off, small in the picture | Bedford 3, Lowestoft 5 (right turns) | `fair.mjs`: over 48 m at a turn |
 
 ## Known gaps
 
@@ -70,7 +71,6 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | The edge of a quiet circle stops an everyday car halfway round the corner into the other car's road, in that car's lane: nose to nose, 50 s and more | Inverness 3, Yeading 2 | The circle's edge against the corner; mended by the other car setting off a little later (`starts`) |
 | An everyday vehicle leads the learner to a parked van or a stopped bus and stands there between the two | Cardigan 5, Monmouth 4 | `clear` over the road ahead from well before the question, not only at it |
 | At a mini-roundabout, one with priority from the right comes just as "go" is asked: the app lets it through, as it would be past in time | Grantham 4 (New Beacon Road) | Quiet circles for 100 m up the road on the right; practised by itself in several patterns |
-| The question comes with the other car still far off, small in the picture | Bedford 3, Lowestoft 5 (right turns) | How far off the question's own car is as it is asked: over 60 m |
 
 "Go" with an everyday car close (Wellingborough 4, Grantham Somerby 5, Cardigan 4 and 5) is looked for now: `atGo.mjs`, in the builder's traffic drives, and `turns.mjs` for each turn practised by itself, where it shows most.
 
