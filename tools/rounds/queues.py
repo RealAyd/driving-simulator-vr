@@ -1,9 +1,9 @@
 """Drives stuck in a queue, though no single stand is over the limit: python3 queues.py <folder>/rows.jsonl [more rows ...]
 A line for each: how long the car was held within 100 m of one place, the stands there, and all it stood in the drive. Named are drives with
-five stands of 20 s or more there, five minutes there (creeping on between stands counts, if it stood for half of it), or five minutes of long stands (20 s or more) in
+four stands of 20 s or more there, four minutes there (creeping on between stands counts, if it stood for half of it), or as much of long stands (20 s or more) in
 all. And, as KNOT, two stands or more on one spot (3 m), together 60 s or more, each under the limit of 47. That is as near as rows come to the time lost, there being no drive without traffic to compare with."""
 import json,math,sys
-NEAR,LONG,MANY,MINUTES,BREAK=100,20,5,300,45
+NEAR,LONG,MANY,MINUTES,BREAK=100,20,4,240,45
 SPOT,LIMIT,TOLD=3,47,60
 def worst(S):
     """The place the car was held at longest, from the first stand to the end of the last, every stand (3 s or more) near the first."""
