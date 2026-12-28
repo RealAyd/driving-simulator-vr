@@ -161,7 +161,7 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(209.3,-382.0),
       quiet:[{x:247,z:-407,radius:22},{x:215,z:-390,radius:20},{x:230,z:-428,radius:14},{x:270,z:-385,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(270.8,-384.6)},when:{actor:'yard-car',at:p(250.7,-411.4)},frame:{yaw:0,pitch:30,shift:-2},
+        approach:{pause:{kind:'moving',at:p(275.0,-377.7)},when:{actor:'yard-car',at:p(246.8,-415.2)},frame:{yaw:0,pitch:30,shift:-2},
           state:'On Wellington Park, the Wellington Road lights ahead on green.'}
       },
       stages:[

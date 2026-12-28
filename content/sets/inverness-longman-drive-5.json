@@ -109,8 +109,8 @@
       "starts": [["longman-right-car",-161.2,42.3,0]],
       "endAt": [-66.5,-52.2],
       "quiet": [[-94,-58,14],[-67,-88,22],[-161,42,16]],
-      "place": {"approach":{"pause":["stop",-93.9,-57.8],"when":["longman-right-car",-66.5,-87.6],"frame":[-10,40,-4],"state":"Waiting to turn right into Longman Drive."},"clear":{"pause":["stop",-93.9,-57.8],"when":["longman-right-car",-93.1,-53.3],"frame":[40,32],"state":"Still waiting to turn right."}},
+      "place": {"approach":{"pause":["stop",-93.9,-57.8],"when":["longman-right-car",-66.5,-87.6],"frame":[-10,40,-4],"state":"Waiting to turn right into the side road."},"clear":{"pause":["stop",-93.9,-57.8],"when":["longman-right-car",-93.1,-53.3],"frame":[40,32],"state":"Still waiting to turn right."}},
       "like": "islay-island-1/hawthorn-right",
-      "names": {"blue car":"black car","Hawthorn Lane":"Longman Drive"}}
+      "names": {"blue car":"black car","Hawthorn Lane": "the side road"}}
   ]
 }

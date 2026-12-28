@@ -66,7 +66,7 @@
       "quiet": [[185,-961,18],[158,-963,14]],
       "place": {"approach":{"pause":["stop",185.4,-961.4],"when":["james-young-left-car",158.4,-963],"frame":[-45,40],"state":"At the end of Snibble Gardens, at the edge of James Young Avenue."},"clear":{"pause":["stop",185.4,-961.4],"when":["james-young-left-car",200.9,-932.9],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"Look right and left again, then go: the white car had gone by":"Look right and left again, then go: the red car had gone by, and the car along the kerb on the right is parked","white car":"red car","Main Street":"James Young Avenue"}},
+      "names": {"white car":"red car","Main Street":"James Young Avenue"}},
     {"id": "cawburn-right",
       "turn": "right",
       "title": "Emerging, right turn",
