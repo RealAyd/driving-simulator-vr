@@ -148,15 +148,4 @@ describe('Two narrow places close after each other, traffic coming both ways (Ch
     expect(along-c.car.halfLength,'short of the second').toBeGreaterThan(second.to+2);
     expect(along,'not far short of it').toBeLessThan(second.to+20);
   },60_000);
-  it('nobody goes into the second with two in it already and one coming through the first: on the learner\'s way as elsewhere',async()=>{
-    const {place,parked,path}=await scene(),roads=drivingView(place).roads,road=roads.find(r=>r.id===ROAD)!;
-    for(const planned of [null,{path,s:0,speed:0}]){
-      const places=new NarrowPlaces(roads,parked),step=()=>places.step(planned,1/60);
-      step();
-      const [first,second]=places.places(road).filter(p=>!p.learner) as unknown as [{from:number;to:number},{from:number;to:number}];
-      const on=(id:string,dir:1|-1,at:number):Mover=>({id,halfLength:2.2,speed:1,ways:[{road,dir,at,end:dir>0?1e4:-1e4,off:0}]});
-      for(let i=0;i<3;i++){step();places.turn(on('coming',1,(first.from+first.to)/2));places.turn(on('one',-1,second.from));places.turn(on('two',-1,second.to))}
-      expect(places.turn(on('three',-1,second.to+14)).who,planned?'on the learner\'s way':'elsewhere').toBe('queue');
-    }
-  },60_000);
 });

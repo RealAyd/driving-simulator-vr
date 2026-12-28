@@ -34,8 +34,6 @@ const TURN=6;
 const COMING=150;
 /** Waiting just past a junction, its back is this clear of the middle of it (metres). */
 const BACK_CLEAR=5;
-/** The line of the next one is this near past the end of one (metres): there is room for only a few to wait between the two. */
-const NEXT_ON=25;
 /** Shorter than this along the learner's way (metres) is not a narrow place. */
 const LEAST=3;
 /** Put on the road nearer than this to a narrow place (metres), one is too near to stop short of it. */
@@ -89,8 +87,8 @@ export interface Mover{id:string;halfLength:number;speed:number;ways:readonly St
   /** In a junction now, between roads. */
   crossing?:boolean;
   /** The nearest standing or slow one ahead going the same way: how far its back is from this one's middle, and how many
-   * go that way before it. `round`: along its road, round the bends in it too. */
-  queue?:(round?:boolean)=>{back:number;count:number};
+   * go that way before it. */
+  queue?:()=>{back:number;count:number};
   /** The nearest place ahead it will have to stop at in any case, as red lights (metres from its middle; Infinity: none). */
   stopAt?:()=>number}
 /** What a narrow place asks of a road user. */
@@ -376,8 +374,7 @@ export class NarrowPlaces{
       const chain=[a];
       for(let k=i+1;k<ahead.length&&ahead[k]!.line<chain.at(-1)!.end+m.halfLength+1;k++)chain.push(ahead[k]!);
       const w=p.waits.get(m.id),time=w&&w.seen>=this.tick-1?w.time:0;
-      // (The learner's own, not closed now, is no matter to anyone: it stood for the real one at the same parked cars, and that was not looked at.)
-      const who=this.refused(m,chain,time,ahead.slice(i+chain.length).find(n=>!n.part.place.learner||this.closed.includes(n.part.place)));
+      const who=this.refused(m,chain,time,ahead[i+chain.length]);
       if(who!==null){
         // (With no room beyond it, it is not in line for a turn.)
         if(who==='queue')p.waits.delete(m.id);
@@ -416,7 +413,7 @@ export class NarrowPlaces{
       }
     }
     // Room to come out of the last of them: not into a queue standing there.
-    const end=Math.max(-Infinity,...chain.filter(c=>!idle.has(c.part.place)).map(c=>c.end)),q=m.queue?.(!!next&&next.line+m.halfLength-chain.at(-1)!.end<NEXT_ON);
+    const end=Math.max(-Infinity,...chain.filter(c=>!idle.has(c.part.place)).map(c=>c.end)),q=m.queue?.();
     if(q&&q.back<end+(q.count+1)*QUEUED)return 'queue';
     if((m.stopAt?.()??Infinity)<end+2*m.halfLength)return 'queue';
     // (Nor into a line of them waiting between here and the next, those coming through that one not yet out.)
