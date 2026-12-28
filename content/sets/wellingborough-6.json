@@ -76,7 +76,7 @@
     {"id": "harvey-right-walker",
       "turn": "right",
       "title": "Right turn into a side road",
-      "where": "Harvey Road, right into Harvey Road",
+      "where": "Harvey Road, right into the side road",
       "instruction": "Take the next road on the right, please.",
       "instructAt": [1057.2,419.9],
       "starts": [["harvey-right-walker-pedestrian",1057.2,419.9,0]],
