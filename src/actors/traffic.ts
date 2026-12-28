@@ -458,6 +458,8 @@ const ON_IT=7.5,COMES_BY=3;
 const MAKE_ROOM=4;
 /** One in a ring across a junction has stood this long (seconds) before it asks for room. */
 const RING_WAIT=6;
+/** A piece of road within a junction is shorter than this (metres). */
+const SHORT_PIECE=8;
 /** Its turn at the end of the road is this near (metres). */
 const TURN_NEAR=15;
 /** One slips by another at once where they are never in one another by more than this (metres). */
@@ -1882,6 +1884,12 @@ export class Traffic implements SimModule{
         return (ax*d.x+az*d.z)/al<-.5;
       };
       if(options.some(o=>!o.road.oneway))options=options.filter(o=>!back(o));
+      // (Nor right round within a junction the map has in short pieces, one of a few metres on to the next, with a way on that goes on: a bus came round
+      // on the spot, 1.8 m to the side at once. Chelmsford 2, Rectory Lane.)
+      if(from.oneway&&roadLength(from)<SHORT_PIECE){
+        const on=(o:{road:Road;dir:1|-1;at?:number})=>{const d=pointAtAlong(o.road,o.at??(o.dir>0?0:roadLength(o.road))).direction;return (ax*d.x+az*d.z)*o.dir/al};
+        if(options.some(o=>on(o)>.3))options=options.filter(o=>!(o.road.oneway&&o.at===undefined&&roadLength(o.road)<SHORT_PIECE&&on(o)<-.35));
+      }
     }
     return options.map(({road,dir,at,make})=>({road,dir,...(at===undefined?{}:{at}),make}));
   }
