@@ -41,6 +41,8 @@ export interface ChallengeForm extends Pick<ChallengeDef,'id'|'title'|'turn'|'la
   place:Readonly<Record<string,PlaceForm>>;
 }
 export interface SetForm<C extends ChallengeForm=ChallengeForm> extends Pick<DecisionRoute,'id'|'title'|'scene'|'briefing'>{
+  /** Seven scenarios, not eight: the streets have no room for one more (tools/centres/challengeCount.mjs). */
+  seven?:boolean;
   /** [x, z, heading] */
   start:readonly [number,number,number];
   through:readonly Pt[];

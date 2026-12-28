@@ -1,6 +1,7 @@
 /** Roundabouts gone straight over by the first way out (route/challenge): nothing leaves on the left before it. Written by
  * tools/centres/first_exits.mjs. */
 export const FIRST_EXITS:ReadonlySet<string>=new Set([
+  'aylesbury-6/meadowcroft-mini',
   'ayr-1/heathfield-roundabout',
   'ballymena-1/ballykeel-roundabout',
   'birmingham-shirley-1/foxcote-roundabout',
@@ -16,6 +17,7 @@ export const FIRST_EXITS:ReadonlySet<string>=new Set([
   'lichfield-1/swan-road-roundabout',
   'lochgilphead-1/argyll-mini',
   'lochgilphead-1/oban-mini',
+  'monmouth-5/b4293-roundabout',
   'northallerton-1/valley-mini',
   'orkney-1/burgh-mini',
   'pwllheli-1/ffordd-caerdydd-mini',
