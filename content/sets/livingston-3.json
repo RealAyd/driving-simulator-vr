@@ -51,7 +51,7 @@
       "starts": [["uphall-station-lights-car",126.8,-488.7,0]],
       "endAt": [275.1,-521.2],
       "quiet": [[259,-544,24],[287,-556,20]],
-      "place": {"approach":{"pause":["stop",249.5,-540.9],"when":["uphall-station-lights-car",287.3,-556.5],"frame":[0,32,-4],"state":"Waiting in the junction to turn right into Uphall Station Road. The lights are green."},"clear":{"pause":["stop",249.5,-540.9],"when":["uphall-station-lights-car",249.2,-537.2],"frame":[30,32],"state":"Still waiting in the junction. The lights are green."}},
+      "place": {"approach":{"pause":["stop",249.5,-540.9],"when":["uphall-station-lights-car",287.3,-556.5],"frame":[0,32,-4],"state":"Waiting in the junction to turn right into Uphall Station Road. The lights are green."},"clear":{"pause":["stop",249.5,-540.9],"when":["uphall-station-lights-car",249.2,-537.2],"frame":[-50,32],"state":"Still waiting in the junction. The lights are green."}},
       "lights": [249.4,-540.8],
       "like": "sidcup-london-1/foots-cray-lights",
       "names": {"down Sidcup Hill":"along Cawburn Road","Rectory Lane":"Uphall Station Road"}},
