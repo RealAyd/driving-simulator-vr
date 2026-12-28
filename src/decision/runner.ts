@@ -313,6 +313,8 @@ const STREAM_CLEAR=10;
 const STREAM_LONG=15;
 /** Or anywhere, by so many going by one after another: at a mini-roundabout, from the side that gives way to it, 65 s (Shrewsbury 1). */
 const STREAM_OF=4;
+/** So many at most go at once from the queue behind the learner, out of sight behind the first of it. */
+const HIDDEN=3;
 /** How far round the car that spot reaches (metres). */
 const STREAM_RADIUS=24;
 /** Still held this long (seconds), the car backs up this far (metres) to make room; again after as long, this often. */
@@ -1172,8 +1174,14 @@ export class DecisionRunner{
       this.assist.setReversePath(Array.from({length:BACK_DISTANCE+BACK_BEYOND+1},(_,d)=>this.assist.pointAt(s-d)));
     }
     // Longer still (no room behind to back into either): the one at the head of the jam makes way or turns off.
-    const who=this.jam.next(held,id=>headOf(id,x=>{const q=find(x);return q&&(q.why??'')}));
-    if(who!==null)this.makeWay(who);
+    const queued=(id:string)=>{const q=find(id);return !!q&&!this.isAheadOf(q)&&Math.cos(q.heading-car.heading)>.5};
+    const who=this.jam.next(held,id=>headOf(id,x=>{const q=find(x);return q&&(q.why??'')},queued));
+    // (One further back in the queue behind the learner is hidden by the first of it: gone at once, and those
+    // after it, who would only roll up into its place.)
+    if(who===null)return;
+    if(!queued(who)||!(find(who)?.why??'').startsWith('behind ')){this.makeWay(who);return}
+    // (Asked, and asked again: the second time it goes, where the learner could see it too: Traffic.retire.)
+    for(let id:string|undefined=who,k=0;id&&k<HIDDEN;id=traffic.find(q=>q.why===`behind ${id}`&&queued(q.id))?.id,k++){this.makeWay(id);this.scene.retire?.(id,true)}
   }
 
   /**

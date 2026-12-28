@@ -48,3 +48,13 @@ it('the head of a jam is whoever holds the others; round a ring, the last of the
   jam.stood+=.1;expect(jam.next('a',()=>'c')).toBe('c');expect(jam.next('a',()=>'c')).toBeNull();
   jam.stood=JAM_AFTER-1;expect(jam.next('a',()=>'c')).toBe('a');
 });
+// Gosforth 1 and Winchester 1: the learner waited for one that waited for a car queued behind the learner's own, in a narrow place, and the
+// first of that queue was asked to make way, who could not: 47 s.
+it('where a jam comes back to the learner by the queue behind them, the one waited for in it is asked, not the first of it',()=>{
+  const why:Record<string,string>={ahead:'behind meets',meets:'waiting for second',third:'behind second',second:'behind first',first:'learner'},asked=(behind:string[])=>headOf('ahead',q=>why[q],id=>behind.includes(id));
+  expect(asked(['first','second','third'])).toBe('second');
+  // Those before the learner, one of them waiting for the learner: the last of them, as ever.
+  expect(asked([])).toBe('first');
+  // The first of the queue waited for itself: nobody else to ask.
+  expect(headOf('meets',q=>({meets:'waiting for first',first:'learner'})[q],id=>id==='first')).toBe('first');
+});
