@@ -1,3 +1,6 @@
+wellingborough-2
+widnes-5
+worksop-3
 carmarthen-4
 birmingham-cocks-moors-woods-4
 barnstaple-5
@@ -146,3 +149,9 @@ bishops-stortford-1
 maidstone-1
 omagh-1
 bradford-thornbury-1
+aberdeen-south-cove-2
+bredbury-manchester-2
+bristol-avonmouth-2
+pontefract-2
+sheffield-middlewood-road-2
+west-wickham-london-4
