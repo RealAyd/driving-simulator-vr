@@ -18,25 +18,29 @@ export class Jam{
   stood=0;
   /** How often another has been asked to make way or turn off since it stopped. */
   asked=0;
+  /** The queue behind the learner has been asked in this stand. */
+  private queue=false;
   /** Whoever was last asked to make way in this stand. */
   private last='';
   /** When the next is asked (seconds stood). */
   private askAt=RETIRE_AFTER;
 
   /** On its way again. */
-  over():void{this.stood=0;this.asked=0;this.last='';this.askAt=RETIRE_AFTER}
+  over():void{this.stood=0;this.asked=0;this.last='';this.queue=false;this.askAt=RETIRE_AFTER}
 
   /**
    * Who is to make way now, if it is time (null: not yet): the one at the head of the jam, which holds all the others (the one just
    * ahead, `held`, gone, the next is as stuck); and, near JAM_AFTER, the one just ahead after all.
    */
-  next(held:string,headOf:(id:string)=>string):string|null{
+  next(held:string,headOf:(id:string)=>string,queued:(id:string)=>boolean=()=>false):string|null{
     if(this.stood<=this.askAt)return null;
     this.asked++;
     // (Sooner, in time to be asked twice before then, with the head asked already and still there: in the learner's sight one
     // first makes way, and is only gone the second time. Asked once by then, the car stood 49 s.)
-    const head=headOf(held),who=this.stood>JAM_AFTER-(head===this.last?2:1)*RETIRE_AGAIN?held:head;
-    this.last=who;
+    // (The queue behind the learner once only, then the one ahead: on a busy road others roll up into it as soon as it is gone, each waited
+    // for in its turn. Stafford 1, 41 s for 34.)
+    const head=headOf(held),again=queued(head),who=this.stood>JAM_AFTER-(head===this.last?2:1)*RETIRE_AGAIN||again&&this.queue?held:head;
+    this.last=who;this.queue||=again;
     // (That one again soon: there is no time left for another round. Garretts Green 1, 48.8 s, each head in turn asked first.)
     this.askAt=this.stood+(this.stood>JAM_AFTER-RETIRE_AGAIN?ASK_SOON:RETIRE_AGAIN);
     return who;

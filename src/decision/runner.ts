@@ -1179,7 +1179,7 @@ export class DecisionRunner{
     }
     // Longer still (no room behind to back into either): the one at the head of the jam makes way or turns off.
     const queued=(id:string)=>{const q=find(id);return !!q&&!this.isAheadOf(q)&&Math.cos(q.heading-car.heading)>.5};
-    const who=this.jam.next(held,id=>headOf(id,x=>{const q=find(x);return q&&(q.why??'')},queued));
+    const who=this.jam.next(held,id=>headOf(id,x=>{const q=find(x);return q&&(q.why??'')},queued),queued);
     // (One further back in the queue behind the learner, where the learner does not see it: gone at once, and those
     // after it, who would only roll up into its place.)
     if(who===null)return;

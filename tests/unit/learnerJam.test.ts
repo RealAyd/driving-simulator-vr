@@ -58,3 +58,11 @@ it('where a jam comes back to the learner by the queue behind them, the one wait
   // The first of the queue waited for itself: nobody else to ask.
   expect(headOf('meets',q=>({meets:'waiting for first',first:'learner'})[q],id=>id==='first')).toBe('first');
 });
+it('the queue behind the learner is asked once in a stand, then the one ahead, whoever has rolled up into it since',()=>{
+  const jam=new Jam(),queued=(id:string)=>id.startsWith('q'),asked=(stood:number,head:string)=>{jam.stood=stood;return jam.next('ahead',()=>head,queued)};
+  expect(asked(RETIRE_AFTER+.1,'q1')).toBe('q1');
+  expect(asked(RETIRE_AFTER+8.2,'q2')).toBe('ahead');
+  // On its way, and stood again: anew.
+  jam.over();
+  expect(asked(RETIRE_AFTER+.1,'q3')).toBe('q3');
+});
