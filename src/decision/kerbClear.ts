@@ -52,7 +52,8 @@ import data from './kerbClear.json';
  * telford-route-1 (-11.5, 14.4), (63.4, 7.3), (75.2, 3.7), (80.4, 2.4), (85.4, 0.7), and (529.5, -273.8), where a queue stood
  * short of it in a question's own car's way. Where it and the learner stood nose to nose, 40 s and more: guildford-route-1
  * (107.1, -245.8), and (-144.2, 147.5), (-151.2, 155.2), (-154.5, 159.1), (-170.6, 176.1), with the cyclist between two queues;
- * nuneaton-route-1 (164.9, 106.2), (142.5, 89.6), and (549.9, -158.8), (191.6, 102.8), just inside roads the learner meets others at.
+ * nuneaton-route-1 (164.9, 106.2), (142.5, 89.6), and (549.9, -158.8), (191.6, 102.8), just inside roads the learner meets others at;
+ * larne-route-1 (482.4, 52.9), at the mouth of Meetinghouse Street.
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
