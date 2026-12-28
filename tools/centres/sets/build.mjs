@@ -14,6 +14,7 @@ import {atTurn,choose,family,spots,TWO} from './choose.mjs';
 import {writeSet,titleOf,pretty} from './write.mjs';
 import {judgeKit,knownShare,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
 import {num} from './centre.mjs';
+import {tidy} from './keys.mjs';
 import {MOST,NEW_PLACES,newPlaces,placeOf} from './number.mjs';
 import {cornerOf,alongShift} from './ways.mjs';
 import {memory,ofCode} from './givenUp.mjs';
@@ -74,7 +75,7 @@ const seen=new Map(),see=list=>list.forEach(q=>seen.set(q,(seen.get(q)??0)+1));
 /** Every place the centre's sets have so far (number.mjs). */
 const places=new Set(C.sets.flatMap(r=>r.challenges.map(placeOf)));
 const standsOf=set=>set.challenges.forEach(c=>{places.add(placeOf(c));const f=familyOf(c),q=Object.values(c.place).at(-1).pause;if(STRAIGHTS.has(f))stood.push({f,at:{x:q[1],z:q[2]}});if(atTurn(f))turns.push({set:set.id,at:{x:q[1],z:q[2]},turn:c.turn})});
-const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')):[]),failed=new Map(),loopsDone=C.sets.map(roadsOf),log={centre:key,sets:[],ways:0};
+const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')).map(tidy):[]),failed=new Map(),loopsDone=C.sets.map(roadsOf),log={centre:key,sets:[],ways:0};
 const done=new Set(C.sets.map(r=>num(r.id)));
 // A set without its notes (made on another machine): worked out again, from where its scenarios are. Not that it was driven: check.mjs does that anew.
 for(const f of fs.readdirSync(OUT)){
@@ -94,7 +95,7 @@ for(const f of fs.readdirSync(OUT)){
   fs.writeFileSync(`${OUT}/${f}.keys`,JSON.stringify({n:num(set.id),title:set.title,keys:mine.map(o=>o.key),families:mine.map(family),spots:mine.flatMap(spots),roads:[...roadsOf(r)],of,size:set.challenges.length,known:mine.filter(o=>o.known).length}));
   say(`${set.id}: made before, ${Object.keys(of).length} of its ${set.challenges.length} scenarios found again`);
 }
-for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(x));k.families.forEach(f=>count(f));see(k.spots);standsOf(JSON.parse(fs.readFileSync(`${OUT}/${f}`,'utf8')));taken.add(k.title);loopsDone.push(new Set(k.roads))}
+for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(tidy(x)));k.families.forEach(f=>count(f));see(k.spots);standsOf(JSON.parse(fs.readFileSync(`${OUT}/${f}`,'utf8')));taken.add(k.title);loopsDone.push(new Set(k.roads))}
 // What failed before a restart is not tried anew: by the same map and the same code only, so what is mended has its scenarios back.
 const G=memory(OUT==='content/sets'?null:`${OUT}/given-up.json`,ofCode(C.scene),{failed,banned});
 for(const c of G.corners)corners_.add(c);C.rough.push(...G.rough);

@@ -1,6 +1,7 @@
 // Every scenario a way round has room for, each set up in full (where it is said, where the car waits, who comes and
 // where they are at each question) and thrown out here if the streets do not bear it. What reviewers found wrong in the
 // drafted routes (December 2026) is each a test below, so the drives only see what is right on the map.
+import {tidy} from './keys.mjs';
 import {cumOf,at,project,dist,hdg,roadAt} from '../draft/lib.mjs';
 import {CARS,PEOPLE,ORDINAL,marking} from './kinds.mjs';
 import {KNOWN_NEAR} from './centre.mjs';
@@ -71,6 +72,7 @@ export function offers(E,C,W,X){
   /** One road left for another at this junction: a turn, or the road goes on by another name. */
   const parts=q=>q.turns||q.from.road.name!==q.to.road.name;
   const add=o=>{
+    o.key=tidy(o.key);
     // (It waits at the turn the words name, not at the junction before it: Sheffield Handsworth, Tannery Street for Meetinghouse Lane.)
     if(o.turnAt!==undefined&&W.moves.some(q=>q.s<o.turnAt-1&&q.s>o.stops.at(-1)-2&&parts(q))){why(o.id,'another turn between where it waits and its own');return}
     // (The road a question says the car is on is the one it is on as it is asked, not the one of the crossing or the van ahead: some change their
