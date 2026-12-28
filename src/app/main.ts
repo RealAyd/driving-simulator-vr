@@ -142,6 +142,7 @@ import {buildWorld,worldSteps} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,thinCarParks,townscapeSteps,type KerbFootprint} from '../world/townscape';
 import {finishSteps} from '../decision/finishPlace';
+import {setApart} from '../world/lightView';
 import {onCrossing} from '../world/zebraBeacons';
 import {clearSteps,settleSteps} from '../world/settleSpawn';
 import {STRETCH,all,inStretches,type Steps} from '../world/steps';
@@ -1256,7 +1257,7 @@ export async function boot():Promise<void>{
     const trafficSignals=place.signals.length+temporary.length>0&&Object.keys(scenario.signals).length===0?new TrafficSignals(place,temporary):null;
     // (A scenario's own road users stop at red too.)
     if(trafficSignals)for(const p of passers)p.signals=()=>trafficSignals.stops;
-    const signalLights=trafficSignals?buildSignalLights(scene,trafficSignals.stops.filter(s=>!isTemporary(s.group)),(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway',onCrossing(place)):null;
+    const signalLights=trafficSignals?buildSignalLights(scene,trafficSignals.stops.filter(s=>!isTemporary(s.group)),(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway',onCrossing(place),setApart(place)):null;
     lights=signalLights;lightPoles=signalLights?.poles??[];
     for(const pole of lightPoles)dynamicFootprints.push({id:pole.id,shape:()=>({kind:'circle',x:pole.x,z:pole.z,radius:.1})});
     const roadworks=works.length?buildRoadworks(scene,works,()=>trafficSignals?.stops??[]):null;
@@ -3950,22 +3951,24 @@ export async function boot():Promise<void>{
   };
   /** Skip ahead: behind a short fade the car is put before the next scenario (or the end), and traffic brought in round it. */
   const skipButton=byId<HTMLButtonElement>('skip-ahead'),skipFade=byId('skip-fade');
-  let skipping=false;
+  let skipping=false,skipWanted=false;
   const skipAhead=()=>{
-    if(skipping||!decision||session.state!=='running')return;
-    const p=decision.runner.skipPose();
-    if(!p)return;
+    if(skipping||!decision||session.state!=='running'||decision.runner.skipTo===null)return;
+    // (One of the scenario's road users just there: as soon as they are by, from the frame loop.)
+    skipWanted=!decision.runner.skipPose();
+    if(skipWanted)return;
     skipping=true;skipButton.hidden=true;skipFade.hidden=false;
     requestAnimationFrame(()=>skipFade.classList.add('on'));
     setTimeout(()=>{
-      if(decision&&session.state==='running'&&decision.runner.skipPose()){
+      const p=decision&&session.state==='running'?decision.runner.skipPose():null;
+      if(p&&decision){
         vehicle.setSpawn({position:{x:p.x,y:0,z:p.z},heading:p.heading});
         vehicle.reset();
         buildNear(p);
         decision.runner.skipped();
         runtime?.traffic?.reset();
         driveView();
-      }
+      }else skipWanted=true;
       skipFade.classList.remove('on');
       setTimeout(()=>{skipFade.hidden=true;skipping=false},350);
     },350);
@@ -4192,6 +4195,7 @@ export async function boot():Promise<void>{
       // Skip ahead: offered on a long way between a decision test's challenges.
       const hideSkip=skipping||!(decision&&runtime.scenario.id===decision.scenarioId&&session.state==='running'&&decision.runner.skipTo!==null);
       if(skipButton.hidden!==hideSkip)skipButton.hidden=hideSkip;
+      if(hideSkip)skipWanted=false;else if(skipWanted)skipAhead();
       // Stopping unusually early: the pedestrian waits; prompt the learner on.
       const trigger=runtime.zones.stats.get('pedestrian-trigger');
       stoppedEarlyFor=trigger&&!trigger.entered&&vehicle.state.speed<.15?stoppedEarlyFor+dt:0;

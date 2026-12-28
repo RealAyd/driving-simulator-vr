@@ -4,6 +4,7 @@ import {leftLane} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {joinsJunction} from '../world/miniRoundabout';
+import runsOut from '../../content/freeDriveWays.json';
 import {ahead as roundFrom,project,ringLanes,type RingLanes} from '../world/roundaboutLanes';
 import {Boxes,Spots} from '../world/spots';
 import {all,type Steps} from '../world/steps';
@@ -97,6 +98,8 @@ export interface Behind{swing:number;leg?:RouteLeg}
 /** A way taken at a junction: the road, the way along it and where it is joined. */
 export const wayKey=(o:{road:Road;dir:1|-1;from:number})=>`${o.road.id}|${o.dir}|${Math.round(o.from)}`;
 const NONE:ReadonlySet<string>=new Set();
+/** Ways a free drive does not take of itself, by place: the road and the direction driven (content/freeDriveWays.json). A signal for one is followed. */
+const RUNS_OUT=runsOut as Readonly<Record<string,readonly string[]>>;
 
 interface Option{road:Road;dir:1|-1;from:number;angle:number;
   /** The turn measured further along the new road (20 m): a road that bends straight back is a U-turn in effect. */
@@ -608,7 +611,9 @@ export class RoadNetwork{
   wayAhead(pos:RoadPos,turn:'left'|'right'|null,metres=220,from=8,slowing=0,avoid:ReadonlySet<string>=NONE,toTurning=false):{legs:RouteLeg[];turnAt:number|null;ends:boolean}{
     const legs:RouteLeg[]=[];
     // (A way whose every end is the edge of the area leads on for a while, then stops: one with no end is taken before it.)
-    const endless=(o:Option)=>this.reach(o)>=LEADS_ON,free=(o:Option)=>!avoid.has(wayKey(o));
+    const short=RUNS_OUT[this.place.id]??[],endless=(o:Option)=>this.reach(o)>=LEADS_ON,
+      // (With no signal on, nor by one that soon runs out at the edge of the area where another goes on for longer.)
+      free=(o:Option)=>!avoid.has(wayKey(o))&&(!!want||!short.includes(`${o.road.id}|${o.dir}`));
     const side=(o:Option)=>Math.abs(o.angle)<.6?null:o.angle>0?'right':'left';
     let at=pos,driven=0,want=turn,turnAt:number|null=null,ends=false;
     // (Further while the turning signalled is still to come; or, `toTurning`, on a road that only ends, to where it is left: known only once the car was
