@@ -25,6 +25,12 @@ describe('a cyclist ahead in the next lane',()=>{
   it('is stayed behind where its way comes into the car\'s',()=>{
     expect(pedals(joins)).toMatchObject({throttle:0,by:'traffic cycle'});
   });
+  it('is stayed behind where the car\'s way runs between two points of its way (6 m apart where a road parts in two: Hendon 4, Watford Way)',()=>{
+    const gap=[...joins.slice(0,2),at(-47.2,167.2),at(-37.2,163),at(-33,158)];
+    // (No point of it near the car's way, but the line between two of them crosses it.)
+    expect(Math.min(...gap.flatMap(g=>path.slice(1).flatMap((p,i)=>[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1].map(k=>Math.hypot(path[i]!.x+(p.x-path[i]!.x)*k-g.x,path[i]!.z+(p.z-path[i]!.z)*k-g.z)))))).toBeGreaterThan(1.6);
+    expect(pedals(gap)).toMatchObject({throttle:0,by:'traffic cycle'});
+  });
   it('is passed where its lane goes on beside the car\'s',()=>{
     expect(pedals(path.slice(1).map(p=>at(p.x-2.6,p.z-1.9))).throttle).toBeGreaterThan(0);
   });

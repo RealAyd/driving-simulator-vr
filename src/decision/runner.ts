@@ -869,7 +869,14 @@ export class DecisionRunner{
       // Ward's End: three lanes into one at the mini-roundabout, it passed one there and stood .24 m from it.)
       if(cycle&&qa>HALF_LENGTH&&qa<JOINS_WITHIN&&q.speed>.5&&Math.cos(q.heading-car.heading)>SAME_FACING){
         const near=HALF_WIDTH+(q.halfWidth??.3)+TRAFFIC_MARGIN,way=this.scene.trafficWay?.(q.id)??[];
-        const meets=way.some(w=>{if(Math.hypot(w.x-q.x,w.z-q.z)>JOINS_WITHIN)return false;for(let d=0;d<=45;d+=1.5){const p=ahead(d);if(Math.hypot(p.x-w.x,p.z-w.z)<near)return true}return false});
+        // (From each point of its way to the next, not the points alone: 6 m apart where a road parts in two, the car's way ran between them. Hendon 4,
+        // Watford Way.)
+        const meets=way.some((w,i)=>{
+          if(Math.hypot(w.x-q.x,w.z-q.z)>JOINS_WITHIN)return false;
+          const n=way[i+1]??w,lx=n.x-w.x,lz=n.z-w.z,long=lx*lx+lz*lz||1;
+          for(let d=0;d<=45;d+=1.5){const p=ahead(d),t=Math.max(0,Math.min(1,((p.x-w.x)*lx+(p.z-w.z)*lz)/long));if(Math.hypot(w.x+lx*t-p.x,w.z+lz*t-p.z)<near)return true}
+          return false;
+        });
         if(meets)v=lim(v,Math.sqrt(q.speed*q.speed+2*BRAKING*Math.max(0,qa-HALF_LENGTH-(q.halfLength??.9)-TRAFFIC_GAP)),`traffic ${q.id}`);
       }
       // One met face to face, on its way back to make room: waited for. Followed back close behind, it never had the room in front
