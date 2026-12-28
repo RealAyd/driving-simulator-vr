@@ -1,4 +1,4 @@
-import type {Location,Pose} from '../../src/contracts';
+import type {Location,Pose,Vec2} from '../../src/contracts';
 import type {StreetLayout} from '../../src/world/streetscape';
 import {kindOf} from '../../src/world/trees';
 import {describe,expect,it} from 'vitest';
@@ -250,15 +250,21 @@ describe('someone on foot, far up the road',()=>{
   });
 
   // (Aberystwyth 4, Skinner Street: a house on the corner between the car and the street on its left.)
-  const street=[8,12,16,20,24].map(d=>({x:-d,z:-8})),row=(x:number,z:number,wide:number,deep:number):Tall=>({x,z,halfWidth:wide,halfDepth:deep,heading:0,height:7,from:0}),houses=[row(-10.4,13.5,6.1,16.5),row(15,2,6,23)];
+  const street=[8,12,16,20,24].map(d=>({x:-d,z:-8})),row=(x:number,z:number,wide:number,deep:number):Tall=>({x,z,halfWidth:wide,halfDepth:deep,heading:0,height:7,from:0}),houses=[row(-10.4,14.5,6.1,16.5),row(18,2,6,23)];
   const turning={at:{x:-6.2,z:-5.2},meets:{x:-6.2,z:-7.2},way:[{x:0,z:-3},{x:-.3,z:-5},{x:-1.4,z:-6.6},{x:-3,z:-7.8},{x:-6,z:-8.2}],into:{x:-11,z:-8},gone:true};
   const sees=(shot:Shot,free:Free,l:Lens,houses:Tall[])=>mouthOf(street).filter(p=>{const q=onScreen(shotEye(shot),shot.look,p,lensOf(shot,l));return !!q&&q.x>=free.left&&q.x<=free.right&&q.y>=free.bottom&&q.y<=free.top&&!standsBetween(shotEye(shot),p,houses)}).length/25;
   it('a wall over the road turned into: a camera that sees into it, the car still large; with the road in sight, or far off, the usual one',()=>{
-    const [,free,l]=SCREENS[0]!,frame={yaw:15,pitch:30},usual=frameQuestion(frame,turning,free,l,houses)!,shot=frameQuestion(frame,{...turning,street},free,l,houses)!;
+    const [,free,l]=SCREENS[0]!,frame={yaw:0,pitch:30},usual=frameQuestion(frame,turning,free,l,houses)!,shot=frameQuestion(frame,{...turning,street},free,l,houses)!;
     expect(sees(usual,free,l,houses)).toBeLessThan(.5);
     expect(sees(shot,free,l,houses)).toBeGreaterThan(sees(usual,free,l,houses)+.25);
     const wide=(q:Shot)=>{const x=CAR.map(p=>onScreen(shotEye(q),q.look,p,lensOf(q,l))!.x);return Math.max(...x)-Math.min(...x)};
     expect(wide(shot)).toBeGreaterThan(wide(usual)*.6);
+    // (At a roundabout, never for less of the way in from the right: here in the usual picture and not in the other.)
+    const inIt=(q:Shot,p:Vec2)=>{const o=onScreen(shotEye(q),q.look,{...p,y:.6},lensOf(q,l));return !!o&&o.x>=free.left&&o.x<=free.right&&o.y>=free.bottom&&o.y<=free.top&&!standsBetween(shotEye(q),{...p,y:.6},houses)};
+    const right=Array.from({length:21*21},(_,i)=>({x:i%21-10,z:-Math.floor(i/21)*2})).filter(p=>inIt(usual,p)&&!inIt(shot,p)).slice(0,5);
+    expect(right.length).toBeGreaterThan(0);
+    const kept=frameQuestion(frame,{...turning,street,right},free,l,houses)!;
+    expect(right.every(p=>inIt(kept,p))).toBe(true);
     // (Nothing before it; and the turn a long way on yet.)
     expect(frameQuestion(frame,{...turning,street},free,l,[])).toEqual(frameQuestion(frame,turning,free,l,[]));
     expect(frameQuestion(frame,{...turning,street:street.map(p=>({x:p.x,z:p.z-25}))},free,l,houses)).toEqual(usual);
