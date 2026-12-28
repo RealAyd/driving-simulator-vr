@@ -8,7 +8,7 @@
 //   content/closedEnds.json                {"32647951":"e"}: the way's end (e) or start (s) is closed. The app reads this one.
 //   tools/centres/closed_ends_open.json    the ends looked up that stay open, by why: "road" (it meets a road the app has not), "service" (it goes on as a
 //                                          service road or a track), "unknown" (not found, or a piece of a way the map has whole), "byHand" (written there by hand, and left:
-//                                          a set is driven over it (Enfield's own way in, whose line only stops short of Solar Way; Butterfly Lane, closed in truth, in Newtown 1), or
+//                                          a set is driven over it (Enfield's own way in, whose line only stops short of Solar Way), or
 //                                          nothing is marked and the street goes on by the same name in line with it (Wolverhampton, Ambergate Road)).
 // Run it after making a scene or a centre (8 minutes, and a second or two for each new end). Map data (c) OpenStreetMap contributors, ODbL.
 import fs from 'node:fs';
