@@ -1,5 +1,5 @@
-commit ba645a61c4024d245b4dd83055a93f0235c8192d
-routes bristol-kingswood-2,bristol-kingswood-3,bristol-kingswood-4,bristol-kingswood-5,sevenoaks-2,sevenoaks-3,sevenoaks-5,sevenoaks-6,monmouth-2,monmouth-3,monmouth-4,monmouth-5,lowestoft-mobbs-way-2,lowestoft-mobbs-way-3,lowestoft-mobbs-way-4,leicester-wigston-3,leicester-wigston-4,leicester-wigston-5
+commit d63a6f5bd8e34fdab05cb1ad21deca11bb27c2af
+routes hendon-london-4,hendon-london-5,monmouth-6,nottingham-colwick-5,sheffield-handsworth-3,grantham-somerby-5,sheffield-middlewood-road-2
 others sets3
-machines 6
+machines 3
 note the mended sets, every pattern
