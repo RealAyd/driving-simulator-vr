@@ -4,7 +4,7 @@
 //   node tools/centres/closed_ends.mjs --check                               asks nothing; says which ends have not been looked up, exit 1 if any
 //
 // Of every scene and every centre's streets, whole: each end where cars could go over to a road it does not meet (Traffic.overEnds), looked up in
-// OpenStreetMap by its way: what stands at the end, and what other ways go on from it. Closed is only what the map says plainly.
+// OpenStreetMap by its way: what stands at the end, and what other ways go on from it. Closed is only what the map says plainly (a kerb across it too, with no road on).
 //   content/closedEnds.json                {"32647951":"e"}: the way's end (e) or start (s) is closed. The app reads this one.
 //   tools/centres/closed_ends_open.json    the ends looked up that stay open, by why: "road" (it meets a road the app has not), "service" (it goes on as a
 //                                          service road or a track), "unknown" (not found, or a piece of a way the map has whole).
@@ -47,7 +47,7 @@ function ask(path){
   }
   const text=fs.readFileSync(f,'utf8'),i=text.lastIndexOf('\n');return text.slice(i+1)==='200'?JSON.parse(text.slice(0,i)).elements:null;
 }
-const DRIVEN=/^(?:motorway|trunk|primary|secondary|tertiary)(?:_link)?$|^(?:unclassified|residential|living_street)$/,PATH=/^(?:footway|path|cycleway|steps|pedestrian|bridleway|corridor)$/,SHUT=/^(?:bollard|gate|block|jersey_barrier|fence|wall|planter|kissing_gate|cycle_barrier|chain|yes|log|debris)$/;
+const DRIVEN=/^(?:motorway|trunk|primary|secondary|tertiary)(?:_link)?$|^(?:unclassified|residential|living_street)$/,PATH=/^(?:footway|path|cycleway|steps|pedestrian|bridleway|corridor)$/,SHUT=/^(?:bollard|gate|swing_gate|lift_gate|block|jersey_barrier|fence|wall|planter|kissing_gate|cycle_barrier|chain|yes|log|debris)$/;
 /** What the map says of a way's end: closed (null), or why it stays open. */
 function open(key){
   const [way,which]=key.split(':'),got=ask(`way/${way}/full.json`),w=got?.find(e=>e.type==='way');if(!w)return 'unknown';
@@ -56,7 +56,7 @@ function open(key){
   const id=which==='e'?w.nodes.at(-1):w.nodes[0],n=got.find(e=>e.type==='node'&&e.id===id),on=ask(`node/${id}/ways.json`);if(!n||!on)return 'unknown';
   if(SHUT.test(n.tags?.barrier??'')&&!/^(?:yes|permissive|designated)$/.test(n.tags.motor_vehicle??n.tags.access??''))return null;
   const ways=on.filter(e=>e.id!==w.id&&e.tags?.highway).map(e=>e.tags.highway);
-  return ways.some(h=>DRIVEN.test(h))?'road':ways.some(h=>!PATH.test(h))?'service':n.tags?.barrier?'unknown':null;
+  return ways.some(h=>DRIVEN.test(h))?'road':ways.some(h=>!PATH.test(h))?'service':!['kerb',undefined].includes(n.tags?.barrier)?'unknown':null;
 }
 
 const {ends,pieces,close}=await overEnds(),closed=read(CLOSED),opened=read(OPEN),known=new Set([...Object.entries(closed).flatMap(([w,e])=>[...e].map(x=>`${w}:${x}`)),...Object.values(opened).flat()]);
