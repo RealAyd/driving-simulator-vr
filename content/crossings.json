@@ -582,5 +582,6 @@
   "market-square-31973279": {"node": 6530851054, "along": 1.6, "long": 61.2, "lights": "out"},
   "beckenham-lane-1068192013": {"node": 420752284, "along": 1.6, "long": 15.2},
   "kentish-way-1338825659": {"node": 420302546, "along": 1.6, "long": 37.8},
-  "plaistow-lane-109409550": {"node": 11307571334, "along": 21.6, "long": 26.6, "lights": "alone"}
+  "plaistow-lane-109409550": {"node": 11307571334, "along": 21.6, "long": 26.6, "lights": "alone"},
+  "main-street-861335840": {"node": 160430293, "along": 1.6, "long": 110.1, "lights": "alone"}
 }
