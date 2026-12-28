@@ -36,8 +36,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Stone Bridge roundabout.'}},
   'nevilles-cross-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-102.2,-1802.1)},lights:'red',when:{actor:'nevilles-cross-pedestrian',at:p(-79.1,-1827.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Neville\'s Cross Bank, the crossing at the lights just ahead, at red.'}},
-  'quarryheads-emerge':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1235.7,-1472.6)},when:{actor:'emerge-car',at:p(1274.8,-1480.0)},frame:{yaw:-10,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right on to South Road. The lights are green.'}},
+  'quarryheads-emerge':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(1212.8,-1463.4)},when:{actor:'emerge-car',at:p(1290.2,-1483.4)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the South Road lights on green.'}},
   // (At the line: the traffic coming down the A167 is in view only from the entry.)
   'cock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(205.8,282.2)},when:{actor:'cock-car',at:p(181,264.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Cock o\' the North roundabout.'}},
@@ -71,7 +71,7 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       path:pts([[-80.8,-1829.5],[-79.1,-1827.8],[-77.3,-1826],[-75.5,-1824.2],[-73.8,-1822.5]])},
     // Behind the car along Quarry Heads Lane, past it at the kerb, and on.
     {id:'move-off-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(MOVE_OFF_CAR)},
-    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(EMERGE_CAR)},
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(EMERGE_CAR)},
     {id:'cock-car',name:'red car',colour:'#b91c1c',speed:11,path:pts(COCK_CAR)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:11,path:pts(ONCOMING_CAR)}
   ],
@@ -385,10 +385,12 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The lights at the end of Quarryheads Lane, right on to South Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(1147.4,-1443.8),
-      starts:[{actor:'emerge-car',at:p(1147.4,-1443.8),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 48 m short of where the two would meet, it is still 9 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'emerge-car',at:p(1159.6,-1447.8),delay:0}],
       lights:p(1221.9,-1468.2),
       endAt:p(1228.6,-1435),
-      quiet:[{x:1275,z:-1480,radius:14},{x:1240,z:-1470,radius:16},{x:1222,z:-1428,radius:24},{x:1253,z:-1496,radius:18}],
+      quiet:[{x:1275,z:-1480,radius:14},{x:1240,z:-1470,radius:16},{x:1222,z:-1428,radius:24},{x:1253,z:-1496,radius:18},{x:1294,z:-1484,radius:14},{x:1259,z:-1477,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(1204.4,-1462.4)},frame:{yaw:0,pitch:22},state:'Approaching the South Road lights on green.'},
         centre:{pause:{kind:'stop',at:p(1235.7,-1472.6)},when:{actor:'emerge-car',at:p(1274.8,-1480.0)},frame:{yaw:-10,pitch:30},state:'Waiting in the junction to turn right on to South Road.'},

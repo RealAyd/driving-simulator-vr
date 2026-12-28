@@ -38,8 +38,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Courteney Road, the Bowaters roundabout\'s lights ahead. They are red.'}},
   'london-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-511.8,-852.0)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-441.9,-836.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On London Road. The crossing\'s lights are red.'}},
-  'rainham-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(753.6,-511.6)},when:{actor:'oncoming-car',at:p(786.6,-499.5)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right into Maidstone Road. The lights are green.'}},
+  'rainham-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(736.3,-515.7)},when:{actor:'oncoming-car',at:p(817.8,-488.9)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Rainham lights on green.'}},
   'woodside-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-87.4,885.9)},when:{actor:'mini-car',at:p(-109.4,894.6)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'woodside-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-349.0,868.4)},when:{actor:'zebra-pedestrian',at:p(-402.2,864.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
@@ -65,7 +65,7 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'bowaters-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-803.9,-856.8],[-798.5,-862.8]])},
     // On the London Road signal crossing, from the kerb on the car's left, on the red.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-441.3,-838.4],[-444.5,-826.8]])},
-    {id:'oncoming-car',name:'grey car',colour:'#6b7280',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#6b7280',speed:8,path:pts(ONCOMING_CAR)},
     {id:'mini-car',name:'green car',colour:'#15803d',speed:7,path:pts(MINI_CAR),signals:[{from:p(-160,889),to:p(-94.8,905.6),side:'right'}]},
     // Waiting at the Woodside zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-402.4,865.6],[-401.0,855.6]])},
@@ -219,13 +219,14 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'London Road at the Rainham lights, right into Maidstone Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(605.8,-546.9),
-      // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(703.0,-523.6),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 49 m short of where the two would meet, it is still 6 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'oncoming-car',at:p(658.5,-534.3),delay:0}],
       // (The whole set held green: its other stop lines lie on the car's way across.)
       lights:p(745.8,-511.7),lightsAll:true,
       endAt:p(720.6,-408.7),
       // The junction, High Street opposite, where the oncoming car comes from, and the mouth of Maidstone Road.
-      quiet:[{x:752,z:-500,radius:22},{x:790,z:-497,radius:20},{x:760,z:-475,radius:14}],
+      quiet:[{x:752,z:-500,radius:22},{x:790,z:-497,radius:20},{x:760,z:-475,radius:14},{x:812,z:-491,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(703.0,-523.6)},frame:{yaw:0,pitch:20},state:'Approaching the Rainham lights on green.'},
         centre:{pause:{kind:'stop',at:p(753.6,-511.6)},when:{actor:'oncoming-car',at:p(786.6,-499.5)},frame:{yaw:0,pitch:32},
