@@ -165,6 +165,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     junctions:()=>junctions,
     narrowStop:()=>background?.learnerStop()??null,
     trafficWay:id=>background?.way(id)??[],
+    letsBy:id=>background?.letsBy(id)??false,
     waveOn:id=>background?.waveOn(id),
     retire:(id,inView,by)=>{background?.retire(id,inView,by);retired.push(id)},
     signals:()=>lights.stops,
