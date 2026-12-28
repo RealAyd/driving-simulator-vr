@@ -20,6 +20,8 @@ const AT_LINE=6;
 const ONE_PLACE=20;
 /** Another vehicle turns no further than this (radians) within so many metres: 77 degrees at most in 1,013 paths of the builder's, 114 where it snapped round. */
 const SNAP=95*Math.PI/180,STEP=3;
+/** A car pulls up at least this far from the edge of any road that goes across its own (metres; the Highway Code, rule 243), one over 35 degrees from its way. */
+const CLEAR_OF=10,ACROSS=Math.sin(35*Math.PI/180);
 
 /** The faults of a set: {challenge,check,text}. `scene`: loadScene's; `path`: the car's planned way (decisionPath). */
 export function fair(K,route,scene,path){
@@ -50,6 +52,21 @@ export function fair(K,route,scene,path){
     if(a.kind==='pedestrian')continue;const pc=cumOf(a.path);let most=null;
     for(let s=STEP/2;s<pc.at(-1)-STEP/2;s+=.5){const u=at(a.path,pc,s-STEP/2),v=at(a.path,pc,s+STEP/2),t=Math.abs(wrap(Math.atan2(v.dx,-v.dz)-Math.atan2(u.dx,-u.dz)));if(!most||t>most.t)most={t,p:v}}
     const c=route.challenges.find(c=>c.starts.some(s=>s.actor===a.id));if(most?.t>SNAP&&c)add(c,'snaps round',`${a.id} turns ${Math.round(most.t*180/Math.PI)} degrees within ${STEP} m at p(${Math.round(most.p.x)},${Math.round(most.p.z)})`);
+  }
+  // (In the gap between the two halves of a dual carriageway, the road across without a name and no road's end there. One the map has below its bridge counts too: the picture has them level. Crawley 2, Horsham Road.)
+  for(const c of app.challenges){
+    const stop=c.place.stopped?.pause.at;if(!stop||!/pull(ing)? up/i.test(c.title))continue;
+    const s=points.get(stop),p=at(path,cum,s),host=under(s),wide=host?G.roadHalfWidth(host):4;let near=null;
+    for(const r of G.roadsNear(place.roads,p.x,p.z).concat(place.roads.filter(r=>r.centreline.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<60)))){
+      if(r===host)continue;
+      r.centreline.forEach((b,i)=>{
+        const a=r.centreline[i-1];if(!a)return;const l=Math.hypot(b.x-a.x,b.z-a.z);if(l<.05)return;
+        const on=q=>({along:(q.x-p.x)*p.dx+(q.z-p.z)*p.dz,right:-(q.x-p.x)*p.dz+(q.z-p.z)*p.dx}),A=on(a),B=on(b),across=Math.abs(B.right-A.right)/l;if(across<ACROSS)return;
+        // (As much of it as lies on the road the car is on.)
+        for(let t=0;t<=1;t+=Math.min(1,.5/l)){const right=A.right+(B.right-A.right)*t;if(Math.abs(right)>wide+1)continue;const gap=Math.max(0,Math.abs(A.along+(B.along-A.along)*t)-G.roadHalfWidth(r)/across-NOSE);if(!near||gap<near.gap)near={gap,name:r.name??'a road without a name'}}
+      });
+    }
+    if(near&&near.gap<CLEAR_OF)add(c,'pulls up at a junction',`stops ${near.gap.toFixed(1)} m from the edge of ${near.name}, which goes across`);
   }
   return out;
 }
