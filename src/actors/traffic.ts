@@ -186,6 +186,8 @@ interface Driver{
     askew?:boolean;
     /** More room wanted than the first time (the other could still not get by). */
     extra?:number}|undefined;
+  /** It backed, and has not yet gone by what is parked ahead of it. */
+  wentBack?:boolean;
   /** When it was last held up by the learner. */
   heldAt?:number;
   /** Tucked in, waiting for this one to come by (the learner, or a car's id) after backing up; and for how long. */
@@ -232,6 +234,8 @@ const PULL_IN=4;
 const NARROW=5.8;
 /** Backing up out of the learner's way: this fast (m/s), at most this far (m). */
 const BACK_SPEED=1.6,BACK_MAX=45;
+/** One that backed goes out round what is parked ahead of it, not over its corner, until the learner is this far gone by (metres). */
+const BACKED_FOR=40;
 /** How far on the learner's way is looked at for whether it would run into one backing for it (metres). */
 const RUNS_ON=2;
 /** One on its way through a junction leans no further over than this from it where that takes a wheel to the edge of the road (metres). */
@@ -3756,7 +3760,8 @@ export class Traffic implements SimModule{
       const streets=!!this.options.learnerWay;
       // (A cyclist everywhere: it rides by the kerb, in line with those parked there, and in free drive went straight through them. A bus too,
       // but by the learner standing: one went through eight in a row, 13 m from the learner. Gillingham.)
-      const inLine=streets||car.kind==='cycle'||isLong(car.kind)&&!(learnerStopped&&learnerAlong>-7&&learnerAlong<30);
+      // (Nor one that backed to tuck in behind one parked there, once the learner is by: out round it first, then on. It cut its corner off. Leicester.)
+      const inLine=streets||car.kind==='cycle'||isLong(car.kind)&&!(learnerStopped&&learnerAlong>-7&&learnerAlong<30)||!!d.wentBack&&learnerAlong<0;
       if(d.leg.lane>0)for(const q of obstacles){
         const dx=q.x-pos.x,dz=q.z-pos.z,along=dx*fwd.x+dz*fwd.z;
         if(along>=PASS_AHEAD||along<-8)continue;
@@ -3776,6 +3781,7 @@ export class Traffic implements SimModule{
         if(isLearner)learnerToPass={along,left};
       }
       if(!pass)d.heldBack=false;
+      if(learnerAlong<-BACKED_FOR||!pass&&learnerAlong<0)d.wentBack=false;
       if(pass){
         const {q,along,left,isLearner,qHalfLength}=pass;
         // Not yet out, and someone coming: wait behind it until they have passed. Once out alongside it, carry on
@@ -4271,7 +4277,9 @@ export class Traffic implements SimModule{
     const car=d.car,pos=car.pose.position,REACH=50,STEP=2,end=d.leg.lengths.at(-1)!;
     if(o.speed<1||Math.hypot(o.pose.position.x-pos.x,o.pose.position.z-pos.z)>REACH+o.speed*5)return Infinity;
     const way=o.ahead?.()??[];
-    let from=Infinity,to=0,first=Infinity,last=0;
+    const v=Math.max(car.speed,3),step=way.length>1?Math.hypot(way[1]!.position.x-way[0]!.position.x,way[1]!.position.z-way[0]!.position.z):1.5;
+    // (`both`: the first place the two would be at together.)
+    let from=Infinity,to=0,first=Infinity,last=0,both=Infinity;
     for(let k=0;k<=REACH&&d.s+k<=end;k+=STEP){
       const q=this.wayAt(d,d.s+k),x=q.x+q.dir.z*d.lat,z=q.z-q.dir.x*d.lat;let mine:Box|null=null;
       for(const [i,w] of way.entries()){
@@ -4282,12 +4290,17 @@ export class Traffic implements SimModule{
         if(Math.cos(w.heading-heading)>.7)continue;
         if(!boxesOverlap(mine??={id:car.id,cx:x,cz:z,heading,halfW:car.halfWidth+.2,halfD:car.halfLength+.2},{id:'way',cx:w.position.x,cz:w.position.z,heading:w.heading,halfW:o.halfWidth??.9,halfD:o.halfLength}))continue;
         from=Math.min(from,k);to=k;first=Math.min(first,i);last=Math.max(last,i);
+        if(k/v+1.5>=i*step/o.speed&&(i+1)*step/o.speed+.5>=k/v)both=Math.min(both,k);
       }
     }
     if(from===Infinity)return Infinity;
-    const v=Math.max(car.speed,3),step=way.length>1?Math.hypot(way[1]!.position.x-way[0]!.position.x,way[1]!.position.z-way[0]!.position.z):1.5;
+    // (In its way already, and out of it before it comes: on out of it. Stopped there, a bus on its way out of a mini-roundabout stood
+    // with its tail in the way of one coming round, 21 m off, and was touched: Tottenham 1.)
+    if(from===0&&(to+STEP)/v<first*step/o.speed)return Infinity;
     if(to/v+1.5<first*step/o.speed||(last+1)*step/o.speed+.5<from/v)return Infinity;
-    return from;
+    // (In its way already, with time to be out of it before that one comes: on, to where they would meet. All of it taken as one, from here to
+    // where the two go by each other 40 m on, a car turning out with 4 s to spare stopped where it was, and was driven into: Stafford 2.)
+    return from?from:both;
   }
 
   /**
@@ -4678,6 +4691,7 @@ export class Traffic implements SimModule{
       d.lat+=Math.max(-SIDEWAYS*dt,Math.min(SIDEWAYS*dt,tuck-d.lat));
     }
     d.why=`backing for ${b.for}`;
+    d.wentBack=true;
     this.place(d);
     // Never into touch backing either (as on the move, above): a long body backing round a bend swings its front
     // across, so a bus that had pulled up beside the learner at the lights backed its front corner into it, in the
