@@ -71,7 +71,8 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   // 1 m right again into the ring, where its outer kerb comes in tight, and 0.3 m right on the way out on to Kings
   // Weston Lane, where the car cut the corner.
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
-  shifts:[{from:p(463.2,1325.8),to:p(433.5,1329.6),left:.5},{from:p(-1049.7,-1227.8),to:p(-1051,-1249.4),left:.4},{from:p(123.4,354.3),to:p(107.5,342.2),left:-.8},{from:p(216,464),to:p(222.3,459.5),left:1.7}],
+  // (The first: straight up to where the car waits to turn right into Merebank Road. It had begun its turn, 13 degrees across.)
+  shifts:[{from:p(-1050.1,-1227.3),to:p(-1056.9,-1231.5),left:0.5,ease:3},{from:p(463.2,1325.8),to:p(433.5,1329.6),left:.5},{from:p(-1049.7,-1227.8),to:p(-1051,-1249.4),left:.4},{from:p(123.4,354.3),to:p(107.5,342.2),left:-.8},{from:p(216,464),to:p(222.3,459.5),left:1.7}],
   actors:[
     {id:'merebank-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEREBANK_CAR)},
     {id:'kwl-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(KWL_CAR)},
