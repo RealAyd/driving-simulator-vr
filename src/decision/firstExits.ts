@@ -10,6 +10,7 @@ export const FIRST_EXITS:ReadonlySet<string>=new Set([
   'bristol-kingswood-1/bridge-mini',
   'chingford-london-1/four-wents-mini',
   'enfield-innova-3/hertford-mini',
+  'gloucester-3/severnvale-roundabout',
   'hereford-1/yazor-mini',
   'hexham-1/corbridge-mini',
   'kendal-oxenholme-road-1/whinlatter-mini',
