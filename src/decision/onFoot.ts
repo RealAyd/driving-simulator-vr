@@ -173,7 +173,6 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'irvine-1/riverside-left/approach',
   'islay-island-1/moss-pedestrian/approach',
   'isle-of-skye-broadford-1/main-crossing/green',
-  'isleworth-fleming-way-1/mogden-crossing/approach',
   'kelso-1/rotary-crossing/green',
   'kettering-1/pytchley-crossing/green',
   'kettering-2/london-road-crossing/green',
