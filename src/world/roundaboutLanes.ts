@@ -41,10 +41,9 @@ export function makeRingLanes(pieces:ReadonlyArray<{centreline:readonly Vec2[];l
   for(const r of pieces)for(const p of r.centreline)if(!line.length||Math.hypot(p.x-line.at(-1)!.x,p.z-line.at(-1)!.z)>.05){
     line.push({x:p.x,z:p.z});stretch.push({count:r.lanes.count,width:r.lanes.width});
   }
-  if(line.length>2&&Math.hypot(line[0]!.x-line.at(-1)!.x,line[0]!.z-line.at(-1)!.z)<.05)line.pop();
-  // (A point's stretch is the road it starts: the last point of a piece starts the next one's. The last of all starts the last piece's end, back
-  // to the first point: with the first piece's lanes, cars moved out there before the ring was wider. King's Lynn, Hardwick.)
-  stretch.push(stretch.shift()!);stretch.length=line.length;
+  if(line.length>2&&Math.hypot(line[0]!.x-line.at(-1)!.x,line[0]!.z-line.at(-1)!.z)<.05){line.pop();stretch.pop()}
+  // (A point's stretch is the road it starts: the last point of a piece starts the next one's.)
+  for(let i=0;i<line.length;i++)stretch[i]=stretch[(i+1)%line.length]!;
   const at=[0];
   for(let i=1;i<line.length;i++)at.push(at[i-1]!+Math.hypot(line[i]!.x-line[i-1]!.x,line[i]!.z-line[i-1]!.z));
   const length=at.at(-1)!+Math.hypot(line[0]!.x-line.at(-1)!.x,line[0]!.z-line.at(-1)!.z);

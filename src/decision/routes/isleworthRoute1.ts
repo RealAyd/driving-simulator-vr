@@ -33,8 +33,8 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the left, are two hazards at one place. */
 const BEFORE:Record<string,BeforeMerge>={
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
-  'twickenham-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(691.5,-523.4)},when:{actor:'vangogh-car',at:p(755.4,-542)},frame:{yaw:0,pitch:44,shift:-4},
-    state:'Approaching the Twickenham Road lights on green.'}},
+  'twickenham-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(705.4,-526)},when:{actor:'vangogh-car',at:p(750.5,-534.5)},frame:{yaw:0,pitch:40,shift:-4},
+    state:'Waiting in the junction to turn right into Twickenham Road. The lights are green.'}},
   'mogden-crossing':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(567.5,236.2)},when:{actor:'mogden-pedestrian',at:p(559.6,281.2)},frame:{yaw:-10,pitch:44,shift:-4},
     state:'Approaching the Mogden Lane lights on green.'}},
   // (At the line: the roundabout's island hides the car coming round until there.)
@@ -56,8 +56,6 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:241.81,z:-436.47,headingDeg:352.06},
   // Fleming Way, Worton Road, Twickenham Road, Mogden Lane, the Mogden Lane roundabout, Whitton Dene, Hall Road, Eaton
   // Road, Ellerdine Road, Tudor Road, Heath Road, Worton Road and back into Fleming Way.
-  // (In Van Gogh Close, on the side going in: the grey car comes out along the other.)
-  parked:[{x:759.3,z:-561.2,headingDeg:9.8,kind:'car'},{x:760.4,z:-567.6,headingDeg:9.8,kind:'car'},{x:761.9,z:-576.5,headingDeg:9.8,kind:'car'}],
   through:pts([[485,-485],[585,-125],[285,345],[-401,498],[-629,193],[-590,-30],[-670,-230],[-590,-275],[-383,-407],[-115,-450],[246,-418],[165,-325]]),
   // Pulled in to the kerb on Whitton Dene, past the bend (no cars parked along it: room for the cyclist to pass).
   // And kept left into the Mogden Lane roundabout, clear of the bollard on the splitter island's nose.
@@ -67,7 +65,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'worton-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(WORTON_CAR)},
     {id:'blue-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BLUE_CAR)},
-    {id:'vangogh-car',name:'grey car',colour:'#555b63',speed:6.5,path:pts(VANGOGH_CAR),signals:[{from:p(764.3,-568.1),to:p(740.4,-528.6),side:'off'}]},
+    {id:'vangogh-car',name:'grey car',colour:'#555b63',speed:9,path:pts(VANGOGH_CAR),signals:[{from:p(764.3,-568.1),to:p(740.4,-528.6),side:'off'}]},
     // On the crossing just round the corner in Mogden Lane, from the far kerb to the island, late on the lights.
     {id:'mogden-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[560.1,283.3],[558.4,275.6]])},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
@@ -158,14 +156,13 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Worton Road at the Twickenham Road lights, right into Twickenham Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(635.1,-512),
-      // (Set going so that it is about 41 m short of where the two would meet at the question, coming slowly out of the close: it is still 5 m short of there
-      // or more as the car stops in the junction to wait, behind a bus too. Nearer or faster, it had gone by before.)
-      starts:[{actor:'vangogh-car',at:p(642,-512.7),delay:0}],
+      // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
+      starts:[{actor:'vangogh-car',at:p(655.5,-515.1),delay:0}],
       lights:p(701.6,-527.2),lightsAll:true,
       endAt:p(720.9,-495.6),
-      // The junction, Van Gogh Close opposite, where the oncoming car comes from, the mouth of Twickenham Road, and the other way along it: a bus going
-      // that way ahead of the car swung out in front of it at the question.
-      quiet:[{x:716,z:-527,radius:26},{x:750,z:-540,radius:22},{x:721,z:-505,radius:18},{x:721,z:-565,radius:22}],
+      // The junction, Van Gogh Close opposite, where the oncoming car comes from, the mouth of Twickenham Road, and the two lanes up to the lights: a car
+      // that came in beside the learner's turned right across the front of it at the question.
+      quiet:[{x:700,z:-527,radius:26},{x:716,z:-527,radius:26},{x:750,z:-540,radius:22},{x:721,z:-505,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(674.1,-520.1)},frame:{yaw:0,pitch:20},state:'Approaching the Twickenham Road lights on green.'},
         centre:{pause:{kind:'stop',at:p(705.4,-526)},when:{actor:'vangogh-car',at:p(750.5,-534.5)},frame:{yaw:0,pitch:32},

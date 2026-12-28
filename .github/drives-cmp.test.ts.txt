@@ -1,6 +1,0 @@
-import {it} from 'vitest';import {appendFileSync} from 'node:fs';import {drive,loadScene} from './decisionDrive';import {ALL_ROUTES} from '../../src/decision/routes';
-import {decisionPath} from '../../src/decision/plan';import {withPassedTraffic} from '../../src/decision/passing';import {withStops} from '../../src/decision/stopLines';
-it('x',async()=>{const id=process.env.R!,S=+process.env.S!,out=process.env.OUT!,a=ALL_ROUTES.find(r=>r.id===id)!;
-const {place,keepClear}=await loadScene(a),path=decisionPath(place,a,keepClear),route=withPassedTraffic(withStops(place,a,path),()=>1,path);const g=globalThis as any;g.__slips=0;
-const r=await drive({},null,30,S,route);
-appendFileSync(out,JSON.stringify({id,S,slips:g.__slips,stand:+r.longestStand.toFixed(1),total:+r.driven.toFixed(1),touches:r.metWho.length,closest:+r.closestTraffic.toFixed(2),passed:r.result?.passed??null,quiet:r.pauses.flatMap(p=>p.quiet),off:r.offRoad,red:r.redRun,hits:r.fixedHits.length,at:r.standAt,met:r.metWho[0]??'',who:r.closestTrafficWho})+'\n')},6e6);

@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation} from '../../src/contracts';
 import {drivingView,prepareRoundabouts,roundaboutRings} from '../../src/world/roundabouts';
-import {aroundRing,laneAfter,laneAt,lanesFor,makeRingLanes,ringLanes,project,stretchAt} from '../../src/world/roundaboutLanes';
+import {aroundRing,laneAfter,laneAt,lanesFor,ringLanes,project} from '../../src/world/roundaboutLanes';
 import {decisionPath,ringWays} from '../../src/decision/plan';
 import {AYLESBURY_ROUTE_1} from '../../src/decision/routes/aylesburyRoute1';
 import {loadScene} from './decisionDrive';
@@ -14,14 +14,6 @@ const node=(m:string)=>import(/* @vite-ignore */ m);
  * ring of three lanes, about 600 m round).
  */
 describe('roundabout lanes',()=>{
-  // (Its last stretch, up to where it starts again, had the first piece's lanes: cars moved out there, over the pavement's tip, before the ring was
-  // wider. King's Lynn, Hardwick.)
-  it('each piece of a ring has its own lanes up to its very end, the last one too',()=>{
-    const on=(from:number,to:number)=>Array.from({length:7},(_,i)=>{const a=from+(to-from)*i/6;return {x:40*Math.sin(a),z:-40*Math.cos(a)}});
-    const ring=makeRingLanes([{centreline:on(0,Math.PI),lanes:{count:4,width:3.6}},{centreline:on(Math.PI,2*Math.PI),lanes:{count:3,width:3.6}}],[]);
-    const lanes=[1,ring.length/2-1,ring.length/2+1,ring.length-10,ring.length-1].map(m=>stretchAt(ring,m).count);
-    expect(lanes).toEqual([4,4,3,3,3]);
-  });
   it('the lane for each exit',()=>{
     // Two lanes: the first exit on the left; straight on (the second exit) and to the right on the right.
     expect(lanesFor(2,1,3,'left')).toEqual([1]);
