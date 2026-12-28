@@ -226,6 +226,8 @@ const MOTORBIKE_EVERY=15,MOTORBIKE_AT=8;
 const CYCLE_KERB=.85;
 /** Room left passing a cyclist (Highway Code rule 163: at least 1.5 m at up to 30 mph). */
 const CYCLE_ROOM=1.5;
+/** It pulls in this far ahead of them (metres), and does not set off on a pass that takes longer than this (seconds). */
+const PULLS_IN=1.5,PASS_LONGEST=12;
 /** Room a car wants, its own length besides, to pull in between a cyclist it passes and whatever is ahead of them (metres). */
 const PULL_IN=4;
 /** A carriageway narrower than this (metres) has room for one car at a time: traffic gives way to the learner on it. */
@@ -3819,6 +3821,28 @@ export class Traffic implements SimModule{
         const dx=st.lane.x-pos.x,dz=st.lane.z-pos.z,on=dx*fwd.x+dz*fwd.z;
         return on>0&&on<far&&Math.abs(dx*fwd.z-dz*fwd.x)<6&&Math.sin(st.heading)*fwd.x-Math.cos(st.heading)*fwd.z>.8;
       });
+      // How far on it is as it pulls in ahead of one at `speed` riding `along` ahead of it, getting up to its own speed as it goes, and how fast it goes then.
+      const passed=(along:number,speed:number)=>{
+        let on=0,theirs=along+CYCLE.halfLength+car.halfLength+PULLS_IN,v=car.speed;
+        for(let t=0;on<theirs&&t<PASS_LONGEST;t+=.25){v=Math.min(Math.max(v,d.leg.cruise),v+ACCEL*.25);on+=v*.25;theirs+=speed*.25}
+        return {on,v,done:on>=theirs};
+      };
+      // Whether it could not stop any more after that behind someone standing in its lane further on, or at lights not on green. (Off round one riding up to a
+      // queue at red lights, 53 m short of them, it stood beside them for a minute, in the learner's way: Southend 1, London Road.)
+      const stopsFor=(o:Driver,far:number)=>{
+        const stood=(q:Pose,half:number,speed:number)=>{
+          const dx=q.position.x-pos.x,dz=q.position.z-pos.z,on=dx*fwd.x+dz*fwd.z;
+          return Math.abs(speed)<ON_THE_MOVE&&on>0&&on-half<far&&Math.abs(d.lat+dx*fwd.z-dz*fwd.x-d.leg.lane)<1.5&&Math.cos(q.heading-car.pose.heading)>.7;
+        };
+        return this.lights.some(st=>{
+          const dx=st.lane.x-pos.x,dz=st.lane.z-pos.z,on=dx*fwd.x+dz*fwd.z;
+          return st.state!=='green'&&on>0&&on<far&&Math.abs(dx*fwd.z-dz*fwd.x)<6&&Math.sin(st.heading)*fwd.x-Math.cos(st.heading)*fwd.z>.8;
+        })||stood(learner.pose,2.15,learner.speed)||this.others.some(q=>q.halfLength>.5&&stood(q.pose,q.halfLength,q.speed))||this.drivers.some(q=>q!==d&&q!==o&&q.car.visible&&stood(q.car.pose,q.car.halfLength,q.car.speed));
+      };
+      const roomToPass=(o:Driver,along:number)=>{
+        const {on,v,done}=passed(along,o.car.speed),reach=Math.max(along+25,on+car.halfLength);
+        return done&&remaining>reach&&!crossingBy(reach)&&!stopsFor(o,on+car.halfLength+v*v/(2*LINE_DECEL)+GAP);
+      };
       // (Nor at roadworks: there it follows.)
       if(car.kind!=='cycle'&&d.leg.road&&!giveWay&&!nearWorks(this.works,pos))for(const o of this.drivers){
         if(o.car.kind!=='cycle'||!o.car.visible||o===d)continue;
@@ -3826,7 +3850,7 @@ export class Traffic implements SimModule{
         if(along<-(car.halfLength+2)||along>30||Math.cos(o.car.pose.heading-car.pose.heading)<.8||Math.abs(left)>3)continue;
         // (Already alongside: carry on past it. On a road too narrow for that room, it waits behind.)
         const past=d.lat+left-(CYCLE.halfWidth+car.halfWidth+CYCLE_ROOM);
-        if(along<car.halfLength+1||(past>-(roadHalfWidth(d.leg.road)-car.halfWidth)&&!oncoming.some(x=>x.along<along+70)&&(this.options.careful||!this.learnerMeets(d,learner,along+70))&&remaining>along+25&&!crossingBy(along+25)&&pullsIn(o,along+CYCLE.halfLength)))
+        if(along<car.halfLength+1||(past>-(roadHalfWidth(d.leg.road)-car.halfWidth)&&!oncoming.some(x=>x.along<along+70)&&(this.options.careful||!this.learnerMeets(d,learner,along+70))&&pullsIn(o,along+CYCLE.halfLength)&&roomToPass(o,along)))
           want=Math.min(want,past);
       }
       const tuckIn=d.leg.road?Math.min(d.leg.lane+TUCK,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1):d.leg.lane;
