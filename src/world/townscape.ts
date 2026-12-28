@@ -6,7 +6,8 @@ import {WORK} from '../actors/vehicleKinds';
 import {CAR_MODELS,PARKED_CAR_COLOURS,fewerParked,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
-import {polesOf} from './lightView';
+import {treeParts} from './trees';
+import {hideTogether,lightViews,polesOf,postHidesLight,type LightView} from './lightView';
 import {KERB_ROOM,roadWithin,zebraBeacons} from './zebraBeacons';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
 import {backFromKerb,areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,onRoad,surfaceAt} from './roadGeometry';
@@ -133,7 +134,20 @@ const BESIDE=14;
 const TRUNK_CLEAR=1.1;
 /** A tree's lowest branches, as a share of its height (trees.ts), and how high they are over a road (metres). */
 const LOWEST_BRANCH=.27,OVER_ROAD=4.6;
+/** A tree that makes way for a traffic light keeps this far from buildings and other trees (metres), and goes to the nearest of these places. */
+const TREE_ROOM=1.8,AWAY:readonly Vec2[]=[1,2,3,4,5,6,7,8].flatMap(d=>Array.from({length:12},(_,k)=>({x:Math.sin(k*Math.PI/6)*d,z:-Math.cos(k*Math.PI/6)*d})));
+/** How far a point is from a line of the map (metres). */
+const distanceToLine=(p:Vec2,line:readonly Vec2[])=>line.slice(1).reduce((n,b,i)=>{
+  const a=line[i]!,dx=b.x-a.x,dz=b.z-a.z,k=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));return Math.min(n,Math.hypot(a.x+dx*k-p.x,a.z+dz*k-p.z))},Infinity);
 const STOP_BACK=1.5;
+/** A bus stop's flag beside its pole (metres): how wide, how high and from where, how far its middle is from the pole, and the pole's height. */
+export const BUS_FLAG={width:.5,height:.78,bottom:2.25,out:.27,pole:3.1};
+/** As far along the kerb as a stop makes way for a traffic light it would stand before (metres), and in what steps. */
+const STOP_ALONG={to:18,step:1.5};
+/** Whether a stop at `p`, its flag over the kerb (-1) or the pavement (1), is before a traffic light for a good part of the way to it. */
+export const flagHides=(views:readonly LightView[],p:Vec2,{traffic,out}:Pick<BusStop,'traffic'|'out'>,side:1|-1):boolean=>hideTogether(views,p,facing=>[
+  {x:p.x+out.x*BUS_FLAG.out*side,z:p.z+out.z*BUS_FLAG.out*side,half:BUS_FLAG.width/2,from:BUS_FLAG.bottom,to:BUS_FLAG.bottom+BUS_FLAG.height,normal:{x:-traffic.x,z:-traffic.z}},
+  {x:p.x,z:p.z,half:.045,from:0,to:BUS_FLAG.pole,normal:facing}]);
 const DOOR_COLOURS=['#f2f1ec','#1d2024','#26412f','#1f2b47','#7d1d17','#5b6168','#3d5f6e'];
 const FASCIAS=['#1f2a37','#14261c','#3b1f24','#22252a','#2b3a55','#4a3b2a','#0f3d3e'];
 
@@ -354,17 +368,30 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   // Trees, with a trunk collider: none on a carriageway, nor in the way of a route's people and cars. As tall as measured, the
   // crown as wide as that height usually is; over a road only where it is high enough for a lorry under it.
   const cleared=(p:Vec2,d:number)=>!!location.kerbClear?.some(q=>Math.abs(q.x-p.x)<d&&Math.abs(q.z-p.z)<d);
+  const lights=location.signals.length?polesOf(location):null,views=lights?lightViews(location,lights):[];
+  // (Whether one may stand there, off its place on the map: on the same sort of ground, off the kerb, clear of what else stands about.)
+  const roots=(p:Vec2,ground:string|undefined)=>surfaceAt(location,p.x,p.z)?.kind===ground&&!roadWithin(location,p,KERB_ROOM)&&!inWay(p,TRUNK_CLEAR,TRUNK_CLEAR+.2)&&!cleared(p,TRUNK_CLEAR)&&!inBuilding(p,TREE_ROOM)
+    &&![...lights!.primaries,...lights!.secondaries,...location.furniture.map(f=>f.position),...location.items].some(q=>Math.hypot(q.x-p.x,q.z-p.z)<1.2)
+    &&!location.trees.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<TREE_ROOM)&&!out.trees.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<TREE_ROOM)
+    &&!location.areas.some(a=>a.kind==='water'&&insidePolygon(p,a.polygon))&&!location.boundaries.some(b=>distanceToLine(p,b.line)<.6);
   for(const [i,t] of location.trees.entries()){
     if(i%50===0)yield;
     const surface=surfaceAt(location,t.x,t.z);
     if(surface?.kind==='carriageway'||inWay(t,TRUNK_CLEAR,TRUNK_CLEAR+.2)||cleared(t,TRUNK_CLEAR))continue;
     const h=hash(`tree-${i}`),height=t.h?t.h*(.96+(h%100)/1250):7.5+(h%100)/40;
-    let radius=Math.min(5,1+height*.17)*(.9+((h>>8)%100)/450);
-    let kerb=Infinity;
-    for(const {road,x0,x1,z0,z1} of roadsBy.at(t))if(t.x>x0&&t.x<x1&&t.z>z0&&t.z<z1)kerb=Math.min(kerb,sampleRoad(road,t.x,t.z).distance-roadHalfWidth(road));
-    if(height*LOWEST_BRANCH<OVER_ROAD)radius=Math.max(1.1,Math.min(radius,kerb+.3));
-    out.trees.push({x:t.x,z:t.z,height,radius,y:surface?surface.height:-.02,street:kerb<5});
-    out.colliders.push({id:`tree-${i}`,kind:'wall',position:{x:t.x,z:t.z},headingDeg:0,size:{width:.45,depth:.45,height:4},occludes:true,shape:'box'});
+    const grown=(p:Vec2):Tree=>{
+      let radius=Math.min(5,1+height*.17)*(.9+((h>>8)%100)/450),kerb=Infinity;
+      for(const {road,x0,x1,z0,z1} of roadsBy.at(p))if(p.x>x0&&p.x<x1&&p.z>z0&&p.z<z1)kerb=Math.min(kerb,sampleRoad(road,p.x,p.z).distance-roadHalfWidth(road));
+      if(height*LOWEST_BRANCH<OVER_ROAD)radius=Math.max(1.1,Math.min(radius,kerb+.3));
+      return {x:p.x,z:p.z,height,radius,y:surfaceAt(location,p.x,p.z)?.height??-.02,street:kerb<5};
+    };
+    // (Not before a traffic light: the nearest place where it is not, else none. Wolverhampton 1 and Southend 1: its lamps were in the leaves all the way to it.)
+    const hides=(q:Tree)=>hideTogether(views,q,facing=>treeParts(q).map(part=>({x:q.x,z:q.z,...part,normal:facing})));
+    let tree:Tree|undefined=grown(t);
+    if(views.length&&hides(tree))tree=AWAY.map(a=>grown({x:t.x+a.x,z:t.z+a.z})).find(q=>roots(q,surface?.kind)&&!hides(q));
+    if(!tree)continue;
+    out.trees.push(tree);
+    out.colliders.push({id:`tree-${i}`,kind:'wall',position:{x:tree.x,z:tree.z},headingDeg:0,size:{width:.45,depth:.45,height:4},occludes:true,shape:'box'});
   }
   // Hedges, garden walls and fences.
   const stone=town.buildings.filter(t=>t.structure==='masonry'),churches=town.buildings.filter(t=>t.church).map(t=>{const b=boxAround(t.ring);return {ring:t.ring,x0:b.x0-BY_CHURCH,x1:b.x1+BY_CHURCH,z0:b.z0-BY_CHURCH,z1:b.z1+BY_CHURCH}});
@@ -450,7 +477,22 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     }
     // (And none right on the kerb's edge, where a bus's mirror goes.)
     if(roadWithin(location,at,KERB_ROOM)){const p=backFromKerb(location,at,KERB_ROOM);at=p===at?backFromKerb(location,at):p}
-    at=settled(at,cleared(mapped,CLEARED)||cleared(at,CLEARED));on=surfaceAt(location,at.x,at.z);
+    at=settled(at,cleared(mapped,CLEARED)||cleared(at,CLEARED));
+    // (Nor before a traffic light, whichever side of the pole its flag is on: the nearest place along the kerb where it is not. Crieff 1, Preston 1 and 2:
+    // the lamps could not be seen from anywhere on the way to them.)
+    const before=(p:Vec2)=>([-1,1] as const).every(side=>flagHides(views,p,{traffic,out:outN},side));
+    if(before(at)){
+      const s=sampleRoad(road.r,at.x,at.z),long=roadLength(road.r);
+      for(let k=1;k<=STOP_ALONG.to/STOP_ALONG.step*2;k++){
+        const along=s.along+(k%2?-1:1)*Math.ceil(k/2)*STOP_ALONG.step;
+        if(along<0||along>long)continue;
+        const c=pointAtAlong(road.r,along),p={x:c.x-c.direction.z*s.lateral,z:c.z+c.direction.x*s.lateral};
+        if(surfaceAt(location,p.x,p.z)?.kind!=='pavement'||roadWithin(location,p,KERB_ROOM)||cleared(p,CLEARED)||inBuilding(p,.3)||crossings.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<4)
+          ||[...lights!.primaries,...lights!.secondaries,...out.trees].some(q=>Math.hypot(q.x-p.x,q.z-p.z)<.9)||before(p))continue;
+        at=p;break;
+      }
+    }
+    on=surfaceAt(location,at.x,at.z);
     town.busStops.push({id:`bus-stop-${i}`,x:at.x,z:at.z,heading:f.facingDeg*Math.PI/180,y:on?on.height:0,
       traffic,out:outN,pavement:pavementWidthAt(road.r,road.s.along,side),...(f.name?{name:f.name}:{}),...(f.indicator?{indicator:f.indicator}:{}),shelter:f.shelter,...(Math.hypot(at.x-first.x,at.z-first.z)<.01?{}:{first})});
     out.colliders.push({id:`bus-stop-${i}`,kind:'wall',position:at,headingDeg:0,size:{width:.2,depth:.2,height:3.1},occludes:false,shape:'box'});
@@ -465,8 +507,10 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   const crossingsOn=(roadId:string)=>location.crossings.filter(c=>c.roadId===roadId);
   const nearJunction=(p:Vec2,extra:number)=>location.junctions.some(j=>Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius+extra);
   // (What else has a post of its own: a lamp stands beside it, not in it.)
-  const lights=location.signals.length?polesOf(location):null,posts=new Spots<Vec2>(4,[...town.busStops,...out.items,...zebraBeacons(location),...(lights?[...lights.primaries,...lights.secondaries]:[])]);
-  const stands=(p:Vec2)=>!posts.near(p,.9)&&!roadWithin(location,p,KERB_ROOM);
+  const posts=new Spots<Vec2>(4,[...town.busStops,...out.items,...zebraBeacons(location),...(lights?[...lights.primaries,...lights.secondaries]:[])]);
+  // (Nor does it stand before the lamps of the lights a driver is coming to: Portsmouth 1, Southampton Road, from 37 m to 15 m.)
+  const nearOnes=views.filter(v=>v.lanes);
+  const stands=(p:Vec2)=>!posts.near(p,.9)&&!roadWithin(location,p,KERB_ROOM),seenPast=(p:Vec2)=>!postHidesLight(nearOnes,p);
   for(const road of location.roads){
     yield;
     if(road.pavementWidth<=0)continue;
@@ -493,7 +537,11 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
       let p=clear(s,side,half+.45);
       if(!p||lit.near(p,spacing*.6))continue;
       const first=p;
-      if(!stands(p))p=[[0,.6],[0,.8],[1.5,.45],[-1.5,.45],[1.5,.7],[-1.5,.7],[3,.45],[-3,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).find(q=>q&&stands(q))??p;
+      if(!stands(p)||!seenPast(p)){
+        const free=[[0,.6],[0,.8],[1.5,.45],[-1.5,.45],[1.5,.7],[-1.5,.7],[3,.45],[-3,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).filter(q=>q&&stands(q));
+        const past=()=>[[1.5,1],[-1.5,1],[3,1],[-3,1],[5,.45],[-5,.45],[7,.45],[-7,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).find(q=>q&&stands(q)&&seenPast(q));
+        p=free.find(q=>seenPast(q!))??past()??(stands(p)?p:free[0]??p);
+      }
       const heading=headingFromDirection({x:p.direction.z*side,z:-p.direction.x*side});
       lit.add(first);
       out.lamps.push({x:p.x,z:p.z,heading,y:road.surfaceHeight+road.kerbHeight,...(p===first?{}:{first:{x:first.x,z:first.z}})});

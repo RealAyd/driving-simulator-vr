@@ -35,6 +35,12 @@ PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test tests/browser/<file>.s
 - The browser tests serve `dist-sim`: do not rebuild while one is running.
 - Scenarios: `decision.test.ts` and `decisionSteps.test.ts` (marking and steps, seconds), `g40-decision-test` (a full
   Brentwood route, about 20 minutes), `g52-decision-view`. Scripted drives: `decisionDrive*.test.ts` (long).
+- One set, after any change to its data or to traffic: `npm run sets`, `npm run sets:check`, then
+  `ROUTES=<set id> npx vitest run --fsModuleCache=false tests/unit/decisionDrive.centre.test.ts` (a few minutes: the rules, no
+  traffic, traffic patterns 4 and 14, Skip ahead). It drives the set as learners get it. Limits are not loosened.
+- A set that stands too long or meets a car too closely is mended in its own data first (`src/decision/route.ts`): `clear` for a
+  junction between two scenarios, a scenario's `quiet` and `quietUntil` around it, `laneClear` where "go" has a car close by in
+  the lane joined. A parked car in the way goes in `src/decision/kerbClear.json`, which every set of the centre shares.
 - Free drive: `freeDriveEnds`, `routePathSwing`, `routeDrive`, `g48-drive`.
 - Google 3D tiles: `g50-place-view`; the backdrop itself needs a real key and is checked by eye.
 - When a test asserts something the change removed on purpose, assert the new behaviour. Never skip or disable a test.

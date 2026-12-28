@@ -63,7 +63,8 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Manton Lane (no side roads on the left along this stretch, and room for the cyclist to pass).
   // And into the Manton Lane roundabout from Shakespeare Road: the scene stands the chevron board facing that way in on
   // the car's line, at the island's edge; the line moved 2 m out past it.
-  shifts:[{from:p(312.6,-99.4),to:p(295.6,-83.9),left:.5},{from:p(-61.2,211.8),to:p(-60,200.3),left:2}],
+  // (In its lane up to where the road parts into two halves ahead: it went over to the middle line before it.)
+  shifts:[{from:p(65.8,121.4),to:p(80,110.4),left:1.3,ease:8},{from:p(312.6,-99.4),to:p(295.6,-83.9),left:.5},{from:p(-61.2,211.8),to:p(-60,200.3),left:2}],
   actors:[
     // Along Manton Lane from behind the car at the kerb, past it, and on south-west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

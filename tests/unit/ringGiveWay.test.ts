@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Vec2} from '../../src/contracts';
-import {decisionPath,junctionDiscs,ringWays} from '../../src/decision/plan';
+import {decisionPath,junctionDiscs,rightWays,ringWays} from '../../src/decision/plan';
 import {ringGiveWay} from '../../src/decision/ringGiveWay';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {DecisionRunner,type RunnerScene} from '../../src/decision/runner';
@@ -129,5 +129,22 @@ describe('who a question at a roundabout shows',()=>{
     };
     expect(shown(from)).toBeLessThan(1);
     expect(shown(from+45)).toBeGreaterThan(20);
+  });
+});
+
+describe('the way from the right at a roundabout, for the picture to keep',()=>{
+  it.each([['mallaig-1',1],['pembroke-dock-3',1],['salisbury-2',2],['dumfries-1',1]] as const)('%s: from the car\'s way in back round it and out along another road, never the one it comes by',async(id,least)=>{
+    const {place,path}=await routeOf(id),ways=rightWays(place,path);
+    expect(ways.length).toBeGreaterThanOrEqual(least);
+    for(const w of ringWays(place,path))expect(ways.some(r=>Math.abs(r.on-w.on)<12),`${id}: the roundabout at ${Math.round(w.on)} m`).toBe(true);
+    for(const {on,way} of ways){
+      const at=along(path,on),before=along(path,Math.max(0,on-10)),l=Math.hypot(at.x-before.x,at.z-before.z)||1,rx=-(at.z-before.z)/l,rz=(at.x-before.x)/l,where=`${id} at ${Math.round(on)} m`;
+      expect(Math.hypot(way[0]!.x-at.x,way[0]!.z-at.z),where).toBeLessThan(14);
+      const end=way.at(-1)!;
+      expect(Math.min(...Array.from({length:20},(_,i)=>along(path,Math.max(0,on-6-i))).map(p=>Math.hypot(p.x-end.x,p.z-end.z))),where).toBeGreaterThan(4.5);
+      // (Round it to the right of the car's way in.)
+      const round=way[Math.min(1,way.length-1)]!;
+      expect((round.x-at.x)*rx+(round.z-at.z)*rz,where).toBeGreaterThan(-1);
+    }
   });
 });

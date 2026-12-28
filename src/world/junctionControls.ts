@@ -311,6 +311,7 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       }
       if(!main)continue;
       if(!mapped&&!told&&!rings.some(g=>[...g.roads].some(r=>nearRoad(r,end.x,end.z,SLIP_END*2)&&sampleRoad(r,end.x,end.z).distance<SLIP_END*2))&&carriesOn(piece,atEnd,main,armsOf))continue;
+      if(!mapped&&!told&&!ring&&besideOwn(piece,main,end,armsOf))continue;
       if(!mapped&&!told&&(runByLights(location,piece,atEnd,own,main,main2,ring?.roads.has(main)?ring:undefined)||main2&&offRing(piece,atEnd,rings,armsOf)))continue;
       if(own<12&&!whole&&!told)continue;
       let back=mainHalf+.5,skew=0;
@@ -394,6 +395,19 @@ export function crossedBefore(location:Location,road:Road,atEnd:boolean,line:num
   return first;
 }
 
+/** Whether a one-way road only goes on ahead at its end, nobody joining it there, and what lies beside it is the other carriageway of the same
+ * street, its traffic coming the other way: there is nobody to give way to (Belvedere, Woolwich Road; Paisley, Pegasus Avenue). */
+const besideOwn=(piece:Road,main:Road,end:Vec2,armsOf:(road:Road,atEnd:boolean)=>Arm[])=>{
+  if(!piece.oneway||!main.oneway)return false;
+  const arms=armsOf(piece,true),own=arms.find(a=>a.road===piece&&a.atEnd),others=arms.filter(a=>a!==own);
+  if(!own||others.some(a=>a.road===main||a.atEnd||!a.road.oneway))return false;
+  const ahead=others.filter(a=>Math.PI-apart(a.out,own.out)<ASIDE);
+  if(!ahead.length||main.name!==piece.name&&!ahead.some(a=>a.road.name===main.name))return false;
+  const d=sampleRoad(main,end.x,end.z).direction,way=own.out+Math.PI;
+  return d.x*Math.sin(way)-d.z*Math.cos(way)<OTHER_WAY;
+};
+/** Two carriageways of a street: they run within about 35 degrees of right against each other (as a cosine). */
+const OTHER_WAY=-.82;
 /** The street itself, going straight on past the end of a slip road that joins it (its end a few metres from a cut in the street on the
  * map): it is the slip road that gives way. Middlesbrough, Cargo Fleet Lane; Scarborough, Seamer Road. */
 const SLIP_END=12;

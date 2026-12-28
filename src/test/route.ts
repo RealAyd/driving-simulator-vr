@@ -1,3 +1,4 @@
+import {closedEnd} from '../world/closedEnds';
 import type {Location,Road,Vec2} from '../contracts';
 import {leftLane} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad,surfaceAt} from '../world/roadGeometry';
@@ -144,7 +145,8 @@ export class RoadNetwork{
     for(const other of location.roads){
       if(other.centreline.length<2)continue;
       for(const [end,dir] of [[other.centreline[0]!,1],[other.centreline.at(-1)!,-1]] as const){
-        if(dir<0&&other.oneway)continue;
+        // (Nor in over an end closed to cars.)
+        if(dir<0&&other.oneway||this.shut(other,dir>0?-1:1))continue;
         for(const {road,list,length:L} of boxes.at(end)){
           if(other===road||other.level!==road.level)continue;
           const at=sampleRoad(road,end.x,end.z);
@@ -153,6 +155,11 @@ export class RoadNetwork{
       }
     }
     for(const list of this.sideRoads.values())list.sort((p,q)=>p.along-q.along);
+  }
+
+  /** Whether a road is closed to cars where it ends, going this way along it, and meets no other road there (world/closedEnds.ts). */
+  private shut(road:Road,dir:1|-1):boolean{
+    return closedEnd(road,dir>0)&&!this.ends[this.roadNodes.get(road)![dir>0?1:0]]!.some(e=>e.road!==road);
   }
 
   length(road:Road){return len(road)}
@@ -207,7 +214,8 @@ export class RoadNetwork{
     for(const e of this.ends[node]!)if(e.road!==road)options.push(optionFrom(e,endAlong));
     // T-junction: the road ends at the side of a through road.
     const end=pointAtAlong(road,endAlong);
-    for(const other of this.location.roads){
+    // (Not over an end closed to cars: bollards, or only a path on. Warwick, the old Birmingham Road.)
+    if(!this.shut(road,dir))for(const other of this.location.roads){
       if(other===road||other.level!==road.level||!nearRoad(other,end.x,end.z,7))continue;
       const at=sampleRoad(other,end.x,end.z);
       if(at.distance>7||at.along<3||at.along>len(other)-3)continue;
