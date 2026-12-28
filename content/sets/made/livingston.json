@@ -1,0 +1,24 @@
+{
+ "centre": "livingston",
+ "scene": "livingston-route-1",
+ "had": 1,
+ "made": 5,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "livingston-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "pull_up_junctions",
+     "what": [
+      "livingston-2/grange-pull-up no junction choice asked"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 201,
+ "on": "7b8c1733c"
+}
