@@ -35,6 +35,8 @@ export interface LiveStop{
    * that comes to the line may be (metres). */
   lane:{x:number;z:number};reach:number;
   state:Aspect;
+  /** Those of a set with the same number are green together. */
+  stage:number;
 }
 
 /** The least a way may be from the middle of a stop line and still come to it (metres). */
@@ -80,7 +82,7 @@ export class TrafficSignals implements SimModule{
         // The middle of the lanes this way: left of travel is (hz, −hx).
         const half=roadHalfWidth(road),from=road.oneway?-half:dividerOf(road)*s.dir,off=(half+from)/2;
         live.push({id:`${group.id}-${i}`,group:group.id,road,along:s.along,dir:s.dir,line:s.line,x:p.x,z:p.z,heading:Math.atan2(hx,-hz),
-          lane:{x:p.x+hz*off,z:p.z-hx*off},reach:Math.max(AT_LINE,(half-from)/2+.3),state:'red'});
+          lane:{x:p.x+hz*off,z:p.z-hx*off},reach:Math.max(AT_LINE,(half-from)/2+.3),state:'red',stage:0});
       });
       // Stages: approaches along one line together (headings within about 30° of every other in the stage, either
       // way along the line).
@@ -106,7 +108,7 @@ export class TrafficSignals implements SimModule{
         if(!split.includes(left)){axes.splice(left,1);split.forEach((k,n)=>{if(k>left)split[n]=k-1})}
       }
       if(works){axes.length=live.length;live.forEach((_,i)=>{split[i]=i})}
-      const stages=split;
+      const stages=split;live.forEach((s,i)=>{s.stage=split[i]!});
       const segments:Segment[]=[];
       let t=0;
       const push=(dur:number,stage:number,aspect:Aspect)=>{t+=dur;segments.push({until:t,stage,aspect})};
