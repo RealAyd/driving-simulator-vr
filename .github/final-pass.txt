@@ -1,7 +1,7 @@
-commit 79933abc8017dc2a2ed01c11b0ab383c0010698f
+commit dbc00e6faed248d4674faaff7b20af75537e476b
 before 449e171286fda85e5579d39e09cd099a6cc01d0f
-routes wakefield-5,bradford-thornbury-6,brentwood-2,birmingham-cocks-moors-woods-3,widnes-2,wellingborough-4,grantham-somerby-2,bishops-stortford-1,durham-2,paisley-1,barnstaple-5,duns-4,livingston-1,livingston-2,livingston-3,livingston-4,livingston-5,livingston-6
+routes rhyl-1,lanark-6,pinner-london-1,stevenage-1,barnet-london-1,hereford-1,cumnock-4,cumnock-5,irvine-6,irvine-2,knaresborough-1,norwich-peachman-way-1,gateshead-1,bedford-6,lowestoft-mobbs-way-6,pwllheli-1,bedford-3,hendon-london-1,loughborough-6
 checks 0
 others round
-machines 5
+machines 14
 note mended sets in patterns 4 and 14 and with Skip ahead, beside the last round
