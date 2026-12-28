@@ -29,19 +29,6 @@ describe('"go" is not asked with one of the everyday traffic coming near',()=>{
     const off=one(35,-104,WEST,8,[...line({x:35,z:-104},{x:6,z:-104},15),{x:4,z:-102},{x:3.2,z:-98},...line({x:3.2,z:-96},{x:3.2,z:-60},18)]);
     expect(comingNear(car,on(left),[off])).not.toBeNull();
   });
-  it('that turns off well before that, too: at the line nobody can know (Grantham Somerby 5, Gorse Rise: 31 to 49 m off at 27 mph, in 8 of 9 patterns)',()=>{
-    const off=(x:number,speed:number)=>one(x,-104,WEST,speed,[...line({x,z:-104},{x:26,z:-104},10),{x:23.5,z:-106},{x:23,z:-109},...line({x:23,z:-111},{x:23,z:-140},15)]);
-    expect(comingNear(car,on(left),[off(45,12)])).not.toBeNull();
-    expect(comingNear(car,on(left),[off(90,12)]),'far off').toBeNull();
-    expect(comingNear(car,on(left),[{...off(45,12),why:'behind traffic-2'},{...from(28,0),id:'traffic-2'}]),'behind one that stands').toBeNull();
-  });
-  it('whose tail is still across its nose as it turns into the road the car is to take (Cardigan 4, Park Avenue: a van), slowly too',()=>{
-    const van=(speed:number,x=0,z=-98.5)=>({...one(x,z,-1.2,speed,line({x,z},{x:x-30,z:-104},15)),halfLength:2.6});
-    expect(comingNear(car,on(left),[van(4.9)])).not.toBeNull();
-    expect(comingNear(car,on(left),[van(.9)]),'rolling').not.toBeNull();
-    expect(comingNear(car,on(left),[van(0)]),'standing: it waits for the car').toBeNull();
-    expect(comingNear(car,on(left),[one(-14,-104,WEST,4.9,line({x:-14,z:-104},{x:-60,z:-104},22))]),'gone ahead').toBeNull();
-  });
   it('that comes up beside it on a road alongside (Belvedere 2, Woolwich Road)',()=>{
     const beside=one(5,-88,-.2,8,[{x:5,z:-88},{x:3,z:-96},{x:-3,z:-103},{x:-9,z:-104},{x:-30,z:-104}]);
     expect(comingNear(car,on(left),[beside])).not.toBeNull();

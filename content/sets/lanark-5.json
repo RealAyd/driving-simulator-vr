@@ -87,7 +87,7 @@
       "quiet": [[-1166,-956,18],[-1165,-985,14]],
       "place": {"approach":{"pause":["stop",-1165.9,-956.3],"when":["jerviswood-left-car",-1165.4,-984.6],"frame":[-45,40],"state":"At the end of Braedale Road, at the edge of Jerviswood Road."},"clear":{"pause":["stop",-1165.9,-956.3],"when":["jerviswood-left-car",-1173.7,-948.9],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"white car":"black car","Main Street":"Cleghorn Road"}},
+      "names": {"white car": "black car", "coming along Main Street from the right": "coming from the right", "on Main Street": "on the road", "Main Street was clear": "the road was clear"}},
     {"id": "whitelees-left-walker",
       "turn": "left",
       "title": "Left turn, someone crossing the side road",

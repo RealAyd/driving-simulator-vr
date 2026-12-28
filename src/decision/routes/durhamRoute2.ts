@@ -34,9 +34,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Browney Lane roundabout.'}},
   'cock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(703.7,-103.4)},when:{actor:'cock-car',at:p(726.8,-116)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Cock o\' the North roundabout.'}},
-  // (On the move, at the stop line on green: the crossing in Lowes Barn Bank is in view to the left.)
+  // (On the move, just past the stop line, from where its own light is dark: the crossing in Lowes Barn Bank is in view to the left.)
   'lowes-barn-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(608.6,-1663.9)},when:{actor:'lowes-pedestrian',at:p(596.6,-1677.5)},frame:{yaw:30,pitch:44,shift:4},
-    state:'At the Lowes Barn Bank lights on green, turning left. Someone is on the crossing in Lowes Barn Bank.'}},
+    state:'Turning left into Lowes Barn Bank, just past the lights. Someone is on the crossing.'}},
   'stone-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(119.6,-1717.2)},when:{actor:'stone-car',at:p(101.3,-1713.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Stone Bridge roundabout.'}},
   'whitfield-left':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-589.7,532)},when:{actor:'whitfield-pedestrian',at:p(-581.5,562)},frame:{yaw:30,pitch:44,shift:4},
@@ -59,6 +59,8 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Wide on the ring before that sharp way off, as the car cuts its corner.
   shifts:[{from:p(-86.9,-1470.5),to:p(-107.8,-1455),left:.6}
     ],
+  // Meadowfield, past the parked cars and the side road: everyday cars from both ways and out of it stood nose to nose, and the car behind them.
+  clear:[{x:-702,z:97,radius:34,from:p(-863.4,-103.8),to:p(-654.3,117.8)},{x:-636,z:134,radius:36,from:p(-863.4,-103.8),to:p(-621.1,186)}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'browney-car',name:'black car',colour:'#1f2328',speed:6.5,path:pts(BROWNEY_CAR)},
