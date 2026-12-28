@@ -1,0 +1,24 @@
+{
+ "centre": "brentwood",
+ "scene": "brentwood-routes",
+ "had": 4,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "brentwood-5",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "drives",
+     "what": [
+      "west-park-hill-pedestrian [picture] approach: 20 pixels high on a phone, under 24"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 115,
+ "on": "7b8c1733c"
+}
