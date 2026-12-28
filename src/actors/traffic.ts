@@ -508,6 +508,8 @@ const SINGLE_TRACK=2.2;
 const LINE_DECEL=3;
 /** One turning right looks for the learner coming on this long before it is there (seconds). */
 const COMES_ON=6;
+/** Two halves of a road less than PART_ROOM apart PART_AT on from where it parts have no room for two cars there; one waits this far short of it (metres). */
+const PART_AT=5,PART_ROOM=2.6,PART_WAITS=4;
 /** The learner's car on the move with its middle this near the nose of one at its give way line is let by first (metres). */
 const BY_NOSE=6;
 /** How far ahead (metres) traffic looks for a give way or STOP line to slow for. */
@@ -3293,6 +3295,12 @@ export class Traffic implements SimModule{
         const m=this.mouths.get(`${d.leg.road.id}|${d.leg.dir>0?1:0}`);
         if(m){const toLine=remaining-Math.abs((d.leg.endAlong??0)-m.lineAlong)-car.halfLength;target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,toLine-.3))+1)}
       }
+      // (In a free drive, into the one half of a road that parts in two at a point, with the learner coming out of the other: too near each other there
+      // for both, one came head on at 26 mph. It waits short of there until the learner is out. Exeter, Yeoford Way.)
+      if(!planned&&!this.options.careful&&d.leg.road&&!d.leg.road.oneway&&!d.waved&&remaining<DECIDES&&d.upcoming?.road?.oneway&&this.partsNarrow(d,d.upcoming)&&this.learnerComing(d,learner)){
+        const stop=remaining-car.halfLength-PART_WAITS;
+        if(stop>-1){target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,stop-.3)));if(stop<4)why='learner passing'}
+      }
       // (And in good time to turn right, with the learner's car coming: from 20 m out at 11 m/s it was over where it waits. Hastings 1, Elphinstone Road.)
       // (Off a road drawn in two pieces that meet where it turns, too: only from 20 m out, it stood in the learner's lane, and the learner ran into it.
       // Isleworth 1, Mogden Lane.)
@@ -4584,6 +4592,11 @@ export class Traffic implements SimModule{
   private learnerBeside(d:Driver,learner:{pose:Pose;speed:number}):boolean{
     const p=d.car.pose.position,h=d.car.pose.heading,dx=learner.pose.position.x-p.x,dz=learner.pose.position.z-p.z;
     return learner.speed>.3&&Math.hypot(dx,dz)<d.car.halfLength+BY_NOSE&&dx*Math.sin(h)-dz*Math.cos(h)>-1;
+  }
+  /** Whether the road it is on parts at its end into two one-way halves, the one it goes into and one that comes out, too near each other for two cars a little way on. */
+  private partsNarrow(d:Driver,into:Leg):boolean{
+    const p=into.points.find((q,i)=>i>0&&Math.hypot(q.x-into.points[0]!.x,q.z-into.points[0]!.z)>=PART_AT)??into.points.at(-1)!,o=into.points[0]!,l=Math.hypot(p.x-o.x,p.z-o.z)||1,k=Math.min(1,PART_AT/l),x=o.x+(p.x-o.x)*k,z=o.z+(p.z-o.z)*k;
+    return this.facing(d.leg).some(e=>e.road!==into.road&&e.road.oneway&&sampleRoad(e.road,x,z).distance<PART_ROOM);
   }
   /** Whether the learner comes the other way towards the turning at the end of this one's road, on the move, there within SAFE_GAP or so. */
   private learnerComing(d:Driver,learner:{pose:Pose;speed:number}):boolean{
