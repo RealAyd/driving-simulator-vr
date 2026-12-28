@@ -94,7 +94,7 @@ export interface RunnerScene{
   /** Takes a background road user off the road (it comes back elsewhere): the last resort when it and the car are
    * stuck face to face with no way past. */
   retire?(id:string,inView?:boolean,by?:string):void;
-  /** Whether the learner can see a background road user now: in the picture, or, from the driver's seat, in a mirror. */
+  /** Whether the learner can see a background road user now: in the picture, or, from the driver's seat, in the mirrors too. */
   watched?(id:string):boolean;
   /** The junctions on the place's roads (mini-roundabouts and roundabouts, as discs; a roundabout with its lanes). */
   junctions?():ReadonlyArray<{x:number;z:number;radius:number;ring?:RingLanes}>;
