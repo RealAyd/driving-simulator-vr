@@ -3387,6 +3387,9 @@ export class Traffic implements SimModule{
           // And to those on it whose way round comes by this car's way on; not to one leaving before that, nor one waiting
           // at another way in, or gone.
           if(node?.junction)return !o.leg.road&&r<node.radius+6&&this.comesBy(d,o);
+          // (Two beside each other that part here, one to the left and one to the right, go together: each stood for the other, 9 s, at Isleworth's
+          // Twickenham Road lights.)
+          if(this.turnsApart(d,o,turnOn))return false;
           return r<reach&&r<mine-.5&&(o.car.speed>.3||d.waited<2||this.drivers.indexOf(o)<i||d.waited<8);
         });
         d.busyBy=holder?.car.id;
@@ -4091,6 +4094,19 @@ export class Traffic implements SimModule{
       if(o.pads.some(pad=>boxesOverlap(body(to,pad),box(o))&&!boxesOverlap(body(from,pad),box(o))))return true;
     }
     return false;
+  }
+
+  /** Whether another beside this one on the same road turns the other way there, or goes straight on as this one turns away from it: in the lane to the
+   * right of one turning left, or to the left of one turning right. Neither comes into the other's way. */
+  private turnsApart(d:Driver,o:Driver,turn:number):boolean{
+    if(!d.leg.road||Math.abs(turn)<SIGNAL_TURN)return false;
+    const from=o.leg.road?o.leg:o.bend?.from;
+    if(!from||from.road!==d.leg.road||from.dir!==d.leg.dir)return false;
+    const p=d.car.pose,q=o.car.pose,right=(q.position.x-p.position.x)*Math.cos(p.heading)+(q.position.z-p.position.z)*Math.sin(p.heading),side=Math.sign(turn);
+    // (Beside it, not ahead in its lane; and its own way not across this one's bows.)
+    if(-right*side<(d.car.halfWidth+o.car.halfWidth)*.9)return false;
+    const theirs=o.leg.road?o.upcoming?turnBetween(endDir(o.leg),startDir(o.upcoming)):null:turnBetween({x:Math.sin(p.heading),z:-Math.cos(p.heading)},endDir(o.leg));
+    return theirs!==null&&theirs*side<SIGNAL_TURN;
   }
 
   /** How far across its way it can be here, by the cars parked beside it (metres left of its way): at most `left`, for those
