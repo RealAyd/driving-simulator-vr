@@ -41,7 +41,7 @@
       "quiet": [[502,-684,18],[486,-658,14]],
       "place": {"approach":{"pause":["stop",502.5,-684.5],"when":["royal-right-car",486,-658.5],"frame":[60,40,4],"state":"At the end of Hanley Road, at the edge of Royal Avenue."},"clear":{"pause":["stop",502.5,-684.5],"when":["royal-right-car",502.2,-715.7],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"Royal Avenue was clear","The Burroughs and Church Road":"Royal Avenue","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Royal Avenue","Church Road":"Royal Avenue","blue van":"black car","for the van":"for the black car"}},
+      "names": {"Look right, left and right again, then go: the road was clear both ways":"Look right, left and right again, then go: the road was clear both ways, and the car along the kerb on the left is parked","The Burroughs and Church Road were clear":"Royal Avenue was clear","The Burroughs and Church Road":"Royal Avenue","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Royal Avenue","Church Road":"Royal Avenue","blue van":"black car","for the van":"for the black car"}},
     {"id": "delamere-right",
       "turn": "right",
       "title": "Right turn across oncoming traffic",
