@@ -9,8 +9,10 @@ import {BUS_ROOM,standing} from '../../src/decision/roundBus';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {DecisionRunner,type RunnerActor,type RunnerScene} from '../../src/decision/runner';
 import type {ChallengeDef,DecisionRoute} from '../../src/decision/route';
+import {placeRoutePoints} from '../../src/decision/routePoints';
 import {nextStep} from '../../src/decision/steps';
 import {surfaceAt} from '../../src/world/roadGeometry';
+import type {Vec2} from '../../src/contracts';
 import {AMBER,RED_AMBER} from '../../src/world/trafficSignals';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {asDriven,loadScene} from './decisionDrive';
@@ -141,20 +143,27 @@ describe('the car\'s way round a stopped bus',()=>{
     const c=trial.challenges.find(c=>c.passes)!,{place,keepClear}=await loadScene(trial),bare={...trial,challenges:trial.challenges.map(({passes:_,...c})=>c)},way=decisionPath(place,trial,keepClear)!,lane=decisionPath(place,bare,keepClear)!;
     const {at:bus,dir}=standing(trial.actors.find(a=>a.id===c.passes)!),right={x:-dir.z,z:dir.x};
     const from=(p:{x:number;z:number})=>({on:(p.x-bus.x)*dir.x+(p.z-bus.z)*dir.z,off:(p.x-bus.x)*right.x+(p.z-bus.z)*right.z});
-    const near=way.map((p,i)=>({p,i,...from(p)})).filter(q=>Math.abs(q.on)<60&&Math.abs(q.off)<8);
-    expect(near.length).toBeGreaterThan(20);
-    let beside=0;
-    for(const {i} of near){
-      const a=way[i]!,b=way[i+1];if(!b)continue;
+    // The way by the bus while its question is in hand: only then does it stand there (RouteActor.waits). A set can go along the same road before (Widnes 5: no bus).
+    const byBus=(path:Vec2[])=>{
+      const s=[0];for(let i=1;i<path.length;i++)s.push(s[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
+      const at=placeRoutePoints(trial,path),asked=at.get(c.instructAt)!,over=at.get(c.endAt)!;
+      expect(over,'the question ends after it is asked').toBeGreaterThan(asked);
+      return path.map((p,i)=>({p,i,...from(p)})).filter(q=>s[q.i]!>=asked&&s[q.i]!<=over+40&&Math.abs(q.on)<60&&Math.abs(q.off)<8);
+    };
+    /** The corners and sides of the car at each point of the way by the bus, and the room beside the bus where it is level with it. */
+    const cars=(path:Vec2[])=>byBus(path).flatMap(({i})=>{
+      const a=path[i]!,b=path[i+1];if(!b)return [];
       const l=Math.hypot(b.x-a.x,b.z-a.z)||1,f={x:(b.x-a.x)/l,z:(b.z-a.z)/l},r={x:-f.z,z:f.x};
-      for(const u of [-2.15,0,2.15])for(const v of [-.9,.9]){
-        const c={x:a.x+f.x*u+r.x*v,z:a.z+f.z*u+r.z*v},q=from(c);
-        if(Math.abs(q.on)<5.75){beside++;expect(q.off-1.275,`beside the bus at ${q.on.toFixed(1)}`).toBeGreaterThan(BUS_ROOM)}
-        // (On the road, and a hand off the far kerb.)
-        if(v>0&&Math.abs(q.on)<25)expect(surfaceAt(place,c.x+r.x*.3,c.z+r.z*.3)?.kind,`off the road at ${q.on.toFixed(1)}`).toBe('carriageway');
-      }
-    }
-    expect(beside).toBeGreaterThan(20);
+      return [-2.15,0,2.15].flatMap(u=>[-.9,.9].map(v=>{const p={x:a.x+f.x*u+r.x*v,z:a.z+f.z*u+r.z*v},q=from(p);return {p,r,v,on:q.on,room:Math.abs(q.on)<5.75?q.off-1.275:null}}));
+    });
+    const near=byBus(way),beside=cars(way).filter(q=>q.room!==null);
+    expect(near.length).toBeGreaterThan(20);expect(beside.length).toBeGreaterThan(20);
+    for(const q of beside)expect(q.room,`beside the bus at ${q.on.toFixed(1)}`).toBeGreaterThan(BUS_ROOM);
+    // (On the road, and a hand off the far kerb.)
+    for(const q of cars(way))if(q.v>0&&Math.abs(q.on)<25)expect(surfaceAt(place,q.p.x+q.r.x*.3,q.p.z+q.r.z*.3)?.kind,`off the road at ${q.on.toFixed(1)}`).toBe('carriageway');
+    // The measure tells: kept to its lane there, or by a bus standing half a metre further out, the car has not that room.
+    const least=(path:Vec2[],out=0)=>Math.min(...cars(path).flatMap(q=>q.room===null?[]:[q.room-out]));
+    expect(least(lane),'in its lane').toBeLessThan(BUS_ROOM);expect(least(way,.5),'the bus further out').toBeLessThan(BUS_ROOM);
     // Its own lane again a little after it, as without a bus; and up to the place where it holds back.
     const off=(p:{x:number;z:number})=>Math.min(...lane.slice(1).map((b,i)=>{const a=lane[i]!,dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));return Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z)}));
     for(const q of near)if(q.on>24||q.on<-24)expect(off(q.p),`at ${q.on.toFixed(1)}`).toBeLessThan(.05);

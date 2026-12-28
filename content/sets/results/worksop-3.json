@@ -1,0 +1,30 @@
+{
+ "id": "worksop-3",
+ "ready": true,
+ "check_route": "pass",
+ "km": 7.4,
+ "known_roads": 83,
+ "known_junctions": 2,
+ "scenarios": 8,
+ "word_checks": "pass",
+ "exits": "pass",
+ "first_exits": "pass",
+ "pull_up_junctions": "pass",
+ "review_sheet": "pass",
+ "explained": [
+  "names \"Select Drive\": not a road in this scene (the gear, not a road)"
+ ],
+ "kerbClear": "pass",
+ "vehicleWays": "pass",
+ "solidWays": "pass",
+ "arrivals": "pass",
+ "in_picture": "pass",
+ "gone_from_picture": [
+  "valley-right/clear: not in the picture on a phone"
+ ],
+ "car_line": "pass",
+ "stops": "pass",
+ "alone": "pass",
+ "drives": "pass",
+ "minutes": 23.1
+}
