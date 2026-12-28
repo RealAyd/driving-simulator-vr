@@ -74,7 +74,7 @@
       "quiet": [[-373,-180,18],[-399,-176,14]],
       "place": {"approach":{"pause":["stop",-372.7,-180.3],"when":["queen-left-car",-398.7,-175.7],"frame":[-45,40],"state":"At the end of Chapel Road, at the edge of Queen Street."},"clear":{"pause":["stop",-372.7,-180.3],"when":["queen-left-car",-342.8,-173.6],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"white car":"black car","Main Street":"The Avenue"}},
+      "names": {"white car": "black car", "coming along Main Street from the right": "coming from the right", "on Main Street": "on the road", "Main Street was clear": "the road was clear"}},
     {"id": "forde-left-walker",
       "turn": "left",
       "title": "Left turn, someone crossing the side road",

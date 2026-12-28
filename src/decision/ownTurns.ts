@@ -40,6 +40,8 @@ const NEAR=25;
 const LEFT_OUT=1000;
 /** A junction no further past the end of the bend before it than this is part of that turn (metres). */
 const ONE_BEND=2;
+/** A signal that would last past the next turn, the other way, is off this far before it (metres). */
+const JUST_BEFORE=6;
 /** Off by here past the junction where the way has no plain end of a bend (metres). */
 const OFF_BY=15;
 
@@ -96,6 +98,8 @@ export function wayTurns(place:Location,path:readonly Vec2[],planned:Pick<Route,
     const to=Math.max(here,signalOffAt(at,here-5,here,st.turn)??here+OFF_BY),same=out.at(-1);
     // (Two junctions in one bend, as of a road in two halves: one turn.)
     if(same&&same.side===st.turn&&here<=same.to+ONE_BEND){same.to=Math.max(same.to,to);same.by=Math.max(same.by,by);continue}
+    // (Straight into one the other way: where the last one's signal would outlast it, this one's comes on just before it, not after. Brentwood 6, round a mini-roundabout and left.)
+    if(same&&same.side!==st.turn&&same.to>here)same.to=Math.max(same.at,here-JUST_BEFORE);
     const before=Math.max(0,...out.map(t=>t.to),...rings.filter(r=>r.off<here).map(r=>r.off));
     const good=here-Math.max(GOOD_ROOM,GOOD_TIME*(j.from.road.speedLimitMph??30)*.447);
     out.push({side:st.turn,at:here,by,...said?{}:{unsaid:true},from:Math.min(here,pastOpening(Math.max(before,good),here-OWN_JUNCTION,st.turn)),to});
