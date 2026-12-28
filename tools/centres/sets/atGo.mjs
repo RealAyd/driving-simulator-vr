@@ -1,0 +1,43 @@
+// Who of the everyday traffic is in the way as the answer is "go": a learner who waits for them is right, and was marked wrong. The app holds the question
+// back for one coming near (src/decision/comingNear.ts), but not for ever, and not for one at the car's nose that hardly moves.
+
+/** On the first metres of the car's way (from its front, this far on), its body this near the middle of that way (metres). */
+const FROM=3,FIRST=10,WIDE=1.9;
+/** Or there, or this far on, within so long at its speed (seconds); slower than STANDS (m/s) it waits for the learner. */
+const REACH=16,SOON=5,STANDS=.3;
+/** Leaving the same way as the car is to go (radians between them), at this or faster (m/s): no hindrance. */
+const SAME=Math.PI/3,LEAVES=1.5;
+const turn=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+
+/**
+ * `car`: where it stands ({x,z,heading}); `at`: its way, so many metres on; `traffic`: the everyday vehicles, bicycles too ({id,kind,x,z,heading,speed,halfLength,why,way});
+ * `comingNear`: the app's own. For each in the way, the nearest in time first: {id,kind,secs,seen,text}. `seen`: the app sees it too, and its waiting ran out (one after another
+ * came: "laneClear" on the scenario, or its data); not `seen`: the app does not take it for coming, and only a change there would hold the question back.
+ */
+export function inTheWay(car,at,traffic,comingNear){
+  const mine=[];for(let d=FROM;d<=REACH;d+=.5){const p=at(d),q=at(d+1);mine.push({d,x:p.x,z:p.z,h:Math.atan2(q.x-p.x,p.z-q.z)})}
+  const speeds=new Map(traffic.map(q=>[q.id,q.speed])),out=[],say=(q,secs,what)=>out.push({id:q.id,kind:q.kind,secs,seen:near.has(q.id),text:`${q.kind} ${q.id} ${what}, ${Math.hypot(q.x-car.x,q.z-car.z).toFixed(1)} m off at ${(q.speed*2.237).toFixed(0)} mph p(${q.x.toFixed(1)},${q.z.toFixed(1)}), ${near.has(q.id)?'the waiting for it ran out':'not seen by the app'}`});
+  // (All the app would wait for, not only the first: each found is put far off, and it is asked again.)
+  const near=new Set();for(let l=traffic,q;q=comingNear(car,at,l);l=l.map(o=>o.id===q.id?{...o,x:o.x+1e5,way:[]}:o))near.add(q.id);
+  for(const q of traffic){
+    const half=q.halfLength??2.2,fx=Math.sin(q.heading),fz=-Math.cos(q.heading);
+    // (Behind the car in its own lane: it waits its turn. One coming past a car at the kerb is a lane's width to the side.)
+    const dx=q.x-car.x,dz=q.z-car.z,cx=Math.sin(car.heading),cz=-Math.cos(car.heading);if(dx*cx+dz*cz<0&&Math.abs(dx*cz-dz*cx)<1.2&&turn(q.heading,car.heading)<SAME)continue;
+    let on=null;for(const m of mine){if(m.d>FIRST)break;for(let k=-half;k<=half;k+=.5)if(Math.hypot(q.x+fx*k-m.x,q.z+fz*k-m.z)<WIDE){on=m;break}if(on)break}
+    if(on){if(turn(on.h,q.heading)>=SAME||q.speed<LEAVES)say(q,0,'on the first metres of its way');continue}
+    if(q.speed<STANDS)continue;
+    // (Queued behind one that stands: it comes no nearer.)
+    const lead=/^behind (\S+)/.exec(q.why??'')?.[1];if(lead&&(speeds.get(lead)??1)<STANDS)continue;
+    let far=-half,was=q,secs=null;
+    for(const p of q.way??[]){
+      const step=Math.hypot(p.x-was.x,p.z-was.z),h=step>.1?Math.atan2(p.x-was.x,was.z-p.z):q.heading;far+=step;was=p;if(far>q.speed*SOON)break;
+      const m=mine.find(m=>Math.hypot(m.x-p.x,m.z-p.z)<WIDE);
+      if(m){if(turn(m.h,q.heading)>=SAME||turn(m.h,h)>=SAME||m.d<REACH-1&&Math.hypot(q.x-m.x,q.z-m.z)>half)secs=Math.max(0,far)/q.speed;break}
+    }
+    // (Ahead of the car on its way and going: gone before it.)
+    const ahead=mine.find(m=>Math.hypot(m.x-q.x,m.z-q.z)<WIDE&&turn(m.h,q.heading)<SAME);if(ahead&&q.speed>=LEAVES)continue;
+    if(secs!==null)say(q,secs,`on its way in ${secs.toFixed(1)} s`);
+    else if(near.has(q.id))say(q,SOON,'coming near');
+  }
+  return out.sort((a,b)=>a.secs-b.secs);
+}
