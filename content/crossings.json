@@ -555,5 +555,8 @@
   "abbey-road-1110316776": {"node": 13932512531, "along": 15.6, "long": 23.2},
   "cranes-farm-road-1278435837": {"node": 2804701082, "along": 84.8, "long": 86.4},
   "clapham-road-1088017681": {"node": 11072666112, "along": 5, "long": 64, "lights": "alone"},
-  "alcester-road-south-431564925": {"node": 21295143, "along": 1.6, "long": 39.3, "lights": "alone"}
+  "alcester-road-south-431564925": {"node": 21295143, "along": 1.6, "long": 39.3, "lights": "alone"},
+  "meadway-896772299": {"node": 4304302256, "along": 1.6, "long": 25.9, "lights": "out"},
+  "east-meadway-431181879": {"node": 3702588709, "along": 1.6, "long": 86.2, "lights": "alone"},
+  "cooks-lane-71306129": {"node": 2018264434, "along": 4.2, "long": 17.9, "lights": "alone"}
 }
