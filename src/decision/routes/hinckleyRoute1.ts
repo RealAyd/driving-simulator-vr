@@ -51,7 +51,7 @@ export const HINCKLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-32,-402],[-197,-398],[-404,-582],[-525,-711],[-595,-719],[-567,-669],[-486,-641],[-390,-563],[-172,-322],[-59,-25],[73,265],[370,332],[595,503],[546,719],[317,673],[136,406],[6,109],[-130,-184],[-32,-402],[46,-468]]),
   // (Straight on at the Brookside lights in the left-hand of Rugby Road's two lanes: in the other, those beside the car squeezed by where the
   // road narrows after them. And there a little nearer the kerb: a bus turning left swung round by the car, and each stood for the other 40 s.)
-  shifts:[{from:p(-199,-412),to:p(-180.5,-351.5),left:3.3},{from:p(-176,-339.5),to:p(-167,-311),left:.5},{from:p(262.2,596.7),to:p(246.6,577.1),left:0.5}],
+  shifts:[{from:p(601.2,350.2),to:p(609.1,352.7),left:0.4,ease:8},{from:p(-199,-412),to:p(-180.5,-351.5),left:3.3},{from:p(-176,-339.5),to:p(-167,-311),left:.5},{from:p(262.2,596.7),to:p(246.6,577.1),left:0.5}],
   actors:[
     {id:'rugby-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(RUGBY_CROSSING_PEDESTRIAN)},
     {id:'sketchley-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SKETCHLEY_MINI_CAR)},

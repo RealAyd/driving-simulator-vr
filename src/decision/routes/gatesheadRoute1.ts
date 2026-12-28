@@ -48,6 +48,8 @@ export const GATESHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:-503,z:-745,headingDeg:154.4},
   through:pts([[-300.0,-722.0],[-25.0,-570.0],[-40.0,-330.0],[-110.0,-3.0],[-104.0,300.0],[-121.0,791.0],[100.0,960.0],[160.0,900.0],[380.0,700.0],[470.0,450.0],[450.0,343.0],[260.0,118.0],[72.0,119.0],[-117.0,17.0],[-45.0,-330.0],[-25.0,-570.0],[-300.0,-722.0],[-500.0,-735.0]]),
   shifts:[{from:p(-46.4,-308.1),to:p(-53.1,-286.1),left:.5}],
+  // (A side road's end on the way back: two everyday cars stood in each other's way there, and the car behind them, 53 s.)
+  clear:[{x:-75,z:-220,radius:30,from:p(-20,92),to:p(-61.6,-269.7)}],
   actors:[
     {id:'wellington-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(WELLINGTON_CAR)},
     {id:'wellington-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WELLINGTON_PEDESTRIAN)},

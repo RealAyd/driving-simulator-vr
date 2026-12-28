@@ -158,8 +158,10 @@ export function unlined(place:Location):Array<{id:string;at:Vec2;main:Road}>{
 }
 
 const GAP=2.2,SOFT=2.2;
-/** A road user waiting at the end of the road this near it is what the drive ends behind (metres). */
-const EDGE_ROOM=40;
+/** One closer than a metre is not kept up with, but left to go first: side by side into a narrower road, it rolled on into it. Worcester, Woodgreen Drive. */
+const TOO_NEAR=1-GAP;
+/** The room a careful driver leaves a cyclist it goes by at up to 30 mph (metres; the Highway Code, rule 163). */
+const BY_CYCLE=1.5;
 /** 1c: the drive itself: assisted steering, no signal, and a driver who obeys lights, lines and the cars ahead. */
 export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t:number;car:VehicleState;held:string;assist:FreeDriveAssist})=>void):{faults:Fault[];metres:number}{
   const {place,start,net}=fd,out:Fault[]=[],dt=1/60;
@@ -181,15 +183,18 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
     assist.update(me.pose,'off',car.speed);
     const a=assist.assist,s0=a.progress(car.position.x,car.position.z),cars=(traffic?.cars??[]).filter(c=>c.visible&&Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<60);
     // The speed to hold: the least of what each thing ahead allows.
-    let parkedAhead=false,limit=Math.min(11.2,(roadOf(place,me.pose)?.road.speedLimitMph??30)/2.237),by='';
-    const stopIn=(room:number,why:string,v=0)=>{const allowed=Math.sqrt(Math.max(0,v*v+2*SOFT*Math.max(0,room)));const l=room<.3&&v<.3?0:allowed;if(l<limit){limit=l;by=why}};
+    let limit=Math.min(11.2,(roadOf(place,me.pose)?.road.speedLimitMph??30)/2.237),by='';
+    const stopIn=(room:number,why:string,v=0)=>{const allowed=Math.sqrt(Math.max(0,v*v+2*SOFT*Math.max(0,room)));const l=room<.3&&v<.3||room<TOO_NEAR?0:allowed;if(l<limit){limit=l;by=why}};
     // (Come round to the same line again: given way at again.)
     for(const m of mouths)if(passed.has(m.id))if(Math.hypot(m.at.x-car.position.x,m.at.z-car.position.z)>30)passed.delete(m.id);
     const reach=Math.max(16,car.speed*car.speed/(2*SOFT)+14);
     for(let d=HALF_L;d<reach;d+=1){
       const p=a.pointAt(s0+d),q=a.pointAt(s0+d+.5),h=Math.atan2(q.x-p.x,-(q.z-p.z)),here:Pose={position:{x:p.x,y:0,z:p.z},heading:h};
-      for(const c of cars)if(boxesOverlap(box('way',here,HALF_W+.25,.5),box(c.id,c.pose,c.halfWidth,c.halfLength))){
-        const along=Math.cos(headingDelta(c.pose.heading,h));stopIn(d-HALF_L-GAP,`${c.kind} ahead`,along>.7?c.speed:0);parkedAhead||=!!c.parked;
+      for(const c of cars){
+        const along=Math.cos(headingDelta(c.pose.heading,h));
+        // (A cyclist riding on ahead is gone by with room to spare, or followed: Stranraer, Cairnryan Road, where the road bends in to a narrower one.)
+        if(!boxesOverlap(box('way',here,HALF_W+(c.kind==='cycle'&&along>.7&&c.speed>1?BY_CYCLE:.25),.5),box(c.id,c.pose,c.halfWidth,c.halfLength)))continue;
+        stopIn(d-HALF_L-GAP,`${c.kind} ahead`,along>.7?c.speed:0);
       }
       for(const l of signals?.stops??[])if(l.state!=='green'&&Math.hypot(l.lane.x-p.x,l.lane.z-p.z)<Math.max(2.5,roadHalfWidth(l.road))&&Math.cos(headingDelta(l.heading,h))>.8){
         const on=(p.x-l.lane.x)*Math.sin(l.heading)-(p.z-l.lane.z)*Math.cos(l.heading);
@@ -214,14 +219,11 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
     const over=car.speed-limit,brake=Math.max(keep,limit===0?1:over>.2?Math.min(1,over*.4):0);
     car=stepVehicle(car,{throttle:brake>0||car.speed>limit-.3?0:Math.min(1,(limit-car.speed)*.5),brake,steer:a.steer(car,car.speed)},LEARNER_CAR,dt);
     metres+=car.speed*dt;
-    // (The way out of the area, and one that waits there while it is seen: a learner turns round, this driver's drive is over.)
-    const atEdge=parkedAhead&&end<EDGE_ROOM&&/ahead$/.test(by);
-    if(atEdge)by='';
     watch?.({t,car,held:by,assist});
-    if(car.speed<.1){stood+=dt;held=end<1.5||atEdge?'the end of the road':by||'nothing seen'}else stood=0;
+    if(car.speed<.1){stood+=dt;held=end<1.5?'the end of the road':by||'nothing seen'}else stood=0;
     waited=car.speed<1.5?waited+dt:0;
     if(stood>longest.s)longest={s:stood,by:held,where:say(place,car.position)};
-    if(stood>1&&(end<1.5||atEdge)){ended=true;fault('the way stops at the end of a road',t,t,`${metres.toFixed(0)} m driven`);break}
+    if(stood>1&&end<1.5&&!ended){ended=true;fault('the way stops at the end of a road',t,t,`${metres.toFixed(0)} m driven`)}
     const hit=fd.obstacles.firstCollision(me.pose,HALF_W,HALF_L);
     if(hit&&hit!==lastHit)fault('hits something fixed',1,t,hit);
     lastHit=hit??'';

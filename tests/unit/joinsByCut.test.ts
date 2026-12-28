@@ -32,6 +32,9 @@ describe('a side road that comes out on another just by where the map cuts that 
     expect(line.length).toBeGreaterThan(2);expect(m.main2).toBeTruthy();
     for(const r of [m.main,m.main2!])for(const q of line)expect(sampleRoad(r,q.x,q.z).distance,r.name).toBeGreaterThan(roadHalfWidth(r)-.3);
   });
+  it('none is painted on a lane one car wide for both ways, though its traffic gives way (Penzance, Abbey Slip)',async()=>{
+    expect(junctionMouths(await place('scenes/penzance-route-1')).find(m=>m.id==='mouth-abbey-slip-43581089-start')?.edge).toEqual([]);
+  });
   it('none beside a roundabout cut off by the edge of the map (Eastbourne, Lottbridge Drove)',async()=>{
     expect(lined(await place('centres/eastbourne')).has('mouth-lottbridge-drove-150275278-end')).toBe(false);
   });

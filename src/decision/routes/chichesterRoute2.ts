@@ -62,6 +62,8 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(1927.6,-853.4),to:p(1910.6,-867.6),left:-1.2},
     // (Clear of the bollard at the roundabout.)
     {from:p(-1521,293),to:p(-1525,294.7),left:-.3}],
+  // Shopwhyke Road's junction by Longacres Way: cars coming out met nose to nose there and held the learner 47 s (pattern 14).
+  clear:[{x:-755,z:792,radius:22,from:p(-480,745),to:p(-768,775)}],
   actors:[
     {id:'meadow-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEADOW_CAR)},
     {id:'longacres-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-917.9,563.2],[-916.1,562.9],[-914.0,562.4],[-911.1,561.8],[-908.9,561.4],[-907.1,561.0],[-905.2,560.6]])},
@@ -472,7 +474,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(1757.6,-1089.7)},frame:{yaw:0,pitch:22},state:'On the A27, the Meadow Way roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(1789.9,-1095.9)},when:{actor:'ring-car',at:p(1803.4,-1075.8)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(1789.9,-1095.9)},when:{actor:'ring-car',at:p(1800.9,-1107.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(1789.9,-1095.9)},when:{actor:'ring-car',at:p(1807.8,-1116.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

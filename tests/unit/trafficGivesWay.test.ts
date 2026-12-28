@@ -42,6 +42,27 @@ describe('Everyday cars and a question\'s own road user',()=>{
     const touched=[-105,-100,-95,-90,-85,-80,-75,-70,-65].filter(x=>stage(x,12,[[60,1.8],[10,1.8],[-4,-2.2],[-14,-2.4]]).touched>0);
     expect(touched).toEqual([]);
   });
+  it('one in the way of it with seconds to spare goes on out of it, to where the two would meet (Stafford 2: it stopped where it was, and was driven into)',()=>{
+    const far={pose:{position:{x:0,y:0,z:-900},heading:0},speed:0};
+    const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>far,seed:1,ways:()=>[],learnerWay:()=>null,careful:true,range:400}) as unknown as Inside&{meetsWay(d:unknown,o:unknown):number};
+    const d=traffic.drivers[0]!,leg=([1,-1] as const).map(dir=>traffic.legOf(traffic.location.roads[0],dir,undefined,'car')).find(l=>l.points.at(-1)!.x>l.points[0]!.x)!;
+    Object.assign(d,{leg,next:null,s:200,lat:leg.lane});d.car.speed=3;traffic.place(d);
+    // (The other way along the road, close by this car's lane, then off across the place this car is at: at 8 m/s, from this far on.)
+    const from=(x:number)=>{
+      const way:Pose[]=[];
+      for(let q=x;q>5;q-=1.5)way.push({position:{x:q,y:0,z:.2},heading:-Math.PI/2});
+      for(let k=0;k<7;k++)way.push({position:{x:4-k*1.2,y:0,z:.2-k*.9},heading:-Math.PI/2-.64});
+      return traffic.meetsWay(d,{pose:way[0],speed:8,halfLength:2.2,halfWidth:.9,ahead:()=>way});
+    };
+    expect(from(40),'5 s off').toBeGreaterThan(5);
+    expect(from(40)).toBeLessThan(20);
+    expect(from(9),'at its nose').toBe(0);
+  });
+  it('one with only its tail left in the way of one coming on goes on out of it',()=>{
+    // (As on the way out of a mini-roundabout, the other coming the other way to go round behind it, 22 m off: Tottenham 1.)
+    const all=[1.4,1.8,2.2].map(z=>stage(0,0,[[22,z],[1.5,z],[-.7,z-1.4],[-1.5,z-3.5],[-1.5,-40]]));
+    expect(all.map(r=>r.touched)).toEqual([0,0,0]);
+  });
   it('one standing with its nose a little in the way of one going by eases back out of it',()=>{
     // (As at the mouth of a roundabout, the way round passing over its nose.)
     const r=stage(0,0,[[2.8,15],[2.8,-40]]);
