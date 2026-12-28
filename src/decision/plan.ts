@@ -19,6 +19,7 @@ import {roundBuses} from './roundBus';
 import {squareTurns} from './squareTurn';
 import {smoothed} from './smoothWay';
 import {Way} from './stopLines';
+import {all as inOneGo,type Steps} from '../world/steps';
 import {shifted,toKerb} from './shifts';
 import type {DecisionRoute} from './route';
 
@@ -29,10 +30,12 @@ function routeLegs(place:Location,route:DecisionRoute){
   return start&&net.planThrough(start,route.through,20,PLAN_REACH);
 }
 
+type Planned=ReturnType<typeof routeLegs>;
+
 /** Every line and turn on a route: where, which way the car goes on from it, and the lane it should be in (tools/centres/lanes.mjs). */
-export function laneGates(place:Location,route:DecisionRoute){
-  const legs=routeLegs(place,route)?.legs??[];
-  return planLanes(legs,drivingView(place).junctions,linesOf(place),toldOn(place,route)).gates.map(g=>{
+export function laneGates(place:Location,route:DecisionRoute,planned:Planned=routeLegs(place,route)){
+  const legs=planned?.legs??[];
+  return planLanes(legs,drivingView(place).junctions,linesOf(place),inOneGo(toldOn(place,route,planned))).gates.map(g=>{
     const leg=legs[g.leg]!,start=legs.slice(0,g.leg).reduce((n,l)=>n+Math.abs(l.to-l.from),0),p=pointAtAlong(leg.road,leg.from+(g.s-start)*leg.dir);
     return {...g,road:leg.road,dir:leg.dir,x:p.x,z:p.z};
   });
@@ -51,18 +54,28 @@ export function laneTaken(place:Location,route:DecisionRoute,c:DecisionRoute['ch
 /** The lane the car drives on a decision route: planned through the route's points on the place's roads (its
  * roundabouts prepared), as a mock test route is. Null when the points cannot be reached in that order. */
 export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>=[]):Vec2[]|null{
+  return inOneGo(decisionPathSteps(place,route,parked));
+}
+/** The same with places to pause: seconds of work on a slow phone, done while the loading screen is up. */
+export function*decisionPathSteps(place:Location,route:DecisionRoute,parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>=[]):Steps<Vec2[]|null>{
   const planned=routeLegs(place,route);
   if(!planned)return null;
+  yield;
   // (Round what is parked. An island's posts are inLane's: steered a metre clear of each, the car was over the middle line.)
   const own=routeParking(route),all=[...parked,...own],vehicles=[...parked.filter(c=>(c.halfLength??VEHICLE)>=VEHICLE),...own];
-  const past=(some:ReadonlyArray<Vec2&Partial<KerbFootprint>>)=>{
-    const lane=routeLanePath(planned.legs,some,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway',linesOf(place),toldOn(place,route));
+  const past=function*(some:ReadonlyArray<Vec2&Partial<KerbFootprint>>):Steps<Vec2[]>{
+    const told=yield*toldOn(place,route,planned);yield;
+    const lane=routeLanePath(planned.legs,some,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway',linesOf(place),told);yield;
     const beside=some===vehicles?all:all.filter(c=>some.includes(c)||!vehicles.includes(c));
-    const way=squareTurns(place,inLane(place,shifted(lane,toKerb(place,route,lane,beside)),beside),route,beside);
-    return apartAtHalves(place,roundBuses(smoothed(place,drivable(place,inLaneAtLines(place,way,laneGates(place,route),beside),beside),route,beside),route),beside);
+    const kept=inLane(place,shifted(lane,toKerb(place,route,lane,beside)),beside);yield;
+    const way=squareTurns(place,kept,route,beside);yield;
+    const atLines=inLaneAtLines(place,way,laneGates(place,route,planned),beside);yield;
+    const driven=drivable(place,atLines,beside);yield;
+    const smooth=smoothed(place,driven,route,beside);yield;
+    return apartAtHalves(place,roundBuses(smooth,route),beside);
   };
   // (Last of all, that nothing but the way out round what is parked is another: a longer way is sampled elsewhere, and turns far on came out otherwise.)
-  return holdsLane(place,route,past(vehicles),vehicles,past);
+  return yield*holdsLane(place,route,yield*past(vehicles),vehicles,past);
 }
 
 /** Which way the learner is told to go at a line or a roundabout: what its scenario's title says, which is what is marked. */
@@ -75,10 +88,11 @@ function toldAt(route:DecisionRoute):Told{
 const tolds=new WeakMap<Location['roads'],Map<DecisionRoute,Told>>();
 /** The same, and at a roundabout nobody says anything about, as the car signals there: right in the right-hand lane, else in the left
  * (read off its way planned without; Yeovil 1, Western Avenue: it signalled right in the left-hand lane). */
-function toldOn(place:Location,route:DecisionRoute):Told{
+function*toldOn(place:Location,route:DecisionRoute,planned:Planned):Steps<Told>{
   const kept=tolds.get(place.roads)??tolds.set(place.roads,new Map()).get(place.roads)!,had=kept.get(route);
   if(had)return had;
-  const said=toldAt(route),legs=routeLegs(place,route)?.legs??[],path=legs.length?routeLanePath(legs,[],drivingView(place).junctions,undefined,linesOf(place),said):[],way=new Way(path);
+  const said=toldAt(route),legs=planned?.legs??[],path=legs.length?routeLanePath(legs,[],drivingView(place).junctions,undefined,linesOf(place),said):[],way=new Way(path);
+  yield;
   const rings=path.length>2?ringWays(place,path).map(w=>({on:way.at(w.on),off:way.at(w.off),way:(w.approach??'ahead') as Move})):[];
   const far=(a:Vec2,b:Vec2)=>Math.hypot(a.x-b.x,a.z-b.z);
   const told:Told=(at,out)=>said(at,out)??(out&&rings.filter(w=>far(w.on,at)<RING_NEAR&&far(w.off,out)<RING_NEAR).sort((a,b)=>far(a.on,at)+far(a.off,out)-far(b.on,at)-far(b.off,out))[0]?.way);
