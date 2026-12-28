@@ -248,8 +248,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       if(!a.started||!a.present)continue;
       const p=a.pose.position,far=Math.hypot(p.x-me.x,p.z-me.z)-Math.hypot(a.size.halfWidth,a.size.halfLength)-Math.hypot(me.halfWidth,me.halfLength);
       const g=far>1?far:gapBetween(me,{x:p.x,z:p.z,heading:a.pose.heading,...a.size});
-      // (Someone walking by the front of the car that stands and waits for them is counted apart.)
-      const walks=onFoot.has(a.id)&&car.speed<.05;
+      // (Someone walking by the front of the car that stands and waits for them, or is in the last centimetres of stopping, is counted apart.)
+      const walks=onFoot.has(a.id)&&car.speed<.3;
       if(g>=(walks?closestWalker:closestOwn))continue;
       const who=`${a.id} at ${t.toFixed(1)} s (${p.x.toFixed(1)}, ${p.z.toFixed(1)}) ${a.speed.toFixed(1)} m/s; the car (${me.x.toFixed(1)}, ${me.z.toFixed(1)}) ${car.speed.toFixed(1)} m/s`;
       if(walks){closestWalker=g;closestWalkerWho=who}else{closestOwn=g;closestOwnWho=who}
