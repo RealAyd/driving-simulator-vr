@@ -40,6 +40,8 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   start:{x:25,z:-12,headingDeg:331},
   through:pts([[-200,-95],[-478,-20],[-330,210],[-20,278],[300,160],[400,-50],[100,-200],[0,-60]]),
   shifts:[{from:p(274.8,163.7),to:p(297.6,149.3),left:.5}],
+  // (The end of Scotchman Road: an everyday car ahead of the learner stood for the question's own, which waited for the learner behind it, 40 s.)
+  clear:[{x:-480,z:-48,radius:20,from:p(-247.8,-77),to:p(-461.2,13.1)}],
   actors:[
     {id:'scotchman-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SCOTCHMAN_CAR)},
     {id:'toller-car',name:'grey car',colour:'#555b63',speed:8,path:pts(TOLLER_CAR)},

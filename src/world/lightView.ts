@@ -19,18 +19,18 @@ const LAMPS=[2.25,2.55,2.85],LAMP=.11;
 
 const lengthOf=(road:Road)=>road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
 /** The road traffic was on before this one, going `dir`: the one that ends where it begins and runs straightest on into it. */
-function before(location:Location,road:Road,dir:1|-1):{road:Road;dir:1|-1}|null{
+function before(location:Location,road:Road,dir:1|-1,round:boolean,named:number):{road:Road;dir:1|-1}|null{
   const end=dir>0?road.centreline[0]!:road.centreline.at(-1)!,here=pointAtAlong(road,dir>0?0:lengthOf(road)).direction;
   let best:{road:Road;dir:1|-1;straight:number}|null=null;
-  for(const r of roadsNear(location.roads,end.x,end.z))if(r!==road&&r.level===road.level)for(const way of r.oneway?[1] as const:[1,-1] as const){
+  for(const r of roadsNear(location.roads,end.x,end.z))if(r!==road&&(round||r.level===road.level))for(const way of r.oneway?[1] as const:[1,-1] as const){
     const last=way>0?r.centreline.at(-1)!:r.centreline[0]!;
     if(Math.hypot(last.x-end.x,last.z-end.z)>.5)continue;
-    const d=pointAtAlong(r,way>0?lengthOf(r):0).direction,straight=(d.x*here.x+d.z*here.z)*dir*way+(r.name!==undefined&&r.name===road.name?.1:0);
-    if(straight>.7&&(!best||straight>best.straight))best={road:r,dir:way,straight};
+    const d=pointAtAlong(r,way>0?lengthOf(r):0).direction,straight=(d.x*here.x+d.z*here.z)*dir*way+(r.name!==undefined&&r.name===road.name?named:0);
+    if(straight>(round?.3:.7)&&(!best||straight>best.straight))best={road:r,dir:way,straight};
   }
   return best;
 }
-const wayIn=(location:Location,stop:LiveStop):{eyes:Vec2[];lanes:Vec2[][]}=>{
+const wayIn=(location:Location,stop:LiveStop,round=false,named=.1):{eyes:Vec2[];lanes:Vec2[][]}=>{
   const out:Vec2[]=[],lanes:Vec2[][]=[],fx=Math.sin(stop.heading),fz=-Math.cos(stop.heading);
   // (`from`: how far before the line this piece of the road is left behind.)
   let at:{road:Road;dir:1|-1}|null=stop,s0=stop.along,from=0;
@@ -40,7 +40,7 @@ const wayIn=(location:Location,stop:LiveStop):{eyes:Vec2[];lanes:Vec2[][]}=>{
     while(at){
       const room:number=at.dir>0?s0:lengthOf(at.road)-s0;
       if(d-from<=room)break;
-      from+=room;at=before(location,at.road,at.dir);
+      from+=room;at=before(location,at.road,at.dir,round,named);
       if(at)s0=at.dir>0?lengthOf(at.road):0;
     }
     const road=at?.road??stop.road,dir=at?.dir??stop.dir,off=road.oneway?0:road.lanes.width/2;
@@ -63,6 +63,12 @@ export function lightViews(location:Location,plan:SignalPolePlan=polesOf(locatio
   };
   return [...plan.primaries.map(({stop,x,z})=>({stop,light:{x,z},...wayIn(location,stop)})),...plan.secondaries.map(({stop,x,z})=>({stop,light:{x,z},eyes:seats(stop)}))];
 }
+/** The near lights as `lightViews` has them, by those too who come to them round a sharp corner or off a bridge, and, where two roads run into one, along either: the
+ * straighter, and the street of the same name. */
+export const roundViews=(location:Location):(LightView&{lanes:Vec2[][]})[]=>polesOf(location).primaries.map(({stop,x,z})=>{
+  const {eyes,lanes}=wayIn(location,stop,true),same=wayIn(location,stop,true,.4);
+  return {stop,light:{x,z},eyes,lanes:[...lanes,...same.lanes]};
+});
 const plans=new WeakMap<Location['roads'],SignalPolePlan>();
 /** Where a place's lights stand (once a place: its signals are settled before it is built). */
 export function polesOf(location:Location):SignalPolePlan{
@@ -91,6 +97,12 @@ export const headOf=(p:{x:number;z:number;stop:LiveStop}):Upright=>({x:p.x,z:p.z
 const IN_A_LANE=3;
 /** Whether an upright hides the near light for a good part of the way in, in any lane. */
 export const hidesInALane=(view:LightView,u:Upright):boolean=>view.lanes?.some(eyes=>hides({...view,eyes},u)>=IN_A_LANE)??false;
+/** Whether what is put up at `at` as one (a sign and its posts) is before the near light for a good part of the way in, in any lane, or before a far one from the line. */
+export const hideTogether=(views:readonly LightView[],at:Vec2,parts:(facing:Vec2)=>readonly Upright[]):boolean=>views.some(v=>{
+  if(Math.hypot(v.light.x-at.x,v.light.z-at.z)>=TO+5)return false;
+  const own=parts({x:Math.sin(v.stop.heading),z:-Math.cos(v.stop.heading)});
+  return (v.lanes?[v.eyes,...v.lanes]:[v.eyes]).some(eyes=>eyes.filter(e=>own.some(u=>hides({...v,eyes:[e]},u)>0)).length>=(v.lanes?IN_A_LANE:1));
+});
 /** Whether a lamp post at `p` does. */
 export const postHidesLight=(views:readonly LightView[],p:Vec2):boolean=>views.some(v=>Math.hypot(v.light.x-p.x,v.light.z-p.z)<TO+5&&
   hidesInALane(v,{x:p.x,z:p.z,half:.09,from:0,to:6,normal:{x:Math.sin(v.stop.heading),z:-Math.cos(v.stop.heading)}}));

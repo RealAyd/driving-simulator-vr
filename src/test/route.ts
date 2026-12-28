@@ -1,3 +1,4 @@
+import {closedEnd} from '../world/closedEnds';
 import type {Location,Road,Vec2} from '../contracts';
 import {leftLane} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad,surfaceAt} from '../world/roadGeometry';
@@ -144,7 +145,8 @@ export class RoadNetwork{
     for(const other of location.roads){
       if(other.centreline.length<2)continue;
       for(const [end,dir] of [[other.centreline[0]!,1],[other.centreline.at(-1)!,-1]] as const){
-        if(dir<0&&other.oneway)continue;
+        // (Nor in over an end closed to cars.)
+        if(dir<0&&other.oneway||this.shut(other,dir>0?-1:1))continue;
         for(const {road,list,length:L} of boxes.at(end)){
           if(other===road||other.level!==road.level)continue;
           const at=sampleRoad(road,end.x,end.z);
@@ -153,6 +155,11 @@ export class RoadNetwork{
       }
     }
     for(const list of this.sideRoads.values())list.sort((p,q)=>p.along-q.along);
+  }
+
+  /** Whether a road is closed to cars where it ends, going this way along it, and meets no other road there (world/closedEnds.ts). */
+  private shut(road:Road,dir:1|-1):boolean{
+    return closedEnd(road,dir>0)&&!this.ends[this.roadNodes.get(road)![dir>0?1:0]]!.some(e=>e.road!==road);
   }
 
   length(road:Road){return len(road)}
@@ -207,7 +214,8 @@ export class RoadNetwork{
     for(const e of this.ends[node]!)if(e.road!==road)options.push(optionFrom(e,endAlong));
     // T-junction: the road ends at the side of a through road.
     const end=pointAtAlong(road,endAlong);
-    for(const other of this.location.roads){
+    // (Not over an end closed to cars: bollards, or only a path on. Warwick, the old Birmingham Road.)
+    if(!this.shut(road,dir))for(const other of this.location.roads){
       if(other===road||other.level!==road.level||!nearRoad(other,end.x,end.z,7))continue;
       const at=sampleRoad(other,end.x,end.z);
       if(at.distance>7||at.along<3||at.along>len(other)-3)continue;
@@ -523,7 +531,9 @@ export class RoadNetwork{
    * shortest search, then planned as a test route (the examiner's words, the legs to steer), carrying on up to 80 m
    * past the last point. Null when the points cannot be reached in that order (one-way streets kept to).
    */
-  planThrough(start:RoadPos,through:readonly Vec2[],near=20,reach=4000):Route|null{
+  planThrough(start:RoadPos,through:readonly Vec2[],near=20,reach=4000):Route|null{return all(this.planThroughSteps(start,through,near,reach))}
+  /** The same with places to pause. */
+  *planThroughSteps(start:RoadPos,through:readonly Vec2[],near=20,reach=4000):Steps<Route|null>{
     // Points of `through` from index `wp` passed driving `road` one way from `a` to `b` (how many).
     // (A road nowhere near the next point passes none: told from the box round it, without walking along it.)
     const boxes=new Map<Road,[number,number,number,number]>();
@@ -549,7 +559,7 @@ export class RoadNetwork{
     // (Kept in order as each is put in, after those that cost the same: sorting them all again each time took seconds.)
     const put=(s:State)=>{let a=0,b=open.length;while(a<b){const m=(a+b)>>1;if(open[m]!.cost<=s.cost)a=m+1;else b=m}open.splice(a,0,s)};
     while(open.length){
-      const s=open.shift()!;
+      const s=open.shift()!;yield;
       if(s.cost>reach)break;
       const L=len(s.pos.road),toEnd=s.pos.dir>0?L:0;
       if(passes(s.pos.road,s.pos.dir,s.pos.along,toEnd,s.wp)===through.length){

@@ -458,7 +458,7 @@ export const MALLAIG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(190.8,-200.6),
       starts:[{actor:'terrace-right-car',at:p(190.8,-200.6),delay:0}],
       endAt:p(245.2,-250.7),
-      quiet:[{x:228,z:-273,radius:14},{x:277,z:-291,radius:22},{x:191,z:-201,radius:16}],
+      quiet:[{x:228,z:-273,radius:14},{x:277,z:-291,radius:22},{x:191,z:-201,radius:16},{x:250,z:-277,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(217.4,-251.5)},frame:{yaw:0,pitch:20},state:'On East Bay.'},
         centre:{pause:{kind:'stop',at:p(228.5,-272.8)},when:{actor:'terrace-right-car',at:p(277.1,-290.7)},frame:{yaw:0,pitch:32},

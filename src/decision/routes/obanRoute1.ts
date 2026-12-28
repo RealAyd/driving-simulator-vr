@@ -418,15 +418,15 @@ export const OBAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Glenshellach Terrace, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-111.3,309.1),
-      starts:[{actor:'glenshellach-pedestrian',at:p(-111.3,309.1),delay:0}],
-      endAt:p(-32.9,249.1),
-      quietUntil:p(150.9,79.0),
-      quiet:[{x:-63,z:272,radius:26},{x:135,z:100,radius:42},{x:-110,z:305,radius:46}],
+      instructAt:p(-132.2,327.7),
+      starts:[{actor:'glenshellach-pedestrian',at:p(-132.2,327.7),delay:0}],
+      endAt:p(-56.2,264.6),
+      quietUntil:p(150.9,79),
+      quiet:[{x:-83.4,z:290.7,radius:26},{x:135,z:100,radius:42},{x:-131.2,z:323.5,radius:46}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-102.2,301.2)},when:{actor:'glenshellach-pedestrian',at:p(-64.5,268.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-123.5,319.3)},when:{actor:'glenshellach-pedestrian',at:p(-85.3,287.6)},frame:{yaw:0,pitch:28},
           state:'On Glenshellach Terrace.'},
-        held:{pause:{kind:'stop',at:p(-75.5,280.4)},when:{actor:'glenshellach-pedestrian',at:p(-60.6,274.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-97.5,297.6)},when:{actor:'glenshellach-pedestrian',at:p(-80.7,292.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
