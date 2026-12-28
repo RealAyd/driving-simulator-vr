@@ -26,6 +26,7 @@
       "starts": [["feidrfair-left-car",70.2,109.8,0]],
       "endAt": [12.5,192.2],
       "quiet": [[6,145,18],[-6,124,14]],
+      "laneClear": true,
       "place": {"approach":{"pause":["stop",5.8,144.7],"when":["feidrfair-left-car",-6.1,124.4],"frame":[-45,40],"state":"At the end of Williams Terrace, at the edge of Feidrfair."},"clear":{"pause":["stop",5.8,144.7],"when":["feidrfair-left-car",8.7,175.5],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
       "names": {"white car":"silver car","Main Street":"Feidrfair"}},
