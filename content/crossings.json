@@ -626,5 +626,9 @@
   "mill-street-719054257": {"node": 4947412923, "along": 1.6, "long": 95.2, "lights": "alone"},
   "dockhead-333480742": {"node": 12198998524, "along": 16.1, "long": 23.1, "lights": "out"},
   "church-crescent-4757269": {"node": 30988494, "along": 1.6, "long": 108.4, "lights": "out"},
-  "st-mary-s-street-4858139": {"node": 27278146, "along": 1.6, "long": 195.2}
+  "st-mary-s-street-4858139": {"node": 27278146, "along": 1.6, "long": 195.2},
+  "linburn-road-1006842356": {"node": 277765862, "along": 1.6, "long": 330, "lights": "alone"},
+  "dunlin-drive-75038352": {"node": 614021, "along": 1.6, "long": 29.1, "lights": "alone"},
+  "dunlin-drive-75038241": {"node": 885820762, "along": 1.6, "long": 30.9, "lights": "alone"},
+  "tertiary-75038245": {"node": 885820764, "along": 1.6, "long": 27.3, "lights": "alone"}
 }
