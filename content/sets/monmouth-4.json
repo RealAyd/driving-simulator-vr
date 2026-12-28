@@ -105,10 +105,10 @@
       "where": "Dixton Road, a van parked on your side",
       "instruction": "Follow the road ahead, please.",
       "instructAt": [480.3,-539.3],
-      "starts": [["dixton-meeting-car",455.8,-529.3,0]],
+      "starts": [["dixton-meeting-car",455.8,-529.3,4]],
       "endAt": [345,-476],
       "quiet": [[379,-493,40],[324,-465,36]],
-      "place": {"approach":{"pause":["moving",406.8,-506.6],"when":["dixton-meeting-car",380,-497.7],"frame":[0,30],"state":"On Dixton Road, a van parked on your side ahead."},"held":{"pause":["stop",401.4,-504],"when":["dixton-meeting-car",408.1,-511],"frame":[0,26],"state":"Stopped behind the parked van."}},
+      "place": {"approach":{"pause":["moving",406.8,-506.5],"when":["dixton-meeting-car",366.6,-490.9],"frame":[0,30],"state":"On Dixton Road, a van parked on your side ahead."},"held":{"pause":["stop",401.4,-504],"when":["dixton-meeting-car",408.1,-511],"frame":[0,26],"state":"Stopped behind the parked van."}},
       "like": "brentwood-1/queens-road-meeting",
       "names": {"black car":"grey car"}}
   ]

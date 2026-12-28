@@ -103,10 +103,10 @@
       "where": "Gibfield Park Way, a van parked on your side",
       "instruction": "Follow the road ahead, please.",
       "instructAt": [-418.6,93],
-      "starts": [["gibfield-park-meeting-car",-419.3,26.3,0]],
+      "starts": [["gibfield-park-meeting-car",-419.3,26.3,4]],
       "endAt": [-418.4,-96.6],
       "quiet": [[-419,-59,40],[-419,-121,36]],
-      "place": {"approach":{"pause":["moving",-419.3,-27.7],"when":["gibfield-park-meeting-car",-416,-55.6],"frame":[0,30],"state":"On Gibfield Park Way, a van parked on your side ahead."},"held":{"pause":["stop",-419.3,-33.7],"when":["gibfield-park-meeting-car",-416.2,-24.7],"frame":[0,26],"state":"Stopped behind the parked van."}},
+      "place": {"approach":{"pause":["moving",-419.3,-27.6],"when":["gibfield-park-meeting-car",-415.7,-70.6],"frame":[0,30],"state":"On Gibfield Park Way, a van parked on your side ahead."},"held":{"pause":["stop",-419.3,-33.7],"when":["gibfield-park-meeting-car",-416.2,-24.7],"frame":[0,26],"state":"Stopped behind the parked van."}},
       "like": "brentwood-1/queens-road-meeting",
       "names": {"black car":"red car"}}
   ]
