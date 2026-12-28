@@ -344,7 +344,8 @@ export class NarrowPlaces{
       const p=part.place;
       if(p.learner||part.works)continue;
       const start=m.dir>0?part.from-m.at:m.at-part.to,end=m.dir>0?part.to-m.at:m.at-part.from,dir=(m.dir*part.way) as Dir;
-      if(end<-m.halfLength||start-m.halfLength>Math.max(OWN_NEAR,m.speed*OWN_SOON))continue;
+      // (Out of it, but not yet by where those waiting pull out: they came out into it. Nuneaton 1.)
+      if(end<-m.halfLength-(m.dir>0?part.after:part.before)||start-m.halfLength>Math.max(OWN_NEAR,m.speed*OWN_SOON))continue;
       p.on.set(m.id,{dir,seen:this.tick,still:0});
     }
   }
