@@ -283,6 +283,15 @@ describe('someone on foot, far up the road',()=>{
     expect(new Set(shows).size).toBe(1);
     expect(pixels(shot,at,l,390)).toBeGreaterThan(24);
   });
+  it('drawn larger, nobody near by on the pavement stands behind a post (Dundee 1, the lamp post on Harefield Road)',()=>{
+    const [,free,l]=SCREENS[0]!,clear=frameQuestion(frame,about(ahead,true),free,l)!,e=shotEye(clear),half=Math.tan(lensOf(clear,l).halfAcross),f={x:clear.look.x-e.x,z:clear.look.z-e.z},n=Math.hypot(f.x,f.z);
+    for(const x of [-.3,-.5,-.7]){
+      const there=(far:number)=>{const k=x*half*far;return {x:e.x+f.x/n*far-f.z/n*k,z:e.z+f.z/n*far+f.x/n*k}},post:Tall={...there(12),halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true,out:'lamp-1'},walker=there(15);
+      const shot=frameQuestion(frame,about(ahead,true),free,l,[post,...inTheWay([{...walker,heading:0,halfWidth:.25,halfLength:.25,height:1.75,out:'person-1'}])])!;
+      expect(shownAt(shot,walker,l,0,1)&&standsBetween(shotEye(shot),{...walker,y:1},[post]),`post at ${x}`).toBe(false);
+      expect(pixels(shot,ahead,l,390)).toBeGreaterThan(20);
+    }
+  });
   it('drawn larger, no part of them is behind a post (Knaresborough 1, the York Road lights)',()=>{
     const [,free,l]=SCREENS[0]!,at={x:-3.4,z:-56.71},light={x:-2.23,z:-43.66},pole=lightsInTheWay([{...light,id:'a',faces:[{x:0,z:1}]}]).slice(0,1);
     const shot=frameQuestion({yaw:0,pitch:52,shift:-6},{at,meets:at,way:[{x:0,z:-3},{x:0,z:-8}],into:{x:-9.12,z:-52.06},foot:true,also:[{...light,y:2.58,told:true}]},free,l,pole)!,e=shotEye(shot),d=Math.hypot(at.x-e.x,at.z-e.z);
