@@ -52,5 +52,12 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | Cars parked just past a junction leave room for one: a queue there, or a car round them into a question's own | Lowestoft 4, Leicester Wigston 3 | Parked cars within 60 m past a junction the set goes through, on a road with room for one beside them |
 | The other car's path turns too sharply at one point, on to a mini-roundabout: it snaps round on the spot | Lerwick 3 and 6 (114 degrees in 3 m) | The change of heading between two neighbouring steps of a vehicle's path: over 60 degrees |
 | (Wasted tries, no fault let through) A turn where the car would stand too near the middle, or behind the line, is tried again with each kind of road user there | Maidstone (one place, four tries) | Such a fault bars every kind at that turn at once |
+| At "go", a car in the lane joined that turns off 12 to 20 m short of the car is let through: nobody at the line can know that it will | Omagh 3 | `UP_TO` in `atGo.mjs`, longer for one that is in that very lane now; then Edinburgh Currie 6, Loughborough 5 and Oswestry 5 again, which must stay clear |
+| (Refused, no fault) At "go", a car out of the road opposite counts though it has a give way line still to come and the learner has not | Dorchester 6 | The give way line on its way (`junctionMouths`), where the learner turns off the main road |
+| At a pull-up and move-off the circle kept clear is too small on a busy street: traffic stands close as the car moves off | Seen on the arrival pages | Circles of 46 to 50 m at both, 42 now; larger ones at side roads on busy streets |
+| Two lanes one way before a question: everyday traffic stands beside the car | Seen on the arrival pages | A `clear` line from 250 m before |
+| The question comes with the other car still far off, small in the picture | Bedford 3, Lowestoft 5 (right turns) | How far off the question's own car is as it is asked: over 60 m |
 
 "Go" with an everyday car close (Wellingborough 4, Grantham Somerby 5, Cardigan 4 and 5) is looked for now: `atGo.mjs`, in the builder's traffic drives, and `turns.mjs` for each turn practised by itself, where it shows most.
+
+A car of the set on its way through the very place where Skip ahead puts the learner down (Birmingham Kingstanding 5, as it first was) is looked for too, on the planned way before any drive: `skipAhead.mjs`. Mend it by ending that car's path sooner, or on another road.
