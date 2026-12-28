@@ -1,6 +1,6 @@
-commit 0b9d8951a322556530c88e3c9b9d928a9c546c41
+commit 79933abc8017dc2a2ed01c11b0ab383c0010698f
 before 449e171286fda85e5579d39e09cd099a6cc01d0f
-routes swindon-6,guildford-3,goodmayes-london-2,nottingham-colwick-2,nottingham-colwick-3,golspie-4,golspie-6,livingston-3,oswestry-4,oswestry-6,rhyl-1,edinburgh-currie-4,lichfield-5
+routes wakefield-5,bradford-thornbury-6,brentwood-2,birmingham-cocks-moors-woods-3,widnes-2,wellingborough-4,grantham-somerby-2,bishops-stortford-1,durham-2,paisley-1,barnstaple-5,duns-4,livingston-1,livingston-2,livingston-3,livingston-4,livingston-5,livingston-6
 checks 0
 others round
 machines 5
