@@ -1,10 +1,10 @@
 """Drives stuck in a queue, though no single stand is over the limit: python3 queues.py <folder>/rows.jsonl [more rows ...]
 A line for each: how long the car was held within 100 m of one place, the stands there, and all it stood in the drive. Named are drives with
 five stands of 20 s or more there, five minutes there (creeping on between stands counts, if it stood for half of it), or five minutes of long stands (20 s or more) in
-all. And, as KNOT, two stands or more on one spot (3 m), together over 47 s, each under it. That is as near as rows come to the time lost, there being no drive without traffic to compare with."""
+all. And, as KNOT, two stands or more on one spot (3 m), together 60 s or more, each under the limit of 47. That is as near as rows come to the time lost, there being no drive without traffic to compare with."""
 import json,math,sys
 NEAR,LONG,MANY,MINUTES,BREAK=100,20,5,300,45
-SPOT,LIMIT=3,47
+SPOT,LIMIT,TOLD=3,47,60
 def worst(S):
     """The place the car was held at longest, from the first stand to the end of the last, every stand (3 s or more) near the first."""
     best=None
@@ -26,7 +26,7 @@ def knot(S):
             if math.hypot(b['x']-a['x'],b['z']-a['z'])>SPOT or b['t']-G[-1]['t']-G[-1]['s']>BREAK:break
             G.append(b)
         w=sum(x['s'] for x in G)
-        if len(G)>1 and w>LIMIT and max(x['s'] for x in G)<LIMIT and (best is None or w>best[0]):best=w,G
+        if len(G)>1 and w>=TOLD and max(x['s'] for x in G)<LIMIT and (best is None or w>best[0]):best=w,G
     return best
 rows=[json.loads(l) for f in sys.argv[1:] for l in open(f) if l.strip()];named=0
 for r in rows:
