@@ -36,8 +36,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'woolwich-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-557,551.6)},when:{actor:'zebra-pedestrian',at:p(-582.2,555)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Woolwich Road, the zebra crossing just ahead.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'knee-hill-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-914.8,547.6)},when:{actor:'oncoming-car',at:p(-948,541.8)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction to turn right into Knee Hill. The lights are green.'}},
+  'knee-hill-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-894.3,547.8)},when:{actor:'oncoming-car',at:p(-969.2,543.9)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Knee Hill lights on green.'}},
   // (At the line: the roundabout's island and the Harrow Manorway flyover's piers hide the traffic coming round until there.)
   'knee-hill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-975,-235.7)},when:{actor:'ring-car',at:p(-960.8,-246.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Knee Hill roundabout.'}},
@@ -73,7 +73,7 @@ export const BELVEDERE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     // On the zebra on Woolwich Road, from the pavement on the car's side across to the far one.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-582,557],[-582.75,546.8]])},
-    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:8,path:pts(ONCOMING_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     // Along Abbey Road from behind the car at the kerb, past it, and on towards Gilbert Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -222,8 +222,9 @@ export const BELVEDERE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Woolwich Road at the Knee Hill lights, right into Knee Hill',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-805.7,552.7),
-      // (Set going as the car comes up to the lights, so it comes over the junction as the car waits to turn.)
-      starts:[{actor:'oncoming-car',at:p(-815.7,552.3),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 44 m short of where the two would meet, it is still 7 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'oncoming-car',at:p(-824.5,551.9),delay:0}],
       lights:p(-904.4,547.8),lightsAll:true,
       endAt:p(-932,508.8),
       // The junction, Bostall Hill opposite, where the grey car comes from, Woolwich Road behind the car, where it goes,

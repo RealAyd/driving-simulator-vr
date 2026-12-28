@@ -38,8 +38,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'padgate-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(792.3,251.6)},when:{actor:'mini-car',at:p(778.8,270.2)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'orford-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(8.5,857.6)},when:{actor:'oncoming-car',at:p(-9.7,871.1)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction to turn right on to Orford Road. The lights are green.'}},
+  'orford-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(18.9,841)},when:{actor:'oncoming-car',at:p(-25,880.3)},frame:{yaw:18,pitch:44,shift:-4},
+    state:'Approaching the Orford Road lights on green.'}},
   // (At the line: the roundabout's island hides the traffic coming round until there.)
   'hilden-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-253.5,292.8)},when:{actor:'ring-car',at:p(-242.1,294.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Hilden Place roundabout.'}},
@@ -74,7 +74,7 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the zebra on Capesthorne Road, from the pavement on the car's side across to the far one.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[184.4,-774.4],[191,-766.8]])},
     {id:'mini-car',name:'green car',colour:'#166534',speed:7,path:pts(MINI_CAR)},
-    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:6.5,path:pts(ONCOMING_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(EMERGE_CAR)}
   ],
@@ -396,8 +396,9 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Padgate Lane at the Orford Road lights, right on to Orford Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(52.4,779.3),
-      // (Set going as the car comes up to the lights, so it comes over the junction as the car waits to turn.)
-      starts:[{actor:'oncoming-car',at:p(28,822.9),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 34 m short of where the two would meet, it is still 6 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'oncoming-car',at:p(52.4,779.2),delay:0}],
       lights:p(12.3,849.7),lightsAll:true,
       endAt:p(-27.9,839),
       // The junction, Oakwood Avenue opposite, where the grey car comes from, Orford Road, where the car goes, Padgate Lane

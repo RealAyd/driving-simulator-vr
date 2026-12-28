@@ -41,8 +41,8 @@ const BEFORE:Record<string,BeforeMerge>={
   'palm-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(90.1,433.7)},when:{actor:'emerge-car',at:p(65,417.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Palm Avenue.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'foots-cray-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-295.3,167)},when:{actor:'oncoming-car',at:p(-322.2,142.4)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction to turn right into Rectory Lane. The lights are green.'}},
+  'foots-cray-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-280.6,177.6)},when:{actor:'oncoming-car',at:p(-338,130.2)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Foots Cray lights on green.'}},
   // (At the line: the corner hides The Drive until there.)
   'knoll-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-675.3,-588.7)},when:{actor:'mini-car',at:p(-693.7,-612.7)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -70,7 +70,7 @@ export const SIDCUP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Down Ellenborough Road from behind the car at the kerb, past it, and on towards Palm Avenue.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EMERGE_CAR)},
-    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:8,path:pts(ONCOMING_CAR)},
     {id:'mini-car',name:'green car',colour:'#166534',speed:7,path:pts(MINI_CAR)},
     // On the zebra on Sidcup Hill, from the pavement on the car's side across to the far one.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-530.2,-10.9],[-535.6,-1.2]])}
@@ -398,8 +398,9 @@ export const SIDCUP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Foots Cray High Street at the Foots Cray lights, right into Rectory Lane',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-192.9,238.3),
-      // (Set going as the car comes up to the lights, so it comes over the junction as the car waits to turn.)
-      starts:[{actor:'oncoming-car',at:p(-222.2,219.1),delay:0}],
+      // (Set going as the car comes up to the lights. Asked about 46 m short of where the two would meet, it is still 8 m short of there as the car
+      // stops in the junction to wait.)
+      starts:[{actor:'oncoming-car',at:p(-192.9,238.3),delay:0}],
       lights:p(-288.7,171.4),lightsAll:true,
       endAt:p(-282.7,132.2),
       // (And Rectory Lane beyond: 760 m of it, up to Bexley Lane, is a single track with no room to meet
