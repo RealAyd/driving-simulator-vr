@@ -317,6 +317,8 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       if(!main&&!ring&&!(piece.oneway&&rings.some(g=>meetsRing(g,piece.centreline[0]!))))for(const o of roadsNear(location.roads,end.x,end.z)){
         if(o===piece||o===whole?.on||o.level!==road.level||o.name===piece.name||!nearRoad(o,end.x,end.z,JOINED))continue;
         const s=sampleRoad(o,end.x,end.z),from=Math.min(s.along,roadLength(o)-s.along);
+        // (Nor one narrower than this: a main road running into a link, not a side road. Birmingham Kingstanding, Queslett Road.)
+        if(roadHalfWidth(piece)>roadHalfWidth(o)+2)continue;
         // (Nor a roundabout cut off by the edge of the map, of which only a stump goes on. Eastbourne, Seaside Roundabout.)
         if(o.oneway&&/\broundabout\b/i.test(o.name??''))continue;
         if(s.distance>=JOINED||from<BY_CUT||from>=3||location.signals.some(g=>g.stops.some(q=>q.roadId===o.id&&Math.abs(q.along-s.along)<20)))continue;
