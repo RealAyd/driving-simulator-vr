@@ -448,7 +448,8 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       starts:[{actor:'cyclist',at:p(302.7,-199.9),delay:0}],
       endAt:p(259.1,-211.0),
       selfCancel:false,
-      quiet:[{x:259,z:-211,radius:30}],
+      // (Wide: the everyday car behind stands far enough back for the cyclist to come in front of it. At 30 m the wait at the kerb was 20 s with Skip ahead.)
+      quiet:[{x:259,z:-211,radius:46}],
       place:{
         approach:{pause:{kind:'moving',at:p(283.3,-204.9)},frame:{yaw:-15,pitch:28},state:'On Union Road.'},
         stopped:{pause:{kind:'stop',at:p(259.1,-211.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -503,7 +504,7 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       instructAt:p(259.1,-211.0),
       starts:[{actor:'cyclist',at:p(302.7,-199.9),delay:0}],
       endAt:p(220.2,-220.2),
-      quiet:[{x:259,z:-211,radius:34}],
+      quiet:[{x:259,z:-211,radius:46}],
       place:{
         check:{pause:{kind:'stop',at:p(259.1,-211.0)},when:{actor:'cyclist',at:p(279.1,-206.6)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(259.1,-211.0)},when:{actor:'cyclist',at:p(221.8,-219.9)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
