@@ -714,5 +714,7 @@
   "oaklands-drive-109791083": {"node": 8722904485, "along": 9.7, "long": 13.6, "lights": "out"},
   "high-street-775536997": {"node": 34678196, "along": 1.6, "long": 71, "lights": "alone"},
   "ruislip-road-1072740867": {"node": 14522096925, "along": 13.4, "long": 33.7, "lights": "alone"},
-  "nevill-street-24478050": {"node": 266097355, "along": 1.6, "long": 23.4, "lights": "out"}
+  "nevill-street-24478050": {"node": 266097355, "along": 1.6, "long": 23.4, "lights": "out"},
+  "speke-road-1158635350": {"node": 5347040675, "along": 1.6, "long": 143.4},
+  "speke-road-942221802": {"node": 8725147561, "along": 1.6, "long": 23.5, "lights": "out"}
 }
