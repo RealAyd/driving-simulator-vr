@@ -444,12 +444,11 @@
   ]
  },
  "kettering-2": {
-  "share": 0.96,
-  "known": 4,
+  "share": 0.83,
+  "known": 3,
   "challenges": [
    "pytchley-lane-emerge",
-   "barton-mini",
-   "windmill-lights",
+   "london-mini",
    "a509-roundabout"
   ]
  },
