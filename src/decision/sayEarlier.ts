@@ -416,7 +416,6 @@ export const SAY_EARLIER:ReadonlyMap<string,number>=new Map([
   ['medway-ambley-road-1/ambley-pull-up',60],
   ['melton-mowbray-1/scalford-pull-up',22],
   ['merthyr-tydfil-1/merthyr-pull-up',36],
-  ['middlesbrough-1/cargo-fleet-lights',24],
   ['middlesbrough-1/cargo-fleet-pull-up',22],
   ['middlesbrough-1/telford-pedestrian',42],
   ['monmouth-1/dixton-pull-up',54],
