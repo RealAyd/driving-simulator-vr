@@ -35,7 +35,6 @@ import {lightsFor} from '../../src/world/roadworks/lights';
 import {placeWorks,worksFootprints} from '../../src/world/roadworks/works';
 import {layoutStreetscape} from '../../src/world/streetscape';
 import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
-import {outline} from '../../src/cockpit/watched';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
 const DT=1/60;
@@ -169,7 +168,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     waveOn:id=>background?.waveOn(id),
     retire:(id,inView,by)=>{background?.retire(id,inView,by);retired.push(id)},
     // (Seen from behind the car, as scenarios are driven unless the learner chose the seat: the camera 7.5 m back, looking ahead.)
-    watched:id=>{const c=others().find(q=>q.id===id);return !c||outline({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength}).some(p=>(p.x-car.position.x)*Math.sin(car.heading)-(p.z-car.position.z)*Math.cos(car.heading)>-7.5)},
+    watched:id=>{const c=others().find(q=>q.id===id);return !c||(c.pose.position.x-car.position.x)*Math.sin(car.heading)-(c.pose.position.z-car.position.z)*Math.cos(car.heading)+c.halfLength>-7.5},
     signals:()=>lights.stops,
     canStand:at=>!obstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
     holdLights:(at,aspect,others,red)=>lights.hold(at,aspect,others,false,red),

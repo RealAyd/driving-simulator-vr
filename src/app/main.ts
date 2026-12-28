@@ -101,7 +101,6 @@ import {RouteSummary} from '../assessment/routeSummary';
 import {ViewPracticeSummary} from '../assessment/viewPractice';
 import {STEERING_RATIO,buildCockpit} from '../cockpit/cockpitModel';
 import {ALL_MIRRORS,Mirror} from '../cockpit/mirror';
-import {inMirrors,outline} from '../cockpit/watched';
 import {lookDone,sweepFor,sweepKind,sweepPlan,type SweepUser} from '../cockpit/lookAround';
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
 import {DriverHead,SHOULDER_POINTS} from '../cockpit/seat';
@@ -3846,13 +3845,16 @@ export async function boot():Promise<void>{
     waveOn:id=>runtime?.traffic?.waveOn(id),
     retire:(id,inView,by)=>runtime?.traffic?.retire(id,inView,by),
     watched:id=>{
-      const cars=(runtime?.traffic?.cars??[]).filter(c=>c.visible),c=cars.find(q=>q.id===id);
-      // (In a headset or a phone viewer the head turns any way.)
-      if(!c||viewer.active||xr.active)return true;
-      const at=(q:typeof c)=>({x:q.pose.position.x,z:q.pose.position.z,heading:q.pose.heading,halfWidth:q.halfWidth,halfLength:q.halfLength}),planes=Frustum.GetPlanes(camera.getTransformationMatrix());
-      if(outline(at(c)).some(p=>[.2,1.6,3].some(y=>planes.every(q=>q.dotCoordinate(new Vector3(p.x,c.pose.position.y+y,p.z))>=0))))return true;
-      return !behind&&inMirrors(vehicle.pose,at(c),cars.filter(q=>q!==c).map(at));
+      const c=runtime?.traffic?.cars.find(q=>q.id===id&&q.visible);
+      // (From the seat the mirrors show the whole queue behind, one over the roof of another; in a headset the head turns any way.)
+      if(!c||!behind||viewer.active||xr.active)return true;
+      const planes=Frustum.GetPlanes(camera.getTransformationMatrix()),{x,y,z}=c.pose.position,fx=Math.sin(c.pose.heading),fz=-Math.cos(c.pose.heading);
+      return [-1,0,1].some(f=>[-1,1].some(r=>[.2,1.6,3].some(up=>{
+        const at=new Vector3(x+fx*c.halfLength*f-fz*c.halfWidth*r,y+up,z+fz*c.halfLength*f+fx*c.halfWidth*r);
+        return planes.every(q=>q.dotCoordinate(at)>=0);
+      })));
     },
+
     signals:()=>runtime?.trafficSignals?.stops??[],
     lightHead:at=>{
       const near=<T extends {x:number;z:number}>(list:readonly T[],p:{x:number;z:number},far:number)=>list.reduce<{t:T;d:number}|null>((b,t)=>{const d=Math.hypot(t.x-p.x,t.z-p.z);return d<far&&(!b||d<b.d)?{t,d}:b},null)?.t??null;
