@@ -249,6 +249,18 @@ describe('someone on foot, far up the road',()=>{
     expect(frameQuestion(frame,{...about(ahead,true),gone:true},free,l)).toEqual(frameQuestion(frame,{...about(ahead,false),gone:true},free,l));
   });
 
+  it('a traffic light that can be read stays whole, where another camera would draw them larger and cut it (King\'s Lynn 1, the Tennyson Avenue lights)',()=>{
+    const [,free,l]=SCREENS[0]!,at={x:-13.62,z:-40.54},light={x:1.13,z:-27.69},post=(x:number,z:number,half:number,height:number):Tall=>({x,z,halfWidth:half,halfDepth:half,heading:1.76,height,from:0,thin:true});
+    const things:Tall[]=[{...post(-5.81,-44.28,.2,6),out:'lamp-1'},{...post(-1.05,-15.78,.2,6),out:'lamp-2'},{...post(-.49,-43.81,.08,2.16),sign:true},{...post(-2.57,-44.51,.08,2.16),sign:true},
+      ...lightsInTheWay([{x:.7,z:-42.09,id:'far',faces:[{x:-.95,z:-.32}]}]).slice(0,1),...lightsInTheWay([{...light,id:'asked',faces:[{x:-.18,z:.98},{x:.59,z:-.81}]}])];
+    const shot=frameQuestion({yaw:0,pitch:52,shift:-6},{at,meets:at,way:[{x:0,z:-3},{x:.17,z:-8}],into:{x:-7.2,z:-39.04},foot:true,also:[{...light,y:2.58,told:true}]},free,l,things)!,eye=shotEye(shot),d=Math.hypot(light.x-eye.x,light.z-eye.z);
+    for(const y of [2.1,3.05])for(const w of [-.2,.2]){
+      const q=onScreen(eye,shot.look,{x:light.x-(light.z-eye.z)/d*w,y,z:light.z+(light.x-eye.x)/d*w},lensOf(shot,l))!;
+      expect(q.x).toBeGreaterThanOrEqual(free.left);expect(q.x).toBeLessThanOrEqual(free.right);
+      expect(q.y).toBeGreaterThanOrEqual(free.bottom);expect(q.y).toBeLessThanOrEqual(free.top);
+    }
+  });
+
   // (Aberystwyth 4, Skinner Street: a house on the corner between the car and the street on its left.)
   const street=[8,12,16,20,24].map(d=>({x:-d,z:-8})),row=(x:number,z:number,wide:number,deep:number):Tall=>({x,z,halfWidth:wide,halfDepth:deep,heading:0,height:7,from:0}),houses=[row(-10.4,14.5,6.1,16.5),row(18,2,6,23)];
   const turning={at:{x:-6.2,z:-5.2},meets:{x:-6.2,z:-7.2},way:[{x:0,z:-3},{x:-.3,z:-5},{x:-1.4,z:-6.6},{x:-3,z:-7.8},{x:-6,z:-8.2}],into:{x:-11,z:-8},gone:true};
