@@ -3744,7 +3744,7 @@ export class Traffic implements SimModule{
         if(along<-(car.halfLength+2)||along>30||Math.cos(o.car.pose.heading-car.pose.heading)<.8||Math.abs(left)>3)continue;
         // (Already alongside: carry on past it. On a road too narrow for that room, it waits behind.)
         const past=d.lat+left-(CYCLE.halfWidth+car.halfWidth+CYCLE_ROOM);
-        if(along<car.halfLength+1||(past>-(roadHalfWidth(d.leg.road)-car.halfWidth)&&!oncoming.some(x=>x.along<along+70)&&remaining>along+25&&pullsIn(o,along+CYCLE.halfLength)))
+        if(along<car.halfLength+1||(past>-(roadHalfWidth(d.leg.road)-car.halfWidth)&&!oncoming.some(x=>x.along<along+70)&&(this.options.careful||!this.learnerMeets(d,learner,along+70))&&remaining>along+25&&pullsIn(o,along+CYCLE.halfLength)))
           want=Math.min(want,past);
       }
       const tuckIn=d.leg.road?Math.min(d.leg.lane+TUCK,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1):d.leg.lane;
@@ -4341,6 +4341,21 @@ export class Traffic implements SimModule{
       // leaves. Held for that, one stood across Harpers roundabout for half a minute: Chorley 1.)
       .filter(o=>!(o.way&&isLong(car.kind)&&(o.pose.position.x-pos.x)*Math.sin(car.pose.heading)-(o.pose.position.z-pos.z)*Math.cos(car.pose.heading)<0))
       .filter(o=>Math.hypot(o.pose.position.x-pos.x,o.pose.position.z-pos.z)<car.halfLength+o.halfLength+reach+2);
+  }
+
+  /**
+   * Whether the learner comes the other way within so many metres of its way, looked for along that, round the bends: straight ahead of the car,
+   * one coming round a bend is off to the side, and it went by a cyclist at 28 mph in the learner's lane. Warwick, Birmingham Road.
+   */
+  private learnerMeets(d:Driver,learner:{pose:Pose},reach:number):boolean{
+    const {position:p,heading}=learner.pose;
+    if(this.learnerIdle>=5||Math.hypot(p.x-d.car.pose.position.x,p.z-d.car.pose.position.z)>reach)return false;
+    const end=d.leg.lengths.at(-1)!,near=d.leg.road?roadHalfWidth(d.leg.road)+1:5;
+    for(let s=d.s;s<=Math.min(end,d.s+reach);s+=2){
+      const q=this.wayAt(d,s);
+      if(Math.hypot(p.x-q.x,p.z-q.z)<near&&q.dir.x*Math.sin(heading)-q.dir.z*Math.cos(heading)<-.5)return true;
+    }
+    return false;
   }
 
   /**

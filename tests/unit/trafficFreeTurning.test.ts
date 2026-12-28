@@ -43,3 +43,7 @@ it('one turning off beside the learner, close behind it, leans away and goes, it
     expect(longest,`${k}`).toBeLessThan(15);
   }
 },120_000);
+
+it('no one goes by a cyclist with the learner coming round the bend ahead (Warwick, Birmingham Road)',async()=>{
+  expect(await touched('Warwick (Wedgenock House)',[17],50)).toEqual([]);
+},120_000);
