@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: arrivals-measure-2
+  group: arrivals-measure-go
   cancel-in-progress: true
 
 jobs:
@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2
       matrix:
         part: [1,2,3,4]
     steps:
@@ -30,7 +30,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: tools/measure/passer.sh "$PART" 4
+      - run: tools/measure/go.sh "$PART" 4
         env:
           PART: ${{matrix.part}}
           OUT: /tmp/measure
