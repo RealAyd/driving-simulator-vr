@@ -95,6 +95,8 @@ function drivenRight(r:Run,route:DecisionRoute,end:{x:number;z:number}){
     expect(misplaced(p)).toBeNull();
   }
   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+  // (Box to box: none of the question's own touches the learner's car, or comes within half a metre.)
+  expect(r.closestOwn,r.closestOwnWho).toBeGreaterThan(.5);
   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
   expect(r.redRun,r.redAt.join('; ')).toBe(0);
   expect(r.fixedHits).toEqual([]);
