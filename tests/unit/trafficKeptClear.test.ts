@@ -306,3 +306,29 @@ it('one held at a junction kept clear is not let on for a hand\'s width more roo
   for(let k=0;k<3;k++)expect(letOn(.1),'held').toBe(false);
   expect(letOn(.6),'well clear').toBe(true);
 },60_000);
+
+it('one ahead of the learner at a junction kept clear, with no way straight on, does not turn into the way of a question\'s own where another road is free (Stornoway 1, Perceval Road: it went round a roundabout across the learner\'s front as the question came)',async()=>{
+  type P={x:number;z:number};type Leg={points:P[];lengths:number[];cruise:number};type Way={road:{centreline:P[]};dir:1|-1;at?:number;make():Leg};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='durham-2')!),learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:5},zones:Array<P&{radius:number}>=[],ways:Array<P&{t:number}>=[];
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,ways:()=>ways,keepClear:()=>zones,careful:true,oncoming:true,range:20_000}) as unknown as
+    {location:{roads:Array<{oneway?:boolean}>};afresh():void;legOf(r:unknown,dir:1|-1):Leg&{exit?:unknown};probe(r:unknown,dir:1|-1):Leg;waysOn(l:unknown,kind:string):Way[];keepsGoing(r:unknown,dir:1|-1):boolean;closedTo(r:unknown,dir:1|-1):boolean;choose(l:unknown,kind:string,q:unknown,from?:unknown):{road:unknown}|null};
+  const turn=(a:P,b:P)=>Math.abs(Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z)),dir=(a:P,b:P)=>({x:b.x-a.x,z:b.z-a.z});
+  let met=0;
+  for(const r of traffic.location.roads)for(const way of r.oneway?[1] as const:[1,-1] as const){
+    const leg=traffic.legOf(r,way),end=leg.points.at(-1)!,before=leg.points.at(-2)!;
+    if(leg.exit||leg.lengths.at(-1)!<40||met>=6)continue;
+    const on=traffic.waysOn(leg,'car').filter(w=>w.at===undefined&&traffic.keepsGoing(w.road,w.dir)).map(w=>({road:w.road,dir:w.dir,to:w.make()}));
+    if(on.length!==2||traffic.waysOn(leg,'car').length!==2||on.some(w=>w.to.lengths.at(-1)!<60||turn(dir(before,end),dir(w.to.points[0]!,w.to.points[1]!))<1))continue;
+    const h=Math.atan2(end.x-before.x,before.z-end.z),back=(m:number)=>({x:end.x-Math.sin(h)*m,y:0,z:end.z+Math.cos(h)*m});
+    learner.pose={position:back(30),heading:h};
+    zones.splice(0,zones.length,{x:end.x,z:end.z,radius:10});
+    for(const taken of on){
+      // (Somebody in the question all along the first 40 m of one of the two, now.)
+      ways.splice(0,ways.length,...taken.to.points.filter((_,i)=>taken.to.lengths[i]!>15&&taken.to.lengths[i]!<45).map(p=>({x:p.x,z:p.z,t:0})));traffic.afresh();
+      if(on.some(w=>traffic.closedTo(w.road,w.dir)))continue;
+      met++;
+      for(let k=0;k<12;k++)expect(traffic.choose(leg,'car',learner,{position:back(8),heading:h})!.road).not.toBe(taken.road);
+    }
+  }
+  expect(met).toBeGreaterThan(3);
+},60_000);

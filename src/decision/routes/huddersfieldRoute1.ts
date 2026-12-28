@@ -56,6 +56,8 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     // Waiting to turn right into Chestnut Street: kept 0.5 m left (Sheepridge Road is 6 m wide; the black car coming
     // the other way keeps 0.6 m nearer its own kerb to pass).
     {from:p(248.5,-103.8),to:p(260,-117.7),left:.5}],
+  // Where Dewhurst Road comes on to Bradford Road: everyday cars came out there ahead of the car, and one was in the junction as the lights were asked about.
+  clear:[{x:-450,z:244,radius:12,from:p(-471,-60),to:p(-467,238)}],
   actors:[
     {id:'sheepridge-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SHEEPRIDGE_CAR)},
     // Behind the car along Bradley Boulevard, past it at the kerb, and on.

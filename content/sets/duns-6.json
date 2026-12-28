@@ -62,7 +62,7 @@
       "quiet": [[-204,-109,14],[-233,-99,22],[-126,-102,16]],
       "place": {"approach":{"pause":["stop",-204,-109.2],"when":["castle-right-cyclist",-232.5,-98.9],"frame":[-10,40,-4],"state":"Waiting to turn right into Castle Street."},"clear":{"pause":["stop",-204,-109.2],"when":["castle-right-cyclist",-206.3,-112.1],"frame":[40,32],"state":"Still waiting to turn right."}},
       "like": "bradford-thornbury-1/rushton-right",
-      "names": {"Leeds Road":"Newtown Street","Lower Rushton Road":"Castle Street"}},
+      "names": {"coming along Leeds Road towards you":"coming towards you","Lower Rushton Road":"Castle Street"}},
     {"id": "tannage-brae-right-walker",
       "turn": "right",
       "title": "Right turn into a side road",

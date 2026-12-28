@@ -158,8 +158,8 @@ export function unlined(place:Location):Array<{id:string;at:Vec2;main:Road}>{
 }
 
 const GAP=2.2,SOFT=2.2;
-/** A road user waiting at the end of the road this near it is what the drive ends behind (metres). */
-const EDGE_ROOM=40;
+/** The room a careful driver leaves a cyclist it goes by at up to 30 mph (metres; the Highway Code, rule 163). */
+const BY_CYCLE=1.5;
 /** 1c: the drive itself: assisted steering, no signal, and a driver who obeys lights, lines and the cars ahead. */
 export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t:number;car:VehicleState;held:string;assist:FreeDriveAssist})=>void):{faults:Fault[];metres:number}{
   const {place,start,net}=fd,out:Fault[]=[],dt=1/60;
@@ -188,8 +188,11 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
     const reach=Math.max(16,car.speed*car.speed/(2*SOFT)+14);
     for(let d=HALF_L;d<reach;d+=1){
       const p=a.pointAt(s0+d),q=a.pointAt(s0+d+.5),h=Math.atan2(q.x-p.x,-(q.z-p.z)),here:Pose={position:{x:p.x,y:0,z:p.z},heading:h};
-      for(const c of cars)if(boxesOverlap(box('way',here,HALF_W+.25,.5),box(c.id,c.pose,c.halfWidth,c.halfLength))){
-        const along=Math.cos(headingDelta(c.pose.heading,h));stopIn(d-HALF_L-GAP,`${c.kind} ahead`,along>.7?c.speed:0);parkedAhead||=!!c.parked;
+      for(const c of cars){
+        const along=Math.cos(headingDelta(c.pose.heading,h));
+        // (A cyclist riding on ahead is gone by with room to spare, or followed: Stranraer, Cairnryan Road, where the road bends in to a narrower one.)
+        if(!boxesOverlap(box('way',here,HALF_W+(c.kind==='cycle'&&along>.7&&c.speed>1?BY_CYCLE:.25),.5),box(c.id,c.pose,c.halfWidth,c.halfLength)))continue;
+        stopIn(d-HALF_L-GAP,`${c.kind} ahead`,along>.7?c.speed:0);
       }
       for(const l of signals?.stops??[])if(l.state!=='green'&&Math.hypot(l.lane.x-p.x,l.lane.z-p.z)<Math.max(2.5,roadHalfWidth(l.road))&&Math.cos(headingDelta(l.heading,h))>.8){
         const on=(p.x-l.lane.x)*Math.sin(l.heading)-(p.z-l.lane.z)*Math.cos(l.heading);
@@ -199,9 +202,10 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
         if(!m.reached(p,h))continue;
         if(passed.has(m.id))continue;
         // Anyone on the way across within the next 4 s, or standing in it.
+        // (Looked for every half second of that: 8 m on from one second to the next, one coming fell between. Omagh, Mullaghmenagh Park Road.)
         const way=Array.from({length:10},(_,k)=>a.pointAt(s0+d+2+k*1.5));
         const coming=cars.some(c=>{const f=fwd(c.pose.heading);if(Math.cos(headingDelta(c.pose.heading,h))>.8)return false;
-          return [0,1,2,3,4].some(k=>way.some(w=>Math.hypot(c.pose.position.x+f.x*c.speed*k-w.x,c.pose.position.z+f.z*c.speed*k-w.z)<3))});
+          return [0,.5,1,1.5,2,2.5,3,3.5,4].some(k=>way.some(w=>Math.hypot(c.pose.position.x+f.x*c.speed*k-w.x,c.pose.position.z+f.z*c.speed*k-w.z)<3))});
         // (Tired of waiting it goes, but never out beside or into one that is there: nobody does. Warwick, Birmingham Road, beside a bus.)
         const inWay=()=>way.some((w,k)=>{const v=way[k+1]??w,u=way[k+1]?w:way[k-1]!,here:Pose={position:{x:w.x,y:0,z:w.z},heading:Math.atan2(v.x-u.x,-(v.z-u.z))};return cars.some(c=>boxesOverlap(box('out',here,HALF_W+.6,HALF_L),box(c.id,c.pose,c.halfWidth,c.halfLength)))});
         if(d-HALF_L<1.5&&car.speed<1.5&&(!coming||waited>25&&!inWay())){passed.add(m.id);continue}

@@ -1,4 +1,5 @@
 import type {Location,Road} from '../contracts';
+import {onewayStreets} from './onewayStreets';
 import {roadHalfWidth} from './roadGeometry';
 
 /**
@@ -18,8 +19,9 @@ export interface Each{ahead:number;back:number;arrows?:{ahead:string[];back:stri
 const EACH=Symbol('lanes each way');
 type Known=Road&{[EACH]?:Each};
 
-/** Gives the place's roads their lanes each way (once, as it opens). */
+/** Gives the place's roads their lanes each way, those the map has as one-way first made so (once, as it opens). */
 export function giveLanes(location:Location,map:RoadLanes|null):void{
+  onewayStreets(location);
   if(map)for(const road of location.roads){
     const said=map[/-(\d{4,})(?:-[^-]*)?$/.exec(road.id)?.[1]??''];
     if(!said)continue;

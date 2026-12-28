@@ -45,6 +45,18 @@ import data from './kerbClear.json';
  * between the learner and someone stepping out, blackburn-with-darwen-route-1; a dark car right behind them, scarborough-, ipswich-,
  * newton-abbot-, newport-gwent-, ullapool-, kirkcaldy-, burgess-hill- and newtownards-route-1. Taken away, as at none of four places
  * further along did the traffic get by the learner in every drive: halifax-route-1 (10.5, 66.5), which hid them.
+ * Beside or just past where the learner waits for someone crossing, so that it stood out over the middle to pass them (28 December
+ * 2026): kirkcaldy-route-1 (-595.5, 548.6); middlesbrough-route-1 (-197.3, -268.5), (-191.1, -252);
+ * ludlow-route-1 (214, 370.3), (223.6, 366.9), (241.7, 361.1), (265.7, 355.9); leicester-cannock-street-route-1 (135.4, 234.3), (131.6, 249.9).
+ * Right behind them: newton-abbot-route-1 (-64.9, -231.4).
+ * Beside which the learner was asked, on the move, over the middle line: banff-route-1 (-382.5, 463.8), (-366.8, 467.9), (-392.7, 460.9); middlesbrough-route-1
+ * (-463.2, -247.4), (-181.6, -225.5), (-179.9, -220.6), (-177.1, -200.9); ballater-route-1 (-255.9, -526.6), (-262.8, -519.9), (-247.3, -535.4),
+ * (-270.1, -512.3); galashiels-route-1 (89.5, 59.8), (108.7, 72.2); heckmondwike-route-1 (331.6, 7.9), (337.4, 6.8); kirkcaldy-route-1 (-571, 539.2);
+ * leicester-cannock-street-route-1 (123.6, 279.8); nuneaton-route-1 (303.9, -214.1), (324, -232.8).
+ * The same, the ten furthest over left (28 December 2026): huddersfield-route-2 (480.4, 149.5); southend-on-sea-route-1 (-454.8, -111.2);
+ * ipswich-route-1 (-276.7, 109.6), (-282.2, 107.5), (-287.5, 105.8); chelmsford-route-2 (196.3, -22.5); chippenham-route-1 (0.9, -251.7), (-4, -271.7),
+ * (-5.1, -276.9), (4.2, -233.4); norris-green-liverpool-route-1 (204.7, 417.5), (201.6, 413.5); barnsley-route-1 (-441.9, -497.4); halifax-route-1
+ * (-46.8, 82); ludlow-route-1 (-437.5, 87.5), (-443.5, 86.8); darlington-route-1 (-555.3, -147.4).
  * A garden hedge or wall of the app's own there is cut low: kings-lynn-route-1 (-1027.2, -993.7), before someone at the Tennyson Avenue lights.
  * Behind where the learner waits to turn out of Muir Wood Road, one lane left beside them: the queue behind it stood there, the cars turning
  * in stood for the queue, and the learner for those, 53 s: edinburgh-currie-route-1 (658.5, -246.3), (671.4, -232.5).
@@ -68,6 +80,10 @@ import data from './kerbClear.json';
  * leicester-wigston-route-1 (-765.5, 949.2), (-745.7, 942.3), just past the end of Sycamore Street: a stream past them held the learner there.
  * Over the middle to pass them, a question's own car stood nose to nose with one turning out of Henlow Road:
  * birmingham-kings-heath-route-1 (289, -251.8), (304.3, -243.3).
+ * Out round them, everyday cars stood nose to nose with a question's own car on Main Street, dumbarton-route-1 (-176.3, -574.7),
+ * (-172.9, -606.3), or with the learner just before someone steps out in Moss Road, islay-island-route-1 (-80.1, 321.5).
+ * A row the learner stood a minute behind, one after another coming the other way, as the question was over: middlesbrough-route-1
+ * (-520.5, -233), (-526.9, -231.3), (-533, -229.8), (-542.4, -227.7).
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
