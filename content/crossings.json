@@ -726,5 +726,8 @@
   "st-ninians-road-4631143": {"node": 11992932537, "along": 128.5, "long": 135.3, "lights": "out"},
   "melville-terrace-35786179": {"node": 11992932536, "along": 424.7, "long": 431.1},
   "forth-place-10427572": {"node": 10937136689, "along": 10.6, "long": 18, "lights": "out"},
-  "leek-new-road-50072439": {"node": 280714339, "along": 3.4, "long": 114.9, "lights": "alone"}
+  "leek-new-road-50072439": {"node": 280714339, "along": 3.4, "long": 114.9, "lights": "alone"},
+  "quay-parade-11358075": {"node": 7131899549, "along": 1.6, "long": 95},
+  "quay-parade-15215845": {"node": 4557347895, "along": 6.7, "long": 28.1, "lights": "out"},
+  "quay-parade-1417915419": {"node": 4557347896, "along": 11.4, "long": 18.4, "lights": "out"}
 }
