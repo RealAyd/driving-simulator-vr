@@ -1,4 +1,5 @@
 import {expect,test} from '@playwright/test';
+import {titlesOf} from './sets';
 
 // The Drive tab: every way to drive, before a test centre is chosen too (a mock test asks for one first, then opens
 // there); the test centre is kept; its own Scenarios routes; Manoeuvres, each one started on its own; Back comes to Drive.
@@ -28,7 +29,7 @@ test('G48: Drive: choose a test centre once; its mock test, free drive and Scena
   await expect(page.locator('#exercise-back')).toHaveText('← Drive');
   await page.click('#exercise-back');
   await expect(page.locator('#drive-centre-name')).toHaveText('Brentwood (London)');
-  await expect(rows).toHaveText(['Mock test','Free drive','Manoeuvres','Brentwood route 1','Brentwood route 2','Brentwood: Weald Road and Western Road','Brentwood: Eagle Way and Warley Gap','Test Route Scenarios']);
+  await expect(rows).toHaveText(['Mock test','Free drive','Manoeuvres',...titlesOf('brentwood'),'Test Route Scenarios']);
   await page.screenshot({path:testInfo.outputPath('g48-centre.png')});
   // Kept: still there after a reload.
   await page.reload();
