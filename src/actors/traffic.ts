@@ -776,6 +776,17 @@ export interface TrafficOptions{
     wants?:{step:StepOut;for:number}|null}>;
 }
 
+/** Whether somebody is beside a car, or will be before it is over, in the lane this far to its left (metres; less than 0: to its right). */
+function laneTaken(d:Driver,over:number,learner:{pose:Pose;speed?:number},drivers:readonly Driver[],others:ReturnType<NonNullable<TrafficOptions['others']>>):boolean{
+  const {car}=d,h=car.pose.heading,fx=Math.sin(h),fz=-Math.cos(h),width=d.leg.road!.lanes.width;
+  const beside=(p:Vec2,long:number,gains=0)=>{const dx=p.x-car.pose.position.x,dz=p.z-car.pose.position.z,along=dx*fx+dz*fz,left=dx*fz-dz*fx;return Math.abs(along)<car.halfLength+long+LANE_ROOM+(along<0?gains:0)&&left*over>0&&Math.abs(left-over)<width*.8};
+  /** How much one going this way faster gains on this car while it goes over (metres). */
+  const gains=(o:{pose:Pose},speed:number)=>Math.max(0,speed*Math.cos(o.pose.heading-h)-car.speed)*Math.abs(over)/SIDEWAYS;
+  // (Nor with the learner or a question's own coming up in that lane, to be beside it before it is over: 6 m behind its back and 5 m/s the faster, it was moved over into.
+  // Paisley 1, Pegasus Avenue.)
+  return beside(learner.pose.position,HALF_LENGTH,gains(learner,learner.speed??0))||drivers.some(o=>o!==d&&o.car.visible&&beside(o.car.pose.position,o.car.halfLength))||
+    others.some(o=>beside(o.pose.position,o.halfLength,gains(o,o.speed)));
+}
 export class Traffic implements SimModule{
   readonly id='traffic';
   readonly cars:TrafficCar[]=[];
@@ -1557,8 +1568,15 @@ export class Traffic implements SimModule{
   /** On a road of several lanes, over to the one for where the car goes at its end, once nobody is beside it there; from the lane it
    * is in where there is no room any more. */
   private takeLane(d:Driver,learner:{pose:Pose;speed?:number}):void{
-    const {leg,car}=d,to=d.upcoming,road=leg.road;
-    if(!road||!to||car.kind==='cycle'||lanesOn(road,leg.dir)<2)return;
+    const {leg,car}=d,to=d.upcoming,road=leg.road,count=road?lanesOn(road,leg.dir):0;
+    if(!road||car.kind==='cycle'||count<2)return;
+    // (Come on to the road in another lane than the one it is given there, with somebody in that one: it stays in the middle of the one it is in. It went over as far as
+    // it could, and drove and stood half in the learner's lane, who turned left beside it, its tail into it. Glasgow Shieldhall, by Linthouse Road.)
+    if(!isLong(car.kind)&&Math.abs(leg.lane-d.lat)>road.lanes.width/2&&!this.bending(d)&&laneTaken(d,leg.lane-d.lat,learner,this.drivers,this.others)){
+      const own=Array.from({length:count},(_,k)=>laneMiddle(road,leg.dir,k+1)).reduce((a,b)=>Math.abs(b-d.lat)<Math.abs(a-d.lat)?b:a);
+      if(Math.abs(own-leg.lane)>.1){leg.lane=own;delete leg.laneFor;d.via=undefined;d.bend=undefined}
+    }
+    if(!to)return;
     const turn=this.bendOf(d),into=turn?this.into(d,turn):-Infinity,reach=isLong(car.kind)?wheelsOf('bus')[0]+1:0;
     if(leg.laneFor===to)return;
     // (Not in a turn, into this road or out of it: the curve it is on goes from lane to lane. Nor a bus with one axle in it.)
@@ -1567,14 +1585,7 @@ export class Traffic implements SimModule{
     if(Math.abs(lane-leg.lane)>.1){
       // (Slowing for the line as it goes over: about .7 of the way it would cover at this speed.)
       if(leg.lengths.at(-1)!-d.s<Math.max(LANE_LAST,Math.abs(lane-d.lat)/SIDEWAYS*car.speed*.7+2))return;
-      const h=car.pose.heading,fx=Math.sin(h),fz=-Math.cos(h),over=lane-d.lat;
-      const beside=(p:Vec2,long:number,gains=0)=>{const dx=p.x-car.pose.position.x,dz=p.z-car.pose.position.z,along=dx*fx+dz*fz,left=dx*fz-dz*fx;return Math.abs(along)<car.halfLength+long+LANE_ROOM+(along<0?gains:0)&&left*over>0&&Math.abs(left-over)<road.lanes.width*.8};
-      /** How much one going this way faster gains on this car while it goes over (metres). */
-      const gains=(o:{pose:Pose},speed:number)=>Math.max(0,speed*Math.cos(o.pose.heading-h)-car.speed)*Math.abs(over)/SIDEWAYS;
-      if(beside(learner.pose.position,HALF_LENGTH,gains(learner,learner.speed??0))||this.drivers.some(o=>o!==d&&o.car.visible&&beside(o.car.pose.position,o.car.halfLength))||
-        // (Nor with the learner or a question's own coming up in that lane, to be beside it before it is over: 6 m behind its back and 5 m/s the faster, it was moved over into.
-        // Paisley 1, Pegasus Avenue.)
-        this.others.some(o=>beside(o.pose.position,o.halfLength,gains(o,o.speed))))return;
+      if(laneTaken(d,lane-d.lat,learner,this.drivers,this.others))return;
       leg.lane=lane;d.via=undefined;d.bend=undefined;
     }
     leg.laneFor=to;
