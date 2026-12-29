@@ -87,7 +87,7 @@
       "quiet": [[-394,304,18],[-410,322,14]],
       "place": {"approach":{"pause":["stop",-394,304.3],"when":["forth-view-left-car",-409.6,321.7],"frame":[-45,40],"state":"At the end of Palmer Road, at the edge of Forth View Crescent."},"clear":{"pause":["stop",-394,304.3],"when":["forth-view-left-car",-364,294.5],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"white car":"grey car","Main Street":"Forth View Crescent"}},
+      "names": {"Look right and left again, then go: the white car had gone by":"Look right and left again, then go: the grey car had gone by, and the light blue car on the right is parked","white car":"grey car","Main Street":"Forth View Crescent"}},
     {"id": "riccarton-mains-left-walker",
       "turn": "left",
       "title": "Left turn, someone crossing the side road",

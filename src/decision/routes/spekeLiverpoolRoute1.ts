@@ -290,7 +290,7 @@ export const SPEKE_LIVERPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look into York Street again, then turn: the pedestrian was across and nothing was coming.'
+          explain:'Look into York Street again, then turn: the pedestrian was across and nothing was coming. The cars ahead are parked.'
         }
       ]
     },
