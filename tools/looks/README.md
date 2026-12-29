@@ -96,6 +96,8 @@ node tools/looks/atgo.mjs <folder>
 
 With `--own`: the question's own road users in place of everyday traffic.
 
+Does a road user turn or vanish oddly on its way? The seconds round a place, ten pictures a second, on a whole drive (dist-sim built first): `node tools/looks/turns.cjs <list.json> --out <folder> --whole=1`.
+
 | In the folder | |
 | --- | --- |
 | `<route>-sheet-1.jpg` ... | The questions in order, six a sheet: scenario and stage, what the examiner says, the picture down to where the question's panel begins, the right answer (green), what was marked by numbers (red). The road user the question is about is ringed |
