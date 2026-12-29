@@ -396,7 +396,7 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check Mill Green is clear, then turn: the black car had gone by.'
+          explain:'Check Mill Green is clear, then turn: the black car had gone by, and the light blue car ahead is parked.'
         }
       ]
     },
