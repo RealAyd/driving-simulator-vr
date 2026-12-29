@@ -353,3 +353,20 @@ it('one stopping for a junction kept clear stops though it rolls a little over i
   expect(d.s).toBeGreaterThan(165.6);
   expect(d.s).toBeLessThan(170);
 },60_000);
+
+it('one leading the learner on to a roundabout kept clear goes straight on over it, though the road up to it ends just outside the circle (Stornoway 1, Perceval Road: .3 m, and three quarters of the way round across the learner\'s front)',async()=>{
+  type P={x:number;z:number};type Way={road:{centreline:P[]};dir:1|-1;at?:number};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='stornoway-1')!),learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:5},zones:Array<P&{radius:number}>=[];
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,keepClear:()=>zones,careful:true,oncoming:true,range:20_000}) as unknown as
+    {location:{roads:Array<{name?:string;oneway?:boolean}>};afresh():void;inQuiet(p:P):boolean;probe(r:unknown,dir:1|-1):{points:P[];lengths:number[]};waysOn(l:unknown,kind:string):Way[];choose(l:unknown,kind:string,q:unknown,from?:unknown):{road:unknown}|null};
+  // (The way in from the north, and a circle its end is .3 m outside of, as it was there.)
+  const ways=traffic.location.roads.flatMap(r=>(r.oneway?[1] as const:[1,-1] as const).map(dir=>traffic.probe(r,dir)));
+  const leg=ways.find(l=>Math.hypot(l.points.at(-1)!.x+259,l.points.at(-1)!.z+684.8)<1)!,end=leg.points.at(-1)!,before=leg.points.at(-2)!;
+  const h=Math.atan2(end.x-before.x,before.z-end.z),back=(m:number)=>({x:end.x-Math.sin(h)*m,y:0,z:end.z+Math.cos(h)*m});
+  const on=traffic.waysOn(leg,'car'),straight=on.reduce((a,b)=>{const off=(w:Way)=>{const l=w.dir>0?w.road.centreline:[...w.road.centreline].reverse(),t=Math.atan2(l[1]!.x-l[0]!.x,l[0]!.z-l[1]!.z)-h;return Math.abs(Math.atan2(Math.sin(t),Math.cos(t)))};return off(a)<=off(b)?a:b});
+  expect(on.length).toBeGreaterThan(1);
+  learner.pose={position:back(100),heading:h};
+  zones.push({x:back(-15.3).x,z:back(-15.3).z,radius:15});traffic.afresh();
+  expect(traffic.inQuiet(end)).toBe(false);
+  for(let k=0;k<12;k++)expect(traffic.choose(leg,'car',learner,{position:back(40),heading:h})!.road).toBe(straight.road);
+},60_000);
