@@ -595,6 +595,7 @@ const TURN_CLEAR=.35,TURN_SEES=130;
 const SWING_SEES=6,SWING_CLEAR=[.95,.8,.65,.5,TURN_CLEAR];
 /** One that backs for the learner's car leaves this much beside the way that takes (on the move again, more), looked at so far on along it (metres), and stays back until its own
  * way on, so far, is clear of it. Not for ever: with the learner getting nowhere so long (seconds) though the way is free, something else holds them. */
+const GETS_BY=.08;
 const WAY_FREE=.6,PLACE_FREE=.72,WAY_FREE_ON_ITS=.95,WAY_FREE_ON=30,OWN_WAY_ON=14,WAY_FREE_WAITS=15;
 /** With no room left behind it, it waits so long before it tries again; and so often. */
 const BACKS_AGAIN=3,BACK_TRIES=4;
@@ -4365,8 +4366,10 @@ export class Traffic implements SimModule{
       // (Standing too, on a question's streets: in a road user's way, it eases back.)
       // (Held off it a while with the learner standing too: by it at a crawl, as one edging past does, a hand nearer but never touching.
       // Held at arm's length both stood there for good: beside it, or its back swinging out round a bend.)
-      const off=!this.options.careful&&d.waited>3&&this.learnerIdle>3;
-      if(off&&Math.hypot(learner.pose.position.x-pos.x,learner.pose.position.z-pos.z)<car.halfLength+4)car.speed=Math.min(car.speed,1);
+      // (At once where it gets by without touching it: waiting anew at every few centimetres it took ten seconds, or backed.)
+      const nearBy=Math.hypot(learner.pose.position.x-pos.x,learner.pose.position.z-pos.z)<car.halfLength+4,meets=Math.cos(learner.pose.heading-car.pose.heading)<-.5;
+      const off=!this.options.careful&&this.learnerIdle>3&&(d.waited>3||nearBy&&meets&&this.getsBy(d,learner));
+      if(off&&nearBy)car.speed=Math.min(car.speed,1);
       if((car.speed>0||d.lat!==lat0||this.options.careful&&this.others.some(o=>o.speed>2))&&this.keepOff(d,lat0,learner,dt,why.includes('creeping past')||off))why=`kept off${why?` (${why})`:''}`;
       // (Waiting at a red light is not being stuck.)
       d.waited=car.speed<.2&&d.dwell<=0&&why!=='lights'&&why!=='zebra'?d.waited+dt:0;
@@ -4531,7 +4534,7 @@ export class Traffic implements SimModule{
         d.faceOff=planned&&this.narrow.learnerStop()?0:(noseToNose||heldUp)&&car.speed<1&&learnerStands?(d.faceOff??0)+dt:noseToNose||heldUp?d.faceOff??0:0;
         // (Not one already backing up, further than before for more room: begun again from nothing, it was done at once, and
         // waited, and began again, every four seconds for ever.)
-        if(d.faceOff>3&&!d.yieldTo&&!d.backing&&along>0&&(noseToNose||heldUp)){d.faceOff=0;d.backing={for:'learner',moved:0};continue}
+        if(d.faceOff>3&&!d.yieldTo&&!d.backing&&along>0&&(noseToNose||heldUp)&&!(!planned&&!this.options.careful&&this.getsBy(d,learner))){d.faceOff=0;d.backing={for:'learner',moved:0};continue}
         if(d.faceOff>10&&!inView){d.faceOff=0;car.visible=false;continue}
       }
       // Too far from the learner: come back somewhere nearer, out of sight.
@@ -4703,6 +4706,13 @@ export class Traffic implements SimModule{
     return room;
   }
 
+  /** Whether, on along its way, it gets by the learner's car standing there without touching it, if only by a hand: it edges by then, and does not back. Off a mini-roundabout
+   * past one at the line, a centimetre short of the room it keeps, each backed on to it again, and the learner stood for minutes (Hendon, Peel Drive). */
+  private getsBy(d:Driver,learner:{pose:Pose}):boolean{
+    const {position:p,heading}=learner.pose,them:Box={id:'learner',cx:p.x,cz:p.z,heading,halfW:.9+GETS_BY,halfD:HALF_LENGTH+GETS_BY};
+    for(let on=.5;on<=d.car.halfLength+HALF_LENGTH+4;on+=.5)if(boxesOverlap(this.bodyOn(d,on),them))return false;
+    return true;
+  }
   /** Whether its body, where it is or so far on along its way (metres, in its lane), is where the learner's car, all of it, comes on its way. */
   private inTheirWay(d:Driver,planned:{path:readonly Vec2[];s:number},on=0,room=WAY_FREE):boolean{return this.boxInTheirWay(this.bodyOn(d,on),planned,room)}
   /** Its body where it is, or so far on along its way (metres; less than 0: back), so far over from its lane. */
