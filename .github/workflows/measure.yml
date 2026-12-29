@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: arrivals-measure-bench
+  group: arrivals-measure-${{github.sha}}
   cancel-in-progress: true
 
 jobs:
@@ -34,9 +34,10 @@ jobs:
         env:
           PART: ${{matrix.part}}
           OUT: /tmp/measure
-          VERSIONS: P
+          VERSIONS: C F
           SEEDS: 52,61,77
-          P: af4a381350ec0d28197366fdbcaf01df0929eb62
+          C: 96ace283daad06c6d0580fee7d735622f279e245
+          F: fc5f2c7e7e66b6969685e433579b95caf4326ede
       - uses: actions/upload-artifact@v4
         if: always()
         with:
