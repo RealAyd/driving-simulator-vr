@@ -67,4 +67,9 @@ describe('one that backs for the learner\'s car round a bend',()=>{
       expect(meet(['bus'],[parked] as never).t,`${a}`).toBeLessThan(45);
     }
   },120_000);
+  it('and one in the queue behind it that waits for another besides goes back with it',()=>{
+    let begun=false;
+    // (Two of them, each letting the other by.)
+    expect(meet(['bus','car','car','car'],[],l=>{if(l[0]!.backing&&!begun){begun=true;l[2]!.yieldTo={for:l[3]!.car.id,waited:0,tries:0};l[3]!.yieldTo={for:l[2]!.car.id,waited:0,tries:0}}}).t).toBeLessThan(45);
+  },120_000);
 });

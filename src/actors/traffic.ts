@@ -4714,7 +4714,8 @@ export class Traffic implements SimModule{
       if(b.tries!==undefined&&!o.backing&&o.car.speed<.5&&Math.hypot(dx,dz)<car.halfLength+o.car.halfLength+QUEUED&&(o.yieldTo?.for===car.id||o.why===`behind ${car.id}`||o.why===`blocked by ${car.id}`)){o.yieldTo=undefined;o.backing={for:car.id,moved:0,tries:0}}
       if(along<0&&-along<car.halfLength+o.car.halfLength+1.5&&side<2.2){
         stuck=true;
-        if(!o.backing&&!o.yieldTo&&o.car.speed<.5&&Math.cos(o.car.pose.heading-car.pose.heading)>.5)o.backing={for:car.id,moved:0};
+        // (Off the learner's way, one there that waits for another besides: it held up all of them. Lanark 5.)
+        if(!o.backing&&(!o.yieldTo||b.tries!==undefined&&o.yieldTo.for!=='learner')&&o.car.speed<.5&&Math.cos(o.car.pose.heading-car.pose.heading)>.5){o.yieldTo=undefined;o.backing={for:car.id,moved:0,...(b.tries===undefined?{}:{tries:0})}}
       }
     }
     if(b.for!=='learner'){
