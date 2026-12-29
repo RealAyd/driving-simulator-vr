@@ -25,7 +25,7 @@
       "instructAt": [194.1,-404.2],
       "starts": [["flanshaw-right-car",194.1,-404.2,0]],
       "endAt": [309,-355.7],
-      "quiet": [[315,-402,18],[328,-428,14]],
+      "quiet": [[315,-402,18],[328,-428,14],[313,-370,14],[307,-353,14],[303,-337,14]],
       "place": {"approach":{"pause":["stop",314.7,-402],"when":["flanshaw-right-car",327.9,-427.9],"frame":[60,40,4],"state":"At the end of Flanshaw Way, at the edge of Flanshaw Lane."},"clear":{"pause":["stop",314.7,-402],"when":["flanshaw-right-car",314.2,-370],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
       "names": {"The Burroughs and Church Road were clear":"Flanshaw Lane was clear","The Burroughs and Church Road":"Flanshaw Lane","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Flanshaw Lane","Church Road":"Flanshaw Lane","blue van":"silver car","for the van":"for the silver car"}},
