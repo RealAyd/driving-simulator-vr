@@ -107,7 +107,7 @@
       "instructAt": [-89.5,-478.1],
       "starts": [["leeds-right-car",-89.5,-478.1,0]],
       "endAt": [-49,-380.3],
-      "quiet": [[-32,-426,18],[-11,-445,14]],
+      "quiet": [[-32,-426,18],[-11,-445,14],[-42,-395,14],[-51,-380,14],[-59,-366,14]],
       "place": {"approach":{"pause":["stop",-32.1,-426.2],"when":["leeds-right-car",-10.7,-444.7],"frame":[60,40,4],"state":"At the end of Hawthorne Street, at the edge of Leeds Road."},"clear":{"pause":["stop",-32.1,-426.2],"when":["leeds-right-car",-41.3,-393.5],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
       "names": {"The Burroughs and Church Road were clear":"Leeds Road was clear","The Burroughs and Church Road":"Leeds Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Leeds Road","Church Road":"Leeds Road","blue van":"silver car","for the van":"for the silver car"}}
