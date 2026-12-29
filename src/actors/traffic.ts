@@ -12,6 +12,7 @@ import {junctionMouths} from '../world/junctionControls';
 import {drivingView,halfArms} from '../world/roundabouts';
 import {passingRoads} from '../world/passingRoads';
 import {roadHalfWidth} from '../world/roadGeometry';
+import {LEARNER,circleOf,holderIn} from './circles';
 import type {ColourName} from './colourNames';
 import {FREE,NarrowPlaces,type Stretch,type Turn} from './narrowPlaces';
 import {pieceAt,routeSums} from './routeSums';
@@ -189,6 +190,8 @@ interface Driver{
   /** When it was last held up by the learner. */
   heldAt?:number;
   /** Tucked in, waiting for this one to come by (the learner, or a car's id) after backing up; and for how long. */
+  /** Told to make way out of a circle, until then (this traffic's clock, seconds): nobody waves it on meanwhile. */
+  gives?:number;
   yieldTo?:{for:string;waited:number;extra?:number;across?:Leg;askew?:boolean;
     /** With what room it could make, not all it wanted: for no longer than MADE_DO. */
     madeDo?:boolean}|undefined;
@@ -517,6 +520,12 @@ const AS_IT_STANDS=.1;
 /** One of two turning across each other backs this far for the other (metres), waits for it so long (seconds) or until it is this far
  * off (metres). */
 const ACROSS_BACK=6,ACROSS_WAITS=12,ACROSS_GONE=16;
+/** The same few standing for each other in a circle this long in all (seconds), one of them is told to make way; the next, where that did not do, this long after. */
+const CIRCLE_HELD=8,CIRCLE_AGAIN=18;
+/** One of them no more in the same circle once it is this far from where it stood (metres). */
+const CIRCLE_LEFT=8;
+/** One backing with its queue: how close behind each is (metres, at most), and how many in it at most. */
+const QUEUE_CLOSE=6,QUEUE_MOST=6;
 /** Two are side on to each other with the cosine between their headings under this. */
 const SIDE_ON=.5;
 /** A road out of a junction shorter than this (metres) is looked past for where it leads. */
@@ -2836,7 +2845,7 @@ export class Traffic implements SimModule{
     d.heldBy=held&&held.car.speed<.3&&car.speed<.3&&(!d.leg.road||!held.leg.road||this.waitsOn(held,car.id))?(d.heldBy??0)+dt
       // (One of a ring edging on a few centimetres has not got out of it.)
       :car.speed>1?0:Math.max(0,(d.heldBy??0)-dt/2);
-    if(!held||d.heldBy<=MAKE_ROOM||held.backing||d.yieldTo)return;
+    if(!held||d.heldBy<=MAKE_ROOM||held.backing||d.yieldTo||Math.max(d.gives??0,held.gives??0)>this.time)return;
     d.heldBy=0;d.tries=(d.tries??0)+1;
     // (Room made twice and still not by, two buses and a car on a small mini each in the next one's way: it slips by,
     // rather than stand there for good.)
@@ -2904,7 +2913,7 @@ export class Traffic implements SimModule{
       // (Junctions, side roads, and road ends three or more roads share: a crossroads or T-junction.)
       if(!n.junction&&!this.joins.has(k)&&new Set(this.ends[k]!.map(e=>e.road)).size<3)continue;
       // (The queues behind them, following, are not part of the knot.)
-      const here=this.drivers.filter(d=>d.car.visible&&!d.why?.startsWith('behind')&&Math.hypot(d.car.pose.position.x-n.x,d.car.pose.position.z-n.z)<n.radius+14);
+      const here=this.drivers.filter(d=>d.car.visible&&!((d.gives??0)>this.time)&&!d.why?.startsWith('behind')&&Math.hypot(d.car.pose.position.x-n.x,d.car.pose.position.z-n.z)<n.radius+14);
       if(here.length<2||here.some(d=>d.waved)||Math.max(...here.map(d=>d.waited))<6)continue;
       // (Something moving there: not a knot, unless two have stood a long while, waiting for each other as others go
       // by. Then only those standing.)
@@ -2913,11 +2922,79 @@ export class Traffic implements SimModule{
       const onIt=(d:Driver)=>!d.leg.road&&d.waited>=6;
       let pick:Driver|undefined=[...standing].sort((a,b)=>Number(onIt(b))-Number(onIt(a))||b.waited-a.waited)[0]!;
       // And the one it is held up by (and so on): that one may be able to drive away from it.
-      for(let k=0;k<4&&pick&&!pick.waved;k++){
+      for(let k=0;k<4&&pick&&!pick.waved&&!((pick.gives??0)>this.time);k++){
         pick.waved=6;
         pick=this.heldUpBy(pick);
       }
     }
+  }
+
+  /** The circles of everyday cars standing now: how long in all, and where each was when it was first seen. */
+  private readonly circles=new Map<string,{held:number;seen:number;at:Map<Driver,Vec2>;gives?:Driver|undefined;tried:Set<Driver>}>();
+  /**
+   * Everyday cars standing for each other in a circle: one is told to make way, once, and does it for good. (Left to themselves they took turns: one
+   * back a metre or three, both on again, both waved on at once; the same two for 43 s at Oswestry 2, 42 s at Barnstaple 4, the learner in the queue.)
+   * The one with the most road free behind it backs clear of the one that stands for it, its queue with it, and stays there until that one is by; where it
+   * cannot after all, the next.
+   */
+  private settle(dt:Seconds):void{
+    const by=new Map(this.drivers.filter(d=>d.car.visible).map(d=>[d.car.id,d])),stands=(d:Driver)=>d.car.speed<.3;
+    const holder=(id:string)=>{const d=by.get(id);return d&&stands(d)?holderIn(d.why,d.busyBy):undefined},done=new Set<string>();
+    for(const d of by.values()){
+      if(d.waited<1&&!d.backing||done.has(d.car.id)||!holder(d.car.id))continue;
+      const ids=circleOf(d.car.id,holder);
+      ids?.forEach(id=>done.add(id));
+      // (One through the learner is another matter; and one with a road user of the route's own in it, or somebody gone.)
+      if(!ids||ids.includes(LEARNER)||ids.some(id=>!by.has(id)))continue;
+      const ring=ids.map(id=>by.get(id)!),key=[...ids].sort().join();
+      const c=this.circles.get(key)??{held:0,seen:this.time,tried:new Set<Driver>(),at:new Map(ring.map(x=>[x,{x:x.car.pose.position.x,z:x.car.pose.position.z}]))};
+      this.circles.set(key,c);c.held+=dt;c.seen=this.time;
+      // (Told to, and it could not, or not far enough.)
+      if(c.gives&&!c.gives.backing&&!c.gives.yieldTo?.across){c.tried.add(c.gives);c.gives.gives=0;c.gives=undefined;c.held=Math.max(c.held,CIRCLE_HELD)}
+      if(c.held<CIRCLE_HELD||ring.some(x=>(x.gives??0)>this.time))continue;
+      // (Who stands for each: the one before it.)
+      const free=ring.map((x,i)=>{const queue=this.queueOf(x,ring);return {x,queue,first:ring[(i+ring.length-1)%ring.length]!,room:c.tried.has(x)?0:Math.min(this.freeBack(x,queue),...queue.map((q,k)=>this.freeBack(q,queue.slice(k+1))))}})
+        .filter(q=>q.room>ACROSS_BACK).sort((a,b)=>Number(isLong(a.x.car.kind))-Number(isLong(b.x.car.kind))||a.queue.length-b.queue.length||b.room-a.room)[0];
+      c.held=CIRCLE_HELD-CIRCLE_AGAIN;
+      if(!free){c.tried.clear();continue}
+      const {x,queue,first}=free;
+      for(const o of [...ring,...queue]){o.backing=undefined;o.yieldTo=undefined;o.heldBy=0;o.tries=0}
+      x.backing={for:first.car.id,moved:0,least:ACROSS_BACK};x.waved=0;x.gives=this.time+CIRCLE_AGAIN;c.gives=x;
+      queue.forEach((q,k)=>{q.backing={for:(queue[k-1]??x).car.id,moved:0,extra:1}});
+      first.waved=Math.max(first.waved??0,6);
+    }
+    for(const [key,c] of this.circles)if(this.time-c.seen>CIRCLE_AGAIN||[...c.at].some(([x,p])=>!x.car.visible||Math.hypot(x.car.pose.position.x-p.x,x.car.pose.position.z-p.z)>CIRCLE_LEFT))this.circles.delete(key);
+  }
+  /** Those standing right behind a car, one behind the other. */
+  private queueOf(d:Driver,not:readonly Driver[]):Driver[]{
+    const queue:Driver[]=[];
+    for(let on:Driver|undefined=d;on&&queue.length<QUEUE_MOST;){
+      const id:string=on.car.id,next:Driver|undefined=this.drivers.find(o=>o.car.visible&&o.why===`behind ${id}`&&o.car.speed<.3&&!not.includes(o)&&!queue.includes(o)&&this.gapBehind(on!,o)<QUEUE_CLOSE);
+      if(next)queue.push(next);
+      on=next;
+    }
+    return queue;
+  }
+  /** How far behind a car another is, bumper to bumper, straight back (metres); Infinity: not behind it. */
+  private gapBehind(d:Driver,o:{car:{pose:Pose;halfLength:number}}):number{
+    const p=d.car.pose.position,q=o.car.pose.position,fx=Math.sin(d.car.pose.heading),fz=-Math.cos(d.car.pose.heading),dx=q.x-p.x,dz=q.z-p.z,back=-(dx*fx+dz*fz);
+    // (One beside it, its middle a little further back, is not in its way.)
+    const gap=back-o.car.halfLength-d.car.halfLength;
+    return gap>-1&&Math.abs(dx*fz-dz*fx)<2.4?gap:Infinity;
+  }
+  /** How far a car can back along its road (metres, up to 15) before it is held up or in touch with something; those of its queue back too. */
+  private freeBack(d:Driver,queue:readonly Driver[]):number{
+    if(!d.leg.road)return 0;
+    const box=(p:Pose,o:{halfWidth:number;halfLength:number}):Box=>({id:'',cx:p.position.x,cz:p.position.z,heading:p.heading,halfW:o.halfWidth,halfD:o.halfLength});
+    const {halfWidth,halfLength}=d.car,l=this.options.learner().pose,others=this.drivers.filter(o=>o!==d&&o.car.visible&&!queue.includes(o));
+    let most=Math.min(15,d.s>ACROSS_BACK||!this.backsRound(d)?d.s:ACROSS_BACK+1,this.gapBehind(d,{car:{pose:l,halfLength:HALF_LENGTH}})-3);
+    for(const o of others)most=Math.min(most,this.gapBehind(d,o)-1.5);
+    const boxes=[...others.map(o=>box(o.car.pose,o.car)),...this.parkedBy(d).map((q):Box=>({id:'parked',cx:q.x,cz:q.z,heading:q.heading??0,halfW:q.halfWidth??.9,halfD:q.halfLength??2.2})),box(l,{halfWidth:.9,halfLength:HALF_LENGTH})],beside=d.lat-laneOn(d.leg,d.s),axle=halfLength*.6;
+    for(let k=1;k<=Math.min(most,d.s-axle);k++){
+      const f=this.onWay(d,d.s-k+axle,beside),b=this.onWay(d,d.s-k-axle,beside),me:Box={id:d.car.id,cx:(f.x+b.x)/2,cz:(f.z+b.z)/2,heading:Math.atan2(f.x-b.x,b.z-f.z),halfW:halfWidth,halfD:halfLength};
+      if(boxes.some(o=>boxesOverlap(me,o)&&overlapDepth(me,o)>overlapDepth(box(d.car.pose,d.car),o)+.02))return k-1;
+    }
+    return most;
   }
 
   fixedUpdate(dt:Seconds):void{
@@ -2932,6 +3009,7 @@ export class Traffic implements SimModule{
       if(this.inQuiet(lp))this.learnerIdle=0;
     }
     this.castAway(learner);this.cast(learner);
+    this.settle(dt);
     this.unknot(dt);
     const planned=this.options.learnerWay?.()??null;
     this.narrow.step(planned&&{...planned,speed:Math.abs(learner.speed)},dt);
@@ -4627,6 +4705,8 @@ export class Traffic implements SimModule{
     for(const o of this.drivers){
       if(o===d||!o.car.visible)continue;
       const dx=o.car.pose.position.x-pos.x,dz=o.car.pose.position.z-pos.z,along=dx*fwd.x+dz*fwd.z,side=Math.abs(dx*fwd.z-dz*fwd.x);
+      // (One told to make way for one beside it, their noses past each other's: neither could back, each "behind" the other. Oxford Cowley 6.)
+      if(o.car.id===b.for&&(d.gives??0)>this.time&&-along<car.halfLength+o.car.halfLength-1)continue;
       if(along<0&&-along<car.halfLength+o.car.halfLength+1.5&&side<2.2){
         stuck=true;
         if(!o.backing&&!o.yieldTo&&o.car.speed<.5&&Math.cos(o.car.pose.heading-car.pose.heading)>.5)o.backing={for:car.id,moved:0};
