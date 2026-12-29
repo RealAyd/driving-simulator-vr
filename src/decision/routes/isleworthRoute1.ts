@@ -83,7 +83,8 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Fleming Way, right on to Worton Road',
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
       instructAt:p(241.81,-436.47),
-      starts:[{actor:'worton-car',at:p(241.81,-436.47),delay:1.5},{actor:'blue-car',at:p(241.81,-436.47),delay:0}],
+      // (The blue car sets off only as the car comes to the line, from nearer by: however late that is, it comes after the orange car has gone by.)
+      starts:[{actor:'worton-car',at:p(241.81,-436.47),delay:1.5},{actor:'blue-car',at:p(238.2,-462.3),delay:0.65}],
       endAt:p(275.7,-485.9),
       // The way out, Worton Road to the right, where the orange car comes from, and to the left. (And the Ruskin Road
       // mini-roundabout the orange car goes on round: a bus waiting at it, its front out over the give way line, was run

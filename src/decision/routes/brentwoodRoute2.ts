@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BROOK_CAR,DRIVE_CAR,LONDON_CAR,LONDON_VAN,PULLUP_VAN,WARLEY_CAR} from './brentwoodRoute2Paths';
+import {BROOK_CAR,DRIVE_CAR,LONDON_CAR,PULLUP_VAN,WARLEY_CAR} from './brentwoodRoute2Paths';
 
 /**
  * Brentwood route 2, Kavanaghs Road, London Road and Mascalls Lane: eight challenges from the test centre on Warley
@@ -48,6 +48,8 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Warley Hill into the test centre.
   through:pts([[539,-276],[200,-130],[-64,-264],[-360,-569],[-719,-385],[-1081,-190],[-944,85],[-669,477],[-136,933],[-41,981],
     [128,956],[243,755],[366,505],[447,321],[520,10],[473,16]]),
+  // (The narrow road is kept clear as the learner comes and goes through: everyday cars from both ends stood in a knot there, four long stands one after another.)
+  clear:[{x:-190,z:-428,radius:85,from:p(100,-133),to:p(-258,-493)}],
   // Pulled in to the kerb on London Road; and over to the middle of the narrow one-way link round the island at
   // Albert Street (the lane path keeps to its right-hand edge there).
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
@@ -56,8 +58,6 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Waiting at the Crescent Road zebra, the far side, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[514.8,-273.5],[522.4,-265.9],[518.8,-262]])},
     {id:'london-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(LONDON_CAR)},
-    // Well behind the red car (it turns off, left, behind the car).
-    {id:'london-van',name:'blue van',colour:'#1e4a7a',speed:10,yields:true,path:pts(LONDON_VAN)},
     // Behind the car to its pull-up on London Road, and past it.
     {id:'pullup-van',name:'grey van',colour:'#555b63',speed:13.4,yields:true,path:pts(PULLUP_VAN)},
     // Stopped just into Mascalls Lane, in the way of the car turning in; then on, and right into Mascalls Gardens.
@@ -137,9 +137,9 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Kavanaghs Road, left on to London Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-262,-491),
-      starts:[{actor:'london-car',at:p(-223.5,-468.5),delay:0},{actor:'london-van',at:p(-223.5,-468.5),delay:0}],
+      starts:[{actor:'london-car',at:p(-223.5,-468.5),delay:0}],
       endAt:p(-377.5,-558),
-      // The junction, and London Road to the right, where the red car and the van come from.
+      // The junction, and London Road to the right, where the red car comes from.
       quiet:[{x:-360,z:-568,radius:26},{x:-290,z:-604,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(-337,-533.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Kavanaghs Road.'},
@@ -182,15 +182,15 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           buttons:['look-right','look-left','give-way','go'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the red car passed. Look right again: the van behind it is still coming.'}},
+              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: something may be overtaking on your side of London Road, coming towards you.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The van was well back up London Road: there was time to turn left and get up to speed ahead of it.'}}
+              message:'The red car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the blue van was far enough back for a left turn.'
+          explain:'Look right and left again, then go: the red car had gone by.'
         }
       ]
     },

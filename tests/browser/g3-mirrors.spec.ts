@@ -58,6 +58,8 @@ test('G3: all three mirrors are findable, unobstructed and show the purple car a
   await pick(page,'moving-off');
   await expect(page.locator('input[name=steering][value=assist]')).toBeChecked();
   await page.click('#start-intro');
+  // (Until the loading screen has gone no whole picture is drawn, and the mirrors are where the last one had them.)
+  await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
   await expect(page.locator('[data-view]')).toHaveCount(6);
   await expect(page.locator('#hud-view-label')).toHaveText('View: Forward');
 
@@ -165,6 +167,7 @@ test('G3: mirror rendering cost (headless software rendering, not representative
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'moving-off');
   await page.click('#start-intro');
+  await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
   await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   const measure=async(label:string)=>{
     await read(page,'resetPerf()');
@@ -194,6 +197,7 @@ test('G3: with the iPhone 14 Pro Max landscape safe areas (59 px each side, 21 p
   await page.click('#about-close');
   await pick(page,'moving-off');
   await page.click('#start-intro');
+  await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
   await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   for(const view of ['forward','interior','left-door','right-door'] as const){
     await read(page,`selectView('${view}')`);
