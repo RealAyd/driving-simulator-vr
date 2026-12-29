@@ -56,72 +56,79 @@ export async function loadModel(scene:Scene,url:string,vehicle?:{livery?:string}
       import('@babylonjs/loaders/glTF/2.0/Extensions/EXT_meshopt_compression'),
       import('@babylonjs/core/Meshes/Compression/meshoptCompression').then(({MeshoptCompression})=>{MeshoptCompression.Configuration={decoder:{url:meshoptDecoderUrl}}})
     ]);
-    const container=await whileArriving(more=>LoadAssetContainerAsync(versioned(url),scene,{pluginExtension:'.glb',onProgress:e=>more(e.loaded>=e.total)}));
-    // Vertex colours (textures baked into them) are linear in glTF; StandardMaterial expects gamma space, as for the
-    // material colours below. Converted once here, so moving and parked copies match (moving ones were too dark).
-    const done=new Set<unknown>();
-    for(const mesh of container.meshes){
-      const geometry=(mesh as Mesh).geometry;
-      if(!geometry||done.has(geometry))continue;
-      done.add(geometry);
-      const colours=mesh.getVerticesData(VertexBuffer.ColorKind);
-      if(!colours)continue;
-      if(!options.srgbColours)for(let i=0;i<colours.length;i++)if(i%4!==3)colours[i]=Math.pow(colours[i]!,1/2.2);
-      if(vehicle?.livery)deepenLivery(colours,Color3.FromHexString(vehicle.livery));
-      (mesh as Mesh).setVerticesData(VertexBuffer.ColorKind,colours,false,4);
-      // (Four-part colours that are all opaque: drawn as solid, not blended and sorted after everything solid, where
-      // they covered lamps drawn on the body and sorted wrongly against each other.)
-      let opaque=true;
-      for(let i=3;i<colours.length;i+=4)if(colours[i]!<.999){opaque=false;break}
-      if(opaque)for(const m of container.meshes)if((m as Mesh).geometry===geometry)m.hasVertexAlpha=false;
-    }
-    const converted=new Map<unknown,StandardMaterial>(),parts=new Map<VehiclePart,StandardMaterial>();
-    for(const mesh of container.meshes){
-      // (A copy of another mesh draws with that mesh's material.)
-      if('sourceMesh' in mesh)continue;
-      const pbr=mesh.material as unknown as GltfMaterial|null;
-      if(!pbr)continue;
-      const part=vehicle?vehiclePart(pbr.name,mesh.name):null;
-      if(part){
-        let m=parts.get(part);
-        if(!m){m=partMaterial(scene,part);parts.set(part,m);container.materials.push(m)}
-        mesh.material=m;
-        continue;
-      }
-      let std=converted.get(pbr);
-      if(!std){
-        std=new StandardMaterial(pbr.name,scene);
-        // glTF colours are linear; StandardMaterial expects gamma space.
-        std.diffuseColor=(pbr.albedoColor??Color3.Gray()).toGammaSpace();
-        if(pbr.albedoTexture)std.diffuseTexture=pbr.albedoTexture;
-        if(pbr.emissiveColor)std.emissiveColor=pbr.emissiveColor.toGammaSpace();
-        if(pbr.emissiveTexture)std.emissiveTexture=pbr.emissiveTexture;
-        std.backFaceCulling=pbr.backFaceCulling;
-        std.specularColor=new Color3(.12,.12,.12);
-        // Glass is drawn tinted and solid: see-through glass showed the models' bare insides (a bus looked hollow)
-        // and sorted badly against the body.
-        if(pbr.alpha<1){
-          std.diffuseColor=std.diffuseColor.scale(.28);
-          std.specularColor=new Color3(.45,.47,.5);
-          std.specularPower=48;
-          if(vehicle)applyFinish(std,'glass');
-        }
-        // A bus's destination display: lit after dark (Weather), its own picture glowing.
-        if(vehicle&&/destination/i.test(mesh.name)&&std.diffuseTexture){
-          std.name='vehicle-destination';std.emissiveTexture=std.diffuseTexture;std.emissiveColor=Color3.Black();
-        }
-        if(options.person)new ClothPlugin(std);
-        converted.set(pbr,std);
-        container.materials.push(std);
-      }
-      mesh.material=std;
-    }
-    return container;
+    return dressed(scene,await whileArriving(more=>LoadAssetContainerAsync(versioned(url),scene,{pluginExtension:'.glb',onProgress:e=>more(e.loaded>=e.total)})),vehicle,options);
   }catch(error){
     console.warn(`[Driving Practice] model not loaded: ${url}`,error);
     if(isStaleImport(error))reportStaleBuild();
     return null;
   }
+}
+
+/** A model as it came, in the materials it is drawn with here (loadModel). */
+export function dressed(scene:Scene,container:AssetContainer,vehicle:{livery?:string}|undefined,options:{srgbColours?:boolean;person?:boolean}):AssetContainer{
+  // Vertex colours (textures baked into them) are linear in glTF; StandardMaterial expects gamma space, as for the
+  // material colours below. Converted once here, so moving and parked copies match (moving ones were too dark).
+  const done=new Set<unknown>();
+  for(const mesh of container.meshes){
+    const geometry=(mesh as Mesh).geometry;
+    if(!geometry||done.has(geometry))continue;
+    done.add(geometry);
+    const colours=mesh.getVerticesData(VertexBuffer.ColorKind);
+    if(!colours)continue;
+    if(!options.srgbColours)for(let i=0;i<colours.length;i++)if(i%4!==3)colours[i]=Math.pow(colours[i]!,1/2.2);
+    if(vehicle?.livery)deepenLivery(colours,Color3.FromHexString(vehicle.livery));
+    (mesh as Mesh).setVerticesData(VertexBuffer.ColorKind,colours,false,4);
+    // (Four-part colours that are all opaque: drawn as solid, not blended and sorted after everything solid, where
+    // they covered lamps drawn on the body and sorted wrongly against each other.)
+    let opaque=true;
+    for(let i=3;i<colours.length;i+=4)if(colours[i]!<.999){opaque=false;break}
+    if(opaque)for(const m of container.meshes)if((m as Mesh).geometry===geometry)m.hasVertexAlpha=false;
+    // (White all over, as nearly every person's are, they change nothing, and a person with them was drawn by another program than one
+    // without: made and first drawn behind the loading screen, the same picture twice.)
+    if(options.person&&colours.every(v=>v===1))geometry.removeVerticesData(VertexBuffer.ColorKind);
+  }
+  const converted=new Map<unknown,StandardMaterial>(),parts=new Map<VehiclePart,StandardMaterial>();
+  for(const mesh of container.meshes){
+    // (A copy of another mesh draws with that mesh's material.)
+    if('sourceMesh' in mesh)continue;
+    const pbr=mesh.material as unknown as GltfMaterial|null;
+    if(!pbr)continue;
+    const part=vehicle?vehiclePart(pbr.name,mesh.name):null;
+    if(part){
+      let m=parts.get(part);
+      if(!m){m=partMaterial(scene,part);parts.set(part,m);container.materials.push(m)}
+      mesh.material=m;
+      continue;
+    }
+    let std=converted.get(pbr);
+    if(!std){
+      std=new StandardMaterial(pbr.name,scene);
+      // glTF colours are linear; StandardMaterial expects gamma space.
+      std.diffuseColor=(pbr.albedoColor??Color3.Gray()).toGammaSpace();
+      if(pbr.albedoTexture)std.diffuseTexture=pbr.albedoTexture;
+      if(pbr.emissiveColor)std.emissiveColor=pbr.emissiveColor.toGammaSpace();
+      if(pbr.emissiveTexture)std.emissiveTexture=pbr.emissiveTexture;
+      std.backFaceCulling=pbr.backFaceCulling;
+      std.specularColor=new Color3(.12,.12,.12);
+      // Glass is drawn tinted and solid: see-through glass showed the models' bare insides (a bus looked hollow)
+      // and sorted badly against the body.
+      if(pbr.alpha<1){
+        std.diffuseColor=std.diffuseColor.scale(.28);
+        std.specularColor=new Color3(.45,.47,.5);
+        std.specularPower=48;
+        if(vehicle)applyFinish(std,'glass');
+      }
+      // A bus's destination display: lit after dark (Weather), its own picture glowing.
+      if(vehicle&&/destination/i.test(mesh.name)&&std.diffuseTexture){
+        std.name='vehicle-destination';std.emissiveTexture=std.diffuseTexture;std.emissiveColor=Color3.Black();
+      }
+      if(options.person)new ClothPlugin(std);
+      converted.set(pbr,std);
+      container.materials.push(std);
+    }
+    mesh.material=std;
+  }
+  return container;
 }
 
 /** A vehicle part's shared look (PART_LOOK). */
