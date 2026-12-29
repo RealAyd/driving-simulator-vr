@@ -1,5 +1,5 @@
-commit 78a3b25924b7cae21c92001ac86d617341b627cd
-routes setcard3@78a3b25924b7cae21c92001ac86d617341b627cd~nofirst@449e171286fda85e5579d39e09cd099a6cc01d0f
+commit ea5aed86de3a79ed327d82bcb1ac5f0f88b280cd
+routes stages@449e171286fda85e5579d39e09cd099a6cc01d0f@ea5aed86de3a79ed327d82bcb1ac5f0f88b280cd
 others watch
 machines 1
-note how long a set takes to open: final, without the first drawings, live
+note the introduction's loading without the first drawings, against live (1)
