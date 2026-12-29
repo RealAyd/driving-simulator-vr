@@ -43,6 +43,8 @@ test('G21: mock test: briefing, directions along the route, then a pass/fail rep
   await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
   // The tell me question first: three answers to choose from; then the briefing.
   await expect(page.locator('#hud-question')).toBeVisible({timeout:20_000});
+  // (The control tip that was up steps aside for it, and is back once it is answered.)
+  await expect(page.locator('#hud-tip')).toBeHidden();
   await expect(page.locator('#hud-question-choices button')).toHaveCount(3);
   await page.screenshot({path:testInfo.outputPath('g21-tell-me.png')});
   await page.locator('#hud-question-choices button').first().click();
@@ -55,6 +57,7 @@ test('G21: mock test: briefing, directions along the route, then a pass/fail rep
   await page.screenshot({path:testInfo.outputPath('g21-tell-me-marked.png')});
   await page.click('#hud-question-go');
   await expect(page.locator('#hud-question')).toBeHidden();
+  await expect(page.locator('#hud-tip')).toBeVisible({timeout:10_000});
   await expect(page.locator('#hud-task')).toContainText('mock driving test',{timeout:20_000});
   // The car's controls (show me): dipped headlights on shows the tell-tale.
   await page.click('#hud-controls-toggle');

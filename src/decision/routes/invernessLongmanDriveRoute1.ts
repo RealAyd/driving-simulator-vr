@@ -226,7 +226,7 @@ export const INVERNESS_LONGMAN_DRIVE_ROUTE_1:DecisionRoute=withTurnButtons(withB
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check Henderson Drive is clear, then turn: the blue car had gone by.'
+          explain:'Check Henderson Drive is clear, then turn: the blue car had gone by, and the green car ahead is parked.'
         }
       ]
     },

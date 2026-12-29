@@ -62,6 +62,8 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // And kept a little left coming down Heritage Avenue to its roundabout, clear of the bollard on the splitter island.
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
   shifts:[{from:p(211.9,467.1),to:p(192.4,493.8),left:0.6}],
+  // (Where the learner's waits to turn right: an everyday car ahead of it stood there as the question came.)
+  clear:[{x:-732,z:-541,radius:26,from:p(-1008.6,-527.3),to:p(-718.9,-469.1)},{x:-785,z:-537,radius:28,from:p(-1008.6,-527.3),to:p(-718.9,-469.1)}],
   actors:[
     {id:'aero-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(AERO_CAR)},
     {id:'burroughs-van',name:'blue van',colour:'#1e4a7a',speed:10,path:pts(BURROUGHS_VAN)},

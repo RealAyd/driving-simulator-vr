@@ -32,7 +32,8 @@ const {openFreeDrive}=await E.L('/tests/unit/freeDrivePlace.ts'),{auditStart}=aw
 const {RoadNetwork}=await E.L('/src/test/route.ts'),{planMock}=await E.L('/src/test/examiner.ts'),{centreRequest,TEST_CENTRES}=await E.L('/src/ui/areaSearch.ts');
 globalThis.__ASSET_VERSIONS__=Object.fromEntries(fs.readdirSync('public/sea').map(f=>[`sea/${f}`,'']));
 const fetcher=async url=>{const f=`public/${String(url).split('?')[0]}`;return fs.existsSync(f)?new Response(fs.readFileSync(f)):new Response(null,{status:404})};
-const scenes=fs.readdirSync('public/scenes');
+// (Its scenes by the name its sets have, where that is another: Chelmsford's, whose centre is still listed as Hanbury Road.)
+const scenes=fs.readdirSync('public/scenes'),{ROUTE_CENTRE}=await E.L('/src/decision/routeCentres.ts');
 /** The place as the app has it before its streets are laid out, its start not looked for yet. */
 async function open(request){
   const {location:place,sea,origin,onMap}=await buildArea(request,()=>{},fetcher);
@@ -54,7 +55,7 @@ const found={},numbers={};
 for(const c of TEST_CENTRES.filter(c=>args.length?args.includes(c.name):short||kept[c.name]).filter((_,i)=>i%parts===part-1)){
   const request=centreRequest(c),key=centreFile(c.name).replace('.json.gz','');
   if(!fs.existsSync(`public/centres/${key}.json.gz`))continue;
-  const own=plan((await open(request)).place),n=numbers[c.name]={own:own.metres,ownSteps:own.steps},its=scenes.filter(f=>new RegExp(`^${key}-routes?(-\\d+)?\\.json\\.gz$`).test(f)).map(f=>f.replace('.json.gz',''));
+  const own=plan((await open(request)).place),n=numbers[c.name]={own:own.metres,ownSteps:own.steps},its=scenes.filter(f=>[key,...Object.keys(ROUTE_CENTRE).filter(k=>ROUTE_CENTRE[k]===c.name)].some(k=>new RegExp(`^${k}-routes?(-\\d+)?\\.json\\.gz$`).test(f))).map(f=>f.replace('.json.gz',''));
   if(short){if(!kept[c.name]&&own.least<SHORT)console.log(c.name,own.least,'m,',own.few,'directions;',its.join(' ')||'no scene');continue}
   let best=null;
   for(const scene of its){

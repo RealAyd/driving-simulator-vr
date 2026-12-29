@@ -50,6 +50,8 @@ export const BUXTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:-516.7,z:-214.8,headingDeg:207},
   through:pts([[-580,-100],[-726,-43],[-646,-172],[-517,-217],[-650,-246],[-683,-323],[-511,-308],[-360,-144],[-225,178],[-84,352],[116,292],[417,151],[727,30],[659,-128],[336,-202],[204,-294],[1,-349],[-323,-352],[-517,-217]]),
   shifts:[{from:p(-178.9,261.0),to:p(-165.4,282.0),left:0.5}],
+  // The end of Robertson Road on Spencer Road: everyday cars turning in and out stood against one another there, and the car behind them.
+  clear:[{x:-756,z:-159,radius:13,from:p(-698.8,16.4),to:p(-729.1,-163.2)}],
   actors:[
     {id:'robertson-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ROBERTSON_RIGHT_CAR)},
     {id:'bath-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(BATH_EMERGE_CAR)},
