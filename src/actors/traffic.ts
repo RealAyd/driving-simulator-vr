@@ -250,6 +250,11 @@ const CAME_BY=6;
 const BACK_APART=.3;
 /** Parked cars this far ahead (metres) are passed: the car eases out this fast (m/s sideways) to clear them. */
 const PASS_AHEAD=24,SIDEWAYS=1.3;
+/** Those parked no further than this left of a car's lane are gone round (metres), with this much room; going out to do it, and back, this far
+ * over for each metre on. */
+const PASSED_WITHIN=3.2,PASSED_WITH=.35,OUT_A_METRE=.2;
+/** Parked no further than this from the middle of a road (metres), one is along it. */
+const PARKED_BY=8;
 /** Behind its lane where the lane moves over, a car gains on it by this much (m/s). */
 const LANE_CATCH=.3;
 const ACCEL=1.6,BRAKE=4.5,GAP=7;
@@ -1157,21 +1162,53 @@ export class Traffic implements SimModule{
   }
 
   /** Where a car is about to drive, in its lane, every 2 m: the rest of this leg, then through the junction and along the
-   * road it takes there. (`d`: how far off, metres; `v`: the most it goes there: slowly up to a junction and round a corner.) */
-  private wayAhead(d:Driver,reach:number):Array<WayPoint>{
+   * road it takes there. (`d`: how far off, metres; `v`: the most it goes there: slowly up to a junction and round a corner.)
+   * `size`: out of its lane round those parked along it, for a car this big. */
+  private wayAhead(d:Driver,reach:number,size?:{halfWidth:number;halfLength:number}):Array<WayPoint>{
     const out:Array<WayPoint>=[],legs=this.legsAhead(d,reach);
     let base=-d.s;
     for(const [k,leg] of legs.entries()){
       const end=leg.lengths.at(-1)!,on=k===0&&this.runsOn(leg,d.upcoming),corner=!leg.road&&(!!leg.ring||!!leg.inLane||Math.abs(turnBetween(startDir(leg),endDir(leg)))>BEND_TURN);
       for(let s=k?0:d.s;s<=end;s+=2){
         if(base+s>reach)return out;
-        const p=this.at(leg,s),lat=leg.ring||leg.inLane?0:laneAt(leg,s);
+        const p=this.at(leg,s),lane=leg.ring||leg.inLane?0:laneAt(leg,s),lat=size&&leg.road&&lane>0?this.outRound(leg,s,lane,size):lane;
         out.push({x:p.x+p.dir.z*lat,z:p.z-p.dir.x*lat,d:base+s,v:leg.road&&!on?Math.max(CORNER,end-s<20?(end-s)*.45:Infinity):corner?CORNER:Infinity});
       }
       base+=end;
     }
     return out;
   }
+  /** How far left of the middle of its road a car is at `s` along a leg, `lane` being its lane: out of that round those parked along it, as it
+   * drives (below, "Out far enough to clear its side"). By its lane alone one was "never near" the question's own car, was let through a
+   * mini-roundabout kept clear, and went out round a car parked past it into that one's way (Southampton Maybush 6, Windermere Avenue). */
+  private outRound(leg:Leg,s:number,lane:number,size:{halfWidth:number;halfLength:number}):number{
+    let lat=lane;
+    for(const q of this.parkedBeside(leg)){
+      if(q.left<=.4||q.left-lane>=PASSED_WITHIN)continue;
+      const to=q.left-q.halfWidth-size.halfWidth-PASSED_WITH,past=s-(q.s+q.halfLength+size.halfLength+.5);
+      if(to>=lat||s<q.s-PASS_AHEAD)continue;
+      lat=Math.min(lat,Math.max(to,lane-(past>0?lane-to-past*OUT_A_METRE:(s-Math.max(0,q.s-PASS_AHEAD))*OUT_A_METRE)));
+    }
+    return lat;
+  }
+  /** Those parked along a leg: how far along it, and how far left of the middle of the road (metres). */
+  private parkedBeside(leg:Leg):ReadonlyArray<{s:number;left:number;halfWidth:number;halfLength:number}>{
+    const known=this.alongLeg.get(leg);if(known)return known;
+    const out:Array<{s:number;left:number;halfWidth:number;halfLength:number}>=[],P=leg.points,xs=P.map(p=>p.x),zs=P.map(p=>p.z);
+    const x0=Math.min(...xs)-PARKED_BY,x1=Math.max(...xs)+PARKED_BY,z0=Math.min(...zs)-PARKED_BY,z1=Math.max(...zs)+PARKED_BY;
+    for(const q of this.options.parked){
+      if(q.x<x0||q.x>x1||q.z<z0||q.z>z1)continue;
+      let near=PARKED_BY,s=0,left=0;
+      for(let i=1;i<P.length;i++){
+        const a=P[i-1]!,b=P[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);if(!l)continue;
+        const dx=(b.x-a.x)/l,dz=(b.z-a.z)/l,along=Math.max(0,Math.min(l,(q.x-a.x)*dx+(q.z-a.z)*dz)),off=Math.hypot(q.x-a.x-dx*along,q.z-a.z-dz*along);
+        if(off<near){near=off;s=leg.lengths[i-1]!+along;left=(q.x-a.x)*dz-(q.z-a.z)*dx}
+      }
+      if(near<PARKED_BY)out.push({s,left,halfWidth:q.halfWidth??.9,halfLength:q.halfLength??2.2});
+    }
+    this.alongLeg.set(leg,out);return out;
+  }
+  private readonly alongLeg=new WeakMap<Leg,ReadonlyArray<{s:number;left:number;halfWidth:number;halfLength:number}>>();
   /** How far over from its lane a car is to be for its body to go by the learner's, each along its way from here, with ROOM_EACH round
    * it (metres, up to TUCK; 0 where their ways cross: there is no passing). */
   private overFor(d:Driver,planned:{path:readonly Vec2[];s:number}):number{
@@ -1251,7 +1288,7 @@ export class Traffic implements SimModule{
       if(d.upcoming===null&&kept||!this.knowsWay(d,learner)){d.goes='meets';d.goesAge=0;return false}
       // (One held is let on only with a little more room. Its way and the learner's just about 2.6 m apart, the answer changed several times a
       // second, and at each "never" it crept on, until it stood in the circle with nothing to hold it: Malton 1, Peasey Hills Road.)
-      d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH),d.car,d.car.speed,Math.max(d.leg.cruise*.8,1),d.goes==='meets'?HELD_APART:0);d.goesAge=0;
+      d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH,d.car),d.car,d.car.speed,Math.max(d.leg.cruise*.8,1),d.goes==='meets'?HELD_APART:0);d.goesAge=0;
       // (Its lights red: it will not be through before anyone.)
       if(d.goes==='before'&&d.red)d.goes='meets';
     }
@@ -1655,7 +1692,7 @@ export class Traffic implements SimModule{
     // went three quarters of the way round a roundabout, across the learner's front as the question came. Stornoway 1, Perceval Road.)
     if(this.options.ways&&this.inQuiet(end)){
       const size=sizeOf(kind);
-      const ways=pick.map(o=>{const to=o.make(),d={leg,s:Math.max(0,leg.lengths.at(-1)!-20),upcoming:to} as unknown as Driver;return {to,goes:this.meeting(this.wayAhead(d,THROUGH_REACH),size,leg.cruise,Math.max(leg.cruise,1))}});
+      const ways=pick.map(o=>{const to=o.make(),d={leg,s:Math.max(0,leg.lengths.at(-1)!-20),upcoming:to} as unknown as Driver;return {to,goes:this.meeting(this.wayAhead(d,THROUGH_REACH,size),size,leg.cruise,Math.max(leg.cruise,1))}});
       const by=ways.filter(w=>w.goes==='never'),from=by.length?by:ways;
       return this.inItsLane(leg,from[Math.floor(this.rand()*from.length)]!.to,kind,learner);
     }
@@ -2364,7 +2401,7 @@ export class Traffic implements SimModule{
     if(!cut&&(off<45||this.inView(p,learner)&&!this.options.hidden?.(p)))return null;
     if(!this.roomAt(d,leg,s,p))return null;
     if(!on&&!leg.exit)return null;
-    const way=this.wayAhead({leg,s,upcoming:on??undefined} as unknown as Driver,Math.max(THROUGH_REACH,leg.cruise*m.in+30)),car=d.car??this.newCar(i);
+    const car=d.car??this.newCar(i),way=this.wayAhead({leg,s,upcoming:on??undefined} as unknown as Driver,Math.max(THROUGH_REACH,leg.cruise*m.in+30),car);
     if(to.line){
       const end=way.findIndex(q=>Math.hypot(q.x-this.lineOf(to).x,q.z-this.lineOf(to).z)<2.5);
       if(end<0||way.slice(0,end+1).some(q=>!this.offWays(q)))return null;
@@ -2492,7 +2529,8 @@ export class Traffic implements SimModule{
       // On a road into a junction kept clear: only where its way through is clear of everyone's.
       if(!to)continue;
       const on=this.choose(leg,kind,learner,{position:{x:p.x,y:0,z:p.z},heading:headingFromDirection({x:p.direction.x*dir,z:p.direction.z*dir})});
-      if(on&&this.meeting(this.wayAhead({leg,s,upcoming:on} as unknown as Driver,THROUGH_REACH+dist),d?.car??this.newCar(i),leg.cruise,leg.cruise)==='never')return {leg,s,on};
+      const car=d?.car??this.newCar(i);
+      if(on&&this.meeting(this.wayAhead({leg,s,upcoming:on} as unknown as Driver,THROUGH_REACH+dist,car),car,leg.cruise,leg.cruise)==='never')return {leg,s,on};
     }
     return null;
   }
