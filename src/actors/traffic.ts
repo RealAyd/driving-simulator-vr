@@ -828,7 +828,8 @@ export class Traffic implements SimModule{
     if(!car.visible||!this.seen(car.pose.position,l)||inView&&!(by&&(d.backing??d.yieldTo)?.for===by)&&d.asked!==undefined&&this.time-d.asked<ASKED_AGAIN){car.visible=false;car.speed=0;return}
     d.asked=this.time;if(leaves)d.leaving=true;
     const them=by?this.others.find(o=>o.id===by):undefined;
-    if((d.backing??d.yieldTo)?.for===by&&by)return;
+    // (Nor one told to make way for another, and at it: it stopped after a metre, and the bus it went back for stood on. Loughborough 1, 108 s.)
+    if((d.backing??d.yieldTo)?.for===by&&by||(d.gives??0)>this.time&&d.backing)return;
     // (Backing off the learner's way, or keeping off it: it goes on with that.)
     if((d.backing??d.yieldTo)?.tries!==undefined)return;
     if(them&&this.inWay(d,them.pose.position,20)&&Math.cos(them.pose.heading-car.pose.heading)<-.3){d.yieldTo=undefined;d.backing={for:them.id,moved:0,extra:MAKE_WAY}}
