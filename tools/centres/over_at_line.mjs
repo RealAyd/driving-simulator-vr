@@ -6,6 +6,7 @@
 // A line a stop: how far over (metres; 0.1 or more), at a painted line or not, and how far back the middle of the nearest car parked on
 // its left is. All of them: about 15 minutes in three parts.
 // --corners: its nearest corner over the middle line, not its side: a car standing a few degrees askew is over it by a corner first (.02 or more).
+import {askedKit} from './asked.mjs';
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {engine,cumOf,at,dist,r1} from './draft/lib.mjs';
@@ -15,7 +16,7 @@ const HALF=.875,LONG=2.05,AT_LINE=6,BACK=45;
 
 export async function overKit(E){
   const [points,stops,plan,G,L]=await Promise.all(['/src/decision/routePoints.ts','/src/decision/stopLines.ts','/src/decision/plan.ts','/src/world/roadGeometry.ts','/src/world/roadLanes.ts'].map(p=>E.L(p)));
-  return {placeRoutePoints:points.placeRoutePoints,withStops:stops.withStops,linesOn:stops.linesOn,Way:stops.Way,routeParking:plan.routeParking,G,L};
+  return {...await askedKit(E),placeRoutePoints:points.placeRoutePoints,linesOn:stops.linesOn,Way:stops.Way,routeParking:plan.routeParking,G,L};
 }
 
 /** Each place a route's car waits over the middle, or astride two lanes: how far, and where. */
