@@ -536,7 +536,9 @@ const PASSING_FROM=30,PASSING=1.2,ROOM_EACH=.45;
 const TURN_CLEAR=.35,TURN_SEES=130;
 /** A long one that swings out for a left turn waits for the learner's car due there within so long: its turn takes some seconds (seconds); and this far off its
  * side, the most of these that there is room for (metres). */
-const SWING_FROM=45,SWING_SEES=6,SWING_CLEAR=[.95,.8,.65,.5,TURN_CLEAR];
+const SWING_SEES=6,SWING_CLEAR=[.95,.8,.65,.5,TURN_CLEAR];
+/** A bend a long one swings out in: looked for so far ahead (metres); about so long a way through it, at no less than this (m/s). */
+const SWING_FROM=45,BEND_LONG=12,BEND_LEAST=5;
 /** One on the learner's way (metres to the side of it), so far ahead (metres), leads it. */
 const ON_WAY_SIDE=1.2,ON_WAY_FAR=80;
 /** Crossing the learner's way unmarked: looked for so far ahead (metres), for a learner due there so soon (seconds), the two ways at more than about 45 degrees. */
@@ -3493,8 +3495,9 @@ export class Traffic implements SimModule{
       // the other only in the bend, at 10 m/s, and they stood nose to nose: Macclesfield 1, The Silk Road.)
       if(!swings&&planned&&d.leg.road&&!d.waved&&learner.speed>1&&isLong(car.kind)&&!this.bending(d)){
         // (Whether, by how near it would come; where, with the room to go by one that stands, as for a turn.)
-        const near=this.shortOf(d,planned,SWING_FROM,learner.speed*SWING_SEES,TURN_CLEAR,true);
-        if(near!==null&&near<Infinity){
+        // (Only for a learner there before it would be through: it stood for one 100 m off.)
+        const near=this.shortOf(d,planned,SWING_FROM,TURN_SEES,TURN_CLEAR,true);
+        if(near!==null&&near<Infinity&&this.shortOf(d,planned,SWING_FROM,learner.speed*Math.min(SWING_SEES,1+(near+2*car.halfLength+BEND_LONG)/Math.max(car.speed,BEND_LEAST)),TURN_CLEAR,true)!==Infinity){
           const clear=SWING_CLEAR.find(c=>this.shortOf(d,planned,SWING_FROM,TURN_SEES,c,true)!==null)!,toStop=this.shortOf(d,planned,SWING_FROM,TURN_SEES,clear,true)!;
           target=Math.min(target,Math.sqrt(2*LINE_DECEL*Math.max(0,toStop-.3)));if(toStop<4)why='learner passing';
         }
