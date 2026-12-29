@@ -584,7 +584,7 @@ export async function boot():Promise<void>{
    * every set of a test centre has the same place id, and each has streets, signs and parked cars of its own. */
   const openedFor=new Map<string,unknown>();
   /** The test centres opened that have a bigger map (generator/centreMaps.ts), by place, and whether they stand on it now. */
-  const mappedCentres=new Map<string,{request:import('../generator/area').AreaRequest;onMap:boolean}>();
+  const mappedCentres=new Map<string,{request:import('../generator/area').AreaRequest;moved:boolean}>();
   let builtFor:unknown=place.id,builds=0;
   /** Building a place, in stages: [percent done, what comes next] after each (the loading screen shows them). */
   function* locationStages(id:string):Generator<void|[number,string?],void,void>{
@@ -2856,8 +2856,8 @@ export async function boot():Promise<void>{
     if(!shownKey)return;
     const back=byId('exercise-back').textContent,centre=mappedCentres.get(shownKey);
     driveMode=b.dataset['run'] as typeof driveMode;
-    // (A lesson there is on other streets than the mock test and the free drive.)
-    if(centre&&centre.onMap===(driveMode==='lesson'))void openArea(centre.request).then(id=>{if(id)byId('exercise-back').textContent=back});
+    // (A lesson there is on other streets than the mock test and the free drive, or starts elsewhere.)
+    if(centre&&centre.moved===(driveMode==='lesson'))void openArea(centre.request).then(id=>{if(id)byId('exercise-back').textContent=back});
     else{showExercise(shownKey);byId('exercise-back').textContent=back}
   });
   // ---- Drive: the learner's test centre (kept on this device), then its mock test, free drive and Scenarios ----
@@ -3199,15 +3199,15 @@ export async function boot():Promise<void>{
       onScene?.catch(()=>{/* said below, with the map's own */});
       return await withLoading(request.label?`Building the streets round ${request.label}…`:'Building the streets…',async rep=>{
         const b=await buildArea({...request,...(map?{map}:{})},(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
-        const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
+        const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b,moved=b.onMap||!!map&&!map.scene;
         const routes=onScene?await onScene:[];
         await paced(finishSteps(l,{scene:request.scene,routes,sea:b.sea,passing:!!request.scene||b.onMap}));
         if(b.sea)seas.set(l.id,b.sea);else seas.delete(l.id);
         if(!request.scene)await paced(clearSteps(l));
         locations.set(l.id,l);
         // (Staged for no set, as the picture tools do: always built.)
-        openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene??(b.onMap?map!.scene:undefined),request.lat,request.lon])));
-        if(centreMap(request.centre))mappedCentres.set(l.id,{request,onMap:b.onMap});else mappedCentres.delete(l.id);
+        openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene??(moved?map!.scene??'start':undefined),request.lat,request.lon])));
+        if(centreMap(request.centre))mappedCentres.set(l.id,{request,moved});else mappedCentres.delete(l.id);
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);
         scenarios.set(lessonScenario.id,lessonScenario);
