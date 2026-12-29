@@ -1634,6 +1634,17 @@ export class Traffic implements SimModule{
     const ways=this.waysOn(this.probe(road,dir),'car');
     return !!ways.length&&ways.every(o=>o.road===off);
   }
+  /** The end of a way with no turning on it before it stops, within QUEUE_OUT metres (null: it goes on, or may be left). */
+  private outAt(o:{road:Road;dir:1|-1;at?:number},kind:TrafficCar['kind']):Vec2|null{
+    let far=o.at===undefined?roadLength(o.road):o.dir>0?roadLength(o.road)-o.at:o.at,at:{road:Road;dir:1|-1}=o;const way=new Set([o.road]);
+    while(far<=QUEUE_OUT){
+      const on=this.waysOn(this.probe(at.road,at.dir),kind);
+      if(!on.length)return at.dir>0?at.road.centreline.at(-1)!:at.road.centreline[0]!;
+      if(on.length>1||way.has(on[0]!.road))return null;
+      at=on[0]!;way.add(at.road);far+=roadLength(at.road);
+    }
+    return null;
+  }
   /** Whether a way leads only out to the edge of the area, within QUEUE_OUT metres, and a car stands parked at it, or is on
    * its way there to stand (the learner sees the end). */
   private queuedOut(o:{road:Road;dir:1|-1;at?:number},kind:TrafficCar['kind'],learner:{pose:Pose}):boolean{
@@ -1718,6 +1729,8 @@ export class Traffic implements SimModule{
     // (Or whose every way on does so just past its own end.)
     const seenEnd=(o:{road:Road;dir:1|-1})=>this.seen(o.dir>0?o.road.centreline.at(-1)!:o.road.centreline[0]!,learner);
     const outOfSight=pick.filter(o=>{
+      // (Followed to its end, in a free drive: cut into short pieces, it did not count as seen. Tolworth, Ewell Road.)
+      if(!this.options.careful){const out=this.outAt(o,kind);if(out&&this.seen(out,learner))return false}
       if(!leads(o))return !seenEnd(o);
       if(roadLength(o.road)>SHORT_WAY_OUT)return true;
       const on=this.waysOn(this.probe(o.road,o.dir),kind);

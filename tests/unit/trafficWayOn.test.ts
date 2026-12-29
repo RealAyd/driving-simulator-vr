@@ -3,6 +3,9 @@ import {loadScene} from './decisionDrive';
 import {Traffic} from '../../src/actors/traffic';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {startRoads} from '../../src/decision/plan';
+import {openFreeDrive} from './freeDrivePlace';
+import {centreMap} from '../../src/generator/centreMaps';
+import {trafficOf} from '../stress/freeDriveAudit';
 import type {Road} from '../../src/contracts';
 
 /**
@@ -44,3 +47,12 @@ it('but where such a piece leads on to a road it meets by its side, it is still 
   const from=traffic.location.roads.find(r=>r.id==='castle-horneck-close-186499956')!;
   expect(traffic.waysOn(traffic.probe(from,-1),'car').map(o=>o.road.id)).toEqual(['castle-horneck-close-77058858']);
 },60_000);
+
+it('in a free drive none goes out to the edge of the area with the learner looking on, though the road there is cut into pieces (Tolworth, Ewell Road)',async()=>{
+  const fd=await openFreeDrive('Tolworth (London)',centreMap('Tolworth (London)')),end={x:379.8,z:126.8};
+  // (Some 55 m off, looking that way.)
+  const pose={position:{x:330,y:0,z:150},heading:Math.atan2(end.x-330,150-end.z)},{traffic,step}=trafficOf(fd,()=>({pose,speed:0}),2);
+  let stood=0;
+  for(let k=0;k<120*30;k++){step(1/30);if(traffic!.cars.some(c=>c.visible&&c.parked&&Math.hypot(c.pose.position.x-end.x,c.pose.position.z-end.z)<15))stood+=1/30}
+  expect(stood).toBeLessThan(1);
+},120_000);
