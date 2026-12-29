@@ -25,6 +25,9 @@ describe('a mock test goes round a mini-roundabout and back only where the car g
     expect(await planned('Hendon (London)','residential-1447116052','lismore-boulevard-551043828')).toEqual({took:0,gets:false});
     expect(await planned('Stevenage','walkern-road-52532156','walkern-road-52532157')).toEqual({took:0,gets:false});
   },200_000);
+  it('nor round the tip where a road splits in two, with no roundabout there: Hartlepool, Church Street',async()=>{
+    expect(await planned('Hartlepool','church-street-1040152013','church-street-1040152012')).toEqual({took:0,gets:false});
+  },200_000);
   it('still at Leighton Buzzard, Stanbridge Road, where there is room',async()=>{
     const {took,gets}=await planned('Leighton Buzzard (Stanbridge Road)','stanbridge-road-9838759','stanbridge-road-1044038702');
     expect(gets).toBe(true);expect(took).toBeGreaterThan(0);
