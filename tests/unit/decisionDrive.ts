@@ -102,6 +102,11 @@ const CAR_FRONT=2.2;
 
 /** What a drive has come to while it is still going: `until` ends it early (the set builder, at the first thing wrong: tools/centres/sets/judge.mjs). */
 export interface SoFar{pauses:ReadonlyArray<{at:PausedAt;car:VehicleState;quiet:string[]}>;closest:number;closestTraffic:number;longestStand:number;wrong:number}
+
+/** An everyday vehicle's speed gone in one step (metres a second): it is still the next instant. Counted this near the learner (metres). */
+const AT_ONCE=3,STOPS_NEAR=40;
+export interface HardStop{t:number;who:string;kind:string;x:number;z:number;off:number;from:number;to:number;why:string;/** Before the learner's car or beside it. */inView:boolean}
+
 /** `skip`: Skip ahead pressed whenever it is offered (as the app does it: the car put there at a standstill, traffic brought in again). */
 export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false,late?:{at:{x:number;z:number};seconds:number},until?:(soFar:SoFar)=>boolean){
   // (`late`: the learner held up that long as they come to a place.)
@@ -224,7 +229,9 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   let closest=Infinity,offRoad=0,closestWho='',redRun=0,stood=0,longestStand=0,met=0,standAt='',nearSum=0,nearSteps=0,aheadSum=0;
   let closestTraffic=Infinity,closestTrafficWho='';const fixedHits:string[]=[];const offAt:string[]=[];const retired:string[]=[];const redAt:string[]=[];const metWho:string[]=[];
   /** Everyday traffic caught out by a light: over its line at red, and the hardest any braked for one (m/s²). */
-  const caughtAtRed:string[]=[],lineBy=new Map<string,number>(),speedBy=new Map<string,number>();let hardestForLights=0,hardestAt='';
+  const caughtAtRed:string[]=[],lineBy=new Map<string,number>(),speedBy=new Map<string,number>(),placeBy=new Map<string,{x:number;z:number}>();let hardestForLights=0,hardestAt='';
+  /** Everyday vehicles near the learner that lost more speed in one step than any brakes can take off (AT_ONCE). */
+  const hardStops:HardStop[]=[];
   let skips=0;const heldFor=new Map<string,number>();
   // Steering corrections: the wheel turned back the other way by more than a tenth of a full turn (a weave).
   let reversals=0,lastSteer=0,steerDir=0;
@@ -280,6 +287,13 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       const why=new Map(background.reasons().map(x=>[x.id,x.why]));
       for(const c of others()){
         const was=speedBy.get(c.id),drop=((was??c.speed)-c.speed)/DT;speedBy.set(c.id,c.speed);
+        // (Not one put on the road somewhere else in the same step.)
+        const from=placeBy.get(c.id),here=c.pose.position;placeBy.set(c.id,{x:here.x,z:here.z});
+        if(was!==undefined&&was-c.speed>AT_ONCE&&from&&Math.hypot(from.x-here.x,from.z-here.z)<2){
+          const dx=c.pose.position.x-car.position.x,dz=c.pose.position.z-car.position.z,off=Math.hypot(dx,dz);
+          if(off<STOPS_NEAR)hardStops.push({t:+t.toFixed(1),who:c.id,kind:c.kind,x:+c.pose.position.x.toFixed(1),z:+c.pose.position.z.toFixed(1),off:+off.toFixed(1),from:+was.toFixed(1),to:+c.speed.toFixed(1),why:why.get(c.id)??'',
+            inView:dx*Math.sin(car.heading)-dz*Math.cos(car.heading)>-3});
+        }
         if(why.get(c.id)==='lights'&&drop>hardestForLights&&drop<20){hardestForLights=drop;hardestAt=`${c.kind} ${c.id} at ${t.toFixed(1)} s (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) ${c.speed.toFixed(1)} m/s`}
         for(const st of lights.stops){
           const dx=c.pose.position.x-st.lane.x,dz=c.pose.position.z-st.lane.z;
@@ -312,7 +326,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   // (Where each road user ended up, and what held the car last: diagnostics for a drive that did not finish.)
   const final=Object.fromEntries([...actors].map(([id,a])=>[id,`(${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) ${a.started?'started':'waiting'} ${a.speed.toFixed(1)} m/s, pace ${a.pace===null?'-':a.pace.toFixed(2)}, travelled ${a.travelled.toFixed(1)}`]));
   const near=others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<60).map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)}) ${c.speed.toFixed(1)} ${background!.reasons().find(x=>x.id===c.id)?.why}`);
-  return {caughtAtRed,hardestForLights,hardestAt,wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,saidAt,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
+  return {hardStops,caughtAtRed,hardestForLights,hardestAt,wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,saidAt,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
 }
 
 /** An everyday vehicle near a question: where it is, and the way it is about to drive. */
