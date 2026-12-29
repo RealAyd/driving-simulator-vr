@@ -1,0 +1,78 @@
+Short dead ends beside the learner's way where everyday cars can line up across the junction
+
+Worked out for all 604 sets at 24d36f21, nothing driven: places where it can happen. 63 places. Seen once:
+Southampton (Maybush) 6, pattern 7, Oakley Road, 139 s; mended there with a `clear`.
+
+The change, written and tested, left out of the version of 29 December: on the rules of that version no drive showed the
+fault any more, and the bench gave the same with and without it (120 of 141 drives the same, the same 3 red, 638 s a drive).
+If a dead end holds a learner again, it is two lines in src/actors/traffic.ts:
+  legOf(), "Where the road's own end leads nowhere": `!this.options.careful` becomes `!(bus&&this.options.careful)`
+  STUB_END: 25 becomes 30
+with tests/unit/trafficStub.test.ts. Both are in commit 9e7ed460 on claude/ten-03a, taken back by e20062fe.
+A bench for it comes after, as it changes who drives where in most sets.
+
+Each line: centre, sets, road, metres from its last junction to its end
+
+aberystwyth-park-avenue  6  South Road  4 m
+atherton-manchester  5  North Road  58 m
+aylesbury  6  Meadowcroft  53 m
+ballater  1 2 3 4 5 6  Craigview Road  30 m
+ballymena  1  a road without a name  46 m
+bedford  2  Linden Road  34 m
+birmingham-cocks-moors-woods  3 5 6  Bells Lane  55 m
+birmingham-kingstanding  6  Wideacre Drive  29 m
+birmingham-kingstanding  6  Warren Road  13 m
+bodmin  1  Crinnick's Hill  51 m
+borehamwood-london  1  Stirling Court  35 m
+bradford-thornbury  2 3 4  Bradford Road  36 m
+bradford-thornbury  6  Moorside Lane  50 m
+brecon  1  a road without a name  28 m
+brentwood  3  William Hunter Way  35 m
+brentwood  5  Clive Road  35 m
+brentwood  6  William Hunter Way  35 m
+bury-manchester  1  Back Chesham Place  12 m
+campbeltown  1  a road without a name  19 m
+campbeltown  1  a road without a name  42 m
+chelmsford  3  Writtle Road  10 m
+colchester  2  a road without a name  23 m
+dorchester  1 4 6  Bridport Road  45 m
+exeter  1  Hennock Road North  10 m
+gloucester  1  a road without a name  42 m
+gloucester  1  a road without a name  31 m
+goodmayes-london  2 4  Breamore Road  27 m
+goodmayes-london  3  Green Lane  19 m
+goodmayes-london  6  Abbotsford Road  38 m
+grantham-somerby  4  High Dike  8 m
+grantham-somerby  6  Saint Catherine's Road  20 m
+hendon-london  4  Bell Lane  39 m
+kings-lynn  1 2  a road without a name  23 m
+lanark  3  Wheatlandside  20 m
+lanark  3  Waterloo Road  30 m
+leicester-wigston  6  Blaby Road  23 m
+livingston  5  Nettlehill Road  41 m
+loughton-london  1  a road without a name  13 m
+loughton-london  1  a road without a name  23 m
+lowestoft-mobbs-way  2 4  Holly Hill  25 m
+lowestoft-mobbs-way  4  Hall Drive  12 m
+mill-hill-london  1  a road without a name  51 m
+nottingham-colwick  2  Burton Road  21 m
+omagh  3  Watson Park  23 m
+oswestry  4  Bridgeman Road  37 m
+oxford-cowley  3 6  Pauling Road  54 m
+oxford-cowley  5  Dynham Place  13 m
+oxford-cowley  5  The Slade  15 m
+penzance  1  a road without a name  32 m
+peterborough  1  a road without a name  28 m
+salisbury  2  Mill Stream Approach  59 m
+sheffield-handsworth  4  New Cross Drive  48 m
+sheffield-handsworth  6  Beighton Road  21 m
+southampton-maybush  5 6  Oakley Road  28 m
+stafford  2  a road without a name  20 m
+swindon  2  a road without a name  14 m
+swindon  5  Westlea Drive  49 m
+trowbridge  1  a road without a name  13 m
+trowbridge  1  a road without a name  20 m
+wakefield  2 6  Batley Road  30 m
+wellingborough  1 2 3 6  Northampton Road  32 m
+wood-green-london  2  a road without a name  50 m
+worcester  1  a road without a name  9 m
