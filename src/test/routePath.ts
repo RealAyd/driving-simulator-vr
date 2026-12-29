@@ -362,8 +362,8 @@ export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Parti
   // rounded (ROUND).
   const along=[0];
   for(let i=1;i<raw.length;i++)along.push(along[i-1]!+Math.hypot(raw[i]!.x-raw[i-1]!.x,raw[i]!.z-raw[i-1]!.z));
-  const legStart=raw.map(p=>raw.findIndex(q=>q.leg===p.leg)); // (index of the first point of each point's leg)
-  const legEnd=raw.map((p,i)=>{let k=i;while(k+1<raw.length&&raw[k+1]!.leg===p.leg)k++;return k}); // (and the last)
+  const begins=legs.map(()=>-1),ends=legs.map(()=>-1);raw.forEach((p,i)=>{if(begins[p.leg]!<0)begins[p.leg]=i;ends[p.leg]=i});
+  const legStart=raw.map(p=>begins[p.leg]!),legEnd=raw.map(p=>ends[p.leg]!); // (index of the first and the last point of each point's leg)
   // (Whether each point's leg ends in a turn; how quickly each point may come back in after a parked car: quicker
   // approaching a turn.)
   const turnsAfter=raw.map((p,i)=>{
@@ -389,7 +389,7 @@ export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Parti
   });
   // (Whether the car turns, or goes round a roundabout, between two legs; where it does not, the road only has more lanes or fewer.)
   const turned=(a:number,b:number)=>{for(let k=a;k<b;k++)if(plan.turns[k])return true;return false};
-  const several=(a:number,b:number)=>[a,b].some(k=>lanesOn(legs[k]!.road,legs[k]!.dir)>1||legs[k]!.road.lanes.count>2);
+  const lanes=legs.map(l=>lanesOn(l.road,l.dir)),many=legs.map((l,k)=>lanes[k]!>1||l.road.lanes.count>2),several=(a:number,b:number)=>many[a]!||many[b]!;
   const his=raw.map((p,i)=>{
     let hi=p.lane;
     for(let j=i;j>=0&&along[i]!-along[j]!<EASE_REACH;j--){
@@ -397,10 +397,10 @@ export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Parti
       const offRight=raw[j]!.leg!==p.leg&&raw[j]!.lane<-.05&&need[j]!>=raw[j]!.lane-.05;
       // (The lane of another road behind, no parked car there: over to this one at EASE, or within LANE_REACH where the
       // road is not turned off again soon. And a squeeze behind, a bollard on the right.)
-      const lanes=raw[j]!.leg!==p.leg&&need[j]!>=raw[j]!.lane-.05,soon=backAt[i]===TURN_BACK,back=lanes?EASE:backAt[i]!;
-      const lane=lanes&&!soon?(p.lane-raw[j]!.lane)/(turnsAfter[j]?several(raw[j]!.leg,p.leg)?Math.max(RAMP_LEAST,Math.min(LANE_REACH,plan.next[raw[j]!.leg]!-RAMP_END)):LANE_REACH:LANE_REACH_ON):0,pinch=los[j]!>raw[j]!.lane;
+      const other=raw[j]!.leg!==p.leg&&need[j]!>=raw[j]!.lane-.05,soon=backAt[i]===TURN_BACK,back=other?EASE:backAt[i]!;
+      const lane=other&&!soon?(p.lane-raw[j]!.lane)/(turnsAfter[j]?several(raw[j]!.leg,p.leg)?Math.max(RAMP_LEAST,Math.min(LANE_REACH,plan.next[raw[j]!.leg]!-RAMP_END)):LANE_REACH:LANE_REACH_ON):0,pinch=los[j]!>raw[j]!.lane;
       // (Over to a lane further left as the road goes on: gently, or before the queue at the next line.)
-      if(lanes&&several(raw[j]!.leg,p.leg)&&!turned(raw[j]!.leg,p.leg)){
+      if(other&&several(raw[j]!.leg,p.leg)&&!turned(raw[j]!.leg,p.leg)){
         const next=plan.next[raw[j]!.leg]!,room=Math.max(LANE_REACH_ON,next<QUEUE+LANE_REACH_ON?next-RAMP_END:next-QUEUE);
         hi=Math.min(hi,need[j]!+(along[i]!-along[j]!)*(plan.right[raw[j]!.leg]?EASE:Math.max(EASE,(p.lane-raw[j]!.lane)/room)));
         continue;
@@ -412,7 +412,7 @@ export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Parti
       const ahead=along[j]!-along[i]!,other=raw[j]!.leg!==p.leg&&need[j]!>=raw[j]!.lane-.05&&several(p.leg,raw[j]!.leg);
       // (Another road's lane: come to in the turn, not before it, over the line between two lanes; where the road goes on with
       // fewer, once past the line.)
-      if(other&&(turned(p.leg,raw[j]!.leg)||lanesOn(legs[p.leg]!.road,legs[p.leg]!.dir)<2&&lanesOn(legs[raw[j]!.leg]!.road,legs[raw[j]!.leg]!.dir)>1&&along[legEnd[j]!]!-along[legStart[j]!]!>=STUB))continue;
+      if(other&&(turned(p.leg,raw[j]!.leg)||lanes[p.leg]!<2&&lanes[raw[j]!.leg]!>1&&along[legEnd[j]!]!-along[legStart[j]!]!>=STUB))continue;
       if(other){const last=plan.last[raw[j]!.leg-1]!;hi=Math.min(hi,need[j]!+ahead*(last<LINE_OF?Math.max(EASE,Math.min(PAST_LINE,(p.lane-raw[j]!.lane)/Math.max(3,last-1))):EASE));continue}
       const sameRoad=p.leg>0&&raw[j]!.leg===p.leg,start=along[legStart[i]!]!;
       // (The part of the way to it within SETTLE of the corner.)
