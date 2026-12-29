@@ -76,6 +76,15 @@ it('a learner who stands of their own will, the road ahead free as they stopped,
     expect(gone,`seed ${seed}`).toEqual([]);
   }
 },120_000);
+it('a bus turns off at the last side road where what is left of its road is too short for it to stand in (Wanstead, New Wanstead at Spratt Hall Road: its back across that, and the learner behind those it held)',async()=>{
+  const fd=await openFreeDrive('Wanstead (London)',centreMap('Wanstead (London)')),off:string[]=[];
+  for(const seed of [1,2,3]){
+    const traffic=new Traffic(fd.place,{count:1,parked:[],learner:()=>({pose:fd.start as never,speed:0}),seed}) as unknown as {legOf(r:unknown,dir:1|-1,from:undefined,kind:string):{exit?:{road:{name?:string}}};probe(r:unknown,dir:1|-1):unknown;waysOn(l:unknown,kind:string):unknown[]};
+    for(const r of fd.place.roads.filter(r=>r.name==='New Wanstead'&&!traffic.waysOn(traffic.probe(r,1),'bus').length))off.push(traffic.legOf(r,1,undefined,'bus').exit?.road.name??'on to the end');
+  }
+  expect(off.length).toBeGreaterThan(0);
+  expect(new Set(off)).toEqual(new Set(['Spratt Hall Road']));
+},60_000);
 it('at a crossroads with no line on either road an everyday car lets the learner by who comes along the other (Leeds, Sutherland Road at Clifton Terrace)',async()=>{
   expect(driveMock(await openFreeDrive('Leeds',centreMap('Leeds')),1,{seconds:235}).hit).toEqual([]);
 },120_000);
