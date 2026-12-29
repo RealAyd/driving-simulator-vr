@@ -50,6 +50,18 @@ describe('the set builder',()=>{
     const {sameTurn}=await node('../../tools/centres/sets/keys.mjs'),there=['right|3,4|Tonbridge Road|Oakwood Road|2','right-cyclist|3,4|Tonbridge Road|Oakwood Road|2','right-walker|3,4|Tonbridge Road|Oakwood Road|2'],others=['right|3,4|Tonbridge Road|Oakwood Road|8','emerge-right|5,4|Tonbridge Road|Oakwood Road|2','walker|3,4|2','pull|3,4|2'];
     expect(sameTurn([there[0]],[...there,...others])).toEqual(there);expect(sameTurn(['walker|3,4|2'],[...there,...others]),'along a straight').toEqual([]);
   });
+  it('has the third exit of a roundabout and the fourth, from one give way line, as one question (Lichfield 4)',async()=>{
+    const {askOf,sameAsk}=await node('../../tools/centres/sets/number.mjs'),{readFileSync}=await node('node:fs'),read=(f:string)=>JSON.parse(readFileSync(`content/sets/${f}.json`,'utf8')) as {challenges:Array<{id:string;title:string;turn?:string;place:Record<string,{pause:[string,number,number]}>}>};
+    const asks=(f:string)=>read(f).challenges.map(c=>{const [,x,z]=Object.values(c.place).at(-1)!.pause;return {id:c.id,...askOf(c,{x,z})}}),three=asks('lichfield-3'),four=asks('unchecked/lichfield-4');
+    expect(four.flatMap(a=>three.filter(b=>sameAsk(a,b)).map(b=>`${a.id}, ${b.id}`))).toEqual(['friary-roundabout, sainte-foy-roundabout']);
+    // (A car from the left is another question than one from the right; so is a cyclist.)
+    const c={title:'Emerging, right turn',turn:'right'},at={x:0,z:0};expect(sameAsk(askOf(c,at),askOf(c,at))).toBe(true);expect(sameAsk(askOf(c,at),askOf(c,at,'car',true))).toBe(false);expect(sameAsk(askOf(c,at),askOf(c,at,'cyclist'))).toBe(false);
+    // (Nor has one way round two such: a way that comes to that line twice, 1 km on, and leaves by another exit.)
+    const {choose}=await node('../../tools/centres/sets/choose.mjs'),W={length:3000,road:()=>({speedLimitMph:30}),turned:()=>0,at:(s:number)=>({x:0,z:-(s%1000)})};
+    const offer=(key:string,said:number,title='Roundabout, turn right (third exit)')=>({key,kind:'ring',street:key,known:'k',said,stops:[said+100],first:said+100,end:said+140,actors:[{}],challenge:{title,turn:'right',starts:[['c']]}});
+    const two=(second:ReturnType<typeof offer>)=>(choose(W,[offer('ring|1',400),second],{count:2,pull:false}) as {l:unknown[]}|null)?.l.length;
+    expect(two(offer('ring|2',1400,'Roundabout, turn right (fourth exit)'))).toBeUndefined();expect(two(offer('ring|2',1460,'Roundabout, turn right (fourth exit)')),'another line').toBe(2);
+  });
   it('tries what cured such faults by hand, each no more often than it says (Cardigan 5, Inverness 3, Yeading 2, Grantham 4)',async()=>{
     const {remedy}=await node('../../tools/centres/sets/remedies.mjs'),W={length:2000,at:(s:number)=>({x:0,z:-s,dx:0,dz:-1}),near:(p:{z:number})=>({s:-p.z,d:0})};
     // (A straight way north; the car asked 1,000 m on.)
@@ -73,7 +85,7 @@ describe('the set builder',()=>{
     const W=()=>({length:5200,road:()=>({speedLimitMph:30}),turned:()=>0,at:(s:number)=>({x:0,z:-s})}),secs=clockOf(W());
     expect(secs(1340)).toBeGreaterThan(110);expect(secs(1340)).toBeLessThan(140);
     // (Seven places a set must have; for the first, one soon after the start, or one at a junction from a real test after three minutes' driving.)
-    const offer=(kind:string,n:number,at:number,known=false)=>({id:`${kind}${at}`,kind,key:`${kind}|${n},${at}|A|B|0`,said:at-90,first:at,stops:[at],end:at+40,street:`Street ${n}`,known:known?'a junction':null,challenge:{id:`${kind}${at}`}});
+    const offer=(kind:string,n:number,at:number,known=false)=>({id:`${kind}${at}`,kind,key:`${kind}|${n},${at}|A|B|0`,said:at-90,first:at,stops:[at],end:at+40,street:`Street ${n}`,known:known?'a junction':null,challenge:{id:`${kind}${at}`,title:kind}});
     const all=['walker','meeting','ring','mini','emerge-left','pull'].map((k,i)=>offer(k,i,2450+i*330)),near=offer('right',9,600),far=offer('right',9,2050,true);
     const got=choose(W(),[...all,near,far],{atKnown:0,count:8}) as {l:object[]};expect(got.l).toContain(near);expect(got.l).not.toContain(far);
   });

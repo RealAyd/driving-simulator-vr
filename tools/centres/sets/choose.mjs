@@ -1,6 +1,7 @@
 // Which scenarios of a way round make its set: eight (or seven) far enough apart, a varied mix, two at junctions known
 // from real tests, none another set of the centre has, and the kinds the centre's sets have had least of first.
 import {HELD,KINDS} from './kinds.mjs';
+import {askOfOffer,sameAsk} from './number.mjs';
 import {COSTS,clockOf,over} from './waits.mjs';
 
 /** From one scenario's direction to the next one's, at least (metres): check_route.mjs asks for 300. */
@@ -48,7 +49,7 @@ function best(W,offers,{pull=true,shares=()=>[],shared=SHARED,count=8,used=new S
     often=f=>f!=='pull'&&sets>1&&(had[f]??0)/sets>.5,want=o=>{const f=family(o),h=had[f]??0;return KINDS[o.kind].worth*(1+.55*(1-h/most))*(often(f)?.35:1)};
   // (Somewhere else than the centre's other sets, where there is somewhere else: the same turn with another road user is, to a learner, the same place again.)
   const again=new Map(list.map(o=>{const [place,street]=spots(o);return [o,6*Math.min(2,seen.get(place)??0)+.5*Math.min(4,seen.get(street)??0)]}));
-  const clock=clockOf(W);
+  const clock=clockOf(W),asks=new Map(list.map(o=>[o,askOfOffer(W,o)]));
   let layer=[{l:[],sc:0,n:{},known:0,few:0,at:[],from:-Infinity,end:0,gap:false,sh:{}}];
   for(let k=0;k<slots;k++){
     const next=new Map();
@@ -56,7 +57,7 @@ function best(W,offers,{pull=true,shares=()=>[],shared=SHARED,count=8,used=new S
       if(o.said<b.from+APART||o.said<b.end+5)continue;
       if(o.twice?.some(s=>s>b.end-64))continue;
       // (Once in a set: a way that goes round a lap twice comes by the same place again.)
-      if(b.l.some(q=>spots(q)[0]===spots(o)[0]))continue;
+      if(b.l.some(q=>spots(q)[0]===spots(o)[0]||sameAsk(asks.get(q),asks.get(o))))continue;
       const f=family(o),n=b.n[f]??0;if(n>=(many[f]??2))continue;
       if(n&&STRAIGHTS.has(f)&&b.l.some(q=>family(q)===f&&far(W,q,o)<NOT_THERE))continue;
       // (Room for those still to come.)

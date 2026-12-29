@@ -15,7 +15,7 @@ import {writeSet,titleOf,pretty} from './write.mjs';
 import {AT_GO,practised,judgeKit,knownShare,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
 import {num} from './centre.mjs';
 import {AT_PLACE,sameTurn,tidy} from './keys.mjs';
-import {MOST,NEW_PLACES,newPlaces,placeOf} from './number.mjs';
+import {MOST,NEW_PLACES,askOfOffer,asksOf,newPlaces,placeOf,sameAsk} from './number.mjs';
 import {cornerOf,alongShift} from './ways.mjs';
 import {memory,ofCode} from './givenUp.mjs';
 import {remedy} from './remedies.mjs';
@@ -77,7 +77,9 @@ const LOW=16;
 const seen=new Map(),see=list=>list.forEach(q=>seen.set(q,(seen.get(q)??0)+1));
 /** Every place the centre's sets have so far (number.mjs). */
 const places=new Set(C.sets.flatMap(r=>r.challenges.map(placeOf)));
-const standsOf=set=>set.challenges.forEach(c=>{places.add(placeOf(c));const f=familyOf(c),q=Object.values(c.place).at(-1).pause;if(STRAIGHTS.has(f))stood.push({f,at:{x:q[1],z:q[2]}});if(atTurn(f))turns.push({set:set.id,at:{x:q[1],z:q[2]},turn:c.turn})});
+// (And what the sets made here ask: another exit from the same give way line is not another scenario.)
+const asked=[],repeats=(W,o)=>{const a=askOfOffer(W,o);return asked.some(b=>sameAsk(a,b))};
+const standsOf=set=>{asked.push(...asksOf(K.route(set)));set.challenges.forEach(c=>{places.add(placeOf(c));const f=familyOf(c),q=Object.values(c.place).at(-1).pause;if(STRAIGHTS.has(f))stood.push({f,at:{x:q[1],z:q[2]}});if(atTurn(f))turns.push({set:set.id,at:{x:q[1],z:q[2]},turn:c.turn})})};
 const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')).map(tidy):[]),failed=new Map(),loopsDone=C.sets.map(roadsOf),log={centre:key,sets:[],ways:0};
 const done=new Set(C.sets.map(r=>num(r.id)));
 // A set without its notes (made on another machine): worked out again, from where its scenarios are. Not that it was driven: check.mjs does that anew.
@@ -111,7 +113,7 @@ const wanted=(ONLY??Array.from({length:TO},(_,i)=>i+1)).filter(n=>!done.has(n));
 
 /** What stops another set: how many of the ways left would have room for one as the rules are, and with each rule in turn left out. */
 function limits(apart){
-  const ways=surveys.filter(v=>v.offers.length),far=v=>v.offers.filter(o=>near(v.W,o)).map(o=>o.key),fits=how=>ways.filter(v=>[8,7].some(count=>choose(v.W,v.offers,{shares:sharesOn(v.W),count,most:TWO,used,banned,exclude:new Set([...apart.get(v.no)??[],...far(v)]),width:180,atKnown:1,...how(v)}))).length;
+  const ways=surveys.filter(v=>v.offers.length),far=v=>v.offers.filter(o=>near(v.W,o)||repeats(v.W,o)).map(o=>o.key),fits=how=>ways.filter(v=>[8,7].some(count=>choose(v.W,v.offers,{shares:sharesOn(v.W),count,most:TWO,used,banned,exclude:new Set([...apart.get(v.no)??[],...far(v)]),width:180,atKnown:1,...how(v)}))).length;
   return {ways:ways.length,out:surveys.length-ways.length,as_is:fits(()=>({})),none_known:fits(()=>({atKnown:0})),any_distance:fits(v=>({exclude:apart.get(v.no)??new Set()})),repeats:fits(()=>({used:new Set(),shares:()=>[]})),two_shared:fits(()=>({shared:2})),faulty:fits(()=>({banned:new Set()}))};
 }
 for(const n of wanted){
@@ -127,7 +129,7 @@ for(const n of wanted){
       for(const v of surveys){
         // (Worked out again only where something about it has changed.)
         // (By where each is on this way: its key stands for a longer stretch of the road, free elsewhere on another way.)
-        const out=new Set([...apart.get(v.no)??[],...v.offers.filter(o=>near(v.W,o)).map(o=>o.key)]),stamp=`${n}|${apartBy}|${atKnown}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
+        const out=new Set([...apart.get(v.no)??[],...v.offers.filter(o=>near(v.W,o)||repeats(v.W,o)).map(o=>o.key)]),stamp=`${n}|${apartBy}|${atKnown}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
         v.best??={};const slot=size+(many?'+':'');if(v.best[slot]?.stamp!==stamp)v.best[slot]={stamp,b:choose(v.W,v.offers,{atKnown,shares:sharesOn(v.W),count:size,most:many,used,banned,had,knownEach:knownLeft/left,exclude:out,sets:loopsDone.length,...(apartBy===CLOSER?{width:600}:{rare,seen,width:180})})};
         const b=v.best[slot].b;if(!b)continue;
         // (Little that is new to the centre: no set at all.)
