@@ -64,7 +64,7 @@
       "quiet": [[9,55,18],[-20,60,14]],
       "place": {"approach":{"pause":["stop",8.5,54.6],"when":["old-farm-right-car",-20.1,59.8],"frame":[60,40,4],"state":"At the end of Lock Road, at the edge of Old Farm Road."},"clear":{"pause":["stop",8.5,54.6],"when":["old-farm-right-car",34.9,36.6],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"Old Farm Road was clear","The Burroughs and Church Road":"Old Farm Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Old Farm Road","Church Road":"Old Farm Road","blue van":"black car","for the van":"for the black car"}},
+      "names": {"Look right, left and right again, then go: the road was clear both ways":"Look right, left and right again, then go: the road was clear both ways, and the green car on the left is parked","The Burroughs and Church Road were clear":"Old Farm Road was clear","The Burroughs and Church Road":"Old Farm Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Old Farm Road","Church Road":"Old Farm Road","blue van":"black car","for the van":"for the black car"}},
     {"id": "woking-roundabout",
       "turn": "left",
       "title": "Roundabout, turn left (first exit)",
