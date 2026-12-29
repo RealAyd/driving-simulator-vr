@@ -13,6 +13,7 @@ import {clearKit,standClear} from '../stand_clear.mjs';
 import {skipOn} from './skipAhead.mjs';
 import {fair} from './fair.mjs';
 import {longWaits} from './waits.mjs';
+import {parkedPast,sayParked,spotOf} from './parkedPast.mjs';
 import {sheet,sheetKit} from '../review_sheet.mjs';
 
 /** The gear, which review_sheet.mjs takes for a road: check.mjs lets it by too (REASONS). */
@@ -171,7 +172,7 @@ export async function practised(K,route,id,seed,near){
 
 /** The set driven: `how`: plain, 4 or 14 (traffic patterns), skip, or alone (each scenario by itself). */
 export async function driven(K,route,how){
-  const {E,D}=K,{place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=await D.asDriven(route);
+  const {E,D}=K,{place,kerb,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=await D.asDriven(route);
   if(how==='alone'){
     const out=[];
     for(let i=1;i<as.challenges.length;i++){
@@ -189,5 +190,7 @@ export async function driven(K,route,how){
   const r=await D.drive({},null,traffic,seed,as,how==='skip',traffic?wrong:undefined);
   if(how==='plain')K.waits=longWaits(r.pauses.map(p=>({id:p.at.challenge.id,t:p.t})),r.driven);
   const found=drivenWrong(K,r,as,path,{...rules,cut});if(cut&&!found.length)throw new Error(`${how}: ended early, and nothing is wrong`);
+  // (Lowestoft 4, Leicester Wigston 3: a stream past cars parked just past a junction held the learner there. `parked`: build.mjs takes them away.)
+  for(const x of found){const at=x.check==='traffic'&&/^(stands|touching)/.test(x.text)&&spotOf(x.text),l=at?parkedPast(place,kerb,K.clearKit.over.G,path,at):[];if(l.length){x.parked=l;x.text+=`; ${sayParked(l)}`}}
   return [...found,...(how==='plain'?await unseen(K,route,r):[])];
 }

@@ -50,6 +50,15 @@ describe('the set builder',()=>{
     const {sameTurn}=await node('../../tools/centres/sets/keys.mjs'),there=['right|3,4|Tonbridge Road|Oakwood Road|2','right-cyclist|3,4|Tonbridge Road|Oakwood Road|2','right-walker|3,4|Tonbridge Road|Oakwood Road|2'],others=['right|3,4|Tonbridge Road|Oakwood Road|8','emerge-right|5,4|Tonbridge Road|Oakwood Road|2','walker|3,4|2','pull|3,4|2'];
     expect(sameTurn([there[0]],[...there,...others])).toEqual(there);expect(sameTurn(['walker|3,4|2'],[...there,...others]),'along a straight').toEqual([]);
   });
+  it('names the cars parked just past a junction where a stream past them held the learner (Leicester Wigston 3)',async()=>{
+    const {parkedPast,sayParked,spotOf}=await node('../../tools/centres/sets/parkedPast.mjs'),{loadScene}=await import('./decisionDrive'),{decisionPath}=await import('../../src/decision/plan'),G=await import('../../src/world/roadGeometry'),{ALL_ROUTES}=await import('../../src/decision/routes');
+    // (As the streets were: nothing taken away from the kerb.)
+    const route=ALL_ROUTES.find(r=>r.id==='leicester-wigston-3')!,{place,kerb,keepClear}=await loadScene(route,false),path=decisionPath(place,route,keepClear)!,at=(text:string)=>parkedPast(place,kerb,G,path,spotOf(text)) as Array<{x:number;z:number}>;
+    const l=at('stands 50 s: 525.1 s (-775.3, 954.5) held by traffic traffic-6: car at (-882.7, 1014.9)');
+    expect(l.map(p=>[p.x,p.z])).toEqual([[-765.5,949.2],[-745.7,942.3]]);expect(sayParked(l)).toBe('2 cars parked just past a junction on Wigston Road, with room for one beside');
+    // (Past them there is nobody to name.)
+    expect(at('stands 50 s: 540 s (-735, 938.5) held by traffic traffic-6').some(p=>p.x<-745)).toBe(false);
+  },120_000);
   it('has the third exit of a roundabout and the fourth, from one give way line, as one question (Lichfield 4)',async()=>{
     const {askOf,sameAsk}=await node('../../tools/centres/sets/number.mjs'),{readFileSync}=await node('node:fs'),read=(f:string)=>JSON.parse(readFileSync(`content/sets/${f}.json`,'utf8')) as {challenges:Array<{id:string;title:string;turn?:string;place:Record<string,{pause:[string,number,number]}>}>};
     const asks=(f:string)=>read(f).challenges.map(c=>{const [,x,z]=Object.values(c.place).at(-1)!.pause;return {id:c.id,...askOf(c,{x,z})}}),three=asks('lichfield-3'),four=asks('unchecked/lichfield-4');

@@ -65,14 +65,11 @@ Each was in a set that had passed every check, and has a case or a test that fai
 | At a pull-up and move-off the circle kept clear is too small on a busy street: traffic stands close as the car moves off | Seen on the arrival pages | `offers.mjs`: 48 m round the kerb at both (`AT_KERB`) |
 | Two lanes one way before a question: everyday traffic stands beside the car | Seen on the arrival pages | `offers.mjs`: the last 80 m of both lanes kept clear, from 250 m before (`TWO_LANES`) |
 | An exit of a roundabout counts as another scenario than the next exit of it | Lichfield 4 | `number.mjs` (`askOf`): the kind, the turn, who is met and the give way line, whichever exit; in `build.mjs` between the sets of a run, in `choose.mjs` within one |
+| Cars parked just past a junction leave room for one: a queue there, or a car round them into a question's own | Lowestoft 4, Leicester Wigston 3 | `parkedPast.mjs`, asked by `judge.mjs` where a drive with traffic stands too long or touches: it names them, and `build.mjs` drives the set once more without them. Not by the map alone: Leicester Wigston 3 goes by 65 such cars, two of them mattered (as it was: refused, both named, and right without them). Lowestoft 4 as it was passes in 4 and 14 on today's traffic |
 
 ## Known gaps
 
-Found in the pictures of sets that had passed every check (27 and 28 December 2026). None is looked for yet; each set was taken out or mended by hand. To be built in once the lists are done, each with a case that fails without it.
-
-| What gets through | Where it was | A check that would find it |
-| --- | --- | --- |
-| Cars parked just past a junction leave room for one: a queue there, or a car round them into a question's own | Lowestoft 4, Leicester Wigston 3 | Parked cars within 60 m past a junction the set goes through, on a road with room for one beside them |
+None that has no check, of those found up to 29 December 2026. A new one goes here first: what gets through, in which set, and the check that would find it. It moves to the table above with a case or a test that fails without that check.
 
 "Go" with an everyday car close (Wellingborough 4, Grantham Somerby 5, Cardigan 4 and 5) is looked for now: `atGo.mjs`, in the builder's traffic drives, and `turns.mjs` for each turn practised by itself, where it shows most.
 

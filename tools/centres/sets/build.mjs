@@ -79,6 +79,8 @@ const seen=new Map(),see=list=>list.forEach(q=>seen.set(q,(seen.get(q)??0)+1));
 const places=new Set(C.sets.flatMap(r=>r.challenges.map(placeOf)));
 // (And what the sets made here ask: another exit from the same give way line is not another scenario.)
 const asked=[],repeats=(W,o)=>{const a=askOfOffer(W,o);return asked.some(b=>sameAsk(a,b))};
+/** Parked cars taken away because of what a drive showed; kept with each set, for a run that is started again. */
+const lifted=[],parkedAway=(await E.L('/src/decision/kerbClear.json')).default,takeOut=l=>{const fresh=l.filter(p=>!(parkedAway[C.scene]??[]).some(q=>String(q)===String(p)));lifted.push(...l.filter(p=>!lifted.some(q=>String(q)===String(p))));C.cleared.push(...fresh);parkedAway[C.scene]=[...parkedAway[C.scene]??[],...fresh]};
 const standsOf=set=>{asked.push(...asksOf(K.route(set)));set.challenges.forEach(c=>{places.add(placeOf(c));const f=familyOf(c),q=Object.values(c.place).at(-1).pause;if(STRAIGHTS.has(f))stood.push({f,at:{x:q[1],z:q[2]}});if(atTurn(f))turns.push({set:set.id,at:{x:q[1],z:q[2]},turn:c.turn})})};
 const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')).map(tidy):[]),failed=new Map(),loopsDone=C.sets.map(roadsOf),log={centre:key,sets:[],ways:0};
 const done=new Set(C.sets.map(r=>num(r.id)));
@@ -100,7 +102,7 @@ for(const f of fs.readdirSync(OUT)){
   fs.writeFileSync(`${OUT}/${f}.keys`,JSON.stringify({n:num(set.id),title:set.title,keys:mine.map(o=>o.key),families:mine.map(family),spots:mine.flatMap(spots),roads:[...roadsOf(r)],of,size:set.challenges.length,known:mine.filter(o=>o.known).length}));
   say(`${set.id}: made before, ${Object.keys(of).length} of its ${set.challenges.length} scenarios found again`);
 }
-for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(tidy(x)));k.families.forEach(f=>count(f));see(k.spots);standsOf(JSON.parse(fs.readFileSync(`${OUT}/${f}`,'utf8')));taken.add(k.title);loopsDone.push(new Set(k.roads))}
+for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(tidy(x)));k.families.forEach(f=>count(f));takeOut(k.lifted??[]);see(k.spots);standsOf(JSON.parse(fs.readFileSync(`${OUT}/${f}`,'utf8')));taken.add(k.title);loopsDone.push(new Set(k.roads))}
 // What failed before a restart is not tried anew: by the same map and the same code only, so what is mended has its scenarios back.
 const G=memory(OUT==='content/sets'?null:`${OUT}/given-up.json`,ofCode(C.scene),{failed,banned});
 for(const c of G.corners)corners_.add(c);C.rough.push(...G.rough);
@@ -168,6 +170,8 @@ for(const n of wanted){
     if(!faults.length){good={set,chosen,W,v,size:best.size,title,high,took,waits};break}
     fs.mkdirSync(`${OUT}/failed`,{recursive:true});fs.writeFileSync(`${OUT}/failed/${id}-try${t+1}.json`,pretty(set));
     say(`${id} try ${t+1} (way ${v.no}, ${Math.round(W.length)} m${took.length?`; ${took.join(', ')}`:''}): ${faults.slice(0,4).map(f=>`${f.challenge??'-'} [${f.check}] ${f.text}`).join(' | ').slice(0,420)}`);
+    // (Held up by cars parked just past a junction: the same set once more without them. They are gone for the centre's later sets too, and stay so: put.mjs.)
+    if(faults.every(f=>f.parked?.length)){const l=faults.flatMap(f=>f.parked);takeOut(l.map(p=>[p.x,p.z]));say(`  once more without ${l.map(p=>`the car parked at (${p.x}, ${p.z})`).join(', ')}`);v.tried--;tries.push({way:v.no,size:best.size,faults});continue}
     // (What has cured such a fault before: the same set once more, that changed. Only where every fault has something left to try.)
     const cures=how&&DRIVES.includes(how)?faults.map(f=>{const i=set.challenges.findIndex(q=>q.id===f.challenge),o=i<0?null:named[i];return o&&!o.also?remedy(o,W,f):null}):[];
     if(cures.length&&cures.every(Boolean)){say(`  once more: ${cures.join('; ')}`);v.tried--;tries.push({way:v.no,size:best.size,faults,cures});continue}
@@ -214,7 +218,7 @@ for(const n of wanted){
   const secs=Math.round((Date.now()-start)/1000);
   if(!good){const why=limits(apart);say(`${id}: NOT MADE after ${tries.length} tries, ${secs} s; ways with room ${JSON.stringify(why)}`);log.sets.push({id,made:false,why,tries,secs});continue}
   const {set,chosen,W,title,high,took,waits}=good,low=Object.entries(high).filter(([,h])=>h<LOW);standsOf(set);taken.add(title);chosen.forEach(o=>{used.add(o.key);count(family(o));see(spots(o))});const roads=W.round.legs.map(l=>`${l.road.id}|${l.dir}`);loopsDone.push(new Set(roads));
-  fs.writeFileSync(`${OUT}/${id}.json`,pretty(set));fs.writeFileSync(`${OUT}/${id}.json.keys`,JSON.stringify({n,...(TRAFFIC?{drives:mark(set)}:{}),title,keys:chosen.map(o=>o.key),families:chosen.map(family),spots:chosen.flatMap(spots),roads,of:Object.fromEntries(set.challenges.map((c,i)=>[c.id,chosen.flatMap(o=>o.also?[o.key,o.key]:[o.key])[i]])),high,size:good.size,known:chosen.filter(o=>o.known).length}));
+  fs.writeFileSync(`${OUT}/${id}.json`,pretty(set));fs.writeFileSync(`${OUT}/${id}.json.keys`,JSON.stringify({n,...(TRAFFIC?{drives:mark(set)}:{}),...(lifted.length?{lifted}:{}),title,keys:chosen.map(o=>o.key),families:chosen.map(family),spots:chosen.flatMap(spots),roads,of:Object.fromEntries(set.challenges.map((c,i)=>[c.id,chosen.flatMap(o=>o.also?[o.key,o.key]:[o.key])[i]])),high,size:good.size,known:chosen.filter(o=>o.known).length}));
   say(`${id} MADE: ${title}, ${good.size} scenarios, ${(W.length/1000).toFixed(1)} km, ${Math.round(W.round.share*100)}% known, ${chosen.filter(o=>o.known).length} at known junctions; ${chosen.map(o=>o.kind).join(', ')}; ${tries.length} failed tries, ${secs} s; its drives: ${took.join(', ')}`);
   if(waits.length)say(`  warning, long waits: ${waits.join('; ')}`);
   if(low.length)say(`  small in the picture: ${low.map(([k,h])=>`${k} ${h}`).join(', ')}`);
