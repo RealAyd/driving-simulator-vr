@@ -507,6 +507,8 @@ const WAY_STEP=8,ON_WAY=10;
 const INTO_TRIES=30;
 /** Road ends this near one another are one node (metres). */
 const SAME_NODE=3;
+/** One that was this near the learner (metres) is not set down on its way back there for so long (seconds). */
+const CAME_NEAR=60,NOT_AGAIN=60;
 /** Up to a junction and round its corner (m/s). */
 const CORNER=3.5;
 /** Traffic going on through a circle kept clear: this much of its way is looked at (metres), kept this far from anyone
@@ -2613,7 +2615,8 @@ export class Traffic implements SimModule{
     const {position}=learner.pose,roads=this.reach(position)[kind];
     if(!roads.length)return null;
     // (Nothing tall by way of a junction in hand.)
-    const into=isTall(d?.car.as??this.workOf(i))?[]:roads.flatMap(road=>this.waysAlong(road).filter(dir=>this.intoQuiet(road,dir)).map(dir=>({road,dir})));
+    const again=!!d&&this.time-(this.cameNear.get(d.car.id)??-Infinity)<NOT_AGAIN;
+    const into=again||isTall(d?.car.as??this.workOf(i))?[]:roads.flatMap(road=>this.waysAlong(road).filter(dir=>this.intoQuiet(road,dir)).map(dir=>({road,dir})));
     for(let tries=0;tries<80;tries++){
       const to=tries<INTO_TRIES&&into.length?into[Math.floor(this.rand()*into.length)]!:null;
       const road=to?.road??roads[Math.floor(this.rand()*roads.length)]!;
@@ -2621,6 +2624,7 @@ export class Traffic implements SimModule{
       const along=10+this.rand()*(roadLength(road)-20),p=pointAtAlong(road,along);
       const dist=Math.hypot(p.x-position.x,p.z-position.z);
       if(dist<60||dist>this.bringIn||this.seen(p,learner)||this.inQuiet(p,10))continue;
+      if(again&&((position.x-p.x)*p.direction.x+(position.z-p.z)*p.direction.z)*dir>dist*.3)continue;
       if(tries<60&&!this.junctionPoints.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<70)&&this.rand()<.75)continue;
       if(!this.options.oncoming&&this.towardsLearner(road,dir,p,learner)&&this.rand()<.95)continue;
       if(!this.clearAt(d,road,dir,p,kind,false,28))continue;
@@ -2651,6 +2655,9 @@ export class Traffic implements SimModule{
     return this.reachable;
   }
   private reachAt:Vec2|null=null;
+  /** When each was last near the learner (by its car's id): the same car, taken away past the junction and set down on the road back to it, came by
+   * twice in half a minute, and the learner waited for it twice (Glasgow Shieldhall 1, Langlands Drive; Lowestoft Mobbs Way 1). */
+  private readonly cameNear=new Map<string,Seconds>();
   private reachable:Record<TrafficCar['kind'],readonly Road[]>={car:[],motorbike:[],bus:[],cycle:[],van:[],police:[],lorry:[],ambulance:[],'fire-engine':[]};
 
   private place(d:Driver){
@@ -4335,6 +4342,7 @@ export class Traffic implements SimModule{
       // moment). Out of its sight, a car standing a long time comes back elsewhere, as if it had turned off.
       const inView=this.seen(car.pose.position,learner);
       const fromLearner=Math.hypot(car.pose.position.x-learner.pose.position.x,car.pose.position.z-learner.pose.position.z);
+      if(fromLearner<CAME_NEAR)this.cameNear.set(car.id,this.time);
       if((d.waited>20||d.leaving)&&!inView){car.visible=false;continue}
       // In (or on its way into) a junction kept clear, out of the learner's sight: it turns off. (So does one going the learner's way
       // ahead of it on the road up to one: come upon there, slowing or at the lights, it was between the learner and the question.)
