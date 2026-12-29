@@ -756,12 +756,12 @@
 },
 {
 "name": "Chelmsford (Hanbury Road)",
-"lat": 51.80693,
-"lon": 0.64663,
+"lat": 51.72879,
+"lon": 0.4582,
 "passRate": 44.7,
 "tests": 10758,
 "located": "centre",
-"postcode": "CM8 3DR"
+"postcode": "CM1 2GL"
 },
 {
 "name": "Cheltenham",
