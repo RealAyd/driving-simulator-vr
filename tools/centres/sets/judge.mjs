@@ -44,7 +44,7 @@ export function knownShare(place,path,known){
 export async function onTheMap(K,route){
   const {E,D}=K,S=await D.loadScene(route),{place,kerb,keepClear}=S,out=[],path=E.decisionPath(place,route,keepClear);
   if(!path)return {faults:[fault(null,'plan','the way cannot be planned')],path:null,S};
-  for(const f of wordChecks(E,route,place,path,await mouthsOf(E,place),await appOf(E,route,path)))out.push(fault(f.challenge,`words ${f.kind}`,f.text));
+  for(const f of wordChecks(E,route,place,path,await mouthsOf(E,place),await appOf(E,route,place,path)))out.push(fault(f.challenge,`words ${f.kind}`,f.text));
   for(const c of route.challenges){
     for(const p of pullUpProblems(place,c,path))out.push(fault(c.id,'pull-up',p));
     for(const [i,st] of c.stages.entries())if(i&&K.plainGreen(c,st.id)&&!c.place[st.id].when)out.push(fault(c.id,'plain green',`${st.id}: nothing is asked at lights that have turned green with nobody there`));
