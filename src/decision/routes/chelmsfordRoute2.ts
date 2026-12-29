@@ -144,7 +144,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'rainsford-car',at:p(243.4,3.4),delay:0},{actor:'primrose-pedestrian',at:p(243.4,3.4),delay:0}],
       endAt:p(97.7,-40),
       // The junction, and Rainsford Road to the right, where the green car comes from.
-      quiet:[{x:172,z:-40,radius:26},{x:230,z:-46,radius:40}],
+      quiet:[{x:172,z:-40,radius:26},{x:230,z:-46,radius:40},{x:120,z:-38,radius:40},{x:55,z:-50,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(209.8,-18.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Primrose Hill.'},
         pedestrian:{pause:{kind:'moving',at:p(191.1,-25.4)},when:{actor:'primrose-pedestrian',at:p(174,-33.3)},frame:{yaw:0,pitch:30},state:'Someone is crossing the end of Primrose Hill.'},
