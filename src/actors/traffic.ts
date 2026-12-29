@@ -553,6 +553,8 @@ const COMING_ON=2;
 const ON_THE_MOVE=2;
 /** The room past a crossing beyond a car's own length: what it leaves to the one it stands behind, and a little. */
 const BEHIND_STOOD=3.3;
+/** One with no room past its give way line goes all the same after this long (seconds); so many waiting for one another are looked through for one that waits for it. */
+const ROOM_WAIT=60,WAIT_CHAIN=8;
 /** One turning in waits for one coming out of there this near its end (m), and this long (s). */
 const IN_MOUTH=20,MOUTH_WAIT=20;
 /** A car at the lights stands with its middle about this far back from the line; a bus turning in keeps this far from it (metres); a turn that does not is
@@ -3883,7 +3885,7 @@ export class Traffic implements SimModule{
           const toLine=Math.min(remaining-Math.abs((d.leg.endAlong??0)-mouth.lineAlong)-car.halfLength,toEdge>-1?toEdge:Infinity);
           if(mouth.kind==='stop'&&car.speed<.15&&toLine<2.5)d.atLine='stopped';
           // (Nor, in a free drive, as the learner's car goes by its nose, turning in: it set off half a metre from it. Leeds, Brander Approach.)
-          const clear=!d.letsBy&&!this.mainRoadComing(d,mouth.main,mouth.point,learner)&&!(!planned&&!this.options.careful&&this.learnerBeside(d,learner));
+          const clear=!d.letsBy&&!this.noRoomIn(d)&&!this.mainRoadComing(d,mouth.main,mouth.point,learner)&&!(!planned&&!this.options.careful&&this.learnerBeside(d,learner));
           // (Decided at the line, where the main road can be seen: not from further back, where a fast car may come.)
           if(clear&&(mouth.kind==='stop'?d.atLine==='stopped':toLine<2.5))d.atLine='going';
           // (Slowing in good time, gently, then creeping up to the line. The way clear but for the learner, turning in across its bows: it says so, and
@@ -3921,7 +3923,7 @@ export class Traffic implements SimModule{
         // Turning in where one coming out stands in the way: it waits in its own lane, barely into the turn. (It set off, and stood half in,
         // across the learner's lane: Herne Bay 1, Gorse Lane.)
         if(!mouth&&!node?.junction&&Math.abs(turnOn)>SIGNAL_TURN&&!d.waved&&!d.slip&&d.waited<MOUTH_WAIT){
-          const turn=this.bendOf(d),short=turn?remaining-turn.before*.6-.3:0,by=turn&&short>car.speed*car.speed/(2*BRAKE)?this.comingOut(d,turn,d.upcoming!):null;
+          const turn=this.bendOf(d),short=turn?remaining-turn.before*.6-.3:0,by=turn&&short>car.speed*car.speed/(2*BRAKE)?this.comingOut(d,turn,d.upcoming!)??this.shutsIn(d):null;
           if(by){target=Math.min(target,short*.6);if(short<4)why=`waiting for ${by.car.id}`}
         }
       }
@@ -5167,6 +5169,39 @@ export class Traffic implements SimModule{
   }
   private readonly pieces=new Map<string,readonly Road[]>();
 
+  /** How far along a road the back of the first one standing on it is, going that way (metres past where `to` begins), and that one. */
+  private stoodPast(d:Driver,to:Leg):{back:number;by:Driver}|null{
+    const road=to.road!,p=to.points[0]!,from=sampleRoad(road,p.x,p.z).along;let first:{back:number;by:Driver}|null=null;
+    for(const o of this.drivers){
+      if(o===d||!o.car.visible||o.car.parked||o.leg.road!==road||o.leg.dir!==to.dir||o.car.speed>=ON_THE_MOVE)continue;
+      const q=o.car.pose.position,on=to.dir*(sampleRoad(road,q.x,q.z).along-from);
+      if(on>0&&(!first||on-o.car.halfLength<first.back))first={back:on-o.car.halfLength,by:o};
+    }
+    return first;
+  }
+  /** Whether there is no room for it to stand clear of the junction on the road it turns into, behind one standing there: it waits at its line, or, turning in, short of its turn (`shutsIn`).
+   * (It stood across the junction, over the place where a bus turned in, and they had each other shut in, 186 s: Cambridge (Brookmount Court) 1.)
+   * Not where that one waits for this one, itself or by way of others: nobody would go. */
+  private noRoomIn(d:Driver):boolean{
+    const to=d.upcoming;
+    if(!to?.road||!d.leg.road||d.waited>ROOM_WAIT)return false;
+    const stood=this.stoodPast(d,to);
+    if(!stood||stood.back>=roadHalfWidth(d.leg.road)+2*d.car.halfLength+BEHIND_STOOD)return false;
+    for(let o:Driver|undefined=stood.by,k=0;o&&k<WAIT_CHAIN;k++){
+      const by:string|undefined=o.why?.split(' ').find(w=>w!==o!.car.id&&this.drivers.some(q=>q.car.id===w));
+      if(by===d.car.id)return false;
+      o=this.drivers.find(q=>q.car.id===by);
+    }
+    return true;
+  }
+  /** The one that waits to come out of the road this one turns into, which it would shut in there, with no room for itself past the junction: it stood across the
+   * mouth, and nobody went, 133 s (Northallerton 1, Turker Lane). Only where there is one: held whoever comes, those behind it on the main road stood too,
+   * back over the next junction (Chadderton 2). */
+  private shutsIn(d:Driver):Driver|null{
+    const to=d.upcoming!;
+    if(!to.road||!this.mouths.has(`${to.road.id}|${to.dir>0?0:1}`)||!this.noRoomIn(d))return null;
+    return this.drivers.find(o=>o!==d&&o.car.visible&&!o.car.parked&&o.leg.road===to.road&&o.leg.dir!==to.dir&&o.leg.lengths.at(-1)!-o.s<IN_MOUTH)??null;
+  }
   /** How far on (metres) to stop short of a road across this one, where the car ahead stands too near past it to stand behind; null: no need. */
   private noRoomPast(d:Driver):number|null{
     const road=d.leg.road!,left=d.leg.lengths.at(-1)!-d.s,on=(along:number)=>d.leg.dir*(along-d.leg.endAlong!)+left,{halfLength}=d.car;
