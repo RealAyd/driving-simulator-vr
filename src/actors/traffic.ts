@@ -153,6 +153,9 @@ interface Driver{
   squeezing?:boolean;
   /** Driving on out of a tangle with this car (ignoring it until clear of it). */
   through?:Driver|undefined;
+  /** Let go out of a ring of them, each behind the next (unring): so much longer past any that stand there (seconds), and how often. */
+  out?:number;
+  outs?:number;
   /** Held by another standing in its way, at a junction (seconds), how often room has been made for it since, and how long
    * it slips by all the same; held in a tangle all the same, body to body (seconds),
    * and who it then let go first instead. */
@@ -649,6 +652,8 @@ const STUB=1;
 const SINGLE_TRACK=2.2;
 /** How hard traffic slows for a give way or STOP line ahead (m/s²). */
 const LINE_DECEL=3;
+/** Those in a ring on a roundabout stand within this of each other, end to end (metres). */
+const RING_ROOM=6;
 /** One turning right looks for the learner coming on this long before it is there (seconds). */
 const COMES_ON=6;
 /** Two halves of a road less than PART_ROOM apart PART_AT on from where it parts have no room for two cars there; one waits this far short of it (metres). */
@@ -3190,14 +3195,34 @@ export class Traffic implements SimModule{
   }
 
   /**
+   * Two or three on a small roundabout, each behind the next all the way round to the first: none is at the front of that queue, and
+   * all stood there for good (Basildon, Paycocke Road). The one there longest goes, past those standing, never into one; if it finds no way the next has its go. (On it, all of them: with a road
+   * behind it one could back.)
+   */
+  private unring():void{
+    const ring=(d:Driver)=>{
+      const all=[d];
+      for(let o=this.heldUpBy(d);o&&o!==d;o=this.heldUpBy(o)){if(all.length>3)return null;all.push(o)}
+      return this.heldUpBy(all.at(-1)!)===d&&all.every(o=>o.car.visible&&o.car.speed<.3&&o.waited>=6&&!o.out&&!o.leg.road&&o.why?.startsWith('behind'))?all:null;
+    };
+    for(const d of this.drivers){
+      if(d.waited<6||!d.why?.startsWith('behind'))continue;
+      const all=ring(d);if(!all)continue;
+      const first=[...all].sort((a,b)=>(a.outs??0)-(b.outs??0)||b.waited-a.waited)[0]!;
+      first.outs=(first.outs??0)+1;first.out=6;
+    }
+  }
+
+  /**
    * A knot at a junction: every car at it has stood a while, each giving way to another (as at a busy mini-roundabout
    * where a bus going round cannot get by the car waiting to come on). As drivers do, the one waiting longest (one
    * already on it first) is waved on: it no longer gives way to those standing, only to moving traffic and what is
    * right in front of it.
    */
   private unknot(dt:Seconds):void{
-    for(const d of this.drivers)if(d.waved)d.waved=Math.max(0,d.waved-dt);
+    for(const d of this.drivers){if(d.waved)d.waved=Math.max(0,d.waved-dt);if(d.out)d.out=d.leg.road?0:Math.max(0,d.out-dt)}
     if(!this.drivers.some(d=>d.waited>=6))return;
+    this.unring();
     for(const [k,n] of this.nodes.entries()){
       // (Junctions, side roads, and road ends three or more roads share: a crossroads or T-junction.)
       if(!n.junction&&!this.joins.has(k)&&new Set(this.ends[k]!.map(e=>e.road)).size<3)continue;
@@ -3435,7 +3460,7 @@ export class Traffic implements SimModule{
         if(d.through===o&&apart>car.halfLength+o.car.halfLength+2)d.through=undefined;
         if(!d.through&&d.waited>3&&o.waited>3&&o.car.speed<.3&&o.through!==d&&this.drivers.indexOf(o)>i&&apart<car.halfLength+o.car.halfLength+.5)d.through=o;
         // (Nor for one that stands while this one slips by it.)
-        if(d.through===o||o.stay?.for===d)continue;
+        if(d.through===o||d.out&&o.car.speed<.3&&apart<car.halfLength+o.car.halfLength+RING_ROOM||o.stay?.for===d)continue;
         const facing=fwd.x*ofx+fwd.z*ofz;
         // Going round any roundabout: only what is on its own way round matters, whichever way it points. (A straight box
         // ahead, on the curve, points at each car waiting at a way in, one after another: this one stopped for it, it
@@ -4431,7 +4456,7 @@ export class Traffic implements SimModule{
           // One coming at an angle is, as where a dual carriageway's two ways meet the road they split from.)
           if(o===d||!o.car.visible||Math.hypot(o.car.pose.position.x-pos.x,o.car.pose.position.z-pos.z)>car.halfLength+o.car.halfLength+step+2)continue;
           // (Waved on out of a knot, it edges by those standing still, as drivers squeeze past each other.)
-          const squeezes=d.through===o||!!d.waved&&o.car.speed<.3;
+          const squeezes=d.through===o||!!(d.waved||d.out)&&o.car.speed<.3;
           if(d.slip&&o.car.speed<.3)continue;
           if(!squeezes&&Math.cos(o.car.pose.heading-car.pose.heading)<-.9)continue;
           // (Nor one it has all but passed, coming the other way: their back corners side by side, each stood for the other,
@@ -4461,7 +4486,7 @@ export class Traffic implements SimModule{
         // Held by one standing in its way at a junction (a bus swinging out past a car at its line): the one on its road backs
         // to make room. Or on a bend, that one waiting for this one in turn.
         this.tangled(d,held,dt);
-        if(car.speed>2){d.tries=0;d.leans=undefined}
+        if(car.speed>2){d.tries=d.outs=0;d.leans=undefined}
         // (And a scenario's own road users, standing (a car waiting at a junction's mouth) or on the move: a bus's
         // body sweeping round a mini-roundabout is held short of one going by it.)
         for(const o of this.others){
