@@ -6,7 +6,7 @@ import {gatherRound} from '../../src/decision/gather';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {aheadAtQuestions} from '../../src/world/routeWays';
 import {turnFor} from '../../src/world/peopleMesh';
-import {drive} from './decisionDrive';
+import {EVERYDAY,drive} from './decisionDrive';
 
 const lens={halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*390/844)};
 const route=(id:string)=>ALL_ROUTES.find(r=>r.id===id)!;
@@ -38,7 +38,7 @@ describe('everyday traffic brought into the picture at a question (a trial on th
     expect(turnFor('more-1',true,20)).toBeGreaterThan(turnFor('walker-1',false,60));
   });
   it('at the questions of a set there is traffic ahead at most of them, none of it in the way, and the drive passes',async()=>{
-    const r=await drive({},null,30,4,route('paisley-1')),ahead=r.pauses.map(p=>p.traffic.filter(t=>{const x=t.x-p.car.position.x,z=t.z-p.car.position.z,d=Math.hypot(x,z);return d>8&&d<80&&(x*Math.sin(p.car.heading)-z*Math.cos(p.car.heading))/d>.55}).length);
+    const r=await drive({},null,EVERYDAY,4,route('paisley-1')),ahead=r.pauses.map(p=>p.traffic.filter(t=>{const x=t.x-p.car.position.x,z=t.z-p.car.position.z,d=Math.hypot(x,z);return d>8&&d<80&&(x*Math.sin(p.car.heading)-z*Math.cos(p.car.heading))/d>.55}).length);
     expect(r.result?.passed).toBe(true);expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
     // (Nobody could be taken for the car the words name: of its kind and called by its colour.)
     const alike=r.pauses.flatMap(p=>p.at.challenge.starts.flatMap(n=>{const w=route('paisley-1').actors.find(q=>q.id===n.actor)!,k=w.kind==='cyclist'?'cycle':w.kind??'car',c=colourOf(w.name);

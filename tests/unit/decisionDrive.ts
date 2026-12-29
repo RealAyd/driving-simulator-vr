@@ -1,5 +1,6 @@
 import {withPassedTraffic} from '../../src/decision/passing';
 /** The decision route driven headless as the app drives it (tests/unit/decisionDrive.test.ts). */
+import {SET_TRAFFIC} from '../../src/app/difficulty';
 import {useVehicleSet} from '../../src/assets/carSpecs';
 import {parseLocation,type PassingVehicleActorDef} from '../../src/contracts';
 import {PassingVehicle} from '../../src/actors/passingVehicle';
@@ -102,6 +103,9 @@ const CAR_FRONT=2.2;
 
 /** What a drive has come to while it is still going: `until` ends it early (the set builder, at the first thing wrong: tools/centres/sets/judge.mjs). */
 export interface SoFar{pauses:ReadonlyArray<{at:PausedAt;car:VehicleState;quiet:string[]}>;closest:number;closestTraffic:number;longestStand:number;wrong:number}
+/** How many everyday road users a set has, for `drive`: as many as in the app. */
+export const EVERYDAY=SET_TRAFFIC.cars+SET_TRAFFIC.buses+SET_TRAFFIC.cycles;
+
 /** `skip`: Skip ahead pressed whenever it is offered (as the app does it: the car put there at a standstill, traffic brought in again). */
 export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false,late?:{at:{x:number;z:number};seconds:number},until?:(soFar:SoFar)=>boolean){
   // (`late`: the learner held up that long as they come to a place.)
@@ -118,7 +122,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   let runner!:DecisionRunner;
   const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
   const seenThere=tallThings(place,layout,signs),unseen=outOfSight(seenThere),pictured=picturedAt(seenThere,{halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*390/844)});
-  const background:Traffic|null=traffic>0?new Traffic(place,{count:traffic,buses:2,cycles:2,busStops,parked:[...kerb,...routeParking(route)],works,learner:()=>({pose:learner().pose,speed:car.speed}),signals:()=>lights.stops,...(seed===undefined?{}:{seed}),
+  const background:Traffic|null=traffic>0?new Traffic(place,{...SET_TRAFFIC,count:traffic,busStops,parked:[...kerb,...routeParking(route)],works,learner:()=>({pose:learner().pose,speed:car.speed}),signals:()=>lights.stops,...(seed===undefined?{}:{seed}),
     keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],named:()=>runner?.named()??[],learnerWay:()=>runner?.way()??null,...(BUSY_SETS.has(written.id)?{moments:()=>runner?.moments()??[],alike:()=>runner?.alike()??[],hidden:(p:{x:number;z:number})=>unseen(learner().pose,p),pictured}:{}),oncoming:true,careful:true,motorbikes:false,...setWork(written),range:180,offLimits:startRoads(place,route),
     others:()=>[...actors.values()].filter(a=>a.present).map(a=>({id:a.id,pose:a.pose,speed:a.started?a.speed:0,halfLength:a.size.halfLength,halfWidth:a.size.halfWidth,
       wants:a.wants?{step:a.wants,for:a.wanting}:null,

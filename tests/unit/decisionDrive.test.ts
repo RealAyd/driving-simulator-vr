@@ -2,7 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {decisionPath} from '../../src/decision/plan';
 import type {DecisionRoute} from '../../src/decision/route';
 import {published} from './routesWanted';
-import {asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
+import {EVERYDAY,asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
 
 /** As learners get them. */
@@ -166,7 +166,7 @@ describe('decision routes, driven',()=>{
 
 describe('decision routes with Skip ahead pressed whenever it is offered',()=>{
   for(const route of ROUTES)it(`${route.id}: every challenge still comes, as depicted, with traffic about; the drive is shorter`,async()=>{
-    const r=await drive({},null,30,4,await asDriven(route),true);
+    const r=await drive({},null,EVERYDAY,4,await asDriven(route),true);
     console.log(`${route.id} with skips: ${r.skips} skips, ${Math.round(r.driven)} s driven`);
     expect(r.skips).toBeGreaterThan(1);
     expect(r.result?.passed).toBe(true);
@@ -187,7 +187,7 @@ describe('decision routes with background traffic',()=>{
   // Several patterns of traffic (each seed brings the cars in differently).
   for(const route of ROUTES)for(const seed of [4,14]){
     it(`${route.id}: drives the right answers to a pass as depicted, with traffic about (pattern ${seed})`,async()=>{
-      const r=await drive({},null,30,seed,await asDriven(route));
+      const r=await drive({},null,EVERYDAY,seed,await asDriven(route));
       console.log(`${route.id} pattern ${seed}: ${r.nearby.toFixed(1)} road users within 100 m on average, ${r.ahead.toFixed(1)} of them ahead; quiet ${JSON.stringify(r.pauses.map(p=>p.quiet))}; met ${r.metWho}; closest ${r.closestTraffic.toFixed(2)} ${r.closestTrafficWho}; stand ${r.longestStand.toFixed(1)} ${r.standAt}`);
       expect(r.result?.passed).toBe(true);
       expect(r.result?.faults).toEqual([]);

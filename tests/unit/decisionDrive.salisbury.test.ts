@@ -6,7 +6,7 @@ import {TURN_BUTTONS} from '../../src/decision/turnButtons';
 import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
 import {published} from './routesWanted';
-import {asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
+import {EVERYDAY,asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
 
 /** As learners get them. */
 const SALISBURY_ROUTE_1=published('salisbury-1'),SALISBURY_ROUTE_2=published('salisbury-2');
@@ -125,7 +125,7 @@ describe('Salisbury decision routes, driven',()=>{
 
 describe('Salisbury decision routes with Skip ahead pressed whenever it is offered',()=>{
   for(const route of ROUTES)it(`${route.id}: every challenge still comes, as depicted, with traffic about; the drive is shorter`,async()=>{
-    const r=await drive({},null,30,4,await asDriven(route),true);
+    const r=await drive({},null,EVERYDAY,4,await asDriven(route),true);
     console.log(`${route.id} with skips: ${r.skips} skips, ${Math.round(r.driven)} s driven`);
     expect(r.skips).toBeGreaterThan(1);
     expect(r.result?.passed).toBe(true);
@@ -145,7 +145,7 @@ describe('Salisbury decision routes with Skip ahead pressed whenever it is offer
 describe('Salisbury decision routes with background traffic',()=>{
   for(const route of ROUTES)for(const seed of [4,14]){
     it(`${route.id}: drives the right answers to a pass as depicted, with traffic about (pattern ${seed})`,async()=>{
-      const r=await drive({},null,30,seed,await asDriven(route));
+      const r=await drive({},null,EVERYDAY,seed,await asDriven(route));
       console.log(`${route.id} pattern ${seed}: ${r.nearby.toFixed(1)} road users within 100 m on average; closest ${r.closestTraffic.toFixed(2)} ${r.closestTrafficWho}; stand ${r.longestStand.toFixed(1)} ${r.standAt}`);
       expect(r.result?.passed).toBe(true);
       expect(r.result?.faults).toEqual([]);
