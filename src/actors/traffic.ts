@@ -340,6 +340,8 @@ const KEEP_OFF={learner:[.3,.28,.24,.18,.13,.08,.04,0],/** (Edging by the learne
   way:[.3]} as const;
 /** Touching the learner's car: no step takes it this much deeper (metres; less is the sums' own), nor on past it where it is this deep in it. */
 const DEEPER=1e-4,SCRAPE=.3;
+/** The room a bus or lorry keeps between its body and the learner's car as it moves over past it (metres). */
+const TAIL_OFF=.3;
 /** A way on turning more than this far back (about 150°, as cosine) is a U-turn: traffic never takes one. */
 const UTURN_COS=.87;
 /** A turning head (its arm, or the loop at the end of a close) shorter than this has no room to come round in: back out of it on to the same road is a
@@ -539,8 +541,9 @@ const IN_MOUTH=20,MOUTH_WAIT=20;
 /** A car with no way on chosen looks for one again this far before the end of its road (metres). */
 const TURN_ROOM=14;
 /** The learner standing this long (seconds) beside one that is to move out a lane on a ring is waiting for it: it goes. First, with this much room
- * (metres) to the learner all through its move out, this long; or once more round, with this much, so often at most. */
-const BESIDE_STOOD=3,FIRST_CLEAR=1,MOVE_OUT=15,ROUND_CLEAR=.5,NEARER_ISLAND=.3,ROUNDS_MORE=2;
+ * (metres) to the learner all through its move out, this long; or once more round, with this much, so often at most. Neither, and the learner standing longer
+ * yet: first, with less. (A bus at a way out one lane wide, everybody behind it, 58 s: Norwich, ring-13.) */
+const BESIDE_STOOD=3,FIRST_CLEAR=1,BESIDE_LONG=7,FIRST_CLOSE=.5,MOVE_OUT=15,ROUND_CLEAR=.5,NEARER_ISLAND=.3,ROUNDS_MORE=2;
 /** It backs at least this far (metres): less, and the next one of a ring is in the same place again. */
 const ROOM_MADE=3;
 /** No further than this from where it stood a step before (metres), it has not been set anywhere else. */
@@ -952,8 +955,9 @@ export class Traffic implements SimModule{
    */
   private clearJam(learner:{pose:Pose;speed:number},fwd:Vec2,atRed:boolean,dt:Seconds,redAt=atRed?0:Infinity):void{
     const p=learner.pose.position,from=this.jamAt;
-    // (Having backed to make room, the learner is no further on: until well back from there.)
-    if(!from||Math.hypot(p.x-from.x,p.z-from.z)>(this.jam.asked&&(p.x-from.x)*fwd.x+(p.z-from.z)*fwd.z<0?BACKED_OFF:STOOD_BY)){this.jamAt={x:p.x,z:p.z};this.jamWith=null;this.jam.over();this.freeAhead=0}
+    // (Having backed to make room, the learner is no further on: until well back from there, whether anyone has been asked yet or not. It backed 7 m
+    // and came on again every half minute, and nobody was asked for two minutes, then not again for as long. King's Lynn, Beveridge Way.)
+    if(!from||Math.hypot(p.x-from.x,p.z-from.z)>((p.x-from.x)*fwd.x+(p.z-from.z)*fwd.z<0?BACKED_OFF:STOOD_BY)){this.jamAt={x:p.x,z:p.z};this.jamWith=null;this.jam.over();this.freeAhead=0}
     for(const d of this.drivers){
       const q=d.car.pose.position,was=this.stoodAt.get(d);
       if(was&&d.car.visible&&Math.hypot(q.x-was.x,q.z-was.z)<=STOOD_BY)was.s+=dt;else this.stoodAt.set(d,{x:q.x,z:q.z,s:0});
@@ -3597,7 +3601,7 @@ export class Traffic implements SimModule{
             // Loughborough 2. After a little (the learner standing, or backing to make room), this one goes: first, where that is well clear of the learner, or else once more round in its own lane.)
             if(o.id==='learner'&&learner.speed<.3){
               stands=true;d.besideStood=(d.besideStood??0)+dt;
-              if(d.besideStood>BESIDE_STOOD&&(this.passesLearner(d,shift-d.s+MOVE_OUT,FIRST_CLEAR,learner)||this.roundAgain(d,learner)))continue;
+              if(d.besideStood>BESIDE_STOOD&&(this.passesLearner(d,shift-d.s+MOVE_OUT,d.besideStood>BESIDE_LONG?FIRST_CLOSE:FIRST_CLEAR,learner)||this.roundAgain(d,learner)))continue;
             }
             target=Math.min(target,Math.max(0,(shift-d.s-.5)*.8));why=`letting ${o.id} by`;
           }
@@ -4422,6 +4426,12 @@ export class Traffic implements SimModule{
     const ahead=(them.cx-car.pose.position.x)*Math.sin(car.pose.heading)-(them.cz-car.pose.position.z)*Math.cos(car.pose.heading)>0;
     const deeper=(lat:number,s:number)=>deep>0&&(overlapDepth(body(s,lat,0),them)>deep+DEEPER||s>d.s&&ahead&&deep>SCRAPE);
     const nearer=(lat:number,s=s1)=>deeper(lat,s)||near.some(o=>!(o.way&&inWay.has(o.id))&&o.pads.some(pad=>boxesOverlap(body(s,lat,pad),box(o))&&!boxesOverlap(body(d.s,lat0,pad),box(o))));
+    // (A bus or lorry past the learner's standing car: over in front of it only once its tail has the room it keeps by one. Its nose was by, and its tail came
+    // over to .04 m off. On along its way meanwhile, so it is held up by nothing: Chelmsford 2.)
+    if(isLong(car.kind)&&d.lat!==lat0){
+      const tail=overlapDepth(body(s1,d.lat,TAIL_OFF),them);
+      if(tail>0&&tail>overlapDepth(body(s1,lat0,TAIL_OFF),them)+1e-6)d.lat=lat0;
+    }
     if(!nearer(d.lat))return false;
     // (On along its way without moving over yet, where that keeps it clear: past it first, then back to its lane.)
     const over=d.lat!==lat0,lat=d.lat;

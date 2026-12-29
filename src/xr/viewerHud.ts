@@ -68,13 +68,13 @@ export class ViewerHud{
   private readonly lit=new Set<string>();
 
   constructor(private readonly scene:Scene,private readonly parent:TransformNode,private readonly eye:Vec3){
+    // (Their material comes with their first text: a texture nothing is drawn in is never ready, and every drive's start waited for it.)
     const text=(name:string,w:number,h:number,px:number,c:Vector3)=>{
       const texture=new DynamicTexture(name,{width:px,height:Math.round(px*h/w)},scene,true);
       const mesh=CreatePlane(name,{width:w,height:h},scene);
       mesh.parent=parent;
       mesh.position.copyFrom(c);
       this.face(mesh,c);
-      mesh.material=this.material(name,texture);
       return {mesh,texture};
     };
     // Status panel on top of the dashboard, left of the steering wheel.
@@ -170,6 +170,7 @@ export class ViewerHud{
     ctx.fillStyle='#f1f5f9';
     lines.slice(0,3).forEach((line,i)=>{ctx.font=i===0?'bold 64px sans-serif':'50px sans-serif';ctx.fillText(line,28,70+i*82,width-56)});
     this.panelTexture.update(true);
+    this.panel.material??=this.material('viewer-panel',this.panelTexture);
   }
 
   /** The menu panel straight ahead: a title and lines, or null to hide it. `wrap`: long lines run on to the next
@@ -202,6 +203,7 @@ export class ViewerHud{
       ctx.fillText(line.text,40,MENU.first+i*MENU.step,width-80);
     });
     this.menuTexture.update(true);
+    this.menu.material??=this.material('viewer-menu',this.menuTexture);
   }
 
   /** Calibration alignment targets (far and near crosses straight ahead of the head). */
