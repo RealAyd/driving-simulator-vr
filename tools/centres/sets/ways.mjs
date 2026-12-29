@@ -31,7 +31,7 @@ W.spans=(a,b,s,off=1.4)=>{
   // (Which 20 m squares it goes through: most of the map is nowhere near it.)
   const cells=new Set();for(const p of path){const x=Math.floor(p.x/20),z=Math.floor(p.z/20);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)cells.add(`${x+i},${z+j}`)}
   W.close=p=>cells.has(`${Math.floor(p.x/20)},${Math.floor(p.z/20)}`);
-  const roads=new Map();W.road=s=>{const k=Math.round(s*2);let r=roads.get(k);if(!r)roads.set(k,r=roadAt(nearby(),W.at(k/2)).road);return r};
+  const roads=new Map();W.road=s=>{const k=Math.round(s*2);let r=roads.get(k);if(!r)roads.set(k,r=(roadAt(nearby(),W.at(k/2))??roadAt(C.place.roads,W.at(k/2))).road);return r};
   let few=null;const nearby=()=>few??=C.place.roads.filter(r=>r.centreline.some((p,i)=>W.close(p)||i>0&&dist(p,r.centreline[i-1])>18&&Array.from({length:Math.ceil(dist(p,r.centreline[i-1])/18)},(_,k,n=Math.ceil(dist(p,r.centreline[i-1])/18))=>({x:p.x+(r.centreline[i-1].x-p.x)*k/n,z:p.z+(r.centreline[i-1].z-p.z)*k/n})).some(W.close)));
   W.kerb=C.kerb.filter(W.close);
   // (Left of the middle of a two-way road, or null on a one-way one: how well the car keeps to its own side.)
@@ -114,5 +114,17 @@ function planned(E,C,inn,outn,back,on){
   const cu=cumOf(p),out=[];if(cu.at(-1)>(A.far+B.far)*1.25+30)return no(`${Math.round(cu.at(-1))} m for ${Math.round(A.far+B.far)}`);
   for(let q=0;q<cu.at(-1)-1;q+=3){const v=at(p,cu,q);out.push({x:v.x,z:v.z})}
   out.push({x:p.at(-1).x,z:p.at(-1).z});
-  return C.own([{body:'car',path:out}])[0].path;
+  return kept(E,C,C.own([{body:'car',path:out}])[0].path);
+}
+/** The way moved over where a side of the car would be off the road (a narrow slip road, cut across at its corner), eased in and out. */
+function kept(E,C,path){
+  const cu=cumOf(path),road=p=>E.surfaceAt(C.place,p.x,p.z)?.kind==='carriageway',side=(q,k)=>({x:q.x-q.dz*k,z:q.z+q.dx*k}),HALF=.9,MOST=1;
+  const by=path.map((p,i)=>{
+    const q={...p,...(({dx,dz})=>({dx,dz}))(at(path,cu,cu[i]))},on=o=>road(side(q,o-HALF))&&road(side(q,o+HALF));if(on(0))return 0;
+    for(let o=.1;o<=MOST;o+=.1)for(const k of [1,-1])if(on(o*k))return o*k;return 0;
+  });
+  if(!by.some(Boolean))return path;
+  // (The most asked for near by, then evened out: no jink.)
+  const near=(l,i,n)=>l.slice(Math.max(0,i-n),i+n+1),most=by.map((_,i)=>near(by,i,2).reduce((a,b)=>Math.abs(b)>Math.abs(a)?b:a,0)),even=most.map((_,i)=>{const l=near(most,i,2);return l.reduce((a,b)=>a+b,0)/l.length});
+  return path.map((p,i)=>{const q=at(path,cu,cu[i]);return side({...p,dx:q.dx,dz:q.dz},even[i])});
 }

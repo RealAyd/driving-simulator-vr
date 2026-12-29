@@ -2,13 +2,13 @@
 // knew at that moment as a line of JSON each. How to run it and what to look for: README.md.
 //   NODE_PATH=$(npm root -g) node tools/looks/questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario,scenario]
 //     [--people] (only the questions about someone on foot or on a bicycle, and how well they can be seen: clear.js)
-//     [--phone=side|both] [--keep] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0] [--longest=150] [--conditions=night]
+//     [--phone=side|both] [--keep] [--plain] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0] [--panel] [--longest=150] [--conditions=night]
 //     [--looks=rb-man-2,rb-woman-7] (these people first among those the visit loads)
 const {chromium}=require('playwright');const {spawn}=require('child_process');
 const {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync,readdirSync}=require('fs');const {join,resolve}=require('path');
 const o={},ids=[];
 for(let i=2;i<process.argv.length;i++){const a=process.argv[i];if(!a.startsWith('--')){ids.push(...a.split(',').filter(Boolean));continue}const [k,...v]=a.slice(2).split('=');o[k]=v.length?v.join('='):process.argv[i+1]&&!process.argv[i+1].startsWith('--')?process.argv[++i]:true}
-if(!ids.length||!o.out){console.log('questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario] [--base=url] [--phone=side|both] [--keep] [--quality=desktop] [--passed=0] [--seed=1]');process.exit(2)}
+if(!ids.length||!o.out){console.log('questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario] [--base=url] [--phone=side|both] [--keep] [--quality=desktop] [--passed=0] [--panel] [--seed=1]');process.exit(2)}
 const ROOT=resolve(__dirname,'../..'),VIDEO=join(ROOT,'tools/video'),out=resolve(o.out);process.chdir(ROOT);
 // The app in a window as tall as a phone held upright (a touch screen held so is only asked to be turned: main.ts checkRotate); three pictures across a sheet, two rows, each cut where the question's panel begins
 // at its lowest (CUT of the picture's height; the whole picture is kept beside it).
@@ -52,7 +52,7 @@ async function shoot(browser,id,place,folder){
     {let a=${(+o.seed||1)>>>0};Math.random=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
     window.__resized=0;addEventListener('resize',()=>{window.__resized++});
     {const ask=matchMedia.bind(window);window.matchMedia=q=>ask(/portrait.*coarse/.test(q)?'not all':q)} // (A phone held upright is asked to turn, and the drive waits for it.)
-    try{localStorage.setItem('dp-visits-off','1');${o.conditions?`localStorage.setItem('dp-conditions','${String(o.conditions).replace(/[^a-z-]/g,'')}')`:''}}catch{}`});
+    try{localStorage.setItem('dp-visits-off','1');for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios','dp-tour-scenario-view'])localStorage.setItem(k,'1');${o.conditions?`localStorage.setItem('dp-conditions','${String(o.conditions).replace(/[^a-z-]/g,'')}')`:''}}catch{}`});
   await page.goto(`${base}/?${new URLSearchParams({tiles:'0',passed:String(o.passed??0),quality:o.quality??'desktop',shadows:'1',...(o.looks?{people:o.looks}:{})})}`);
   await until('the app',()=>!!window.__drivingPractice);
   await run(r=>window.__drivingPractice.openDecision(r),id);
@@ -63,7 +63,7 @@ async function shoot(browser,id,place,folder){
   for(let i=0;i<600&&await run(()=>window.__drivingPractice.session()!=='running');i++){await run(()=>window.__clock.step(33));await sleep(10)}
   // (Under way: a scenario practised before the drive's own clock has begun stands still.)
   for(let i=0;i<200&&!await run(()=>window.__drivingPractice.simTime()>.5);i++)await run(()=>window.__clock.step(100));
-  await page.addStyleTag({content:HIDE});
+  if(!o.panel)await page.addStyleTag({content:HIDE});
   const loaded=Date.now()-t0,rows=[];let drawn=0;
   const on=new Set(place.def.actors.filter(a=>a.kind==='pedestrian'||a.kind==='cyclist').map(a=>a.id)),whom=(c,stage)=>c.place[stage]?.when?.actor;
   const about=place.def.challenges.filter(c=>!o.only||String(o.only).split(',').includes(c.id)).filter(c=>!o.people||c.stages.some(s=>on.has(whom(c,s.id)))).map(c=>c.id);
@@ -84,7 +84,7 @@ async function shoot(browser,id,place,folder){
   const turn=async(width,height)=>{const n=await run(()=>window.__resized);await page.setViewportSize({width,height});await until('the screen to turn',([n,w])=>window.__resized>n&&innerWidth===w,[n,width],20)};
   const picture=async()=>{
     const t=Date.now();
-    await settle();
+    await settle();if(o.panel)await sleep(500);
     const n=String(rows.length+1).padStart(2,'0'),take=async(file,w,h)=>{
       let b;
       // (The browser may show the canvas cleared, not drawn, just after a turn: drawn again until there is something on it.)
