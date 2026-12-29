@@ -8,7 +8,7 @@ def r(a,b):
 r("for(const seed of [4,14])it(","for(const seed of (env('SEEDS')??'52').split(',').map(Number))it(")
 r("""      const r=await drive({},null,30,seed,route);
 ""","""      const stands:number[][]=[];let from=NaN;
-      (globalThis as any).__driveTrace=(x:any)=>{if(Math.abs(x.car.speed)<.1){if(Number.isNaN(from)){from=x.t;stands.push([x.t,x.t])}stands.at(-1)![1]=x.t}else from=NaN};
+      (globalThis as any).__driveTrace=(x:any)=>{if(Math.abs(x.car.speed)<.1){if(Number.isNaN(from)){from=x.t;stands.push([x.t,x.t,x.car.position.x,x.car.position.z])}stands.at(-1)![1]=x.t}else from=NaN};
       const began=Date.now(),r=await drive({},null,30,seed,route);
       let why='';
       try{drivenRight(r,route,await endOf(route));trafficRight(r)}catch(e){why=String((e as Error).message).split('\\n')[0]!.slice(0,260)}
