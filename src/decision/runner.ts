@@ -1956,8 +1956,8 @@ export class DecisionRunner{
     if(this.phase==='finished')return [];
     // (And the junctions just ahead of the car: traffic coming to one waits for the car to go through, rather than a
     // stream of it crossing in front of the car standing at the line.)
-    if(this.ending)return [...this.nextJunctions(),...this.streamClear(),...this.wayAhead()];
     const s=this.route.clear?this.carS():0,clear=(this.route.clear??[]).filter(k=>s>=this.s(k.from)&&s<=this.s(k.to)+5);
+    if(this.ending)return [...clear,...this.nextJunctions(),...this.streamClear(),...this.wayAhead()];
     return [...this.inHand().flatMap(c=>c.quiet),...clear,...this.nextJunctions(),...this.wayOut(),...this.stream?this.streamClear():[]];
   }
 
