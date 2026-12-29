@@ -104,6 +104,7 @@ import {ALL_MIRRORS,Mirror} from '../cockpit/mirror';
 import {lookDone,sweepFor,sweepKind,sweepPlan,type SweepUser} from '../cockpit/lookAround';
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
 import {DriverHead,SHOULDER_POINTS} from '../cockpit/seat';
+import {shareAlike} from '../engine/oneProgram';
 import {warmUp} from '../engine/warm';
 import {applyPose,configureScene,groundAt,onGround,setGround} from '../engine/babylonAdapter';
 import {Camera,Engine,FreeCamera,Matrix,Quaternion,Scene,TransformNode,Vector3} from '../engine/babylon';
@@ -441,6 +442,7 @@ export async function boot():Promise<void>{
     // cuts the built world to its strip is registered before any material is made.)
     if(tilesWanted)registerCorridor();
     engine=new Engine(canvas,quality.antialias,{stencil:true,preserveDrawingBuffer:false,useHighPrecisionMatrix:tilesWanted},true);
+    shareAlike(engine);
     // (Without WebGL 2 the houses are drawn black.)
     if(engine.webGLVersion<2){engine.dispose();throw new Error('No WebGL 2')}
   }catch(error){
