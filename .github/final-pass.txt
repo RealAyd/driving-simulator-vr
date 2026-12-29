@@ -1,5 +1,5 @@
 commit 78a3b25924b7cae21c92001ac86d617341b627cd
-routes card@449e171286fda85e5579d39e09cd099a6cc01d0f@78a3b25924b7cae21c92001ac86d617341b627cd
+routes setcard@449e171286fda85e5579d39e09cd099a6cc01d0f
 others watch
 machines 1
-note how long the loading screen is up before the introduction: final, live, final (extra)
+note how long the loading screen is up for a first and a big set, final and then live (dip)
