@@ -7,5 +7,7 @@ const idsOf=(c:Centre)=>c.sets.map(s=>`${c.key}-${s[0]}`);
 
 /** A centre's sets, in the app's order: `lanark-1`, … */
 export const setsOf=(key:string):string[]=>idsOf(centres.find(c=>c.key===key)!);
+/** The names of a centre's sets, as its list shows them. */
+export const titlesOf=(key:string):string[]=>centres.find(c=>c.key===key)!.sets.map(s=>String(s[1]));
 /** The sets of the centre with the most of them. */
 export const mostSets=():string[]=>idsOf(centres.reduce((a,b)=>b.sets.length>a.sets.length?b:a));

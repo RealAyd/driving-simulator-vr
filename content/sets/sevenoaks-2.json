@@ -5,6 +5,7 @@
   "briefing": "Sevenoaks: London Road and The Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app's assessment, not a DVSA result.",
   "start": [-109.5,335.3,8],
   "through": [[-96.6,211.3],[-85.3,164.6],[-108.2,140.4],[-203.3,36.9],[-55.8,12.2],[164.6,138.6],[161.1,175.4],[156.1,215.9],[153.2,258.9],[152.1,350.4],[153.7,475.4],[175.8,563.2],[151.7,578.7],[132.8,555.4],[23.9,380.8],[-63.3,193.5],[-50.6,177.6],[48,223.7],[132.7,241.4],[156.1,215.9],[161.1,175.4],[172.2,64],[172.2,-102.7],[195.6,-206.2],[181.9,-271.3],[-15,-271.6],[-273.8,-204.3],[-434.6,-169.3],[-422.3,-147.8],[-349.8,-96],[-203.3,36.9],[-108.2,140.4],[-85.3,164.6],[-96.6,211.3],[-104,257]],
+  "clear": [[-31,188,14,23.9,380.8,-8,199],[155,-302,16,195.6,-206.2,127,-289]],
   "shifts": [[-167.5,80.3,-184.4,62,0.53]],
   "parked": [[-216.3,17.1,141,"van","#1e4a7a"]],
   "actors": [
