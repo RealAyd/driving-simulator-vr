@@ -86,11 +86,49 @@ it('one only asked for room is never gone from where the learner sees it, howeve
   car.visible=true;learner.pose.position={x:car.pose.position.x+10,y:0,z:car.pose.position.z};
   for(let k=0;k<3;k++)traffic.retire(car.id,false);
   expect(car.visible).toBe(true);
-  traffic.retire(car.id);
+  // (Not the first time, nor while there is still time for it to get out of the way: only half a minute on.)
+  const clock=traffic as unknown as {time:number};
+  for(let k=0;k<3;k++){clock.time+=8;traffic.retire(car.id);expect(car.visible,`${(k+1)*8} s on`).toBe(true)}
+  for(let k=0;k<2;k++){clock.time+=8;Object.assign((traffic as unknown as {drivers:object[]}).drivers[0]!,{backing:undefined});traffic.retire(car.id)}
   expect(car.visible).toBe(false);
   car.visible=true;learner.pose.position={x:9000,y:0,z:9000};
   traffic.retire(car.id,false);
   expect(car.visible,'out of sight').toBe(false);
+},60_000);
+
+it('asked again and still in the way, one backs well off instead of going in view, and whoever stands behind it with it',async()=>{
+  type P={x:number;z:number};type Leg={points:P[];lengths:number[];lane:number};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='guildford-1')!),learner={pose:{position:{x:9000,y:0,z:9000},heading:0},speed:0};
+  const traffic=new Traffic(place,{count:2,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,careful:true,oncoming:true,range:20_000}) as unknown as
+    {location:{roads:unknown[]};drivers:Array<Record<string,unknown>&{s:number;car:{id:string;visible:boolean;speed:number;pose:{position:P;heading:number}}}>;probe(r:unknown,dir:1|-1):Leg;place(d:unknown):void;fixedUpdate(dt:number):void;retire(id:string,inView?:boolean):void};
+  const [d,behind]=traffic.drivers as [typeof traffic.drivers[0],typeof traffic.drivers[0]],leg=traffic.location.roads.map(r=>traffic.probe(r,1)).find(l=>l.lengths.at(-1)!>90)!;
+  for(const [q,s] of [[d,60],[behind,53]] as const){Object.assign(q,{leg,s,lat:leg.lane,next:null,upcoming:undefined,via:undefined,bend:undefined,waited:0,goes:undefined,came:[]});q.car.speed=0;q.car.visible=true;traffic.place(q)}
+  const {position:p,heading:h}=d.car.pose;
+  learner.pose={position:{x:p.x+Math.sin(h)*7,y:0,z:p.z-Math.cos(h)*7},heading:h+Math.PI};
+  traffic.retire(d.car.id,false);
+  for(let i=0;i<120;i++)traffic.fixedUpdate(1/60);
+  traffic.retire(d.car.id);
+  for(let i=0;i<900;i++)traffic.fixedUpdate(1/60);
+  expect(d.car.visible&&behind.car.visible).toBe(true);
+  expect(d.s).toBeLessThan(50);
+  expect(behind.s).toBeLessThan(d.s-4);
+},60_000);
+
+it('a car is not gone from the mirrors: near by to any side, or some way straight behind',async()=>{
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='guildford-1')!),learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:0};
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4}) as unknown as {noticed(p:{x:number;z:number},l:unknown):boolean};
+  // (Heading 0 looks towards -z.)
+  expect([[0,-100],[40,0],[-40,5],[0,70]].map(([x,z])=>traffic.noticed({x:x!,z:z!},learner))).toEqual([true,true,true,true]);
+  expect([[60,20],[0,90],[0,-200]].map(([x,z])=>traffic.noticed({x:x!,z:z!},learner))).toEqual([false,false,false]);
+},60_000);
+
+it('a road ending on the corner of another leads on to it (Worthing, Chesterfield Road: cars stood at its end, in front of the learner)',async()=>{
+  const road=(id:string,line:Array<[number,number]>)=>({id,name:id,oneway:false,level:0,centreline:line.map(([x,z])=>({x,z})),lanes:{count:2,width:3},surfaceHeight:0,pavementWidth:2,kerbHeight:.1,markings:[]});
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='guildford-1')!),far={pose:{position:{x:9000,y:0,z:9000},heading:0},speed:0};
+  const roads=[road('street',[[-193,0],[0,0]]),road('round',[[9,0],[0,0],[0,23],[17,23],[17,3],[9,0],[7,-131]])];
+  const traffic=new Traffic({...place,roads,blocks:[]} as unknown as typeof place,{count:0,buses:0,cycles:0,parked:[],learner:()=>far,seed:4}) as unknown as
+    {location:{roads:unknown[]};probe(r:unknown,dir:1|-1):unknown;waysOn(l:unknown,kind:string):Array<{road:{id:string};dir:number}>};
+  expect(traffic.waysOn(traffic.probe(traffic.location.roads[0],1),'car').map(w=>[w.road.id,w.dir])).toEqual([['round',1]]);
 },60_000);
 
 it("face to face with a scenario's own car it holds up, one backs for it, in sight as it is (Guildford 1, Moorfield Road: each stood for the other)",async()=>{
