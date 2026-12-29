@@ -844,6 +844,8 @@ export class Traffic implements SimModule{
     const all=new Map<Driver,{far:number;who:string}>([[d,{far,who}]]),l=this.options.learner().pose;
     for(const [one,ask] of all){
       if(all.size>BACK_WITH)return false;
+      // (Nor told to where it can get no further back than the start of its road: a bus half a metre on to London Road was told so for a minute, and stood. Isleworth 2.)
+      if(!this.backsRound(one)&&!this.backsOver(one)){if(one.s<4.5)return false;ask.far=Math.min(ask.far,Math.floor(one.s-.5))}
       let beside=false;
       for(let k=1;k<=ask.far+1;k++){
         const p=this.wayBack(one,k);
