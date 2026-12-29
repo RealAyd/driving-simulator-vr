@@ -12,11 +12,11 @@ export interface ZebraLine{
 /** Someone walking this far beside the stripes is on the crossing too (metres). */
 const BESIDE=.6;
 
-/** The lines at a place's zebras, each way along the road. */
-export function zebraLines(location:Location):ZebraLine[]{
+/** The lines at a place's zebras, each way along the road; `all`: at every crossing, those with lights too. */
+export function zebraLines(location:Location,all=false):ZebraLine[]{
   return location.crossings.flatMap(c=>{
     const road=location.roads.find(r=>r.id===c.roadId);
-    if(c.kind!=='zebra'||!road)return [];
+    if(!all&&c.kind!=='zebra'||!road)return [];
     const middle=pointAtAlong(road,c.along),half=roadHalfWidth(road),reach=half+c.width/2+BESIDE;
     const island=surfaceAt(location,middle.x,middle.z)?.kind==='island';
     return ([1,-1] as const).filter(dir=>dir>0||!road.oneway).map(dir=>{
