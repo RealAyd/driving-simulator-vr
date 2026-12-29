@@ -18,9 +18,9 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 8
       matrix:
-        part: [1,2,3,4]
+        part: [1,2,3,4,5,6,7,8]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,14 +30,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: tools/measure/bench.sh "$PART" 4
+      - run: tools/measure/bench.sh "$PART" 8
         env:
           PART: ${{matrix.part}}
           OUT: /tmp/measure
-          VERSIONS: B H
+          VERSIONS: Q G
           SEEDS: 52,61,77
-          B: 311a3e7e5ddda9d593d874e80a286318b803794a
-          H: 344bbfaaac527f68c86be7b9ccda03d1480ec204
+          Q: 63dc2157500d62e974472ab741ae66a305666c22
+          G: e00c4d2609c1af60839c4d60a8dfbe244be283f8
       - uses: actions/upload-artifact@v4
         if: always()
         with:
