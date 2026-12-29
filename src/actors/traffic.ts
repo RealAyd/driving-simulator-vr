@@ -229,8 +229,6 @@ interface Driver{
   /** Diagnostics: what it slowed for last. */
   /** How long the learner has stood beside it (seconds) as it waits to move out a lane on a ring. */
   besideStood?:number|undefined;
-  /** How long it has stood there for everyday traffic coming by (seconds). */
-  lineBy?:number|undefined;
   why?:string}
 
 const HALF_LENGTH=2.2,HALF_WIDTH=.95,BUS={halfLength:5.75,halfWidth:1.275},CYCLE={halfLength:.9,halfWidth:.35},MOTORBIKE={halfLength:1.05,halfWidth:.5};
@@ -346,8 +344,6 @@ const DEEPER=1e-4,SCRAPE=.3;
 const TAIL_OFF=.3;
 /** A way on turning more than this far back (about 150°, as cosine) is a U-turn: traffic never takes one. */
 const UTURN_COS=.87;
-/** One about to move out a lane on a ring stands so long (seconds) for everyday traffic coming by in the next one: then it goes once more round (`roundAgain`). */
-const LINE_BY=10;
 /** A turning head (its arm, or the loop at the end of a close) shorter than this has no room to come round in: back out of it on to the same road is a
  * U-turn, and it is a dead end (metres). (Cars swung round over the grass; from 15 m up every one is driven on the road.) */
 const TURNING_HEAD=12;
@@ -509,6 +505,8 @@ const OUT_AHEAD=130,OUT_AFTER=25;
 const WAY_STEP=8,ON_WAY=10;
 /** Tries at placing traffic on a road into a circle kept clear, going by, before any other road. */
 const INTO_TRIES=30;
+/** Road ends this near one another are one node (metres). */
+const SAME_NODE=3;
 /** Up to a junction and round its corner (m/s). */
 const CORNER=3.5;
 /** Traffic going on through a circle kept clear: this much of its way is looked at (metres), kept this far from anyone
@@ -816,7 +814,7 @@ export class Traffic implements SimModule{
     // Nodes: junctions, then road ends (merged where they meet, within 3 m).
     for(const j of location.junctions){this.nodes.push({x:j.position.x,z:j.position.z,junction:true,radius:j.radius});this.ends.push([]);this.comes.push([]);this.minis.push(j)}
     const nodeAt=(p:Vec2)=>{
-      for(let i=0;i<this.nodes.length;i++){const n=this.nodes[i]!;if(n.junction?joinsJunction(this.minis[i]!,p):Math.hypot(n.x-p.x,n.z-p.z)<3)return i}
+      for(let i=0;i<this.nodes.length;i++){const n=this.nodes[i]!;if(n.junction?joinsJunction(this.minis[i]!,p):Math.hypot(n.x-p.x,n.z-p.z)<SAME_NODE)return i}
       this.nodes.push({x:p.x,z:p.z,junction:false,radius:0});this.ends.push([]);this.comes.push([]);
       return this.nodes.length-1;
     };
@@ -1886,6 +1884,10 @@ export class Traffic implements SimModule{
    * of the island between them): driven only to turn off it part-way, never round and back. */
   private comesBack(road:Road):boolean{const n=this.roadNodes.get(road);return !!n&&n[0]===n[1]&&this.nodes[n[0]]!.junction}
 
+  /** Whether a road is so short that both its ends are one node, and that no junction (the map cuts a road twice, a metre or two apart).
+   * The roads at either end of it meet there without it. */
+  private oneNode(road:Road):boolean{const n=this.roadNodes.get(road);return !!n&&n[0]===n[1]&&!this.nodes[n[0]]!.junction&&roadLength(road)<SAME_NODE*2}
+
   /** Whether this end of a very short road is its far end from a road it meets by the other (that is near enough to it to look
    * like an end meeting it too). */
   private beyond(road:Road,short:Road,end:Vec2):boolean{
@@ -2038,7 +2040,10 @@ export class Traffic implements SimModule{
     if(!overClosed&&this.shut(leg.road,leg.dir))return [];
     const end=leg.points.at(-1)!;
     let options:Array<{road:Road;dir:1|-1;at?:number;make:()=>Leg}>=[];
-    if(leg.endNode>=0)for(const e of this.ends[leg.endNode]!)if(e.road!==leg.road&&!(this.comesBack(e.road)&&!this.sideRoads.get(e.road)?.length))options.push({road:e.road,dir:e.dir,make:()=>this.legOf(e.road,e.dir,undefined,kind)});
+    // (A road with both its ends here only where it leads on to one it meets by its side. Cars that took one by lot stood on it as at a
+    // dead end, one after another, in front of the learner: Tolworth 3, Ewell Road; Isle of Skye Broadford 1, the A87.)
+    const nowhere=(e:{road:Road;dir:1|-1})=>this.oneNode(e.road)&&!this.waysOn(this.probe(e.road,e.dir),kind,overClosed).length;
+    if(leg.endNode>=0&&!this.oneNode(leg.road))for(const e of this.ends[leg.endNode]!)if(e.road!==leg.road&&!nowhere(e)&&!(this.comesBack(e.road)&&!this.sideRoads.get(e.road)?.length))options.push({road:e.road,dir:e.dir,make:()=>this.legOf(e.road,e.dir,undefined,kind)});
     // The end of a side road at a T-junction: on to the road it meets, either way (unless one way).
     // (Not a road of the junction it ends at, which is a way on by its end: the leg stops at the junction's edge, and the
     // roads beside it there are near enough to look like ones it meets. Cars turned on the spot on to those.)
@@ -3575,7 +3580,7 @@ export class Traffic implements SimModule{
       // Round a bigger roundabout, about to move out a lane: not across a vehicle already in it, beside or just behind
       // (it goes by first; the move out begins once it has).
       const shift=d.leg.ring?d.leg.shifts?.find(x=>x>d.s+.3&&x<d.s+10):undefined;
-      let stands=false,lets=false;
+      let stands=false;
       if(shift!==undefined){
         // (Only those going round, not one waiting at a way in, its nose over the edge; not one following this car from behind it, waiting for it. One beside it, holding
         // back for it, still counts.)
@@ -3597,18 +3602,9 @@ export class Traffic implements SimModule{
               if(d.besideStood>BESIDE_STOOD&&(this.passesLearner(d,shift-d.s+MOVE_OUT,FIRST_CLEAR,learner)||this.roundAgain(d,learner)))continue;
             }
             target=Math.min(target,Math.max(0,(shift-d.s-.5)*.8));why=`letting ${o.id} by`;
-            lets||=o.id!=='learner';
           }
         }
-        // (An endless line of them in the next lane, and everybody behind it stood too, 91 s: round once more in its own lane, as a driver does there.
-        // Stirling 1, Craigs Roundabout.)
-        if(lets&&car.speed<.3){
-          d.lineBy=(d.lineBy??0)+dt;
-          if(d.lineBy>LINE_BY&&this.roundAgain(d,learner)){d.lineBy=undefined;target=d.leg.cruise;why=''}
-        }
       }
-      // (Not for a gap too short to go in: from when it is off again.)
-      if(shift===undefined||car.speed>=.3)d.lineBy=undefined;
       if(!stands)d.besideStood=undefined;
       if(lightStop<Infinity)target=Math.min(target,Math.sqrt(2*2.5*Math.max(0,lightStop)));
       // Anything ahead but a vehicle followed (the learner, a line, a car to wait for): stop GAP short of it, as before.
