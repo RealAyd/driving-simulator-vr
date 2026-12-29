@@ -56,6 +56,8 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Way west and into Chain Caul Road.
   through:pts([[-950,282],[-1112,177],[-818,36],[-379,-38],[344,-62],[600,-45],[851,40],[745,41],[566,-28],[316,97],[122,99],[-56,115],
     [-215,38],[-503,142],[-616,200]]),
+  // Nelson Way's end at Riversway, from before the car comes round to it: two everyday cars met there nose to nose, and all of Nelson Way stood behind them.
+  clear:[{x:-1111,z:118,radius:22,from:p(-950,282),to:p(-1111,118)}],
   // Pulled in to the kerb on Mariners Way (no cars parked along it: room for the cyclist to pass).
   shifts:[{from:p(-141.1,32.3),to:p(-143.7,27),left:-.6},{from:p(280.7,99.9),to:p(249.7,101.4),left:.35}],
   actors:[
@@ -205,9 +207,9 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:25,z:-43,radius:16},{x:-15,z:-41,radius:14},{x:55,z:-45,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-43.1,-42.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Pedders Way lights.'},
-        line:{pause:{kind:'stop',at:p(-13.1,-41.5)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-43.4)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-12.9,-42.7)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-43.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the line before the junction, the crossing beyond it.'},
-        clear:{pause:{kind:'stop',at:p(-13.1,-41.5)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-40.4)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-12.9,-42.7)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-40.4)},frame:{yaw:0,pitch:30},
           state:'Still at the line.'}
       },
       stages:[

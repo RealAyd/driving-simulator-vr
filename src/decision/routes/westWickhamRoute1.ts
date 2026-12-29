@@ -46,7 +46,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Stambourne Way.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
   'glebe-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-457.6,-413.9)},when:{actor:'lights-car',at:p(-453.8,-441.7)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the junction to turn right on to Glebe Way. The lights are green.'}}
+    state:'Waiting in the junction to turn right on to Glebe Way, the lights behind you.'}}
 };
 
 export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -66,7 +66,8 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Hill roundabout from Addington Road, and leaving it up Corkscrew Hill (out wide on the ring, then left past the
   // bollard, where the exit's kerb juts out just short of it).
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
-  shifts:[{from:p(136.8,404.8),to:p(139.3,401),left:.6},{from:p(103.9,-161.5),to:p(133.1,-142.2),left:.6},
+  // (Out to the left round the end of the side road's middle line, which it cut by up to 2 m.)
+  shifts:[{from:p(-350.7,-401.1),to:p(-344.7,-393.2),left:0.8,ease:10},{from:p(136.8,404.8),to:p(139.3,401),left:.6},{from:p(103.9,-161.5),to:p(133.1,-142.2),left:.6},
     {from:p(447.9,116.9),to:p(445.1,120.5),left:1.4},
     
     {from:p(138.9,396.6),to:p(135.4,391.7),left:1.5}],

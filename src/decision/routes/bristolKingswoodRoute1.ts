@@ -49,6 +49,10 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   briefing:'Kingswood: Station Road and Siston Hill: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:132,z:306,headingDeg:280},
   through:pts([[150,372],[290,418],[485,397],[485,420],[290,418],[150,372],[-20,142],[-374,-331],[-630,-480],[-283,127],[-20,142],[62,272],[125,308]]),
+  // Station Road Link where its two halves join: a bus coming the other way at speed stood swung out in the car's way.
+  // The narrow road on the way back, cars parked along it: rows of everyday cars met there and stood, and the car among them for minutes.
+  clear:[{x:436,z:402,radius:20,from:p(530.3,380.7),to:p(400,404)},{x:-635,z:-208,radius:46,from:p(-521.2,-472),to:p(-676,-149.1)},
+    {x:-672,z:-155,radius:34,from:p(-521.2,-472),to:p(-653.6,-132.1)}],
   shifts:[{from:p(-271.0,-204.7),to:p(-291.4,-219.1),left:0.5}],
   actors:[
     {id:'station-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(STATION_LEFT_CAR)},

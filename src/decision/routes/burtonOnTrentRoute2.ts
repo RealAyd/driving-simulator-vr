@@ -69,6 +69,8 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
     {from:p(-133.5,-319.6),to:p(-115.0,-320.2),left:1.0}
   ],
   // (No pull-in to the kerb for the stop on Clays Lane: the car stops in its lane, and the grey car goes out round it.)
+  // (On to the Eighth Avenue mini-roundabout: an everyday car ahead of the learner stood behind the question's cyclist, who waited for the learner, 39 s.)
+  clear:[{x:-144,z:-340,radius:24,from:p(34,-384.4),to:p(-126.7,-320.1)}],
   actors:[
     {id:'park-cyclist',name:'cyclist',colour:'#15803d',speed:5.5,kind:'cyclist',path:pts(PARK_CYCLIST)},
     {id:'yard-car',name:'grey car',colour:'#6b7280',speed:6,waits:true,path:pts(YARD_CAR)},
@@ -159,7 +161,7 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(209.3,-382.0),
       quiet:[{x:247,z:-407,radius:22},{x:215,z:-390,radius:20},{x:230,z:-428,radius:14},{x:270,z:-385,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(270.8,-384.6)},when:{actor:'yard-car',at:p(250.7,-411.4)},frame:{yaw:0,pitch:30,shift:-2},
+        approach:{pause:{kind:'moving',at:p(275.0,-377.7)},when:{actor:'yard-car',at:p(246.8,-415.2)},frame:{yaw:0,pitch:30,shift:-2},
           state:'On Wellington Park, the Wellington Road lights ahead on green.'}
       },
       stages:[

@@ -43,6 +43,9 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Omagh: Gortrush Industrial Estate and Derry Road Roundabout: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVA result.',
   start:{x:-52,z:-89.9,headingDeg:66},
   through:pts([[126,29],[94,256],[234,335],[336,255],[234,335],[94,256],[126,29],[90,-144],[161,-216],[148,-291],[156,-288],[161,-216],[90,-144]]),
+  // (The end of Gortrush Industrial Estate: a queue there went out ahead of the learner and was still at the roundabout as that was asked about. From the first time the
+  // learner is on the estate's road on: later, the queue is there already.)
+  clear:[{x:157,z:-172,radius:12,from:p(111,8.6),to:p(165.5,-178)}],
   shifts:[{from:p(229.8,336.5),to:p(249.6,321.2),left:.5}],
   actors:[
     {id:'mullaghmenagh-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MULLAGHMENAGH_RIGHT_CAR),signals:[{from:p(50.3,-73.7),to:p(45.4,-123.1),side:'off'}]},
@@ -126,7 +129,8 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(23.5,157.2),
       starts:[{actor:'gortrush-pedestrian',at:p(23.5,157.2),delay:0}],
       endAt:p(79.6,237.6),
-      quiet:[{x:56,z:209,radius:26}],
+      // (And further on, where traffic comes the other way: two stopped for the pedestrian there, and the second was going through as the question came.)
+      quiet:[{x:56,z:209,radius:26},{x:80,z:241,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(30.3,167.1)},when:{actor:'gortrush-pedestrian',at:p(59.0,207.3)},frame:{yaw:0,pitch:28},
           state:'On Gortrush Industrial Estate.'},

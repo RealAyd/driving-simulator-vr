@@ -27,34 +27,44 @@ const length=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.
 const place=(s:Spot):{at:Vec2;dir:Vec2}=>{const p=pointAtAlong(s.road,s.along);return {at:{x:p.x,z:p.z},dir:{x:p.direction.x*s.dir,z:p.direction.z*s.dir}}};
 const along=(a:Vec2,b:Vec2)=>a.x*b.x+a.z*b.z;
 
-/** The road carried on the way traffic came from, at the end of a piece of it: the one that joins there and runs straight on. */
-function before(location:Location,s:Spot):Spot|null{
+/** The road carried on the way traffic came from, at the end of a piece of it: the one that joins there and runs straight on. `bend`: or
+ * the only one that leads there, round a bend. */
+function before(location:Location,s:Spot,bend=false):Spot|null{
   const end=s.dir>0?s.road.centreline[0]!:s.road.centreline.at(-1)!,here=place({...s,along:s.dir>0?0:length(s.road)}).dir;
-  let best:{spot:Spot;straight:number}|null=null;
+  let best:{spot:Spot;straight:number}|null=null;const round:Spot[]=[];
   for(const road of location.roads){
     if(road===s.road||road.level!==s.road.level)continue;
     for(const dir of [1,-1] as const){
       if(road.oneway&&dir<0)continue;
       const last=dir>0?road.centreline.at(-1)!:road.centreline[0]!;
-      if(Math.hypot(last.x-end.x,last.z-end.z)>.5)continue;
+      if(Math.abs(last.x-end.x)>.5||Math.hypot(last.x-end.x,last.z-end.z)>.5)continue;
       const spot:Spot={road,along:dir>0?length(road):0,dir},straight=along(place(spot).dir,here)+(road.name===s.road.name?.1:0);
       if(straight>.85&&(!best||straight>best.straight))best={spot,straight};
+      if(straight>.5)round.push(spot);
     }
   }
-  return best?.spot??null;
+  return best?.spot??(bend&&round.length===1?round[0]!:null);
 }
 
 /** `metres` further back from a spot, on to the piece of road before it where this one is too short (or at its end). */
-function back(location:Location,s:Spot,metres:number):Spot{
+function back(location:Location,s:Spot,metres:number,bend=false):Spot{
   let at=s,left=metres;
   for(let k=0;k<4;k++){
     const room=at.dir>0?at.along:length(at.road)-at.along;
     if(left<=room-.5)return {...at,along:at.along-at.dir*left};
-    const prev=before(location,at);
+    const prev=before(location,at,bend);
     if(!prev)return {...at,along:at.dir>0?Math.min(.5,at.along):Math.max(length(at.road)-.5,at.along)};
     left-=room;at=prev;
   }
   return at;
+}
+
+/** Whether whoever goes over the line `first` comes along the same road, round its bends, to the line `next` within so many metres.
+ * (Ashford, Canterbury Road: 41° between two pieces of it, and the second line stayed red, 48 s, for the car let over the first.) */
+export function follows(location:Location,first:Spot,next:Spot,within:number):boolean{
+  if(first.road===next.road)return first.dir===next.dir&&(next.along-first.along)*first.dir>1&&(next.along-first.along)*first.dir<=within;
+  for(let m=1;m<=within;m++){const at=back(location,next,m,true);if(at.road===first.road&&at.dir===first.dir&&Math.abs(at.along-first.along)<=.6)return true}
+  return false;
 }
 
 /** How far `to` is ahead of a line going its way (metres), when it is on the same way in; null when it is not. */
@@ -307,6 +317,8 @@ function lined(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road
       // (Lights in mid-road mapped a long way back from their crossing: the line is at it, not a car or two before. Wood Green, High Road.)
       if(group.kind==='crossing'&&!beyond.length&&near.length&&near.every(({by})=>by<-EARLY&&by>-BEYOND)){near[0]!.s.at=line;near[0]!.s.line=true}
       if(beyond.length||near.some(({by})=>by<=.01&&by>-BEYOND))continue;
+      // (The map's data says it is on the way out: no stop is made up for it.)
+      if(c.out)continue;
       // (No stop for it that way. Coming from the junction, none is wanted: its lights have let that traffic go. Going to it, or at a
       // crossing on its own, the traffic has to stop.)
       const p=place(middle),off=(q:Vec2)=>Math.hypot(q.x-p.at.x,q.z-p.at.z);

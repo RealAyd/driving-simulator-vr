@@ -383,7 +383,8 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Kept to until the car is on Beverley Crescent: with traffic and Skip ahead, a car coming out of Beverley Crescent
       // met the car face to face in its mouth.)
       quietUntil:p(-790.4,-687.5),
-      quiet:[{x:-659,z:-424,radius:12},{x:-638,z:-423,radius:20},{x:-682,z:-419,radius:16},{x:-664,z:-455,radius:12},{x:-678,z:-628,radius:18}],
+      // (And Arrow Road beyond: a car waiting nearer was in the junction by the time the car had stopped.)
+      quiet:[{x:-659,z:-424,radius:12},{x:-638,z:-423,radius:20},{x:-682,z:-419,radius:16},{x:-664,z:-455,radius:12},{x:-660,z:-478,radius:20},{x:-678,z:-628,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-653.6,-392.5)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-658,-412.6)},when:{actor:'eelmoor-car',at:p(-643.1,-423.1)},frame:{yaw:-40,pitch:34},

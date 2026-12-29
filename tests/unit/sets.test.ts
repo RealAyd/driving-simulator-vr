@@ -4,7 +4,7 @@ import {withStillCrossing} from '../../src/decision/stillCrossing';
 import {ROUTE_CENTRE} from '../../src/decision/routeCentres';
 import {withOwnerRules} from '../../src/decision/ownerRules';
 import type {DecisionRoute} from '../../src/decision/route';
-import {ALL_SETS,findSet,listedSets,SETS,SET_IDS,setCentre} from '../../src/decision/sets';
+import {ALL_SETS,findSet,listedCentres,listedSets,SETS,SET_IDS,setCentre} from '../../src/decision/sets';
 import {buildFiles,fromWritten,readBuilt,toTenths,writeSet,type WrittenSet} from '../../src/decision/sets/build';
 import type {CentreFile,SharedFile} from '../../src/decision/sets/form';
 import {SetLoader} from '../../src/decision/sets/load';
@@ -42,7 +42,9 @@ function differences(a:unknown,b:unknown,at='',out:string[]=[]):string[]{
 describe('scenario sets as data',()=>{
   it('every TypeScript route comes back from the files the app fetches just as it was written, positions within 0.05 m',async()=>{
     const {loader,asked}=server();
-    expect(RULED_ROUTES.length).toBe(413);
+    // (Every set that is not held as data.)
+    const held=new Set((readdirSync('content/sets') as string[]).filter(f=>f.endsWith('.json')).map(f=>f.slice(0,-5)));
+    expect(RULED_ROUTES.map(r=>r.id).sort()).toEqual(ALL_SETS.map(s=>s.id).filter(id=>!held.has(id)).sort());expect(RULED_ROUTES.length).toBeGreaterThan(300);
     for(const r of RULED_ROUTES.map(withStillCrossing)){
       const entry=ALL_SETS.find(s=>s.id===r.id)!;
       expect(differences(r,await loader.route(entry)),r.id).toEqual([]);
@@ -85,7 +87,9 @@ describe('fetching a set',()=>{
     expect(asked.filter(n=>n==='markings')).toHaveLength(2);
   });
   it('gives every route on a scene, and the scene does not wait for the set nor the set for the scene',async()=>{
-    expect((await server().loader.onScene('brentwood-routes')).map(r=>r.id)).toEqual(['brentwood-1','brentwood-2']);
+    const brentwood=(await server().loader.onScene('brentwood-routes')).map(r=>r.id);
+    expect(brentwood.slice(0,2)).toEqual(['brentwood-1','brentwood-2']);
+    expect(brentwood).toEqual(DECISION_ROUTES.filter(r=>r.scene==='brentwood-routes').map(r=>r.id));
     expect(await server().loader.onScene('nowhere')).toEqual([]);
     const order:string[]=[];
     const stage=new Promise<{actors:unknown[]}>((_,no)=>setTimeout(()=>{order.push('set');no(new Error('no set'))},5));
@@ -102,11 +106,17 @@ describe('the index',()=>{
     for(const id of HELD_ROUTES){expect(findSet(id)).toBeUndefined();expect(ALL_SETS.some(s=>s.id===id)).toBe(true)}
     expect(findSet('nowhere-1')).toBeUndefined();expect(setCentre('nowhere-1')).toBeNull();
   });
-  it('lists the sets on offer by centre, by the names on their buttons',()=>{
+  it('lists the sets on offer by test centre, A to Z, and by number',()=>{
     const listed=listedSets(),ids=listed.map(s=>s.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(SETS.filter(s=>!ids.includes(s.id)).every(s=>s.status==='unlisted'||s.status==='retired')).toBe(true);
-    expect(listed.slice(0,5).map(s=>s.name)).toEqual(['Aylesbury route 1','Aylesbury route 2','Bedford route 1','Bedford route 2','Belvedere route 1']);
+    const centres=listedCentres(),names=centres.map(c=>c.name);
+    expect(names.slice(0,3)).toEqual(['Aberdeen North','Aberdeen South (Cove)','Abergavenny']);
+    expect(names).toEqual([...new Set(names)].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})));
+    for(const {name,sets} of centres){
+      expect(sets.map(s=>s.name),name).toEqual(sets.map(s=>`${name} route ${s.number}`));
+      expect(sets.map(s=>s.number),name).toEqual(sets.map(s=>s.number).sort((a,b)=>a-b));
+    }
     expect(listed.find(s=>s.id==='birmingham-kingstanding-3')).toMatchObject({name:'Birmingham (Kingstanding) route 3',colour:'#a78bfa'});
   });
 });

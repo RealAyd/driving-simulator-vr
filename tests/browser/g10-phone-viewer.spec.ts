@@ -493,6 +493,9 @@ test('G10: a controller checked before: Done is ready straight away; on the scre
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'goodmayes','lesson');
   await unplug(page,true);
+  // (Plugged in while the place is built, when nothing is drawn and no control is read: it is seen once the place is there.)
+  await expect(page.locator('#exercise-detail')).toBeVisible({timeout:200_000});
+  await expect(page.locator('#busy')).toBeHidden({timeout:200_000});
   await expect(page.locator('#pad-screen-status')).toContainText('it drives on the screen too');
   await openSettings(page);
   await page.click('#viewer-details > summary');

@@ -98,7 +98,7 @@
       "quiet": [[-67,498,16],[-64,512,14],[-64,516,18]],
       "place": {"approach":{"pause":["stop",-67.4,498.4],"when":["fairfax-right-walker-pedestrian",-61.3,513],"frame":[20,40,4],"state":"Waiting to turn right into Fairfax Road."},"clear":{"pause":["stop",-67.4,498.4],"when":["fairfax-right-walker-pedestrian",-64.8,511.1],"frame":[30,32],"state":"Still waiting to turn right."}},
       "like": "northampton-2/merthyr-turn",
-      "names": {"Merthyr Road":"Fairfax Road","Dallington Road":"Cranmer Road"}},
+      "names": {"Look into Merthyr Road and along Dallington Road, then go: the pedestrian was across":"Look into Fairfax Road and along Cranmer Road, then go: the pedestrian was across, and the pickup and the cars past the junction are parked","Merthyr Road":"Fairfax Road","Dallington Road":"Cranmer Road"}},
     {"id": "hollow-crossing",
       "title": "Pedestrian crossing",
       "where": "Hollow Way, the signal crossing",

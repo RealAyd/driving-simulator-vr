@@ -341,7 +341,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(755,-279.6),
       quiet:[{x:746,z:-313,radius:50}],
       place:{
-        check:{pause:{kind:'stop',at:p(748.3,-313.9)},when:{actor:'pass-car',at:p(740,-325.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(748.3,-313.9)},when:{actor:'pass-car',at:p(742.1,-326.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(748.3,-313.9)},when:{actor:'pass-car',at:p(751.5,-289)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

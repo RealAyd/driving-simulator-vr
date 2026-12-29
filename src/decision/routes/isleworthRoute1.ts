@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
   'twickenham-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(705.4,-526)},when:{actor:'vangogh-car',at:p(750.5,-534.5)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Twickenham Road. The lights are green.'}},
-  'mogden-crossing':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(567.5,236.2)},when:{actor:'mogden-pedestrian',at:p(559.1,278.9)},frame:{yaw:-10,pitch:44,shift:-4},
+  'mogden-crossing':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(567.5,236.2)},when:{actor:'mogden-pedestrian',at:p(559.6,281.2)},frame:{yaw:-10,pitch:44,shift:-4},
     state:'Approaching the Mogden Lane lights on green.'}},
   // (At the line: the roundabout's island hides the car coming round until there.)
   'mogden-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(10.5,402)},when:{actor:'ring-car',at:p(-15.1,395.8)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -83,7 +83,8 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Fleming Way, right on to Worton Road',
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
       instructAt:p(241.81,-436.47),
-      starts:[{actor:'worton-car',at:p(241.81,-436.47),delay:1.5},{actor:'blue-car',at:p(241.81,-436.47),delay:0}],
+      // (The blue car sets off only as the car comes to the line, from nearer by: however late that is, it comes after the orange car has gone by.)
+      starts:[{actor:'worton-car',at:p(241.81,-436.47),delay:1.5},{actor:'blue-car',at:p(238.2,-462.3),delay:0.65}],
       endAt:p(275.7,-485.9),
       // The way out, Worton Road to the right, where the orange car comes from, and to the left. (And the Ruskin Road
       // mini-roundabout the orange car goes on round: a bus waiting at it, its front out over the give way line, was run
@@ -160,8 +161,9 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'vangogh-car',at:p(655.5,-515.1),delay:0}],
       lights:p(701.6,-527.2),lightsAll:true,
       endAt:p(720.9,-495.6),
-      // The junction, Van Gogh Close opposite, where the oncoming car comes from, and the mouth of Twickenham Road.
-      quiet:[{x:716,z:-527,radius:26},{x:750,z:-540,radius:22},{x:721,z:-505,radius:18}],
+      // The junction, Van Gogh Close opposite, where the oncoming car comes from, the mouth of Twickenham Road, and the two lanes up to the lights: a car
+      // that came in beside the learner's turned right across the front of it at the question.
+      quiet:[{x:700,z:-527,radius:26},{x:716,z:-527,radius:26},{x:750,z:-540,radius:22},{x:721,z:-505,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(674.1,-520.1)},frame:{yaw:0,pitch:20},state:'Approaching the Twickenham Road lights on green.'},
         centre:{pause:{kind:'stop',at:p(705.4,-526)},when:{actor:'vangogh-car',at:p(750.5,-534.5)},frame:{yaw:0,pitch:32},
@@ -225,15 +227,16 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Twickenham Road at the Mogden Lane lights, right into Mogden Lane over its crossing',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(558.4,168.9),
-      // (Set going as the car comes up to the lights, so they are on the crossing as it turns in, whatever traffic held it up.)
-      starts:[{actor:'mogden-pedestrian',at:p(565.2,218.4),delay:0}],
+      // (Set going well before the lights, which are red until they have stepped out: set going later, the car came to its question at a crawl.)
+      starts:[{actor:'mogden-pedestrian',at:p(558.4,168.9),delay:0}],
       lights:p(572.1,250.1),lightsAll:true,
       endAt:p(533.1,282.1),
       // (And Briar Close, just along Mogden Lane, kept quiet until the car is past it.)
       // (And the end of Summerwood Road, on until the car is past it: an everyday car turning right there stopped with its nose in the car's way.)
       quietUntil:p(234,339),
-      // The junction, the crossing on Mogden Lane, and Briar Close just along it.
-      quiet:[{x:572,z:268,radius:26},{x:559,z:279,radius:16},{x:503,z:284,radius:14},{x:248,z:335,radius:14}],
+      // The junction, the crossing on Mogden Lane, Briar Close just along it, and Twickenham Road by the lights: a car turning out that way stopped
+      // beside the queue there, in front of the learner's car.
+      quiet:[{x:563,z:228,radius:18},{x:572,z:268,radius:26},{x:559,z:279,radius:16},{x:503,z:284,radius:14},{x:248,z:335,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(558.4,168.9)},frame:{yaw:0,pitch:20},state:'Approaching the Mogden Lane lights on green.'},
         turn:{pause:{kind:'stop',at:p(567.6,277.1)},when:{actor:'mogden-pedestrian',at:p(559.35,279.8)},frame:{yaw:0,pitch:32},

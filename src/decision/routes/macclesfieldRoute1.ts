@@ -50,7 +50,11 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   start:{x:-9.6,z:59.4,headingDeg:128},
   through:pts([[8,33],[45,-200],[-60,-250],[-190,-560],[-300,-606],[-526,-70],[-370,260],[-200,225],[-20,180],[-85,-60],[-60,-265],[40,-190],[20,-100],[-17,50]]),
   parked:[{x:11.4,z:-24.9,headingDeg:5,kind:'car'},{x:9.85,z:-9,headingDeg:5,kind:'car'},{x:7.5,z:15.9,headingDeg:5,kind:'car'}],
-  shifts:[{from:p(14.4,-19.8),to:p(12.6,5.1),left:.5}],
+  // (At the lights where Park Green parts in two: over to the left, so that one behind it for the other way gets by to its own lights. A bus stood there
+  // against its tail, each waiting for the other, 50 s.)
+  shifts:[{from:p(14.4,-19.8),to:p(12.6,5.1),left:.5},{from:p(-112.5,356.2),to:p(-103.5,363),left:.5}],
+  // (The bend after the lights: a bus coming round it swung its nose into the learner's lane, and the two stood nose to nose.)
+  clear:[{x:-143,z:-322,radius:14,from:p(-84.8,-260),to:p(-150,-345)}],
   actors:[
     {id:'green-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(GREEN_LEFT_CAR)},
     {id:'hibel-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HIBEL_CROSSING_PEDESTRIAN)},

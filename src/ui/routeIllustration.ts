@@ -1,6 +1,7 @@
+import {fetchPacked} from '../assets/packed';
+
 type Point={x:number;z:number};
 type Street={centreline:readonly Point[]};
-type Summary={route_id:string;line:[number,number][]};
 
 export function drawRoute(canvas:HTMLCanvasElement,path:readonly Point[],roads:readonly Street[]=[]){
   const ctx=canvas.getContext('2d');
@@ -10,11 +11,12 @@ export function drawRoute(canvas:HTMLCanvasElement,path:readonly Point[],roads:r
     if(!Number.isFinite(x)||!Number.isFinite(z))return false;
     left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,z);bottom=Math.max(bottom,z);
   }
-  const w=canvas.width,h=canvas.height,small=w===h;
+  // (The larger one has the map's credit along its foot, a fifth of its height on a phone: the way stays clear of it.)
+  const w=canvas.width,small=w===canvas.height,h=canvas.height-(small?0:76);
   const scale=.82*Math.min(w/Math.max(1e-9,right-left),h/Math.max(1e-9,bottom-top));
   const X=(p:Point)=>w/2+(p.x-(left+right)/2)*scale;
   const Y=(p:Point)=>h/2+(p.z-(top+bottom)/2)*scale;
-  ctx.fillStyle='#091520';ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#091520';ctx.fillRect(0,0,w,canvas.height);
   ctx.lineCap='round';ctx.lineJoin='round';
   function trace(points:readonly Point[]){
     if(!points.length)return;
@@ -33,72 +35,41 @@ export function drawRoute(canvas:HTMLCanvasElement,path:readonly Point[],roads:r
   return true;
 }
 
-// Only request visible rows. Share requests within a centre, never persist coordinates.
+/** Every set's way as a small drawing: whole steps of a square, north up, made with the app (tools/routes/shapes.mjs). */
+interface Shapes{version:1;shapes:Record<string,number[]>}
+
+/** The drawings of the routes: a small one in each row that names a set, a larger one with its streets before the drive. */
 export function setupIllustrations(panel:HTMLElement){
-  const allowed=()=>document.body.classList.contains('staging-admin');
-  const pending=new Map<string,Promise<Summary[]>>();
-  let generation=0;
-  function reset(){
-    generation++;panel.hidden=true;panel.replaceChildren();
-  }
-  async function show(label:string,make:()=>{path:readonly Point[]|null;roads:readonly Street[]}){
+  function reset(){panel.hidden=true;panel.replaceChildren()}
+  function show(label:string,{path,roads}:{path:readonly Point[]|null;roads:readonly Street[]}){
     reset();
-    if(!allowed())return;
-    const token=generation;
-    try{
-      const check=await fetch('/route-maps/config.js',{method:'HEAD',cache:'no-store',credentials:'same-origin'});
-      if(!check.ok||!check.headers.get('content-type')?.includes('javascript')||!allowed()||token!==generation)return;
-      const {path,roads}=make();
-      if(!path||token!==generation)return;
-      const canvas=document.createElement('canvas');canvas.width=900;canvas.height=360;
-      if(!drawRoute(canvas,path,roads))return;
-      canvas.setAttribute('role','img');canvas.setAttribute('aria-label',label);
-      const credit=document.createElement('small');credit.textContent='© OpenStreetMap contributors';
-      panel.replaceChildren(canvas,credit);panel.hidden=false;
-    }catch{/* The drive remains available even if the illustration cannot be drawn. */}
+    const canvas=document.createElement('canvas');canvas.width=900;canvas.height=360;
+    if(!path||!drawRoute(canvas,path,roads))return;
+    canvas.setAttribute('role','img');canvas.setAttribute('aria-label',label);
+    const credit=document.createElement('small');credit.textContent='© OpenStreetMap contributors';
+    panel.replaceChildren(canvas,credit);panel.hidden=false;
   }
+  let asked:Promise<Shapes|null>|null=null;
+  // (Without them, no connection or a build with none, a row keeps its icon; the next row seen asks again.)
+  const shapes=()=>asked??=fetchPacked<Shapes>('routes/shapes.json.gz',fetch.bind(globalThis),{cache:'no-cache'}).then(s=>{if(s?.version!==1)asked=null;return asked&&s});
+  const named=(row:HTMLElement)=>row.dataset['decisionRoute']??row.dataset['mapRoute'];
   async function thumbnail(row:HTMLElement){
-    const id=row.dataset.decisionRoute??row.dataset.mapRoute;
-    if(!allowed()||!id||!/^[a-z0-9-]+-\d+$/.test(id))return;
-    const key=id.replace(/-\d+$/,'');
-    const slot=row.querySelector<HTMLElement>('.ico,.tile');
-    if(!slot||slot.querySelector('canvas'))return;
-    const epoch=accessEpoch;
-    let request:Promise<Summary[]>|undefined=pending.get(key);
-    if(!request){
-      request=fetch('/route-maps/centres/'+key+'.json',{cache:'no-store',credentials:'same-origin'})
-        .then(async res=>res.ok&&res.headers.get('content-type')?.includes('json')?(await res.json()).routes as Summary[]:[])
-        .catch(()=>[]).finally(()=>{if(pending.get(key)===request)pending.delete(key)});
-      pending.set(key,request);
-    }
-    const route=(await request)?.find((r:Summary)=>r.route_id===id);
-    if((row.dataset.decisionRoute??row.dataset.mapRoute)!==id||slot.querySelector("canvas")||!route?.line?.length||!row.isConnected||!allowed()||epoch!==accessEpoch)return;
-    const cos=Math.cos(route.line[0]![1]*Math.PI/180);
-    const canvas=document.createElement('canvas');canvas.width=canvas.height=160;
-    canvas.setAttribute('aria-hidden','true');
-    if(drawRoute(canvas,route.line.map(([lon,lat])=>({x:lon*cos,z:-lat}))))slot.append(canvas);
+    const id=named(row),slot=row.querySelector<HTMLElement>('.ico,.tile');
+    if(!id||!slot||slot.querySelector('canvas'))return;
+    const shape=(await shapes())?.shapes[id];
+    // (Another set, or drawn, meanwhile.)
+    if(!shape||named(row)!==id||slot.querySelector('canvas'))return;
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=160;canvas.setAttribute('aria-hidden','true');
+    if(drawRoute(canvas,Array.from({length:shape.length/2},(_,i)=>({x:shape[2*i]!,z:shape[2*i+1]!}))))slot.append(canvas);
   }
-  let accessEpoch=0;
-  const observer=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
-    for(const entry of entries)if(entry.isIntersecting&&allowed()){
-      observer?.unobserve(entry.target);
-      void thumbnail(entry.target as HTMLElement).catch(()=>{});
-    }
+  // (Drawn as a row comes into view: there are hundreds.)
+  const seen=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
+    for(const e of entries)if(e.isIntersecting){seen?.unobserve(e.target);void thumbnail(e.target as HTMLElement)}
   });
+  /** The rows there are now: called whenever some are added, or name another set. */
   function watch(){
-    observer?.disconnect();
-    if(allowed())document.querySelectorAll('[data-decision-route],[data-map-route]').forEach(el=>observer?.observe(el));
+    seen?.disconnect();
+    for(const row of document.querySelectorAll('[data-decision-route],[data-map-route]'))seen?.observe(row);
   }
-  let admin=allowed();
-  new MutationObserver(()=>{
-    if(admin===allowed())return;
-    admin=allowed();accessEpoch++;pending.clear();
-    if(!admin){
-      reset();
-      document.querySelectorAll('[data-decision-route] canvas,[data-map-route] canvas').forEach(c=>c.remove());
-    }
-    watch();
-  }).observe(document.body,{attributes:true,attributeFilter:['class']});
-  watch();
   return {reset,show,watch};
 }

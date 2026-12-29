@@ -32,6 +32,14 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 1.4,
- "code": "3ac13b6a1b63eee34b95b81612ccfc82ac743b90"
+ "minutes": 13.6,
+ "code": "355422e44a35c4333860e3ad8ecb383c54183314",
+ "again": {
+  "on": "81569e247",
+  "drives": [
+   "14",
+   "4",
+   "skip"
+  ]
+ }
 }

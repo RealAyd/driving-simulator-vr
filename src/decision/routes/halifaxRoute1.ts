@@ -46,6 +46,9 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:9.1,z:-4.4,headingDeg:334},
   through:pts([[100,-10],[230,52],[200,-12],[100,-17],[-90,-95],[-300,-190],[-520,-100],[-560,-20],[-480,100],[-300,150],[-150,100],[0,72],[34,52],[2,12]]),
   shifts:[{from:p(-224.0,-164.3),to:p(-246.9,-174.4),left:.5},{from:p(-343.5,178.2),to:p(-330.5,179.6),left:-0.5}],
+  // (Left into Ryecroft Lane, where Ashville Gardens comes out too: cars from both stood in the mouth, 14 in a knot, one .16 m from the car as
+  // each waited for the other.)
+  clear:[{x:-466,z:-195,radius:14,from:p(-336.6,-203.7),to:p(-467,-196.3)}],
   actors:[
     {id:'pellon-new-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PELLON_NEW_CAR)},
     {id:'pellon-new-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PELLON_NEW_PEDESTRIAN)},
@@ -348,6 +351,8 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-543.9,-35.7),
       starts:[{actor:'mini-car',at:p(-543.9,-35.7),delay:0}],
       endAt:p(-534.5,52.9),
+      // (One after another comes round from the right, and "go" was asked with one 22 m off.)
+      laneClear:true,
       quiet:[{x:-571,z:26,radius:16},{x:-559,z:1,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-554.7,-9.9)},frame:{yaw:0,pitch:22},state:'On Ryecroft Lane, the mini-roundabout ahead.'},
@@ -474,9 +479,9 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(29.7,41.8),
       quiet:[{x:14,z:68,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-44.4,83.8)},when:{actor:'stretchgate-pedestrian',at:p(12.7,65.2)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-44.8,82.2)},when:{actor:'stretchgate-pedestrian',at:p(12.7,65.2)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Stretchgate Lane.'},
-        held:{pause:{kind:'stop',at:p(-5.9,73.1)},when:{actor:'stretchgate-pedestrian',at:p(15.1,74.0)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-6.3,71.7)},when:{actor:'stretchgate-pedestrian',at:p(15.1,74.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

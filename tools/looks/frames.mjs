@@ -15,7 +15,7 @@ if(keep)fs.mkdirSync(keep,{recursive:true});
 const values=new Set([arg('--part'),out,only,keep]),ids=process.argv.slice(2).filter(a=>!a.startsWith('--')&&!values.has(a)).flatMap(a=>a.split(','));
 if(!ids.length){console.log('node tools/looks/frames.mjs <route ids|all> [--part 1/4] [--json file] [--screen upright|side] [--keep folder]');process.exit(1)}
 const E=await engine(),L=E.L;
-const {ALL_ROUTES}=await L('/src/decision/routes/index.ts'),F=await L('/src/decision/framing.ts'),{DecisionRunner}=await L('/src/decision/runner.ts'),{ringWays,routeParking}=await L('/src/decision/plan.ts');
+const {ALL_ROUTES}=await L('/src/decision/routes/index.ts'),F=await L('/src/decision/framing.ts'),{DecisionRunner}=await L('/src/decision/runner.ts'),{rightWays,ringWays,routeParking}=await L('/src/decision/plan.ts');
 const {LEARNER_CAR}=await L('/src/vehicle/kinematics.ts'),{PassingVehicle}=await L('/src/actors/passingVehicle.ts'),{ownWays}=await L('/src/actors/ownWays.ts'),{withStops}=await L('/src/decision/stopLines.ts'),{actorDefs}=await L('/src/decision/actors.ts');
 const {TrafficSignals}=E,{polesOf}=await L('/src/world/lightView.ts'),{surfaceAt,insidePolygon}=await L('/src/world/roadGeometry.ts'),{layoutCrowd,personPose}=await L('/src/world/crowd.ts');
 const rows=[],kept=[],near=(list,p,far)=>list.reduce((b,t)=>{const d=Math.hypot(t.x-p.x,t.z-p.z);return d<far&&(!b||d<b.d)?{t,d}:b},null)?.t??null;
@@ -27,11 +27,18 @@ for(const written of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id
   for(const a of actors.values())a.goneAtEnd=!r.actors.find(x=>x.id===a.id)?.parks;
   let car={x:0,z:0,heading:0,speed:0,steerAngle:0};
   const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>car,actor:id=>actors.get(id),setSignal(){},say(){},freeze(){},paused(){},finished(){},signals:()=>stops,
-    lightHead:at=>near(poles,near(stops.map(s=>s.lane),at,12)??at,14)},ringWays(P,path));
+    lightHead:at=>near(poles,near(stops.map(s=>s.lane),at,12)??at,14)},ringWays(P,path),rightWays(P,path));
   const fixed=[...F.tallThings(P,S.layout,S.signs),...F.lightsInTheWay(poles),...F.inTheWay([...S.kerb,...routeParking(r)].map(c=>({...c,height:1.5}))),...F.inTheWay(layoutCrowd(P,S.layout,S.signs).map(p=>({...personPose(p,20),out:`person-${p.id}`,halfWidth:.25,halfLength:.25,height:1.75})))];
   // (Who is where when each question comes, on a drive.)
   let come=null;
   if(process.argv.includes('--drive')){const D=await L('/tests/unit/decisionDrive.ts');come=new Map((await D.drive({},null,0,undefined,written)).pauses.map(p=>[`${p.at.challenge.id}/${p.at.stage.id}`,p]))}
+  // (For parked.mjs, in the car's frame, every 2 m: the learner's way ahead, and the way its question's road user comes, up to it.)
+  const every=(line,from,to)=>{const out=[];let d=0;for(let i=1;i<line.length;i++){const a=line[i-1],b=line[i],l=Math.hypot(b.x-a.x,b.z-a.z);for(let k=Math.max(Math.ceil(d/2)*2,Math.ceil(from/2)*2);l>0&&k<=Math.min(d+l,to);k+=2)out.push({x:a.x+(b.x-a.x)*(k-d)/l,z:a.z+(b.z-a.z)*(k-d)/l});d+=l}return out};
+  const ways=(pl,s)=>{
+    const C=Math.cos(car.heading),D=Math.sin(car.heading),own=p=>{const x=p.x-car.x,z=p.z-car.z;return {x:+(x*C+z*D).toFixed(1),z:+(-x*D+z*C).toFixed(1)}};
+    const ahead=every(path,s,s+40).map(own),who=pl.when&&r.actors.find(a=>a.id===pl.when.actor),way=who&&who.kind!=='pedestrian'?every(who.path,0,1e4).map(own):[],met=way.findIndex(p=>ahead.some(q=>Math.hypot(p.x-q.x,p.z-q.z)<2));
+    return {ahead,...(met>0?{comes:way.slice(Math.max(0,met-30),met+1)}:{})};
+  };
   r.challenges.forEach((c,ci)=>{for(const st of c.stages){
     const pl=c.place[st.id],met=come?.get(`${c.id}/${st.id}`);if(come&&!met){console.log(`${r.id} ${c.id}/${st.id}: never asked`);continue}
     runner.begin(ci);runner.stage=st.id;runner.only=null;
@@ -51,7 +58,7 @@ for(const written of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id
     const seen=F.fromCar({position:{x:car.x,y:0,z:car.z},heading:car.heading},subject,[...fixed,...F.inTheWay([...actors.values()].filter(a=>a.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,...p.size,height:1.65})))]);
     const bare=F.bareRound(P,{position:{x:car.x,y:0,z:car.z},heading:car.heading});
     const scene={subject:seen.subject,tall:seen.tall,ground:groundRound(S.place,car,surfaceAt,insidePolygon)};
-    if(keep)kept.push({route:r.id,scenario:c.id,stage:st.id,gone:!!gone,frame:pl.frame,...(pl.panel?{panel:pl.panel}:{}),subject:seen.subject,tall:seen.tall,ground:scene.ground.cells});
+    if(keep)kept.push({route:r.id,scenario:c.id,stage:st.id,safe:st.safe,...(/^moving off/i.test(c.title)?{off:true}:{}),...ways(pl,s),gone:!!gone,frame:pl.frame,...(pl.panel?{panel:pl.panel}:{}),subject:seen.subject,tall:seen.tall,ground:scene.ground.cells});
     for(const [name,{w,h,free}] of Object.entries(screens(pl.panel))){
       if(only&&only!==name)continue;
       const usual=lens(w,h),t0=performance.now(),shot=F.frameQuestion(pl.frame,seen.subject,free,usual,seen.tall,bare),ms=Math.round(performance.now()-t0),use=shot??F.ownShot(pl.frame),l=F.lensOf(use,usual),e=F.shotEye(use),at=seen.subject.at,[lo,hi]=seen.subject.up??[.1,1.6];

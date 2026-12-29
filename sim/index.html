@@ -472,14 +472,16 @@ body.decision #touch-controls,body.decision #steer-buttons,body.decision #hud-ce
 #pause-from{justify-content:center;margin:4px 0 8px}
 #skip-ahead,#watch-bar{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5}
 #skip-ahead,#watch-bar .hud-panel{padding:14px 26px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer}
+#skip-ahead:disabled{opacity:.45;cursor:default}
 #watch-bar{display:flex;gap:10px}#watch-bar[hidden]{display:none}#watch-bar .hud-panel{position:static}
 #watch-speed{font-variant-numeric:tabular-nums}#watch-speed[aria-pressed="true"]{background:#0f766e;border-color:var(--accent)}
 #skip-fade{position:absolute;inset:0;background:#05070d;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}#skip-fade.on{opacity:1}
 #decision-expand{position:absolute;left:var(--sl);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:0 14px 14px 0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 #decision-expand[hidden]{display:none}
 #gap-label{position:absolute;left:0;top:0;padding:3px 9px;border-radius:999px;background:rgba(15,23,42,.88);color:#fff;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;border:2px solid #fbbf24;z-index:3}
-#gap-label.off::after{display:none}
 #gap-label::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:14px;margin-left:-1px;background:#fbbf24}
+#gap-label.under::after{top:auto;bottom:100%}
+#gap-label.off::after{display:none}
 body.spots #hud-task{visibility:hidden}
 .spot-pin{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:#0f172a;color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none;z-index:3}
 .spot-pin::after{content:'';position:absolute;left:50%;top:100%;width:3px;height:18px;margin-left:-1.5px;background:#fff}
@@ -797,17 +799,25 @@ body.watching #touch-controls,body.watching #steer-buttons,body.watching #view-b
 #screen-start.sheet .detail{display:flex;flex-direction:column;gap:10px}
 #screen-start.sheet .detail-main,#screen-start.sheet .detail-side{display:contents}
 #screen-start.sheet #exercise-back{order:1;align-self:flex-start}#screen-start.sheet #exercise-title{order:2;margin:0!important}
-#drive-map{order:3;position:relative;overflow:hidden;border-radius:16px;border:1px solid #304354;flex:none}
-#drive-map canvas{display:block;width:100%;height:auto}
+/* (Never so high that Start is out of sight: a phone held sideways.) */
+#drive-map{order:3;position:relative;overflow:hidden;border-radius:16px;border:1px solid #304354;background:#091520;flex:none;width:100%}
+#drive-map canvas{display:block;width:100%;height:auto;max-height:26vh;object-fit:contain}
 #drive-map small{position:absolute;bottom:0;right:0;background:#091520db;color:#cbd5e1;padding:2px 6px;font-size:10px;border-radius:6px 0 0}
-body:not(.staging-admin) #drive-map,.choice .ico:has(canvas) svg,.learn-row .tile:has(canvas) svg{display:none}
+#drive-map[hidden],.choice .ico:has(canvas) svg,.learn-row .tile:has(canvas) svg{display:none}
 .choice .ico canvas,.learn-row .tile canvas{width:100%;height:100%;display:block;border-radius:inherit}
 .choice .ico:has(canvas){width:56px;height:56px}
+/* Test Route Scenarios: a block for each test centre, its routes side by side under its name. */
+#decision-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px 16px;align-items:start}
+#decision-list section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+#decision-list section[hidden]{display:none}
+#decision-list h2{grid-column:1/-1;margin:0;font-size:16px;font-weight:700;letter-spacing:-.005em}
+#decision-list .choice{padding:8px 10px;gap:10px}
 #screen-start.sheet #lesson-list,#screen-start.sheet #lesson-back{order:3}
 #screen-start.sheet #run-modes{order:4}#screen-start.sheet #start-practice,#screen-start.sheet #start-watch{order:5}#screen-start.sheet #session-note,#screen-start.sheet #pad-screen-status{order:6}
-#screen-start.sheet #intro-option,#screen-start.sheet #see-place{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet .brief-links{order:9}
+#screen-start.sheet #intro-option,#screen-start.sheet #see-place{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet .brief-links,#screen-start.sheet #set-notice{order:9}
 #screen-start.sheet #drive-settings{order:10}
 .brief-links{display:flex;flex-wrap:wrap;gap:4px 20px}
+.set-notice{margin:0;font-size:13px;line-height:1.5;color:var(--soft)}
 /* Closed: the heading and the first three lines of the first paragraph; More opens the rest. */
 #screen-start.sheet #exercise-briefing:not(.open)>:nth-child(n+3){display:none}
 #screen-start.sheet #exercise-briefing:not(.open)>p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
@@ -965,7 +975,8 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
 #home-main .mc-guided .mc-ico{color:#c3aaff}
 #home-main .tile:has(canvas){width:68px;height:68px}
 #home-main .tile canvas{width:100%;height:100%;border-radius:12px}
-#home-main .tile:has(canvas) svg,#home-main:not(:has(.tile canvas)) .dash-credit{display:none}
+#home-main .tile:has(canvas) svg,#home-main:not(:has(.tile canvas)) .dash-credit,#drive-pane:not(:has(.tile canvas)) .dash-credit{display:none}
+#decision-tests .dash-credit{display:block;margin:-4px 2px 10px;text-align:right}
 #home-routes{grid-column:1/-1;margin:-6px 0;justify-content:flex-start}
 .dash-credit{color:var(--soft);font-size:11px}
 @media(max-width:360px){#home-main .mode-card{padding:10px}#home-main .mode-card b{font-size:15px}#home-main .tile:has(canvas){width:46px;height:46px}}
@@ -1089,6 +1100,7 @@ start();
           <button id="drive-choose" type="button" class="next-up"><span class="next-up-txt"><small>Your test centre</small><b>Choose your test centre</b></span><span class="next-up-go">Choose</span></button>
           <div id="drive-centre" class="centre-card" hidden><span class="centre-txt"><small>Your test centre</small><b id="drive-centre-name"></b><span id="drive-centre-detail"></span></span><button id="drive-change" type="button" class="link">Change</button></div>
           <div id="drive-actions" class="learn-list" role="list"></div>
+          <small class="dash-credit">© OpenStreetMap contributors</small>
           <h2 class="group">More</h2><div id="drive-more" class="learn-list" role="list"></div>
         </div>
         <div id="drive-picker" hidden>
@@ -1146,7 +1158,8 @@ start();
       <div id="decision-tests" hidden>
       <div class="search-row"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="decision-query" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Test centre" aria-label="Test centre"></div>
       <p id="decision-none" class="unit" role="status" hidden>No test centre by that name yet</p>
-      <div id="decision-list" class="choices"></div>
+      <small class="dash-credit">© OpenStreetMap contributors</small>
+      <div id="decision-list"></div>
       </div>
       <div id="drills" hidden>
       <h2 class="group">Drills</h2>
@@ -1173,9 +1186,10 @@ start();
         </div>
         <div class="detail-side">
       <div id="run-modes" class="mode-switch run-modes" role="group" aria-label="What to drive" hidden><button type="button" data-run="lesson">Lesson</button><button type="button" data-run="free">Free drive</button><button type="button" data-run="test">Mock test</button></div>
-          <button id="start-practice" class="primary" type="button">Start practice</button>
+          <button id="start-practice" class="primary" type="button" aria-describedby="set-notice">Start practice</button>
           <div id="start-from" class="start-from" role="group" aria-label="Start at scenario" hidden></div>
           <button id="start-watch" type="button" class="wide" hidden>Watch first</button>
+          <p id="set-notice" class="set-notice" hidden></p>
           <p id="session-note" class="unit session-note" hidden></p>
           <p id="pad-screen-status" class="unit" role="status" hidden></p>
       <div id="intro-option" class="intro-option" hidden>

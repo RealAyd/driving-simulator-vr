@@ -48,6 +48,8 @@ export const CHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:177.7,z:201,headingDeg:317},
   through:pts([[72.5,95.8],[-79.0,-53.0],[-180.0,15.0],[-318.0,180.0],[-500.0,248.0],[-790.0,229.0],[-1086.0,497.0],[-1150.0,620.0],[-990.0,601.0],[-576.0,298.0],[-310.0,134.0],[-180.0,15.0],[-40.0,-20.0],[72.5,95.8],[224.0,232.0]]),
   shifts:[{from:p(-900.9,303.0),to:p(-917.4,319.1),left:.5}],
+  // (On the way back down Dunkirk Way: a cyclist who came in ahead there was followed to the last lights, and the question came with the car standing.)
+  clear:[{x:-600,z:305,radius:42,from:p(-989.7,598.3),to:p(-557.1,282.7)}],
   actors:[
     {id:'chester-gates-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHESTER_GATES_PEDESTRIAN)},
     {id:'oncoming-car',name:'grey car',colour:'#9ca3af',speed:10,path:pts(ONCOMING_CAR)},

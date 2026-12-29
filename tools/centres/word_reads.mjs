@@ -17,7 +17,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {engine,cumOf,project,dist} from './draft/lib.mjs';
 
-const RAD=180/Math.PI,wrap=d=>((d+540)%360)-180,r0=Math.round,plain=t=>t.normalize('NFD').replace(/\p{M}/gu,'').replace(/\bSaint\b/g,'St').replace(/’/g,"'").toLowerCase().replace(/^the /,'').replace(/(.)\1+/g,'$1');
+const RAD=180/Math.PI,wrap=d=>((d+540)%360)-180,r0=Math.round,plain=t=>t.normalize('NFD').replace(/\p{M}/gu,'').replace(/\bSaint\b/g,'St').replace(/’/g,"'").replace(/^the /i,'').replace(/(.)\1/g,'$1').toLowerCase();
 const COLOURS='silver|grey|white|black|blue|red|green|yellow|orange|brown|purple|beige|gold|maroon|pink',NAMED=new RegExp(`\\b(${COLOURS}) (car|van|lorry|bus|taxi)\\b`,'g');
 /** Metres to the side of the way the car faces (+ right) and ahead of it, and the bearing (degrees, + right). */
 export function seen(car,q){const dx=q.x-car.x,dz=q.z-car.z,f={x:Math.sin(car.heading),z:-Math.cos(car.heading)};const ahead=dx*f.x+dz*f.z,right=-dx*f.z+dz*f.x;return {ahead,right,bearing:Math.atan2(right,ahead)*RAD,far:Math.hypot(dx,dz)}}

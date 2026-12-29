@@ -7,7 +7,7 @@ import {
 import {degToRad,type Location,type Road,type Vec2} from '../contracts';
 import {rotationYFromHeading} from '../engine/babylonAdapter';
 import type {QualityProfile} from '../engine/quality';
-import {ISLAND_KERB,pointAtAlong,roadHalfWidth} from './roadGeometry';
+import {ISLAND_KERB,pointAtAlong} from './roadGeometry';
 import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
 import {paintSteps,type Marking} from './roadPaint';
@@ -227,12 +227,7 @@ export function* worldSteps(scene:Scene,location:Location,quality:QualityProfile
   }
   else{
     // A large area: the roads in 200 m cells, each cell's merged per material, built only near the car.
-    const box=(road:Road)=>{
-      const m=roadHalfWidth(road)+Math.max(road.pavementWidth,...(road.pavementProfile??[]).flatMap(p=>[p.left,p.right]))+1;
-      const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z);
-      return {road,i0:Math.floor((Math.min(...xs)-m)/ROAD_CELL),i1:Math.floor((Math.max(...xs)+m)/ROAD_CELL),j0:Math.floor((Math.min(...zs)-m)/ROAD_CELL),j1:Math.floor((Math.max(...zs)+m)/ROAD_CELL)};
-    };
-    const boxes=location.roads.map(box),keys=new Set<string>();
+    const boxes=location.roads.map(road=>({road,...roadGround.squares(road,ROAD_CELL)})),keys=new Set<string>();
     for(const b of boxes)for(let i=b.i0;i<=b.i1;i++)for(let j=b.j0;j<=b.j1;j++)keys.add(`${i},${j}`);
     roads=new CellStream(ROAD_CELL,keys,function*(key){
       // (A step for each road in the cell, and one for each material's merged mesh.)
@@ -332,7 +327,7 @@ export function* worldSteps(scene:Scene,location:Location,quality:QualityProfile
   for(const m of roadPaint.markings){
     // (The lines at lights are drawn with the lights, but for a crossing's own; the bays' with the car park.)
     if(m.kind==='bay'||m.kind==='lights'&&!m.id.endsWith('-lines'))continue;
-    strokes(m,m.kind==='school'?yellow:m.kind==='crossing'?kerb:white,paint);
+    strokes(m,m.kind==='school'?yellow:white,paint);
     if(m.words)legend(m.words.text,m.words.text==='STOP'?'#f4f4f0':'#f2c21e',m.words.at,m.words.heading,m.y,m.words.width,m.words.height);
   }
 
