@@ -84,6 +84,8 @@ const RECENT=3;
 /** A junction this near the last one is one with it to the car (metres). Turned by more than this over the two, or by one sharp turn
  * (radians; 150 and 112 degrees), whether it gets round is looked into. */
 const ONE_AFTER=16,HAIRPIN=2.6,SHARP=1.95;
+/** And by one turn of this much (100 degrees) from one one-way road to another: round the tip where a road splits in two. */
+const ROUND_TIP=1.75;
 /** A road square across the car's way counts as this much further off (metres): locate, `along`. */
 const ASKEW=6;
 /** Driving a start leaves before the first junction (metres). */
@@ -574,10 +576,12 @@ export class RoadNetwork{
     if(b.into&&this.links){const p=pointAtAlong(o.road,o.from),q=pointAtAlong(o.road,Math.max(0,Math.min(len(o.road),o.from+o.dir*20)));if(Math.abs(turnAngle(b.into,{x:q.x-p.x,z:q.z-p.z}))>U_TURN)return false}
     const soon=Math.abs(d.along-pos.along)<ONE_AFTER;
     const gets=()=>canTurn([...soon&&b.leg?[b.leg]:[],{road:pos.road,dir:pos.dir,from:pos.along,to:d.along},{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]);
+    const halves=pos.road.oneway&&o.road.oneway;
     // (Round a mini and back the way it came, off by the other half of a split road: its corner can be too tight. Hendon, Lismore Boulevard. A bigger
     // one is gone right round: there is room.)
-    if(d.roundabout)return !this.hardBy(d.at,pos,o)&&(!pos.road.oneway||!o.road.oneway||Math.abs(o.angle)<=SHARP||!!this.bigRing(d.at)||gets());
-    if(Math.abs((soon?b.swing:0)+o.angle)<=HAIRPIN&&Math.abs(o.angle)<=SHARP)return true;
+    if(d.roundabout)return !this.hardBy(d.at,pos,o)&&(!halves||Math.abs(o.angle)<=SHARP||!!this.bigRing(d.at)||gets());
+    // (At the tip of a split road the car went over the pavement, turned by 105 degrees. Hartlepool, Church Street.)
+    if(Math.abs((soon?b.swing:0)+o.angle)<=HAIRPIN&&Math.abs(o.angle)<=(halves?ROUND_TIP:SHARP))return true;
     return gets();
   }
 

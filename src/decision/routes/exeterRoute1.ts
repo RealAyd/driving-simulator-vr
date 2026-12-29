@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'thorverton-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(152.8,12.4)},when:{actor:'thorverton-right-car',at:p(118.2,-29.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'thorverton-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(152.8,12.4)},when:{actor:'thorverton-right-car',at:p(132.4,-7.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Thorverton Road, at the edge of Silverton Road.'}},
   'hennock-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-275.2,-290.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Hennock Road East. They are red.'}},
@@ -67,10 +67,10 @@ export const EXETER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(234.6,-40.1),
       starts:[{actor:'thorverton-right-car',at:p(234.6,-40.1),delay:0}],
       endAt:p(118.3,-27.0),
-      quiet:[{x:153,z:12,radius:18},{x:118,z:-29,radius:14}],
+      quiet:[{x:153,z:12,radius:18},{x:132,z:-7,radius:14},{x:118,z:-29,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(168.2,3.2)},frame:{yaw:0,pitch:22},state:'On Thorverton Road, Silverton Road ahead.'},
-        line:{pause:{kind:'stop',at:p(152.8,12.4)},when:{actor:'thorverton-right-car',at:p(118.2,-29.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(152.8,12.4)},when:{actor:'thorverton-right-car',at:p(132.4,-7.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(152.8,12.4)},when:{actor:'thorverton-right-car',at:p(151.2,24.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[

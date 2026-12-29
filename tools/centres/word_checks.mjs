@@ -26,6 +26,7 @@
 // - still: the car hardly moves between two scenarios, or in the whole route.
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {asAsked,askedKit} from './asked.mjs';
 import {engine,cumOf,at,project,dist,roadAt,hdg,sceneFeatures} from './draft/lib.mjs';
 
 const r0=Math.round,wrap=d=>((d+540)%360)-180,one=d=>((d%360)+360)%360;
@@ -44,8 +45,8 @@ const PAST=35,BEFORE=55;
 /** Waiting to turn right, the car stands no further than this short of where it starts to turn (metres). */
 const TURN_SHORT=13;
 /** With this long before the road user comes (seconds), there was time to go: right across oncoming traffic, out to the left,
- * out to the right. The app brings it nearer by NEARER in two drives of three. */
-const TIME={across:5,left:7,right:8},NEARER=.7;
+ * out to the right. Counted from where the app asks it (asked.mjs). */
+const TIME={across:5,left:7,right:8};
 
 /** Every time the way passes within `near` of a point (one for each pass), or the nearest it comes. */
 function passes(path,cum,p,near=7){
@@ -163,13 +164,13 @@ export function wordChecks(E,route,place,path,mouths,app){
     // Who a wait is about: coming, and near enough to wait for; and out of the way when the answer is to go.
     for(const st of c.stages){
       const pl=c.place[st.id],who=pl.when&&route.actors.find(a=>a.id===pl.when.actor);if(!who||pl.pause.kind!=='stop')continue;
-      const s=w[st.id],Q0=at(path,cum,s),way=app.samples(path,s,s+45),wc=cumOf(who.path),is=project(who.path,wc,pl.when.at)?.s??0,foot=who.kind==='pedestrian';
+      const s=w[st.id],Q0=at(path,cum,s),way=app.samples(path,s,s+45),wc=cumOf(who.path),is=project(who.path,wc,app.asked.challenges[n].place[st.id].when.at)?.s??0,foot=who.kind==='pedestrian';
       if(st.safe==='wait'&&!foot){
         const m=app.metresToMeet(way,who.path,is);
         if(m===null&&!(moving&&project(who.path,wc,Q0,is)?.d<4))flag('never',`${st.id}: the car waits for the ${who.name}, which never comes near its way${app.metresToMeet(way,who.path,0)===null?'':', or is past it by then'}`);
         else if(m!==null&&!lights&&!round&&!moving&&!pull&&!walk){
-          const t=NEARER*m/who.speed,kind=/emerg|leaving/i.test(c.title)?(signal??'right'):signal==='right'?'across':null;
-          if(kind&&t>TIME[kind])flag('time',`${st.id}: the car waits for the ${who.name}, ${(m/who.speed).toFixed(1)} s away (${t.toFixed(1)} s once brought nearer): time to go`);
+          const t=m/who.speed,kind=/emerg|leaving/i.test(c.title)?(signal??'right'):signal==='right'?'across':null;
+          if(kind&&t>TIME[kind])flag('time',`${st.id}: the car waits for the ${who.name}, ${t.toFixed(1)} s away as the app asks it: time to go`);
         }
       }
       if(st.safe==='go'){
@@ -217,7 +218,7 @@ export function wordChecks(E,route,place,path,mouths,app){
         flag('road',`${st.id}: the words have the ${who.name} on ${said}; it is on ${[...roads].join(', ')}`);break;
       }
       if(st.safe==='wait'&&c.place[st.id].pause.kind==='stop'){
-        const s=w[st.id],Q=at(path,cum,s),b=wrap(hdg(pl.when.at.x-Q.x,pl.when.at.z-Q.z)-head(s)),m=/from (?:your |the )?(left|right)/i.exec(words);
+        const s=w[st.id],Q=at(path,cum,s),at_=app.asked.challenges[n].place[st.id].when.at,b=wrap(hdg(at_.x-Q.x,at_.z-Q.z)-head(s)),m=/from (?:your |the )?(left|right)/i.exec(words);
         if(m&&Math.abs(b)>30&&Math.abs(b)<150&&(b>0?'right':'left')!==m[1].toLowerCase())flag('side',`${st.id}: the words say from the ${m[1].toLowerCase()}; it is ${r0(Math.abs(b))}° to the ${b>0?'right':'left'}`);
       }
     }
@@ -246,9 +247,9 @@ export function wordChecks(E,route,place,path,mouths,app){
 }
 
 /** What the app itself works with, as wordChecks takes it. */
-export async function appOf(E,route,path){
+export async function appOf(E,route,place,path){
   const {metresToMeet,samples}=await E.L('/src/decision/gap.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts');
-  return {metresToMeet,samples,points:placeRoutePoints(route,path)};
+  return {metresToMeet,samples,points:placeRoutePoints(route,path),asked:asAsked(await askedKit(E),place,route,path)};
 }
 /** The give way and stop lines of a scene, as wordChecks takes them. */
 export async function mouthsOf(E,place){
@@ -265,7 +266,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
   for(const route of routes){
     const app=full?await E.loadScene(route):null,place=app?.place??E.loadRoads(route),path=E.decisionPath(place,route,app?.keepClear??[]);
     if(!path){console.log(`${route.id}: no way`);continue}
-    const list=wordChecks(E,route,place,path,await mouthsOf(E,place),await appOf(E,route,path));found+=list.length;
+    const list=wordChecks(E,route,place,path,await mouthsOf(E,place),await appOf(E,route,place,path));found+=list.length;
     for(const f of list)console.log(`${f.route} ${f.challenge} [${f.kind}] ${f.text}`);
     if(json)fs.appendFileSync(json,list.map(f=>JSON.stringify(f)+'\n').join(''));
   }

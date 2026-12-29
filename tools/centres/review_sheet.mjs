@@ -7,6 +7,7 @@
 // (ROAD and WHO for the names), and the sheets give its number and the names used.
 //
 // The words are the route's; everything after "map:" and "who:" is measured from the scene and the planned way.
+import {asAsked,askedKit} from './asked.mjs';
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {engine,cumOf,at,project,dist,roadAt,hdg,sceneFeatures} from './draft/lib.mjs';
@@ -14,7 +15,7 @@ import {engine,cumOf,at,project,dist,roadAt,hdg,sceneFeatures} from './draft/lib
 /** What a sheet is worked out with; `E`: draft/lib.mjs's engine, or the set builder's own. */
 export async function sheetKit(E){
   const [{samples,metresToMeet},{prepareRoundabouts},{placeRoutePoints}]=await Promise.all(['/src/decision/gap.ts','/src/world/roundabouts.ts','/src/decision/routePoints.ts'].map(p=>E.L(p)));
-  return {E,samples,metresToMeet,prepareRoundabouts,placeRoutePoints};
+  return {E,samples,metresToMeet,prepareRoundabouts,placeRoutePoints,...await askedKit(E)};
 }
 
 const r0=Math.round,wrap=d=>((d+540)%360)-180;
@@ -39,9 +40,9 @@ const side=b=>Math.abs(b)<25?'ahead':Math.abs(b)>155?'behind':b>0?(b>110?'behind
 
 /** A route's sheet, and each thing in it to look at with its scenario. `path`: its way, where that is planned already;
  * `numbered`: each different marking by its number in sets.md. */
-export async function sheet({E,samples,metresToMeet,prepareRoundabouts,placeRoutePoints},route,{path:planned=null,scene=null,numbered=false}={}){
+export async function sheet({E,samples,metresToMeet,prepareRoundabouts,placeRoutePoints,...lines},route,{path:planned=null,scene=null,numbered=false}={}){
   const id=route.id,{place:asMapped,keepClear}=scene??await E.loadScene(route),place=prepareRoundabouts?.(asMapped)??asMapped,found=[];
-  const path=planned??E.decisionPath(asMapped,route,keepClear),cum=cumOf(path),F=sceneFeatures(E,asMapped);
+  const path=planned??E.decisionPath(asMapped,route,keepClear),cum=cumOf(path),F=sceneFeatures(E,asMapped),asked=asAsked(lines,asMapped,route,path);
   const stops=(asMapped.furniture??[]).filter(f=>f.kind==='bus-stop');
   const known=new Set(asMapped.roads.map(r=>r.name).filter(Boolean));
   const road=s=>roadAt(asMapped.roads,at(path,cum,s))?.road,head=s=>{const q=at(path,cum,s);return hdg(q.dx,q.dz)};
@@ -101,7 +102,7 @@ export async function sheet({E,samples,metresToMeet,prepareRoundabouts,placeRout
       const pl=c.place[st.id],q=pl.pause.at,sQ=project(path,cum,q,sI-5,sE+20).s,Q=at(path,cum,sQ),hQ=hdg(Q.dx,Q.dz);
       const who=pl.when&&route.actors.find(a=>a.id===pl.when.actor);let line='';
       if(who){
-        const w=pl.when.at,b=wrap(hdg(w.x-Q.x,w.z-Q.z)-hQ),pc=cumOf(who.path),along=project(who.path,pc,w).s;
+        const w=asked.challenges[n].place[st.id].when.at,b=wrap(hdg(w.x-Q.x,w.z-Q.z)-hQ),pc=cumOf(who.path),along=project(who.path,pc,w).s;
         const meet=metresToMeet(samples(path.map(v=>({x:v.x,z:v.z})),sQ,Math.max(sE,sQ+35)),who.path,along),t=meet===null?null:meet/who.speed;
         const facing=wrap(hdg(...(({dx,dz})=>[dx,dz])(at(who.path,pc,along)))-hQ);
         line=` | who: ${who.name}, ${r0(dist(w,Q))} m ${side(b)}, on ${nameOf(roadAt(asMapped.roads,w)?.road)}, ${Math.abs(facing)<45?'going the car\'s way':Math.abs(facing)>135?'coming towards it':facing>0?'going left to right':'going right to left'}, ${t===null?'no longer meets the car\'s way':`${t.toFixed(1)} s from the car's way`}`;

@@ -15,7 +15,7 @@ const DT=1/30;
 async function stand(at:{on:number;side?:number;turned?:number;why?:string},options:{red?:boolean;moves?:boolean;idle?:boolean;redAt?:number}={}){
   const fd=await openFreeDrive('Ayr'),start=fd.start,h=start.heading,f={x:Math.sin(h),z:-Math.cos(h)},pose={position:{...start.position},heading:h};
   const traffic=new Traffic(fd.place,{count:1,parked:[],learner:()=>({pose,speed:0}),seed:1});
-  const inner=traffic as unknown as {drivers:Array<{car:TrafficCar;why?:string;backing?:unknown;yieldTo?:unknown}>;learnerQueued:boolean;learnerIdle:number;clearJam(l:object,f:object,atRed:boolean,dt:number,redAt?:number):void},d=inner.drivers[0]!;
+  const inner=traffic as unknown as {drivers:Array<{car:TrafficCar;why?:string;backing?:unknown;yieldTo?:unknown}>;learnerQueued:boolean;learnerIdle:number;time:number;clearJam(l:object,f:object,atRed:boolean,dt:number,redAt?:number):void},d=inner.drivers[0]!;
   const put=()=>{const {on,side=0,turned=180}=at;d.car.pose={position:{x:pose.position.x+f.x*on-f.z*side,y:0,z:pose.position.z+f.z*on+f.x*side},heading:h+turned*Math.PI/180};d.car.speed=0;d.backing=d.yieldTo=undefined;d.why=at.why??'kept off'};
   d.car.visible=true;inner.learnerQueued=!!options.red;
   const asked:Array<{at:number;gone:boolean}>=[],was=traffic.retire.bind(traffic);let time=0;
@@ -24,16 +24,22 @@ async function stand(at:{on:number;side?:number;turned?:number;why?:string},opti
     put();
     if(options.moves&&time>20&&time<20+DT*1.5)pose.position={...pose.position,x:pose.position.x+f.x*6,z:pose.position.z+f.z*6};
     if(options.idle)inner.learnerIdle=time;
+    inner.time=time;
     inner.clearJam({pose,speed:0},f,!!options.red,DT,options.redAt);
   }
   return asked;
 }
 
-it('one nose to nose with the learner first makes way, and is gone by JAM_AFTER',async()=>{
+/** How long one that can get no further out of the way is asked before it goes in view (seconds). */
+const LAST_RESORT=30;
+
+it('one nose to nose with the learner makes way, and is gone in view only where that has not helped for half a minute',async()=>{
   const asked=await stand({on:7});
   expect(asked[0]).toEqual({at:RETIRE_AFTER,gone:false});
   expect(asked.at(-1)!.gone).toBe(true);
-  expect(asked.at(-1)!.at).toBeLessThanOrEqual(JAM_AFTER);
+  const after=asked.at(-1)!.at-asked[1]!.at;
+  expect(after).toBeGreaterThanOrEqual(LAST_RESORT);
+  expect(after).toBeLessThanOrEqual(LAST_RESORT+5);
   expect(asked.slice(0,-1).some(a=>a.gone)).toBe(false);
   // Nor does one turning across in front of the learner, stopped for them, stay for good.
   expect((await stand({on:4,side:1,turned:110,why:'learner'})).at(-1)!.gone).toBe(true);
@@ -53,7 +59,7 @@ it('nor does anyone else stand for good ahead of a learner who has stood long, w
     const asked=await stand(at,{idle:true,...options});
     // (Asked first as the learner has stood JAM_AFTER, and first to make way.)
     expect(asked[0]!.at,name).toBeGreaterThanOrEqual(JAM_AFTER);expect(asked[0]!.gone,name).toBe(false);
-    expect(asked.at(-1)!.gone,name).toBe(true);expect(asked.at(-1)!.at,name).toBeLessThanOrEqual(JAM_AFTER+20);
+    expect(asked.at(-1)!.gone,name).toBe(true);expect(asked.at(-1)!.at,name).toBeLessThanOrEqual(JAM_AFTER+20+LAST_RESORT);
   }
   for(const [name,at,options] of [
     ['at its red light',{on:7,turned:0,why:'lights'},{}],['the learner at its own, one beyond the line',{on:7,turned:90,why:'junction busy'},{red:true,redAt:3}],['behind the learner',{on:-7,turned:0,why:'dead end'},{}],['a way off',{on:14,why:'dead end'},{}]
