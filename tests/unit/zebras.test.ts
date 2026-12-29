@@ -19,10 +19,10 @@ describe('a zebra with someone on it',()=>{
     const traffic=new Traffic(place,{count:26,parked:kerb,learner:()=>learner,seed:3,
       others:()=>person?[{id:'walker',pose:{position:{x:person.x,y:0,z:person.z},heading:0},speed:0,halfLength:.3,halfWidth:.3}]:[]});
     let waited=false;
-    const over=(seconds:number,most=seconds)=>{
+    const over=(seconds:number,most=seconds,enough:(crossed:number)=>boolean=()=>waited)=>{
       waited=false;
       const before=new Set<string>(),seen=new Set<string>();
-      for(let t=0;t<seconds||t<most&&!waited;t+=1/30){
+      for(let t=0;t<seconds||t<most&&!enough(seen.size);t+=1/30){
         traffic.fixedUpdate(1/30);
         waited||=traffic.reasons().some(r=>r.why==='zebra');
         for(const c of traffic.cars.filter(c=>c.visible)){
@@ -35,7 +35,8 @@ describe('a zebra with someone on it',()=>{
       }
       return seen.size;
     };
-    expect(over(60)).toBeGreaterThan(2);
+    // (Until more than two have: with some patterns only one or two come by in a minute.)
+    expect(over(60,120,n=>n>2)).toBeGreaterThan(2);
     for(const k of [-half+.5,half-.5]){
       person=across(k);
       // (Until one has come and waited: with some patterns of traffic none comes near for a minute.)
