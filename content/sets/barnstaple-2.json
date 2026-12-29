@@ -98,7 +98,7 @@
       "quiet": [[-389,-137,14],[-415,-107,22],[-344,-191,16]],
       "place": {"approach":{"pause":["stop",-389,-136.8],"when":["upcott-right-car",-415.4,-106.8],"frame":[-10,40,-4],"state":"Waiting to turn right into Upcott Avenue."},"clear":{"pause":["stop",-389,-136.8],"when":["upcott-right-car",-384.1,-145.5],"frame":[40,32],"state":"Still waiting to turn right."}},
       "like": "islay-island-1/hawthorn-right",
-      "names": {"blue car":"black car","Hawthorn Lane":"Upcott Avenue"}},
+      "names": {"Check Hawthorn Lane is clear, then turn: the blue car had gone by":"Check Upcott Avenue is clear, then turn: the black car had gone by, and the grey and blue cars ahead are parked","blue car":"black car","Hawthorn Lane":"Upcott Avenue"}},
     {"id": "upcott-left-walker",
       "turn": "left",
       "title": "Left turn, someone crossing the side road",

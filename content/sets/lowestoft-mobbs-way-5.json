@@ -27,7 +27,7 @@
       "quiet": [[395,123,14],[388,84,22],[396,234,16]],
       "place": {"approach":{"pause":["stop",394.8,123.4],"when":["woods-loke-west-right-car",387.9,84],"frame":[-10,40,-4],"state":"Waiting to turn right into Woods Loke West."},"clear":{"pause":["stop",394.8,123.4],"when":["woods-loke-west-right-car",398.4,131.9],"frame":[40,32],"state":"Still waiting to turn right."}},
       "like": "islay-island-1/hawthorn-right",
-      "names": {"blue car":"silver car","Hawthorn Lane":"Woods Loke West"}},
+      "names": {"Check Hawthorn Lane is clear, then turn: the blue car had gone by":"Check Woods Loke West is clear, then turn: the silver car had gone by, and the blue car ahead is parked","blue car":"silver car","Hawthorn Lane":"Woods Loke West"}},
     {"id": "orwell-left",
       "turn": "left",
       "title": "Emerging, left turn",
