@@ -223,7 +223,7 @@ interface Driver{
   /** When it last backed for the learner of itself, and how often before then while that one stood where it was. */
   madeRoom?:{at:number;times:number};
   /** Asked to make way for the learner's car, and when; and to turn off once out of its sight. */
-  asked?:number;/** First asked again (time). */askedSince?:number|undefined;leaving?:boolean;
+  asked?:number|undefined;/** First asked again (time). */askedSince?:number|undefined;leaving?:boolean;
   /** The road's end it has stood long enough at for the learner on its way to a parked van to go by first. */
   waitedOut?:Leg;
   /** Giving way at its line now to the learner on its way to one. */
@@ -3825,7 +3825,7 @@ export class Traffic implements SimModule{
         // (Going, but not over the line yet, and someone comes who was not in sight as it decided: it stops there after all.)
         if(mouth&&d.atLine==='going'&&!d.waved){
           const toLine=remaining-Math.abs((d.leg.endAlong??0)-mouth.lineAlong)-car.halfLength;
-          if(toLine>car.speed*car.speed/(2*BRAKE)&&this.mainRoadComing(d,mouth.main,mouth.point,learner))d.atLine=mouth.kind==='stop'&&car.speed<.15?'stopped':undefined;
+          if(toLine>car.speed*car.speed/(2*BRAKE)&&this.mainRoadComing(d,mouth.main,mouth.point,learner,true))d.atLine=mouth.kind==='stop'&&car.speed<.15?'stopped':undefined;
         }
         // (So for one turning right off its road: held up before the turn by another, it went on all the same, across the learner's bows.
         // Tolworth 3, a cycle, the learner 9 m off at 11 m/s.)
@@ -4442,10 +4442,10 @@ export class Traffic implements SimModule{
         // waited, and began again, every four seconds for ever.)
         if(d.faceOff>3&&!d.yieldTo&&!d.backing&&along>0&&(noseToNose||heldUp)){
           // (Backed for it before, and it has not moved since: further each time. A motorcycle came up again behind one about to reverse into a space, every ten
-          // seconds, for good. Redditch.)
-          const again=d.madeRoom&&this.learnerIdle>this.time-d.madeRoom.at?d.madeRoom.times+1:0;
+          // seconds, for good: Redditch. One askew to it was done backing before it moved, each time: Chelmsford, Bilton Road.)
+          const again=d.madeRoom&&this.learnerIdle>this.time-d.madeRoom.at?d.madeRoom.times+1:0,askew=!this.options.careful&&!planned&&!this.inWay(d,learner.pose.position,40);
           d.madeRoom={at:this.time,times:again};
-          d.faceOff=0;d.backing={for:'learner',moved:0,...(again?{extra:Math.min(MOST_ROOM,again*MORE_ROOM)}:{})};continue;
+          d.faceOff=0;d.backing={for:'learner',moved:0,...(askew?{askew}:again?{extra:Math.min(MOST_ROOM,again*MORE_ROOM)}:{})};continue;
         }
         if(d.faceOff>10&&!noticed){d.faceOff=0;car.visible=false;continue}
       }
@@ -4984,6 +4984,8 @@ export class Traffic implements SimModule{
     if(b.moved>(b.far??-1)+.05){b.far=b.moved;b.stuck=0}else b.stuck=(b.stuck??0)+dt;
     // (Side by side with one turning across it, it is out of its way only some metres back.)
     if((gone||clear||aside)&&b.moved>=(b.least??0)){
+      // (Well out of the way, and the learner still there: that one stands of its own will. Asked afresh, should they meet again.)
+      if(b.away&&b.moved>=WELL_BACK/2)d.asked=d.askedSince=undefined;
       d.backing=undefined;
       const across=b.least===ACROSS_BACK?this.drivers.find(x=>x.car.id===b.for)?.leg:undefined;
       if(across)d.yieldTo={for:b.for,waited:0,across};
@@ -5055,7 +5057,7 @@ export class Traffic implements SimModule{
    * Main-road traffic that makes pulling out of a side road unsafe: a car (or the learner) coming along the main road
    * that would reach the mouth within a safe gap, or one at the mouth or in the junction now.
    */
-  private mainRoadComing(d:Driver,main:readonly Road[],point:Vec2,learner:{pose:Pose;speed:number}):boolean{
+  private mainRoadComing(d:Driver,main:readonly Road[],point:Vec2,learner:{pose:Pose;speed:number},going=false):boolean{
     const on=(p:Vec2)=>main.some(r=>sampleRoad(r,p.x,p.z).distance<roadHalfWidth(r)+1);
     const coming=(p:Vec2,heading:number,speed:number,halfLength:number)=>{
       const dx=point.x-p.x,dz=point.z-p.z,dist=Math.hypot(dx,dz);
@@ -5080,7 +5082,8 @@ export class Traffic implements SimModule{
     }
     // (The learner standing still there, or getting nowhere, while this car has waited a while is letting it out: not
     // coming.)
-    if((Math.abs(learner.speed)<.3||this.learnerIdle>5)&&d.waited>5)return false;
+    // (Nor once it is going, the learner standing still: as it moved off its wait began again, and it stopped for them again, for good. Chelmsford, Bilton Road.)
+    if((Math.abs(learner.speed)<.3||this.learnerIdle>5)&&d.waited>5||going&&Math.abs(learner.speed)<.3)return false;
     const lp=learner.pose.position;
     // (Careful: wherever the learner comes from towards the mouth, not only along the main road as mapped: a split
     // carriageway's other half joins it there.)
