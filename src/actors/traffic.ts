@@ -1250,6 +1250,8 @@ export class Traffic implements SimModule{
     const out:Array<WayPoint>=[],legs=this.legsAhead(d,reach);
     let base=-d.s;
     for(const [k,leg] of legs.entries()){
+      // (The way between two pieces of road that meet at a point has no length, and no direction: its one point lay on the wrong side of the road.)
+      if(k&&!leg.road&&leg.lengths.at(-1)!<.05)continue;
       const end=leg.lengths.at(-1)!,on=k===0&&this.runsOn(leg,d.upcoming),corner=!leg.road&&(!!leg.ring||!!leg.inLane||Math.abs(turnBetween(startDir(leg),endDir(leg)))>BEND_TURN);
       for(let s=k?0:d.s;s<=end;s+=2){
         if(base+s>reach)return out;
