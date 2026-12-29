@@ -31,7 +31,7 @@ import data from './kerbClear.json';
  * touched: southall-london-route-1 (114.6, 364), (91.2, 386.3); speke-liverpool-route-1 (372.9, -80.2), (384, -90.2);
  * hinckley-route-1 (193.7, 390.9), (167.1, 401.7), (217.5, 381.5); northampton-route-1 (164.4, 380); bishops-stortford-route-1 (446.9, -485.8);
  * chippenham-route-1 (796.3, 575.5); gateshead-route-1 (256.4, 803.3); enfield-innova-route-3 (1361.3, -1133.1), (1362.3, -1142.8),
- * (1362.9, -1148.7). (tools/centres/narrow_roads.mjs finds such places.) And one that crept by the
+ * (1362.9, -1148.7); wellingborough-route-1 (758.1, 205.4), (761.8, 208.7). (tools/centres/narrow_roads.mjs finds such places.) And one that crept by the
  * waiting learner's car, a hand's width off, to pass it: speke-liverpool-route-1 (-454.9, 55.4).
  * On a bus's own side by a junction, so that it stood for cars coming, and the learner behind it: bedford-route-1 (365.4, -478.5), (359.8, -481.2), (354.9, -483.8).
  * Facing the junction from the right, it looked like the next one coming as the way was clear: livingston-route-1 (161.6, -964.6).
