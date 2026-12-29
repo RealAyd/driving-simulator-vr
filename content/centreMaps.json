@@ -20,6 +20,7 @@
 "Colchester":{"scene":"colchester-route-2","start":[489.42,-799.2,42.15,"unclassified-32985947"]},
 "Coventry":{"scene":"coventry-route-1","start":[-11.34,-23.28,251.79,"bayton-road-40454019"]},
 "Crawley":{"scene":"crawley-route-1","start":[16,9.1,33.2,"brighton-road-638278599"]},
+"Darlington":{"scene":"darlington-route-1","start":[173.37,-21.07,5.94,"driving-test-centre-379227766"]},
 "Derby (Alvaston)":{"scene":"derby-alvaston-route-2","start":[402.83,-605.71,145.16,"belmore-way-208353132"]},
 "Downpatrick":{"scene":"downpatrick-route-1","start":[-10.94,463.07,341.74,"cloonagh-road-700098325"]},
 "Dudley":{"scene":"dudley-route-1","start":[-310.27,278.67,2.74,"third-avenue-93296916"]},
