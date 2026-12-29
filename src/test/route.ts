@@ -529,6 +529,16 @@ export class RoadNetwork{
     return {from,own:own<BESIDE_IN&&(off.x-on.x)*way.z-(off.z-on.z)*way.x<=0?own+r.length:own};
   }
 
+  /** The ways on to a few metres of road with both ends at the one junction: part of it, not a way out of it. (Taken for one, the way jumped 12 m
+   * across the junction and the car went over the pavement. Hereford, Newtown Road.) */
+  get scraps():ReadonlySet<string>{
+    return this.inOne??=new Set(this.location.roads.flatMap(road=>{
+      const [a,b]=this.roadNodes.get(road)!,L=len(road);
+      return a===b&&L<ONE_AFTER?[wayKey({road,dir:1,from:0}),wayKey({road,dir:-1,from:L})]:[];
+    }));
+  }
+  private inOne?:ReadonlySet<string>;
+
   /** The lanes round a roundabout bigger than a mini, if there is one here. */
   private bigRing(at:Vec2):RingLanes|undefined{
     const j=this.location.junctions.find(j=>Math.hypot(j.position.x-at.x,j.position.z-at.z)<.5);
@@ -559,7 +569,7 @@ export class RoadNetwork{
    * on round the ring and off it over the grass, again and again); and where it is sharp, or brings it back the way it came, only if
    * there is room to get round. */
   private canGo(b:Behind,pos:RoadPos,d:Decision,o:Option,canTurn:(legs:readonly RouteLeg[])=>boolean):boolean{
-    if(o.kerb)return false;
+    if(o.kerb||this.scraps.has(wayKey(o)))return false;
     // (Nor back by a slip road, through the gap in a dual carriageway: no way to lengthen a test. Stoke, Newcastle Road.)
     if(b.into&&this.links){const p=pointAtAlong(o.road,o.from),q=pointAtAlong(o.road,Math.max(0,Math.min(len(o.road),o.from+o.dir*20)));if(Math.abs(turnAngle(b.into,{x:q.x-p.x,z:q.z-p.z}))>U_TURN)return false}
     const soon=Math.abs(d.along-pos.along)<ONE_AFTER;
