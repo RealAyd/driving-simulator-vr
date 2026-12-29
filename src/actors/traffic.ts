@@ -2331,7 +2331,8 @@ export class Traffic implements SimModule{
     if(!named.length)return;
     for(const [i,{car}] of this.drivers.entries()){
       if(car.kind!=='car'&&car.kind!=='van'||car.as==='police-car'||car.visible&&!cut&&this.seen(car.pose.position,learner))continue;
-      if(car.as){if(VAN_LOOKS[car.look!]!.says.some(n=>named.includes(n)))car.look=vanLook(i,named);continue}
+      if(car.as){if(VAN_LOOKS[car.look!]!.says.some(n=>named.includes(n)))car.look=vanLook(i,named)}
+      // (A van's colour is its look; its other one, worn by nobody, is kept out of it all the same: whoever asks for it was told of a green car. Paisley 1.)
       if(!TAKEN_FOR[car.colour as typeof COLOURS[number]]?.some(n=>named.includes(n)))continue;
       const free=COLOURS.filter(c=>!TAKEN_FOR[c].some(n=>named.includes(n)));
       if(free.length)car.colour=free[i%free.length]!;
