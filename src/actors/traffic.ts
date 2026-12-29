@@ -1,5 +1,5 @@
 import {lightsAtEnd} from '../world/signalLines';
-import {pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
+import {nearRoad,pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {forAnotherRoad,type LiveStop} from '../world/trafficSignals';
 import type {KerbFootprint} from '../world/townscape';
 import {boxesOverlap,overlapDepth,type Box} from '../world/obstacles';
@@ -315,6 +315,10 @@ const NO_ROOM=2;
 const LOOSEN=2;
 /** The longest single-track stretch looked along to its other end before going in (metres). */
 const SEE_ALONG=150;
+/** The learner standing this long (seconds) in a single-track stretch has pulled up there: nobody waits for it to come out. */
+const PULLED_UP=60;
+/** A wider road this short (metres) at the end of one is where the learner comes out: waited short of, not on it. */
+const SHORT_END=18;
 /** One that could make only some room waits there this long for the other to come by (seconds). */
 const MADE_DO=10;
 /** As slow as this (m/s), a car in the way of a scenario's road user stays put rather than edge on. */
@@ -2938,9 +2942,13 @@ export class Traffic implements SimModule{
 
   /** The stretches of road two cars cannot pass on, each with its roads (the map draws one in pieces) and its length. */
   private singles?:Map<Road,{roads:Set<Road>;length:number}>;
+  /** The same with the few metres of wider road at their ends, for the learner coming out: one waiting there stands in its way. Not those that
+   * part, where nobody knows which way it comes out. */
+  private learnerSingles?:Map<Road,Set<Road>>;
   /** Who is coming out this way along the single-track stretch this road belongs to, if this car is not on it yet and it is
-   * short enough to see along. (Queues went in from both ends, met in the middle, and stood there for good.) */
-  private throughSingle(d:Driver,road:Road):Driver|undefined{
+   * short enough to see along. (Queues went in from both ends, met in the middle, and stood there for good.) Or the learner, on a drive of
+   * its own (learnerComesThrough). */
+  private throughSingle(d:Driver,road:Road):string|undefined{
     if(!this.singles){
       this.singles=new Map();
       const narrow=new Set([...this.roadNodes.keys()].filter(r=>!r.oneway&&roadHalfWidth(r)<SINGLE_TRACK));
@@ -2953,6 +2961,7 @@ export class Traffic implements SimModule{
         }
       }
     }
+    if(this.learnerComesThrough(d,road))return 'learner';
     const single=this.singles.get(road);
     if(!single||single.length>SEE_ALONG||single.roads.has(d.leg.road!))return undefined;
     const p=d.leg.points.at(-1)!;
@@ -2960,7 +2969,29 @@ export class Traffic implements SimModule{
       if(o===d||!o.car.visible||o.car.parked||o.car.kind==='cycle'||!o.leg.road||!single.roads.has(o.leg.road))return false;
       const q=o.car.pose;
       return (p.x-q.position.x)*Math.sin(q.heading)-(p.z-q.position.z)*Math.cos(q.heading)>1;
-    });
+    })?.car.id;
+  }
+  /**
+   * Whether the learner, on a drive of its own, is coming out this way along the single-track stretch this road belongs to, however long. One after
+   * another came in to meet it there, none could back out for those behind, and they stood nose to nose for seven minutes (Rothesay,
+   * Gallowgate; Lairg, Laundry Road). Not a learner pulled up there.
+   */
+  private learnerComesThrough(d:Driver,road:Road):boolean{
+    if(this.options.learnerWay||this.learnerIdle>=PULLED_UP)return false;
+    if(!this.learnerSingles){
+      this.learnerSingles=new Map();
+      const at=(n:number)=>new Set([...this.ends[n]!,...this.comes[n]!].map(e=>e.road));
+      for(const {roads} of new Set(this.singles!.values())){
+        const nodes=new Set([...roads].flatMap(r=>this.roadNodes.get(r)!)),all=new Set(roads);
+        if([...nodes].some(n=>[...at(n)].filter(r=>roads.has(r)).length>2))continue;
+        for(const n of nodes)if(!this.nodes[n]!.junction){const others=[...at(n)].filter(r=>!roads.has(r));if(others.length===1&&!others[0]!.oneway&&roadLength(others[0]!)<SHORT_END)all.add(others[0]!)}
+        for(const r of all)this.learnerSingles.set(r,all);
+      }
+    }
+    const all=this.learnerSingles.get(road);
+    if(!all||all.has(d.leg.road!))return false;
+    const p=d.leg.points.at(-1)!,{position:l,heading:h}=this.options.learner().pose;
+    return (p.x-l.x)*Math.sin(h)-(p.z-l.z)*Math.cos(h)>1&&[...all].some(r=>nearRoad(r,l.x,l.z,roadHalfWidth(r))&&sampleRoad(r,l.x,l.z).distance<roadHalfWidth(r));
   }
   /** Held by one standing in its way that waits for this one in turn, a while: the one with road behind it backs to make room. */
   private tangled(d:Driver,held:Driver|undefined,dt:number,least=ROOM_MADE):void{
@@ -3806,12 +3837,13 @@ export class Traffic implements SimModule{
         if(short!==null&&short>car.speed*car.speed/(2*BRAKE)-.3){target=Math.min(target,Math.max(0,short*.6));if(short<3)why='no room past the crossing'}
       }
       // On to a short single-track stretch: not while someone comes the other way along it, with nowhere to pass.
-      if(d.leg.road&&!d.leg.exit&&remaining<30&&remaining>.5&&d.upcoming?.road&&!d.waved){
-        const by=this.throughSingle(d,d.upcoming.road),b=by&&this.bendOf(d);
+      if(d.leg.road&&!d.leg.exit&&remaining<30&&remaining>.5&&d.upcoming?.road){
+        // (Waved on, to loosen a knot, it goes in for all that: but not to meet the learner.)
+        const comes=this.throughSingle(d,d.upcoming.road),by=comes==='learner'||!d.waved?comes:undefined,b=by&&this.bendOf(d);
         // (Seen too late to stop short of it, on a short road: wherever it still can.)
         if(by){
           const stop=remaining-Math.max(b?b.before:0,car.halfLength+2);
-          target=Math.min(target,Math.max(0,(stop-.3)*.6));if(stop<2)why=`waiting for ${by.car.id}`;
+          target=Math.min(target,Math.max(0,(stop-.3)*.6));if(stop<2)why=`waiting for ${by}`;
         }
       }
       // Round a corner on to a street the learner is coming along, out past what is parked there, with no room for both: a long one waits short of
