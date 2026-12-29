@@ -1,0 +1,58 @@
+diff --git a/src/decision/clearBothWays.ts b/src/decision/clearBothWays.ts
+new file mode 100644
+index 000000000..22f832326
+--- /dev/null
++++ b/src/decision/clearBothWays.ts
+@@ -0,0 +1,31 @@
++import type {Location,Vec2} from '../contracts';
++import {roadsNear,sampleRoad} from '../world/roadGeometry';
++import type {ChallengeDef,DecisionRoute} from './route';
++
++/**
++ * "The road was clear both ways", and so it is: turning right out of a side road, everyday traffic on the road joined is kept back as far as
++ * a driver has to see clear before pulling out, either way. The circles a set is written with end 18 m to the right and 42 m to the left:
++ * a car stood waiting just past them, facing the learner told to go.
++ */
++
++/** As far as traffic at the road's limit comes in this long (seconds); where no limit is known, this one (mph). */
++const CLEAR_FOR=5.5,NO_LIMIT=30,MS=.44704;
++/** Circles this wide, this far apart along the road (metres), their middle this far right of the way of the car waited for: over the middle of the road. */
++const RADIUS=14,APART=17,MIDDLE=1.6;
++
++const said=(c:ChallengeDef)=>c.stages.find(s=>s.safe==='go'&&c.place[s.id]?.pause.kind==='stop'&&/\bwas clear\b/i.test(s.explain));
++
++export function withRoadClear(place:Location,route:DecisionRoute):DecisionRoute{
++  return {...route,challenges:route.challenges.map((c):ChallengeDef=>{
++    const go=c.turn==='right'?said(c):undefined,user=go&&c.starts.map(s=>route.actors.find(a=>a.id===s.actor)).find(a=>a&&a.kind!=='pedestrian');
++    if(!go||!user)return c;
++    const way=user.path,run=[0];for(let i=1;i<way.length;i++)run.push(run[i-1]!+Math.hypot(way[i]!.x-way[i-1]!.x,way[i]!.z-way[i-1]!.z));
++    const length=run.at(-1)!,on=(s:number)=>{let i=1;while(i<way.length-1&&run[i]!<s)i++;const a=way[i-1]!,b=way[i]!,l=run[i]!-run[i-1]!||1,k=(s-run[i-1]!)/l,dx=(b.x-a.x)/l,dz=(b.z-a.z)/l;return {x:a.x+(b.x-a.x)*k-dz*MIDDLE,z:a.z+(b.z-a.z)*k+dx*MIDDLE}};
++    const stop=c.place[go.id]!.pause.at;let here=0,near=Infinity;for(let s=0;s<=length;s++){const p=on(s),d=Math.hypot(p.x-stop.x,p.z-stop.z);if(d<near){near=d;here=s}}
++    const p=on(here),road=roadsNear(place.roads,p.x,p.z).map(r=>({r,d:sampleRoad(r,p.x,p.z).distance})).sort((a,b)=>a.d-b.d)[0]?.r;
++    const reach=(road?.speedLimitMph??NO_LIMIT)*MS*CLEAR_FOR-RADIUS,quiet=[...c.quiet];
++    const kept=(q:Vec2)=>quiet.some(z=>Math.hypot(z.x-q.x,z.z-q.z)<Math.max(APART/2,z.radius-RADIUS/2));
++    for(const to of [1,-1])for(let d=RADIUS;d<reach+APART;d+=APART){const s=here+to*Math.min(d,reach);if(s<0||s>length)break;const q=on(s);if(!kept(q))quiet.push({x:q.x,z:q.z,radius:RADIUS})}
++    return quiet.length===c.quiet.length?c:{...c,quiet};
++  })};
++}
+diff --git a/src/decision/stopLines.ts b/src/decision/stopLines.ts
+index 219d62037..e62fb5725 100644
+--- a/src/decision/stopLines.ts
++++ b/src/decision/stopLines.ts
+@@ -3,6 +3,7 @@ import {junctionMouths,mouthLane,mouthLine,mouthPoint,zigzagsOf} from '../world/
+ import {dividerOf} from '../world/roadLanes';
+ import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
+ import {amberRoom,isAmber} from './amber';
++import {withRoadClear} from './clearBothWays';
+ import {withStepsOff} from './onFootAt';
+ import {ringWays} from './plan';
+ import {placeRoutePoints} from './routePoints';
+@@ -404,7 +405,7 @@ export function speedAt(way:Way,s:number):number{
+ 
+ /** The route with the car standing where it should at each stop, and people stepping off the kerb as it is asked about them. Everything told by the car's place there follows from it. */
+ export function withStops(place:Location,written:DecisionRoute,path:readonly Vec2[]|null):DecisionRoute{
+-  const route=withStepsOff(place,written);
++  const route=withRoadClear(place,withStepsOff(place,written));
+   if(!path||path.length<2)return route;
+   const way=new Way(path),lines=linesOn(place,way),points=placeRoutePoints(route,path);
+   return {...route,challenges:route.challenges.map((c):ChallengeDef=>{
