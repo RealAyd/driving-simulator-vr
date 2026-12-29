@@ -59,6 +59,8 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   // and east, and Douglas Road.
   through:pts([[54,-37],[-82,-101],[-152,-174],[-12,-268],[136,-312],[3,-715],[-110,-1012],[-218,-1009],[-313,-1022],[-339,-811],[-311,-617],[-230,-298],[-141,-144],[-82,-101],[54,-37],[30,60]]),
   // Pulled in to the kerb on King Charles' Road.
+  // (An everyday car stood here at the end of its way, the learner's queue behind it.)
+  clear:[{x:-176,z:-193,radius:14,from:p(-279.7,-486.2),to:p(-153.8,-162)}],
   shifts:[{from:p(43.5,-42.9),to:p(49.1,-39.9),left:0.4,ease:8},{from:p(34.1,-622.1),to:p(19.1,-667.6),left:.35}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},

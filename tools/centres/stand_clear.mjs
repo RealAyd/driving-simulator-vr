@@ -2,6 +2,7 @@
 // where it is not turning right (begun to go out round something it is to wait behind); stopped at the kerb on or by a school's KEEP CLEAR
 // or a crossing's zigzags, or waiting on them where the wait could be elsewhere; and someone on a crossing that is not drawn there, or that ends on no pavement.
 // Where it waits at a turn is on the road the words turn out of. Nobody steps off the kerb close to a crossing.
+// None of the set's own parked vehicles stands before who a question is about, but where that is what it is about.
 //
 //   node tools/centres/stand_clear.mjs <route ids, or files of sets: content/sets/unchecked/*.json> [--list]
 //
@@ -21,6 +22,8 @@ const ROOM=5,ASIDE=.5;
 const DRAWN=3;
 /** Half a parked vehicle across and along (metres). */
 const PARKED={van:[1,2.7],car:[.9,2.2]};
+/** Someone the question is about is seen past the set's own parked vehicles with this much between them and the line there (metres). */
+const PAST=1.5;
 
 export async function clearKit(E,over){return {over:over??await overKit(E),surfaceAt:E.surfaceAt,RoadPaint:(await E.L('/src/world/roadPaint.ts')).RoadPaint,controls:await E.L('/src/world/junctionControls.ts'),mouths:new WeakMap(),paint:new WeakMap()}}
 
@@ -76,6 +79,16 @@ export function standClear(K,r,{place},path){
     const [half,long]=PARKED[p.kind==='van'?'van':'car'],k=on(p.x,p.z,(p.headingDeg??0)*Math.PI/180,half,long);if(!k)continue;
     const near=app.challenges.map(c=>({c,d:Math.min(...Object.values(c.place).map(v=>Math.hypot(v.pause.at.x-p.x,v.pause.at.z-p.z)))})).sort((a,b)=>a.d-b.d)[0];
     out.push({challenge:near?.c.id??null,check:'parked',text:`a parked ${p.kind??'car'} on, or within ${ROOM} m of, ${NAME[k.kind]} p(${r1(p.x)},${r1(p.z)})`});
+  }
+  // (Bradford Thornbury 3: the van of the meeting further on, before somebody stepping out.)
+  for(const c of app.challenges)if(!/meeting/i.test(c.title))for(const st of c.stages){
+    const {pause:{at:e},when}=c.place[st.id];if(!when)continue;
+    const w=when.at,l=Math.hypot(w.x-e.x,w.z-e.z),p=(r.parked??[]).find(p=>{
+      const [half,long]=PARKED[p.kind==='van'?'van':'car'],h=(p.headingDeg??0)*Math.PI/180,fx=Math.sin(h),fz=-Math.cos(h);
+      for(let d=2;d<l-.5;d+=.2){const x=e.x+(w.x-e.x)*d/l-p.x,z=e.z+(w.z-e.z)*d/l-p.z;if(Math.hypot(Math.max(0,Math.abs(x*fx+z*fz)-long),Math.max(0,Math.abs(z*fx-x*fz)-half))<PAST)return true}
+      return false;
+    });
+    if(p){out.push({challenge:c.id,check:'hidden',text:`${st.id}: the parked ${p.kind??'car'} p(${r1(p.x)},${r1(p.z)}) stands before ${when.actor}`});break}
   }
   // (Said to wait in the junction, it is past the line there.)
   for(const c of app.challenges)for(const st of c.stages){

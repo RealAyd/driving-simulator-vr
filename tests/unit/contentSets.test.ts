@@ -11,6 +11,7 @@ import examinerClips from '../../public/voice/examiner/index.json';
  */
 const node=(m:string)=>import(/* @vite-ignore */ m);
 const {readdirSync,readFileSync}=await node('node:fs'),{gunzipSync}=await node('node:zlib');
+const {NEW_PLACES,newPlaces,placeOf}=await node('../../tools/centres/sets/number.mjs') as {NEW_PLACES:number;newPlaces:(c:readonly ChallengeDef[],had:ReadonlySet<string>)=>string[];placeOf:(c:ChallengeDef)=>string};
 const {onOneMap}=await node('../../tools/centres/sets/centre.mjs') as {onOneMap:(key:string,own:DecisionRoute[])=>{sets:DecisionRoute[]}};
 /** A centre's sets, their places all on one map: older ones can each have a map of their own. */
 const setsOf=(key:string)=>onOneMap(key,ALL_ROUTES.filter(r=>centre(r.id)===key).sort((a,b)=>+/\d+$/.exec(a.id)![0]-+/\d+$/.exec(b.id)![0])).sets;
@@ -61,6 +62,15 @@ describe('the sets written as data',()=>{
       const all=setsOf(key).flatMap(asked);
       const same=all.flatMap((a,i)=>all.slice(i+1).filter(b=>b.what===a.what&&Math.hypot(a.x-b.x,a.z-b.z)<SAME).map(b=>`${a.route} ${a.id} and ${b.route} ${b.id}`));
       expect(same.filter(s=>!OLDER.has(s)),key).toEqual([]);
+    }
+  });
+  it('each brings at least three places that no earlier set of its centre has',()=>{
+    for(const key of new Set(ids.map(centre))){
+      const had=new Set<string>();
+      for(const r of setsOf(key)){
+        if(ids.includes(r.id))expect(newPlaces(r.challenges,had).length,r.id).toBeGreaterThanOrEqual(NEW_PLACES);
+        for(const c of r.challenges)had.add(placeOf(c));
+      }
     }
   });
   it('sets on maps of their own are compared where they are on the earth',()=>{

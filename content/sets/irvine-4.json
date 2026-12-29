@@ -76,7 +76,7 @@
       "quiet": [[-838,-916,16],[-851,-921,14],[-854,-924,18]],
       "place": {"approach":{"pause":["stop",-838.3,-916.2],"when":["thornhouse-right-walker-pedestrian",-853.3,-919.9],"frame":[20,40,4],"state":"Waiting to turn right into Thornhouse Avenue."},"clear":{"pause":["stop",-838.3,-916.2],"when":["thornhouse-right-walker-pedestrian",-849.6,-921.4],"frame":[30,32],"state":"Still waiting to turn right."}},
       "like": "northampton-2/merthyr-turn",
-      "names": {"Merthyr Road":"Thornhouse Avenue","Dallington Road":"Mill Road"}},
+      "names": {"Look into Merthyr Road and along Dallington Road, then go: the pedestrian was across":"Look into Thornhouse Avenue and along Mill Road, then go: the pedestrian was across, and the green car ahead is parked","Merthyr Road":"Thornhouse Avenue","Dallington Road":"Mill Road"}},
     {"id": "annick-left-2",
       "turn": "left",
       "title": "Emerging, left turn",

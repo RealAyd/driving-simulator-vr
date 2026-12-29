@@ -3,7 +3,7 @@
 //
 //   node tools/centres/sets/drives.mjs <set file> [--how plain,alone,skip,14,4]
 //
-// A line a drive, with its seconds; then what is wrong, a line each. Exit 1: something is.
+// A line a drive, with its seconds, and LONG where the learner rides along too long between questions (waits.mjs: named, not refused); then what is wrong, a line each. Exit 1: something is.
 import fs from 'node:fs';
 import {setEngine} from './engine.mjs';
 import {judgeKit,driven,TRAFFIC} from './judge.mjs';
@@ -14,6 +14,7 @@ const E=await setEngine(),K=await judgeKit(E),route=K.route(JSON.parse(fs.readFi
 for(const how of HOW){
   const at=Date.now();bad=await driven(K,route,how);
   console.log(`${how}: ${bad.length?'wrong':'right'}, ${Math.round((Date.now()-at)/1000)} s`);
+  if(how==='plain')for(const w of K.waits)console.log(`LONG ${w}`);
   if(bad.length)break;
 }
 for(const f of bad)console.log(`WRONG ${f.challenge??'-'} [${f.check}] ${f.text}`);

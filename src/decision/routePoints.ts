@@ -14,33 +14,39 @@ const BEFORE_LAST_END=60;
 const END_SHORT=4;
 
 /** Path metres of the point nearest p, of every pass within SAME_ROAD of the nearest, the first at or after `from`. */
-export function placeOnPath(path:readonly Vec2[],p:Vec2,from=-Infinity):number{
-  const near:{s:number;d:number}[]=[];
-  let s=0;
-  for(let i=1;i<path.length;i++){
-    const a=path[i-1]!,b=path[i]!,dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1;
-    const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l/l));
-    near.push({s:s+t*l,d:Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z)});
-    s+=l;
-  }
-  if(!near.length)return 0;
-  let best=near[0]!;
-  for(const n of near)if(n.d<best.d)best=n;
-  // Each pass's own nearest: a segment no further than the segments either side of it.
-  for(let i=0;i<near.length;i++){
-    const n=near[i]!;
-    if(n.d>best.d+SAME_ROAD||n.s<from)continue;
-    if((i>0&&near[i-1]!.d<n.d)||(i<near.length-1&&near[i+1]!.d<n.d))continue;
-    return n.s;
-  }
-  return best.s;
+export const placeOnPath=(path:readonly Vec2[],p:Vec2,from=-Infinity):number=>placer(path)(p,from);
+/** The same for many points of one path: its segments are measured once. */
+function placer(path:readonly Vec2[]):(p:Vec2,from:number)=>number{
+  const n=Math.max(0,path.length-1),long=new Float64Array(n),start=new Float64Array(n),on=new Float64Array(n),square=new Float64Array(n);
+  for(let i=0,s=0;i<n;i++){const a=path[i]!,b=path[i+1]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1;long[i]=l;start[i]=s;s+=l}
+  return (p,from)=>{
+    if(!n)return 0;
+    let least=Infinity;
+    for(let i=0;i<n;i++){
+      const a=path[i]!,b=path[i+1]!,dx=b.x-a.x,dz=b.z-a.z,l=long[i]!,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l/l)),x=a.x+dx*t-p.x,z=a.z+dz*t-p.z,q=x*x+z*z;
+      on[i]=t;square[i]=q;if(q<least)least=q;
+    }
+    // (Squares tell the far ones, a hair to spare for rounding; the few near ones are measured.)
+    const far=(i:number)=>{const a=path[i]!,b=path[i+1]!,t=on[i]!;return Math.hypot(a.x+(b.x-a.x)*t-p.x,a.z+(b.z-a.z)*t-p.z)},s=(i:number)=>start[i]!+on[i]!*long[i]!;
+    let best=0,d=Infinity;const nearest=least*(1+1e-9)+1e-9;
+    for(let i=0;i<n;i++)if(square[i]!<=nearest){const f=far(i);if(f<d){d=f;best=i}}
+    // Each pass's own nearest: a segment no further than the segments either side of it.
+    const reach=(d+SAME_ROAD+1e-6)**2;
+    for(let i=0;i<n;i++){
+      if(square[i]!>reach||s(i)<from)continue;
+      const f=far(i);
+      if(f>d+SAME_ROAD||i>0&&far(i-1)<f||i<n-1&&far(i+1)<f)continue;
+      return s(i);
+    }
+    return s(best);
+  };
 }
 
 /** Every point of a route placed on its path in route order (by identity): where a road is driven both ways, a point
  * is put on the pass its challenge comes to, not whichever lane happens to be a few centimetres nearer. */
 export function placeRoutePoints(route:DecisionRoute,path:readonly Vec2[]):Map<Vec2,number>{
-  const at=new Map<Vec2,number>();
-  const put=(p:Vec2|undefined,from:number)=>{if(p&&!at.has(p))at.set(p,placeOnPath(path,p,from))};
+  const at=new Map<Vec2,number>(),place=placer(path);
+  const put=(p:Vec2|undefined,from:number)=>{if(p&&!at.has(p))at.set(p,place(p,from))};
   let lastEnd=-Infinity;
   for(const c of route.challenges){
     put(c.instructAt,lastEnd-BEFORE_LAST_END);

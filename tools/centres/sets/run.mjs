@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync,spawn} from 'node:child_process';
-import {MOST,num} from './number.mjs';
+import {MOST,finishedThere,num} from './number.mjs';
 
 const args=process.argv.slice(2),has=k=>args.includes(`--${k}`),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args[i+1]};
 const ROOT=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),room=JSON.parse(fs.readFileSync(path.join(ROOT,'tools/centres/sets/room.json'),'utf8'));
@@ -115,6 +115,8 @@ async function centre(k,w){
   // No more than the centre may have (MOST): those that pass, in the order of their numbers. The rest wait in `paused`, and come back first where one fails.
   for(;;){
     clean();
+    // (Opened again since the commit the run works on: list 02 had one set fewer, and the later ones numbered up.)
+    const still=finishedThere(fs.readdirSync(path.join(w,'content/sets')),k,has_.get(k));if(still.length)return `${k}: the commit this run works on (${on.slice(0,9)}) still has ${still.join(', ')} as finished. Write one where the centre is open into ${path.join(OUT,'commit')}`;
     // (Notes are made for all of them at once: the builder takes minutes to look at the streets.)
     const bare=[...sets().map(id=>path.join(dir,id)),...files(spare).map(id=>path.join(spare,id))].some(f=>!fs.existsSync(`${f}.json.keys`));
     if(bare)for(const id of files(spare))if(!fs.existsSync(path.join(dir,`${id}.json`)))move(id,spare,dir);

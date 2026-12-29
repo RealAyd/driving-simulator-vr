@@ -34,7 +34,7 @@ export function*leftsFromLane(place:Location,route:DecisionRoute,way:Vec2[],park
   const app=withStops(place,route,way),stops=app.challenges.flatMap(c=>c.stages.map(st=>c.place[st.id]!.pause)).filter(p=>p.kind==='stop');
   let now=way,standing:Parked|null=null;
   if(!stops.length)return way;
-  const points=placeRoutePoints(app,way),all=new Line(way),from=(l:Line,s:number)=>-overMiddle(place,l.at(s),l.dir(s),-9);
+  const points=placeRoutePoints(app,way),all=Line.of(way),from=(l:Line,s:number)=>-overMiddle(place,l.at(s),l.dir(s),-9);
   for(const {at} of stops){
     const s0=points.get(at);if(s0===undefined)continue;
     const p=all.at(s0),d=all.dir(s0);
@@ -72,7 +72,7 @@ export function*leftsFromLane(place:Location,route:DecisionRoute,way:Vec2[],park
         if(turned(s0+to)<TURNS)continue;
         for(const full of [1,.87,1.15]){
           const curve=bend(line(on),f,all.at(s0+to),all.dir(s0+to),full),after:Vec2[]=[];for(let k=.6;k<9;k+=.6)after.push(all.at(s0+to+k));
-          const whole=new Line([line(-6),line(-3),line(0),...curve,...after]);let turn=0;for(let s=3;s<whole.length-3;s+=.5)turn=Math.max(turn,whole.turn(s));
+          const whole=new Line([line(-6),line(-3),line(0),...curve,...after]);let turn=0;for(let s=3;s<whole.length-3&&turn<=MOST;s+=.5)turn=Math.max(turn,whole.turn(s));
           if(turn>MOST)continue;
           const wide=room(curve);if(wide<0||wide<best-.001||wide<best+.001&&turn>=gentle)continue;
           best=wide;gentle=turn;made={...up,curve,last:s0+to};

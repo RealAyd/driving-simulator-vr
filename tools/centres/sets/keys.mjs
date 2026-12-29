@@ -13,3 +13,11 @@ export function tidy(key){
 }
 /** What the words call the road turned into: where it has the name of the one the car is on, no sentence names one road twice. */
 export const turnedInto=(from,to)=>to===from?'the side road':to;
+/** The checks whose fault is where the car waits at a turn, whoever is met there. */
+export const AT_PLACE=new Set(['over the middle','near the middle','behind the line','the road before','far short of the turn','a STOP line']);
+/** Every scenario of `all` (keys) at the turn one of these has: another road user there would only fail again, a try of minutes each. Not along a straight, where a
+ * key stands for 70 m of road. */
+export function sameTurn(keys,all){
+  const place=k=>k.slice(k.indexOf('|')+1),turns=new Set(keys.filter(k=>k.split('|').length===5).map(place));
+  return [...all].filter(k=>turns.has(place(k)));
+}

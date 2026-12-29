@@ -3,8 +3,9 @@
 // generator the app uses, rounded to the centimetre and written gzipped to public/centres/<name>.json.gz, which the
 // app loads instead of building the area itself (src/generator/area.ts).
 //
-//   node tools/centres/build_all.mjs [--only "Name,Name"] [--refresh]
+//   node tools/centres/build_all.mjs [--only "Name,Name"] [--refresh] [--half 600]
 //
+// --half: that square instead of the usual one (metres each way), where the usual one leaves lessons only a few hundred metres to drive.
 // One centre at a time, a pause between map calls (the OSM API's usage policy); centres already built are skipped
 // unless --refresh. Map data © OpenStreetMap contributors, ODbL.
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ import {createServer} from 'vite';
 
 const args=process.argv.slice(2);
 const only=args.includes('--only')?new Set(args[args.indexOf('--only')+1].split(',').map(s=>s.trim())):null;
-const refresh=args.includes('--refresh');
+const refresh=args.includes('--refresh'),wanted=args.includes('--half')?Number(args[args.indexOf('--half')+1]):0;
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
 const {locationFromMap,packCentre,centreFile}=await vite.ssrLoadModule('/src/generator/area.ts');
 const {centreBbox}=await vite.ssrLoadModule('/src/generator/buildCentre.js');
@@ -47,7 +48,7 @@ async function downloadSquare(lat,lon,half){
 }
 /** The usual square (as the phone would download), smaller where the map is too dense. */
 async function download(lat,lon){
-  for(const half of [350,250,180]){const xml=await downloadSquare(lat,lon,half);if(xml)return {xml,half}}
+  for(const half of [...(wanted?[wanted]:[]),350,250,180]){const xml=await downloadSquare(lat,lon,half);if(xml)return {xml,half}}
   throw new Error('too dense even at 180 m');
 }
 

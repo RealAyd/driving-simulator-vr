@@ -177,6 +177,7 @@ export class CarModel{
     holder.parent=parent;
     holder.rotation.y=this.spec.yawOffset;
     holder.scaling.setAll(length/this.spec.length);
+    holder.scaling.x*=this.spec.across??1;
     const loop=this.spec.wheelLoopMetres,group=entries.animationGroups[0];
     if(loop&&group){
       group.start(true);group.pause();
