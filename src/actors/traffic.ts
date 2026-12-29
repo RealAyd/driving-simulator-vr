@@ -813,6 +813,9 @@ export interface TrafficOptions{
     wants?:{step:StepOut;for:number}|null}>;
 }
 
+/** A way to go and how far along it somebody is (metres), and half their width and length (none said: the learner's car). */
+interface Way{path:readonly Vec2[];s:number;halfW?:number;halfD?:number}
+
 export class Traffic implements SimModule{
   readonly id='traffic';
   readonly cars:TrafficCar[]=[];
@@ -3155,9 +3158,24 @@ export class Traffic implements SimModule{
     }
     return false;
   }
-  /** Whether the learner's car, standing behind another, waits for this one in the end. */
-  private learnerWaitsFor(id:string):boolean{
-    let on=this.learnerBehind;
+  /** Whether the one it lets by, standing, waits for this one in the end, and it can go on without coming into that one's way up to where that stands behind the next. */
+  private goesForAll(d:Driver,id:string,planned:{path:readonly Vec2[];s:number}|null):boolean{
+    if(id===LEARNER)return !!planned&&this.waitsInTheEnd(this.learnerBehind,d.car.id)&&!this.comesIntoWay(d,planned,this.learnerBehindAt);
+    const o=this.others.find(x=>x.id===id);
+    if(!o?.ahead||o.speed>=.3)return false;
+    const way={path:[o.pose,...o.ahead()].map(q=>q.position),s:0,halfW:o.halfWidth??.3,halfD:o.halfLength};
+    let at=BEHIND_WITHIN,by:string|undefined;
+    for(const x of this.drivers){
+      const {car:c}=x,p=c.pose.position;
+      if(!c.visible||c.speed>=.3||Math.hypot(p.x-o.pose.position.x,p.z-o.pose.position.z)>BEHIND_WITHIN+c.halfLength)continue;
+      const on=this.firstInWay(this.bodyOn(x,0),way,BEHIND_BESIDE,at);
+      if(on<at){at=on;by=c.id}
+    }
+    return this.waitsInTheEnd(by,d.car.id)&&!this.comesIntoWay(d,way,at);
+  }
+  /** Whether one who stands behind that one waits for this one in the end (not for this one itself: each of the two for the other). */
+  private waitsInTheEnd(behind:string|undefined,id:string):boolean{
+    let on=behind===id?undefined:behind;
     for(let k=0;k<ROUND_MOST&&on!==undefined&&on!==LEARNER;k++){
       if(on===id)return true;
       const by=on,o=this.drivers.find(x=>x.car.id===by&&x.car.visible);on=o&&o.car.speed<.3?holderIn(o.why,o.busyBy):undefined;
@@ -4362,7 +4380,8 @@ export class Traffic implements SimModule{
         // (Its turn after the learner's: only with the learner coming along behind this one, which goes through first. Preston 1.)
         const theirs=this.drivers.find(o=>o.car.id===y.for),along0=Math.cos((them??car).pose.heading-car.pose.heading);
         // (The learner standing for one that waits for this one in the end: this one goes, if that is not into the learner's way up to there.)
-        if(planned&&y.for==='learner'&&y.waited>MAKE_ROOM&&this.learnerBehind!==undefined&&this.learnerBehind!==car.id&&this.learnerWaitsFor(car.id)&&!this.comesIntoWay(d,planned,this.learnerBehindAt)){d.yieldTo=undefined;d.faceOff=-10}
+        // (So for a question's own road user: High Wycombe 1, a cyclist held by a car that waited, two on, for the one that had backed for the cyclist, 50 s.)
+        if(y.waited>MAKE_ROOM&&this.goesForAll(d,y.for,planned)){d.yieldTo=undefined;d.faceOff=-10}
         // (Backed for one turning across it: until that one has come round, and is by. It came straight up again, and they took turns.)
         else if(y.across){if(!theirs||theirs.backing||y.waited>ACROSS_WAITS||!!theirs.leg.road&&(theirs.leg!==y.across||Math.hypot(theirs.car.pose.position.x-pos.x,theirs.car.pose.position.z-pos.z)>ACROSS_GONE))d.yieldTo=undefined;else{target=0;why=`letting ${y.for} by`}}
         // (Backed off a corner for the learner: until that one is by, or does not come.)
@@ -4882,7 +4901,7 @@ export class Traffic implements SimModule{
   }
 
   /** Whether its body, where it is or so far on along its way (metres, in its lane), is where the learner's car, all of it, comes on its way. */
-  private inTheirWay(d:Driver,planned:{path:readonly Vec2[];s:number},on=0,room=WAY_FREE,far=WAY_FREE_ON):boolean{return this.boxInTheirWay(this.bodyOn(d,on),planned,room,far)}
+  private inTheirWay(d:Driver,planned:Way,on=0,room=WAY_FREE,far=WAY_FREE_ON):boolean{return this.boxInTheirWay(this.bodyOn(d,on),planned,room,far)}
   /** Its body where it is, or so far on along its way (metres; less than 0: back), so far over from its lane. */
   private bodyOn(d:Driver,on:number,over=0):Box{
     const {halfWidth:halfW,halfLength:halfD,pose}=d.car,half=halfD*.6;
@@ -4916,20 +4935,20 @@ export class Traffic implements SimModule{
     return null;
   }
   private nearBehind(p:Pose,halfLength:number,o:TrafficCar):boolean{return Math.hypot(o.pose.position.x-p.position.x,o.pose.position.z-p.position.z)<halfLength+o.halfLength+QUEUED}
-  private boxInTheirWay(me:Box,planned:{path:readonly Vec2[];s:number},room:number,far=WAY_FREE_ON):boolean{return this.firstInWay(me,planned,room,far)<Infinity}
+  private boxInTheirWay(me:Box,planned:Way,room:number,far=WAY_FREE_ON):boolean{return this.firstInWay(me,planned,room,far)<Infinity}
   /** How far on along its way the learner's car comes to such a place (metres; Infinity: not that far on). */
-  private firstInWay(me:Box,planned:{path:readonly Vec2[];s:number},room:number,far:number):number{
-    const {path}=planned,sums=routeSums(path);
+  private firstInWay(me:Box,planned:Way,room:number,far:number):number{
+    const {path,halfW=.9,halfD=HALF_LENGTH}=planned,sums=routeSums(path);
     for(let s=planned.s,i=pieceAt(sums,s);s<=planned.s+far&&i<path.length;s+=1){
       while(i<path.length&&sums[i]!<s)i++;
       const a=path[i-1],b=path[i];if(!a||!b)break;
       const l=sums[i]!-sums[i-1]!||1,k=(s-sums[i-1]!)/l,cx=a.x+(b.x-a.x)*k,cz=a.z+(b.z-a.z)*k;
-      if(Math.hypot(cx-me.cx,cz-me.cz)<me.halfD+5&&boxesOverlap(me,{id:'learner',cx,cz,heading:Math.atan2(b.x-a.x,a.z-b.z),halfW:.9+room,halfD:HALF_LENGTH+room/2}))return s-planned.s;
+      if(Math.hypot(cx-me.cx,cz-me.cz)<me.halfD+5&&boxesOverlap(me,{id:'learner',cx,cz,heading:Math.atan2(b.x-a.x,a.z-b.z),halfW:halfW+room,halfD:halfD+room/2}))return s-planned.s;
     }
     return Infinity;
   }
   /** Whether going on, in the middle of its lane again, it comes into the learner's way. */
-  private comesIntoWay(d:Driver,planned:{path:readonly Vec2[];s:number},far=WAY_FREE_ON):boolean{
+  private comesIntoWay(d:Driver,planned:Way,far=WAY_FREE_ON):boolean{
     for(let on=0;on<=OWN_WAY_ON;on+=1)if(this.inTheirWay(d,planned,on,WAY_FREE_ON_ITS,far))return true;
     return false;
   }

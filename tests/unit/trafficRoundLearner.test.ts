@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
-import {Traffic} from '../../src/actors/traffic';
+import {Traffic,type TrafficOptions} from '../../src/actors/traffic';
 import goodmayesJson from '../../content/locations/goodmayes.json';
 
 /** A road west to east, one that comes up to it from the south and one that goes off it to the north, 28 m further west: the learner turns left out of the first, on to
@@ -19,9 +19,9 @@ type Driver=Record<string,unknown>&{car:Traffic['cars'][number];s:number;leg:{la
 type Inside={drivers:Driver[];legOf(r:unknown,dir:1|-1,at:undefined,kind:string):Driver['leg'];place(d:Driver):void;location:Location};
 const west=(l:Driver['leg'])=>l.points.at(-1)!.x<l.points[0]!.x;
 /** The learner standing at this point of the way, and somebody put on the main road: its middle at x, so far over from its lane. */
-const staged=(count:number,at:(p:{x:number;z:number})=>boolean,turned=0)=>{
+const staged=(count:number,at:(p:{x:number;z:number})=>boolean,turned=0,others?:TrafficOptions['others'])=>{
   const i=path.findIndex(at),p=path[i]!,q=path[i+1]!,learner={pose:{position:{x:p.x,y:0,z:p.z},heading:Math.atan2(q.x-p.x,p.z-q.z)+turned},speed:0};
-  const traffic=new Traffic(place,{count,buses:0,cycles:0,parked:[],learner:()=>learner,seed:1,ways:()=>[],keepClear:()=>[{x:p.x,z:p.z,radius:9}],learnerWay:()=>({path,s:sums[i]!}),oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as Inside;
+  const traffic=new Traffic(place,{count,buses:0,cycles:0,parked:[],learner:()=>learner,seed:1,ways:()=>[],keepClear:()=>[{x:p.x,z:p.z,radius:9}],learnerWay:()=>({path,s:sums[i]!}),oncoming:true,careful:true,motorbikes:false,range:400,...(others?{others}:{})}),inside=traffic as unknown as Inside;
   traffic.fixedUpdate(1/60);
   const put=(d:Driver,to:(l:Driver['leg'])=>boolean,x:number,over=0,narrow=false)=>{
     const leg=([1,-1] as const).map(k=>inside.legOf(inside.location.roads.find(q=>q.id==='main')!,k,undefined,'car')).find(to)!,from=leg.points[0]!.x;
@@ -54,4 +54,23 @@ it('one beside the learner\'s standing car, held off it, moves over and goes by'
     if(gone>20)out.push(`${turned} ${over}: ${gone.toFixed(0)} ${one.why}`);
   }
   expect(out).toEqual([]);
+},60_000);
+
+/** High Wycombe 1: a car backed for the question's own cyclist, who stood behind another, and that one, two on, waited for the one that had backed. 50 s. */
+it('and one that lets a question\'s own road user by, so held up',()=>{
+  /** When the one that waits is past the second road (40: it is not), the cyclist standing or coming on. */
+  const goes=(speed:number)=>{
+    const i=path.findIndex(p=>p.z<5),pose=(k:number)=>{const a=path[k]!,b=path[k+1]!;return {position:{x:a.x,y:0,z:a.z},heading:Math.atan2(b.x-a.x,a.z-b.z)}};
+    const cyclist={id:'cyclist',pose:pose(i),speed,halfLength:.9,halfWidth:.3,ahead:()=>Array.from({length:40},(_,k)=>pose(i+1+k))};
+    const {traffic,put,drivers:[other,first]}=staged(2,p=>p.z<60,0,()=>[cyclist]) as unknown as {traffic:Traffic;put:(d:Driver,to:(l:Driver['leg'])=>boolean,x:number)=>void;drivers:[Driver,Driver]};
+    put(other,l=>!west(l),-45);Object.assign(other,{yieldTo:{for:'cyclist',waited:0},waited:0});
+    for(let t=0;t<40;t+=1/60){
+      put(first,west,-10);Object.assign(first,{why:`behind ${other.car.id}`,waited:9});
+      traffic.fixedUpdate(1/60);
+      if(other.car.pose.position.x>-15)return t;
+    }
+    return 40;
+  };
+  expect(goes(0)).toBeLessThan(20);
+  expect(goes(2)).toBeGreaterThan(20);
 },60_000);
