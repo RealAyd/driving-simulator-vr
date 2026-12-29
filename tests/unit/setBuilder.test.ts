@@ -81,9 +81,11 @@ describe('the set builder',()=>{
     const {comesLate}=await node('../../tools/centres/sets/judge.mjs');
     expect(comesLate('q',[{t:24},{t:70}])).toEqual([]);expect(comesLate('q',[{t:63}])).toMatchObject([{challenge:'q',check:'comes late'}]);expect(comesLate('q',[])).toHaveLength(1);
   });
-  it('keeps enough clear round a car at the kerb (Farnborough)',async()=>{
-    const all=await offered('farnborough'),pull=all.filter(o=>o.kind==='pull');
+  it('keeps enough clear round a car at the kerb, and the lane beside it on a road of two (Farnborough)',async()=>{
+    const all=await offered('farnborough'),pull=all.filter(o=>o.kind==='pull'),rings=all.filter(o=>o.kind==='ring');
     expect(pull.length).toBeGreaterThan(0);expect(pull.flatMap(o=>o.quiet.flat()).every(r=>r>=46)).toBe(true);
+    // (Its big roundabouts are come to in two lanes, its small ones in one.)
+    expect(new Set(rings.map(o=>o.clear))).toEqual(new Set([0,3]));expect(pull.every(o=>!o.clear)).toBe(true);
   },300_000);
   it('has one key for one turn, due north too',async()=>{
     // (The mini-roundabout on Brunel Road, gone over northwards: the same cyclist was in two sets, by 359 degrees and by 1.)

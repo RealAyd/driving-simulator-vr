@@ -22,6 +22,8 @@ const SHORT=6.5;
 const AWAY={left:2.9,right:3.3,across:3.1,ring:2.8};
 /** Kept clear round the car at the kerb, as it pulls up and as it moves off (metres): with less, everyday traffic stood close on a busy street. */
 const AT_KERB=48;
+/** On two lanes one way before a question, the last TWO_LANES metres are kept clear from so far back (metres): or one stands beside the car. */
+const TWO_LANES=80,LANES_FROM=250;
 /** Someone stepping out sets off this far back from the road, and this far out in it is crossing, no longer stepping off the kerb
  * (onFootAt.ts; metres). */
 const OFF_ROAD=1.4,STEPPED_OFF=1.5;
@@ -82,6 +84,8 @@ export function offers(E,C,W,X){
     for(const [i,p] of Object.values(o.challenge.place).entries()){const on=/^On (.+?)[,.]/.exec(p.state)?.[1],s=o.stops[i];if(on&&s!==undefined&&on!==the(nameOf(W.road(s))??'')){why(on,`another name (${nameOf(W.road(s))}) where it is asked`);return}}
     // (Earlier on the same lane, on a road driven twice: the app would take the direction to be there.)
     const S0=W.at(o.said);o.twice=passes(W,S0,2.3).filter(s=>s<o.said-8);
+    const ask=o.stops[0],from=Math.max(1,ask-LANES_FROM);
+    if(o.kind!=='pull'&&ask-from>TWO_LANES&&E.approachLanes(place,W.path,W.at(ask))>1)o.clear=[8,34,60].map(d=>{const p=W.at(ask-d);return [Math.round(p.x),Math.round(p.z),16,...pt(W.at(from)),...pt(W.at(ask))]});
     const pts=[W.at(o.said),W.at(o.end),...o.stops.map(W.at)],k=known(pts);
     out.push({...o,street:nameOf(W.road(Math.min(...o.stops))),known:k&&k.d<KNOWN_NEAR?k.k.name:null,first:Math.min(...o.stops)});
   };
