@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 20
+          fetch-depth: 60
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -34,10 +34,10 @@ jobs:
         env:
           PART: ${{matrix.part}}
           OUT: /tmp/measure
-          VERSIONS: M E
+          VERSIONS: B H
           SEEDS: 52,61,77
-          M: 46b411c7f92e3b4b0ab35c6f4051741d56cf5c0f
-          E: aa337bfe26a8ab926256e7bf6f403252192d782c
+          B: 311a3e7e5ddda9d593d874e80a286318b803794a
+          H: 344bbfaaac527f68c86be7b9ccda03d1480ec204
       - uses: actions/upload-artifact@v4
         if: always()
         with:
