@@ -94,7 +94,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The way out and the footway across it, Lordship Lane to the right, where the orange car comes from, and to the left.
       quiet:[{x:-722,z:30,radius:16},{x:-760,z:50,radius:30},{x:-795,z:67,radius:24},{x:-695,z:18,radius:22}],
       place:{
-        line:{pause:{kind:'stop',at:p(-723.3,26)},when:{actor:'exit-pedestrian',at:p(-721.9,29.3)},panel:'right',frame:{yaw:40,pitch:32},
+        line:{pause:{kind:'stop',at:p(-723.3,26)},when:{actor:'exit-pedestrian',at:p(-721.3,29.0)},panel:'right',frame:{yaw:40,pitch:32},
           state:'At the end of the test centre\'s way out, short of the footway on Lordship Lane.'},
         right:{pause:{kind:'stop',at:p(-723.3,26)},when:{actor:'exit-car',at:p(-742.5,42)},frame:{yaw:-70,pitch:32},
           state:'Still at the way out.'},
