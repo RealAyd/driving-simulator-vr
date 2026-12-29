@@ -19,7 +19,7 @@ const settled=new WeakSet<Location>();
 export const settleSpawn=(l:Location):void=>all(settleSteps(l));
 export function* settleSteps(l:Location):Steps{
   if(l.roads.length<20||settled.has(l))return;
-  const net=new RoadNetwork(l);
+  const net=new RoadNetwork(l,true);
   yield* net.reachSteps();
   const b=net.startNear(l.spawn.position.x,l.spawn.position.z,degToRad(l.spawn.headingDeg));
   const on=net.locate(b.x,b.z,b.heading);

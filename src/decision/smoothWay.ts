@@ -79,7 +79,7 @@ export function swings(way:Line):number[]{
 
 /** The way with its swings out and straight back taken out where the road has the room. `kept`: stretches left as they are (path metres). */
 export function withoutSwings(place:Location,path:Vec2[],standing:Standing=[],kept:(way:Line)=>ReadonlyArray<readonly [number,number]>=()=>[]):Vec2[]{
-  const first=new Line(path),found=swings(first);
+  const first=Line.of(path),found=swings(first);
   if(!found.length)return path;
   const rings=drivingView(place).junctions,open=found.filter(s=>{const p=first.at(s);return !rings.some(j=>Math.hypot(j.position.x-p.x,j.position.z-p.z)<j.radius+ROUNDABOUT)});
   if(!open.length)return path;
@@ -87,7 +87,7 @@ export function withoutSwings(place:Location,path:Vec2[],standing:Standing=[],ke
   let now=path,done=Infinity;
   // (From the far end back, so that the path metres before it stay as they were.)
   for(const at of open.reverse()){
-    const way=new Line(now),m=way.at(at),near=clear.filter(c=>Math.hypot(c.x-m.x,c.z-m.z)<30),room=fitting(place,way,at,clear);
+    const way=Line.of(now),m=way.at(at),near=clear.filter(c=>Math.hypot(c.x-m.x,c.z-m.z)<30),room=fitting(place,way,at,clear);
     let best:Vec2[]|null=null,least=Infinity,from0=0;
     for(const a of ENDS)for(const b of ENDS){
       const from=at-a,to=at+b;
