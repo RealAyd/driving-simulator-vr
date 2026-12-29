@@ -276,6 +276,9 @@ const ACCEL=1.6,BRAKE=4.5,GAP=7;
 const IDM={a:ACCEL,b:2.2,T:1.4,s0:2.5};
 /** A gap in the main road's traffic taken out of a side road or across the oncoming lane (seconds). */
 const SAFE_GAP=4;
+/** In a free drive or a mock test, for one turning right with the learner coming: the learner may pull away as fast as this (m/s²) up to this speed (m/s),
+ * and is to be this long behind it as it is clear (seconds), so far past the end of its road (metres). */
+const LEARNER_PULLS=1.5,LEARNER_FASTEST=13.4,CLEAR_BY=1,CLEAR_AT=4;
 const SPLIT_EASE=25;
 /** Traffic comes into and leaves a mini-roundabout this far out from its middle (of its radius). */
 const MINI_EDGE=1;
@@ -3787,9 +3790,11 @@ export class Traffic implements SimModule{
         // Cardigan 1, Aberystwyth Road.)
         // (In a free drive the learner's way is not known: where its turn begins, with the learner coming on. It waited at the end of its lane,
         // half round, its nose across the learner's: Penzance, Penalverne Place.)
-        const short=right&&remaining<25&&planned?this.shortOf(d,planned,remaining):Infinity,before=right&&!planned&&!this.options.careful&&this.learnerComing(d,learner)?Math.max(0,this.toTurn(d,remaining)):Infinity,
+        const short=right&&remaining<25&&planned?this.shortOf(d,planned,remaining):Infinity,before=right&&!planned&&!this.options.careful&&(this.learnerComing(d,learner)||this.learnerThereFirst(d,learner))?Math.max(0,this.toTurn(d,remaining)):Infinity,
           toStop=Math.min(remaining-1.5,before,short??(planned&&this.meetsLearner(d,learner,planned,TURN_SEES)?Math.max(0,this.toTurn(d,remaining)):Infinity));
         if(right&&d.atLine==='going'&&!d.waved&&!d.slip&&short!==null&&toStop>car.speed*car.speed/(2*BRAKE)&&(this.oncomingComing(d,learner,COMING_ON)||planned&&this.meetsLearner(d,learner,planned,learner.speed*SAFE_GAP)))d.atLine=undefined;
+        // (In a free drive, though its turn has begun: stood there still, or barely on its way, it went across the learner's bows all the same.)
+        if(right&&d.atLine==='going'&&!planned&&!this.options.careful&&!d.waved&&!d.slip&&this.onOwnSide(d)&&this.oncomingComing(d,learner,COMING_ON))d.atLine=undefined;
         if(mouth&&d.atLine!=='going'){
           // (Careful: with its nose short of the main road's edge, wherever the line is drawn, never out into its lane.)
           const nose={x:pos.x+fwd.x*car.halfLength,z:pos.z+fwd.z*car.halfLength};
@@ -3806,7 +3811,8 @@ export class Traffic implements SimModule{
         }
         else if(right&&d.atLine!=='going'&&remaining<25){
           const clear=!this.oncomingComing(d,learner)&&!(planned&&this.meetsLearner(d,learner,planned,learner.speed*SAFE_GAP));
-          if(clear&&(remaining<8||toStop<2.5))d.atLine='going';
+          // (In a free drive, where its turn begins, 13 m short for a bus: it was half round by the time it looked, and stood there, across the learner's lane.)
+          if(clear&&(remaining<8||toStop<2.5||!planned&&!this.options.careful&&this.toTurn(d,remaining)<2.5))d.atLine='going';
           else if(!clear){target=Math.min(target,Math.max(0,toStop*.6));if(remaining<5||toStop<3.5)why='turning right'}
         }
         else if(busy&&!mouth&&node?.junction&&!d.waved){
@@ -5144,7 +5150,25 @@ export class Traffic implements SimModule{
     }
     if((Math.abs(learner.speed)<.3||this.learnerIdle>5)&&d.waited>5||Math.abs(learner.speed)<least)return false;
     const lp=learner.pose.position,facing=Math.cos(learner.pose.heading-d.car.pose.heading)<-.5;
-    return facing&&onRoad(lp)&&coming(lp,learner.pose.heading,Math.abs(learner.speed),2.15);
+    return facing&&onRoad(lp)&&coming(lp,learner.pose.heading,Math.abs(learner.speed),2.15)||!this.options.careful&&this.learnerThereFirst(d,learner);
+  }
+  /** Whether the learner's car, coming the other way, may be at the turning before this one is clear of it: from where and as fast as it goes now,
+   * or stands. (Four seconds for all, by the learner's speed of the moment: a cyclist set off from standing with the learner 4.5 s off and gaining
+   * speed, and was met head on. Hartlepool, Oxford Street.) */
+  private learnerThereFirst(d:Driver,learner:{pose:Pose;speed:number}):boolean{
+    const p=learner.pose.position,h=learner.pose.heading,end=d.leg.points.at(-1)!,on=(end.x-p.x)*Math.sin(h)-(end.z-p.z)*Math.cos(h)-2.15;
+    if(on<-4||on>120||learner.speed<.3||Math.cos(h-d.car.pose.heading)>-.5||![...(d.leg.road?[d.leg.road]:[]),...this.facing(d.leg).map(e=>e.road)].some(r=>sampleRoad(r,p.x,p.z).distance<roadHalfWidth(r)+1))return false;
+    // (Seconds over a way, pulling away to at most so fast.)
+    const over=(way:number,v:number,a:number,most:number)=>{const up=Math.max(0,(most*most-v*v)/(2*a));return way<=up?(Math.sqrt(v*v+2*a*way)-v)/a:Math.max(0,most-v)/a+(way-up)/Math.max(most,v)};
+    return over(Math.max(0,on),Math.abs(learner.speed),LEARNER_PULLS,Math.max(LEARNER_FASTEST,Math.abs(learner.speed)))<over(Math.max(0,d.leg.lengths.at(-1)!-d.s)+CLEAR_AT+d.car.halfLength,d.car.speed,pull(d.car),CORNER)+CLEAR_BY;
+  }
+  /** Whether one that turns right off its road can still stop on its own side of the middle line, the front corner next to it too (a bus stood half
+   * round, its corner in the learner's lane). */
+  private onOwnSide(d:Driver):boolean{
+    const {position:p,heading:h}=d.car.pose,f={x:Math.sin(h),z:-Math.cos(h)},on=d.car.halfLength+d.car.speed*d.car.speed/(2*BRAKE),x=p.x+f.x*on-f.z*d.car.halfWidth,z=p.z+f.z*on+f.x*d.car.halfWidth,
+      at=sampleRoad(d.leg.road!,x,z),c=pointAtAlong(d.leg.road!,at.along);
+    // (To the left of the way it drives.)
+    return ((x-c.x)*c.direction.z-(z-c.z)*c.direction.x)*d.leg.dir>0;
   }
   /** Whether the learner's car goes by close to this one's nose, on the move. */
   private learnerBeside(d:Driver,learner:{pose:Pose;speed:number}):boolean{
