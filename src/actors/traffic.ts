@@ -526,6 +526,8 @@ const WAY_SHOWN=45;
 const ON_IT=7.5,COMES_BY=3;
 /** Held up this long (seconds) by one standing in its way at a junction: one of the two backs. */
 const MAKE_ROOM=4;
+/** One this near to a side of a car's own (metres) is in its way; one coming by is straight on its way with its heading this near the opposite (cosine). */
+const WIDTH_BY=2.4,STRAIGHT_BY=-.98;
 /** A piece of road within a junction is shorter than this (metres). */
 const SHORT_PIECE=8;
 /** Its turn at the end of the road is this near (metres). */
@@ -4086,7 +4088,7 @@ export class Traffic implements SimModule{
         // (Backed off a corner for the learner: until that one is by, or does not come.)
         else if(y.askew){if(along<0||along>ASKEW_GONE||y.waited>ACROSS_WAITS||y.waited>CORNER_WAITS&&this.learnerIdle>CORNER_WAITS)d.yieldTo=undefined;else{target=0;why=`letting ${y.for} by`}}
         else if(theirs&&(along0<-.5&&theirs.car.speed<.3&&(theirs.turn?.room??Infinity)<4&&theirs.turn!.who!=='queue'&&(theirs.turn!.who!=='learner'||learnerAlong<0&&Math.cos(learner.pose.heading-car.pose.heading)>.5)||y.for!=='learner'&&along0>.7&&!theirs.backing&&!theirs.yieldTo))d.yieldTo=undefined;
-        else if(!them||!this.inWay(d,them.pose.position,40,2.4+Math.max(0,them.halfLength-HALF_LENGTH))||y.waited>(y.madeDo?MADE_DO:40)||learnerWaiting||heldUp)d.yieldTo=undefined;
+        else if(!them||!this.inWay(d,them.pose.position,40,this.widthBy(d,them))||y.waited>(y.madeDo?MADE_DO:40)||learnerWaiting||heldUp)d.yieldTo=undefined;
         // Still in its way (it stands close, not getting by): back up further, for more room.
         // (Not the learner standing a while with room to get by it: that one is waiting for this car, which goes.)
         else if(!y.madeDo&&y.waited>4&&(Math.abs(them.speed)<.3||y.for==='learner'&&this.learnerIdle>5)&&along<car.halfLength+them.halfLength+12&&(y.extra??0)<24&&!(y.for==='learner'&&this.learnerIdle>5&&roomBy)){
@@ -4795,10 +4797,16 @@ export class Traffic implements SimModule{
   }
 
   /** Whether a point is in this car's way: ahead of it (up to `reach` m) and across its width, with room to spare. */
-  private inWay(d:Driver,p:Vec2,reach:number,margin=2.4):boolean{
+  private inWay(d:Driver,p:Vec2,reach:number,margin=WIDTH_BY):boolean{
     const c=d.car,dx=p.x-c.pose.position.x,dz=p.z-c.pose.position.z,fx=Math.sin(c.pose.heading),fz=-Math.cos(c.pose.heading);
     const along=dx*fx+dz*fz;
     return along>-c.halfLength&&along<reach&&Math.abs(dx*fz-dz*fx)<c.halfWidth+margin;
+  }
+
+  /** How far to a side one that is made room for is still in the way: a long one's body swings wide of its middle as it turns, not once it is straight on its
+   * way by. (A bus standing in its own lane in a queue was waited for 40 s, and backed for down the street, the cars behind too: Bredbury, Ashton Road.) */
+  private widthBy(d:Driver,them:{pose:Pose;halfLength:number}):number{
+    return WIDTH_BY+(Math.cos(them.pose.heading-d.car.pose.heading)<STRAIGHT_BY?0:Math.max(0,them.halfLength-HALF_LENGTH));
   }
 
   /** Where the learner, a car or a scenario's own road user (by id) is now, while it is about: its pose, speed and half length. */
@@ -4916,7 +4924,7 @@ export class Traffic implements SimModule{
     // room for it beside a clear kerb; side on (in a junction), a few metres back out of its way.
     // (A long one out across the junction is in its way well before its middle is.)
     // (Met askew at a corner, the learner is out to the side of the way it points, and comes through its place all the same: until it is past.)
-    const gone=!them||(b.askew?room+car.halfLength+them.halfLength<0:!this.inWay(d,them.pose.position,40,2.4+Math.max(0,them.halfLength-HALF_LENGTH)));
+    const gone=!them||(b.askew?room+car.halfLength+them.halfLength<0:!this.inWay(d,them.pose.position,40,this.widthBy(d,them)));
     const facing=!!them&&Math.cos(them.pose.heading-car.pose.heading)<-.5;
     const clear=b.askew?b.moved>=ASKEW_BACK:facing?room>6+(b.extra??0)&&this.roomToPass(d,10+(b.extra??0)):room>4+(b.extra??0)&&b.moved>=3;
     // (Tucked in already, out of the way a question's own goes: it stands there for it. Backing on, it came out again round the next parked car, into that one
