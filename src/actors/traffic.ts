@@ -229,6 +229,8 @@ interface Driver{
   /** Diagnostics: what it slowed for last. */
   /** How long the learner has stood beside it (seconds) as it waits to move out a lane on a ring. */
   besideStood?:number|undefined;
+  /** How long it has stood there for everyday traffic coming by (seconds). */
+  lineBy?:number|undefined;
   why?:string}
 
 const HALF_LENGTH=2.2,HALF_WIDTH=.95,BUS={halfLength:5.75,halfWidth:1.275},CYCLE={halfLength:.9,halfWidth:.35},MOTORBIKE={halfLength:1.05,halfWidth:.5};
@@ -344,6 +346,8 @@ const DEEPER=1e-4,SCRAPE=.3;
 const TAIL_OFF=.3;
 /** A way on turning more than this far back (about 150°, as cosine) is a U-turn: traffic never takes one. */
 const UTURN_COS=.87;
+/** One about to move out a lane on a ring stands so long (seconds) for everyday traffic coming by in the next one: then it goes once more round (`roundAgain`). */
+const LINE_BY=10;
 /** A turning head (its arm, or the loop at the end of a close) shorter than this has no room to come round in: back out of it on to the same road is a
  * U-turn, and it is a dead end (metres). (Cars swung round over the grass; from 15 m up every one is driven on the road.) */
 const TURNING_HEAD=12;
@@ -3571,7 +3575,7 @@ export class Traffic implements SimModule{
       // Round a bigger roundabout, about to move out a lane: not across a vehicle already in it, beside or just behind
       // (it goes by first; the move out begins once it has).
       const shift=d.leg.ring?d.leg.shifts?.find(x=>x>d.s+.3&&x<d.s+10):undefined;
-      let stands=false;
+      let stands=false,lets=false;
       if(shift!==undefined){
         // (Only those going round, not one waiting at a way in, its nose over the edge; not one following this car from behind it, waiting for it. One beside it, holding
         // back for it, still counts.)
@@ -3593,9 +3597,18 @@ export class Traffic implements SimModule{
               if(d.besideStood>BESIDE_STOOD&&(this.passesLearner(d,shift-d.s+MOVE_OUT,FIRST_CLEAR,learner)||this.roundAgain(d,learner)))continue;
             }
             target=Math.min(target,Math.max(0,(shift-d.s-.5)*.8));why=`letting ${o.id} by`;
+            lets||=o.id!=='learner';
           }
         }
+        // (An endless line of them in the next lane, and everybody behind it stood too, 91 s: round once more in its own lane, as a driver does there.
+        // Stirling 1, Craigs Roundabout.)
+        if(lets&&car.speed<.3){
+          d.lineBy=(d.lineBy??0)+dt;
+          if(d.lineBy>LINE_BY&&this.roundAgain(d,learner)){d.lineBy=undefined;target=d.leg.cruise;why=''}
+        }
       }
+      // (Not for a gap too short to go in: from when it is off again.)
+      if(shift===undefined||car.speed>=.3)d.lineBy=undefined;
       if(!stands)d.besideStood=undefined;
       if(lightStop<Infinity)target=Math.min(target,Math.sqrt(2*2.5*Math.max(0,lightStop)));
       // Anything ahead but a vehicle followed (the learner, a line, a car to wait for): stop GAP short of it, as before.
