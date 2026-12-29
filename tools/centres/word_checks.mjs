@@ -253,7 +253,7 @@ export async function appOf(E,route,path){
 /** The give way and stop lines of a scene, as wordChecks takes them. */
 export async function mouthsOf(E,place){
   const {junctionMouths,mouthPoint}=await E.L('/src/world/junctionControls.ts');
-  return junctionMouths(place).map(m=>{const q=mouthPoint(m,0,m.road.oneway?0:m.road.lanes.width/2);return {at:{x:q.x,z:q.z},heading:hdg(q.dir.x,q.dir.z),road:m.road}});
+  return junctionMouths(place).map(m=>{const q=mouthPoint(m,0,m.road.oneway?0:m.road.lanes.width/2);return {at:{x:q.x,z:q.z},heading:hdg(q.dir.x,q.dir.z),road:m.road,kind:m.kind}});
 }
 
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
