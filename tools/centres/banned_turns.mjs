@@ -74,7 +74,7 @@ if(args[0]==='--app'){
   const {centreFile}=await E.L('/src/generator/area.ts'),made=new Set();
   for(const centre of JSON.parse(fs.readFileSync('public/centres/index.json','utf8')).centres){
     if(some&&!some.includes(centre))continue;
-    const map=centreMap(centre),name=map?map.scene:centreFile(centre).replace('.json.gz','');
+    const map=centreMap(centre),name=map?.scene??centreFile(centre).replace('.json.gz','');
     const {location,sea,onMap}=await buildArea({label:centre,lat:0,lon:0,testCentre:true,centre,...(map?{map}:{})},()=>{},file);finishPlace(location,{sea,passing:onMap});delete location.bannedTurns;
     // (Where the map lies is said in the file's own description.)
     const own=(await read(`public/${map?'scenes':'centres'}/${name}.json.gz`)).location.description,turns=turnsFor(new RoadNetwork(location),bansAt({description:own},data));
