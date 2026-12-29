@@ -541,8 +541,9 @@ const IN_MOUTH=20,MOUTH_WAIT=20;
 /** A car with no way on chosen looks for one again this far before the end of its road (metres). */
 const TURN_ROOM=14;
 /** The learner standing this long (seconds) beside one that is to move out a lane on a ring is waiting for it: it goes. First, with this much room
- * (metres) to the learner all through its move out, this long; or once more round, with this much, so often at most. */
-const BESIDE_STOOD=3,FIRST_CLEAR=1,MOVE_OUT=15,ROUND_CLEAR=.5,NEARER_ISLAND=.3,ROUNDS_MORE=2;
+ * (metres) to the learner all through its move out, this long; or once more round, with this much, so often at most. Neither, and the learner standing longer
+ * yet: first, with less. (A bus at a way out one lane wide, everybody behind it, 58 s: Norwich, ring-13.) */
+const BESIDE_STOOD=3,FIRST_CLEAR=1,BESIDE_LONG=7,FIRST_CLOSE=.5,MOVE_OUT=15,ROUND_CLEAR=.5,NEARER_ISLAND=.3,ROUNDS_MORE=2;
 /** It backs at least this far (metres): less, and the next one of a ring is in the same place again. */
 const ROOM_MADE=3;
 /** No further than this from where it stood a step before (metres), it has not been set anywhere else. */
@@ -3600,7 +3601,7 @@ export class Traffic implements SimModule{
             // Loughborough 2. After a little (the learner standing, or backing to make room), this one goes: first, where that is well clear of the learner, or else once more round in its own lane.)
             if(o.id==='learner'&&learner.speed<.3){
               stands=true;d.besideStood=(d.besideStood??0)+dt;
-              if(d.besideStood>BESIDE_STOOD&&(this.passesLearner(d,shift-d.s+MOVE_OUT,FIRST_CLEAR,learner)||this.roundAgain(d,learner)))continue;
+              if(d.besideStood>BESIDE_STOOD&&(this.passesLearner(d,shift-d.s+MOVE_OUT,d.besideStood>BESIDE_LONG?FIRST_CLOSE:FIRST_CLEAR,learner)||this.roundAgain(d,learner)))continue;
             }
             target=Math.min(target,Math.max(0,(shift-d.s-.5)*.8));why=`letting ${o.id} by`;
           }
