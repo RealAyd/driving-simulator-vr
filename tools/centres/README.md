@@ -97,5 +97,5 @@ sets' scenes its mock test and free drive are on instead, and where they start (
 `node tools/centres/centre_maps.mjs --short` lists centres still short; `… centre_maps.mjs "<name>" --out <file>`, then
 `--merge <file>`, works one out. After changing one of those scenes, or how a mock test is planned: `centreMaps.test.ts`.
 Then drive it whole: `MOCK="<name>" SEEDS=1,2,3 … vitest.stress.config.ts tests/stress/mockTests.test.ts`. Left on their own maps on
-purpose: Norwich (Peachman Way) and Lairg (on the sets' scenes the car and an oncoming one stood face to face in a narrow street, Palgrave
-Road and Laundry Road, on every seed of six) and Nottingham (Colwick) (its nearest start for a whole test is half a kilometre off).
+purpose: Norwich (Peachman Way) (on its set's scene cars stand face to face in one-lane streets that branch, Palgrave Road, for a minute; Lairg's,
+which do not branch, are free since nobody goes in while the learner comes out: Traffic.learnerComesThrough) and Nottingham (Colwick) (its nearest start for a whole test is half a kilometre off).
