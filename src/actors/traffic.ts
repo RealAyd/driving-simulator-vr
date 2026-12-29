@@ -191,6 +191,8 @@ interface Driver{
   backing?:{for:string;moved:number;least?:number;stuck?:number;far?:number;
     /** Its last step back would have brought it into touch (so was not taken). */
     touching?:boolean;
+    /** It was beside a car parked opposite, no room between the two: it waits once out of there. */
+    shut?:boolean;
     /** Met the learner askew at a corner: back until that is free. */
     askew?:boolean;
     /** Off the learner's way, or one of the queue behind that one: how often it has begun again. */
@@ -598,6 +600,8 @@ const ROOM_BY=.65,ROOM_FROM=24,LEARNER_ASKEW=1.5,TUCK=.55;
 const PASSING_FROM=30,PASSING=1.2,ROOM_EACH=.45;
 /** The learner's car stands behind one within so far (metres), after so long (seconds); and who waits for whom is followed over so many. */
 const BEHIND_WITHIN=15,STANDS_BEHIND=3,ROUND_MOST=10;
+/** Backing for another, one goes on out from beside a car parked opposite, but no further back than this (metres). */
+const SHUTS_MOST=40;
 /** Waiting to turn right: clear of the learner's way by this much, looked at this far along it (metres). */
 const TURN_CLEAR=.35,TURN_SEES=130;
 /** A long one that swings out for a left turn waits for the learner's car due there within so long: its turn takes some seconds (seconds); and this far off its
@@ -2177,6 +2181,17 @@ export class Traffic implements SimModule{
     return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,dir:{x:x/l,z:z/l}};
   }
 
+  /** Where one is that stands to let this one by, or the learner's car close behind this one (undefined: it does not). */
+  private letsBy(d:Driver,id:string):(Vec2&{halfWidth:number;halfLength:number})|undefined{
+    const o=this.drivers.find(x=>x.car.id===id),by=o&&!o.backing&&o.car.speed<.3?o.yieldTo?.for:undefined;
+    if(!o||by===undefined)return undefined;
+    if(by!==d.car.id){
+      const {pose:l}=this.options.learner(),{position:p,heading:h}=d.car.pose,x=p.x-l.position.x,z=p.z-l.position.z,on=x*Math.sin(h)-z*Math.cos(h);
+      if(by!==LEARNER||on<0||on>BEHIND_WITHIN||Math.abs(x*Math.cos(h)+z*Math.sin(h))>3||Math.cos(l.heading-h)<.7)return undefined;
+    }
+    return {x:o.car.pose.position.x,z:o.car.pose.position.z,halfWidth:o.car.halfWidth,halfLength:o.car.halfLength};
+  }
+
   /** Whether it goes through the narrow place it is at, or waits short of it. `stopAt`: where it has to stop in any case. */
   private narrowTurn(d:Driver,pos:Vec2,fwd:Vec2,stopAt:()=>number):Turn{
     // (A cyclist takes less room: passed, and passing, as before. And on a free drive nobody takes turns: the learner drives
@@ -2196,7 +2211,7 @@ export class Traffic implements SimModule{
         add(d.upcoming,left+Math.hypot(b.x-a.x,b.z-a.z),on?undefined:left-(m?Math.abs(d.leg.endAlong!-m.lineAlong):1.5));
       }
     }else add(d.next,left,-1);
-    return this.narrow.turn({id:d.car.id,halfLength:d.car.halfLength,speed:d.car.speed,crossing:!d.leg.road,worksOnly,ways,stopAt,queue:()=>{
+    return this.narrow.turn({id:d.car.id,halfLength:d.car.halfLength,speed:d.car.speed,crossing:!d.leg.road,worksOnly,ways,stopAt,lets:id=>this.letsBy(d,id),queue:()=>{
       let back=Infinity,count=0;
       const same:Array<{along:number;back:number;speed:number}>=[];
       for(const o of this.drivers){
@@ -5188,12 +5203,16 @@ export class Traffic implements SimModule{
     // two that did so to each other backed, and stood, for ever.)
     if(b.moved>(b.far??-1)+.05){b.far=b.moved;b.stuck=0}else b.stuck=(b.stuck??0)+dt;
     // (Side by side with one turning across it, it is out of its way only some metres back.)
-    if((planned?off:queued?b.moved>=3:gone||clear||aside)&&b.moved>=(b.least??0)){
+    // (Nor beside a car parked opposite, no room between the two for the one it backs for: that one stood short of them until it was moved on again.
+    // Cambridge 1, Kings Hedges Drive.)
+    const shuts=!!this.options.learnerWay&&!!d.leg.road&&!!this.drivers.find(x=>x.car.id===b.for)&&b.moved<SHUTS_MOST&&this.narrow.shuts(d.leg.road,d.leg.dir,{...pos,halfWidth:car.halfWidth,halfLength:car.halfLength});
+    if(shuts)b.shut=true;
+    if(!shuts&&(planned?off:queued?b.moved>=3:gone||clear||aside)&&b.moved>=(b.least??0)){
       d.backing=undefined;
       const across=b.least===ACROSS_BACK?this.drivers.find(x=>x.car.id===b.for)?.leg:undefined;
       if(across)d.yieldTo={for:b.for,waited:0,across};
       else if(planned||queued)d.yieldTo={for:b.for,waited:0,tries:b.tries!};
-      else if(!gone||b.least)d.yieldTo={for:b.for,waited:0,...(b.extra?{extra:b.extra}:{}),...(b.askew?{askew:true}:{})};
+      else if(!gone||b.least||b.shut)d.yieldTo={for:b.for,waited:0,...(b.extra?{extra:b.extra}:{}),...(b.askew?{askew:true}:{})};
       car.speed=0;d.waited=0;
     }
     // Cannot back (just out of a junction, traffic behind): on as before, creeping past where there is room, and not

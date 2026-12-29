@@ -50,6 +50,9 @@ const WORKS_OUT=9;
 const WORKS_NEAR=52;
 /** Half a car's length, and the room one takes up in a queue (metres). */
 const HALF_LENGTH=2.2,QUEUED=6.9;
+/** Room to go by one that stands tucked in to let this one through: between it and the cars parked opposite, and those this far or less past it
+ * along the road, to pull in after (metres). */
+const PAST=2.6,PULLS_IN=4;
 
 type Dir=1|-1;
 interface Entry{dir:Dir;seen:number;still:number}
@@ -90,7 +93,9 @@ export interface Mover{id:string;halfLength:number;speed:number;ways:readonly St
    * go that way before it. */
   queue?:()=>{back:number;count:number};
   /** The nearest place ahead it will have to stop at in any case, as red lights (metres from its middle; Infinity: none). */
-  stopAt?:()=>number}
+  stopAt?:()=>number;
+  /** Where another is, if it stands to let this one by (undefined: it does not). */
+  lets?:(id:string)=>(Vec2&{halfWidth:number;halfLength:number})|undefined}
 /** What a narrow place asks of a road user. */
 export interface Turn{
   /** How far its front may go (metres; Infinity: on), and who it waits for. */
@@ -320,17 +325,17 @@ export class NarrowPlaces{
     return own.some(q=>dir>0?along<q.to&&along>q.from-TOO_NEAR:along>q.from&&along<q.to+TOO_NEAR);
   }
 
-  private first(p:Place,dir:Dir,but='',still=Infinity):string|null{
+  private first(p:Place,dir:Dir,but='',still=Infinity,not?:(id:string)=>boolean):string|null{
     for(const [id,e] of p.on){
       if(e.seen<this.tick-1){p.on.delete(id);continue}
-      if(e.dir===dir&&id!==but&&e.still<still)return id;
+      if(e.dir===dir&&id!==but&&e.still<still&&!not?.(id))return id;
     }
     return null;
   }
 
   /** Whether a road user may go on, each step: it is in a narrow place, has its turn at the next, or waits short of it. */
   turn(m:Mover):Turn{
-    const places:Place[]=[];let going=false,out=0,ahead:Array<{part:Part;dir:Dir;line:number;end:number;start:number}>|null=null;
+    const places:Place[]=[];let going=false,out=0,ahead:Array<{road:Road;part:Part;dir:Dir;line:number;end:number;start:number}>|null=null;
     for(const w of m.ways)for(const part of this.on(w.road)){
       if(m.worksOnly&&!part.works)continue;
       const start=w.off+(w.dir>0?part.from-w.at:w.at-part.to),end=w.off+(w.dir>0?part.to-w.at:w.at-part.from)+(part.works?WORKS_OUT:0);
@@ -348,7 +353,7 @@ export class NarrowPlaces{
       // (One that runs on from this road into the next is one place still.)
       const same=ahead?.find(a=>a.part.place===part.place&&a.dir===dir);
       if(same){same.line=Math.min(same.line,line);same.start=Math.min(same.start,start);same.end=Math.max(same.end,end)}
-      else (ahead??=[]).push({part,dir,line,end,start});
+      else (ahead??=[]).push({road:w.road,part,dir,line,end,start});
     }
     if(m.crossing)for(const p of this.closed)if(this.stillCrossing(p,m.id)){p.on.get(m.id)!.seen=this.tick;going=true;places.push(p)}
     if(!ahead)return going?{room:Infinity,who:'',going,out,places}:FREE;
@@ -394,13 +399,20 @@ export class NarrowPlaces{
   /** Out of one of the learner's, but not yet clear of the junction the learner waits before. */
   private stillCrossing(p:Place,id:string):boolean{const e=p.learner?.across?p.on.get(id):undefined;return !!e&&e.dir<0&&e.seen>=this.tick-1}
 
+  /** Whether one going this way along a road gets by another that stands on its own side of it: past the cars parked opposite, and the kerb. */
+  private roomPast(road:Road,dir:Dir,o:Vec2&{halfWidth:number;halfLength:number}):boolean{
+    const s=sampleRoad(road,o.x,o.z);let mine=roadHalfWidth(road);
+    for(const c of this.parkedAlong(road))if(c.lat*dir>0&&Math.abs(c.along-s.along)<c.halfLength+o.halfLength+PULLS_IN)mine=Math.min(mine,c.lat*dir-c.halfWidth);
+    return mine+s.lateral*dir-o.halfWidth>PAST;
+  }
   /** Who a road user is to wait for before going into these, or null: on it goes. */
-  private refused(m:Mover,chain:ReadonlyArray<{part:Part;dir:Dir;end:number}>,waited:number,next:{part:Part;dir:Dir;line:number}|undefined):string|null{
+  private refused(m:Mover,chain:ReadonlyArray<{road:Road;part:Part;dir:Dir;end:number}>,waited:number,next:{part:Part;dir:Dir;line:number}|undefined):string|null{
     const idle=new Set<Place>();
-    for(const {part,dir} of chain){
+    for(const {road,part,dir} of chain){
       const p=part.place;
       if(p.learner){if(this.closed.includes(p))return 'learner';if(p.learner.line-this.at>COMING)idle.add(p);continue}
-      const other=this.first(p,-dir as Dir,m.id);
+      // (Not for one that stands there to let this one by, with room past it: each let the other go first. Cambridge 1: 69 s.)
+      const other=this.first(p,-dir as Dir,m.id,Infinity,id=>{const o=p.coming?undefined:m.lets?.(id);return !!o&&this.roomPast(road,dir,o)});
       if(other)return other;
       if(part.works==='lights')continue;
       // (Those whose side is closed give way to whoever is coming, but not for ever.)
@@ -430,6 +442,13 @@ export class NarrowPlaces{
   }
   /** Whether another is in a narrow place this one is in too, or let into (so they may meet there). */
   together(t:Turn,id:string):boolean{return t.places.some(p=>{const e=p.on.get(id);return !!e&&e.seen>=this.tick-1})}
+
+  /** Whether one standing here, going `dir` along the road, is beside a car parked opposite with no room for another between them. */
+  shuts(road:Road,dir:Dir,o:Vec2&{halfWidth:number;halfLength:number}):boolean{
+    if(road.oneway||road.lanes.count<2)return false;
+    const {along}=sampleRoad(road,o.x,o.z);
+    return this.on(road).some(p=>!p.place.learner&&!p.works&&along+o.halfLength+PULLS_IN>p.from&&along-o.halfLength-PULLS_IN<p.to)&&!this.roomPast(road,-dir as Dir,o);
+  }
 
   /** Whether one the learner meets is waiting its turn, or in a narrow place with it (diagnostics and tests). */
   places(road:Road):ReadonlyArray<{from:number;to:number;learner:boolean}>{return this.on(road).map(p=>({from:p.from,to:p.to,learner:!!p.place.learner}))}

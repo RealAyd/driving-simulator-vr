@@ -80,6 +80,24 @@ describe('Taking turns past parked cars (Lynn Road, Oban)',()=>{
     expect(ahead!.who).toBe('');expect(ahead!.going).toBe(true);
   });
 
+  it('one backed into it to let another by is not waited for, where there is room past it (Cambridge 1: 69 s, each letting the other go first)',()=>{
+    const road={id:'r',kind:'residential',lanes:{count:2,width:3},pavementWidth:1.8,oneway:false,centreline:Array.from({length:41},(_,i)=>({x:0,z:-5*i}))} as unknown as Road;
+    // (Parked on the left of `b`, going up the road; `a`, coming down, stands `over` metres from the middle on its own side, `at` along it.)
+    const who=(lets:boolean,over:number,at=100)=>{
+      const street=new NarrowPlaces([road],[{x:-2.1,z:-100,heading:0,halfWidth:.9,halfLength:2.2}]);let last='';
+      for(let k=0;k<20;k++){
+        street.step(null,.1);
+        street.turn({id:'a',halfLength:2.2,speed:0,ways:[{road,dir:-1,at,end:0,off:0}]});
+        last=street.turn({id:'b',halfLength:2.2,speed:0,ways:[{road,dir:1,at:86,end:200,off:0}],lets:()=>lets?{x:over,z:-at,halfWidth:.9,halfLength:2.2}:undefined}).who;
+      }
+      return last;
+    };
+    expect(who(true,2.1,109)).toBe('');
+    expect(who(false,2.1,109)).toBe('a');
+    // (Beside the parked car there is no room; nor just past it, where the other could not pull in again.)
+    expect(who(true,2.1)).toBe('a');expect(who(true,2.1,107)).toBe('a');
+  });
+
   it('nobody goes in to stand beside the parked car: not with red lights, or a queue, just beyond it',()=>{
     reset();places.step(null,1/60);
     expect(places.turn(on('a',-1,16,0,{stopAt:()=>16+5})).who).toBe('queue');
