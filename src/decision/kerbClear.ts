@@ -92,6 +92,8 @@ import data from './kerbClear.json';
  * Past it a row coming up Barpool Road stood nose to nose with a question's own car, the learner behind that, 55 s: nuneaton-route-1 (-211.9, 287.4).
  * Just inside Morfa Bach, where one going in and one coming out could not pass, and Victoria Road stood behind them: rhyl-route-1 (-334.6, -142.1).
  * Out round them a bus met a question's own car on Steventon Road, backed 35 s for it and touched it: ludlow-route-1 (21, 356.3), (20.2, 351.6), (18.4, 338.2).
+ * Out round them, an everyday car turned in ahead of the learner stood nose to nose with a question's own car on Douglas Crescent, 50 s: yeading-london-route-1
+ * (23.3, -143.8), (25.9, -149.3), (28.6, -154.3).
  * On the side the next one would come from, so that the picture showed one coming as the answer was to go:
  * bedford-route-1 (-359.3, 12), (-355.5, 21.5), (-350.1, 35.8), at Manton Lane;
  * bradford-thornbury-route-1 (-535.8, -492.1), at Grenfell Road;
