@@ -2507,8 +2507,8 @@ export async function boot():Promise<void>{
   /** A question opens where the tip is: the same tip comes back once it is answered. */
   const tipAside=()=>{if(!byId('hud-tip').hidden){hideTip();tipTimer=window.setTimeout(()=>showTip(),1500)}};
   const showTip=(tries=0)=>{
-    // (Not in a decision test nor while watching: the car drives itself and no control is used.)
-    if(session.state!=='running'||decision||watching)return;
+    // (Not in a decision test nor while watching: the car drives itself and no control is used. Nor in a guided introduction, which shows the controls one by one.)
+    if(session.state!=='running'||decision||watching||parkedOnly())return;
     // (Nor behind the loading screen: its seconds would be up on a slow phone before it could be read.)
     if(!busyBox.hidden){tipTimer=window.setTimeout(()=>showTip(tries),200);return}
     // Not over the tour (it shows every control) or a Tell me question: after it, or not at all.
