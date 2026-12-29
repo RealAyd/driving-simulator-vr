@@ -198,6 +198,8 @@ interface Driver{
   wentBack?:boolean;
   /** When it was last held up by the learner. */
   heldAt?:number;
+  /** One standing at a narrow place that it goes on past: that one waits, in the end, for those behind this one. */
+  goesBy?:Driver|undefined;
   /** Tucked in, waiting for this one to come by (the learner, or a car's id) after backing up; and for how long. */
   yieldTo?:{for:string;waited:number;extra?:number;across?:Leg;askew?:boolean;
     /** With what room it could make, not all it wanted: for no longer than MADE_DO. */
@@ -364,6 +366,8 @@ const BIG_AHEAD=3;
 const HEDGE_NEAR=8;
 /** A long one waits at a corner for the learner coming this near along the road beyond it (metres). */
 const OUT_BEYOND=45,INTO_TURN=30;
+/** Stood this long (seconds), one goes on past another that cannot come until it has gone; and that is looked for through so many cars. */
+const HOLDS_AFTER=3,HOLDS_CHAIN=10;
 /** From the bollard on a roundabout's island back to where the road is clear of the island, and room to pull in again (metres). */
 const ISLAND_LONG=20;
 /** Backing towards roadworks, one stops with its back this far from the first of their cones (metres). */
@@ -3049,6 +3053,36 @@ export class Traffic implements SimModule{
   }
 
   /**
+   * Whether one that stands cannot come on until this one has gone: it waits for the learner's car, or for another, and so on, to one
+   * that waits for this one. (At a narrow place the first of those coming stood short of it for the learner; the learner stood behind
+   * those ahead of it; and the first of them stood facing the one waiting, 71 s. Cumnock 3.) Asked only once this one has stood a while.
+   */
+  private holdsUp(d:Driver,o:Driver):boolean{
+    if(!this.options.learnerWay||o.car.speed>.3||d.waited<HOLDS_AFTER)return false;
+    let on:Driver|undefined=o,met=false;
+    for(let k=0;k<HOLDS_CHAIN&&on;k++){
+      if(/^(?:waiting for |letting )?learner\b/.test(on.why??'')){if(met)return false;met=true;on=this.beforeLearner()}
+      else on=this.heldUpBy(on);
+      if(on===d)return met;
+    }
+    return false;
+  }
+  /** Who stands in the way of the learner's standing car, the nearest along its way. */
+  private beforeLearner():Driver|undefined{
+    const way=this.options.learnerWay?.(),l=this.options.learner();
+    if(!way||Math.abs(l.speed)>.3)return undefined;
+    const by=this.drivers.filter(o=>o.car.visible&&o.car.speed<.3&&Math.hypot(o.car.pose.position.x-l.pose.position.x,o.car.pose.position.z-l.pose.position.z)<16),sums=routeSums(way.path);
+    for(let s=way.s+2;by.length&&s<way.s+12;s+=1){
+      const i=pieceAt(sums,s),a=way.path[i-1],b=way.path[i];
+      if(!a||!b)return undefined;
+      const l=Math.hypot(b.x-a.x,b.z-a.z)||1,k=(s-sums[i-1]!)/l,me={id:'learner',cx:a.x+(b.x-a.x)*k,cz:a.z+(b.z-a.z)*k,heading:Math.atan2(b.x-a.x,a.z-b.z),halfW:1.05,halfD:2.15};
+      const o=by.find(o=>boxesOverlap(me,{id:o.car.id,cx:o.car.pose.position.x,cz:o.car.pose.position.z,heading:o.car.pose.heading,halfW:o.car.halfWidth,halfD:o.car.halfLength}));
+      if(o)return o;
+    }
+    return undefined;
+  }
+
+  /**
    * A knot at a junction: every car at it has stood a while, each giving way to another (as at a busy mini-roundabout
    * where a bus going round cannot get by the car waiting to come on). As drivers do, the one waiting longest (one
    * already on it first) is waved on: it no longer gives way to those standing, only to moving traffic and what is
@@ -3265,7 +3299,10 @@ export class Traffic implements SimModule{
           const oOut=narrow&&o.lat<o.leg.lane-.4,meOut=narrow&&d.lat<d.leg.lane-.4,near=along>0&&along<40&&side<car.halfWidth+o.car.halfWidth+.8;
           // Out past parked cars with it coming: carry on by it (it tucks in), stopping only while there is no room.
           // (Nor for one that stands letting it by, or waiting for it, a way off yet: it goes round what it is out for first.)
-          const forMe=o.car.speed<.3&&(o.yieldTo?.for===car.id||o.why===`waiting for ${car.id}`);
+          // (Nor for one standing until those behind this one have gone, clear of its way: past it.)
+          if(d.goesBy===o&&(along<0||o.car.speed>.3||!this.clearOf(d,o,20)))d.goesBy=undefined;
+          else if(d.goesBy!==o&&along>0&&along<20&&side<1.5&&!meOut&&!oOut&&o.turn?.who&&o.car.speed<.3&&this.holdsUp(d,o)&&this.clearOf(d,o,20))d.goesBy=o;
+          const forMe=o.car.speed<.3&&(d.goesBy===o||o.yieldTo?.for===car.id||o.why===`waiting for ${car.id}`);
           if(meOut&&!oOut&&near){tight=true;if(!(forMe&&along>car.halfLength+o.car.halfLength+6)&&side<car.halfWidth+o.car.halfWidth+.05){const on=oncoming.at(-1);if(on?.along===along)on.blocks=true;else blocked=true;ahead(op.x,op.z,o.car.halfLength+1.5,`facing ${o.car.id}`)}}
           // In this lane with it coming out past parked cars: tuck in and wait well back for it.
           // (One standing out there a while, or in a queue, is not coming: up to it, as round the learner it may be held up behind.)
