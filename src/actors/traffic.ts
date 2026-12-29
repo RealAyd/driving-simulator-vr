@@ -556,6 +556,8 @@ const TURN_CLEAR=.35,TURN_SEES=130;
 const WAY_FREE=.6,WAY_FREE_ON_ITS=.95,WAY_FREE_ON=30,OWN_WAY_ON=14,WAY_FREE_WAITS=15;
 /** With no room left behind it, it waits so long before it tries again; and so often. */
 const BACKS_AGAIN=3,BACK_TRIES=4;
+/** One that stands for the learner this near (metres past its own nose), and in the way, for so long (seconds), backs. */
+const IN_THEIR_WAY=5,IN_WAY_NEAR=9;
 /** Stood this near behind one (metres), it is in its queue. */
 const QUEUED=3;
 /** One on the learner's way (metres to the side of it), so far ahead (metres), leads it. */
@@ -3077,7 +3079,7 @@ export class Traffic implements SimModule{
       if(planned&&car.kind==='cycle')this.leadLong(d,learner,planned,dt);
       // (Beside the learner's car already, there is no more room to make: it stands, on its side, for that one to go by. Backing again, it
       // came out from beside a parked car to .32 m from the learner's: Hastings Ore 1, Preston 1.)
-      if(d.backing?.for==='learner'&&!d.backing.askew&&this.besideLearner(d,learner)){
+      if(d.backing?.for==='learner'&&!d.backing.askew&&this.besideLearner(d,learner)&&!(planned&&this.inTheirWay(d,planned))){
         if(!planned&&!this.options.careful&&this.learnerRunsInto(d,learner))d.backing.askew=true;
         else{d.backing=undefined;d.yieldTo={for:'learner',waited:0,madeDo:true};car.speed=0}
       }
@@ -4245,6 +4247,9 @@ export class Traffic implements SimModule{
         // (Not one already backing up, further than before for more room: begun again from nothing, it was done at once, and
         // waited, and began again, every four seconds for ever.)
         if(d.faceOff>3&&!d.yieldTo&&!d.backing&&along>0&&(noseToNose||heldUp)){d.faceOff=0;d.backing={for:'learner',moved:0};continue}
+        // (Standing for the learner askew, or waiting its turn, and all the same where the learner is to come by: neither moved. Bedford 6, Sevenoaks 6.)
+        if(planned&&!d.yieldTo&&!d.backing&&d.waited>IN_THEIR_WAY&&this.learnerIdle>IN_THEIR_WAY&&car.speed<.3&&/learner/.test(d.why??'')&&this.learnerBehind===undefined&&Math.hypot(lx,lz)<car.halfLength+IN_WAY_NEAR&&along>-HALF_LENGTH&&
+          Math.cos(learner.pose.heading-car.pose.heading)<0&&this.inTheirWay(d,planned)){d.faceOff=0;d.backing={for:'learner',moved:0};continue}
         if(d.faceOff>10&&!inView){d.faceOff=0;car.visible=false;continue}
       }
       // Too far from the learner: come back somewhere nearer, out of sight.
@@ -4731,7 +4736,8 @@ export class Traffic implements SimModule{
       if(b.tries!==undefined&&!o.backing&&o.car.speed<.5&&Math.hypot(dx,dz)<car.halfLength+o.car.halfLength+QUEUED&&(o.yieldTo?.for===car.id||o.why===`behind ${car.id}`||o.why===`blocked by ${car.id}`)){o.yieldTo=undefined;o.backing={for:car.id,moved:0,tries:0}}
       if(along<0&&-along<car.halfLength+o.car.halfLength+1.5&&side<2.2){
         stuck=true;
-        if(!o.backing&&!o.yieldTo&&o.car.speed<.5&&Math.cos(o.car.pose.heading-car.pose.heading)>.5)o.backing={for:car.id,moved:0};
+        // (Off the learner's way, one there that waits for another besides: it held up all of them. Lanark 5.)
+        if(!o.backing&&(!o.yieldTo||b.tries!==undefined&&o.yieldTo.for!=='learner')&&o.car.speed<.5&&Math.cos(o.car.pose.heading-car.pose.heading)>.5){o.yieldTo=undefined;o.backing={for:car.id,moved:0,...(b.tries===undefined?{}:{tries:0})}}
       }
     }
     if(b.for!=='learner'){
@@ -4744,6 +4750,7 @@ export class Traffic implements SimModule{
     // (Until it gets further back, not until the next step: held off one beside it, it touched it every other step, and
     // two that did so to each other backed, and stood, for ever.)
     if(b.moved>(b.far??-1)+.05){b.far=b.moved;b.stuck=0}else b.stuck=(b.stuck??0)+dt;
+    let parkedBehind=false;
     // (Side by side with one turning across it, it is out of its way only some metres back.)
     if((planned?off:queued?b.moved>=3:gone||clear)&&b.moved>=(b.least??0)){
       d.backing=undefined;
@@ -4764,7 +4771,7 @@ export class Traffic implements SimModule{
     }else if(!stuck){
       // (Behind it one parked: out round that first, below, then back. It went back into it as it came out, 1.55 m: Gloucester 4.)
       const back=Math.min(d.s,BACK_SPEED*dt);
-      if(!this.backsIntoParked(d,back+CLEAR_OF_PARKED)){d.s-=back;b.moved+=back}
+      if(!(parkedBehind=this.backsIntoParked(d,back+CLEAR_OF_PARKED))){d.s-=back;b.moved+=back}
       car.speed=0;
     }
     // (Straight back from the learner going its way, its back to this car: tucked in to the kerb as it backs, its front
@@ -4775,6 +4782,8 @@ export class Traffic implements SimModule{
       // (Clear of those parked there. In a free drive, one that can get no further back tucks in all the same: out past them, facing another,
       // it stood in the learner's way for good.)
       let tuck=Math.min(d.leg.lane+.55,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1,this.options.learnerWay||(b.stuck??0)<1?this.parkedRoom(d,1.5).left:Infinity);
+      // (Still one parked behind it there, on a road that bends: further out yet, off the learner's way in the end. Newton Abbot 4.)
+      if(parkedBehind&&b.tries!==undefined)tuck=Math.max(car.halfWidth+.1-d.leg.road.lanes.width*d.leg.road.lanes.count/2,this.parkedRoom(d,1.5).right,Math.min(tuck,d.lat-.2));
       // (On a corner, only as far as its wheels stay on the road.)
       const lane=laneAt(d.leg,d.s);
       if(Math.abs(tuck-lane)>.05&&this.bending(d))tuck=lane+(tuck-lane)*([1,.75,.5,.25].find(k=>this.onRoad(d,lane+(tuck-lane)*k))??0);
@@ -4807,10 +4816,12 @@ export class Traffic implements SimModule{
   /** Whether so far straight back (metres) it would be in a parked car, or deeper in one than it is. */
   private backsIntoParked(d:Driver,far:number):boolean{
     const {pose:{position:p,heading},halfWidth,halfLength}=d.car,at=(by:number):Box=>({id:d.car.id,cx:p.x-Math.sin(heading)*by,cz:p.z+Math.cos(heading)*by,heading,halfW:halfWidth,halfD:halfLength});
+    // (Back along its way, round a bend too: straight back from there it would be in one it comes clear of. Newton Abbot 4.)
+    const b=far<d.s?this.bodyAt(d,d.s-far,d.lat):null,back:Box=b?{id:d.car.id,cx:b.x,cz:b.z,heading:headingFromDirection(b.dir),halfW:halfWidth,halfD:halfLength}:at(far);
     return this.parkedBy(d).some(q=>{
       const halfD=q.halfLength??2.2;
       if(Math.hypot(q.x-p.x,q.z-p.z)>halfLength+halfD+far+2)return false;
-      const them:Box={id:'parked',cx:q.x,cz:q.z,heading:q.heading??0,halfW:q.halfWidth??.9,halfD},then=overlapDepth(at(far),them);
+      const them:Box={id:'parked',cx:q.x,cz:q.z,heading:q.heading??0,halfW:q.halfWidth??.9,halfD},then=overlapDepth(back,them);
       return then>0&&then>overlapDepth(at(0),them)+1e-6;
     });
   }
