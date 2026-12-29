@@ -3579,9 +3579,10 @@ export class Traffic implements SimModule{
         // by before them, never slowed to come in level with them: .17 m off at 30 km/h, Tottenham 1, the A10.)
         const rx=them.cx-pos.x,rz=them.cz-pos.z;
         if(!d.leaves&&!against&&Math.cos(them.heading-car.pose.heading)>.7&&rx*fwd.x+rz*fwd.z>-1-car.halfLength&&Math.abs(rx*fwd.z-rz*fwd.x)>IN_NEXT_LANE){
-          const v=Math.max(car.speed,1),meet=(brake:number,wide:number)=>{
+          // (As far over as it is: out round one pulled up at the kerb already, it goes on by.)
+          const v=Math.max(car.speed,1),over=d.lat-laneOn(d.leg,d.s),meet=(brake:number,wide:number)=>{
             for(let t=.15;t<=MEET_SEES;t+=.15){
-              const slow=Math.min(t,brake?v/brake:t),k=v*slow-brake*slow*slow/2,on=learner.speed*t,mine=this.bodyOn(d,Math.max(.01,k)),then=planned?this.onItsPath(planned,on):{cx:them.cx+Math.sin(them.heading)*on,cz:them.cz-Math.cos(them.heading)*on,heading:them.heading};
+              const slow=Math.min(t,brake?v/brake:t),k=v*slow-brake*slow*slow/2,on=learner.speed*t,mine=this.bodyOn(d,Math.max(.01,k),over),then=planned?this.onItsPath(planned,on):{cx:them.cx+Math.sin(them.heading)*on,cz:them.cz-Math.cos(them.heading)*on,heading:them.heading};
               if(then&&boxesOverlap({...mine,halfW:mine.halfW+wide,halfD:mine.halfD+wide},{...them,...then}))return k;
             }
             return Infinity;
