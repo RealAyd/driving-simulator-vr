@@ -537,6 +537,8 @@ const COMING_ON=2;
 const ON_THE_MOVE=2;
 /** The room past a crossing beyond a car's own length: what it leaves to the one it stands behind, and a little. */
 const BEHIND_STOOD=3.3;
+/** One in a queue leaves the point where another road comes out open, its nose this far short of it (metres). */
+const LEFT_OPEN=4;
 /** One turning in waits for one coming out of there this near its end (m), and this long (s). */
 const IN_MOUTH=20,MOUTH_WAIT=20;
 /** A car with no way on chosen looks for one again this far before the end of its road (metres). */
@@ -3747,6 +3749,8 @@ export class Traffic implements SimModule{
           // (Nor one standing facing this car, waiting for it: coming off a one-way carriageway where it bends into a
           // two-way road, the straight line ahead of it points at this car waiting in the other lane.)
           if(o.car.speed<.3&&o.why===`facing ${car.id}`)return false;
+          // (Nor one leaving this place open, nor one it leaves it open behind: past here, standing on a road this one does not take.)
+          if(o.car.speed<.3&&(o.why==='leaving it open'||d.upcoming?.road&&o.leg.road&&o.leg.road!==d.upcoming.road&&this.ends[d.leg.endNode]?.some(e=>e.road===o.leg.road&&e.dir===o.leg.dir)&&this.drivers.some(q=>q.why==='leaving it open'&&q.upcoming?.road===o.leg.road)))return false;
           // (Nor one coming the other way that waits to turn right: it is waiting for this one to go by.)
           if(o.car.speed<.3&&o.why==='turning right'&&(o.leg.road===d.leg.road?o.leg.dir!==d.leg.dir:this.facing(d.leg).some(e=>e.road===o.leg.road&&e.dir===o.leg.dir)))return false;
           // (Nor one coming up to its give way line here while this car is on the main road.)
@@ -3855,6 +3859,12 @@ export class Traffic implements SimModule{
       if(d.leg.road&&!d.waved&&!d.slip){
         const short=this.noRoomPast(d);
         if(short!==null&&short>car.speed*car.speed/(2*BRAKE)-.3){target=Math.min(target,Math.max(0,short*.6));if(short<3)why='no room past the crossing'}
+      }
+      // Nor on to a point where roads meet with no line, with no room beyond. (A queue at lights stood across it, and one
+      // coming the other way out of a narrow piece could not get by, nor the learner behind it. Chadderton 2, by Broadway.)
+      if(d.leg.road&&!d.waved&&!d.slip&&remaining<30){
+        const short=this.leavesOpen(d,remaining);
+        if(short!==null&&short>car.speed*car.speed/(2*BRAKE)-.3){target=Math.min(target,Math.max(0,short*.6));if(short<3)why='leaving it open'}
       }
       // On to a short single-track stretch: not while someone comes the other way along it, with nowhere to pass.
       if(d.leg.road&&!d.leg.exit&&remaining<30&&remaining>.5&&d.upcoming?.road){
@@ -5053,6 +5063,18 @@ export class Traffic implements SimModule{
   }
   private readonly pieces=new Map<string,readonly Road[]>();
 
+  /** How far on (metres) to stop short of the point its road ends at, where others come out and no road has a line to wait at, and those ahead stand too near past it to stand behind; null: no need. */
+  private leavesOpen(d:Driver,remaining:number):number|null{
+    const {leg,upcoming:to}=d,line=(r:Road,dir:1|-1)=>this.mouths.has(`${r.id}|${dir>0?1:0}`);
+    if(leg.exit||leg.endNode<0||!to?.road||this.nodes[leg.endNode]!.junction||this.lit(leg.road!,leg.dir))return null;
+    // (Where one has a line, those at it wait for the others: cars turning in stood out on the main road for the ones on it. Chadderton 2, by (-175,-733).)
+    if(this.comes[leg.endNode]!.some(e=>line(e.road,e.dir)))return null;
+    // (Whether anyone comes yet or not: held at lights of their own until those standing there could not move any more.)
+    const out=this.comes[leg.endNode]!.find(e=>e.road!==leg.road&&e.road!==to.road);
+    if(!out)return null;
+    const back=Math.min(...this.drivers.map(o=>o!==d&&o.car.visible&&o.leg.road===to.road&&o.leg.dir===to.dir&&o.car.speed<ON_THE_MOVE?o.s-o.car.halfLength:Infinity));
+    return back<roadHalfWidth(out.road)+2*d.car.halfLength+BEHIND_STOOD?remaining-d.car.halfLength-LEFT_OPEN:null;
+  }
   /** How far on (metres) to stop short of a road across this one, where the car ahead stands too near past it to stand behind; null: no need. */
   private noRoomPast(d:Driver):number|null{
     const road=d.leg.road!,left=d.leg.lengths.at(-1)!-d.s,on=(along:number)=>d.leg.dir*(along-d.leg.endAlong!)+left,{halfLength}=d.car;
