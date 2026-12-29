@@ -49,6 +49,8 @@ export const DORCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Dorchester, Bridport Road and Damers Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:15.1,z:7.4,headingDeg:205},
   through:pts([[8.6,36.8],[23.5,78.9],[127.5,104.2],[264,99.5],[386.3,95.2],[525.8,96.6],[651.5,91.9],[767.2,92],[903.5,82.5],[1073.9,82.7],[1273.6,94.4],[1362.7,199.8],[1384.5,294.7],[1434.7,216.6],[1467,64.3],[1488,-19.4],[1493.1,-80.3],[1386.8,-99.4],[1245.8,-54.5],[1104.8,-9.4],[1035.5,41.7],[1010.9,87.4],[903.3,98.3],[804,17.6],[691,-59],[577.2,-134.5],[460.5,-199.9],[305.2,-197.9],[150,-120],[-16,-24]]),
+  // (Lydgate Street and Chetcombe Street at Bridport Road, where cars from both sides stood nose to nose before the learner came.)
+  clear:[{x:246,z:100,radius:18,from:p(45,96),to:p(296,98)}],
   shifts:[{from:p(544.4,-154.8),to:p(523.9,-169.1),left:0.5}],
   actors:[
     {id:'peverell-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PEVERELL_ROUNDABOUT_CAR)},

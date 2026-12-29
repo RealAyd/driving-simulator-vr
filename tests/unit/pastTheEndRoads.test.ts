@@ -13,10 +13,10 @@ import {openFreeDrive} from './freeDrivePlace';
 
 /**
  * A learner told to pull up at the end of a mock test who drives on instead, steered and slowed by the assistance as in the app
- * (main.ts): from 60 m before the end for `on` metres. What the car hit, and where it was off the road.
+ * (main.ts): from 60 m before the end for `on` metres (`door`: of the test from the centre itself, not from the start kept for it). What the car hit, and where it was off the road.
  */
-async function driveOn(centre:string,seed:number,signal:'off'|'left'|'right',top:number,on:number):Promise<{bad:string[];metres:number}>{
-  const {place,net,start,kerb,furniture,obstacles}=await openFreeDrive(centre,centreMap(centre)),standing=[...kerb,...furniture];
+async function driveOn(centre:string,seed:number,signal:'off'|'left'|'right',top:number,on:number,door=false):Promise<{bad:string[];metres:number}>{
+  const {place,net,start,kerb,furniture,obstacles}=await openFreeDrive(centre,door?undefined:centreMap(centre)),standing=[...kerb,...furniture];
   const {legs}=planMock(net,net.locate(start.position.x,start.position.z,start.heading)!,3000,seed);
   const route=new SteeringAssist(ownWay(place,routeLanePath(legs,standing,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway'),standing),LEARNER_CAR);
   const after=new FreeDriveAssist(net,standing,LEARNER_CAR),from=route.length-60,a=route.pointAt(from),b=route.pointAt(from+1),bad:string[]=[];
@@ -57,7 +57,8 @@ describe('driven on past the end of a mock test',()=>{
   },60_000);
   it('rounds a corner the route ends at, and goes on (Stevenage, High Street; Mallusk)',async()=>{
     for(const [centre,seed] of [['Stevenage',4],['Mallusk',1]] as const){
-      const r=await driveOn(centre,seed,'off',7,210);
+      // (Mallusk from the centre's door, where its way ends at such a corner.)
+      const r=await driveOn(centre,seed,'off',7,210,centre==='Mallusk');
       expect(r.bad,centre).toEqual([]);
       expect(r.metres,centre).toBeGreaterThan(205);
     }

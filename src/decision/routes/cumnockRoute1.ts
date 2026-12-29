@@ -50,6 +50,9 @@ export const CUMNOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:3.3,z:-21.9,headingDeg:244},
   through:pts([[-29,-12],[-106,-38],[-188,-64],[-240,-95],[-219,-179],[-222,-293],[-156,-329],[-97,-353],[-150,-389],[-222,-293],[-219,-179],[-240,-95],[-188,-64],[-121,-48],[-43,-96],[1,-179],[-106,-96],[-240,-95],[-219,-179],[-222,-293],[-208,-370],[-238,-382],[-400,-390],[-632,-513],[-855,-790],[-1025,-912],[-992,-860],[-926,-835],[-809,-740],[-632,-513],[-400,-390],[-238,-382],[-208,-370],[-222,-293],[-219,-179],[-240,-95],[-188,-64],[-106,-38],[-9,-16]]),
   shifts:[{from:p(-11.9,-129.7),to:p(0.8,-139.2),left:0.7},{from:p(-52.2,-160.3),to:p(-67.3,-140.4),left:.5}],
+  // The end of Jimmy Boyd Walk: everyday cars into it, out of it and out of Hoyle Crescent opposite stood waiting for one another, four minutes.
+  // And before it the narrow way past the parked cars from the B7083, where they met the car head on.
+  clear:[{x:-1030,z:-897,radius:30,from:p(-836.1,-766.9),to:p(-1003.2,-868.7)},{x:-922,z:-840,radius:26,from:p(-966,-903.3),to:p(-880.7,-819.7)}],
   actors:[
     {id:'ayr-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(AYR_LEFT_CAR)},
     {id:'car-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CAR_RIGHT_CAR)},

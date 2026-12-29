@@ -53,6 +53,8 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   // (At the lights where Park Green parts in two: over to the left, so that one behind it for the other way gets by to its own lights. A bus stood there
   // against its tail, each waiting for the other, 50 s.)
   shifts:[{from:p(14.4,-19.8),to:p(12.6,5.1),left:.5},{from:p(-112.5,356.2),to:p(-103.5,363),left:.5}],
+  // (The bend after the lights: a bus coming round it swung its nose into the learner's lane, and the two stood nose to nose.)
+  clear:[{x:-143,z:-322,radius:14,from:p(-84.8,-260),to:p(-150,-345)}],
   actors:[
     {id:'green-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(GREEN_LEFT_CAR)},
     {id:'hibel-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HIBEL_CROSSING_PEDESTRIAN)},
