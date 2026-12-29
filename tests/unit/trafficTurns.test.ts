@@ -54,7 +54,8 @@ describe('everyday traffic turning right off its road',()=>{
   });
 });
 
-// Glasgow Anniesland, Munro Road at Jordanhill Drive: eight right turns in ten came over the middle of the road they went into.
+// Glasgow Anniesland, Munro Road at Jordanhill Drive: eight right turns in ten came over the middle of the road they went into, and a
+// motorbike still coming round went out past a parked car into the learner, who came the other way.
 describe('everyday traffic coming round a right turn',()=>{
   const base=parseLocation(goodmayesJson),found=base.roads.find(r=>r.name&&!r.oneway&&r.lanes.count===2)!,like={...found,lanes:{...found.lanes,width:3}};
   const road=(id:string,at:ReadonlyArray<readonly [number,number]>)=>({...structuredClone(like),id,name:id==='side'?'side':'main',oneway:false,speedLimitMph:30,ends:undefined,centreline:at.map(([x,z])=>({x,z}))});
@@ -77,6 +78,21 @@ describe('everyday traffic coming round a right turn',()=>{
       const over=turn.points.map((p,k)=>{const h=turn.headings[k]!;return Math.max(p.z>half?wide*Math.abs(Math.cos(h))-p.x:-9,p.x<-half?wide*Math.abs(Math.sin(h))+p.z:-9)});
       expect(Math.max(...over),kind).toBeLessThan(.15);
       expect(turn.off,kind).toBe(0);
+    }
+  });
+  it('stays in its lane behind a parked car until the learner coming is by, though its nose is not round yet',()=>{
+    for(const from of [16,20,24,28]){
+      const learner={pose:{position:{x:-half/2,y:0,z:from},heading:0} as Pose,speed:4.5},parked=[{x:half-1,z:17,heading:Math.PI,halfWidth:.9,halfLength:2.2}];
+      const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked,learner:()=>learner,seed:1,motorbikes:false,range:400});traffic.fixedUpdate(1/60);
+      const {i,leg,side}=inside(traffic),d=i.drivers[0]!;
+      Object.assign(d,{leg,next:null,upcoming:side,via:undefined,bend:undefined,s:leg.lengths.at(-1)!-4,lat:leg.lane,waited:0,atLine:'going',signal:'right'});d.car.visible=true;d.car.speed=3.5;i.place(d);
+      let least=Infinity,by=false;
+      for(let t=0;t<12&&!by;t+=1/60){
+        learner.pose.position.z-=learner.speed/60;traffic.fixedUpdate(1/60);
+        const p=d.car.pose.position;by=learner.pose.position.z<p.z-1;
+        if(!by&&p.z>half+1)least=Math.min(least,p.x);
+      }
+      expect(least,`the learner from ${from} m`).toBeGreaterThan(half/2-.35);
     }
   });
 });

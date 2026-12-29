@@ -3448,6 +3448,12 @@ export class Traffic implements SimModule{
       // Counted 15 m nearer than it is: a learner can be slow through a narrow gap, so traffic waits in good time.
       // (Not a learner getting nowhere, waiting for traffic to come by.)
       if(!(planned&&place.going)&&this.learnerIdle<5&&Math.cos(learner.pose.heading-car.pose.heading)<-.5&&learnerAlong>0&&learnerAlong<60&&Math.abs(learnerLeft)<4)oncoming.push({along:learnerAlong-15});
+      // (Still coming round on to its road, by that road: by its own nose the learner was off to one side, not coming, and it went out past a parked
+      // car straight into the learner's way. Glasgow Anniesland, Munro Road, a motorbike.)
+      else if(!planned&&d.leg.road&&this.learnerIdle<5&&this.bending(d)&&Math.cos(learner.pose.heading-headingFromDirection(lAt.dir))<-.5&&Math.abs(learnerAcross)<roadHalfWidth(d.leg.road)+1){
+        const on=(learner.pose.position.x-pos.x)*lAt.dir.x+(learner.pose.position.z-pos.z)*lAt.dir.z;
+        if(on>0&&on<60)oncoming.push({along:on-15});
+      }
       // A scenario's own road user on wheels coming this way, or about to (its way ahead round a corner into this
       // road): parked cars on this side are passed after it too. It keeps to its path and gives way to no one but the
       // learner, so this car must not be out in its lane when it comes: Brentwood 2, Mascalls Gardens.
