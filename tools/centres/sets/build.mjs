@@ -12,7 +12,7 @@ import {setEngine,ready,survey,clearWays} from './engine.mjs';
 import {loops} from './loops.mjs';
 import {atTurn,choose,family,spots,TWO} from './choose.mjs';
 import {writeSet,titleOf,pretty} from './write.mjs';
-import {AT_GO,judgeKit,knownShare,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
+import {AT_GO,practised,judgeKit,knownShare,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
 import {num} from './centre.mjs';
 import {AT_PLACE,sameTurn,tidy} from './keys.mjs';
 import {MOST,NEW_PLACES,newPlaces,placeOf} from './number.mjs';
@@ -70,6 +70,8 @@ function roadsOf(r){
   if(p)return new Set(p.legs.map(l=>`${l.road.id}|${l.dir}`));
   return new Set([r.start,...r.through].flatMap((q,i,all)=>{const t=all[i+1],at=t&&C.net.locate(q.x,q.z,Math.atan2(t.x-q.x,q.z-t.z),true);return at?[`${at.road.id}|${at.dir}`]:[]}));
 }
+/** The traffic patterns each turn is practised in by itself (undefined: the app's own). */
+const ALONE=[undefined,1,2];
 /** Whom a question is about, lower than this in the picture on a phone (pixels), is named in the log: to be looked at. */
 const LOW=16;
 const seen=new Map(),see=list=>list.forEach(q=>seen.set(q,(seen.get(q)??0)+1));
@@ -158,6 +160,8 @@ for(const n of wanted){
       if(!faults.length){K.sizes=[];faults=await drive(route,'plain');waits=K.waits;high=Object.fromEntries(K.sizes.map(s=>[`${s.id}/${s.stage}`,s.high]))}
       if(!faults.length)faults=await drive(route,'alone');
       if(TRAFFIC)for(const q of DRIVES)if(!faults.length)faults=await drive(route,how=q);
+      // (And each turn by itself, as a learner practises it: what a whole drive seldom shows. Some five minutes.)
+      if(TRAFFIC&&!faults.length){const at=Date.now();for(const p of ALONE)for(const [i,c] of route.challenges.entries())if(!faults.length&&atTurn(family(named[i])))faults=await practised(K,route,c.id,p);took.push(`each turn ${Math.round((Date.now()-at)/1000)} s`)}
     }catch(e){faults=[{challenge:null,check:'made',text:String(e.message).slice(0,200)}]}
     if(!faults.length){good={set,chosen,W,v,size:best.size,title,high,took,waits};break}
     fs.mkdirSync(`${OUT}/failed`,{recursive:true});fs.writeFileSync(`${OUT}/failed/${id}-try${t+1}.json`,pretty(set));

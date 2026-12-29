@@ -77,6 +77,10 @@ describe('the set builder',()=>{
     const all=['walker','meeting','ring','mini','emerge-left','pull'].map((k,i)=>offer(k,i,2450+i*330)),near=offer('right',9,600),far=offer('right',9,2050,true);
     const got=choose(W(),[...all,near,far],{atKnown:0,count:8}) as {l:object[]};expect(got.l).toContain(near);expect(got.l).not.toContain(far);
   });
+  it('refuses a question that takes a minute to come, practised by itself among traffic (Southampton Maybush 4)',async()=>{
+    const {comesLate}=await node('../../tools/centres/sets/judge.mjs');
+    expect(comesLate('q',[{t:24},{t:70}])).toEqual([]);expect(comesLate('q',[{t:63}])).toMatchObject([{challenge:'q',check:'comes late'}]);expect(comesLate('q',[])).toHaveLength(1);
+  });
   it('has one key for one turn, due north too',async()=>{
     // (The mini-roundabout on Brunel Road, gone over northwards: the same cyclist was in two sets, by 359 degrees and by 1.)
     const keys=new Set((await offered('newton-abbot')).map(o=>o.key)),there=[...keys].filter(k=>k.startsWith('mini-cyclist|5,15|')&&/\|(?:0|12)$/.test(k));

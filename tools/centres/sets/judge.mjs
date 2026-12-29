@@ -159,11 +159,14 @@ export const mark=set=>createHash('sha256').update(JSON.stringify({...set,id:''}
 /** The three drives with everyday traffic (tests/unit/decisionDrive.centre.test.ts has the same three, and the same rules): the one most sets fail in first. */
 export const TRAFFIC=['4','14','skip'];
 
+/** Practised by itself, a question comes within this (seconds): 37 at the most in 77 measured. A minute and more is a car stuck behind others. */
+const SOON=55;
+export const comesLate=(id,pauses)=>!pauses.length?[fault(id,'comes late','practised by itself, its question never comes')]:pauses[0].t>SOON?[fault(id,'comes late',`practised by itself, its question comes after ${Math.round(pauses[0].t)} s`)]:[];
 /** One scenario practised by itself among everyday traffic (`seed`: its pattern; none: the app's own): what is wrong as it is asked to go. `near`: given the nearest vehicle on the move at "go" (metres). */
 export async function practised(K,route,id,seed,near){
   const {E,D}=K,{place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=await D.asDriven(route),r=await D.drive({},as.challenges.findIndex(c=>c.id===id),30,seed,as);
   near?.(Math.min(...r.pauses.filter(p=>p.at.stage.safe==='go').flatMap(p=>p.traffic.filter(q=>q.speed>=1).map(q=>Math.hypot(q.x-p.car.position.x,q.z-p.car.position.z)))));
-  return r.pauses.flatMap(p=>pauseWrong(K,p,true,path,route,linesIn(K,place))).filter(f=>f.check===AT_GO);
+  return [...comesLate(id,r.pauses),...r.pauses.flatMap(p=>pauseWrong(K,p,true,path,route,linesIn(K,place))).filter(f=>f.check===AT_GO)];
 }
 
 /** The set driven: `how`: plain, 4 or 14 (traffic patterns), skip, or alone (each scenario by itself). */
