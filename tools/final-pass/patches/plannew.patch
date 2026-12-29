@@ -1,0 +1,15 @@
+--- a/src/app/main.ts
++++ b/src/app/main.ts
+@@ -1020,3 +1020,3 @@
+   const wayOf=(route:DecisionRoute)=>{
+-    if(planned?.route!==route||planned.location!==place||planned.cars!==kerbCars)planned={route,location:place,cars:kerbCars,path:decisionPath(place,route,[...kerbCars,...furniture])};
++    if(planned?.route!==route||planned.location!==place||planned.cars!==kerbCars)planned={route,location:place,cars:kerbCars,path:(()=>{const t0=performance.now(),p=decisionPath(place,route,[...kerbCars,...furniture]);((window as any).plans??=[]).push({how:'at once',from:t0,to:performance.now(),work:performance.now()-t0});return p})()};
+     return planned.path;
+@@ -1025,3 +1025,6 @@
+   const planWay=async(route:DecisionRoute)=>{
+-    const location=place,cars=kerbCars,path=await paced(decisionPathSteps(place,route,[...cars,...furniture]));
++    const location=place,cars=kerbCars,t0=performance.now();let work=0;
++    // (Timed: from just before to just after, and of that the planning's own work, without the frames drawn in between.)
++    const timed=function*(g:ReturnType<typeof decisionPathSteps>):ReturnType<typeof decisionPathSteps>{for(;;){const t=performance.now(),r=g.next();work+=performance.now()-t;if(r.done)return r.value;yield r.value}};
++    const path=await paced(timed(decisionPathSteps(place,route,[...cars,...furniture])));((window as any).plans??=[]).push({how:'in steps',from:t0,to:performance.now(),work});
+     planned={route,location,cars,path};

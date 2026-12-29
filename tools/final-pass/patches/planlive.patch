@@ -1,0 +1,7 @@
+--- a/src/app/main.ts
++++ b/src/app/main.ts
+@@ -1016,3 +1016,3 @@
+   const wayOf=(route:DecisionRoute)=>{
+-    if(planned?.route!==route||planned.location!==place||planned.cars!==kerbCars)planned={route,location:place,cars:kerbCars,path:decisionPath(place,route,[...kerbCars,...furniture])};
++    if(planned?.route!==route||planned.location!==place||planned.cars!==kerbCars)planned={route,location:place,cars:kerbCars,path:(()=>{const t0=performance.now(),p=decisionPath(place,route,[...kerbCars,...furniture]);((window as any).plans??=[]).push({how:'at once',from:t0,to:performance.now(),work:performance.now()-t0});return p})()};
+     return planned.path;
