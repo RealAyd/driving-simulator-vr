@@ -43,6 +43,19 @@ describe('a busy mini-roundabout',()=>{
     expect(longest[Math.floor(longest.length/2)]!).toBeLessThan(70);
     expect(longest.at(-1)!).toBeLessThan(180);
   },900_000);
+  // (66 s, and with a car that brakes a little sooner for good: round the middle, each behind the next, none of them at the front.)
+  it('nor does anybody stand long there each behind the next, all the way round',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/centres/basildon.json.gz')).toString()).location);
+    prepareRoundabouts(loc);
+    const learner={pose:{position:{x:188,y:0,z:27},heading:Math.PI/2},speed:0},still=new Map<string,number>();let worst=0;
+    const traffic=new Traffic(loc,{count:14,buses:2,busStops:loc.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position),parked:kerbFootprints(layoutTownscape(loc)!),learner:()=>learner,seed:6});
+    for(let t=0;t<300;t+=1/30){
+      traffic.fixedUpdate(1/30);
+      for(const c of traffic.cars){const v=c.visible&&c.speed<.2?(still.get(c.id)??0)+1/30:0;still.set(c.id,v);worst=Math.max(worst,v)}
+    }
+    expect(worst).toBeLessThan(47);
+  },120_000);
 });
 
 /**
