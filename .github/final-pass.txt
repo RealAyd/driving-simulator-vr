@@ -2,4 +2,4 @@ commit 764e5e66c6af100e6a9b859080fdd26d0d2871eb
 routes startwhere@764e5e66c6af100e6a9b859080fdd26d0d2871eb
 others watch
 machines 1
-note where the time of Start goes, Brentwood 1, two rounds (beside)
+note where the time of Start goes, Brentwood 1, two rounds (try)
