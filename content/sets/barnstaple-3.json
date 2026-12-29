@@ -110,6 +110,6 @@
       "quiet": [[-389,-137,14],[-410,-115,22],[-344,-191,16]],
       "place": {"approach":{"pause":["stop",-389,-136.8],"when":["upcott-right-cyclist",-410,-114.7],"frame":[-10,40,-4],"state":"Waiting to turn right into Upcott Avenue."},"clear":{"pause":["stop",-389,-136.8],"when":["upcott-right-cyclist",-386.1,-143.4],"frame":[40,32],"state":"Still waiting to turn right."}},
       "like": "bradford-thornbury-1/rushton-right",
-      "names": {"Leeds Road":"Pilland Way","Lower Rushton Road":"Upcott Avenue"}}
+      "names": {"Check Lower Rushton Road is clear, then turn: the cyclist had gone by":"Check Upcott Avenue is clear, then turn: the cyclist had gone by, and the grey and blue cars ahead are parked","Leeds Road":"Pilland Way","Lower Rushton Road":"Upcott Avenue"}}
   ]
 }
