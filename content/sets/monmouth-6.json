@@ -51,7 +51,7 @@
       "quiet": [[73,-449,18],[89,-471,14]],
       "place": {"approach":{"pause":["stop",73,-448.8],"when":["dixton-right-car",89.4,-470.9],"frame":[60,40,4],"state":"At the end of The Gardens, at the edge of Dixton Close."},"clear":{"pause":["stop",73,-448.8],"when":["dixton-right-car",67.7,-419.1],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"Dixton Close was clear","The Burroughs and Church Road":"Dixton Close","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Dixton Close","Church Road":"Dixton Close","blue van":"blue car","for the van":"for the blue car"}},
+      "names": {"Look right, left and right again, then go: the road was clear both ways":"Look right, left and right again, then go: the road was clear both ways, and the red pickup on the left is parked","The Burroughs and Church Road were clear":"Dixton Close was clear","The Burroughs and Church Road":"Dixton Close","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Dixton Close","Church Road":"Dixton Close","blue van":"blue car","for the van":"for the blue car"}},
     {"id": "dixton-pull-up",
       "turn": "left",
       "title": "Pulling up on the left",

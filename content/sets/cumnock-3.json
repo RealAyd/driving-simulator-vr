@@ -99,7 +99,7 @@
       "quiet": [[-555,-834,16],[-544,-843,14],[-540,-844,18]],
       "place": {"approach":{"pause":["stop",-554.6,-834.1],"when":["bute-right-walker-pedestrian",-544,-842],"frame":[20,40,4],"state":"Waiting to turn right into Bute Road."},"clear":{"pause":["stop",-554.6,-834.1],"when":["bute-right-walker-pedestrian",-543.4,-847],"frame":[30,32],"state":"Still waiting to turn right."}},
       "like": "northampton-2/merthyr-turn",
-      "names": {"Merthyr Road":"Bute Road","Dallington Road":"Hospital Road"}},
+      "names": {"Look into Merthyr Road and along Dallington Road, then go: the pedestrian was across":"Look into Bute Road and along Hospital Road, then go: the pedestrian was across, and the red car ahead is parked","Merthyr Road":"Bute Road","Dallington Road":"Hospital Road"}},
     {"id": "auchinleck-meeting",
       "turn": "right",
       "title": "Meeting traffic",

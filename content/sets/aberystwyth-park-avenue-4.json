@@ -5,6 +5,7 @@
   "briefing": "Aberystwyth: Llanbadarn Road and Boulevard St Brieuc: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app's assessment, not a DVSA result.",
   "start": [-562,12,40],
   "through": [[-512,-32.2],[-228.7,158.6],[93,361.4],[157.5,389.5],[216.2,424.5],[301.5,499.4],[373.5,583],[426.5,639],[449.3,652.1],[546.9,637.1],[704.2,539.3],[745.2,361.4],[672.7,250.4],[453.1,35.1],[17.9,-189.7],[-163.2,-451.9],[-97.6,-496.1],[-65.4,-561.7],[-127.2,-593.3],[-190.2,-634.3],[-283.1,-668.1],[-395.5,-634.9],[-436.2,-625.3],[-482.6,-628.2],[-516.8,-598.7],[-525.2,-550.7],[-580.6,-511.6],[-744.3,-405],[-782.5,-339.9],[-760.9,-314.1],[-737,-290],[-695.3,-241.3],[-598.1,-122.4],[-558,7]],
+  "clear": [[-190,-592,30,-128,-464.6,-188.4,-621.2],[-416,-622,24,-194.9,-670.6,-433,-622.9]],
   "shifts": [[706.3,505.9,706,480.9,0.53]],
   "parked": [[-109.4,249.7,123.8,"van","#1e4a7a"]],
   "actors": [
