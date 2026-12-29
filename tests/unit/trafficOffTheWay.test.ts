@@ -23,11 +23,11 @@ describe('one that backs for the learner\'s car round a bend',()=>{
   const sums=[0];for(let i=1;i<way.length;i++)sums.push(sums[i-1]!+Math.hypot(way[i]!.x-way[i-1]!.x,way[i]!.z-way[i-1]!.z));
   const at=(s:number)=>{let i=1;while(i<way.length-1&&sums[i]!<s)i++;const a=way[i-1]!,b=way[i]!,k=(s-sums[i-1]!)/(sums[i]!-sums[i-1]!);return {x:a.x+(b.x-a.x)*k,z:a.z+(b.z-a.z)*k,heading:Math.atan2(b.x-a.x,a.z-b.z)}};
   /** The learner drives on wherever the next 9 m are free (.55 m beside it). When it is round the bend and in, or 90 (seconds); and how often the first in the queue came on before that. */
-  const meet=(kinds:readonly string[])=>{
+  const meet=(kinds:readonly string[],parked:ReadonlyArray<never>=[],each?:(line:Driver[])=>void)=>{
     const from=sums[way.findIndex(p=>p.x>-30)]!;let s=from;
     const learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:0},stand=()=>{const p=at(s);learner.pose={position:{x:p.x,y:0,z:p.z},heading:p.heading}};stand();
     const buses=kinds.filter(k=>k==='bus').length;
-    const traffic=new Traffic(place,{count:kinds.length,buses,cycles:0,busStops:[],parked:[],learner:()=>learner,seed:1,ways:()=>[],keepClear:()=>[],learnerWay:()=>({path:way,s}),oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as Inside;
+    const traffic=new Traffic(place,{count:kinds.length,buses,cycles:0,busStops:[],parked,learner:()=>learner,seed:1,ways:()=>[],keepClear:()=>[],learnerWay:()=>({path:way,s}),oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as Inside;
     traffic.fixedUpdate(1/60);
     const lane=inside.location.roads.find(r=>r.id==='lane')!,used=new Set<Driver>(),line:Driver[]=[];
     let back=0;
@@ -40,7 +40,7 @@ describe('one that backs for the learner\'s car round a bend',()=>{
     let again=0,goes=false;const boxes=():Box[]=>line.filter(d=>d.car.visible).map(({car:c})=>({id:c.id,cx:c.pose.position.x,cz:c.pose.position.z,heading:c.pose.heading,halfW:c.halfWidth,halfD:c.halfLength}));
     for(let t=0;t<90;t+=1/60){
       const was=line[0]!.car.pose.position;
-      traffic.fixedUpdate(1/60);
+      each?.(line);traffic.fixedUpdate(1/60);
       const them=boxes(),free=(on:number)=>{const p=at(s+on),me:Box={id:'learner',cx:p.x,cz:p.z,heading:p.heading,halfW:.9+.55,halfD:2.15+.3};return !them.some(o=>boxesOverlap(me,o))};
       learner.speed=[0,1.5,3,4.5,6,7.5,9].every(free)?4:0;s+=learner.speed/60;stand();
       const c=line[0]!.car,f=(c.pose.position.x-was.x)*Math.sin(c.pose.heading)-(c.pose.position.z-was.z)*Math.cos(c.pose.heading);
@@ -60,5 +60,11 @@ describe('one that backs for the learner\'s car round a bend',()=>{
   // (Up beside it, noses past each other, it took itself for out of the way, and stood: Sevenoaks 6, Bristol Kingswood 4.)
   it('goes back too from beside the learner\'s car, still in its way',()=>{
     for(const queue of [['car'],['car','bus','car']])expect(meet(queue).t,queue.join(', ')).toBeLessThan(45);
+  },120_000);
+  it('goes back past one parked at its kerb behind it, on the bend',()=>{
+    for(const a of [.4,.8,1.2]){
+      const parked={x:-14+16.7*Math.sin(a),z:-14+16.7*Math.cos(a),heading:Math.PI/2-a,halfWidth:.95,halfLength:2};
+      expect(meet(['bus'],[parked] as never).t,`${a}`).toBeLessThan(45);
+    }
   },120_000);
 });
