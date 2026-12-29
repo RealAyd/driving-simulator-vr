@@ -20,6 +20,8 @@ const EARLY=9,HEARD=5;
 const SHORT=6.5;
 /** How long before it comes a road user is when the question is asked (seconds): well under the time the turn takes. */
 const AWAY={left:2.9,right:3.3,across:3.1,ring:2.8};
+/** Kept clear round the car at the kerb, as it pulls up and as it moves off (metres): with less, everyday traffic stood close on a busy street. */
+const AT_KERB=48;
 /** Someone stepping out sets off this far back from the road, and this far out in it is crossing, no longer stepping off the kerb
  * (onFootAt.ts; metres). */
 const OFF_ROAD=1.4,STEPPED_OFF=1.5;
@@ -336,9 +338,9 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
           for(let q=Math.max(1,from-92);q<=Math.min(W.length-2,s+120);q+=4){const v=W.at(q),o=wide*Math.min(smooth((q-(s-32))/16),smooth((s+34-q)/16));ride.push({x:v.x-v.dz*o,z:v.z+v.dx*o})}
           const rc=cumOf(ride),by=project(ride,rc,P,rc.at(-1)>200?s-from+20:0).s,spot=d=>{const q=at(ride,rc,by+d);return {x:q.x,z:q.z}},hit=W.kerb.some(k=>ride.some(q=>dist(q,k)<k.halfWidth+1.3));
           if(!hit&&by>70&&W.spans(W.at(s-25),sh,s)&&!pullUpProblems(around(P),{id:'x',title:'Pulling up',instructAt:W.at(I),stages:[{id:'approach'},{id:'stopped'}],place:{approach:{pause:{at:W.at(s-25)}},stopped:{pause:{at:sh}}}},null).length)add({id:`${id}-pull-up`,kind:'pull',key:`pull|${cell}`,said:I,stops:[s-25,s],end,moveSaid:s,shifts:[[...pt(W.at(s-25)),...pt(sh),Math.round(in_*100)/100]],
-            challenge:{id:`${id}-pull-up`,turn:'left',title:'Pulling up on the left',where:`${cap(the(A))}, on the straight`,instruction:'Pull up on the left at a convenient place, please.',instructAt:pt(W.at(I)),starts:[[who,...pt(W.at(from)),0]],endAt:pt(sh),selfCancel:false,quiet:[[Math.round(sh.x),Math.round(sh.z),36]],
+            challenge:{id:`${id}-pull-up`,turn:'left',title:'Pulling up on the left',where:`${cap(the(A))}, on the straight`,instruction:'Pull up on the left at a convenient place, please.',instructAt:pt(W.at(I)),starts:[[who,...pt(W.at(from)),0]],endAt:pt(sh),selfCancel:false,quiet:[[Math.round(sh.x),Math.round(sh.z),AT_KERB]],
               place:{approach:{pause:['moving',...pt(W.at(s-25))],frame:[-15,28],state:`On ${the(A)}.`},stopped:{pause:['stop',...pt(sh)],frame:[20,30],state:'Stopped at the kerb.'}},...marking(passed?'pull-up-past':'pull-up')},
-            also:{id:`${id}-move-off`,turn:'right',title:'Moving off',where:`${cap(the(A))}, from the kerb`,instruction:'Move off when you\'re ready, please.',instructAt:pt(sh),starts:[[who,...pt(W.at(from)),0]],endAt:pt(W.at(end)),quietUntil:pt(W.at(Math.min(W.length-3,s+72))),quiet:[[Math.round(sh.x),Math.round(sh.z),42]],
+            also:{id:`${id}-move-off`,turn:'right',title:'Moving off',where:`${cap(the(A))}, from the kerb`,instruction:'Move off when you\'re ready, please.',instructAt:pt(sh),starts:[[who,...pt(W.at(from)),0]],endAt:pt(W.at(end)),quietUntil:pt(W.at(Math.min(W.length-3,s+72))),quiet:[[Math.round(sh.x),Math.round(sh.z),AT_KERB]],
               place:{check:{pause:['stop',...pt(sh)],when:[who,...pt(spot(-21))],frame:[-155,26],state:'Stopped at the kerb, in Park.'},clear:{pause:['stop',...pt(sh)],when:[who,...pt(spot(35))],frame:[-170,26],state:'Still at the kerb.'}},...marking('move-off',{who:past[1]})},
             actors:[{id:who,name:past[1],colour:past[2],speed:past[3],...(past[0]==='car'?{}:{kind:past[0]}),path:ride.map(pt)}]});
         }

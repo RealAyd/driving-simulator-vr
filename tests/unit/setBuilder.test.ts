@@ -4,7 +4,7 @@ import type {RouteLeg} from '../../src/test/route';
 /** The set builder (tools/centres/sets): faults it had, each found in sets it made. */
 const node=(m:string)=>import(/* @vite-ignore */ m);
 
-interface Offered{key:string;kind:string;where:string;states:string[];names:Record<string,string>}
+interface Offered{key:string;kind:string;where:string;states:string[];names:Record<string,string>;quiet:number[][];clear:number}
 /** All the builder would offer at a centre, on some thirty ways round its real streets (half a minute). */
 async function offered(key:string):Promise<Offered[]>{
   const {spawnSync}=await node('node:child_process'),r=spawnSync('node',['--max-old-space-size=2500','tools/centres/sets/offered.mjs',key],{encoding:'utf8',maxBuffer:1<<28});
@@ -81,6 +81,10 @@ describe('the set builder',()=>{
     const {comesLate}=await node('../../tools/centres/sets/judge.mjs');
     expect(comesLate('q',[{t:24},{t:70}])).toEqual([]);expect(comesLate('q',[{t:63}])).toMatchObject([{challenge:'q',check:'comes late'}]);expect(comesLate('q',[])).toHaveLength(1);
   });
+  it('keeps enough clear round a car at the kerb (Farnborough)',async()=>{
+    const all=await offered('farnborough'),pull=all.filter(o=>o.kind==='pull');
+    expect(pull.length).toBeGreaterThan(0);expect(pull.flatMap(o=>o.quiet.flat()).every(r=>r>=46)).toBe(true);
+  },300_000);
   it('has one key for one turn, due north too',async()=>{
     // (The mini-roundabout on Brunel Road, gone over northwards: the same cyclist was in two sets, by 359 degrees and by 1.)
     const keys=new Set((await offered('newton-abbot')).map(o=>o.key)),there=[...keys].filter(k=>k.startsWith('mini-cyclist|5,15|')&&/\|(?:0|12)$/.test(k));

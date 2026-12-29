@@ -62,6 +62,7 @@ Each was in a set that had passed every check, and has a case or a test that fai
 | An everyday vehicle leads the learner to a parked van or a stopped bus and stands there between the two | Cardigan 5, Monmouth 4 | `judge.mjs` refuses it; `remedies.mjs` then keeps the road ahead clear from 640 m back (Cardigan 5 as it was: cured so in 14 and in the app's own pattern) |
 | At a mini-roundabout, one with priority from the right comes just as "go" is asked: the app lets it through, as it would be past in time | Grantham 4 (New Beacon Road) | `atGo.mjs` refuses it; `remedies.mjs` then keeps the road on the right clear for 130 m, then 235 m (Grantham 4 as it was: cured so in 4 and 14) |
 | Practised by itself with traffic, a scenario asks "go" late with a car close by, or takes a minute or more to come | Southampton Maybush 4, Oxford Cowley 3 | `build.mjs --traffic` practises each turn by itself in three patterns: who is near at "go" (`atGo.mjs`), and over 55 s until it is asked (`comesLate`) |
+| At a pull-up and move-off the circle kept clear is too small on a busy street: traffic stands close as the car moves off | Seen on the arrival pages | `offers.mjs`: 48 m round the kerb at both (`AT_KERB`) |
 
 ## Known gaps
 
@@ -71,7 +72,6 @@ Found in the pictures of sets that had passed every check (27 and 28 December 20
 | --- | --- | --- |
 | An exit of a roundabout counts as another scenario than the next exit of it | Lichfield 4 | By the give way line and who is met, not the road left by, as `contentSets.test.ts` has it |
 | Cars parked just past a junction leave room for one: a queue there, or a car round them into a question's own | Lowestoft 4, Leicester Wigston 3 | Parked cars within 60 m past a junction the set goes through, on a road with room for one beside them |
-| At a pull-up and move-off the circle kept clear is too small on a busy street: traffic stands close as the car moves off | Seen on the arrival pages | Circles of 46 to 50 m at both, 42 now; larger ones at side roads on busy streets |
 | Two lanes one way before a question: everyday traffic stands beside the car | Seen on the arrival pages | A `clear` line from 250 m before |
 
 "Go" with an everyday car close (Wellingborough 4, Grantham Somerby 5, Cardigan 4 and 5) is looked for now: `atGo.mjs`, in the builder's traffic drives, and `turns.mjs` for each turn practised by itself, where it shows most.
