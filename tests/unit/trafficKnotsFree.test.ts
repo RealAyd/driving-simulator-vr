@@ -19,6 +19,11 @@ it('a bus waits before the corner for the learner out past parked cars beyond it
   expect(await longestHeld('Chesterfield',2,220)).toBeLessThan(60);
 },180_000);
 // A bus stood half round its turn as the learner came by to turn in: its tail would have swung into the learner.
+// The bus stood side on to it, its nose past it: those queued behind it were asked to make way in its place, and the learner stood there to the end of the drive, 449 s.
+it('a bus kept off the learner beside it is asked itself, and nobody stands for good (Chesterfield, Infirmary Road)',async()=>{
+  expect(await longestHeld('Chesterfield',4,330)).toBeLessThan(60);
+},180_000);
+
 it('a bus does not start its turn into a road the learner is coming along (Chesterfield, Sheffield Road)',async()=>{
   expect(await longestHeld('Chesterfield',7,200)).toBeLessThan(30);
 },180_000);

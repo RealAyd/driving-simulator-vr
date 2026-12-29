@@ -30,19 +30,39 @@ async function stand(at:{on:number;side?:number;turned?:number;why?:string},opti
   return asked;
 }
 
-/** How long one that can get no further out of the way is asked before it goes in view (seconds). */
-const LAST_RESORT=30;
+/** How long one with no way back is asked before it goes in view (seconds, from the first asking). It went on the second asking, 5 to 12 m in front of the
+ * learner: 120 in 132 mock tests. Now it backs well off first, those behind it too, and goes only where it cannot, as nobody may be stuck for good. */
+const NO_WAY_BACK=20;
 
-it('one nose to nose with the learner makes way, and is gone in view only where that has not helped for half a minute',async()=>{
+it('one nose to nose with the learner makes way, and is gone in view only where it has no way back',async()=>{
   const asked=await stand({on:7});
   expect(asked[0]).toEqual({at:RETIRE_AFTER,gone:false});
   expect(asked.at(-1)!.gone).toBe(true);
-  const after=asked.at(-1)!.at-asked[1]!.at;
-  expect(after).toBeGreaterThanOrEqual(LAST_RESORT);
-  expect(after).toBeLessThanOrEqual(LAST_RESORT+5);
+  const after=asked.at(-1)!.at-asked[0]!.at;
+  expect(after).toBeGreaterThanOrEqual(NO_WAY_BACK);
+  expect(after).toBeLessThanOrEqual(NO_WAY_BACK+8);
   expect(asked.slice(0,-1).some(a=>a.gone)).toBe(false);
   // Nor does one turning across in front of the learner, stopped for them, stay for good.
   expect((await stand({on:4,side:1,turned:110,why:'learner'})).at(-1)!.gone).toBe(true);
+},60_000);
+// Before: the count began anew each time the learner had backed 5 m, and the two stood nose to nose for 18 minutes (King's Lynn, Beveridge Way).
+it('nor does one stay for good before a learner who backs to make room, comes on, and backs again',async()=>{
+  const fd=await openFreeDrive('Ayr'),h=fd.start.heading,f={x:Math.sin(h),z:-Math.cos(h)},at={...fd.start.position},pose={position:{...at},heading:h};let speed=0;
+  const traffic=new Traffic(fd.place,{count:1,parked:[],learner:()=>({pose,speed}),seed:1});
+  const inner=traffic as unknown as {drivers:Array<{car:TrafficCar;why?:string;backing?:unknown;yieldTo?:unknown}>;clearJam(l:object,f:object,atRed:boolean,dt:number):void},d=inner.drivers[0]!;
+  const asked:number[]=[],was=traffic.retire.bind(traffic);
+  traffic.retire=(...a)=>{was(...a);asked.push(time)};
+  d.car.visible=true;let time=0,back=0;
+  // (17 s at the front, 7 m back at a walk, 9 s there, and on again: as the learner did there.)
+  for(;time<180&&d.car.visible;time+=DT){
+    const t=time%38;speed=t<17?0:t<23?-7/6:t<32?0:7/6;back=Math.max(0,Math.min(7,back-speed*DT));
+    pose.position={...at,x:at.x-f.x*back,z:at.z-f.z*back};
+    d.car.pose={position:{x:at.x+f.x*7,y:0,z:at.z+f.z*7},heading:h+Math.PI};d.car.speed=0;d.backing=d.yieldTo=undefined;d.why='learner';
+    inner.clearJam({pose,speed},f,false,DT);
+  }
+  // (Asked to make way in good time, and again while it is still there; how it does that, and when it goes at last, is retire()'s.)
+  expect(asked[0]).toBeGreaterThan(RETIRE_AFTER);expect(asked[0]).toBeLessThan(90);
+  expect(asked.length).toBeGreaterThan(1);
 },60_000);
 it('nobody is asked where the two do not hold each other up',async()=>{
   for(const [name,at,options] of [
@@ -59,7 +79,7 @@ it('nor does anyone else stand for good ahead of a learner who has stood long, w
     const asked=await stand(at,{idle:true,...options});
     // (Asked first as the learner has stood JAM_AFTER, and first to make way.)
     expect(asked[0]!.at,name).toBeGreaterThanOrEqual(JAM_AFTER);expect(asked[0]!.gone,name).toBe(false);
-    expect(asked.at(-1)!.gone,name).toBe(true);expect(asked.at(-1)!.at,name).toBeLessThanOrEqual(JAM_AFTER+20+LAST_RESORT);
+    expect(asked.at(-1)!.gone,name).toBe(true);expect(asked.at(-1)!.at,name).toBeLessThanOrEqual(JAM_AFTER+20+NO_WAY_BACK);
   }
   for(const [name,at,options] of [
     ['at its red light',{on:7,turned:0,why:'lights'},{}],['the learner at its own, one beyond the line',{on:7,turned:90,why:'junction busy'},{red:true,redAt:3}],['behind the learner',{on:-7,turned:0,why:'dead end'},{}],['a way off',{on:14,why:'dead end'},{}]
