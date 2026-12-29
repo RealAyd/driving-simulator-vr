@@ -175,6 +175,31 @@ describe('An everyday car on the learner\'s own route',()=>{
     expect(stood,'it waited').toBe(true);
     expect(least).toBeGreaterThan(.25);
   },120_000);
+  // Isleworth 2, London Road: on to a last piece of 18 m at 12.9 m/s, and only then slowing for its turn: it stopped half round, in the learner's lane,
+  // 4 m ahead of the learner's car, which ran into it.
+  it('and where the last piece of its road is short, before it comes to that',async()=>{
+    const {place,parked,path,nearest,on}=await scene('isleworth-fleming-way-2');
+    const turn=nearest({x:-296.6,z:-411.6});let least=Infinity,stood=false;
+    for(const off of [40,50,60,75]){
+      let s=turn-off;
+      const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked,learner:()=>({pose:on(s),speed:10.2}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),oncoming:true,careful:true,motorbikes:false,range:400}),inside=traffic as unknown as Inside;
+      traffic.fixedUpdate(1/60);
+      const d=inside.drivers[0]!,lane=(id:string)=>inside.location.roads.find(r=>r.id===id)!;
+      type L=Leg&{points:{x:number;z:number}[];rightTurn?:boolean;exit?:{road:{id:string}}};
+      const legs=(id:string,want:(l:L)=>boolean)=>{for(let k=0;k<600;k++)for(const dir of [1,-1] as const){const l=inside.legOf(lane(id),dir,undefined,'car') as L;if(want(l))return l}return undefined};
+      const ends=(l:L,x:number,z:number)=>Math.hypot(l.points.at(-1)!.x-x,l.points.at(-1)!.z-z)<3;
+      const leg=legs('london-road-1018620659',l=>!l.exit&&ends(l,-279.9,-419.3)),into=legs('london-road-868347052',l=>!!l.rightTurn&&l.exit?.road.id==='spring-grove-road-4740523'&&ends(l,-296.6,-411.6));
+      expect(leg&&into).toBeTruthy();
+      Object.assign(d,{leg,next:null,upcoming:into,s:leg!.lengths.at(-1)!-28,lat:leg!.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d);d.car.visible=true;d.car.speed=11;
+      for(let k=0;k<(off+15)/10.2*60;k++){
+        s+=10.2/60;traffic.fixedUpdate(1/60);
+        const me=on(s),{pose,halfWidth,halfLength}=d.car;stood||=d.car.speed<.5;
+        least=Math.min(least,gapBetween({x:me.position.x,z:me.position.z,heading:me.heading,halfWidth:.9,halfLength:2.15},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}));
+      }
+    }
+    expect(stood,'it waited').toBe(true);
+    expect(least).toBeGreaterThan(.25);
+  },120_000);
   // Leicester Cannock Street 1, Waterside Road: a street so narrow that it is by the learner's way all along. It stood with its nose round into the turn, and was run into.
   it('and where the street is narrow, short of where its turn begins',async()=>{
     const {place,parked,path,nearest,on}=await scene('leicester-cannock-street-1');

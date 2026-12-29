@@ -110,15 +110,19 @@ export class Way{
   private readonly cum:number[]=[0];
   constructor(readonly path:readonly Vec2[]){for(let i=1;i<path.length;i++)this.cum.push(this.cum[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z))}
   get length(){return this.cum.at(-1)!}
+  /** The piece last asked about: the next place is mostly on it too. */
+  private last=0;
   at(s:number):Vec2{
-    const {cum,path}=this;let a=0,b=cum.length-1;
+    const {cum,path}=this;let a=this.last,b=cum.length-1;
     const v=Math.max(0,Math.min(this.length,s));
-    while(b-a>1){const m=(a+b)>>1;if(cum[m]!<=v)a=m;else b=m}
-    const p=path[a]!,q=path[b]!,t=(v-cum[a]!)/((cum[b]!-cum[a]!)||1);
+    if(!(cum[a]!<=v&&(a+1>=b||cum[a+1]!>v))){a=0;while(b-a>1){const m=(a+b)>>1;if(cum[m]!<=v)a=m;else b=m}this.last=a}
+    const c=Math.min(a+1,cum.length-1),p=path[a]!,q=path[c]!,t=(v-cum[a]!)/((cum[c]!-cum[a]!)||1);
     return {x:p.x+(q.x-p.x)*t,z:p.z+(q.z-p.z)*t};
   }
   /** Which way the car faces there. */
   dir(s:number):Vec2{const a=this.at(s-1),b=this.at(s+1),l=Math.hypot(b.x-a.x,b.z-a.z)||1;return {x:(b.x-a.x)/l,z:(b.z-a.z)/l}}
+  /** The middle of the car's front, standing at `s` (as `front` has it). */
+  nose(s:number):Vec2{const p=this.at(s),f=this.dir(s);return {x:p.x+f.x*FRONT,z:p.z+f.z*FRONT}}
   /** Points across the car's front, standing at `s` (its middle). */
   front(s:number):Vec2[]{
     const p=this.at(s),f=this.dir(s);
@@ -136,16 +140,33 @@ const STRIDE=1;
 export interface LineOnWay{line:RoadLine;
   /** Where the way crosses it (path metres). */
   s:number}
+/** The lines about, by squares of LINES metres: those a step of `len` metres from a place could go over (and few others), always in the
+ * same order. Kept for each square and reach: a way asks for the same ones step after step. */
+const LINES=20,nearby=new WeakMap<readonly RoadLine[],(a:Vec2,len:number)=>readonly RoadLine[]>();
+function linesNear(all:readonly RoadLine[]):(a:Vec2,len:number)=>readonly RoadLine[]{
+  const had=nearby.get(all);if(had)return had;
+  const key=(x:number,z:number)=>x*65537+z,cells=new Map<number,RoadLine[]>(),about=new Map<number,Map<number,RoadLine[]>>();
+  for(const l of all){const k=key(Math.floor(l.at.x/LINES),Math.floor(l.at.z/LINES)),list=cells.get(k);if(list)list.push(l);else cells.set(k,[l])}
+  const near=(a:Vec2,len:number)=>{
+    const cx=Math.floor(a.x/LINES),cz=Math.floor(a.z/LINES),reach=1+Math.ceil(len/LINES),k=key(cx,cz);
+    let of=about.get(reach);if(!of)about.set(reach,of=new Map());
+    let list=of.get(k);
+    if(!list){
+      list=[];for(let x=cx-reach;x<=cx+reach;x++)for(let z=cz-reach;z<=cz+reach;z++)list.push(...cells.get(key(x,z))??[]);
+      of.set(k,list);
+    }
+    return list;
+  };
+  nearby.set(all,near);
+  return near;
+}
 /** The lines a way comes to, in order; and the edge of each roundabout it goes on to that has none painted. */
 export function linesOn(place:Location,way:Way):LineOnWay[]{
-  const out:LineOnWay[]=[],{path}=way;
-  const cells=new Map<string,RoadLine[]>(),C=20;
-  for(const l of roadLines(place)){const k=`${Math.floor(l.at.x/C)},${Math.floor(l.at.z/C)}`;(cells.get(k)??cells.set(k,[]).get(k)!).push(l)}
+  const out:LineOnWay[]=[],{path}=way,near=linesNear(roadLines(place));
   const crossed=(a:Vec2,b:Vec2,s:number,front:boolean)=>{
     const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
     if(!len)return;
-    const cx=Math.floor(a.x/C),cz=Math.floor(a.z/C),reach=1+Math.ceil(len/C);
-    for(let x=cx-reach;x<=cx+reach;x++)for(let z=cz-reach;z<=cz+reach;z++)for(const l of cells.get(`${x},${z}`)??[]){
+    for(const l of near(a,len)){
       if((dx*l.dir.x+dz*l.dir.z)/len<(front?SAME_WAY_FRONT:SAME_WAY)||front&&(l.kind!=='give-way'&&l.kind!=='stop'&&l.kind!=='mini'||out.some(o=>o.line===l)))continue;
       const p=short(l,a),q=short(l,b);
       if(p.short<=0||q.short>0)continue;
@@ -158,7 +179,7 @@ export function linesOn(place:Location,way:Way):LineOnWay[]{
   for(let i=1;i<path.length;i++){crossed(path[i-1]!,path[i]!,s,false);s+=Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z)}
   // (Turning sharp left the car's middle is round before the line at the end of its road, and only its front goes over it, where
   // the line runs on round the kerb. Nor over a mini-roundabout's line, where it turns left just at it: Llanelli 1, Heol Goffa.)
-  for(let q=0,a=way.front(0)[1]!;q+STRIDE<=way.length;q+=STRIDE){const b=way.front(q+STRIDE)[1]!;crossed(a,b,q+FRONT,true);a=b}
+  for(let q=0,a=way.nose(0);q+STRIDE<=way.length;q+=STRIDE){const b=way.nose(q+STRIDE);crossed(a,b,q+FRONT,true);a=b}
   for(const r of ringWays(place,path))if(!out.some(o=>o.line.kind==='give-way'&&Math.abs(o.s-r.on)<TOGETHER)){
     const p=way.at(r.on);
     out.push({line:{id:`ring-${Math.round(r.on)}`,kind:'roundabout',at:p,dir:way.dir(r.on),from:-HALF,to:HALF},s:r.on});

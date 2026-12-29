@@ -82,7 +82,7 @@ export function apartAtHalves(place:Location,path:Vec2[],parked:ReadonlyArray<Ve
     });
     return out;
   };
-  const line=new Line(path),sharpest=(l:Line,from:number,to:number)=>{let most=0;for(let s=Math.max(0,from);s<Math.min(l.length,to);s+=.5)most=Math.max(most,l.turn(s));return most};
+  const line=Line.of(path),sharpest=(l:Line,from:number,to:number)=>{let most=0;for(let s=Math.max(0,from);s<Math.min(l.length,to);s+=.5)most=Math.max(most,l.turn(s));return most};
   // (Each looked at by itself: one that would have it turn too sharply is left out.)
   const gentle=moves.filter(m=>sharpest(new Line(moved([m])),m.from-2,m.from+m.by.length+2)<=Math.max(TIGHT,sharpest(line,m.from-2,m.from+m.by.length+2)));
   return gentle.length?moved(gentle):path;
@@ -105,6 +105,8 @@ function passes(way:Way,path:Vec2[],points:readonly Vec2[]):number[]{
 }
 /** Whether something parked is beside the way there, on its left. */
 function beside(way:Way,c:Vec2,from:number,to:number):boolean{
+  // (Further from the middle of that than the whole of it and more: nowhere beside it.)
+  const m=way.at((from+to)/2);if(Math.hypot(c.x-m.x,c.z-m.z)>to-from+PARKED.across+3)return false;
   for(let s=Math.max(0,from);s<=Math.min(way.length,to);s+=2){const p=way.at(s),f=way.dir(s),on=(c.x-p.x)*f.x+(c.z-p.z)*f.z,left=(c.x-p.x)*f.z-(c.z-p.z)*f.x;if(Math.abs(on)<2&&left>-1&&left<PARKED.across)return true}
   return false;
 }
