@@ -57,6 +57,8 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Bullsmoor Lane, the A10 (Great Cambridge Road) south, Hoe Lane, Hertford Road south, the Carterhatch Lane
   // mini-roundabout, the Green Street lights, Green Street, the Goldsdown Road mini-roundabout, the Mollison Avenue lights,
   // Mollison Avenue north past the Ordnance Road lights, the Solar Way roundabout, and Solar Way to the test centre.
+  // (The lights at (877,541): everyday cars turning across each other in the middle stood nose to nose there, and the learner a minute and a half behind them.)
+  clear:[{x:877,z:541,radius:14,from:p(785,684),to:p(900,521)}],
   through:pts([[1374.1,-1208.6],[897,-1280.6],[162.4,-1445.6],[-347.6,-1452.6],[-784.6,-1065.6],[-1006.6,-117.6],[-815.6,236.4],
     [-372.6,152.4],[-284.6,412.4],[-375.6,677.4],[-446.3,947.5],[-467.7,1107.9],[-282,1212.4],[84,1324.4],[352,1409.4],[475,1456.4],
     [607,1374.4],[690,1310.4],[745.6,1253.2],[752.8,904],[837.6,585.8],[1215.7,200.5],[1446.6,-256.6],[1538,-893.6],[1529,-1188.6],

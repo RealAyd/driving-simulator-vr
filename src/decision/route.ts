@@ -68,7 +68,7 @@ export interface ChallengeDef extends ChallengeLogic{
   still?:string;
   /** Said this much sooner than instructAt (metres), so that it is heard out in good time (sayEarlier.ts). */
   sayEarlier?:number;
-  /** Road users set going when the car passes a point (after `delay` seconds). */
+  /** Road users set going when the car passes a point (after `delay` seconds; less than nothing: at once, and set down that many seconds further back). */
   starts:readonly {actor:string;at:Vec2;delay:number}[];
   /** How each stage is set up in the scene. */
   place:Record<string,StagePlace>;

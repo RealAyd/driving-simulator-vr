@@ -37,7 +37,7 @@
       "quiet": [[-274,-452,18],[-299,-443,14]],
       "place": {"approach":{"pause":["stop",-274,-452.3],"when":["handsworth-grange-left-car",-299.5,-442.8],"frame":[-45,40],"state":"At the end of Ballifield Crescent, at the edge of Handsworth Grange Road."},"clear":{"pause":["stop",-274,-452.3],"when":["handsworth-grange-left-car",-244.1,-442.8],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
-      "names": {"Main Street":"Handsworth Grange Road"}},
+      "names": {"Look right and left again, then go: the white car had gone by":"Look right and left again, then go: the white car had gone by, and the red car on the right is parked","Main Street":"Handsworth Grange Road"}},
     {"id": "tannery-pull-up",
       "turn": "left",
       "title": "Pulling up on the left",

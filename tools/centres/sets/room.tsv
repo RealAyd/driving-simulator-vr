@@ -1,0 +1,255 @@
+# Centres on offer with fewer than six sets and room for more, by a quick look at their streets (estimate.mjs), 28 December 2026: nothing built or driven. The look runs high: a real build finds fewer at some centres.
+centre	sets now	sets possible	what stops it short of six
+Aberdeen North	1	4	too few scenarios at known junctions
+Aberdeen South (Cove)	1	6	
+Abergavenny	1	6	
+Airdrie	1	6	
+Alness	1	6	
+Alnwick	1	6	
+Arbroath	1	6	
+Armagh	1	5	too few different scenarios on its streets
+Ashfield	1	5	too few scenarios at known junctions
+Ashford (Kent)	1	6	
+Ayr	1	6	
+Bala	1	5	too few different scenarios on its streets
+Ballymena	1	6	
+Banbury	1	6	
+Banff	1	6	
+Bangor	1	4	too few scenarios at known junctions
+Barnet (London)	1	6	
+Barnsley	1	6	
+Barra	1	3	too few different scenarios on its streets
+Barrow In Furness	1	6	
+Basildon	1	6	
+Basingstoke	1	6	
+Belfast	1	6	
+Belvedere (London)	2	6	
+Berwick-On-Tweed	1	6	
+Birmingham (Garretts Green)	4	6	
+Birmingham (Kings Heath)	1	6	
+Birmingham (Shirley)	1	6	
+Birmingham (South Yardley)	2	6	
+Bishopbriggs	1	3	too few different scenarios on its streets
+Bishops Stortford	1	6	
+Blackburn with Darwen	1	6	
+Blackpool	1	6	
+Bletchley	2	6	
+Bodmin	4	6	
+Bolton (Manchester)	1	6	
+Borehamwood (London)	1	6	
+Boston	1	6	
+Bradford (Heaton)	1	6	
+Brecon	1	6	
+Bredbury (Manchester)	1	6	
+Bridgend	1	6	
+Bridlington	1	6	
+Bristol (Avonmouth)	1	6	
+Bromley (London)	1	6	
+Burgess Hill	1	6	
+Burton on Trent	2	6	
+Bury (Manchester)	1	6	
+Bury St Edmunds	1	6	
+Buxton	1	6	
+Callander	1	6	
+Camborne	1	6	
+Cambridge (Brookmount Court)	1	6	
+Campbeltown	1	6	
+Canterbury	1	5	too few scenarios at known junctions
+Cardiff (Llanishen)	4	6	
+Carlisle	1	6	
+Carmarthen	3	6	
+Castle Douglas	1	4	too few different scenarios on its streets
+Chadderton	2	6	
+Cheetham Hill (Manchester)	1	6	
+Chelmsford (Hanbury Road)	4	6	
+Cheltenham	1	6	
+Chertsey (London)	2	6	
+Chester	1	3	too few different scenarios on its streets
+Chesterfield	2	6	
+Chichester	2	6	
+Chingford (London)	1	6	
+Chippenham	1	6	
+Chorley	1	6	
+Clacton-on-Sea	2	6	
+Colchester	2	6	
+Cookstown	1	6	
+Coventry	1	6	
+Craigavon	3	4	too few different scenarios on its streets
+Crawley	3	5	too few different scenarios on its streets
+Crewe	1	6	
+Crieff	1	6	
+Darlington	1	6	
+Derby (Alvaston)	3	6	
+Doncaster	1	6	
+Downpatrick	1	6	
+Dudley	1	6	
+Dumbarton	1	6	
+Dumfries	1	6	
+Dundee	1	6	
+Dunfermline (Vine)	1	6	
+Durham	3	6	
+Eastbourne	1	6	
+Edinburgh (Musselburgh)	1	6	
+Elgin	1	6	
+Enfield (Innova Business Park)	3	6	
+Enniskillen	1	6	
+Exeter	1	6	
+Farnborough	2	6	
+Featherstone	1	6	
+Folkestone	1	6	
+Forfar	1	6	
+Galashiels	1	6	
+Gateshead	1	6	
+Gillingham	4	6	
+Girvan	1	6	
+Glasgow (Anniesland)	1	6	
+Glasgow (Baillieston)	2	6	
+Glasgow (Shieldhall)	1	6	
+Gloucester	4	6	
+Gosforth	1	5	too few scenarios at known junctions
+Grangemouth	1	6	
+Greenford (Horsenden Lane)	1	6	
+Greenock	1	6	
+Grimsby Coldwater	1	6	
+Guildford	5	6	
+Haddington	1	6	
+Halifax	1	6	
+Hamilton	1	6	
+Hartlepool	1	6	
+Hastings (Ore)	1	6	
+Heckmondwike	1	6	
+Hereford	1	6	
+Herne Bay	2	6	
+Hexham	1	6	
+Heysham	1	6	
+High Wycombe	1	6	
+Hinckley	1	4	too few scenarios at known junctions
+Hornchurch (London)	1	6	
+Horsforth	1	6	
+Huddersfield	2	6	
+Hull	2	6	
+Inverurie	1	6	
+Ipswich	1	6	
+Isle of Skye (Portree)	1	6	
+Isleworth (Fleming Way)	2	6	
+Kelso	1	6	
+Kendal (Oxenholme Road)	1	6	
+Kettering	2	6	
+Kings Lynn	2	6	
+Kirkcaldy	1	6	
+Knaresborough	2	6	
+Larne	1	6	
+Lee On The Solent	1	6	
+Leeds (Colton Mill)	1	6	
+Leeds (The Old Fire Station)	2	6	
+Leighton Buzzard (Stanbridge Road)	1	6	
+Letchworth	1	6	
+Lichfield	4	6	
+Lincoln	1	6	
+Llanelli	1	5	too few scenarios at known junctions
+Llantrisant	1	4	too few scenarios at known junctions
+Lochgilphead	1	6	
+Loughton (London)	1	6	
+Louth	1	6	
+Ludlow	1	6	
+Luton	1	6	
+Macclesfield	1	6	
+Maidstone	1	5	too few different scenarios on its streets
+Malton	1	6	
+Melton Mowbray	1	6	
+Merthyr Tydfil	1	6	
+Middlesbrough	1	6	
+Mill Hill (London)	1	6	
+Montrose	1	6	
+Morden (London)	2	6	
+Nelson	1	6	
+Newport (Gwent)	1	4	too few different scenarios on its streets
+Newry	1	6	
+Newton Stewart	1	6	
+Newtown	1	6	
+Newtownards	1	6	
+Norris Green (Liverpool)	2	6	
+Northallerton	1	6	
+Northampton	2	6	
+Northwich	1	6	
+Norwich (Peachman Way)	1	6	
+Nottingham (Chilwell)	1	6	
+Nuneaton	1	6	
+Oban	1	6	
+Orkney	1	6	
+Oswestry	5	6	
+Paisley	1	4	too few different scenarios on its streets
+Peebles	1	6	
+Pembroke Dock	4	6	
+Penzance	1	6	
+Perth (Arran Road)	1	6	
+Peterborough	1	6	
+Peterhead	1	6	
+Pinner (London)	1	6	
+Pitlochry	1	6	
+Plymouth	1	6	
+Pontefract	1	6	
+Poole	1	5	too few different scenarios on its streets
+Portsmouth	1	6	
+Preston	2	6	
+Pwllheli	1	6	
+Reading	1	6	
+Redditch	1	6	
+Redhill Aerodrome	1	6	
+Rhyl	1	6	
+Rochdale (Manchester)	1	6	
+Rotherham	1	6	
+Rothesay	1	6	
+Rugby	1	6	
+Sale (Manchester)	1	6	
+Salisbury	2	3	too few scenarios at known junctions
+Scarborough	1	6	
+Sheffield (Middlewood Road)	1	6	
+Shrewsbury	1	6	
+Skegness	1	6	
+Skipton	1	6	
+Slough (London)	1	6	
+Southall (London)	1	6	
+Southend-on-Sea	1	6	
+Southport (Liverpool)	1	6	
+Speke (Liverpool)	1	6	
+St Albans	1	6	
+St Helens (Liverpool)	2	6	
+Stafford	2	6	
+Steeton	1	6	
+Stevenage	2	6	
+Stirling	1	6	
+Stoke-On-Trent (Cobridge)	1	6	
+Stoke-on-Trent (Newcastle-Under-Lyme)	1	6	
+Stornoway	1	6	
+Sunderland	3	4	too few different scenarios on its streets
+Swansea	1	5	too few scenarios at known junctions
+Taunton	1	6	
+Telford	1	6	
+Thurso	1	6	
+Tilbury	2	6	
+Tolworth (London)	4	6	
+Tottenham	2	4	too few scenarios at known junctions
+Trowbridge	1	6	
+Tunbridge Wells	1	6	
+Ullapool	1	6	
+Upton	2	6	
+Uxbridge (London)	2	6	
+Wallasey	1	6	
+Wanstead (London)	1	6	
+Warrington	2	6	
+Warwick (Wedgenock House)	1	6	
+Watford	1	6	
+Wednesbury	1	6	
+West Didsbury (Manchester)	1	6	
+West Wickham (London)	3	6	
+Weston-super-Mare	1	6	
+Whitby	1	6	
+Winchester	1	6	
+Wolverhampton	2	6	
+Wood Green (London)	2	6	
+Worcester	1	6	
+Worthing	1	6	
+Wrexham	1	6	
+Yeovil	1	6	
+York	1	6	

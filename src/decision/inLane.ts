@@ -1,8 +1,9 @@
 import {forwardFromHeading,rightFromHeading,type Location,type Road,type Vec2} from '../contracts';
-import {roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
+import {nearRoad,roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {dividerOf} from '../world/roadLanes';
 import {linesAlong} from '../world/junctionControls';
 import {layoutRoundabouts} from '../world/roundaboutLayout';
+import {Spots} from '../world/spots';
 import type {KerbFootprint} from '../world/townscape';
 
 /** Half the learner's car across, and half its length (metres). */
@@ -76,6 +77,26 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
   return out;
 }
 
+/** What stands on the road and what is parked, by where it is: near each point of the way only those near it are looked at. Kept for
+ * the lists it is made from: a way is looked over several times with the same ones. */
+interface Post extends Vec2{radius:number;travel?:Vec2}
+interface Stood{posts:Spots<Post>;/** No post further off than this has anything to do with the car at a place (metres). */reach:number;vehicles:Spots<Vec2&Partial<KerbFootprint>>|null}
+const stood=new WeakMap<object,WeakMap<object,Stood>>();
+/** Nor any vehicle further off than this (metres; `kept` looks at those 10 along and 5 across). */
+const VEHICLES=12;
+function standing(bollards:ReturnType<typeof layoutRoundabouts>['bollards'],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>):Stood{
+  const by=stood.get(bollards)??stood.set(bollards,new WeakMap()).get(bollards)!,had=by.get(parked);
+  if(had)return had;
+  const small=(c:Partial<KerbFootprint>)=>(c.halfLength??VEHICLE)<VEHICLE;
+  // (A bollard has a post of its own among what is on the road: that is the bollard, with the side it is passed on.)
+  const itself=(c:Vec2)=>bollards.some(b=>Math.hypot(b.at.x-c.x,b.at.z-c.z)<.5);
+  const vehicles=parked.filter(c=>!small(c)),posts:Post[]=[...bollards.map(b=>({...b.at,radius:BOLLARD_RADIUS,travel:b.travel})),
+    ...parked.filter(c=>small(c)&&!itself(c)).map(c=>({x:c.x,z:c.z,radius:Math.max(c.halfWidth??0,c.halfLength??0)}))];
+  const reach=posts.reduce((n,b)=>Math.max(n,b.radius),0)+LONG+Math.max(BOLLARD,POST)+2.6,all={posts:new Spots(reach,posts),reach,vehicles:vehicles.length?new Spots(VEHICLES,vehicles):null};
+  by.set(parked,all);
+  return all;
+}
+
 /** What is beside each point looked at (the same again while it and its direction are): the road, and how far the kerbs have the car move. */
 type Seen=Map<Vec2,{f:Vec2;on:On|null;least:number;most:number}>;
 
@@ -91,6 +112,8 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
     if(known[i])return known[i].on;
     const f=ahead[i]!;let on:On|null=null;
     for(const road of roadsNear(place.roads,p.x,p.z)){
+      // (Its box, a hair wider: most roads near by are nowhere under the car.)
+      if(!nearRoad(road,p.x,p.z,roadHalfWidth(road)+.601))continue;
       const s=sampleRoad(road,p.x,p.z),same=s.direction.x*f.x+s.direction.z*f.z,k=same>0?1:-1;
       if(s.distance>roadHalfWidth(road)+.6||Math.abs(same)<.94||(on&&on.off<=s.distance))continue;
       const within=s.distance+HALF+LONG*(Math.sqrt(Math.max(0,1-same*same))+.1)<roadHalfWidth(road)&&!islands.some(l=>Math.hypot(l.centre.x-p.x,l.centre.z-p.z)<60);
@@ -116,11 +139,7 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
   // (Joining a road by a gentle left, or leaving one, as by a slip road, the car is on the left all the way: Loughborough 2, Meadow Lane.)
   const across=(by:number,way:1|-1)=>!!by&&!(way*by<0&&Math.abs(by)<GENTLE);
   const turning=(i:number)=>across(turned(i,-1),-1)||(by=>across(by,1)&&!(by>0&&roads[i]!.same>=STILL))(turned(i,1));
-  const small=(c:Partial<KerbFootprint>)=>(c.halfLength??VEHICLE)<VEHICLE;
-  // (A bollard has a post of its own among what is on the road: that is the bollard, with the side it is passed on.)
-  const itself=(c:Vec2)=>bollards.some(b=>Math.hypot(b.at.x-c.x,b.at.z-c.z)<.5);
-  const posts:{x:number;z:number;radius:number;travel?:Vec2}[]=[...bollards.map(b=>({...b.at,radius:BOLLARD_RADIUS,travel:b.travel})),
-    ...parked.filter(c=>small(c)&&!itself(c)).map(c=>({x:c.x,z:c.z,radius:Math.max(c.halfWidth??0,c.halfLength??0)}))],vehicles=parked.filter(c=>!small(c));
+  const {posts,reach,vehicles}=standing(bollards,parked);
   // How far to the right the car must move at each point at least, and may at most (metres; negative: to the left).
   // (`line`: for the middle line, which gives way to all the rest.)
   const least=new Array<number>(n).fill(-Infinity),most=new Array<number>(n).fill(Infinity),line=new Array<number>(n).fill(Infinity),out=new Array<number>(n).fill(-Infinity),beside=new Array<number>(n).fill(-Infinity),hatched=new Array<boolean>(n).fill(false);
@@ -149,13 +168,14 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
       }
       seen.set(p,{f,on,least:least[i]!,most:most[i]!});
     }
-    for(const b of posts){
+    posts.near(p,reach,b=>{
       const dx=b.x-p.x,dz=b.z-p.z,along=dx*f.x+dz*f.z,across=dx*r.x+dz*r.z,room=b.travel?BOLLARD:POST;
-      if(Math.abs(along)>LONG+b.radius+room||Math.abs(across)>2.5)continue;
+      if(Math.abs(along)>LONG+b.radius+room||Math.abs(across)>2.5)return false;
       // (On the wrong side of a keep-left bollard, or through it: round the right side of it, not further over.)
       if(across>0||(b.travel&&Math.abs(b.travel.x*f.x+b.travel.z*f.z)>PASSED))most[i]=Math.min(most[i]!,across-b.radius-room-HALF);
       else least[i]=Math.max(least[i]!,across+b.radius+room+HALF);
-    }
+      return false;
+    });
     if(!on||again)return;
     const {road,across}=on;
     if(road.oneway||road.lanes.count<2)return;
@@ -166,19 +186,20 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
   const wanted=path.map((_,i)=>least[i]!>1e-3||most[i]!<-1e-3||line[i]!<-1e-3);
   if(!wanted.some(Boolean))return path;
   // Something parked: kept clear of on both sides, and out over the middle line for it only as far as it needs.
-  if(vehicles.length)path.forEach((p,i)=>{
+  if(vehicles)path.forEach((p,i)=>{
     let near=false;
     for(let k=i;k>=0&&cum[i]!-cum[k]!<30&&!near;k--)near=wanted[k]!;
     for(let k=i;k<n&&cum[k]!-cum[i]!<30&&!near;k++)near=wanted[k]!;
     if(!near)return;
     const f=ahead[i]!,r={x:-f.z,z:f.x};let left=Infinity,right=Infinity;
-    for(const c of vehicles){
+    vehicles.near(p,VEHICLES,c=>{
       const dx=c.x-p.x,dz=c.z-p.z,along=dx*f.x+dz*f.z,across=dx*r.x+dz*r.z;
-      if(Math.abs(along)>LONG+8||Math.abs(across)>5)continue;
+      if(Math.abs(along)>LONG+8||Math.abs(across)>5)return false;
       const h=c.heading===undefined?f:forwardFromHeading(c.heading),s=c.heading===undefined?r:rightFromHeading(c.heading),hw=c.halfWidth??.9,hl=c.halfLength??2.2;
       const wide=hl*Math.abs(h.x*r.x+h.z*r.z)+hw*Math.abs(s.x*r.x+s.z*r.z),long=hl*Math.abs(h.x*f.x+h.z*f.z)+hw*Math.abs(s.x*f.x+s.z*f.z),gap=Math.abs(across)-wide-HALF;
       if(Math.abs(along)<long+LONG){if(across<0){left=Math.min(left,gap);beside[i]=Math.max(beside[i]!,PASS-gap)}else right=Math.min(right,gap)}
-    }
+      return false;
+    });
     if(left<Infinity)least[i]=Math.max(least[i]!,Math.min(0,PARKED-left));
     if(right<Infinity)most[i]=Math.min(most[i]!,Math.max(0,right-PARKED));
   });

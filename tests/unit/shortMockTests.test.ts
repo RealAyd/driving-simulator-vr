@@ -19,7 +19,7 @@ it('tools/site/short-mock-tests.json names the centres whose mock test has fewer
   for(const file of (readdirSync('public/centres') as string[]).filter(f=>f.endsWith('.json.gz'))){
     const read=(f:string)=>JSON.parse(gunzipSync(readFileSync(`public/${f}`)).toString()),pack=read(`centres/${file}`),map=centreMap(pack.centre);
     // (On the bigger map its mock test is on, where it has one: generator/centreMaps.ts.)
-    const l=parseLocation(map?read(`scenes/${map.scene}.json.gz`).location:pack.location);
+    const l=parseLocation(map?.scene?read(`scenes/${map.scene}.json.gz`).location:pack.location);
     if(map){const [x,z,headingDeg,roadId]=map.start;l.spawn={position:{x,z},headingDeg,roadId}}
     // (The streets as the app prepares them: main.ts, openArea and useLocation.)
     prepareRoundabouts(l);centralReservations(l);closeRoadEnds(l);settleSpawn(l);

@@ -33,6 +33,14 @@ export function onOneMap(key,own){
   return {origin,sets:own.map(r=>{const o=at.get(r.scene);return moved(r,{x:(o.lon-origin.lon)*KX,z:-(o.lat-origin.lat)*111320})})};
 }
 
+let BANS=null;
+/** A place's road network without the turns the map bans for cars (banned_turns.json) as ways on from anywhere, and whether a way round makes one all the
+ * same: over a short piece of road between, only the whole way shows it. `B`: bannedTurns.mjs. */
+export function withoutBans(B,RoadNetwork,place,data=BANS??=JSON.parse(fs.readFileSync(new URL('../banned_turns.json',import.meta.url),'utf8'))){
+  const bans=B.bansAt(place,data),free=new RoadNetwork({...place,bannedTurns:undefined});
+  return {net:bans.length?new RoadNetwork({...place,bannedTurns:B.turnsFor(free,bans)}):free,banned:legs=>bans.length?B.bannedTurns(B.middleOf(legs),bans):[]};
+}
+
 /** `quick`: its roads only, without what stands beside them (ten times quicker). */
 export async function loadCentre(E,key,quick=false){
   const {ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{RoadNetwork}=await E.L('/src/test/route.ts');
@@ -41,7 +49,7 @@ export async function loadCentre(E,key,quick=false){
   const {sets,origin}=onOneMap(key,own);
   const evFile=`content/sources/pass2/${key}-evidence.json`,ev=fs.existsSync(evFile)?JSON.parse(fs.readFileSync(evFile,'utf8')):null;
   const bare={...first,actors:[],challenges:[],shifts:[],parked:[]};
-  const S=quick?{place:E.loadRoads(bare),kerb:[],keepClear:[]}:await E.loadScene(bare),place=S.place,net=new RoadNetwork(place);
+  const S=quick?{place:E.loadRoads(bare),kerb:[],keepClear:[]}:await E.loadScene(bare),place=S.place,{net,banned}=withoutBans(await E.L('/tools/centres/bannedTurns.mjs'),RoadNetwork,place);
   const KX=111320*Math.cos(origin.lat*Math.PI/180),spot=p=>p.map?.lat?{x:(p.map.lon-origin.lon)*KX,z:-(p.map.lat-origin.lat)*111320}:null;
   const likely=(ev?.places??[]).filter(p=>p.kind==='road'&&(p.confidence==='confirmed'||p.confidence==='likely'));
   const knownRoads=evidenceRoads(likely,place.roads,spot);
@@ -52,7 +60,7 @@ export async function loadCentre(E,key,quick=false){
     return near&&near.d<SNAP?{...q,x:near.v.x,z:near.v.z}:q;
   });
   const name=first.title.split(':')[0].replace(/ route \d+$/,'');
-  return {key,name,scene:first.scene,sets,first,start:first.start,end:first.through.at(-1),ev,knownRoads,known,net,origin,...S};
+  return {key,name,scene:first.scene,sets,first,start:first.start,end:first.through.at(-1),ev,knownRoads,known,net,banned,origin,...S};
 }
 export {num};
 export const lengthOf=r=>{let l=0;for(let i=1;i<r.centreline.length;i++)l+=dist(r.centreline[i-1],r.centreline[i]);return l};

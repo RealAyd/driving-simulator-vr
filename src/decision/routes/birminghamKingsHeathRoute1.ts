@@ -48,6 +48,8 @@ export const BIRMINGHAM_KINGS_HEATH_ROUTE_1:DecisionRoute=withTurnButtons(withBe
   briefing:'Birmingham (Kings Heath), Alcester Road South and Stotfold Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:102.2,z:-21.6,headingDeg:263},
   through:pts([[8,50],[150,67],[312,40],[270,-160],[250,-270],[120,-330],[40,-250],[1,-100],[30,95],[100,255],[200,257],[305,200],[300,-10],[200,-37]]),
+  // (The narrow part before the Sladepool Farm Road question; and Kemsley Road past it, where the question's own car stood against those coming out, the learner behind it.)
+  clear:[{x:193,z:-296,radius:18,from:p(232.4,62.2),to:p(160,-311)},{x:260,z:-148,radius:20,from:p(232.4,62.2),to:p(262,-215)}],
   shifts:[{from:p(191.4,62.9),to:p(195.4,61.3),left:1.45},{from:p(307.2,58.4),to:p(313.5,50.2),left:-.35}],
   actors:[
     {id:'ars-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(ARS_CAR)},
