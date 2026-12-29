@@ -4,6 +4,9 @@ import {JAM_AFTER,Jam,RETIRE_AFTER,headOf} from '../../src/actors/jam';
 import {openFreeDrive} from './freeDrivePlace';
 import {driveMock} from '../stress/mockDrive';
 import {centreMap} from '../../src/generator/centreMaps';
+import {parseLocation} from '../../src/contracts';
+import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
+import goodmayesJson from '../../content/locations/goodmayes.json';
 
 // A mock test at Ayr, Moor Park Crescent: a bus with a queue behind it and the learner, one behind them too, stood nose to nose for five
 // minutes, until the test was ended.
@@ -60,6 +63,19 @@ it('a mock test does not end behind a bus that waits for others (Warwick, Haywoo
   for(const [centre,seed,seconds] of [['Warwick (Wedgenock House)',2,240],['Wanstead (London)',1,400]] as const)
     expect(driveMock(await openFreeDrive(centre,centreMap(centre)),seed,{seconds}).stood,centre).toEqual([]);
 },180_000);
+it('a learner who stands of their own will, the road ahead free as they stopped, loses nobody from sight, however long and whoever comes by (Goodmayes, Gartmore Road: queued about them, gone 5 to 10 m off)',()=>{
+  const place=parseLocation(goodmayesJson),parked=kerbFootprints(layoutTownscape(place)!),learner={pose:{position:{x:-463,y:0,z:325},heading:Math.PI},speed:0};
+  for(const seed of [4,6,10]){
+    const traffic=new Traffic(place,{count:14,buses:2,busStops:place.furniture.map(f=>f.position),parked,learner:()=>learner,seed}),gone:string[]=[];let before=new Set<string>();
+    for(let t=0;t<180;t+=DT){
+      traffic.fixedUpdate(DT);
+      for(const c of traffic.cars)if(before.has(c.id)&&!c.visible)gone.push(`${c.id} at ${t.toFixed(0)} s`);
+      // (Ahead of them and within 70 m: north is -z, and they look south.)
+      before=new Set(traffic.cars.filter(c=>c.visible&&c.pose.position.z>325&&Math.hypot(c.pose.position.x+463,c.pose.position.z-325)<70).map(c=>c.id));
+    }
+    expect(gone,`seed ${seed}`).toEqual([]);
+  }
+},120_000);
 it('at a crossroads with no line on either road an everyday car lets the learner by who comes along the other (Leeds, Sutherland Road at Clifton Terrace)',async()=>{
   expect(driveMock(await openFreeDrive('Leeds',centreMap('Leeds')),1,{seconds:235}).hit).toEqual([]);
 },120_000);
