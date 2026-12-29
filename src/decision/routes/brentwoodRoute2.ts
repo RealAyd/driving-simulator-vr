@@ -64,8 +64,9 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'brook-car',name:'brown car',colour:'#6b4226',speed:9,waits:true,path:pts(BROOK_CAR)},
     {id:'warley-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(WARLEY_CAR)},
     {id:'drive-car',name:'black car',colour:'#1f2328',speed:9,path:pts(DRIVE_CAR)},
-    // Along the footway past the test centre's way in, from ahead.
-    {id:'tc-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts([[514.6,24.4],[514.6,-2]])}
+    // Along the footway past the test centre's way in. (From 7 m before it: nobody sets off within 8 m of an everyday car, 11 m of a bus, and one waiting
+    // to turn right opposite the way in kept them 8 s, the learner stood there by then and the question on the move came late.)
+    {id:'tc-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts([[513.4,31],[514.2,27],[514.6,24.4],[514.6,-2]])}
   ],
   challenges:[
     {
@@ -489,7 +490,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Warley Hill, left into the test centre',
       instruction:'Turn left into the test centre, please.',
       instructAt:p(501.3,118),
-      starts:[{actor:'tc-pedestrian',at:p(505.1,98.4),delay:0}],
+      starts:[{actor:'tc-pedestrian',at:p(501.4,117),delay:0}],
       endAt:p(495.5,15.1),
       quiet:[{x:516,z:20,radius:28}],
       place:{
