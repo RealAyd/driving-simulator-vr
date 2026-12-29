@@ -40,3 +40,21 @@ it('one that backed off the learner\'s way is not told to go back for another',a
   expect(told()).toBe(true);
   expect(told(0)).toBe(false);
 },60_000);
+
+it('one going back for another out of a circle goes on with that, asked by the learner to go',async()=>{
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='lanark-2')!),learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:0};
+  const traffic=new Traffic(place,{count:2,buses:0,cycles:0,motorbikes:false,parked:[],learner:()=>learner,seed:4,range:400});
+  const inside=traffic as unknown as {drivers:Array<Record<string,unknown>&{car:Traffic['cars'][number]}>;settle(dt:number):void};
+  traffic.fixedUpdate(1/30);
+  const [a,b]=inside.drivers as [typeof inside.drivers[0],typeof inside.drivers[0]];
+  for(let k=0;k<12*30&&!inside.drivers.some(d=>d.gives!==undefined);k++){
+    for(const [d,o] of [[a,b],[b,a]] as const){d.car.visible=true;d.car.speed=0;d.waited=9;d.why=`blocked by ${o.car.id}`}
+    inside.settle(1/30);
+  }
+  const back=inside.drivers.find(d=>d.gives!==undefined)!,order=back.backing;
+  expect(order).toBeDefined();
+  // (Near the learner, or it is taken away unseen.)
+  learner.pose.position={x:back.car.pose.position.x+12,y:0,z:back.car.pose.position.z+12};
+  traffic.retire(back.car.id);
+  expect(back.backing).toBe(order);
+},60_000);
