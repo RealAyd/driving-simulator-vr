@@ -20,13 +20,19 @@ it('x',async()=>{
   const {writeFileSync}=await import(/* @vite-ignore */ 'node:fs' as string),id=env('ROUND_SET')!,kind=env('ROUND_KIND')!;
   const route=await asDriven(ROUTES[0]!),skip=kind==='skip',seed=kind==='own'?undefined:kind==='skip'?4:+kind.slice(1),wrong:string[]=[];
   // What the drive does is only looked at, by its own trace: nothing here changes it.
-  const {kerb}=await loadScene(route),parked:any[]=[...kerb,...routeParking(route)],stands:any[]=[],gone:any[]=[],into=new Map<string,any>();
+  const {kerb}=await loadScene(route),parked:any[]=[...kerb,...routeParking(route)],stands:any[]=[],gone:any[]=[],into=new Map<string,any>(),jolts:any[]=[],speeds=new Map<string,any>();
   let now=0,me:any=null,stand:any=null;
   (globalThis as any).__driveTrace=(x:any)=>{
     now=x.t;me=x.car;
     // Every stand of 3 s or more: when it began, how long, where, what held the car as it ended.
     if(me.speed<.1&&x.state==='drive'){stand??={t:r1(now),x:r1(me.position.x),z:r1(me.position.z)};stand.s=r1(now-stand.t);stand.by=x.heldBy}
     else if(stand){if(stand.s>=3)stands.push(stand);stand=null}
+    // One-step stops: everyday traffic within 40 m of the learner that loses more than 3 m/s from one step to the next.
+    for(const c of x.everywhere()){
+      const p=c.pose.position,was=speeds.get(c.id),off=Math.hypot(p.x-me.position.x,p.z-me.position.z);
+      if(was&&now-was.t<.03&&was.v-c.speed>3&&off<=40&&Math.hypot(p.x-was.x,p.z-was.z)<2)jolts.push({t:r1(now),car:c.id,from:r1(was.v),to:r1(c.speed),x:r1(p.x),z:r1(p.z),off:r1(off)});
+      speeds.set(c.id,{t:now,v:c.speed,x:p.x,z:p.z});
+    }
     // Everyday cars more than .12 m into a parked one within 40 m of the learner: the deepest of each pair.
     for(const c of x.everywhere()){
       const p=c.pose.position,off=Math.hypot(p.x-me.position.x,p.z-me.position.z);if(off>40||c.kind==='cycle')continue;
@@ -60,7 +66,7 @@ it('x',async()=>{
   if(!wrong.length)ask('traffic',()=>trafficRight(r));
   if(skip)ask('skips',()=>NOTHING_TO_SKIP.has(id)?expect(r.skips).toBe(0):expect(r.skips).toBeGreaterThan(0));
   const asks=r.pauses.map(p=>({q:keyOf(p),t:r1(p.t),v:r1(p.car.speed),kind:p.at.place.pause.kind}));
-  writeFileSync(env('ROUND_OUT')!+'.json',JSON.stringify({set:id,pattern:kind,red:wrong,stand:r1(r.longestStand),standAt:r.standAt,closest:+r.closestTraffic.toFixed(2),closestWho:r.closestTrafficWho,met:r.metWho,seconds:r1(r.driven),stands,asks,gone,into:[...into.values()]})+'\n');
+  writeFileSync(env('ROUND_OUT')!+'.json',JSON.stringify({set:id,pattern:kind,red:wrong,stand:r1(r.longestStand),standAt:r.standAt,closest:+r.closestTraffic.toFixed(2),closestWho:r.closestTrafficWho,met:r.metWho,seconds:r1(r.driven),stands,asks,gone,jolts,into:[...into.values()]})+'\n');
   writeFileSync(env('ROUND_OUT')!,`${wrong.length?'RED':'ok '} ${id} ${kind} | stand ${r.longestStand.toFixed(1)} s at ${r.standAt.replace(/\s+/g,' ').slice(0,90)} | closest ${r.closestTraffic.toFixed(2)} m | drive ${Math.round(r.driven)} s | asked standing ${asks.filter(a=>a.v<.1).length} of ${asks.length}${wrong.length?' | '+wrong.join(' || '):''}`);
 },5_400_000);
 """)

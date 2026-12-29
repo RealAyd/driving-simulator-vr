@@ -7,6 +7,7 @@
 # The bench rules are judged on, patterns nobody mended a set for: KINDS="p52 p61 p77" with tools/rounds/blind-55.txt
 # (for the version after 71a370c54: "p88 p97 p103"). table.py sets two of them side by side.
 # The last round: KINDS="own" with own-<session>.txt, the sets on offer in four parts of the same length (p4, p14 and Skip: tools/final-pass).
+# table.py also counts joined stands over 60 s (within 10 m and 15 s of each other: one), nearest under .4 m and one-step stops over 3 m/s within 40 m.
 # (Results stay on the machine: this repository is public, and tables of drives go by message.)
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
