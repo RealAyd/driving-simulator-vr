@@ -2022,7 +2022,7 @@ export class DecisionRunner{
    * kept clear is never near these, or past well before, drives on (Traffic.ways): the streets stay as busy as streets
    * are, with nothing coming that the decision is not about.
    */
-  waysAhead():ReadonlyArray<{x:number;z:number;t:number;h?:number}>{
+  waysAhead():ReadonlyArray<{x:number;z:number;t:number;h?:number;own?:boolean}>{
     if(this.phase==='finished')return [];
     // (By the steps gone by, not by how often it is asked for: with nobody near to ask, the next was told of the way as it had been
     // long before, and let into the junction on it. Glasgow Anniesland 1, Ryvra Road.)
@@ -2068,7 +2068,7 @@ export class DecisionRunner{
       // (One not yet on its way: where it would be, to be at its point when the car is there.)
       const m=this.momentOf(n,def.id),mark=m?this.actorAt(def.id,m.place.when!.at):0,when=m?this.carIn(m.place,s):0;
       const from=x.started?x.travelled:0;
-      samples(x.path,from,Infinity).forEach((p,i)=>{if(i%WAYS_STEP===0)out.push({x:p.x,z:p.z,t:x.started?i/def.speed:Math.max(0,when-(mark-i)/def.speed)})});
+      samples(x.path,from,Infinity).forEach((p,i)=>{if(i%WAYS_STEP===0)out.push({x:p.x,z:p.z,t:x.started?i/def.speed:Math.max(0,when-(mark-i)/def.speed),...(def.kind==='pedestrian'?{}:{own:true})})});
     }
     return this.ways=out;
   }
