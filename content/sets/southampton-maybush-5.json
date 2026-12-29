@@ -110,6 +110,6 @@
       "quiet": [[165,-134,42]],
       "place": {"check":{"pause":["stop",165.1,-133.6],"when":["lancaster-car",183.3,-144.3],"frame":[-155,26],"state":"Stopped at the kerb, in Park."},"clear":{"pause":["stop",165.1,-133.6],"when":["lancaster-car",133.1,-119.9],"frame":[-170,26],"state":"Still at the kerb."}},
       "like": "enfield-innova-1/totteridge-move-off",
-      "names": {"the cyclist":"the white car","The cyclist":"The white car","Let them go by":"Let it go by"}}
+      "names": {"Right mirror and blind spot again, then move off: the cyclist had gone by":"Right mirror and blind spot again, then move off: the white car had gone by, and the blue car behind you is parked","the cyclist":"the white car","The cyclist":"The white car","Let them go by":"Let it go by"}}
   ]
 }

@@ -58,6 +58,7 @@ export function loop(C,G,aims,rand,{unknown=2.2}={}){
   let from=G.nodes.get(G.start).pos;const legs=[];
   for(const e of way){legs.push({road:from.road,dir:from.dir,from:from.along,to:e.d.along});from={road:e.o.road,dir:e.o.dir,along:e.o.from}}
   legs.push({road:from.road,dir:from.dir,from:from.along,to:stop});
+  if(C.banned?.(legs).length)return null;
   const length=legs.reduce((n,l)=>n+Math.abs(l.to-l.from),0),known=legs.reduce((n,l)=>n+(C.knownRoads.has(l.road.id)?Math.abs(l.to-l.from):0),0);
   return {way,legs,length,share:known/length};
 }

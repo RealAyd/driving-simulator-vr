@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On East Bay, the crossing just ahead.'}},
   'harbour-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-274.2,104.9)},when:{actor:'harbour-roundabout-car',at:p(-295.7,115.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'terrace-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(228.5,-272.8)},when:{actor:'terrace-right-car',at:p(277.1,-290.7)},frame:{yaw:-10,pitch:40,shift:-4},
+  'terrace-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(248.4,-283.6)},when:{actor:'terrace-right-car',at:p(277.1,-290.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Loch Nevis Terrace.'}}
 };
 
@@ -461,9 +461,9 @@ export const MALLAIG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:228,z:-273,radius:14},{x:277,z:-291,radius:22},{x:191,z:-201,radius:16},{x:250,z:-277,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(217.4,-251.5)},frame:{yaw:0,pitch:20},state:'On East Bay.'},
-        centre:{pause:{kind:'stop',at:p(228.5,-272.8)},when:{actor:'terrace-right-car',at:p(277.1,-290.7)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(248.4,-283.6)},when:{actor:'terrace-right-car',at:p(277.1,-290.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Loch Nevis Terrace.'},
-        clear:{pause:{kind:'stop',at:p(228.5,-272.8)},when:{actor:'terrace-right-car',at:p(221.2,-252.5)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(248.4,-283.6)},when:{actor:'terrace-right-car',at:p(228.7,-268.1)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

@@ -27,6 +27,7 @@ import {lookFirst} from '../../src/actors/stepOut';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import landmarks from '../../content/landmarks.json';
 import {giveLanes} from '../../src/world/roadLanes';
+import {loadBannedTurns} from '../../src/world/bannedTurns';
 import roadLanes from '../../content/roadLanes.json';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import {outOfSight,picturedAt} from '../../src/decision/busy';
@@ -55,6 +56,7 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   rightBuildings(place,landmarks as unknown as Landmarks);giveLanes(place,roadLanes);
+  const banned=await loadBannedTurns(route.scene);if(banned)place.bannedTurns=banned;
   place.blocks.push(...routeBlocks(route));
   if(route.works)place.works=route.works.map(w=>({...w}));
   finishPlace(place,{scene:route.scene,routes:ALL_ROUTES.filter(r=>r.scene===route.scene),clear});
@@ -77,6 +79,14 @@ export function gapBetween(a:Box,b:Box):number{
   return Math.min(...pts(a).map(p=>inside(p,b)),...pts(b).map(p=>inside(p,a)));
 }
 
+/** How near one of the traffic came, as the drives count it, and in words. (A bus, its rigid length swinging wide round a mini-roundabout past the car waiting
+ * there, may come within a hand's width: counted as 0.2 m further off, so measured against a tenth of a metre rather than three. The words say both: read
+ * as it stood, .28 m from a bus was .08, and .2 was a touch.) */
+export function nearness(kind:string,gap:number):{counted:number;words:string}{
+  const counted=kind==='bus'?gap+.2:gap;
+  return {counted,words:kind==='bus'?` (${counted.toFixed(2)} m counted, ${gap.toFixed(2)} m real)`:''};
+}
+
 /** A route as the app drives it: standing at its lines, traffic waited for closer in, along the car's planned way. */
 export async function asDriven(route:DecisionRoute):Promise<DecisionRoute>{
   const {place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear);
@@ -91,8 +101,12 @@ export async function asDriven(route:DecisionRoute):Promise<DecisionRoute>{
 /** From a car's middle to its front (metres). */
 const CAR_FRONT=2.2;
 
+/** What a drive has come to while it is still going: `until` ends it early (the set builder, at the first thing wrong: tools/centres/sets/judge.mjs). */
+export interface SoFar{pauses:ReadonlyArray<{at:PausedAt;car:VehicleState;quiet:string[]}>;closest:number;closestTraffic:number;longestStand:number;wrong:number}
 /** `skip`: Skip ahead pressed whenever it is offered (as the app does it: the car put there at a standstill, traffic brought in again). */
-export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false){
+export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false,late?:{at:{x:number;z:number};seconds:number},until?:(soFar:SoFar)=>boolean){
+  // (`late`: the learner held up that long as they come to a place.)
+  let heldUp=0;
   const {place,layout,signs,kerb,keepClear,obstacles,works}=await loadScene(written);
   const path=decisionPath(place,written,keepClear)!;
   // (Standing at its lines, as the app has it: nothing more to do where the caller has done it.)
@@ -161,9 +175,9 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     return {...share(near),by:near.flatMap(c=>{const h=share([c]);return h.seat||h.behind?[{id:c.id,kind:c.kind,speed:c.speed,why:c.why,...h}]:[]})};
   };
   /** `signal`: the learner's, as the question comes. */
-  const pauses:Array<{signal:string;/** What the car is held by as the question comes (runner.ts). */held:string;front:ReturnType<typeof inFront>;hid:ReturnType<typeof behindOthers>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
+  const pauses:Array<{/** How far along the way the car is (metres). */along:number;signal:string;/** What the car is held by as the question comes (runner.ts). */held:string;front:ReturnType<typeof inFront>;hid:ReturnType<typeof behindOthers>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
     /** Everyone on the move or about then: the route's own that have set off, and the traffic within 130 m. */
-    own:Array<{id:string;x:number;z:number;speed:number;travelled:number}>;traffic:Array<{id:string;kind:string;colour:string;x:number;z:number;heading:number;speed:number}>}>=[];
+    own:Array<{id:string;x:number;z:number;speed:number;travelled:number}>;traffic:Array<{id:string;kind:string;colour:string;x:number;z:number;heading:number;speed:number;halfLength:number;/** What holds it, and the way it is to go (metres apart; tools/centres/sets/atGo.mjs). */why:string;way:ReadonlyArray<{x:number;z:number}>}>}>=[];
   let driven=0;
   /** What is said, when (seconds driven) and where the car is. */
   const saidAt:Array<{text:string;t:number;x:number;z:number;speed:number}>=[];
@@ -204,8 +218,9 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         return !!disturbs({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,way:background?.way(c.id)??[]},{x:car.position.x,z:car.position.z,heading:car.heading},samples(path,s,s+45),
           who?.present&&who.started?{x:who.pose.position.x,z:who.pose.position.z,meets:metresToMeet(samples(path,s,s+20),who.path,who.travelled),speed:who.def.speed}:null);
       });
-      pauses.push({signal:signals.at(-1)??'off',held:runner.heldBy,own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
-        traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
+      const whys=new Map(background?.reasons().map(q=>[q.id,q.why])??[]);
+      pauses.push({along:(runner as unknown as {carS():number}).carS(),signal:signals.at(-1)??'off',held:runner.heldBy,own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
+        traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfLength:c.halfLength,why:whys.get(c.id)??'',way:background?.way(c.id)??[]})),
         user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started,present:a.present,heading:a.pose.heading,speed:a.started?a.speed:0}])),
         lights:lights.stops.filter(q=>Math.hypot(q.lane.x-car.position.x,q.lane.z-car.position.z)<90).map(q=>({x:q.lane.x,z:q.lane.z,heading:q.heading,state:q.state})),
         quiet:[...inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`),...inFront(p).filter(f=>f.on!==null).map(f=>`${f.kind} ${f.id} in front, ${f.on!.toFixed(0)} m on`)],front:inFront(p),hid:behindOthers(p)});
@@ -239,7 +254,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     if(to){car={position:{x:to.x,y:0,z:to.z},heading:to.heading,speed:0,steerAngle:0};runner.skipped();background?.reset();skips++}
     const before=car;
     const ctl=runner.controls();
-    car=stepVehicle(car,ctl,LEARNER_CAR,DT);
+    if(late&&heldUp<late.seconds&&Math.hypot(car.position.x-late.at.x,car.position.z-late.at.z)<3){heldUp+=DT;car={...car,speed:0}}
+    else car=stepVehicle(car,ctl,LEARNER_CAR,DT);
     {const w=car.steerAngle,d=w-wheelPeak;if(Math.abs(d)>Math.PI/180){const dir=Math.sign(d);if(wheelDir&&dir!==wheelDir&&car.speed>2)wheelReversals++;wheelDir=dir;wheelPeak=w}else if(Math.sign(d)===wheelDir&&Math.abs(w)>Math.abs(wheelPeak))wheelPeak=w}
     if(car.speed>2&&runner.state==='drive'){
       let best=Infinity,bi=pathIndex;
@@ -257,10 +273,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       const reach=(q:{x:number;z:number},w:number,l:number)=>Math.hypot(q.x-c.pose.position.x,q.z-c.pose.position.z)-Math.hypot(w,l)-Math.hypot(c.halfWidth,c.halfLength);
       const box={x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength};
       const far=reach(me,me.halfWidth,me.halfLength),g=far>1&&far>closestTraffic?far:gapBetween(me,box);
-      // (A bus, its rigid length swinging wide round a mini-roundabout past the car waiting there, may come within a
-      // hand's width: counted as 0.2 m further off, so measured against a tenth of a metre rather than three.)
-      const counted=c.kind==='bus'?g+.2:g;
-      if(counted<closestTraffic){closestTraffic=counted;closestTrafficWho=`${c.kind} ${c.id} at ${t.toFixed(1)} s (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) heading ${Math.round(c.pose.heading*180/Math.PI)} ${c.speed.toFixed(1)} m/s (${background!.reasons().find(x=>x.id===c.id)?.why}); the car (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)}) heading ${Math.round(car.heading*180/Math.PI)} ${car.speed.toFixed(1)} m/s`}
+      const {counted,words}=nearness(c.kind,g);
+      if(counted<closestTraffic){closestTraffic=counted;closestTrafficWho=`${c.kind} ${c.id}${words} at ${t.toFixed(1)} s (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) heading ${Math.round(c.pose.heading*180/Math.PI)} ${c.speed.toFixed(1)} m/s (${background!.reasons().find(x=>x.id===c.id)?.why}); the car (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)}) heading ${Math.round(car.heading*180/Math.PI)} ${car.speed.toFixed(1)} m/s`}
       if(g<1)met++;
       for(const a of actors.values())if(a.present&&reach(a.pose.position,a.size.halfWidth,a.size.halfLength)<.05&&gapBetween({x:a.pose.position.x,z:a.pose.position.z,heading:a.pose.heading,...a.size},box)<.05){
         met++;if(metWho.length<3)metWho.push(`${c.kind} ${c.id} heading ${Math.round(c.pose.heading*180/Math.PI)} (${background!.reasons().find(x=>x.id===c.id)?.why}) and ${a.id} at ${t.toFixed(1)} s (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) and (${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)})`)}
@@ -304,6 +318,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       actors:[...actors.values()].filter(a=>a.started).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,pace:a.pace,travelled:a.travelled,path:a.path,atKerb:a.atKerb})),
       shown:[...actors.values()].filter(a=>a.seen).map(a=>a.id)});
     runner.update();
+    if(until?.({pauses,closest,closestTraffic,longestStand,wrong:offAt.length+redRun+fixedHits.length+metWho.length}))break;
   }
   // (Where each road user ended up, and what held the car last: diagnostics for a drive that did not finish.)
   const final=Object.fromEntries([...actors].map(([id,a])=>[id,`(${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) ${a.started?'started':'waiting'} ${a.speed.toFixed(1)} m/s, pace ${a.pace===null?'-':a.pace.toFixed(2)}, travelled ${a.travelled.toFixed(1)}`]));
