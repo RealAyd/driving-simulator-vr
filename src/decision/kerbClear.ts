@@ -92,6 +92,7 @@ import data from './kerbClear.json';
  * Out round them a bus met a question's own car on Steventon Road, backed 35 s for it and touched it: ludlow-route-1 (21, 356.3), (20.2, 351.6), (18.4, 338.2).
  * On the side the next one would come from, so that the picture showed one coming as the answer was to go:
  * bedford-route-1 (-359.3, 12), (-355.5, 21.5), (-350.1, 35.8), at Manton Lane;
+ * bradford-thornbury-route-1 (-535.8, -492.1), at Grenfell Road;
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
