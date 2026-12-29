@@ -1,6 +1,6 @@
 #!/bin/bash
 # The bench: bench.sh <part> <parts>. The sets of bench.txt on patterns nobody mended for or looked at ($SEEDS), once with each version named in $VERSIONS. Which ones, and at which commits: measure.yml. W: without; a half driven before is not driven again (its rows are in that run).
-# (B: looker 5's mend of which way a car goes at a point) Each version is a commit in the variable of that name: the same base without, and with one rule. A row for each drive in $OUT/rows-<version>-<part>.jsonl (bench.py). Its parts: measure.yml.
+# (G: drives-2's right turns, and its queue rule with them) Each version is a commit in the variable of that name: the same base without, and with one rule. A row for each drive in $OUT/rows-<version>-<part>.jsonl (bench.py). Its parts: measure.yml.
 # (Every version is driven and judged by the same checks, those of $CHECKS, the pair's base: one branch had stricter ones, and three greens came out red.)
 # (TRAFFIC_<version>: how many everyday road users it is driven with, 30 where not said.)
 unset PART FORCE_COLOR; export NO_COLOR=1 O=${OUT:-/tmp/measure} N=$1; unset OUT; HERE=$PWD; mkdir -p "$O/logs"
