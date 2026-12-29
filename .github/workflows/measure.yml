@@ -36,6 +36,7 @@ jobs:
           OUT: /tmp/measure
           VERSIONS: U
           SEEDS: 52,61,77
+          CHECKS: 71e5dfe45321b77ac243be5c449da422e6339949
           U: ea2a80e805445e4883c5f5a4dcdf3e53c7c4f4b9
       - uses: actions/upload-artifact@v4
         if: always()
