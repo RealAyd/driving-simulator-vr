@@ -7,7 +7,7 @@ import {MockTestAssessor} from '../../src/assessment/mockTest';
 import {Examiner,planMock} from '../../src/test/examiner';
 import {Manoeuvre,kerbPosition} from '../../src/test/manoeuvres';
 import {atRedLight} from '../../src/test/pullUp';
-import {type Route,type RoadPos} from '../../src/test/route';
+import {RoadNetwork,type Route,type RoadPos} from '../../src/test/route';
 import {routeLanePath} from '../../src/test/routePath';
 import {SteeringAssist} from '../../src/vehicle/steeringAssist';
 import {LEARNER_CAR} from '../../src/vehicle/kinematics';
@@ -32,6 +32,28 @@ describe('the way of a mock test',()=>{
       const fd=await open(c);
       for(const seed of [1,4])expect(planMock(fd.net,startOf(fd),3000,seed).length,`${c} ${seed}`).toBeGreaterThan(2300);
     }
+  },60_000);
+  it('goes by a short slip road where the streets alone are too short, told which side it bears to, and never back by one (Wakefield, Albert Drive; Stoke, Newcastle Road; Chadderton, Broadway)',async()=>{
+    const link=(id:string)=>/-link-/.test(id),taken:string[]=[];
+    for(const c of ['Wakefield','Stoke-on-Trent (Newcastle-Under-Lyme)','Chadderton']){
+      const fd=await open(c);
+      for(let seed=1;seed<=6;seed++){
+        const r=planMock(fd.net,startOf(fd),3000,seed),way=r.legs,to=(l:Route['legs'][number],at:number)=>{const d=pointAtAlong(l.road,at).direction;return Math.atan2(d.x*l.dir,-d.z*l.dir)};
+        for(const [i,l] of way.entries()){
+          if(!link(l.road.id)||fd.net.length(l.road)>=40||i===0||!way[i+1])continue;
+          taken.push(`${c} ${l.road.id}`);
+          const was=way[i-1]!,then=way[i+1]!,by=to(then,then.from+then.dir*Math.min(10,Math.abs(then.to-then.from)))-to(was,was.to);
+          expect(Math.abs(Math.atan2(Math.sin(by),Math.cos(by))),`${c} ${seed}: ${l.road.id}`).toBeLessThan(2);
+        }
+        if(c==='Wakefield'){
+          // (No left turn at the end of Albert Drive: the slip road before it is the way.)
+          expect(r.length).toBeGreaterThan(planMock(Object.assign(new RoadNetwork(fd.place),{withLinks:()=>null}),startOf(fd),3000,seed).length);
+          const at=r.steps.findIndex(s=>s.to.road.id==='trunk-link-1312314668');
+          expect(r.steps.slice(at,at+2).map(s=>s.say)).toEqual(['Bear left.','At the traffic lights, turn left.']);
+        }
+      }
+    }
+    expect(taken.filter(t=>t.startsWith('Wakefield')).length).toBeGreaterThan(5);
   },60_000);
   it('does not end with a turn into a road of a few metres (Bishops Stortford, Marlborough Close; Mallusk; Aylesbury)',async()=>{
     for(const c of ['Bishops Stortford','Mallusk','Aylesbury']){

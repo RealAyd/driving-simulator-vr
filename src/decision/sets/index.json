@@ -257,7 +257,7 @@
 {"key":"skegness","centre":"Skegness","place":121,"sets":[[1,"Skegness: Roman Bank and Burgh Road",14]]},
 {"key":"ayr","centre":"Ayr","place":117,"sets":[[1,"Ayr: Heathfield Road and Prestwick Road",14]]},
 {"key":"newtown","centre":"Newtown","place":115,"sets":[[1,"Newtown: Canal Road and Pool Road",14]]},
-{"key":"oswestry","centre":"Oswestry","place":124,"sets":[[1,"Oswestry: Maesbury Road and Salop Road",14],[2,"Oswestry: Maesbury Road and Shrewsbury Road",14,"","oswestry-route-1"],[3,"Oswestry: Maesbury Road and Maes-Y-Clawdd",14,"","oswestry-route-1"],[4,"Oswestry: Maesbury Road and Middleton Road",14,"","oswestry-route-1"],[6,"Oswestry: Shrewsbury Road and Middleton Road",14,"","oswestry-route-1"]]},
+{"key":"oswestry","centre":"Oswestry","place":124,"sets":[[1,"Oswestry: Maesbury Road and Salop Road",14],[2,"Oswestry: Maesbury Road and Shrewsbury Road",14,"","oswestry-route-1"],[3,"Oswestry: Maesbury Road and Maes-Y-Clawdd",14,"","oswestry-route-1"],[4,"Oswestry: Maesbury Road and Middleton Road",14,"","oswestry-route-1"],[5,"Oswestry: Shrewsbury Road and Salop Road",14,"","oswestry-route-1"],[6,"Oswestry: Shrewsbury Road and Middleton Road",14,"","oswestry-route-1"]]},
 {"key":"barrow-in-furness","centre":"Barrow In Furness","place":123,"sets":[[1,"Barrow In Furness: Abbey Road and Walney Road",14]]},
 {"key":"haddington","centre":"Haddington","place":113,"sets":[[1,"Haddington: Court Street and Dunbar Road",14]]},
 {"key":"carmarthen","centre":"Carmarthen","place":111,"sets":[[1,"Carmarthen: Priory Street and Bronwydd Road",14],[2,"Carmarthen: Priory Street and Tanerdy",14,"","carmarthen-route-1"],[4,"Carmarthen: Priory Street and Park Hall",14,"","carmarthen-route-1"]]},

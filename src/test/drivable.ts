@@ -1,6 +1,6 @@
 import {forwardFromHeading,rightFromHeading,type Location,type Vec2} from '../contracts';
 import {dividerOf} from '../world/roadLanes';
-import {roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
+import {nearRoad,roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {layoutRoundabouts} from '../world/roundaboutLayout';
 import type {KerbFootprint} from '../world/townscape';
@@ -38,18 +38,33 @@ export class Line{
   readonly cum:number[]=[0];
   constructor(readonly path:readonly Vec2[]){for(let i=1;i<path.length;i++)this.cum.push(this.cum[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z))}
   get length(){return this.cum.at(-1)!}
+  /** A way's own line, measured once: one stage of planning after another asks about the same way. */
+  static of(path:readonly Vec2[]):Line{let l=lineOf.get(path);if(!l)lineOf.set(path,l=new Line(path));return l}
+  /** The piece last asked about: the next place is mostly on it too. */
+  private last=0;
   at(s:number):Vec2{
-    const {cum,path}=this,v=Math.max(0,Math.min(this.length,s));let a=0,b=cum.length-1;
-    while(b-a>1){const m=(a+b)>>1;if(cum[m]!<=v)a=m;else b=m}
-    const p=path[a]!,q=path[b]!,t=(v-cum[a]!)/((cum[b]!-cum[a]!)||1);
+    const {cum,path}=this,v=Math.max(0,Math.min(this.length,s));let a=this.last,b=cum.length-1;
+    if(!(cum[a]!<=v&&(a+1>=b||cum[a+1]!>v))){a=0;while(b-a>1){const m=(a+b)>>1;if(cum[m]!<=v)a=m;else b=m}this.last=a}
+    const c=Math.min(a+1,cum.length-1),p=path[a]!,q=path[c]!,t=(v-cum[a]!)/((cum[c]!-cum[a]!)||1);
     return {x:p.x+(q.x-p.x)*t,z:p.z+(q.z-p.z)*t};
   }
-  /** Which way it goes, over the 1.6 m round a place on it. */
-  dir(s:number):Vec2{const a=this.at(s-.8),b=this.at(s+.8),l=Math.hypot(b.x-a.x,b.z-a.z)||1;return {x:(b.x-a.x)/l,z:(b.z-a.z)/l}}
+  /** Which way it goes, over the 1.6 m round a place on it. (Kept for every half metre: how much it turns there is asked again and again.) */
+  dir(s:number):Vec2{
+    const k=s*2;
+    return Number.isInteger(k)&&k>=0?this.halves[k]??=this.way(s):this.way(s);
+  }
+  private readonly halves:Vec2[]=[];
+  private way(s:number):Vec2{const a=this.at(s-.8),b=this.at(s+.8),l=Math.hypot(b.x-a.x,b.z-a.z)||1;return {x:(b.x-a.x)/l,z:(b.z-a.z)/l}}
+  /** Whether it is so nearly straight there that it needs no measuring: well under MOST by `turn` (0.6 and 0.4 radians, by their cosines). */
+  straight(s:number):boolean{
+    const a=this.dir(s-SPAN/2),b=this.dir(s+SPAN/2),c=this.dir(s-1),d=this.dir(s+1);
+    return a.x*b.x+a.z*b.z>.8254&&c.x*d.x+c.z*d.z>.9211;
+  }
   /** How much it turns over the SPAN metres round a place on it (radians, either way); or over the sharpest 2 m of them, as much as
    * MOST is where that is PINCH. */
   turn(s:number):number{return Math.max(between(this.dir(s-SPAN/2),this.dir(s+SPAN/2)),between(this.dir(s-1),this.dir(s+1))*MOST/PINCH)}
 }
+const lineOf=new WeakMap<readonly Vec2[],Line>();
 export const between=(a:Vec2,b:Vec2)=>Math.abs(Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z));
 
 export type Standing=ReadonlyArray<Vec2&Partial<KerbFootprint>>;
@@ -58,9 +73,9 @@ export const withBollards=(place:Location,standing:Standing):Standing=>[...stand
 /** The way with a curve the car can drive in place of each corner too sharp for it; the same way where it has none. `standing`: what
  * is parked or put up on the road and beside it. */
 export function drivable(place:Location,path:Vec2[],standing:Standing=[]):Vec2[]{
-  let way=path,line=new Line(way),clear:Standing|null=null;
+  let way=path,line=Line.of(way),clear:Standing|null=null;
   for(let s=SPAN;s<line.length-SPAN;s+=.5){
-    if(line.turn(s)<=MOST)continue;
+    if(line.straight(s)||line.turn(s)<=MOST)continue;
     // (The sharpest of it.)
     let at=s;for(let k=s;k<=s+SPAN&&k<line.length-SPAN;k+=.5)if(line.turn(k)>line.turn(at))at=k;
     clear??=withBollards(place,standing);
@@ -68,7 +83,7 @@ export function drivable(place:Location,path:Vec2[],standing:Standing=[]):Vec2[]
     if(eased){
       const before:Vec2[]=[],after:Vec2[]=[];
       way.forEach((p,i)=>{const c=line.cum[i]!;if(c<eased.from-.05)before.push(p);else if(c>eased.to+.05)after.push(p)});
-      way=[...before,...eased.curve,...after];line=new Line(way);
+      way=[...before,...eased.curve,...after];line=Line.of(way);
       s=Math.max(s,eased.from+eased.long-SPAN);
     }else s=at+SPAN;
   }
@@ -80,7 +95,7 @@ export function drivable(place:Location,path:Vec2[],standing:Standing=[]):Vec2[]
 export function overMiddle(place:Location,p:Vec2,f:Vec2,least=0):number{
   let most=least;
   for(const road of roadsNear(place.roads,p.x,p.z)){
-    if(road.oneway||road.lanes.count<2)continue;
+    if(road.oneway||road.lanes.count<2||!nearRoad(road,p.x,p.z,roadHalfWidth(road)+.001))continue;
     const s=sampleRoad(road,p.x,p.z),same=s.direction.x*f.x+s.direction.z*f.z;
     if(s.distance>roadHalfWidth(road)||Math.abs(same)<ALONG)continue;
     const island=layoutRoundabouts(place).splitters.find(q=>q.road===road&&(s.along-q.noseAlong)*(s.along-q.tailAlong)<=0);

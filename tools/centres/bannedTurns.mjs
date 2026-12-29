@@ -1,7 +1,8 @@
 // Turns the map says are banned (tools/centres/banned_turns.json), and where a way makes one. For the tool (banned_turns.mjs) and its unit test.
 import {pointAtAlong} from '../../src/world/roadGeometry.ts';
+import {wayKeyOf} from '../../src/world/bannedTurns.ts';
 
-const NEAR=2,ON_WAY=.6,BACK=18,BEYOND=25;
+const NEAR=2,ON_WAY=.6,BACK=18,BEYOND=25,SHARPEST=2.8,MOST=4;
 const far=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),long=l=>l.slice(1).reduce((s,p,i)=>s+far(p,l[i]),0);
 /** The point `s` metres along a line, and the way the line goes there. */
 function along(line,s){
@@ -40,9 +41,11 @@ export function bannedTurns(way,bans){
 }
 
 /** The banned turns of a place as the app's road network has its roads (Location.bannedTurns): from each road that comes to one, the junction and
- * the roads taken from there that make it, no more of them than it takes. `net`: a RoadNetwork without any. */
+ * the roads taken from there that make it, no more of them than it takes. `net`: a RoadNetwork without any, made for this. */
 export function turnsFor(net,bans){
-  const out=new Map(),key=(road,dir,at)=>`${road.id}|${dir}|${Math.round(at)}`,L=r=>net.length(r);
+  // (Sharper ones too, and into the shortest links: no route is planned that way, but everyday cars go there, all but straight back: Traffic.waysOn.)
+  net.fit=o=>Math.abs(o.angle)<=SHARPEST;
+  const out=new Map(),key=wayKeyOf,L=r=>net.length(r);
   for(const b of bans){
     const back=Math.min(BACK,long(b.from)*.8),f=along([...b.from].reverse(),back),span=Math.max(0,...b.via.map(p=>far(p,b.via[0])))*1.5+BACK*2+BEYOND+12;
     // Where a way by these legs breaks the ban; `open`: too short yet to say.
@@ -60,8 +63,10 @@ export function turnsFor(net,bans){
           const leg={road:pos.road,from:pos.along,to:d.along};
           if(length(legs)+Math.abs(d.along-pos.along)>span)break;
           for(const o of d.options){
+            // (Nor back along a road it has just come by: that is no way through a junction.)
+            if(o.road===road||legs.some(l=>l.road===o.road))continue;
             const next={road:o.road,dir:o.dir,along:o.from},whole=[...legs,leg,{road:o.road,from:o.from,to:o.dir>0?L(o.road):0}],k=key(o.road,o.dir,o.from);
-            const on=length(whole)>span||deep>4?null:ways(next,[...legs,leg],deep+1);
+            const on=length(whole)>span||deep>=MOST?null:ways(next,[...legs,leg],deep+1);
             // (Past what it takes, or nowhere to go from its end.)
             const here=breaks(whole);
             got.push({at:key(pos.road,pos.dir,d.along),k,all:on===null||!on.length?here:on.every(w=>w.all===true),some:on===null||!on.length?[]:on});
@@ -73,8 +78,11 @@ export function turnsFor(net,bans){
       for(const w of ways({road,dir,along:from-dir*.5},[],0)){if(w.all)out.set(`${w.at} ${w.k}`,[w.at,w.k]);else put([w.at,w.k],w.some)}
     }
   }
-  // (One already banned by its first turns says it all.)
-  const all=[...out.values()].sort((a,b)=>a.length-b.length),kept=[];
-  for(const w of all)if(!kept.some(k=>k.length<w.length&&k.every((x,i)=>x===w[i])))kept.push(w);
+  // (One already banned by its first turns, or by those of a road further on in it, says it all.)
+  const all=[...out.values()].sort((a,b)=>a.length-b.length),kept=[],on=k=>k.slice(0,k.lastIndexOf('|')),by=new Map();
+  for(const w of all){
+    if(w.some((r,i)=>i<w.length-1&&by.get(i?on(r):r)?.some(k=>k.length<w.length&&(i>0||k[0]===w[0])&&k.length<=w.length-i&&k.slice(1).every((x,n)=>x===w[i+1+n]))))continue;
+    kept.push(w);for(const k of new Set([w[0],on(w[0])]))by.set(k,[...by.get(k)??[],w]);
+  }
   return kept.sort((a,b)=>a.join(' ')<b.join(' ')?-1:1);
 }

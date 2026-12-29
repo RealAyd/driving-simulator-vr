@@ -28,7 +28,7 @@ export interface AreaRequest{
   /** A scene built in advance (tools/scenes/build_scene.mjs), served under scenes/: its pack, named `label` (or any
    * name when `label` is empty: the pack's own is used). */
   scene?:string;
-  /** The bigger map the test centre is driven on in place of its own (centreMaps.ts). */
+  /** The bigger map the test centre is driven on in place of its own, or another start on its own (centreMaps.ts). */
   map?:CentreMap;
   /** The scenario set the scene is opened for (what it parks and closes is its own). */
   set?:string;
@@ -121,10 +121,10 @@ export function locationFromMap(request:AreaRequest,xml:string,half:number,start
 /** `progress` gets each step with the percent done (0–100). */
 export async function buildArea(asked:AreaRequest,progress:(step:string,percent:number)=>void=()=>{},fetcher:typeof fetch=fetchArriving):Promise<BuiltArea>{
   progress('Getting the streets…',5);
-  const file=asked.scene?`${asked.scene}.json.gz`:asked.map?`${asked.map.scene}.json.gz`:asked.centre?centreFile(asked.centre):null;
+  const file=asked.scene?`${asked.scene}.json.gz`:asked.map?.scene?`${asked.map.scene}.json.gz`:asked.centre?centreFile(asked.centre):null;
   // (At the same time: the sea is a few kB beside the place's own file.)
-  const [pack,stage,water,landmarks,lanes,banned]=await Promise.all([asked.scene?loadPack(asked.label||null,fetcher,`scenes/${file}`):asked.map?loadPack(null,fetcher,`scenes/${file}`):asked.centre?loadPack(asked.centre,fetcher):null,asked.stage,
-    file?loadSea(file,fetcher):null,file?loadLandmarks():null,file?loadRoadLanes():null,file&&!asked.scene?loadBannedTurns(file):null]);
+  const [pack,stage,water,landmarks,lanes,banned]=await Promise.all([asked.scene?loadPack(asked.label||null,fetcher,`scenes/${file}`):asked.map?.scene?loadPack(null,fetcher,`scenes/${file}`):asked.centre?loadPack(asked.centre,fetcher):null,asked.stage,
+    file?loadSea(file,fetcher):null,file?loadLandmarks():null,file?loadRoadLanes():null,file?loadBannedTurns(file):null]);
   // (The bigger map could not be had: the centre's own.)
   if(asked.map&&!pack){const {map:_,...own}=asked;return buildArea(own,progress,fetcher)}
   if(asked.scene&&!pack)throw new Error(`Scene ${asked.scene} not found`);
@@ -146,7 +146,7 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
   await breath();
   await inStretches(rightSteps(location,landmarks));
   giveLanes(location,lanes);
-  if(banned&&pack)location.bannedTurns=[...banned];
+  if(banned&&pack)location.bannedTurns=banned;
   if(stage&&!stage.lived)location.streetParking=0;
   if(stage?.blocks)location.blocks.push(...stage.blocks);
   if(stage?.works)location.works=[...stage.works];
@@ -180,10 +180,10 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
   progress('Streets built',100);
   const origin=pack?.origin??(request.lat||request.lon?{lat:request.lat,lon:request.lon}:null);
   // (Measured from the pack's own middle: no use to streets built here instead.)
-  return {location,scenario,mockTest,lesson,summary,origin,sea:pack?water:null,onMap:!!asked.map};
+  return {location,scenario,mockTest,lesson,summary,origin,sea:pack?water:null,onMap:!!asked.map?.scene};
 }
 
-/** A scene's streets as the test centre's own: under its name, with the start at the centre. */
+/** A scene's streets as the test centre's own: under its name, with the start at the centre; or its own with the start kept for it. */
 function onItsMap(l:Location,centre:Pick<Location,'id'|'name'|'placeName'>,{start:[x,z,headingDeg,roadId]}:CentreMap):void{
   Object.assign(l,centre);
   l.spawn={position:{x,z},headingDeg,roadId};
