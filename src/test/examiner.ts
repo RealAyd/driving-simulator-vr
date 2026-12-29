@@ -101,7 +101,7 @@ export const endsWithRoom=(net:RoadNetwork,route:Route):boolean=>{const l=route.
 /** On along the road, short of its end where it leads nowhere (the barrier at the edge of the area, a hedge), and short of where it
  * turns: nobody is told of a turn after the last direction. */
 function onward(net:RoadNetwork,pos:RoadPos):RouteLeg[]{
-  const {legs,ends}=net.wayAhead(pos,null,ONWARD),turn=legs.findIndex((l,i)=>i>0&&turned(legs[i-1]!,l)>.6),on=turn<0?legs:legs.slice(0,turn),last=on.at(-1);
+  const {legs,ends}=net.wayAhead(pos,null,ONWARD,undefined,undefined,net.scraps),turn=legs.findIndex((l,i)=>i>0&&turned(legs[i-1]!,l)>.6),on=turn<0?legs:legs.slice(0,turn),last=on.at(-1);
   return turn<0&&!ends||!last?on:[...on.slice(0,-1),{...last,to:last.to-last.dir*Math.min(SHORT_OF_END,Math.abs(last.to-last.from)/2)}];
 }
 const SHORT_OF_END=14;
