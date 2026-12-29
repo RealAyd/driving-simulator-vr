@@ -1,6 +1,6 @@
 #!/bin/bash
 # The bench: bench.sh <part> <parts>. The sets of bench.txt on patterns nobody mended for or looked at ($SEEDS), once with each version named in $VERSIONS. Which ones, and at which commits: measure.yml. W: without; a half driven before is not driven again (its rows are in that run).
-# (U: list 02's bus rule on the new head) Each version is a commit in the variable of that name: the same base without, and with one rule. A row for each drive in $OUT/rows-<version>-<part>.jsonl (bench.py). Its parts: measure.yml.
+# (V: a-b's rule that nobody goes in the learner's view) Each version is a commit in the variable of that name: the same base without, and with one rule. A row for each drive in $OUT/rows-<version>-<part>.jsonl (bench.py). Its parts: measure.yml.
 # (Every version is driven and judged by the same checks, those of $CHECKS, the pair's base: one branch had stricter ones, and three greens came out red.)
 unset PART FORCE_COLOR; export NO_COLOR=1 O=${OUT:-/tmp/measure} N=$1; unset OUT; HERE=$PWD; mkdir -p "$O/logs"
 for v in $VERSIONS; do [[ $v == [ON] ]] && { echo "$v is taken: another letter for a version"; exit 1; }; git worktree add -q --detach "/tmp/$v" "${!v}" && ln -s "$HERE/node_modules" "/tmp/$v/node_modules" && (cd "/tmp/$v" && git checkout -q "$CHECKS" -- tests/unit/decisionDrive.ts tests/unit/decisionDrive.centre.test.ts && python3 "$HERE/tools/measure/bench.py" tests/unit/decisionDrive.centre.test.ts tests/unit/bench.test.ts) || exit 1; done
