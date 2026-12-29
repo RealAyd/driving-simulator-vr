@@ -88,7 +88,7 @@
       "quiet": [[-278,102,18],[-304,109,14]],
       "place": {"approach":{"pause":["stop",-278.5,101.9],"when":["riccarton-right-car",-304.3,108.9],"frame":[60,40,4],"state":"At the end of Riccarton Crescent, at the edge of Riccarton Avenue."},"clear":{"pause":["stop",-278.5,101.9],"when":["riccarton-right-car",-255.1,81.5],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"Riccarton Avenue was clear","The Burroughs and Church Road":"Riccarton Avenue","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Riccarton Avenue","Church Road":"Riccarton Avenue","blue van":"red car","for the van":"for the red car"}},
+      "names": {"Look right, left and right again, then go: the road was clear both ways":"Look right, left and right again, then go: the road was clear both ways, and the blue car on the left is parked","The Burroughs and Church Road were clear":"Riccarton Avenue was clear","The Burroughs and Church Road":"Riccarton Avenue","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Riccarton Avenue","Church Road":"Riccarton Avenue","blue van":"red car","for the van":"for the red car"}},
     {"id": "bryce-pedestrian",
       "title": "Pedestrian stepping out",
       "where": "Bryce Road, someone stepping out",
