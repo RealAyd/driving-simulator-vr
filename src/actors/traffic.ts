@@ -548,6 +548,8 @@ const TURN_CLEAR=.35,TURN_SEES=130;
 const WAY_FREE=.6,WAY_FREE_ON_ITS=.95,WAY_FREE_ON=30,OWN_WAY_ON=14,WAY_FREE_WAITS=15;
 /** With no room left behind it, it waits so long before it tries again; and so often. */
 const BACKS_AGAIN=3,BACK_TRIES=4;
+/** One that stands for the learner this near (metres past its own nose), and in the way, for so long (seconds), backs. */
+const IN_THEIR_WAY=5,IN_WAY_NEAR=9;
 /** Stood this near behind one (metres), it is in its queue. */
 const QUEUED=3;
 /** One on the learner's way (metres to the side of it), so far ahead (metres), leads it. */
@@ -3058,7 +3060,7 @@ export class Traffic implements SimModule{
       if(planned&&car.kind==='cycle')this.leadLong(d,learner,planned,dt);
       // (Beside the learner's car already, there is no more room to make: it stands, on its side, for that one to go by. Backing again, it
       // came out from beside a parked car to .32 m from the learner's: Hastings Ore 1, Preston 1.)
-      if(d.backing?.for==='learner'&&!d.backing.askew&&this.besideLearner(d,learner)){
+      if(d.backing?.for==='learner'&&!d.backing.askew&&this.besideLearner(d,learner)&&!(planned&&this.inTheirWay(d,planned))){
         if(!planned&&!this.options.careful&&this.learnerRunsInto(d,learner))d.backing.askew=true;
         else{d.backing=undefined;d.yieldTo={for:'learner',waited:0,madeDo:true};car.speed=0}
       }
@@ -4223,6 +4225,9 @@ export class Traffic implements SimModule{
         // (Not one already backing up, further than before for more room: begun again from nothing, it was done at once, and
         // waited, and began again, every four seconds for ever.)
         if(d.faceOff>3&&!d.yieldTo&&!d.backing&&along>0&&(noseToNose||heldUp)){d.faceOff=0;d.backing={for:'learner',moved:0};continue}
+        // (Standing for the learner askew, or waiting its turn, and all the same where the learner is to come by: neither moved. Bedford 6, Sevenoaks 6.)
+        if(planned&&!d.yieldTo&&!d.backing&&d.waited>IN_THEIR_WAY&&this.learnerIdle>IN_THEIR_WAY&&car.speed<.3&&/learner/.test(d.why??'')&&this.learnerBehind===undefined&&Math.hypot(lx,lz)<car.halfLength+IN_WAY_NEAR&&along>-HALF_LENGTH&&
+          Math.cos(learner.pose.heading-car.pose.heading)<0&&this.inTheirWay(d,planned)){d.faceOff=0;d.backing={for:'learner',moved:0};continue}
         if(d.faceOff>10&&!inView){d.faceOff=0;car.visible=false;continue}
       }
       // Too far from the learner: come back somewhere nearer, out of sight.

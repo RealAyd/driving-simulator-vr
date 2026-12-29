@@ -57,4 +57,8 @@ describe('one that backs for the learner\'s car round a bend',()=>{
       expect(again,queue.join(', ')).toBe(1);
     }
   },120_000);
+  // (Up beside it, noses past each other, it took itself for out of the way, and stood: Sevenoaks 6, Bristol Kingswood 4.)
+  it('goes back too from beside the learner\'s car, still in its way',()=>{
+    for(const queue of [['car'],['car','bus','car']])expect(meet(queue).t,queue.join(', ')).toBeLessThan(45);
+  },120_000);
 });
