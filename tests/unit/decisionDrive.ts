@@ -21,7 +21,7 @@ import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import type {DecisionRoute} from '../../src/decision/route';
 import {actorDefs} from '../../src/decision/actors';
 import {Traffic} from '../../src/actors/traffic';
-import {setWork} from '../../src/actors/vehicleKinds';
+import {VAN_LOOKS,WORK,setWork,type WorkId} from '../../src/actors/vehicleKinds';
 import {lookFirst} from '../../src/actors/stepOut';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import landmarks from '../../content/landmarks.json';
@@ -39,6 +39,8 @@ import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
 const DT=1/60;
+/** The paint an everyday vehicle is drawn in: a van's is its look's, as in the app, not the car's colour it has no use for. (Paisley 1: a blue van taken for a black car.) */
+const drawnIn=(c:{as?:WorkId|undefined;look?:number;colour:string})=>c.as&&WORK[c.as].kind==='van'?VAN_LOOKS[c.look??0]!.colour:c.colour;
 
 /** A route's scene as the app has it: its roads (roundabouts prepared), the cars parked at its kerbs and those the
  * route parks. */
@@ -214,7 +216,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       });
       const whys=new Map(background?.reasons().map(q=>[q.id,q.why])??[]);
       pauses.push({along:(runner as unknown as {carS():number}).carS(),signal:signals.at(-1)??'off',held:runner.heldBy,own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
-        traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfLength:c.halfLength,why:whys.get(c.id)??'',way:background?.way(c.id)??[]})),
+        traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:drawnIn(c),x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfLength:c.halfLength,why:whys.get(c.id)??'',way:background?.way(c.id)??[]})),
         user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started,present:a.present,heading:a.pose.heading,speed:a.started?a.speed:0}])),
         lights:lights.stops.filter(q=>Math.hypot(q.lane.x-car.position.x,q.lane.z-car.position.z)<90).map(q=>({x:q.lane.x,z:q.lane.z,heading:q.heading,state:q.state})),
         quiet:[...inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`),...inFront(p).filter(f=>f.on!==null).map(f=>`${f.kind} ${f.id} in front, ${f.on!.toFixed(0)} m on`)],front:inFront(p)});
