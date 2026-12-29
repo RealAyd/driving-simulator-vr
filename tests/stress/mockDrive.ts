@@ -58,8 +58,10 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
   const out:MockDrive={centre:fd.centre,seed,outcome:'',seconds:0,metres:0,directions:[],marks:[],redirected:[],stood:[],off:[],hit:[],manoeuvres:[],end:'',notes:[]};
   const roadAt=(x:number,z:number)=>{let b:{name:string;d:number}|null=null;for(const r of place.roads){const d=sampleRoad(r,x,z).distance;if(!b||d<b.d)b={name:r.name??r.id,d}}return b!.name};
   const where=()=>`p(${car.position.x.toFixed(0)},${car.position.z.toFixed(0)}) ${roadAt(car.position.x,car.position.z)}`;
+  // (As the app has it, main.ts.)
+  const surfaceOf=(x:number,z:number)=>{const k=surfaceAt(place,x,z)?.kind??'none';return k==='island'?'none':k};
   const marks=new MockTestAssessor({location:place,events,now:()=>time,traffic:()=>seen,parked:kerb,signals:()=>signals?.stops??[],
-    learner:()=>({pose:car as Pose,speed:car.speed,indicator,surface:surfaceAt(place,car.position.x,car.position.z)?.kind??'none'})});
+    learner:()=>({pose:car as Pose,speed:car.speed,indicator,surface:surfaceOf(car.position.x,car.position.z)})});
   const onRoad=(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway';
   const showMe=pick(SHOW_ME,Math.floor(seed/7)),tellMe=pick(TELL_ME,seed);
   let assist:SteeringAssist|null=null;const after=new FreeDriveAssist(net,kerb,LEARNER_CAR);
@@ -276,7 +278,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
     const me:Box={id:'me',cx:car.position.x,cz:car.position.z,heading:car.heading,halfW:HALF_W-.05,halfD:HALF_L-.05},solid=obstacles.firstCollision(car as Pose,HALF_W-.05,HALF_L-.05);
     const struck=solid??vehicles().find(c=>boxesOverlap({id:c.id,cx:c.pose.position.x,cz:c.pose.position.z,heading:c.pose.heading,halfW:c.halfWidth,halfD:c.halfLength},me))?.id;
     if(struck&&!hits.has(struck)){hits.add(struck);out.hit.push(`${struck} ${time.toFixed(0)} s ${where()} at ${(car.speed*2.237).toFixed(0)} mph, ${phase}, ${why}`);events.emit('vehicle.collision',{obstacleId:struck,speed:Math.abs(car.speed),...(Math.abs(car.speed)<.1?{struck:true}:{})})}
-    for(const q of marks.current)if(q.severity!=='info'&&!marked.has(q.incidentId)){
+    for(const q of marks.current)if(!marked.has(q.incidentId)){
       marked.add(q.incidentId);
       const near=vehicles().map(c=>({c,dx:c.pose.position.x-car.position.x,dz:c.pose.position.z-car.position.z})).filter(o=>Math.hypot(o.dx,o.dz)<30).map(({c,dx,dz})=>`${c.id} ${(dx*f.x+dz*f.z).toFixed(0)}/${(dz*f.x-dx*f.z).toFixed(0)} v${c.speed.toFixed(0)}`).join(', ');
       out.marks.push({t:+time.toFixed(1),rule:q.ruleId,severity:q.severity,text:q.explanation,where:where(),doing:`${phase}, ${why}, ${(car.speed*2.237).toFixed(0)} mph, signal ${indicator}${s?`, next ${s.kind} ${s.turn} ${toStep.toFixed(0)} m`:''}`,near});
@@ -284,7 +286,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
   }
   // (Marked as the test ends: where it pulled up.)
   const result=marks.finish('mock',finished?'completed':'time-limit',time);
-  for(const q of result.findings)if(q.severity!=='info'&&!marked.has(q.incidentId))out.marks.push({t:+time.toFixed(1),rule:q.ruleId,severity:q.severity,text:q.explanation,where:where(),doing:'the end',near:''});
+  for(const q of result.findings)if(!marked.has(q.incidentId))out.marks.push({t:+time.toFixed(1),rule:q.ruleId,severity:q.severity,text:q.explanation,where:where(),doing:'the end',near:''});
   if(!out.outcome)out.outcome=finished?'completed':'time ran out';
   out.seconds=Math.round(time);out.metres=Math.round(out.metres);out.end=`${where()}${pullUpAt===null?'':`, ${(out.metres-pullUpAt).toFixed(0)} m after it was asked`}`;
   out.notes=result.notes.filter(n=>/Not shown|not asked/i.test(n));

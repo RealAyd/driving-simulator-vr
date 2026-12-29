@@ -6,7 +6,8 @@
 //   node tools/centres/centre_maps.mjs --short
 //
 // For each centre in the file (or named): the metres and directions planMock gives on its own map, and on every scene it has, started as
-// near the test centre as gives a whole test from a clear place to stand (clearStart; auditStart). The nearest is kept, the smaller file of two alike.
+// near the test centre as gives a whole test from a clear place to stand (clearStart; auditStart). Its own map from another start counts as a scene
+// (kept without one). The nearest is kept, the smaller file of two alike.
 // Prints the numbers; --out writes them, and --merge puts such files into content/centreMaps.json (a centre looked at with no
 // whole test to be had is taken out, those not looked at stay as they are). --short: only lists the centres not in the file that a mock test is short at, with the scenes they have.
 import fs from 'node:fs';
@@ -58,8 +59,8 @@ for(const c of TEST_CENTRES.filter(c=>args.length?args.includes(c.name):short||k
   const own=plan((await open(request)).place),n=numbers[c.name]={own:own.metres,ownSteps:own.steps},its=scenes.filter(f=>[key,...Object.keys(ROUTE_CENTRE).filter(k=>ROUTE_CENTRE[k]===c.name)].some(k=>new RegExp(`^${k}-routes?(-\\d+)?\\.json\\.gz$`).test(f))).map(f=>f.replace('.json.gz',''));
   if(short){if(!kept[c.name]&&own.least<SHORT)console.log(c.name,own.least,'m,',own.few,'directions;',its.join(' ')||'no scene');continue}
   let best=null;
-  for(const scene of its){
-    const {place,origin}=await open({...request,map:{scene,start:[0,0,0,'']}}),kb=Math.round(fs.statSync(`public/scenes/${scene}.json.gz`).size/1024);
+  for(const scene of ['',...its]){
+    const {place,origin}=await open({...request,...(scene?{map:{scene,start:[0,0,0,'']}}:{})}),kb=Math.round(fs.statSync(`public/${scene?`scenes/${scene}`:`centres/${key}`}.json.gz`).size/1024);
     // (Where the test centre is on it.)
     const said=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(place.description??''),o=origin??(said?{lat:+said[1],lon:+said[2]}:c),x=(c.lon-o.lon)*111320*Math.cos(o.lat*Math.PI/180),z=(o.lat-c.lat)*111320;
     const spots=[],from=s=>Math.hypot(s.x-x,s.z-z);
@@ -84,14 +85,14 @@ for(const c of TEST_CENTRES.filter(c=>args.length?args.includes(c.name):short||k
       if(seen.has(k))continue;
       seen.add(k);
       // (With its parked cars and posts about it, as the free drives are looked over.)
-      if(p.whole&&auditStart(await openFreeDrive(c.name,{scene,start:p.start})).length)p.whole=false;
+      if(p.whole&&auditStart(await openFreeDrive(c.name,{...(scene?{scene}:{}),start:p.start})).length)p.whole=false;
       if(!mine||p.stays&&(p.whole||worth(p)>worth(mine)))mine={...p,scene,kb,away:Math.round(from({x:p.start[0],z:p.start[1]}))};
       if(p.whole)break;
     }
     if(mine&&(!best||mine.whole&&(!best.whole||mine.away<best.away-NEARER||mine.away<best.away+NEARER&&mine.kb<best.kb)))best=mine;
   }
-  if(best?.whole&&best.away<FAR&&best.least>own.least){found[c.name]={scene:best.scene,start:best.start};Object.assign(n,{chosen:best.scene,metres:best.metres,steps:best.steps,away:best.away,kb:best.kb,whole:best.whole})}
-  console.log(c.name,JSON.stringify(n));
+  if(best?.whole&&best.away<FAR&&best.least>own.least){found[c.name]={...(best.scene?{scene:best.scene}:{}),start:best.start};Object.assign(n,{chosen:best.scene||'its own',metres:best.metres,steps:best.steps,away:best.away,kb:best.kb,whole:best.whole})}
+  console.log(c.name,JSON.stringify(n),best?`best: ${best.scene||'its own'} ${best.start} ${best.metres} steps ${best.steps} ${best.away} m off whole ${best.whole}`:'');
 }
 if(out)fs.writeFileSync(out,JSON.stringify({found,numbers}));
 await E.vite.close();
