@@ -65,7 +65,7 @@
       "quiet": [[-372,-9,18],[-351,26,14]],
       "place": {"approach":{"pause":["stop",-371.7,-8.6],"when":["manton-right-car",-351,25.8],"frame":[-50,40,4],"state":"At the end of Manton Centre, at the edge of Manton Lane."},"clear":{"pause":["stop",-371.7,-8.6],"when":["manton-right-car",-368.3,-17.6],"frame":[-10,26],"state":"Still at the give way line."}},
       "like": "brentwood-3/crescent-emerge",
-      "names": {"Look right and left again, then go: the white car had gone by and Crescent Road was clear":"Look right and left again, then go: the black car had gone by and Manton Lane was clear. The cars on the right are parked","white car":"black car","Crescent Road":"Manton Lane"}},
+      "names": {"white car":"black car","Crescent Road":"Manton Lane"}},
     {"id": "curlew-pedestrian",
       "title": "Pedestrian stepping out",
       "where": "Curlew Crescent, someone stepping out",
