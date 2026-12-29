@@ -286,7 +286,7 @@ const MINI_EDGE=1;
 const KNOT_WAIT=20;
 /** So much of a road past its last turning is a stub: too short to stand in clear of the turning (metres). A longer end (38 m, Goodmayes, Abbotsford
  * Road) has the room, and all sent off before it met in the mouth of the side road. */
-const STUB_END=30;
+const STUB_END=25;
 /** And for a bus, no more than this: its length, the hedge at the edge of the area and the mouth of the turning. */
 const BUS_STUB=2*5.75+7;
 /** A road that begins this near another's end leads on from it (metres). */
@@ -1390,11 +1390,10 @@ export class Traffic implements SimModule{
       if((this.rand()<.3||back)&&this.turnBanned(road,dir,e.along,e)!==true&&(this.keepsGoing(e.road,e.dir)||!this.drivers.some(o=>o.car.visible&&o.leg.road===e.road))){a1=e.along;exit={road:e.road,dir:e.dir};break}
     }
     // Where the road's own end leads nowhere and is only a few metres on, by the last side road off it that does: a car stood parked at the end, just past the
-    // turning, in front of the learner about to take it. (A car in a scenario too: with the learner in sight four stood there one behind the other, the last
-    // across the junction. Southampton Maybush 6, Oakley Road.)
+    // turning, in front of the learner about to take it.
     // (A bus only where what is left of the road is too short for it to stand in, clear of the turning: it stood with its back across that for good, and the learner
     // behind those it held. Wanstead, New Wanstead at Spratt Hall Road.)
-    if(!exit&&!isBig(kind)&&!(bus&&this.options.careful)&&this.sideRoads.get(road)?.length&&!this.waysOn(this.probe(road,dir),kind).some(o=>roadLength(o.road)>=STANDING_ROOM||this.waysOn(this.probe(o.road,o.dir),kind).length>0)){
+    if(!exit&&!isBig(kind)&&!this.options.careful&&this.sideRoads.get(road)?.length&&!this.waysOn(this.probe(road,dir),kind).some(o=>roadLength(o.road)>=STANDING_ROOM||this.waysOn(this.probe(o.road,o.dir),kind).length>0)){
       const last=this.sideRoads.get(road)!.filter(e=>(e.along-a0)*dir>10&&(a1-e.along)*dir<(bus?BUS_STUB:STUB_END)&&(!bus||e.road.lanes.width>=3)&&this.keepsGoing(e.road,e.dir)&&!this.closedTo(e.road,e.dir)&&!this.privateWay(e.road)&&this.turnBanned(road,dir,e.along,e)!==true).sort((p,q)=>dir*(q.along-p.along))[0];
       if(last){a1=last.along;exit={road:last.road,dir:last.dir}}
     }
