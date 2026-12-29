@@ -7,7 +7,7 @@ import {ACTION_SIGNAL} from './actions';
 import {amberRoom,isAmber} from './amber';
 import {placeRoutePoints} from './routePoints';
 import {pointAt} from './passing';
-import {comingNear,laneAhead} from './comingNear';
+import {comingNear,laneAhead,type Passer} from './comingNear';
 import {counted} from './marks';
 import type {Moment} from '../actors/traffic';
 import {plainGreen} from './plainGreen';
@@ -456,6 +456,8 @@ export function nearer(a:Box,b:Box,than:number):boolean{
 }
 /** And for one on the move coming near (comingNear.ts). */
 const NEARING_WAIT=10;
+/** One of the route's own is behind another on its way if that is this near it (metres); its way looked at for the learner's, this far on (metres). */
+const SAME_WAY=2,OWN_REACH=80;
 /** Traffic out of a crossing road, from its lights: looked at this far on, and over the car's way within this of it (metres); that way from the
  * car's own lights to the scenario's end, at least this far, and straight on this far; this much further for lights on its way out (metres). */
 const ACROSS_REACH=42,OVER_WAY=2.5,ACROSS_LEAST=10,STRAIGHT_ON=46,ACROSS_OUT=20;
@@ -1127,6 +1129,50 @@ export class DecisionRunner{
   }
 
   /**
+   * With one of the route's own on wheels slowed, or held, for the learner, the one to come after it is slowed with it, and stays as far behind as it
+   * was: behind it on the same way (the second closed up to the one held, and drove into the learner's car just after "clear": Brentwood 2, Kavanaghs
+   * Road, the red car and the blue van), or from the other side, asked about next (it had gone by, so all three were asked at once, and the first came
+   * at the learner told to go. Gillingham 1, Isleworth 1, Hendon 2, leaving the test centre).
+   */
+  private holdTogether():void{
+    const on=this.route.actors.flatMap(a=>{const x=a.kind==='pedestrian'||a.waits?undefined:this.scene.actor(a.id);return x?.started&&x.present!==false&&'pace' in x?[{id:a.id,x}]:[]});
+    if(on.length<2)return;
+    for(const {id,x:y} of on)for(const {id:first,x} of on){
+      if(first===id)continue;
+      const gap=this.behindBy(first,x,id,y),key=`${id}/${first}`;
+      if(gap===null)continue;
+      const apart=this.apart.get(key)??gap;this.apart.set(key,apart);
+      if(x.pace===null||x.pace===undefined)continue;
+      const most=x.pace+Math.sqrt(2*EASE*Math.max(0,gap-apart));
+      y.pace=Math.min(y.pace??Infinity,most<.3?0:most);
+    }
+  }
+  /** How far the second is behind the first (metres): on the same way, or, asked about after it in the same question, to go to its point than that one
+   * to its own. Null: neither, or the first has got to its point. */
+  private behindBy(first:string,x:RunnerActor,second:string,y:RunnerActor):number|null{
+    const p=x.pose.position,at=along(y.path,p),q=pointAt(y.path,at);
+    if(at>y.travelled&&Math.hypot(q.x-p.x,q.z-p.z)<SAME_WAY)return at-y.travelled;
+    for(const c of this.inHand()){
+      const asked=c.stages.map(st=>c.place[st.id]).filter(pl=>pl?.when),i=asked.findIndex(pl=>pl!.when!.actor===first),j=asked.findIndex(pl=>pl!.when!.actor===second);
+      if(i<0||j<=i)continue;
+      const left=this.mark(asked[i]!)-x.travelled;
+      if(left>0)return this.mark(asked[j]!)-y.travelled-left;
+    }
+    return null;
+  }
+  /** How far one of the route's own was behind another when both were on their way (metres). */
+  private readonly apart=new Map<string,number>();
+  /** The route's own on wheels, but the one asked about, as everyday traffic is looked at (comingNear.ts). */
+  private ownComing(about:string|undefined):Passer[]{
+    return this.route.actors.flatMap(a=>{
+      const x=a.kind==='pedestrian'||a.id===about?undefined:this.scene.actor(a.id);
+      if(!x?.started||x.present===false)return [];
+      const way=samples(x.path,x.travelled,x.travelled+OWN_REACH),to=way[1]??way[0],p=x.pose.position;
+      return to?[{id:a.id,x:p.x,z:p.z,heading:Math.atan2(to.x-p.x,p.z-to.z),speed:x.speed??0,halfLength:x.size?.halfLength??HALF_LENGTH,way}]:[];
+    });
+  }
+
+  /**
    * A road user on wheels whose moments are over goes on as traffic does: no faster than it can stop behind whoever is on its way.
    * (It kept to its path at its own speed, into the back of a car at red lights: Chesterfield 1, the way out of the Sheffield Road
    * roundabout.)
@@ -1460,6 +1506,7 @@ export class DecisionRunner{
         if(left>0){this.crossFor.set(a.id,left-1/60);x.letsCross=true}
       }
     }
+    this.holdTogether();
     this.behindTraffic();
     this.showWaiting();
     this.holdLights();
@@ -1590,8 +1637,9 @@ export class DecisionRunner{
     // (Not once whoever it is about has gone by: they were 15 to 54 m on by the time a bus only passing was off the junction. Brentwood 1
     // and Chesterfield 1, leaving the test centre. One across the car's way is waited for above, tail and all.)
     if(pause.kind==='stop'&&!next&&go&&!place.when&&this.clearing<CLEARING_LONG&&this.longAcross(c)){this.clearing+=1/60;return}
-    // (Nor with one coming on in the lane the car joins or crosses, or across its nose, wherever it goes from there: comingNear.ts.)
-    if(pause.kind==='stop'&&!next&&go&&this.nearing<NEARING_WAIT&&this.clearing<ACROSS_WAIT&&!plainGreen(c,this.stage)&&comingNear(car,d=>this.assist.pointAt(s+d),(this.scene.traffic?.()??[]).map(q=>({...q,way:this.scene.trafficWay?.(q.id)??[]})))){this.nearing+=1/60;return}
+    // (Nor with one coming on in the lane the car joins or crosses, or across its nose, wherever it goes from there: comingNear.ts. One of the
+    // route's own no more than another.)
+    if(pause.kind==='stop'&&!next&&go&&this.nearing<NEARING_WAIT&&this.clearing<ACROSS_WAIT&&!plainGreen(c,this.stage)&&comingNear(car,d=>this.assist.pointAt(s+d),[...(this.scene.traffic?.()??[]).map(q=>({...q,way:this.scene.trafficWay?.(q.id)??[]})),...this.ownComing(place.when?.actor)])){this.nearing+=1/60;return}
     this.nearing=0;
     this.clearing=0;
     // (Its signal goes off after the turn, as after an answer: nothing took it off, and it flashed on to the next question, up to a kilometre.)

@@ -184,6 +184,8 @@ interface Driver{
     touching?:boolean;
     /** Met the learner askew at a corner: back until that is free. */
     askew?:boolean;
+    /** Off the learner's way, or one of the queue behind that one: how often it has begun again. */
+    tries?:number;
     /** More room wanted than the first time (the other could still not get by). */
     extra?:number}|undefined;
   /** It backed, and has not yet gone by what is parked ahead of it. */
@@ -193,7 +195,9 @@ interface Driver{
   /** Tucked in, waiting for this one to come by (the learner, or a car's id) after backing up; and for how long. */
   yieldTo?:{for:string;waited:number;extra?:number;across?:Leg;askew?:boolean;
     /** With what room it could make, not all it wanted: for no longer than MADE_DO. */
-    madeDo?:boolean}|undefined;
+    madeDo?:boolean;
+    /** Backed off the learner's way (`tries`: as above): until the learner is by, or does not come. */
+    tries?:number}|undefined;
   /** On its way by the learner standing (or getting nowhere) beside its way, on this side of it. */
   byLeft?:boolean;
   /** The lights last seen at green, ahead in its lane, and when. */
@@ -542,6 +546,13 @@ const ROOM_BY=.65,ROOM_FROM=24,LEARNER_ASKEW=1.5,TUCK=.55;
 const PASSING_FROM=30,PASSING=1.2,ROOM_EACH=.45;
 /** Waiting to turn right: clear of the learner's way by this much, looked at this far along it (metres). */
 const TURN_CLEAR=.35,TURN_SEES=130;
+/** One that backs for the learner's car leaves this much beside the way that takes (on the move again, more), looked at so far on along it (metres), and stays back until its own
+ * way on, so far, is clear of it. Not for ever: with the learner getting nowhere so long (seconds) though the way is free, something else holds them. */
+const WAY_FREE=.6,WAY_FREE_ON_ITS=.95,WAY_FREE_ON=30,OWN_WAY_ON=14,WAY_FREE_WAITS=15;
+/** With no room left behind it, it waits so long before it tries again; and so often. */
+const BACKS_AGAIN=3,BACK_TRIES=4;
+/** Stood this near behind one (metres), it is in its queue. */
+const QUEUED=3;
 /** One on the learner's way (metres to the side of it), so far ahead (metres), leads it. */
 const ON_WAY_SIDE=1.2,ON_WAY_FAR=80;
 /** Crossing the learner's way unmarked: looked for so far ahead (metres), for a learner due there so soon (seconds), the two ways at more than about 45 degrees. */
@@ -734,6 +745,8 @@ export class Traffic implements SimModule{
     d.asked=this.time;d.leaving=true;
     const them=by?this.others.find(o=>o.id===by):undefined;
     if((d.backing??d.yieldTo)?.for===by&&by)return;
+    // (Backing off the learner's way, or keeping off it: it goes on with that.)
+    if((d.backing??d.yieldTo)?.tries!==undefined)return;
     if(them&&this.inWay(d,them.pose.position,20)&&Math.cos(them.pose.heading-car.pose.heading)<-.3){d.yieldTo=undefined;d.backing={for:them.id,moved:0,extra:MAKE_WAY}}
     else if(this.inWay(d,l.pose.position,20)&&Math.cos(l.pose.heading-car.pose.heading)<-.3){d.yieldTo=undefined;d.backing={for:'learner',moved:0,extra:MAKE_WAY}}
     else{d.yieldTo=undefined;d.backing=undefined;d.waved=d.letOut=LET_OUT;d.wavedByLearner=WAVED_SECONDS}
@@ -3870,6 +3883,15 @@ export class Traffic implements SimModule{
         if(y.across){if(!theirs||theirs.backing||y.waited>ACROSS_WAITS||!!theirs.leg.road&&(theirs.leg!==y.across||Math.hypot(theirs.car.pose.position.x-pos.x,theirs.car.pose.position.z-pos.z)>ACROSS_GONE))d.yieldTo=undefined;else{target=0;why=`letting ${y.for} by`}}
         // (Backed off a corner for the learner: until that one is by, or does not come.)
         else if(y.askew){if(along<0||along>ASKEW_GONE||y.waited>ACROSS_WAITS||y.waited>CORNER_WAITS&&this.learnerIdle>CORNER_WAITS)d.yieldTo=undefined;else{target=0;why=`letting ${y.for} by`}}
+        // (Backed off the learner's way: until that no longer comes across its own, or the learner does not come. Still in it, with no room left
+        // behind it before: back again.)
+        else if(y.tries!==undefined&&planned&&y.for==='learner'){
+          if(y.waited>BACKS_AGAIN&&this.inTheirWay(d,planned)){d.yieldTo=undefined;if(y.tries<BACK_TRIES)d.backing={for:y.for,moved:0,tries:y.tries};else d.faceOff=-10}
+          else if(this.learnerIdle>WAY_FREE_WAITS&&y.waited>WAY_FREE_WAITS||!this.comesIntoWay(d,planned))d.yieldTo=undefined;
+          else{target=0;why='letting learner by'}
+        }
+        // (Behind such a one: until that goes on.)
+        else if(y.tries!==undefined){if(!theirs?.car.visible||!theirs.backing&&!theirs.yieldTo||y.waited>40)d.yieldTo=undefined;else{target=0;why=`letting ${y.for} by`}}
         else if(theirs&&(along0<-.5&&theirs.car.speed<.3&&(theirs.turn?.room??Infinity)<4&&theirs.turn!.who!=='queue'&&(theirs.turn!.who!=='learner'||learnerAlong<0&&Math.cos(learner.pose.heading-car.pose.heading)>.5)||y.for!=='learner'&&along0>.7&&!theirs.backing&&!theirs.yieldTo))d.yieldTo=undefined;
         else if(!them||!this.inWay(d,them.pose.position,40,2.4+Math.max(0,them.halfLength-HALF_LENGTH))||y.waited>(y.madeDo?MADE_DO:40)||learnerWaiting||heldUp)d.yieldTo=undefined;
         // Still in its way (it stands close, not getting by): back up further, for more room.
@@ -4341,6 +4363,25 @@ export class Traffic implements SimModule{
     return room;
   }
 
+  /** Whether its body, where it is or so far on along its way (metres, in its lane), is where the learner's car, all of it, comes on its way. */
+  private inTheirWay(d:Driver,planned:{path:readonly Vec2[];s:number},on=0,room=WAY_FREE):boolean{
+    const {halfWidth,halfLength,pose}=d.car,half=halfLength*.6,a=on?this.onWay(d,d.s+on+half,0):null,z=on?this.onWay(d,d.s+on-half,0):null;
+    const q=a&&z?{x:(a.x+z.x)/2,z:(a.z+z.z)/2}:pose.position,me:Box={id:d.car.id,cx:q.x,cz:q.z,heading:a&&z?Math.atan2(a.x-z.x,z.z-a.z):pose.heading,halfW:halfWidth,halfD:halfLength};
+    const {path}=planned,sums=routeSums(path);
+    for(let s=planned.s,i=pieceAt(sums,s);s<=planned.s+WAY_FREE_ON&&i<path.length;s+=1.5){
+      while(i<path.length&&sums[i]!<s)i++;
+      const a=path[i-1],b=path[i];if(!a||!b)break;
+      const l=sums[i]!-sums[i-1]!||1,k=(s-sums[i-1]!)/l,cx=a.x+(b.x-a.x)*k,cz=a.z+(b.z-a.z)*k;
+      if(Math.hypot(cx-q.x,cz-q.z)<halfLength+5&&boxesOverlap(me,{id:'learner',cx,cz,heading:Math.atan2(b.x-a.x,a.z-b.z),halfW:.9+room,halfD:HALF_LENGTH+room/2}))return true;
+    }
+    return false;
+  }
+  /** Whether going on, in the middle of its lane again, it comes into the learner's way. */
+  private comesIntoWay(d:Driver,planned:{path:readonly Vec2[];s:number}):boolean{
+    for(let on=0;on<=OWN_WAY_ON;on+=1)if(this.inTheirWay(d,planned,on,WAY_FREE_ON_ITS))return true;
+    return false;
+  }
+
   /** How far on it can go, up to `most`, with its body out of the way the learner's car will take (Infinity where it does not come into that way; null: in it already). */
   private shortOf(d:Driver,planned:{path:readonly Vec2[];s:number},most:number):number|null{
     const {halfWidth,halfLength}=d.car,p=d.car.pose.position,theirs:Box[]=[],sums=routeSums(planned.path);
@@ -4641,12 +4682,19 @@ export class Traffic implements SimModule{
     // (Met askew at a corner, the learner is out to the side of the way it points, and comes through its place all the same: until it is past.)
     const gone=!them||(b.askew?room+car.halfLength+them.halfLength<0:!this.inWay(d,them.pose.position,40,2.4+Math.max(0,them.halfLength-HALF_LENGTH)));
     const facing=!!them&&Math.cos(them.pose.heading-car.pose.heading)<-.5;
+    // (The learner's way known: until that is free of it. Round a bend it points elsewhere at once, "gone", still across the learner's way: it came
+    // up again after a metre or two, and backed again, for minutes. Newton Abbot 1, Dunfermline Vine 1.)
+    const planned=b.for==='learner'&&!b.askew?this.options.learnerWay?.()??null:null,off=!!planned&&!this.inTheirWay(d,planned);
+    if(planned)b.tries??=0;
+    const queued=!planned&&b.tries!==undefined;
     const clear=b.askew?b.moved>=ASKEW_BACK:facing?room>6+(b.extra??0)&&this.roomToPass(d,10+(b.extra??0)):room>4+(b.extra??0)&&b.moved>=3;
     // (Back along the way it came: its road, or its way through a junction.)
     let stuck=d.s<=.5&&!this.backsRound(d)&&!this.backsOver(d)||b.moved>=BACK_MAX||!!b.touching;
     for(const o of this.drivers){
       if(o===d||!o.car.visible)continue;
       const dx=o.car.pose.position.x-pos.x,dz=o.car.pose.position.z-pos.z,along=dx*fwd.x+dz*fwd.z,side=Math.abs(dx*fwd.z-dz*fwd.x);
+      // (Off the learner's way, the queue behind it goes back with it, round the corner too, as often as it takes.)
+      if(b.tries!==undefined&&!o.backing&&o.car.speed<.5&&Math.hypot(dx,dz)<car.halfLength+o.car.halfLength+QUEUED&&(o.yieldTo?.for===car.id||o.why===`behind ${car.id}`||o.why===`blocked by ${car.id}`)){o.yieldTo=undefined;o.backing={for:car.id,moved:0,tries:0}}
       if(along<0&&-along<car.halfLength+o.car.halfLength+1.5&&side<2.2){
         stuck=true;
         if(!o.backing&&!o.yieldTo&&o.car.speed<.5&&Math.cos(o.car.pose.heading-car.pose.heading)>.5)o.backing={for:car.id,moved:0};
@@ -4663,10 +4711,11 @@ export class Traffic implements SimModule{
     // two that did so to each other backed, and stood, for ever.)
     if(b.moved>(b.far??-1)+.05){b.far=b.moved;b.stuck=0}else b.stuck=(b.stuck??0)+dt;
     // (Side by side with one turning across it, it is out of its way only some metres back.)
-    if((gone||clear)&&b.moved>=(b.least??0)){
+    if((planned?off:queued?b.moved>=3:gone||clear)&&b.moved>=(b.least??0)){
       d.backing=undefined;
       const across=b.least===ACROSS_BACK?this.drivers.find(x=>x.car.id===b.for)?.leg:undefined;
       if(across)d.yieldTo={for:b.for,waited:0,across};
+      else if(planned||queued)d.yieldTo={for:b.for,waited:0,tries:b.tries!};
       else if(!gone||b.least)d.yieldTo={for:b.for,waited:0,...(b.extra?{extra:b.extra}:{}),...(b.askew?{askew:true}:{})};
       car.speed=0;d.waited=0;
     }
@@ -4676,7 +4725,8 @@ export class Traffic implements SimModule{
     // backed for each other in turn, for good.)
     else if(b.stuck>4){
       d.backing=undefined;d.faceOff=-10;car.speed=0;d.waited=0;
-      if(b.moved>.4&&b.for!=='learner')d.yieldTo={for:b.for,waited:0,madeDo:true};
+      if(queued||planned&&b.tries!<BACK_TRIES)d.yieldTo={for:b.for,waited:0,tries:b.tries!+1};
+      else if(b.moved>.4&&b.for!=='learner')d.yieldTo={for:b.for,waited:0,madeDo:true};
     }else if(!stuck){
       // (Behind it one parked: out round that first, below, then back. It went back into it as it came out, 1.55 m: Gloucester 4.)
       const back=Math.min(d.s,BACK_SPEED*dt);

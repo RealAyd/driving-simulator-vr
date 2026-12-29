@@ -117,7 +117,7 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     type Way={road:{id:string};dir:1|-1;make():object};
     for(const [file,close,head,comesRound] of [
       ['centres/swindon','lomond-close-11101929','lomond-close-142657238',false],['centres/atherton-manchester','knights-close-731532786','residential-796919969',false],
-      ['centres/haddington','gourlaybank-4891215','gourlaybank-1190212578',false],['centres/berwick-on-tweed','osborne-crescent-79683279','osborne-crescent-1225853447',true],
+      ['centres/haddington','gourlaybank-4891215','gourlaybank-1190212578',false],['centres/aberfeldy','duntaylor-avenue-33387627','duntaylor-avenue-210554235',true],
     ] as const){
       const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/${file}.json.gz`)).toString()).location);
       prepareRoundabouts(loc);
