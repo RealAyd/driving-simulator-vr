@@ -413,6 +413,9 @@ const mph=(v:number)=>v/2.237;
 /** How far each way from where the lane in and the lane out meet a turn is begun and ended (metres): the widest its wheels
  * have room for. */
 const BENDS=[9,7.5,6,5,4,3,2] as const;
+/** Turning right, its body no further than this over the middle of either road outside the junction (metres), where a turn no tighter
+ * than the second has room for that: by the widest, cars came into the road beyond over its middle, at whoever stood or came there. */
+const OVER_MIDDLE=.1,CUT_TIGHTEST=5;
 /** A bus's: longer, and how far out from the corner it swings to bring its back wheels round (metres). */
 const BUS_BENDS=[14,11,...BENDS] as const,BUS_WIDE=[0,1,2] as const;
 /** What of a bus is to be over the road (ahead of its middle, and to each side; metres): its wheels, and its body but for
@@ -2916,7 +2919,7 @@ export class Traffic implements SimModule{
     // (By way of a short piece: on past it, where the turn needs more of it than half; and past where the lane of the road
     // beyond moves over, from a two-way road into a one-way street: along that its wheels were over the kerb.)
     const past=(d:number)=>by&&d>by.gap/2?Math.max(d,by.gap+((by.first?by.road.splitStart:by.road.splitEnd)===undefined?.4:CARRY_ON)):d;
-    let best:Bend|null=null,least=Infinity;
+    let best:Bend|null=null,least=Infinity,leastCut=Infinity;
     // (Carrying on, over to the next lane where there is room: before the end of the one road, or after, not always half and
     // half: into a two-way road out of a one-way street half as wide, its wheels were over the kerb.)
     // (Not short of where the lane of either itself moves over: along that a car is behind its lane, and off the road.)
@@ -2932,8 +2935,9 @@ export class Traffic implements SimModule{
       const h0=round?m[0]*k:span*.4,h1=round?-m[1]*k:span*.4,P1={x:B.x+B.dir.x*h0,z:B.z+B.dir.z*h0},P2={x:A.x-A.dir.x*h1,z:A.z-A.dir.z*h1};
       const {points,headings,lengths,off}=this.driven(B,P1,P2,A,car.kind,swing*Math.sign(turn),least);
       const cost=off<least&&stand.length&&[...this.busRound(points,headings,lengths,.5)].some(p=>stand.some(q=>boxesOverlap({id:'bus',cx:p.x,cz:p.z,heading:headingFromDirection(p.dir),halfW:BUS.halfWidth+CLEAR_OF_LINE,halfD:BUS.halfLength},q)))?off+OVER_LINE:off;
-      if(cost<least){least=cost;best={before:b0,middle:way.lengths.at(-1)!,after:a0,points,headings,lengths,signal:sideOf(turn),off}}
-      if(!cost)break;
+      const cut=x&&!bus&&turn>SIGNAL_TURN&&cost<=least?this.overMiddle([from,to,...by?[by.road]:[]],points,headings,car.kind):0;
+      if(cost<least||cost===least&&reach>=CUT_TIGHTEST&&cut<leastCut){least=cost;leastCut=cut;best={before:b0,middle:way.lengths.at(-1)!,after:a0,points,headings,lengths,signal:sideOf(turn),off}}
+      if(!cost&&(cut<=OVER_MIDDLE||reach<=CUT_TIGHTEST))break;
     }
     // (The lanes meet too far from the junction, their ends some way apart: from the one road's end to the other's. Or where
     // that keeps more of its wheels on the road.)
@@ -2942,6 +2946,16 @@ export class Traffic implements SimModule{
     return !best||plainly&&plainly.off<best.off?plainly:best;
   }
 
+  /** How far a body going round a turn comes over the middle of a two-way road it goes from or to, outside the junction (metres; more than it is over in its own lane). */
+  private overMiddle(legs:readonly Leg[],points:readonly Vec2[],headings:readonly number[],kind:TrafficCar['kind']):number{
+    const {halfWidth}=sizeOf(kind);let most=0;
+    for(const leg of legs)if(leg.road&&!leg.road.oneway&&leg.lane>0)points.forEach((q,i)=>{
+      const at=sampleRoad(leg.road!,q.x,q.z),half=roadHalfWidth(leg.road!),h=headings[i]!;
+      if(at.distance>half||(at.direction.x*Math.sin(h)-at.direction.z*Math.cos(h))*leg.dir<.3||legs.some(l=>l.road!==leg.road&&l.road&&sampleRoad(l.road,q.x,q.z).distance<roadHalfWidth(l.road)))return;
+      most=Math.max(most,halfWidth+at.lateral*leg.dir-Math.max(0,halfWidth-leg.lane));
+    });
+    return most;
+  }
   /** A curve from one point to another (its ends' directions towards P1 and out of P2), as this kind of road user drives it. */
   private driven(B:Vec2&{dir:Vec2},P1:Vec2,P2:Vec2,A:Vec2&{dir:Vec2},kind:TrafficCar['kind'],wide=0,least=Infinity):Pick<Bend,'points'|'headings'|'lengths'|'off'>{
     const [half,wheel]=wheelsOf(kind),bus=isLong(kind);
@@ -5239,7 +5253,6 @@ export class Traffic implements SimModule{
     return learner.speed>1&&Math.cos(h-d.car.pose.heading)<-.5&&on>-2&&on<8+learner.speed*COMES_ON&&
       [...(road?[road]:[]),...this.facing(d.leg).map(e=>e.road)].some(r=>sampleRoad(r,p.x,p.z).distance<roadHalfWidth(r)+1);
   }
-
   /** Collision box of a car (for the learner's collisions). */
   static readonly size={halfWidth:HALF_WIDTH,halfLength:HALF_LENGTH};
   static readonly busSize=BUS;
