@@ -1295,7 +1295,9 @@ export class Traffic implements SimModule{
       if(!late)late=zones.some(z=>off+OUT_BY>z.t&&Math.hypot(z.x-p.x,z.z-p.z)<z.radius);
       for(const q of others){
         if(Math.abs(q.x-p.x)>apart||Math.abs(q.z-p.z)>apart||Math.hypot(q.x-p.x,q.z-p.z)>apart)continue;
-        if(q.h!==undefined){const a=way[i+1]?p:way[i-1]??p,b=way[i+1]??p,dx=b.x-a.x,dz=b.z-a.z;if(dx*Math.sin(q.h)-dz*Math.cos(q.h)<.5*Math.hypot(dx,dz))continue}
+        // (Which way it goes there: from the point before to the one after. By the next step alone, where two pieces of road join and its way jumps
+        // back a metre or so, a cyclist going straight on turned off or did not five times a second, and crept into the picture: Dudley 1, First Avenue.)
+        if(q.h!==undefined){const a=way[i-1]??p,b=way[i+1]??p,dx=b.x-a.x,dz=b.z-a.z;if(dx*Math.sin(q.h)-dz*Math.cos(q.h)<.5*Math.hypot(dx,dz))continue}
         if(off>q.t)return 'meets';
         if(late)return 'meets';
         near='before';
