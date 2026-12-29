@@ -253,7 +253,9 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
       if(!lookedRound){lookedRound=true;look([...ALL,'right-door']);holdUntil=time+2.8}
     }
     if(!reverse&&time<holdUntil){want=0;why='looking round'}
-    if(!reverse&&v<.1&&(out.metres<1||!!m&&['brief','rejoin','after'].includes(m.phase))&&seen.some(o=>{const dx=o.x-x,dz=o.z-z,on=dx*f.x+dz*f.z;return on<2&&on>-9-o.speed*4&&o.speed>1&&Math.cos(o.heading-car.heading)>.5&&Math.abs(dx*f.z-dz*f.x)<5})){want=0;why='someone coming up behind';if(!looks.length&&time-lastMirror>2)look([...ALL,'right-door'],0,.25)}
+    // (At a crawl or standing too, in a queue beside the car or just behind: it moved off into one, and touched the next as the queue went on. One
+    // that stands further back leaves it a gap. Sheffield, Marion Road.)
+    if(!reverse&&v<.1&&(out.metres<1||!!m&&['brief','rejoin','after'].includes(m.phase))&&seen.some(o=>{const dx=o.x-x,dz=o.z-z,on=dx*f.x+dz*f.z;return (o.speed>.3?on<4.5&&on>-9-o.speed*4:on<4.5&&on>-5.5)&&Math.cos(o.heading-car.heading)>.5&&Math.abs(dx*f.z-dz*f.x)<5})){want=0;why='someone coming up behind';if(!looks.length&&time-lastMirror>2)look([...ALL,'right-door'],0,.25)}
     let throttle=0,brake=0;
     if(reverse){if(want<0){throttle=v>-1.2?.4:0;brake=v<-1.4?.2:0}else brake=.8}
     else{const over=v-want;if(want<=.05)brake=Math.max(brakeNow,v>.05?Math.min(.6,.15+v*.12):.3);else if(over>.25)brake=Math.min(.8,over*.22);else if(over<-.1)throttle=Math.min(.75,-over*.45);

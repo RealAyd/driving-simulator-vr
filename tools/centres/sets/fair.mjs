@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {cumOf,at} from '../draft/lib.mjs';
+import {asAsked} from '../asked.mjs';
 
 /** From the middle of the learner's car to its nose (metres). */
 const NOSE=2.15;
@@ -20,14 +21,15 @@ const AT_LINE=6;
 const ONE_PLACE=20;
 /** Another vehicle turns no further than this (radians) within so many metres: 77 degrees at most in 1,013 paths of the builder's, 114 where it snapped round. */
 const SNAP=95*Math.PI/180,STEP=3;
-/** Whoever the car waits for at a turn is no further off than this as it is asked (metres): 44 at most in 629 of the builder's. */
-const IN_SIGHT=48;
+/** Whoever the car waits for at a turn is no further off than this as the app asks it (metres; asked.mjs). Across the oncoming lane: 27 at most in the builder's
+ * sets, and at 38 a reader of the pictures could not make it out (Oxford Cowley 3). Out of a side road, elsewhere: 40 at most, seen by the readers. */
+const ACROSS_SEEN=35,IN_SIGHT=42;
 /** A car pulls up at least this far from the edge of any road that goes across its own (metres; the Highway Code, rule 243), one over 35 degrees from its way. */
 const CLEAR_OF=10,ACROSS=Math.sin(35*Math.PI/180);
 
 /** The faults of a set: {challenge,check,text}. `scene`: loadScene's; `path`: the car's planned way (decisionPath). */
 export function fair(K,route,scene,path){
-  const {place}=scene,{withStops,placeRoutePoints}=K.over,app=withStops(place,route,path),points=placeRoutePoints(app,path),cum=cumOf(path),out=[],add=(c,check,text)=>out.push({challenge:c.id,check,text});
+  const {place}=scene,{placeRoutePoints}=K.over,app=asAsked(K.over,place,route,path),points=placeRoutePoints(app,path),cum=cumOf(path),out=[],add=(c,check,text)=>out.push({challenge:c.id,check,text});
   const head=s=>{const q=at(path,cum,Math.max(0,Math.min(cum.at(-1),s)));return Math.atan2(q.dx,-q.dz)};
   const {G}=K.over,under=s=>{const p=at(path,cum,s);let best=null;for(const r of G.roadsNear(place.roads,p.x,p.z)){const d=G.sampleRoad(r,p.x,p.z).distance;if(!best||d<best.d)best={d,r}}return best?.r??null};
   for(const c of app.challenges){
@@ -74,7 +76,7 @@ export function fair(K,route,scene,path){
   for(const c of app.challenges){
     const st=c.stages[0],q=c.place[st.id];if(!q.when||q.pause.kind!=='stop'||st.safe==='go'||!/turn|roundabout/i.test(c.title))continue;
     const a=route.actors.find(a=>a.id===q.when.actor),p=at(path,cum,points.get(q.pause.at)),d=Math.hypot(q.when.at.x-p.x,q.when.at.z-p.z);
-    if(a&&a.kind!=='pedestrian'&&d>IN_SIGHT)add(c,'too far off',`${st.id}: ${a.id} is ${Math.round(d)} m off as it is asked`);
+    if(a&&a.kind!=='pedestrian'&&d>(/across oncoming/i.test(c.title)?ACROSS_SEEN:IN_SIGHT))add(c,'too far off',`${st.id}: ${a.id} is ${Math.round(d)} m off as it is asked`);
   }
   return out;
 }
