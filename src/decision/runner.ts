@@ -477,6 +477,10 @@ const CLEARING_LONG=12,LONG_VEHICLE=4;
 const CLEARING_SPEED=1;
 /** One waited for that has stood this long (seconds) with a stop line this near ahead of it (metres) is at a red light. */
 const STOOD_AT_RED=1.5,RED_AHEAD=8;
+/** A question on the move about a vehicle, with the learner held up on the way to it: that one is at its place too soon by more than HELD_BY (seconds). It
+ * eases off, comes on at a walking pace (CRAWL, m/s) for the last of it, and stands no sooner than so far past its place (GONE_ON, metres). Before that, with
+ * the learner no further short of theirs than ASKED_SHORT (metres) and on the straight to it (radians), the question comes there and then. */
+const HELD_BY=.6,CRAWL=1,GONE_ON=1.2,ASKED_SHORT=12,ASKED_STRAIGHT=.35;
 /** Stopped this near its line (metres) the car is there; or this near, having stood this long (seconds) for a road user. */
 const AT_LINE=1.2,SHORT_FOR=8,SHORT_STAND=3;
 /** The answer is not to go with traffic about to come across the car's way: this far along it from the car's middle (metres), within this
@@ -1061,6 +1065,10 @@ export class DecisionRunner{
     const waits=left<hold&&!over&&(place.pause.kind==='stop'?!arrived:d>3&&left>0),car=this.scene.car(),o=x.pose.position;
     if(waits&&def.kind!=='pedestrian'&&speed<.05&&this.heldBy==='road user'&&Math.hypot(o.x-car.x,o.z-car.z)<FOLLOW+HALF_LENGTH+2&&(o.x-car.x)*Math.sin(car.heading)-(o.z-car.z)*Math.cos(car.heading)>HALF_LENGTH)this.stoodBehind.set(def.id,(this.stoodBehind.get(def.id)??0)+1/60);
     if(waits&&(this.stoodBehind.get(def.id)??0)>WAIT_GIVE_UP){x.pace=null;return}
+    // (With the learner held up on the way to a question on the move, it comes on at a walking pace meanwhile. It stood there in the open road, or, told to
+    // slow only once it was nearly at its place, slid past it and drove on: "hold back, it is coming" was asked with it level with the learner.)
+    const heldUp=def.kind!=='pedestrian'&&place.pause.kind==='moving'&&d>3&&d/Math.max(speed,2)>Math.max(0,left)/def.speed+HELD_BY;
+    if(heldUp&&left<hold&&left>-GONE_ON-CRAWL){x.pace=left>-GONE_ON?CRAWL:0;return}
     if(waits){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
@@ -1093,6 +1101,7 @@ export class DecisionRunner{
     // (On the move behind everyday traffic, the car speeds up and slows again with it: a road user hurrying to keep up goes no faster than it can
     // slow from by its point. It slid 2.2 m past: Brentwood 1, Queen's Road, behind a cyclist.)
     if(def.kind!=='pedestrian'&&place.pause.kind==='moving'&&/^(?:behind|traffic) /.test(this.heldBy))x.pace=Math.min(x.pace,Math.sqrt((def.speed*least)**2+2*EASE*left));
+    if(heldUp)x.pace=Math.min(x.pace,Math.sqrt(CRAWL**2+2*EASE*left));
     // (Held up short of its line, how long is unknown: one still to come round a roundabout stands at its own line meanwhile, as drivers do.
     // Held where it meets the car it stood on the circle, everyday traffic piled up behind it. Brentwood 3, the Queen's Road roundabout.)
     // (So it is behind an everyday car still to go in: that would not go near the one standing on the circle for the learner, and each waited
@@ -1581,7 +1590,7 @@ export class DecisionRunner{
       return;
     }
     const place=c.place[this.stage]!,pause=place.pause;
-    const there=isAmber(place.lights)&&c.lights?this.s(c.lights)-s-HALF_LENGTH<=amberRoom(place.lights,car.speed):pause.kind==='moving'?s>=this.s(pause.at):car.speed<.05&&(s>=this.s(pause.at)-AT_LINE||this.shortAt===place);
+    const there=isAmber(place.lights)&&c.lights?this.s(c.lights)-s-HALF_LENGTH<=amberRoom(place.lights,car.speed):pause.kind==='moving'?s>=this.s(pause.at)||this.askedShort(c,place,s,car.speed):car.speed<.05&&(s>=this.s(pause.at)-AT_LINE||this.shortAt===place);
     this.atLine=there&&pause.kind==='stop'?this.atLine+1/60:0;
     // Coming to a moment on the move: a background car going the car's way, standing just ahead in the challenge's
     // junction (waiting there, as often for the route's own road user the moment is about, which is timed to meet the
@@ -1664,6 +1673,19 @@ export class DecisionRunner{
     return to;
   }
   private readonly abouts=new Map<StagePlace,number|null>();
+  /** Whether a question on the move comes a little before its place: the vehicle to wait for is at its own, and the learner, held up a few metres short,
+   * would find it gone by. Not with everyday traffic between the two: that is through first. */
+  private askedShort(c:ChallengeDef,place:StagePlace,s:number,speed:number):boolean{
+    const d=this.s(place.pause.at)-s;
+    if(!place.when||place.lights||d>ASKED_SHORT||c.stages.find(x=>x.id===this.stage)?.safe!=='wait')return false;
+    const x=this.scene.actor(place.when.actor),def=this.route.actors.find(a=>a.id===place.when!.actor);
+    if(!x?.started||!def||def.kind==='pedestrian')return false;
+    // (As late as can be: the learner may still get there on the move.)
+    const left=this.mark(place)-x.travelled,past=(x.speed??0)*d/Math.max(speed,.1)-left;
+    if(left>.5-GONE_ON||left<=-GONE_ON-CRAWL||past<GONE_ON+CRAWL)return false;
+    const a=this.assist.pointAt(s),b=this.assist.pointAt(s+2),e=this.assist.pointAt(s+d),f=this.assist.pointAt(s+d+2),bend=Math.atan2(b.x-a.x,a.z-b.z)-Math.atan2(f.x-e.x,e.z-f.z);
+    return Math.cos(bend)>Math.cos(ASKED_STRAIGHT)&&!this.inFront(c,place,s).length;
+  }
   /** Everyday traffic just ahead of the car that stopped for whoever a question on the move is about, and since when (s). */
   private stoodFor:{place:StagePlace;who:string;for:number;gone:number;off:boolean}|null=null;
   /** Whether the road user a question is about, on wheels, lets one just ahead of the car go first: that one stopped for them, and they,
