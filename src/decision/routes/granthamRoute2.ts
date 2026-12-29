@@ -34,8 +34,9 @@ const BEFORE:Record<string,BeforeMerge>={
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
   'bridge-end-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-538.5,-34.9)},when:{actor:'springfield-car',at:p(-576.3,-24.5)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right on to London Road. The lights are green.'}},
-  'wharf-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-775.8,-591.2)},when:{actor:'wharf-pedestrian',at:p(-811.2,-617.5)},frame:{yaw:-10,pitch:44,shift:-4},
-    state:'Approaching the Wharf Road lights on green.'}},
+  // (At the line: the building on the corner hides the crossing until there.)
+  'wharf-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'stop',at:p(-785,-604.1)},lights:'green',when:{actor:'wharf-pedestrian',at:p(-813,-619.3)},frame:{yaw:25,pitch:44,shift:-4},
+    state:'Stopped at the Wharf Road lights. They have just turned green.'}},
   // (At the line: the mini-roundabout's corner hides Station Road East until there.)
   'station-road-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-923.8,-235.6)},frame:{yaw:-20,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -69,7 +70,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'springfield-car',name:'green car',colour:'#15803d',speed:9,path:pts(SPRINGFIELD_CAR)},
     // On the Wharf Road crossing, late on the lights: from the kerb across the road, towards the car's lane (from the car's own
     // side the shop on the corner hid them until the car had turned).
-    {id:'wharf-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-808.4,-614.7],[-817.4,-623.7]])},
+    {id:'wharf-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-817.4,-623.7],[-808.4,-614.7]])},
     {id:'mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(MINI_CAR)},
     {id:'london-car',name:'black car',colour:'#1f2328',speed:9,path:pts(LONDON_CAR)},
     // On the Bridge End Road zebra, from the left kerb.
@@ -217,23 +218,21 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-790,z:-612,radius:26},{x:-812,z:-619,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-775.8,-591.2)},frame:{yaw:0,pitch:20},state:'Approaching the Wharf Road lights on green.'},
-        turn:{pause:{kind:'stop',at:p(-804.4,-622.6)},when:{actor:'wharf-pedestrian',at:p(-811.2,-617.5)},frame:{yaw:0,pitch:32},
+        turn:{pause:{kind:'stop',at:p(-804.4,-622.6)},when:{actor:'wharf-pedestrian',at:p(-813,-619.3)},frame:{yaw:0,pitch:32},
           state:'Turning left into Wharf Road. The lights are green.'},
-        clear:{pause:{kind:'stop',at:p(-804.4,-622.6)},when:{actor:'wharf-pedestrian',at:p(-817,-623.3)},frame:{yaw:0,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-804.4,-622.6)},when:{actor:'wharf-pedestrian',at:p(-808.7,-615)},frame:{yaw:0,pitch:32},
           state:'Waiting short of the crossing on Wharf Road.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
           neutral:['mirror-right'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
               message:'Signal left in good time so the drivers behind and the people at the crossing know you are turning.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into a turn',
-              message:'Green means go if it is safe: turning, you need a speed you can stop from for anyone still on the crossing in the road you turn into.'}}
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'turn'},
