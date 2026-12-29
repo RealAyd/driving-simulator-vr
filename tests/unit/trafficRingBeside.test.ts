@@ -10,11 +10,13 @@ import {ALL_ROUTES} from '../../src/decision/routes';
 type Leg={points:Array<{x:number;z:number}>;lengths:number[];shifts?:number[];more?:number;ring?:{lanes:number};road:unknown};
 type Inside={drivers:Array<{car:Traffic['cars'][number];leg:Leg;next:unknown;s:number}>;legOf(r:unknown,dir:1|-1,at:undefined,kind:string):Leg;waysOn(leg:Leg,kind:string):Array<{make():Leg}>;connector(a:Leg,b:Leg):Leg;place(d:unknown):void;at(l:Leg,s:number):{x:number;z:number;dir:{x:number;z:number}};location:{roads:unknown[]}};
 /** The car set where it is to move out, the learner standing `on` metres ahead of its middle and `left` to its left; `seconds` on. */
-async function beside(on:number,left:number,seconds:number){
+async function beside(on:number,left:number,seconds:number,again=true){
   const {place,kerb}=await loadScene(ALL_ROUTES.find(r=>r.id==='loughborough-2')!);
   const learner={pose:{position:{x:-677.5,y:0,z:-264},heading:1.59},speed:0};
   const traffic=new Traffic(place,{count:1,buses:0,cycles:0,busStops:[],parked:kerb,learner:()=>learner,seed:1,ways:()=>[],learnerWay:()=>null,oncoming:true,careful:true,motorbikes:false,range:400});
   const inside=traffic as unknown as Inside;
+  // (A ring whose inner lane does not go all the way round.)
+  if(!again)Object.assign(inside,{roundAgain:()=>false});
   traffic.fixedUpdate(1/60);
   const d=inside.drivers[0]!;
   let best:{from:Leg;leg:Leg;next:Leg;s:number;far:number}|undefined;
@@ -49,4 +51,8 @@ it('goes first where the learner stands well clear of its way out',async()=>{
 it('goes once more round in its own lane where the learner stands in its way out, twice at most',async()=>{
   const r=await beside(3,3.6,150);
   expect(r.gone).toBeGreaterThan(3);expect(r.gone).toBeLessThan(12);expect(r.more).toBe(2);expect(r.least).toBeGreaterThan(.5);
+},60_000);
+it('goes first with less room where it cannot go round again and the learner stands on',async()=>{
+  const r=await beside(-3,2.7,20,false);
+  expect(r.gone).toBeGreaterThan(7);expect(r.gone).toBeLessThan(14);expect(r.least).toBeGreaterThan(.5);
 },60_000);

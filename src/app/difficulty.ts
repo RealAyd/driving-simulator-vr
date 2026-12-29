@@ -27,6 +27,10 @@ export const DIFFICULTIES:Record<Difficulty,DifficultyLevel>={
     traffic:{cars:14,buses:2,cycles:2},mockMetres:4500,mockSeconds:1500,reminders:false}
 };
 
+/** Everyday road users on a set's streets, busier than a drive's: nothing else needs the phone's time. (34 for as full a street as 30 gave when a
+ * third of those going by were the same few set down again: a step costs the same.) */
+export const SET_TRAFFIC={cars:30,buses:2,cycles:2};
+
 const KEY='dp-difficulty';
 export function savedDifficulty():Difficulty{
   try{const v=localStorage.getItem(KEY);if(v==='easy'||v==='standard'||v==='test')return v}catch{/* private mode */}

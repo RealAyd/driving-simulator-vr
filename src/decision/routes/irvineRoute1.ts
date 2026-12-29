@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'century-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(175.5,411.2)},when:{actor:'century-right-car',at:p(224.9,429.8)},frame:{yaw:-45,pitch:36,shift:2},
+  'century-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(175.5,411.2)},when:{actor:'century-right-car',at:p(201.4,418.9)},frame:{yaw:-45,pitch:36,shift:2},
     state:'At the end of Century Court, at the edge of Riverside Way.'}},
   'greenwood-south':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(229.1,127.3)},when:{actor:'greenwood-south-car',at:p(251.9,119.2)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
@@ -67,10 +67,10 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(123.4,428.0),
       starts:[{actor:'century-right-car',at:p(123.4,428.0),delay:0}],
       endAt:p(225.4,427.1),
-      quiet:[{x:176,z:411,radius:18},{x:225,z:430,radius:14}],
+      quiet:[{x:176,z:411,radius:18},{x:201,z:419,radius:14},{x:225,z:430,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(167.5,427.3)},frame:{yaw:0,pitch:22},state:'On Century Court, Riverside Way ahead.'},
-        line:{pause:{kind:'stop',at:p(175.5,411.2)},when:{actor:'century-right-car',at:p(224.9,429.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(175.5,411.2)},when:{actor:'century-right-car',at:p(201.4,418.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(175.5,411.2)},when:{actor:'century-right-car',at:p(176.8,404.4)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[

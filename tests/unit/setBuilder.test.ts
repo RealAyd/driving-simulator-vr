@@ -50,6 +50,14 @@ describe('the set builder',()=>{
     const {sameTurn}=await node('../../tools/centres/sets/keys.mjs'),there=['right|3,4|Tonbridge Road|Oakwood Road|2','right-cyclist|3,4|Tonbridge Road|Oakwood Road|2','right-walker|3,4|Tonbridge Road|Oakwood Road|2'],others=['right|3,4|Tonbridge Road|Oakwood Road|8','emerge-right|5,4|Tonbridge Road|Oakwood Road|2','walker|3,4|2','pull|3,4|2'];
     expect(sameTurn([there[0]],[...there,...others])).toEqual(there);expect(sameTurn(['walker|3,4|2'],[...there,...others]),'along a straight').toEqual([]);
   });
+  it('measures how far off a car waited for is from where the app asks about it, nearer than it is written (Horsforth 1; Oxford Cowley 3 as it was)',async()=>{
+    const {asAsked}=await node('../../tools/centres/asked.mjs'),{loadScene}=await import('./decisionDrive'),{decisionPath}=await import('../../src/decision/plan'),kit={...await import('../../src/decision/stopLines'),...await import('../../src/decision/passing')},{ALL_ROUTES}=await import('../../src/decision/routes');
+    const route=ALL_ROUTES.find(r=>r.id==='horsforth-1')!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,off=(r:typeof route)=>{const c=r.challenges.find(c=>c.id==='broadgate-right')!,q=c.place[c.stages[0]!.id]!;return Math.hypot(q.when!.at.x-q.pause.at.x,q.when!.at.z-q.pause.at.z)};
+    expect(off(route)).toBeGreaterThan(48);expect(off(asAsked(kit,place,route,path) as typeof route)).toBeLessThan(30);
+    // (What a reader could not make out is still found: 38 m off across the oncoming lane.)
+    const {spawnSync}=await node('node:child_process'),r=spawnSync('node',['tools/centres/sets/fair.mjs','horsforth-1','tools/centres/sets/cases/oxford-cowley-3-first.json'],{encoding:'utf8'});
+    expect(r.stdout).toMatch(/glebelands-right \[too far off\].* 38 m off/);expect(r.stdout).not.toMatch(/broadgate-right \[too far off/);
+  },120_000);
   it('names the cars parked just past a junction where a stream past them held the learner (Leicester Wigston 3)',async()=>{
     const {parkedPast,sayParked,spotOf}=await node('../../tools/centres/sets/parkedPast.mjs'),{loadScene}=await import('./decisionDrive'),{decisionPath}=await import('../../src/decision/plan'),G=await import('../../src/world/roadGeometry'),{ALL_ROUTES}=await import('../../src/decision/routes');
     // (As the streets were: nothing taken away from the kerb.)

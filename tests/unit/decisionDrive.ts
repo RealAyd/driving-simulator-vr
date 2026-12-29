@@ -1,5 +1,6 @@
 import {withPassedTraffic} from '../../src/decision/passing';
 /** The decision route driven headless as the app drives it (tests/unit/decisionDrive.test.ts). */
+import {SET_TRAFFIC} from '../../src/app/difficulty';
 import {useVehicleSet} from '../../src/assets/carSpecs';
 import {parseLocation,type PassingVehicleActorDef} from '../../src/contracts';
 import {PassingVehicle} from '../../src/actors/passingVehicle';
@@ -102,6 +103,9 @@ const CAR_FRONT=2.2;
 
 /** What a drive has come to while it is still going: `until` ends it early (the set builder, at the first thing wrong: tools/centres/sets/judge.mjs). */
 export interface SoFar{pauses:ReadonlyArray<{at:PausedAt;car:VehicleState;quiet:string[]}>;closest:number;closestTraffic:number;longestStand:number;wrong:number}
+/** How many everyday road users a set has, for `drive`: as many as in the app. */
+export const EVERYDAY=SET_TRAFFIC.cars+SET_TRAFFIC.buses+SET_TRAFFIC.cycles;
+
 /** `skip`: Skip ahead pressed whenever it is offered (as the app does it: the car put there at a standstill, traffic brought in again). */
 export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false,late?:{at:{x:number;z:number};seconds:number},until?:(soFar:SoFar)=>boolean){
   // (`late`: the learner held up that long as they come to a place.)
@@ -118,7 +122,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   let runner!:DecisionRunner;
   const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
   const seenThere=tallThings(place,layout,signs),unseen=outOfSight(seenThere),pictured=picturedAt(seenThere,{halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*390/844)});
-  const background:Traffic|null=traffic>0?new Traffic(place,{count:traffic,buses:2,cycles:2,busStops,parked:[...kerb,...routeParking(route)],works,learner:()=>({pose:learner().pose,speed:car.speed}),signals:()=>lights.stops,...(seed===undefined?{}:{seed}),
+  const background:Traffic|null=traffic>0?new Traffic(place,{...SET_TRAFFIC,count:traffic,busStops,parked:[...kerb,...routeParking(route)],works,learner:()=>({pose:learner().pose,speed:car.speed}),signals:()=>lights.stops,...(seed===undefined?{}:{seed}),
     keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],named:()=>runner?.named()??[],learnerWay:()=>runner?.way()??null,...(BUSY_SETS.has(written.id)?{moments:()=>runner?.moments()??[],alike:()=>runner?.alike()??[],hidden:(p:{x:number;z:number})=>unseen(learner().pose,p),pictured}:{}),oncoming:true,careful:true,motorbikes:false,...setWork(written),range:180,offLimits:startRoads(place,route),
     others:()=>[...actors.values()].filter(a=>a.present).map(a=>({id:a.id,pose:a.pose,speed:a.started?a.speed:0,halfLength:a.size.halfLength,halfWidth:a.size.halfWidth,
       wants:a.wants?{step:a.wants,for:a.wanting}:null,
@@ -222,6 +226,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   runner.begin(only);
   background?.reset();
   let closest=Infinity,offRoad=0,closestWho='',redRun=0,stood=0,longestStand=0,met=0,standAt='',nearSum=0,nearSteps=0,aheadSum=0;
+  let closestOwn=Infinity,closestOwnWho='',closestWalker=Infinity,closestWalkerWho='';
+  const onFoot=new Set(route.actors.filter(a=>a.kind==='pedestrian').map(a=>a.id));
   let closestTraffic=Infinity,closestTrafficWho='';const fixedHits:string[]=[];const offAt:string[]=[];const retired:string[]=[];const redAt:string[]=[];const metWho:string[]=[];
   /** Everyday traffic caught out by a light: over its line at red, and the hardest any braked for one (m/s²). */
   const caughtAtRed:string[]=[],lineBy=new Map<string,number>(),speedBy=new Map<string,number>();let hardestForLights=0,hardestAt='';
@@ -257,6 +263,17 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     background?.fixedUpdate(DT);
     // Background traffic: how close it comes to the learner's car and to the route's own road users (boxes).
     const me={x:car.position.x,z:car.position.z,heading:car.heading,halfWidth:.9,halfLength:2.15};
+    // (And the route's own, to the learner's car: middle to middle, as `closest` has it, two square on to each other are one in the other at 3 m.)
+    for(const a of actors.values()){
+      if(!a.started||!a.present)continue;
+      const p=a.pose.position,far=Math.hypot(p.x-me.x,p.z-me.z)-Math.hypot(a.size.halfWidth,a.size.halfLength)-Math.hypot(me.halfWidth,me.halfLength);
+      const g=far>1?far:gapBetween(me,{x:p.x,z:p.z,heading:a.pose.heading,...a.size});
+      // (Someone walking by the front of the car that stands and waits for them, or is in the last centimetres of stopping, is counted apart.)
+      const walks=onFoot.has(a.id)&&car.speed<.3;
+      if(g>=(walks?closestWalker:closestOwn))continue;
+      const who=`${a.id} at ${t.toFixed(1)} s (${p.x.toFixed(1)}, ${p.z.toFixed(1)}) ${a.speed.toFixed(1)} m/s; the car (${me.x.toFixed(1)}, ${me.z.toFixed(1)}) ${car.speed.toFixed(1)} m/s`;
+      if(walks){closestWalker=g;closestWalkerWho=who}else{closestOwn=g;closestOwnWho=who}
+    }
     for(const c of others()){
       // (No nearer than this, whichever way they face: most are streets away, and measured no further.)
       const reach=(q:{x:number;z:number},w:number,l:number)=>Math.hypot(q.x-c.pose.position.x,q.z-c.pose.position.z)-Math.hypot(w,l)-Math.hypot(c.halfWidth,c.halfLength);
@@ -312,7 +329,15 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   // (Where each road user ended up, and what held the car last: diagnostics for a drive that did not finish.)
   const final=Object.fromEntries([...actors].map(([id,a])=>[id,`(${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) ${a.started?'started':'waiting'} ${a.speed.toFixed(1)} m/s, pace ${a.pace===null?'-':a.pace.toFixed(2)}, travelled ${a.travelled.toFixed(1)}`]));
   const near=others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<60).map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)}) ${c.speed.toFixed(1)} ${background!.reasons().find(x=>x.id===c.id)?.why}`);
-  return {caughtAtRed,hardestForLights,hardestAt,wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,saidAt,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
+  // (A report, no check yet: one of the question's own within half a metre of the learner's car, box to box, or someone on foot within .2 m of it as it stands. A line
+  // each, in the output and in the file OWN_NEAR names.)
+  const own=[...(closestOwn<=.5?[[closestOwn,closestOwnWho] as const]:[]),...(closestWalker<=.2?[[closestWalker,closestWalkerWho] as const]:[])].map(([g,who])=>`NEAR OWN ${route.id} ${traffic?`pattern ${seed??'own'}`:'alone'}: ${g.toFixed(2)} m, ${who}`);
+  if(own.length){
+    console.log(own.join('\n'));
+    const file=(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env.OWN_NEAR;
+    if(file)(await import('node:fs' as string)).appendFileSync(file,own.map(l=>l+'\n').join(''));
+  }
+  return {caughtAtRed,hardestForLights,hardestAt,wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,saidAt,signals,closest,closestWho,closestOwn,closestOwnWho,closestWalker,closestWalkerWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
 }
 
 /** An everyday vehicle near a question: where it is, and the way it is about to drive. */

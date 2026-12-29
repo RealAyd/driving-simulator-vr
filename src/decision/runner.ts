@@ -10,7 +10,7 @@ import {pointAt} from './passing';
 import {comingNear,laneAhead,type Passer} from './comingNear';
 import {counted} from './marks';
 import type {Moment} from '../actors/traffic';
-import {plainGreen} from './plainGreen';
+import {plainGreen,unasked} from './plainGreen';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import type {Subject} from './framing';
 import {colourOf,type ColourName} from '../actors/colourNames';
@@ -719,7 +719,7 @@ export class DecisionRunner{
   skipped():void{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
-    this.stoodAt=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
+    this.stoodAt=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;this.heldStill=0;this.unheld=null;
     this.standing.clear();this.standAt.clear();this.actorStand.clear();this.stoodBehind.clear();this.crossFor.clear();this.atRing.clear();this.actorFrom.clear();
   }
 
@@ -772,7 +772,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.offAt=null;this.chosen=false;this.leaving=-1;this.said=-1;this.clearing=0;this.nearing=0;this.firstWait=0;this.keptGreen=0;this.greenWaited=0;this.footHeld=null;this.stoodFor=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.atRing.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.offAt=null;this.chosen=false;this.leaving=-1;this.said=-1;this.clearing=0;this.nearing=0;this.firstWait=0;this.keptGreen=0;this.greenWaited=0;this.footHeld=null;this.stoodFor=null;this.letGo=null;this.handAt=null;this.nowhere=0;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.atRing.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;this.heldStill=0;this.unheld=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
@@ -1640,7 +1640,7 @@ export class DecisionRunner{
     this.nearing=0;
     this.clearing=0;
     // (Its signal goes off after the turn, as after an answer: nothing took it off, and it flashed on to the next question, up to a kilometre.)
-    if(plainGreen(c,this.stage)){this.released=true;this.offAt=this.signalOff();return}
+    if(unasked(c,this.stage)){this.released=true;this.offAt=this.signalOff();return}
     if(this.notYetGreen(c,place))return;
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
@@ -2095,7 +2095,7 @@ export class DecisionRunner{
     const next=this.only===null?this.route.challenges[this.challenge+1]:undefined,last=c.place[c.stages.at(-1)!.id],first=next?.place[next.stages[0]!.id];
     const stages=[...c.stages.slice(Math.max(0,c.stages.findIndex(x=>x.id===this.stage))).map(st=>({c,st})),...(next&&last&&first&&Math.abs(this.s(first.pause.at)-this.s(last.pause.at))<SAME_PLACE?next.stages.map(st=>({c:next,st})):[])];
     for(const {c:q,st} of stages){
-      const place=q.place[st.id];if(!place||plainGreen(q,st.id))continue;
+      const place=q.place[st.id];if(!place||unasked(q,st.id))continue;
       const w=place.when,x=w&&this.scene.actor(w.actor),def=w&&this.route.actors.find(a=>a.id===w.actor);
       const theirs=x?.started&&def?Math.max(0,(this.mark(place)-x.travelled)/def.speed):0;
       due=Math.max(out.length?due+NEXT_ASKED:0,this.carIn(place,s),theirs);
@@ -2204,10 +2204,16 @@ export class DecisionRunner{
       // (The line the queue ahead waits at, where that is another than the car's own: going another way at a big junction
       // it had a stage of its own, red for as long as the car's was held green, and both stood there for good: Green Lane
       // and Goodmayes Lane. Looked at again each time the car has stood that long: others may have joined since.)
+      // (Let go as nobody could move, they stay so for as long as the car stands behind others there: taken in hand again after RED_WAIT, the
+      // other ways in had still had no green. At the line itself, as at any red lights.)
+      const theirs=this.unheld&&this.stopAhead(RETURN_LIGHTS);
+      if(this.unheld&&(!theirs||`${theirs.x},${theirs.z}`!==this.unheld))this.unheld=null;
       if(this.redWait>RED_WAIT){
         // (The queue gone, and the car at its own line, red while the queue's is held: its own again.)
         const line=queued||inner?this.lineOf(ahead!)??inner:this.heldBy==='lights'?this.stopAhead(RETURN_LIGHTS):null;
-        if(line){this.greenAt=line;this.redWait=0}else this.greenAt??=this.stopAhead(RETURN_LIGHTS);
+        const own=!line||`${line.x},${line.z}`===this.unheld;
+        if(this.unheld&&own&&this.heldBy!=='lights')this.redWait=0;
+        else{this.unheld=null;if(line){this.greenAt=line;this.redWait=0}else this.greenAt??=this.stopAhead(RETURN_LIGHTS)}
       }
     }
     // (Until past the second, where two lines of the set are close together: Loughborough 1, King Street, 5 m apart, where it turned
@@ -2225,7 +2231,17 @@ export class DecisionRunner{
     // these keep red: that lane's go green until it is out of the way. Kettering 2, Windmill Avenue: it stood there for good.)
     if(this.letGo&&this.letGo.who!==first)this.letGo=null;
     if(first&&!this.letGo&&(this.standing.get(first)??0)>FIRST_STANDS){const line=this.lineOf(first);if(line)this.letGo={who:first,at:line}}
-    const at=this.letOut??this.letGo?.at??own?.lights??this.greenAt??(this.phase==='finished'?null:this.ending?this.stopAhead(RETURN_LIGHTS):c?null:this.lightsNotAsked());
+    // (Nor held for a car that cannot go: with the junction full, the others' red kept it full, and all stood until something gave way. The lights
+    // change as lights do from then on, until it is past them, or has stood at them red. Wellingborough 4 and 6, the Queensway lights, 60 to 80 s.)
+    const forCar=this.letOut||this.letGo||own?.lights?null:this.greenAt??(this.phase==='finished'?null:this.ending?this.stopAhead(RETURN_LIGHTS):c?null:this.lightsNotAsked()),its=forCar?`${forCar.x},${forCar.z}`:null;
+    if(its&&this.unheld&&its!==this.unheld)this.unheld=null;
+    // (Kept green where the next question comes before them or just past them: nobody is asked with a red light at the car's nose the question is not about.)
+    const asked=this.route.challenges[this.challenge],soon=!!forCar&&!!asked&&Object.values(asked.place).some(p=>{const at=this.s(p.pause.at);return at>s-1&&at<along(this.path,forCar)+NOT_ASKED});
+    if(soon)this.unheld=null;
+    this.heldStill=its&&!soon&&!this.unheld&&car.speed<.05&&ahead?this.heldStill+1/60:car.speed>1||!its?0:this.heldStill;
+    if(this.heldStill>RED_WAIT){this.unheld=its;this.heldStill=0}
+    if(its&&this.unheld)this.greenAt=null;
+    const at=this.letOut??this.letGo?.at??own?.lights??(this.unheld?null:forCar);
     const red=redNext&&!first;
     const others=this.phase==='finished'?[]:[...this.lightsForOthers(),...this.lightsBefore()],through=red&&this.phase==='drive'?this.stoodAtRed(c):null;
     if(through){
@@ -2367,6 +2383,9 @@ export class DecisionRunner{
   private redWait=0;
   /** Lights changed for the car after a long wait at red (RED_WAIT), held green until it is past them. */
   private greenAt:(Vec2&{group:string})|null=null;
+  /** How long (s) the car has stood behind traffic at lights held green for it, and those that are held no more. */
+  private heldStill=0;
+  private unheld:string|null=null;
 
   /** The queue a background road user stands in: it, the one it is behind (or held by as `held` says), and so on up to the head. */
   private queueOf(id:string,held=BEHIND):string[]{

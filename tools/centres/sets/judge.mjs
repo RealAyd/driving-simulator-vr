@@ -44,7 +44,7 @@ export function knownShare(place,path,known){
 export async function onTheMap(K,route){
   const {E,D}=K,S=await D.loadScene(route),{place,kerb,keepClear}=S,out=[],path=E.decisionPath(place,route,keepClear);
   if(!path)return {faults:[fault(null,'plan','the way cannot be planned')],path:null,S};
-  for(const f of wordChecks(E,route,place,path,await mouthsOf(E,place),await appOf(E,route,path)))out.push(fault(f.challenge,`words ${f.kind}`,f.text));
+  for(const f of wordChecks(E,route,place,path,await mouthsOf(E,place),await appOf(E,route,place,path)))out.push(fault(f.challenge,`words ${f.kind}`,f.text));
   for(const c of route.challenges){
     for(const p of pullUpProblems(place,c,path))out.push(fault(c.id,'pull-up',p));
     for(const [i,st] of c.stages.entries())if(i&&K.plainGreen(c,st.id)&&!c.place[st.id].when)out.push(fault(c.id,'plain green',`${st.id}: nothing is asked at lights that have turned green with nobody there`));
@@ -165,7 +165,7 @@ const SOON=55;
 export const comesLate=(id,pauses)=>!pauses.length?[fault(id,'comes late','practised by itself, its question never comes')]:pauses[0].t>SOON?[fault(id,'comes late',`practised by itself, its question comes after ${Math.round(pauses[0].t)} s`)]:[];
 /** One scenario practised by itself among everyday traffic (`seed`: its pattern; none: the app's own): what is wrong as it is asked to go. `near`: given the nearest vehicle on the move at "go" (metres). */
 export async function practised(K,route,id,seed,near){
-  const {E,D}=K,{place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=await D.asDriven(route),r=await D.drive({},as.challenges.findIndex(c=>c.id===id),30,seed,as);
+  const {E,D}=K,{place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=await D.asDriven(route),r=await D.drive({},as.challenges.findIndex(c=>c.id===id),D.EVERYDAY,seed,as);
   near?.(Math.min(...r.pauses.filter(p=>p.at.stage.safe==='go').flatMap(p=>p.traffic.filter(q=>q.speed>=1).map(q=>Math.hypot(q.x-p.car.position.x,q.z-p.car.position.z)))));
   return [...comesLate(id,r.pauses),...r.pauses.flatMap(p=>pauseWrong(K,p,true,path,route,linesIn(K,place))).filter(f=>f.check===AT_GO)];
 }
