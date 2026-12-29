@@ -78,7 +78,7 @@
       "quiet": [[536,-193,18],[563,-194,14]],
       "place": {"approach":{"pause":["stop",536.3,-192.5],"when":["warren-farm-right-car",563.1,-194.1],"frame":[60,40,4],"state":"At the end of Danesbury Crescent, at the edge of Warren Farm Road."},"clear":{"pause":["stop",536.3,-192.5],"when":["warren-farm-right-car",509.7,-176.1],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"Warren Farm Road was clear","The Burroughs and Church Road":"Warren Farm Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Warren Farm Road","Church Road":"Warren Farm Road","blue van":"grey car","for the van":"for the grey car"}},
+      "names": {"Look right, left and right again, then go: the road was clear both ways":"Look right, left and right again, then go: the road was clear both ways, and the brown and green cars on the left are parked","The Burroughs and Church Road were clear":"Warren Farm Road was clear","The Burroughs and Church Road":"Warren Farm Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Warren Farm Road","Church Road":"Warren Farm Road","blue van":"grey car","for the van":"for the grey car"}},
     {"id": "warren-farm-pedestrian",
       "title": "Pedestrian stepping out",
       "where": "Warren Farm Road, someone stepping out",

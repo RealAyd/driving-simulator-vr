@@ -26,6 +26,7 @@ import {lookFirst} from '../../src/actors/stepOut';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import landmarks from '../../content/landmarks.json';
 import {giveLanes} from '../../src/world/roadLanes';
+import {loadBannedTurns} from '../../src/world/bannedTurns';
 import roadLanes from '../../content/roadLanes.json';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import {outOfSight,picturedAt} from '../../src/decision/busy';
@@ -54,6 +55,7 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   rightBuildings(place,landmarks as unknown as Landmarks);giveLanes(place,roadLanes);
+  const banned=await loadBannedTurns(route.scene);if(banned)place.bannedTurns=banned;
   place.blocks.push(...routeBlocks(route));
   if(route.works)place.works=route.works.map(w=>({...w}));
   finishPlace(place,{scene:route.scene,routes:ALL_ROUTES.filter(r=>r.scene===route.scene),clear});
@@ -91,7 +93,9 @@ export async function asDriven(route:DecisionRoute):Promise<DecisionRoute>{
 const CAR_FRONT=2.2;
 
 /** `skip`: Skip ahead pressed whenever it is offered (as the app does it: the car put there at a standstill, traffic brought in again). */
-export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false){
+export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false,late?:{at:{x:number;z:number};seconds:number}){
+  // (`late`: the learner held up that long as they come to a place.)
+  let heldUp=0;
   const {place,layout,signs,kerb,keepClear,obstacles,works}=await loadScene(written);
   const path=decisionPath(place,written,keepClear)!;
   // (Standing at its lines, as the app has it: nothing more to do where the caller has done it.)
@@ -228,7 +232,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     if(to){car={position:{x:to.x,y:0,z:to.z},heading:to.heading,speed:0,steerAngle:0};runner.skipped();background?.reset();skips++}
     const before=car;
     const ctl=runner.controls();
-    car=stepVehicle(car,ctl,LEARNER_CAR,DT);
+    if(late&&heldUp<late.seconds&&Math.hypot(car.position.x-late.at.x,car.position.z-late.at.z)<3){heldUp+=DT;car={...car,speed:0}}
+    else car=stepVehicle(car,ctl,LEARNER_CAR,DT);
     {const w=car.steerAngle,d=w-wheelPeak;if(Math.abs(d)>Math.PI/180){const dir=Math.sign(d);if(wheelDir&&dir!==wheelDir&&car.speed>2)wheelReversals++;wheelDir=dir;wheelPeak=w}else if(Math.sign(d)===wheelDir&&Math.abs(w)>Math.abs(wheelPeak))wheelPeak=w}
     if(car.speed>2&&runner.state==='drive'){
       let best=Infinity,bi=pathIndex;

@@ -2,8 +2,8 @@
  "id": "crawley-2",
  "ready": true,
  "check_route": "pass",
- "km": 5.9,
- "known_roads": 72,
+ "km": 4.5,
+ "known_roads": 68,
  "known_junctions": 1,
  "one_known_junction": true,
  "scenarios": 7,
@@ -33,6 +33,5 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 6.1,
- "code": "3ac13b6a1b63eee34b95b81612ccfc82ac743b90"
+ "minutes": 16.2
 }

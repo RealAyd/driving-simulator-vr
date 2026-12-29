@@ -27,7 +27,7 @@ import type {DecisionRoute} from './route';
 
 /** The roads a route drives, in order: planned through its points, as a mock test route is. */
 function*routeLegsSteps(place:Location,route:DecisionRoute):Steps<Route|null>{
-  const net=new RoadNetwork(place),start=net.locate(route.start.x,route.start.z,route.start.headingDeg*Math.PI/180);
+  const net=new RoadNetwork(place,true),start=net.locate(route.start.x,route.start.z,route.start.headingDeg*Math.PI/180);
   // (Searched as far as a long route needs: a test route runs to several kilometres.)
   yield;
   return start&&(yield*net.planThroughSteps(start,route.through,20,PLAN_REACH));
