@@ -1,6 +1,6 @@
 import {it} from 'vitest';
 import {DECISION_ROUTES} from '../../src/decision/routes';
-import {drive} from './decisionDrive';
+import {EVERYDAY,drive} from './decisionDrive';
 
 /**
  * The driving report (not a check): each decision route driven headless with background traffic, the numbers that say
@@ -16,7 +16,7 @@ const routes=out?DECISION_ROUTES.filter(r=>!wanted||wanted.includes(r.id)):[];
   for(const route of routes){
     const t0=Date.now();
     try{
-      const r=await drive({},null,30,seed,route);
+      const r=await drive({},null,EVERYDAY,seed,route);
       const minutes=r.driven/60;
       appendFileSync(out!,JSON.stringify({route:route.id,seed,passed:r.result?.passed??null,faults:(r.result?.faults??[]).map(f=>f.ruleId),
         minutes:+minutes.toFixed(1),weavesPerMin:+(r.reversals/Math.max(minutes,.1)).toFixed(1),wheelWeavesPerMin:+(r.wheelReversals/Math.max(minutes,.1)).toFixed(1),meanOff:+r.meanOff.toFixed(2),worstOff:+r.worstOff.toFixed(2),worstOffAt:r.worstOffAt,

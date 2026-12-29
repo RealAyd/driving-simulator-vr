@@ -8,7 +8,7 @@ import {withPassedTraffic} from '../../src/decision/passing';
 import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,JAM_AFTER,TO_NEXT} from '../../src/decision/runner';
 import {routesWanted} from './routesWanted';
-import {asDriven as asTheApp,drive,loadScene,segDistance,misplaced,miscoloured} from './decisionDrive';
+import {EVERYDAY,asDriven as asTheApp,drive,loadScene,segDistance,misplaced,miscoloured} from './decisionDrive';
 import {asked} from '../../src/decision/plainGreen';
 
 /**
@@ -141,7 +141,7 @@ async function writeAsked(route:string,drive:string,r:Run){
     },1_800_000);
     for(const seed of [4,14])it(`${id}: with background traffic (pattern ${seed})`,async()=>{
       const route=await asDriven(authored);
-      const r=await drive({},null,30,seed,route);
+      const r=await drive({},null,EVERYDAY,seed,route);
       console.log(`${route.id} pattern ${seed}: closest traffic ${r.closestTraffic.toFixed(2)} ${r.closestTrafficWho}; stand ${r.longestStand.toFixed(1)} ${r.standAt}`);
       await writeAsked(route.id,`pattern ${seed}`,r);
       drivenRight(r,route,await endOf(route));
@@ -149,7 +149,7 @@ async function writeAsked(route:string,drive:string,r:Run){
     },2_400_000);
     it(`${id}: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted`,async()=>{
       const route=await asDriven(authored);
-      const r=await drive({},null,30,4,route,true);
+      const r=await drive({},null,EVERYDAY,4,route,true);
       await writeAsked(route.id,'skip',r);
       console.log(`${route.id} with skips: ${r.skips} skips, ${Math.round(r.driven)} s driven`);
       if(NOTHING_TO_SKIP.has(route.id))expect(r.skips).toBe(0);else expect(r.skips).toBeGreaterThan(0);

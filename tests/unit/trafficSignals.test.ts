@@ -9,6 +9,8 @@ import {layoutTownscape} from '../../src/world/townscape';
 import goodmayesJson from '../../content/locations/goodmayes.json';
 import {GRANTHAM_ROUTE_2} from '../../src/decision/routes/granthamRoute2';
 import {loadScene} from './decisionDrive';
+import {openFreeDrive} from './freeDrivePlace';
+import {centreMap} from '../../src/generator/centreMaps';
 
 const goodmayes=parseLocation(goodmayesJson);
 
@@ -203,4 +205,20 @@ describe('two lines on one way in, close together',()=>{
     for(let t=0;t<12;t+=.1){signals.fixedUpdate(.1);if(first.state==='amber')expect(next.state).toBe('green');if(first.state==='red'&&!red)red=t}
     expect(red).toBeGreaterThan(2);expect(next.state).toBe('red');
   });
+});
+
+describe('crossings of two streets near one another, in one set',()=>{
+  const place=async(centre:string)=>(await openFreeDrive(centre,centreMap(centre))).place;
+  it('are red together, and no longer than any other crossing (Bishop\'s Stortford, Station Road and Anchor Street)',async()=>{
+    const signals=new TrafficSignals(await place('Bishops Stortford')),two=signals.stops.filter(s=>s.group==='lights-1719290709'),red=[0,0];
+    expect(two.map(s=>s.road.name)).toEqual(['Station Road','Anchor Street']);
+    for(let t=0;t<240;t+=.1){signals.fixedUpdate(.1);two.forEach((s,i)=>{if(s.state==='red')red[i]!+=.1});expect(two[0]!.state).toBe(two[1]!.state)}
+    // (11 s in 38, not 45 in 67.)
+    for(const r of red)expect(r/240).toBeLessThan(.35);
+  },60_000);
+  it('but a junction the map calls a crossing still lets one way go at a time (Southampton, Romsey Road)',async()=>{
+    const signals=new TrafficSignals(await place('Southampton (Maybush)')),set=signals.stops.filter(s=>s.group==='signals-0');
+    const romsey=set.find(s=>s.road.name==='Romsey Road')!,rownhams=set.find(s=>s.road.name==='Rownhams Road')!;
+    for(let t=0;t<120;t+=.1){signals.fixedUpdate(.1);expect(romsey.state!=='red'&&rownhams.state!=='red').toBe(false)}
+  },60_000);
 });

@@ -3,7 +3,7 @@ import {ALL_ROUTES} from '../../src/decision/routes';
 import {decisionPath} from '../../src/decision/plan';
 import {roadHalfWidth,roadsNear,sampleRoad} from '../../src/world/roadGeometry';
 import type {Location,Vec2} from '../../src/contracts';
-import {asDriven,drive,gapBetween,loadScene} from './decisionDrive';
+import {EVERYDAY,asDriven,drive,gapBetween,loadScene} from './decisionDrive';
 
 /**
  * How near everyday road users come to the learner's car as they go by (not a check): routes driven with traffic, one JSON line a
@@ -72,7 +72,7 @@ function beside(path:readonly Vec2[],me:Vec2&{heading:number}):number{
       }
     };
     try{
-      const r=await drive({},null,30,Number(seed),route);
+      const r=await drive({},null,EVERYDAY,Number(seed),route);
       for(const k of [...by.keys()])over(k);
       appendFileSync(out!,JSON.stringify({route:id,seed:Number(seed),closest:r2(r.closestTraffic),who:r.closestTrafficWho,longestStand:r2(r.longestStand),standAt:r.standAt,standsOver20:stands,seconds:Math.round(r.driven),finished:!!r.result,passed:r.result?.passed??null,touches:r.metWho,passes,wall:Math.round((Date.now()-began)/1000)})+'\n');
     }finally{delete g.__driveTrace}
