@@ -66,7 +66,7 @@
       "quiet": [[51,-219,18],[45,-245,14]],
       "place": {"approach":{"pause":["stop",50.7,-218.8],"when":["forde-right-cyclist",45.1,-244.9],"frame":[-50,40,4],"state":"At the end of Brunel Road, at the edge of Forde Road."},"clear":{"pause":["stop",50.7,-218.8],"when":["forde-right-cyclist",41.4,-215.5],"frame":[-10,26],"state":"Still at the give way line."}},
       "like": "brentwood-3/crescent-emerge",
-      "names": {"white car":"cyclist","Crescent Road":"Forde Road","to see it coming":"to see them coming"}},
+      "names": {"Look right and left again, then go: the white car had gone by and Crescent Road was clear":"Look right and left again, then go: the cyclist had gone by and Forde Road was clear. The cars on the right are parked","white car":"cyclist","Crescent Road":"Forde Road","to see it coming":"to see them coming"}},
     {"id": "church-right",
       "turn": "right",
       "title": "Right turn across oncoming traffic",

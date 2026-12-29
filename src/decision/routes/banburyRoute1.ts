@@ -468,7 +468,7 @@ export const BANBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
           next:{go:'done'},
-          explain:'Right mirror and blind spot again, then move off: the cyclist had gone by.'
+          explain:'Right mirror and blind spot again, then move off: the cyclist had gone by, and the green car behind you is parked.'
         }
       ]
     },

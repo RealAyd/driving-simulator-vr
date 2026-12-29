@@ -123,8 +123,10 @@ describe('a mock test through a big roundabout',()=>{
   it('lanes: on in the wrong lane, or across a lane without the mirror, is marked (positioning, mirrors)',async()=>{
     const loc=await loadCentre('northampton');
     const net=new RoadNetwork(loc),route=routeThroughRing(loc,net),rings=bigRings(loc);
-    const right=route.steps.filter(s=>s.kind==='roundabout'&&s.turn==='right'&&rings.some(j=>Math.hypot(j.position.x-s.at.x,j.position.z-s.at.z)<2));
+    const round=route.steps.filter(s=>s.kind==='roundabout'&&rings.some(j=>Math.hypot(j.position.x-s.at.x,j.position.z-s.at.z)<2)),right=round.filter(s=>s.turn==='right');
     expect(right.length).toBeGreaterThan(0);
+    // (The left-hand lane is wrong for straight on by the second exit too: lanesFor.)
+    const notLeft=round.filter(s=>s.turn==='right'||s.turn==='ahead'&&/second exit/.test(s.say));
     const leftOn=(step:Route['steps'][number]|undefined)=>step?.kind==='roundabout'&&step.turn!=='ahead'?step.turn:'off';
     // Round in the left lane all the way, taking an exit to the right (the right-hand lane is for it).
     const outside=(path:Array<{x:number;z:number}>)=>path.map(p=>{
@@ -133,7 +135,7 @@ describe('a mock test through a big roundabout',()=>{
       return p;
     });
     const wrong=drive(loc,route,(_,step)=>leftOn(step),true,outside);
-    expect(wrong.findings.filter(f=>/on to the roundabout in the left-hand lane/.test(f.explanation)).length).toBe(right.length);
+    expect(wrong.findings.filter(f=>/on to the roundabout in the left-hand lane/.test(f.explanation)).length).toBe(notLeft.length);
     // In the right lane, then out to the left lane with no look in the left mirror (none at all).
     const noMirrors=drive(loc,route,()=>'off',false);
     expect(noMirrors.findings.some(f=>/no check of the left mirror before moving into the left-hand lane/.test(f.explanation))).toBe(true);
