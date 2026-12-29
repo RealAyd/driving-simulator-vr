@@ -1,5 +1,5 @@
 commit c357e2a1a1a05bfcf383f6f2ba6b20b5cfc82435
-routes !setplan@449e171286fda85e5579d39e09cd099a6cc01d0f~planlive@c357e2a1a1a05bfcf383f6f2ba6b20b5cfc82435~plannew@956b3346784d0789c8f7ebe02e4854ddf8d34559~plannew@449e171286fda85e5579d39e09cd099a6cc01d0f~planlive@c357e2a1a1a05bfcf383f6f2ba6b20b5cfc82435~plannew@956b3346784d0789c8f7ebe02e4854ddf8d34559~plannew
+routes !setplan@449e171286fda85e5579d39e09cd099a6cc01d0f~planlive@956b3346784d0789c8f7ebe02e4854ddf8d34559~plannew@c357e2a1a1a05bfcf383f6f2ba6b20b5cfc82435~plannew@449e171286fda85e5579d39e09cd099a6cc01d0f~planlive@956b3346784d0789c8f7ebe02e4854ddf8d34559~plannew@c357e2a1a1a05bfcf383f6f2ba6b20b5cfc82435~plannew
 others watch
 machines 1
-note working out the way, live first, six blocks in turn (beside)
+note working out the way, live first, six blocks in turn (try)
