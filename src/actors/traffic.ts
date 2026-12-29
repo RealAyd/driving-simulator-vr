@@ -340,6 +340,8 @@ const KEEP_OFF={learner:[.3,.28,.24,.18,.13,.08,.04,0],/** (Edging by the learne
   way:[.3]} as const;
 /** Touching the learner's car: no step takes it this much deeper (metres; less is the sums' own), nor on past it where it is this deep in it. */
 const DEEPER=1e-4,SCRAPE=.3;
+/** The room a bus or lorry keeps between its body and the learner's car as it moves over past it (metres). */
+const TAIL_OFF=.3;
 /** A way on turning more than this far back (about 150°, as cosine) is a U-turn: traffic never takes one. */
 const UTURN_COS=.87;
 /** A turning head (its arm, or the loop at the end of a close) shorter than this has no room to come round in: back out of it on to the same road is a
@@ -4413,6 +4415,12 @@ export class Traffic implements SimModule{
     const ahead=(them.cx-car.pose.position.x)*Math.sin(car.pose.heading)-(them.cz-car.pose.position.z)*Math.cos(car.pose.heading)>0;
     const deeper=(lat:number,s:number)=>deep>0&&(overlapDepth(body(s,lat,0),them)>deep+DEEPER||s>d.s&&ahead&&deep>SCRAPE);
     const nearer=(lat:number,s=s1)=>deeper(lat,s)||near.some(o=>!(o.way&&inWay.has(o.id))&&o.pads.some(pad=>boxesOverlap(body(s,lat,pad),box(o))&&!boxesOverlap(body(d.s,lat0,pad),box(o))));
+    // (A bus or lorry past the learner's standing car: over in front of it only once its tail has the room it keeps by one. Its nose was by, and its tail came
+    // over to .04 m off. On along its way meanwhile, so it is held up by nothing: Chelmsford 2.)
+    if(isLong(car.kind)&&d.lat!==lat0){
+      const tail=overlapDepth(body(s1,d.lat,TAIL_OFF),them);
+      if(tail>0&&tail>overlapDepth(body(s1,lat0,TAIL_OFF),them)+1e-6)d.lat=lat0;
+    }
     if(!nearer(d.lat))return false;
     // (On along its way without moving over yet, where that keeps it clear: past it first, then back to its lane.)
     const over=d.lat!==lat0,lat=d.lat;
