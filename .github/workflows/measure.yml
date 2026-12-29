@@ -34,11 +34,11 @@ jobs:
         env:
           PART: ${{matrix.part}}
           OUT: /tmp/measure
-          VERSIONS: D I
+          VERSIONS: W
           SEEDS: 52,61,77
-          CHECKS: b4df957dac5d6fdd6bc34f3f31956dde40aff7a4
-          D: b4df957dac5d6fdd6bc34f3f31956dde40aff7a4
-          I: 911e8b77fc2ba72fee7ace8683e8a02a0f9c6b83
+          CHECKS: 9964ac4328123fd98ea74c7e7c690e76f2691289
+          W: 9964ac4328123fd98ea74c7e7c690e76f2691289
+          TRAFFIC_W: 34
       - uses: actions/upload-artifact@v4
         if: always()
         with:
