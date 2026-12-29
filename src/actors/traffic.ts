@@ -524,6 +524,8 @@ const ACROSS_BACK=6,ACROSS_WAITS=12,ACROSS_GONE=16;
 const CIRCLE_HELD=8,CIRCLE_AGAIN=18;
 /** One of them no more in the same circle once it is this far from where it stood (metres). */
 const CIRCLE_LEFT=8;
+/** Nor any, once they have not been in it this long (seconds). */
+const CIRCLE_OVER=30;
 /** One backing with its queue: how close behind each is (metres, at most), and how many in it at most. */
 const QUEUE_CLOSE=6,QUEUE_MOST=6;
 /** Two are side on to each other with the cosine between their headings under this. */
@@ -2928,12 +2930,12 @@ export class Traffic implements SimModule{
   }
 
   /** The circles of everyday cars standing now: how long in all, and where each was when it was first seen. */
-  private readonly circles=new Map<string,{held:number;seen:number;at:Map<Driver,Vec2>;gives?:Driver|undefined;tried:Set<Driver>}>();
+  private readonly circles=new Map<string,{held:number;seen:number;at:Map<Driver,Vec2>;gives?:Driver|undefined;first?:Driver;tried:Set<Driver>}>();
   /**
    * Everyday cars standing for each other in a circle: one is told to make way, once, and does it for good. (Left to themselves they took turns: one
    * back a metre or three, both on again, both waved on at once; the same two for 43 s at Oswestry 2, 42 s at Barnstaple 4, the learner in the queue.)
    * The one with the most road free behind it backs clear of the one that stands for it, its queue with it, and stays there until that one is by; where it
-   * cannot after all, the next.
+   * cannot after all, or that did not do, the next. Each once: then they are left to get out of it as they can (one slips by: slipBy).
    */
   private settle(dt:Seconds):void{
     const by=new Map(this.drivers.filter(d=>d.car.visible).map(d=>[d.car.id,d])),stands=(d:Driver)=>d.car.speed<.3;
@@ -2948,20 +2950,24 @@ export class Traffic implements SimModule{
       const c=this.circles.get(key)??{held:0,seen:this.time,tried:new Set<Driver>(),at:new Map(ring.map(x=>[x,{x:x.car.pose.position.x,z:x.car.pose.position.z}]))};
       this.circles.set(key,c);c.held+=dt;c.seen=this.time;
       // (Told to, and it could not, or not far enough.)
-      if(c.gives&&!c.gives.backing&&!c.gives.yieldTo?.across){c.tried.add(c.gives);c.gives.gives=0;c.gives=undefined;c.held=Math.max(c.held,CIRCLE_HELD)}
+      if(c.gives&&!c.gives.backing&&!c.gives.yieldTo?.across){c.gives.gives=0;c.gives=undefined;c.held=Math.max(c.held,CIRCLE_HELD)}
       if(c.held<CIRCLE_HELD||ring.some(x=>(x.gives??0)>this.time))continue;
       // (Who stands for each: the one before it.)
       const free=ring.map((x,i)=>{const queue=this.queueOf(x,ring);return {x,queue,first:ring[(i+ring.length-1)%ring.length]!,room:c.tried.has(x)?0:Math.min(this.freeBack(x,queue),...queue.map((q,k)=>this.freeBack(q,queue.slice(k+1))))}})
         .filter(q=>q.room>ACROSS_BACK).sort((a,b)=>Number(isLong(a.x.car.kind))-Number(isLong(b.x.car.kind))||a.queue.length-b.queue.length||b.room-a.room)[0];
       c.held=CIRCLE_HELD-CIRCLE_AGAIN;
-      if(!free){c.tried.clear();continue}
+      if(!free)continue;
       const {x,queue,first}=free;
-      for(const o of [...ring,...queue]){o.backing=undefined;o.yieldTo=undefined;o.heldBy=0;o.tries=0}
-      x.backing={for:first.car.id,moved:0,least:ACROSS_BACK};x.waved=0;x.gives=this.time+CIRCLE_AGAIN;c.gives=x;
+      for(const o of [...ring,...queue]){o.backing=undefined;o.yieldTo=undefined;o.heldBy=0}
+      x.backing={for:first.car.id,moved:0,least:ACROSS_BACK};x.waved=0;x.gives=this.time+CIRCLE_AGAIN;c.gives=x;c.first=first;c.tried.add(x);
       queue.forEach((q,k)=>{q.backing={for:(queue[k-1]??x).car.id,moved:0,extra:1}});
       first.waved=Math.max(first.waved??0,6);
     }
-    for(const [key,c] of this.circles)if(this.time-c.seen>CIRCLE_AGAIN||[...c.at].some(([x,p])=>!x.car.visible||Math.hypot(x.car.pose.position.x-p.x,x.car.pose.position.z-p.z)>CIRCLE_LEFT))this.circles.delete(key);
+    for(const [key,c] of this.circles){
+      // (Back out of its way: on with that one, waved on at first for as long as it takes to begin to.)
+      if(c.first&&c.gives?.yieldTo?.across){c.first.waved=Math.max(c.first.waved??0,6);delete c.first}
+      if(this.time-c.seen>CIRCLE_OVER||[...c.at].some(([x,p])=>!c.tried.has(x)&&(!x.car.visible||Math.hypot(x.car.pose.position.x-p.x,x.car.pose.position.z-p.z)>CIRCLE_LEFT)))this.circles.delete(key);
+    }
   }
   /** Those standing right behind a car, one behind the other. */
   private queueOf(d:Driver,not:readonly Driver[]):Driver[]{
