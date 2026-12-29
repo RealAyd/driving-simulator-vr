@@ -50,7 +50,7 @@
       "starts": [["auchinleck-pedestrian",-299.1,-392.3,0]],
       "endAt": [-390.8,-389.5],
       "quiet": [[-357,-392,26]],
-      "place": {"approach":{"pause":["moving",-319,-394.1],"when":["auchinleck-pedestrian",-357.1,-395.6],"frame":[0,28,2],"state":"On Auchinleck Road."},"held":{"pause":["stop",-340.9,-393],"when":["auchinleck-pedestrian",-356.8,-389.5],"frame":[0,26],"state":"Stopped short of where the pedestrian crossed."}},
+      "place": {"approach":{"pause":["moving",-319,-394.1],"when":["auchinleck-pedestrian",-357.1,-395.6],"frame":[-5,28,2],"state":"On Auchinleck Road."},"held":{"pause":["stop",-340.9,-393],"when":["auchinleck-pedestrian",-356.8,-389.5],"frame":[0,26],"state":"Stopped short of where the pedestrian crossed."}},
       "like": "york-1/jockey-pedestrian"},
     {"id": "kings-right",
       "turn": "right",

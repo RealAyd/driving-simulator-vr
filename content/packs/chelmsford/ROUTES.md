@@ -56,7 +56,7 @@ the Parkway lights; North Avenue is a one-way pair with small roundabouts.
 
 - The test centre's own way in and out (Unit 12 has no gate in the map).
 - Signal phases, give way markings and the exact crossing positions are taken from the map, not surveyed.
-- The app's free-drive centre list still names "Chelmsford (Hanbury Road)": a data job (`content/centres/`).
+- The app's centre list keeps the name "Chelmsford (Hanbury Road)", with Cromar Way's position and postcode since 28 December 2026.
 
 ## Routes 3 and 4 (built 12 December 2026)
 

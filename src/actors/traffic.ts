@@ -313,7 +313,9 @@ const OTHER_STANDING=12;
  */
 // (Step by step down to touch: one already nearer than the first comes no nearer still. With that one alone, a car creeping past, once
 // within it, moved over into the learner's standing car: Worksop 2, Lady Walk.)
-const KEEP_OFF={learner:[.3,.24,.18,.13,.08,.04,0],/** (Edging by the learner.) */edging:[.08,.04,0],/** (Careful.) */edgingCareful:[.28,.24,.18,.13,.08,.04,0],other:[.15,.06],
+// (Both of the learner's lists hold at .28: one edging by in every other step crossed .3 in a step that asked .28, and .28 in one that asked
+// .3 and .24, and was held at neither: .246 m from the learner's standing car. Nottingham Colwick 3, Victoria Road.)
+const KEEP_OFF={learner:[.3,.28,.24,.18,.13,.08,.04,0],/** (Edging by the learner.) */edging:[.08,.04,0],/** (Careful.) */edgingCareful:[.28,.24,.18,.13,.08,.04,0],other:[.15,.06],
   /** From the way a scenario's road user is about to go: it keeps to its path and gives way to no one but the learner,
    * so a car standing a hand's width off that path, or pulling into it just ahead, was run into (Isleworth's bus at
    * Worton Road, Chesterfield, Brentwood, Enfield). */
