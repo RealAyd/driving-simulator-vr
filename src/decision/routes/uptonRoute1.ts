@@ -34,8 +34,9 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the roundabout's island and the bend of the Upton Bypass hide the car coming round until there.)
   'greasby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-585.9,-188.2)},when:{actor:'ring-g-car',at:p(-581.2,-207.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Greasby Road roundabout.'}},
-  'ford-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-201,-380.4)},when:{actor:'ford-pedestrian',at:p(-178.4,-367.5)},frame:{yaw:-25,pitch:44,shift:-4},
-    state:'Approaching the Arrowe Park Road lights on green.'}},
+  // (At the line: the lights are red until they have stepped out, so it came on the move only with nobody ahead of the car there.)
+  'ford-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'stop',at:p(-194.3,-381.4)},lights:'green',when:{actor:'ford-pedestrian',at:p(-178.4,-367.5)},frame:{yaw:-25,pitch:44,shift:-4},
+    state:'Stopped at the Arrowe Park Road lights. They have just turned green.'}},
   // (At the line: the Arrowe Park Road entry curves in to the roundabout, which comes into view only there.)
   'upton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-146.4,56.6)},when:{actor:'ring-s-car',at:p(-163.5,65.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Upton roundabout.'}},
@@ -203,7 +204,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Old Greasby Road at the Arrowe Park Road and Ford Road lights, right over the crossing on to Arrowe Park Road',
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-298.8,-355.4),
-      // (Set going as the car comes up to the lights, so they are on the crossing as it turns, whatever traffic held it up.)
+      // (Set going as the car comes up to the lights, which are red for it until they are on the crossing.)
       starts:[{actor:'ford-pedestrian',at:p(-224.4,-375.4),delay:0}],
       lights:p(-191.2,-381.8),lightsAll:true,
       endAt:p(-177.5,-346.3),
@@ -219,15 +220,13 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','speed-up'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
           neutral:['mirror-left'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
               message:'Signal right in good time so the drivers behind and the people at the crossing know you are turning.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into a turn',
-              message:'Green means go if it is safe: turning, you need a speed you can stop from for anyone still on the crossing in the road you turn into.'}}
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'turn'},

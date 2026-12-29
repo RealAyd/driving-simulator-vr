@@ -5451,5 +5451,12 @@
    "drive-meeting",
    "drive-left-walker"
   ]
+ },
+ "oswestry-5": {
+  "share": 0.63,
+  "known": 1,
+  "challenges": [
+   "shrewsbury-left"
+  ]
  }
 }

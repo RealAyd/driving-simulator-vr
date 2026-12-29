@@ -32,7 +32,7 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
 6. **Ways.** Each prints what is wrong; `PART=1/4` splits it, `OUT=<file>` writes it down, `all` takes every route:
    `node tools/centres/car_line.mjs <ids>` (the learner's whole car in its lane; the planner sees to it, `src/decision/inLane.ts`),
    `node tools/centres/lanes.mjs <ids>` (the lane it is in at each line, of two or more: `src/world/roadLanes.ts`; the map's lanes and arrows
-   are in `content/roadLanes.json`: run `lane_tags.py` after making a scene); road ends closed to cars are in `content/closedEnds.json`: run `closed_ends.mjs`, `--check` says when there are new ones,
+   are in `content/roadLanes.json`: run `lane_tags.py` after making a scene); road ends closed to cars are in `content/closedEnds.json`: run `closed_ends.mjs`, `--check` says when there are new ones; those that join a real road, not looked into yet, are in `closed_ends_join.json`, by place,
    `node tools/centres/banned_turns.mjs <ids|all>` (turns the map says are banned, no way may make one; `--fetch` and then `--app` after making a scene or a centre: `--app` writes what mock tests and the free drive's guide leave out;
    what it finds stays out of the repository, which is public),
    the same as it is really driven: `DRIVEN=<ids> OUT=<folder> … drivenLine.test.ts`, then `car_line.mjs <ids> --driven <folder>`
@@ -93,9 +93,9 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
 ## A mock test on a bigger map
 
 A centre's own map (`public/centres`, 700 m square) can be too small for a mock test. `content/centreMaps.json` says which of its
-sets' scenes its mock test and free drive are on instead, and where they start (`src/generator/centreMaps.ts`); lessons stay on its own.
+sets' scenes its mock test and free drive are on instead, and where they start (`src/generator/centreMaps.ts`), or, with no scene, only another start on its own; lessons stay on its own.
 `node tools/centres/centre_maps.mjs --short` lists centres still short; `… centre_maps.mjs "<name>" --out <file>`, then
 `--merge <file>`, works one out. After changing one of those scenes, or how a mock test is planned: `centreMaps.test.ts`.
 Then drive it whole: `MOCK="<name>" SEEDS=1,2,3 … vitest.stress.config.ts tests/stress/mockTests.test.ts`. Left on their own maps on
-purpose: Norwich (Peachman Way) and Lairg (on the sets' scenes the car and an oncoming one stood face to face in a narrow street, Palgrave
-Road and Laundry Road, on every seed of six) and Nottingham (Colwick) (its nearest start for a whole test is half a kilometre off).
+purpose: Norwich (Peachman Way) (on its set's scene cars stand face to face in one-lane streets that branch, Palgrave Road, for a minute; Lairg's,
+which do not branch, are free since nobody goes in while the learner comes out: Traffic.learnerComesThrough) and Nottingham (Colwick) (its nearest start for a whole test is half a kilometre off).

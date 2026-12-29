@@ -164,8 +164,8 @@ describe('a question that says the lights are green comes once they are',()=>{
     expect(q?.lights).toBe('green');
     expect(q!.walked).toBeLessThan(4);
   });
-  it('and on the way up to them, the car still on the move (Tottenham 1, Wilbury Way)',()=>{
-    const [q]=greenAsked('tottenham-1','wilbury-crossing','approach',176);
+  it('and on the way up to them, the car still on the move (Grantham 2, Wharf Road)',()=>{
+    const [q]=greenAsked('grantham-somerby-2','wharf-road-lights','approach',176);
     expect(q?.lights).toBe('green');
     expect(q!.speed).toBeGreaterThan(1.5);
   });
