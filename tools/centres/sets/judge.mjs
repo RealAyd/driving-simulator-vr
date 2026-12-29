@@ -187,7 +187,7 @@ export async function driven(K,route,how){
   const seed=how==='plain'?undefined:how==='skip'?4:+how;if(Number.isNaN(seed))throw new Error(`${how}: no such drive (plain, alone, skip, or a traffic pattern's number)`);
   const traffic=how==='plain'?0:30,rules={traffic:traffic>0,skip:how==='skip',lines:linesIn(K,place)};let asked=0,cut=false;
   const wrong=s=>{const now=s.wrong||s.closest<=2.2||s.closestTraffic<=.25||s.longestStand>=47||s.pauses.slice(asked).some(p=>pauseWrong(K,p,true,path,as,rules.lines).length);asked=s.pauses.length;return cut=!!now};
-  const r=await D.drive({},null,traffic,seed,as,how==='skip',traffic?wrong:undefined);
+  const r=await D.drive({},null,traffic,seed,as,how==='skip',undefined,traffic?wrong:undefined);
   if(how==='plain')K.waits=longWaits(r.pauses.map(p=>({id:p.at.challenge.id,t:p.t})),r.driven);
   const found=drivenWrong(K,r,as,path,{...rules,cut});if(cut&&!found.length)throw new Error(`${how}: ended early, and nothing is wrong`);
   // (Lowestoft 4, Leicester Wigston 3: a stream past cars parked just past a junction held the learner there. `parked`: build.mjs takes them away.)

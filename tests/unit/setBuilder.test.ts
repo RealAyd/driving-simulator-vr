@@ -60,8 +60,8 @@ describe('the set builder',()=>{
     expect(at('stands 50 s: 540 s (-735, 938.5) held by traffic traffic-6').some(p=>p.x<-745)).toBe(false);
   },120_000);
   it('has the third exit of a roundabout and the fourth, from one give way line, as one question (Lichfield 4)',async()=>{
-    const {askOf,sameAsk}=await node('../../tools/centres/sets/number.mjs'),{readFileSync}=await node('node:fs'),read=(f:string)=>JSON.parse(readFileSync(`content/sets/${f}.json`,'utf8')) as {challenges:Array<{id:string;title:string;turn?:string;place:Record<string,{pause:[string,number,number]}>}>};
-    const asks=(f:string)=>read(f).challenges.map(c=>{const [,x,z]=Object.values(c.place).at(-1)!.pause;return {id:c.id,...askOf(c,{x,z})}}),three=asks('lichfield-3'),four=asks('unchecked/lichfield-4');
+    const {askOf,sameAsk}=await node('../../tools/centres/sets/number.mjs'),{readFileSync}=await node('node:fs'),read=(f:string)=>JSON.parse(readFileSync(`${f}.json`,'utf8')) as {challenges:Array<{id:string;title:string;turn?:string;place:Record<string,{pause:[string,number,number]}>}>};
+    const asks=(f:string)=>read(f).challenges.map(c=>{const [,x,z]=Object.values(c.place).at(-1)!.pause;return {id:c.id,...askOf(c,{x,z})}}),three=asks('content/sets/lichfield-3'),four=asks('tools/centres/sets/cases/lichfield-4');
     expect(four.flatMap(a=>three.filter(b=>sameAsk(a,b)).map(b=>`${a.id}, ${b.id}`))).toEqual(['friary-roundabout, sainte-foy-roundabout']);
     // (A car from the left is another question than one from the right; so is a cyclist.)
     const c={title:'Emerging, right turn',turn:'right'},at={x:0,z:0};expect(sameAsk(askOf(c,at),askOf(c,at))).toBe(true);expect(sameAsk(askOf(c,at),askOf(c,at,'car',true))).toBe(false);expect(sameAsk(askOf(c,at),askOf(c,at,'cyclist'))).toBe(false);

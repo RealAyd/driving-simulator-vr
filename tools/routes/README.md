@@ -39,7 +39,7 @@ Positions are scene metres (x east, z south), kept to 0.1 m. What each field mea
   "challenges": [{
     "id": "leave-test-centre", "turn": "right", "title": "Emerging, right turn", "where": "…", "instruction": "…",
     "instructAt": [-800, -631],
-    "starts": [["leave-car", -800, -631, 0]],    // road user, x, z, delay
+    "starts": [["leave-car", -800, -631, 0]],    // road user, x, z, delay (below 0: at once, that many seconds further back)
     "endAt": [-790, -700],
     "quiet": [[-830, -646, 14]],                 // x, z, radius
     "place": {                                   // one for each stage of the marking

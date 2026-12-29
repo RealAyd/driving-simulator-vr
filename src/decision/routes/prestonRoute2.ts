@@ -56,6 +56,8 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Way west and into Chain Caul Road.
   through:pts([[-950,282],[-1112,177],[-818,36],[-379,-38],[344,-62],[600,-45],[851,40],[745,41],[566,-28],[316,97],[122,99],[-56,115],
     [-215,38],[-503,142],[-616,200]]),
+  // Nelson Way's end at Riversway, from before the car comes round to it: two everyday cars met there nose to nose, and all of Nelson Way stood behind them.
+  clear:[{x:-1111,z:118,radius:22,from:p(-950,282),to:p(-1111,118)}],
   // Pulled in to the kerb on Mariners Way (no cars parked along it: room for the cyclist to pass).
   shifts:[{from:p(-141.1,32.3),to:p(-143.7,27),left:-.6},{from:p(280.7,99.9),to:p(249.7,101.4),left:.35}],
   actors:[

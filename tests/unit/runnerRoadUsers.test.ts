@@ -57,6 +57,47 @@ describe('road users a question is about',()=>{
     expect(most).toBeLessThan(mark);
   });
 
+
+  /** A question at the line at z -100, "go" once the first of two has got to `mark` on its way across from the right, 4 m beyond the line. */
+  function two(mark:number,second:{path:P[];at:(first:number)=>number|null;from:number;mark?:number}){
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...q}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z}),over=[{x:200,z:-104},{x:-200,z:-104}];
+    const st=q.stages.at(-1)!,{when:__,lights:___,...place}=q.place[st.id]!,def=(id:string,path:P[])=>({id,name:id,colour:'#15803d',speed:10,path});
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[def('first',over),def('second',second.path)],challenges:[{...q,stages:second.mark===undefined?[st]:[st,{...st,id:'next'}],instructAt:at(-20),endAt:at(-150),quiet:[],
+      place:{[st.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'first',at:{x:200-mark,z:-104}}},...(second.mark===undefined?{}:{next:{...place,pause:{kind:'stop' as const,at:at(-100)},when:{actor:'second',at:{x:second.path[0]!.x+second.mark,z:-107}}}})},starts:[{actor:'first',at:at(-20),delay:0},{actor:'second',at:at(-20),delay:0}]}]};
+    const own=(path:P[],travelled:number)=>({started:true,present:true,travelled,speed:10,pace:null as number|null,path,pose:{position:{x:0,y:0,z:0},heading:0},setTiming:still,reset:still});
+    const first=own(over,100),other=own(second.path,second.from);let least=Infinity;
+    const step=(x:ReturnType<typeof own>)=>{const want=Math.min(10,x.pace??10);x.speed+=Math.max(-1.5/60,Math.min(2/60,want-x.speed));x.travelled+=x.speed/60};
+    const place_=(x:ReturnType<typeof own>)=>{const [a,b]=x.path as [P,P],l=Math.hypot(b.x-a.x,b.z-a.z),k=x.travelled/l;x.pose.position={x:a.x+(b.x-a.x)*k,y:0,z:a.z+(b.z-a.z)*k}};
+    place_(first);place_(other);
+    const r=drive(route,line(at(0),at(-400),40),{first,second:other},st.id,60,undefined,()=>{
+      step(first);const put=second.at(first.travelled);if(put===null)step(other);else other.travelled=put;
+      place_(first);place_(other);least=Math.min(least,first.travelled-other.travelled);
+    });
+    return {...r,first,other,least};
+  }
+  // Brentwood 2, Kavanaghs Road: the learner late, the red car was held for it, the blue van behind it was not, and drove into the learner's car after "clear".
+  it('the second of two coming one behind the other is held with the first, and stays as far behind it',()=>{
+    const r=two(140,{path:[{x:200,z:-104},{x:-200,z:-104}],from:70,at:()=>null});
+    expect(r.asked).toBe(true);
+    expect(r.first.travelled).toBeLessThan(150);
+    expect(r.least).toBeGreaterThan(28);
+  });
+  // Gillingham 1, leaving the test centre: the learner 10 s late, the car from the left had gone by, and all three questions were asked at once.
+  it('nor does the one asked about next, from the other side, go by while the first is held',()=>{
+    const r=two(140,{path:[{x:-200,z:-107},{x:200,z:-107}],from:60,at:()=>null,mark:140});
+    expect(r.asked).toBe(true);
+    expect(r.first.travelled).toBeLessThan(150);
+    // (40 m to go to its point as the first had none: as far behind as at the start.)
+    expect(140-r.other.travelled).toBeGreaterThan(35);
+  });
+  it('"clear" is not asked with another of the question\'s own a few seconds from the car\'s way',()=>{
+    // (From the left, 2.5 s after the first has gone by.)
+    const r=two(210,{path:[{x:-200,z:-104},{x:200,z:-104}],from:0,at:first=>first-35});
+    expect(r.asked).toBe(true);
+    const to=200-r.other.travelled;
+    expect(to<-2||to>50,`${to.toFixed(0)} m from the car's way`).toBe(true);
+  });
+
   // Brentwood 1, Queen's Road (the car's speed every half second, as traced but for half a second longer at the most): a cyclist ahead of it pulled on for a moment and slowed again,
   // the car with it. The oncoming car a question on the move is about hurried to keep up, could not slow as fast, and was 2.2 m past its point.
   it('has not hurried past its point when the car, behind everyday traffic, speeds up for a moment and slows again',()=>{
@@ -175,7 +216,7 @@ describe('road users a question is about',()=>{
     const all=[other('in-its-way',on),other('beside-it',{x:on.x+right.x*3.4,z:on.z+right.z*3.4})];
     const user={started:true,present:true,travelled:0,speed:0,path:def.path,pose:{position:{x:def.path[0]!.x,y:0,z:def.path[0]!.z},heading:0},setTiming:still,reset:still};
     const start={x:from.start.x,z:from.start.z},stop=c.place['line']!.pause.at;
-    drive({...from,start:{...start,headingDeg:0},challenges:[c]},[...line(start,c.instructAt,6),...line(c.instructAt,stop,6).slice(1)],{[def.id]:user},'line',20,()=>all,undefined,(id,inView)=>{sent.push(id);expect(inView,'never gone in view').toBe(false)});
+    drive({...from,start:{...start,headingDeg:0},actors:from.actors.map(a=>a.id==='blue-car'?{...a,path:[{x:59.7,z:-457.7},...a.path]}:a),challenges:[c]},[...line(start,c.instructAt,6),...line(c.instructAt,stop,6).slice(1)],{[def.id]:user},'line',20,()=>all,undefined,(id,inView)=>{sent.push(id);expect(inView,'never gone in view').toBe(false)});
     expect(sent).toEqual(['in-its-way']);
     // (Not one in the car's mirrors, 45 m behind it: nobody sees it go.)
     const back=line(start,stop,6),h=Math.hypot(back[1]!.x-start.x,back[1]!.z-start.z),behind={x:start.x-(back[1]!.x-start.x)/h*45,z:start.z-(back[1]!.z-start.z)/h*45},seen:string[]=[];
@@ -194,7 +235,7 @@ describe('road users a question is about',()=>{
     const user={started:true,present:true,travelled:gone-12,speed:0,path:def.path,pose:{position:{x:on.x-go.x*12,y:0,z:on.z-go.z*12},heading:0},setTiming:still,reset:still};
     const sent=(side:number,why:string)=>{
       const ids:string[]=[];
-      drive({...from,start:{...start,headingDeg:0},challenges:[c]},[...line(start,c.instructAt,6),...line(c.instructAt,stop,6).slice(1)],{[def.id]:user},'line',4,
+      drive({...from,start:{...start,headingDeg:0},actors:from.actors.map(a=>a.id==='blue-car'?{...a,path:[{x:59.7,z:-457.7},...a.path]}:a),challenges:[c]},[...line(start,c.instructAt,6),...line(c.instructAt,stop,6).slice(1)],{[def.id]:user},'line',4,
         ()=>[{id:'traffic-4',x:on.x+right.x*side,z:on.z+right.z*side,heading:Math.atan2(-right.x,right.z),speed:0,halfWidth:.9,halfLength:2.2,why}],undefined,id=>ids.push(id));
       return ids.length>0;
     };
@@ -847,15 +888,16 @@ describe('road users a question is about',()=>{
   });
 
   it('the second car waited for at a line comes when the first has gone by (Isleworth 1, Fleming Way: both came at once)',()=>{
-    const from=ALL_ROUTES.find(r=>r.id==='isleworth-fleming-way-1')!,c=from.challenges[0]!,due:Record<string,number>={};
+    // (As it was there: both set off as the learner does, the blue car from the far end of the road. It now waits for the learner to come to the line, nearer by.)
+    const from=ALL_ROUTES.find(r=>r.id==='isleworth-fleming-way-1')!,is=from.challenges[0]!,c={...is,starts:is.starts.map(s=>({...s,at:is.instructAt,delay:s.actor==='blue-car'?0:s.delay}))},due:Record<string,number>={};
     const user=(id:string,mark:P)=>{
-      const def=from.actors.find(a=>a.id===id)!;
+      const now=from.actors.find(a=>a.id===id)!,def=id==='blue-car'?{...now,path:[{x:59.7,z:-457.7},...now.path]}:now;
       let to=0,best=Infinity,s=0;
       def.path.forEach((p,i)=>{if(i)s+=Math.hypot(p.x-def.path[i-1]!.x,p.z-def.path[i-1]!.z);const d=Math.hypot(p.x-mark.x,p.z-mark.z);if(d<best){best=d;to=s}});
       return {started:false,present:true,travelled:0,path:def.path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:still,startFrom:(at:number)=>{due[id]=(to-at)/def.speed}};
     };
     const start={x:from.start.x,z:from.start.z},stop=c.place['line']!.pause.at;
-    drive({...from,start:{...start,headingDeg:0},challenges:[c]},[...line(start,c.instructAt,6),...line(c.instructAt,stop,6).slice(1)],
+    drive({...from,start:{...start,headingDeg:0},actors:from.actors.map(a=>a.id==='blue-car'?{...a,path:[{x:59.7,z:-457.7},...a.path]}:a),challenges:[c]},[...line(start,c.instructAt,6),...line(c.instructAt,stop,6).slice(1)],
       {'worton-car':user('worton-car',c.place['line']!.when!.at),'blue-car':user('blue-car',c.place['left']!.when!.at)},'line',25);
     const delay=(id:string)=>c.starts.find(s=>s.actor===id)!.delay;
     expect(due['blue-car']!+delay('blue-car')-due['worton-car']!-delay('worton-car')).toBeGreaterThan(4);

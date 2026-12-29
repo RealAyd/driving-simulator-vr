@@ -57,3 +57,29 @@ test('G82: where the bigger map does not come, the centre opens on its own, and 
   await driving(page);
   expect((await read(page,'examiner()')).steps.length).toBeGreaterThanOrEqual(5);
 });
+
+test('G82: a centre whose own map is enough from another start has its mock test from there, its lessons from its own (Mallusk)',async({page})=>{
+  test.setTimeout(900_000);
+  const errors:string[]=[],scenes:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{if(/\/scenes\/.*\.json\.gz$/.test(new URL(r.url()).pathname))scenes.push(r.url())});
+  await page.addInitScript(keys);
+  await page.addInitScript(()=>localStorage.setItem('dp-centre',JSON.stringify({label:'Mallusk test centre',lat:54.67524,lon:-5.98482,testCentre:true,centre:'Mallusk'})));
+  await page.goto('./?go=test/mallusk&tiles=0&routeSeed=1');
+  const at=async(kind:string)=>{
+    await expect(page.locator('#exercise-title')).toHaveText(`Mallusk test centre (${kind})`,{timeout:300_000});
+    await expect(page.locator('#busy')).toBeHidden({timeout:200_000});
+    const {x,z}=(await read(page,'vehicle()')).position;return [x,z] as [number,number];
+  };
+  const far=(a:[number,number],b:[number,number])=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const start=await at('mock test');
+  await page.click('[data-run=lesson]');
+  expect(far(await at('lesson'),start)).toBeGreaterThan(50);
+  await page.click('[data-run=test]');
+  expect(far(await at('mock test'),start)).toBeLessThan(.1);
+  await page.click('#start-practice');
+  await driving(page);
+  expect((await read(page,'examiner()')).steps.length).toBeGreaterThanOrEqual(5);
+  expect(scenes).toEqual([]);
+  expect(errors).toEqual([]);
+});

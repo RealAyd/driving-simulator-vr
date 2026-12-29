@@ -105,7 +105,6 @@ import {lookDone,sweepFor,sweepKind,sweepPlan,type SweepUser} from '../cockpit/l
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
 import {DriverHead,SHOULDER_POINTS} from '../cockpit/seat';
 import {warmUp} from '../engine/warm';
-import {FirstDraws,TinyPicture,inPicture} from '../engine/firstDraws';
 import {applyPose,configureScene,groundAt,onGround,setGround} from '../engine/babylonAdapter';
 import {Camera,Engine,FreeCamera,Matrix,Quaternion,Scene,TransformNode,Vector3} from '../engine/babylon';
 import {BodyMotion} from '../cockpit/bodyMotion';
@@ -331,12 +330,7 @@ export async function boot():Promise<void>{
   /** The pictures of the street drawn so far; and until each mirror has had its turn since the `from`th (a second at most: none are
    * drawn in a hidden tab), so that a loading card never goes from in front of the place before. */
   let pictures=0;
-  const whole=async(first:{readonly share:number},seen:(share:number)=>void)=>{
-    for(let end=performance.now()+3000,was=0;firstDraws.on&&performance.now()<end&&!document.hidden;await drawn())if(first.share>was){seen((was=first.share)*FIRST);end=performance.now()+3000}
-    firstDraws.stop();still.ask();
-    const from=pictures;
-    for(const end=performance.now()+1000;pictures-from<quality.mirrorUpdateInterval&&performance.now()<end;){seen(FIRST+(1-FIRST)*(pictures-from)/quality.mirrorUpdateInterval);await drawn()}
-  };
+  const whole=async(from:number,seen:(share:number)=>void)=>{for(const end=performance.now()+1000;pictures-from<quality.mirrorUpdateInterval&&performance.now()<end;){seen((pictures-from)/quality.mirrorUpdateInterval);await drawn()}};
   /** The work is so much of the bar, the first pictures the rest: the first of all takes a slow phone seconds. It comes to 100% as the card goes. */
   const TO_DRAW=92;
   /** What waits for the loading screen to go, in turn. */
@@ -348,7 +342,7 @@ export async function boot():Promise<void>{
     await report(1);
     try{
       const result=await work((percent,step)=>report(percent*TO_DRAW/100,step));
-      const first=firstDraws.begin();await report(TO_DRAW);await whole(first,share=>void report(TO_DRAW+(100-TO_DRAW)*share));void report(100);
+      still.ask();const from=pictures;await report(TO_DRAW);await whole(from,share=>void report(TO_DRAW+(100-TO_DRAW)*share));void report(100);
       return result;
     }finally{busyBox.hidden=true;clock.hold('loading',false);for(const f of whenShown.splice(0))f()}
   };
@@ -481,8 +475,6 @@ export async function boot():Promise<void>{
 
   installNightLight();installWetAndWhite();
   const scene=new Scene(engine);
-  /** What the first picture shows is drawn a thing at a time before it (firstDraws.ts): so much of the wait for it. */
-  const firstDraws=new FirstDraws(new TinyPicture(scene,engine)),FIRST=.8;
   configureScene(scene);
   // Day or night, dry or rain: from the address (?time=night, ?weather=rain), else the driver's own choice, else by day
   // (driving tests are) and dry or raining as it is now where the drive is (?weather=live asks for that even under test automation, which otherwise drives in
@@ -592,7 +584,7 @@ export async function boot():Promise<void>{
    * every set of a test centre has the same place id, and each has streets, signs and parked cars of its own. */
   const openedFor=new Map<string,unknown>();
   /** The test centres opened that have a bigger map (generator/centreMaps.ts), by place, and whether they stand on it now. */
-  const mappedCentres=new Map<string,{request:import('../generator/area').AreaRequest;onMap:boolean}>();
+  const mappedCentres=new Map<string,{request:import('../generator/area').AreaRequest;moved:boolean}>();
   let builtFor:unknown=place.id,builds=0;
   /** Building a place, in stages: [percent done, what comes next] after each (the loading screen shows them). */
   function* locationStages(id:string):Generator<void|[number,string?],void,void>{
@@ -1403,6 +1395,7 @@ export async function boot():Promise<void>{
         const answer=(text:string)=>{viewerTellMe=null;hideQuestion();examiner!.answerTellMe(text)};
         viewerTellMe={q,choices:tellMeChoices(q,testSeed),chosen:null,answer};
         askTellMe(q,testSeed,answer);
+        tipAside();
       },
       say:text=>{examinerVoice.say(text);hud.setTask(text)},onComplete:()=>finishTest(),
       onPlan:()=>{const path=lanesOf(examiner!.legs);if(path.length>1)routeAssist?.setPath(path,vehicle.pose);routeAssist?.setReversePath(null)},
@@ -2505,21 +2498,23 @@ export async function boot():Promise<void>{
 
   // ---- One control tip at the start of every drive (not on resuming from pause) ----
   let tipText='',tipTimer=0,lastState=session.state;
-  const tipInput=():TipInput=>viewer.active&&viewerMode==='driving'?'headset':controllerState?.connected&&!viewer.active?'gamepad'
+  const tipInput=():TipInput=>viewer.active&&viewerMode==='driving'?'headset':padOnScreen()?'gamepad'
     :quality.id==='phone'||matchMedia('(pointer: coarse)').matches?'touch':'keyboard';
   const controllerNames=():ControllerNames=>({accelerate:describeBinding(controller.bindings.accelerate),brake:describeBinding(controller.bindings.brake),
     signalLeft:describeBinding(controller.bindings['signal-left']),signalRight:describeBinding(controller.bindings['signal-right']),
     pause:describeBinding(controller.bindings.pause),recentre:describeBinding(controller.bindings.recentre),view:extraBinding('view')?controlName('view'):null});
   const hideTip=()=>{clearTimeout(tipTimer);byId('hud-tip').hidden=true};
+  /** A question opens where the tip is: the same tip comes back once it is answered. */
+  const tipAside=()=>{if(!byId('hud-tip').hidden){hideTip();tipTimer=window.setTimeout(()=>showTip(),1500)}};
   const showTip=(tries=0)=>{
-    // (Not in a decision test nor while watching: the car drives itself and no control is used.)
-    if(session.state!=='running'||decision||watching)return;
+    // (Not in a decision test nor while watching: the car drives itself and no control is used. Nor in a guided introduction, which shows the controls one by one.)
+    if(session.state!=='running'||decision||watching||parkedOnly())return;
     // (Nor behind the loading screen: its seconds would be up on a slow phone before it could be read.)
     if(!busyBox.hidden){tipTimer=window.setTimeout(()=>showTip(tries),200);return}
     // Not over the tour (it shows every control) or a Tell me question: after it, or not at all.
     if(tutorial.active||!byId('hud-question').hidden){if(tries<20)tipTimer=window.setTimeout(()=>showTip(tries+1),1500);return}
     const input=tipInput();
-    tipText=nextTip(input,steeringNow(),input==='gamepad'||input==='headset'?controllerNames():undefined);
+    tipText||=nextTip(input,steeringNow(),input==='gamepad'||input==='headset'?controllerNames():undefined);
     byId('hud-tip-text').textContent=tipText;
     // (In the headset it is on the start panel instead.)
     byId('hud-tip').hidden=viewer.active;
@@ -2864,8 +2859,8 @@ export async function boot():Promise<void>{
     if(!shownKey)return;
     const back=byId('exercise-back').textContent,centre=mappedCentres.get(shownKey);
     driveMode=b.dataset['run'] as typeof driveMode;
-    // (A lesson there is on other streets than the mock test and the free drive.)
-    if(centre&&centre.onMap===(driveMode==='lesson'))void openArea(centre.request).then(id=>{if(id)byId('exercise-back').textContent=back});
+    // (A lesson there is on other streets than the mock test and the free drive, or starts elsewhere.)
+    if(centre&&centre.moved===(driveMode==='lesson'))void openArea(centre.request).then(id=>{if(id)byId('exercise-back').textContent=back});
     else{showExercise(shownKey);byId('exercise-back').textContent=back}
   });
   // ---- Drive: the learner's test centre (kept on this device), then its mock test, free drive and Scenarios ----
@@ -3207,15 +3202,15 @@ export async function boot():Promise<void>{
       onScene?.catch(()=>{/* said below, with the map's own */});
       return await withLoading(request.label?`Building the streets round ${request.label}…`:'Building the streets…',async rep=>{
         const b=await buildArea({...request,...(map?{map}:{})},(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
-        const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
+        const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b,moved=b.onMap||!!map&&!map.scene;
         const routes=onScene?await onScene:[];
         await paced(finishSteps(l,{scene:request.scene,routes,sea:b.sea,passing:!!request.scene||b.onMap}));
         if(b.sea)seas.set(l.id,b.sea);else seas.delete(l.id);
         if(!request.scene)await paced(clearSteps(l));
         locations.set(l.id,l);
         // (Staged for no set, as the picture tools do: always built.)
-        openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene??(b.onMap?map!.scene:undefined),request.lat,request.lon])));
-        if(centreMap(request.centre))mappedCentres.set(l.id,{request,onMap:b.onMap});else mappedCentres.delete(l.id);
+        openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene??(moved?map!.scene??'start':undefined),request.lat,request.lon])));
+        if(centreMap(request.centre))mappedCentres.set(l.id,{request,moved});else mappedCentres.delete(l.id);
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);
         scenarios.set(lessonScenario.id,lessonScenario);
@@ -4406,7 +4401,6 @@ export async function boot():Promise<void>{
         }
       }
     }
-    if(firstDraws.on&&!viewer.active&&!xr.active){firstDraws.step(()=>inPicture(scene,camera,mirrors));perfOverlay?.end();return}
     if(!draw){perfOverlay?.end();return}
     if(!moving)still.drew(performance.now(),seenFrom,covered);
     scene.render();pictures++;

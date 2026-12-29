@@ -48,6 +48,8 @@ export const PWLLHELI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:-4.5,z:14,headingDeg:77},
   through:pts([[-19,-171],[25,-416],[117,-504],[189,-666],[131,-838],[-145,-722],[-370,-639],[-293,-659],[-84,-690],[-5,-752],[159,-840],[352,-828],[397,-802],[415,-752],[467,-629],[588,-355],[682,-142],[538,-56],[199,30],[25,37],[0,13]]),
   shifts:[{from:p(-8.2,-108.2),to:p(-13.3,-132.7),left:.5}],
+  // (The way in to the mini-roundabout: a bus and a car ahead of the learner's stood on it, in the way of the question's own car.)
+  clear:[{x:125,z:-517,radius:22,from:p(-19.7,-167.1),to:p(134.1,-556.7)},{x:103,z:-491,radius:18,from:p(-19.7,-167.1),to:p(134.1,-556.7)}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ffordd-caerdydd-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(FFORDD_CAERDYDD_MINI_CAR)},
