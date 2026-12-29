@@ -28,8 +28,8 @@ if(process.argv[5]==='round'){
 if(process.argv[5]==='watch'){
   // (`name@commit`: on that version too, after it, on the same machine: with its src, all else as it is.)
   const [spec,...others]=(process.argv[3]||'watch').split('@'),go='npx playwright test zz-watch';
-  // (Several, `name@commit@commit`: one after the other.)
-  const cmd=`cp "$RUNNER_TEMP/final-pass/${spec}.spec.ts" tests/browser/zz-watch.spec.ts && ${go}; one=$?; `+others.map(o=>`echo "at ${o.slice(0,9)}, from here on"; git fetch -q --depth 1 origin ${o} && rm -rf src && git checkout -q FETCH_HEAD -- src && npx vite build --config sim/vite.config.ts >/dev/null && ${go}; `).join('')+'exit $one';
+  // (Several, `name@commit@commit`: one after the other; `commit~name`: with patches/name.patch.)
+  const cmd=`cp "$RUNNER_TEMP/final-pass/${spec}.spec.ts" tests/browser/zz-watch.spec.ts && ${go}; one=$?; `+others.map(o=>o.split('~')).map(([o,patch])=>`echo "at ${o.slice(0,9)}${patch?` with ${patch}`:''}, from here on"; git fetch -q --depth 1 origin ${o} && rm -rf src && git checkout -q FETCH_HEAD -- src && ${patch?`git apply "$RUNNER_TEMP/final-pass/patches/${patch}.patch" && `:''}npx vite build --config sim/vite.config.ts >/dev/null && ${go}; `).join('')+'exit $one';
   console.log(JSON.stringify([{name:'watch',browser:true,run:[{tool:'watch',cmd}]}]));process.exit(0);
 }
 // (`try` for the others: a set's question with its `laneClear` and without, in more patterns, and its six checks. The routes as set:challenge.)

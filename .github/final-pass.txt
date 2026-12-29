@@ -1,5 +1,5 @@
 commit 78a3b25924b7cae21c92001ac86d617341b627cd
-routes setcard@449e171286fda85e5579d39e09cd099a6cc01d0f
+routes stages@78a3b25924b7cae21c92001ac86d617341b627cd~nofirst@449e171286fda85e5579d39e09cd099a6cc01d0f
 others watch
 machines 1
-note how long the loading screen is up for a first and a big set, final and then live (try)
+note where the loading time goes: the final version, the same without the first drawings, live (beside)

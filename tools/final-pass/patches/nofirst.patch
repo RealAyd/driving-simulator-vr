@@ -1,0 +1,15 @@
+diff --git a/src/engine/firstDraws.ts b/src/engine/firstDraws.ts
+index 0fd7539c3..9d8066079 100644
+--- a/src/engine/firstDraws.ts
++++ b/src/engine/firstDraws.ts
+@@ -26,8 +26,8 @@ export class FirstDraws<T extends Thing>{
+ 
+   /** From now on each frame is a `step`, until all are drawn. The share of them done, as it goes. */
+   begin():{readonly share:number}{
+-    this.on=true;this.queue=null;this.later=[];this.all=0;this.few=1;this.from=performance.now();
+-    const all=()=>this.queue?this.all?1-(this.queue.length+this.later.length)/this.all:1:0;
++    this.on=false;this.queue=null;this.later=[];this.all=0;this.few=1;this.from=performance.now();
++    const all=()=>!this.on?1:this.queue?this.all?1-(this.queue.length+this.later.length)/this.all:1:0;
+     return {get share(){return all()}};
+   }
+   stop():void{this.on=false;this.queue=null;this.later=[]}
