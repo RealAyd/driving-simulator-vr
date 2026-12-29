@@ -43,3 +43,15 @@ it('one that lets the learner by goes when the learner, on a bend, stands for on
   }
   expect(gone).toBeLessThan(20);
 },60_000);
+
+/** Durham 2: side by side at a junction, the two going opposite ways, the learner's car askew. On from there its corner came a hand's width nearer: it stood 69 s. */
+it('one beside the learner\'s standing car, held off it, moves over and goes by',()=>{
+  const out:string[]=[];
+  for(const turned of [-.18,-.14,-.1])for(const over of [.8,.9,1,1.1]){
+    const {traffic,put,drivers:[one],learner}=staged(1,p=>p.x<-14,turned) as unknown as {traffic:Traffic;put:(d:Driver,to:(l:Driver['leg'])=>boolean,x:number,over?:number,narrow?:boolean)=>void;drivers:[Driver];learner:{pose:{position:{x:number}}}};
+    put(one,l=>!west(l),learner.pose.position.x-1,over,true);let gone=60;
+    for(let t=0;t<60&&gone===60;t+=1/60){traffic.fixedUpdate(1/60);if(one.car.pose.position.x>learner.pose.position.x+6)gone=t}
+    if(gone>20)out.push(`${turned} ${over}: ${gone.toFixed(0)} ${one.why}`);
+  }
+  expect(out).toEqual([]);
+},60_000);
