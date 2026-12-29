@@ -39,8 +39,9 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the buildings on the corner hide Church Road to the left until there.)
   'church-end-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(375.3,209.3)},when:{actor:'burroughs-van',at:p(404.9,223.2)},frame:{yaw:60,pitch:40,shift:4},
     state:'At the end of Church End.'}},
-  'aerodrome-left':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-153.7,-74)},when:{actor:'aerodrome-pedestrian',at:p(-158.1,-120.4)},frame:{yaw:10,pitch:40,shift:4},
-    state:'Approaching the Aerodrome Road lights on green, in the left lane.'}},
+  // (At the line: the lights are red until they have stepped out, so it came on the move only with nobody ahead of the car there.)
+  'aerodrome-left':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-148.9,-84.6)},lights:'green',when:{actor:'aerodrome-pedestrian',at:p(-158.1,-120.4)},frame:{yaw:10,pitch:40,shift:4},
+    state:'Stopped at the Aerodrome Road lights, in the left lane. They have just turned green.'}},
   // (At the line, as the Beverley roundabout at Morden: the car coming round is in view only from there.)
   'gpw-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1014.9,-466.2)},when:{actor:'gpw-car',at:p(-1003,-492.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Grahame Park Way roundabout.'}},
@@ -401,7 +402,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','slow-down'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
           neutral:['mirror-right'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
@@ -409,9 +410,9 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
               message:'Signal left in good time on a fast road, so the traffic behind you knows you are slowing to turn.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left'],['mirror-interior','mirror-left','signal-left','slow-down']],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'centre'},
-          explain:'Interior and left mirrors, then signal left, in good time on a 50 mph road.'
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
