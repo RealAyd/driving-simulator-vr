@@ -612,6 +612,8 @@ const PARKED_NEAR=75,PARKED_AGAIN=15;
 const FAR_OFF=48;
 /** The least of a road left to drive between the edges of the junctions at its ends (metres). */
 const STUB=1;
+/** A road that leads nowhere has no room for a second car to stand clear of the junction if it is shorter than this (metres). */
+const LOOSE_END=40;
 /** A road narrower than this (half its width, metres) is single track: two cars cannot pass on it. */
 const SINGLE_TRACK=2.2;
 /** How hard traffic slows for a give way or STOP line ahead (m/s²). */
@@ -1376,7 +1378,7 @@ export class Traffic implements SimModule{
       // (Nor into a dead end too short to stand in: parked there, its back was across the road it came off, for good.)
       if(roadLength(e.road)<STANDING_ROOM&&!this.waysOn(this.probe(e.road,e.dir),kind).length||this.leadsBack(e.road,e.dir,road))continue;
       // (Nor into a cul-de-sac behind another: it would stand in the mouth of it, behind the one parked at its end.)
-      if((this.rand()<.3||back)&&this.turnBanned(road,dir,e.along,e)!==true&&(this.keepsGoing(e.road,e.dir)||!this.drivers.some(o=>o.car.visible&&o.leg.road===e.road))){a1=e.along;exit={road:e.road,dir:e.dir};break}
+      if((this.rand()<.3||back)&&this.turnBanned(road,dir,e.along,e)!==true&&(this.keepsGoing(e.road,e.dir)||!this.drivers.some(o=>o.car.visible&&o.leg.road===e.road))&&!this.looseTaken(e.road,e.dir)){a1=e.along;exit={road:e.road,dir:e.dir};break}
     }
     // Where the road's own end leads nowhere and is only a few metres on, by the last side road off it that does: a car stood parked at the end, just past the
     // turning, in front of the learner about to take it.
@@ -1689,6 +1691,17 @@ export class Traffic implements SimModule{
       if(back>0&&[0,.25,.5,.75,1].every(u=>{const q=this.at(leg,back+u*long);return !roads.some(r=>sampleRoad(r,q.x,q.z).distance<roadHalfWidth(r)+.3)}))return k;
     }
     return short;
+  }
+  /** Whether a road leads nowhere, is too short for two, and another car stands in it or is on its way to: a link between two carriageways that our map
+   * cuts off past the far one. Whoever chose it as well waited for that place out on the main road, 130 s, the learner behind. Stafford 2, Pans Road. */
+  private looseTaken(road:Road,dir:1|-1):boolean{
+    return roadLength(road)<LOOSE_END&&this.drivers.some(o=>o.car.visible&&(o.leg.road===road||o.leg.exit?.road===road))&&!this.waysOn(this.probe(road,dir),'car').length;
+  }
+  /** Not off its road by the turning it had chosen after all: on along it, from where it is. */
+  private drivesOn(d:Driver):void{
+    const {leg}=d,from=leg.endAlong!-leg.dir*(leg.lengths.at(-1)!-d.s);
+    d.leg={...this.legOf(leg.road!,leg.dir,from,d.car.kind),...(leg.cameBy?{cameBy:leg.cameBy}:{})};
+    Object.assign(d,{s:0,next:null,upcoming:undefined,signal:undefined,deadEnd:undefined,atLine:undefined,bend:undefined,via:undefined});
   }
   /** Whether there is room behind those parked on a road that leads nowhere for this one to stand clear of the junction. */
   private roomOut(d:Driver,to:Leg):boolean{
@@ -3973,6 +3986,8 @@ export class Traffic implements SimModule{
         }
         // (Its only way on a few metres out to the edge of the area, with one stood there and no room behind that one: it stands
         // here, short of the junction, not across it. Bridgend, Quarella Road.)
+        // (Where that is a turning off its road, the road goes on: so does the car.)
+        else if(d.leg.exit&&d.upcoming?.road&&!this.bending(d)&&!this.roomOut(d,d.upcoming))this.drivesOn(d);
         else if(d.upcoming?.road&&!this.bending(d)&&!this.roomOut(d,d.upcoming)){
           const short=Math.max(this.bendOf(d)?.before??0,NODE_CLEAR);
           target=Math.min(target,Math.sqrt(2*2.5*Math.max(0,remaining-short-car.halfLength-1)));
