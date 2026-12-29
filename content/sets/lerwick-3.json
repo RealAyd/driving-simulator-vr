@@ -51,7 +51,7 @@
       "quiet": [[103,119,14],[64,110,22],[216,110,16]],
       "place": {"approach":{"pause":["stop",102.7,119.2],"when":["st-olaf-right-car",64.4,110.4],"frame":[-10,40,-4],"state":"Waiting to turn right into St. Olaf Street."},"clear":{"pause":["stop",102.7,119.2],"when":["st-olaf-right-car",112.1,118.2],"frame":[40,32],"state":"Still waiting to turn right."}},
       "like": "islay-island-1/hawthorn-right",
-      "names": {"Hawthorn Lane":"St. Olaf Street"}},
+      "names": {"Check Hawthorn Lane is clear, then turn: the blue car had gone by":"Check St. Olaf Street is clear, then turn: the blue car had gone by, and the red pickup ahead is parked","Hawthorn Lane":"St. Olaf Street"}},
     {"id": "breiwick-right",
       "turn": "right",
       "title": "Emerging, right turn",

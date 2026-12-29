@@ -1355,7 +1355,7 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "next": {
       "go": "done"
      },
-     "explain": "Right mirror and blind spot again, then move off: the cyclist had gone by."
+     "explain": "Right mirror and blind spot again, then move off: the cyclist had gone by, and the light blue car behind you is parked."
     }
    ]
   },

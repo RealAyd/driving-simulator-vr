@@ -40,7 +40,7 @@
       "quiet": [[-385,162,19],[-396,189,14]],
       "place": {"approach":{"pause":["stop",-389.7,171.8],"when":["goodway-mini-cyclist",-371,167.9],"frame":[-60,40,2],"state":"At the give way line of the mini-roundabout."},"clear":{"pause":["stop",-389.7,171.8],"when":["goodway-mini-cyclist",-398.7,158.4],"frame":[-10,28],"state":"Still at the give way line."}},
       "like": "ashford-london-middlesex-1/fordbridge-mini",
-      "names": {"blue car":"cyclist"}},
+      "names": {"Look right again, then go: the blue car had gone by":"Look right again, then go: the cyclist had gone by, and the blue van on the right is parked","blue car":"cyclist"}},
     {"id": "birdbrook-right",
       "turn": "right",
       "title": "Emerging, right turn",

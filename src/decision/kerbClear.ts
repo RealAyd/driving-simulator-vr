@@ -34,6 +34,8 @@ import data from './kerbClear.json';
  * (1362.9, -1148.7); wellingborough-route-1 (758.1, 205.4), (761.8, 208.7). (tools/centres/narrow_roads.mjs finds such places.) And one that crept by the
  * waiting learner's car, a hand's width off, to pass it: speke-liverpool-route-1 (-454.9, 55.4).
  * On a bus's own side by a junction, so that it stood for cars coming, and the learner behind it: bedford-route-1 (365.4, -478.5), (359.8, -481.2), (354.9, -483.8).
+ * Just short of a junction, room for one beside it, so that those going each way and out of the side road all stood for one another, the learner in
+ * the queue: wellingborough-route-1 (212.8, 559.4), Shelley Road, and (401.1, -535.2), Windermere Drive.
  * Facing the junction from the right, it looked like the next one coming as the way was clear: livingston-route-1 (161.6, -964.6).
  * Near a pull-up, where the car stood with its front or back out from the kerb because of them (pullUpKerb.test.ts):
  * birmingham-kings-heath-route-1 (220.5, 60.4); tunbridge-wells-route-1 (170.6, 152.2);
@@ -90,6 +92,11 @@ import data from './kerbClear.json';
  * Past it a row coming up Barpool Road stood nose to nose with a question's own car, the learner behind that, 55 s: nuneaton-route-1 (-211.9, 287.4).
  * Just inside Morfa Bach, where one going in and one coming out could not pass, and Victoria Road stood behind them: rhyl-route-1 (-334.6, -142.1).
  * Out round them a bus met a question's own car on Steventon Road, backed 35 s for it and touched it: ludlow-route-1 (21, 356.3), (20.2, 351.6), (18.4, 338.2).
+ * On the side the next one would come from, so that the picture showed one coming as the answer was to go:
+ * bedford-route-1 (-359.3, 12), (-355.5, 21.5), (-350.1, 35.8), at Manton Lane;
+ * bradford-thornbury-route-1 (-535.8, -492.1), at Grenfell Road;
+ * cumnock-route-1 (-575.8, -694.1), (-579.9, -691.7), at Holmhead Road;
+ * telford-route-1 (588.7, -56.2), behind the learner in Hortonwood 37.
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));

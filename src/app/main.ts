@@ -1395,6 +1395,7 @@ export async function boot():Promise<void>{
         const answer=(text:string)=>{viewerTellMe=null;hideQuestion();examiner!.answerTellMe(text)};
         viewerTellMe={q,choices:tellMeChoices(q,testSeed),chosen:null,answer};
         askTellMe(q,testSeed,answer);
+        tipAside();
       },
       say:text=>{examinerVoice.say(text);hud.setTask(text)},onComplete:()=>finishTest(),
       onPlan:()=>{const path=lanesOf(examiner!.legs);if(path.length>1)routeAssist?.setPath(path,vehicle.pose);routeAssist?.setReversePath(null)},
@@ -2497,21 +2498,23 @@ export async function boot():Promise<void>{
 
   // ---- One control tip at the start of every drive (not on resuming from pause) ----
   let tipText='',tipTimer=0,lastState=session.state;
-  const tipInput=():TipInput=>viewer.active&&viewerMode==='driving'?'headset':controllerState?.connected&&!viewer.active?'gamepad'
+  const tipInput=():TipInput=>viewer.active&&viewerMode==='driving'?'headset':padOnScreen()?'gamepad'
     :quality.id==='phone'||matchMedia('(pointer: coarse)').matches?'touch':'keyboard';
   const controllerNames=():ControllerNames=>({accelerate:describeBinding(controller.bindings.accelerate),brake:describeBinding(controller.bindings.brake),
     signalLeft:describeBinding(controller.bindings['signal-left']),signalRight:describeBinding(controller.bindings['signal-right']),
     pause:describeBinding(controller.bindings.pause),recentre:describeBinding(controller.bindings.recentre),view:extraBinding('view')?controlName('view'):null});
   const hideTip=()=>{clearTimeout(tipTimer);byId('hud-tip').hidden=true};
+  /** A question opens where the tip is: the same tip comes back once it is answered. */
+  const tipAside=()=>{if(!byId('hud-tip').hidden){hideTip();tipTimer=window.setTimeout(()=>showTip(),1500)}};
   const showTip=(tries=0)=>{
-    // (Not in a decision test nor while watching: the car drives itself and no control is used.)
-    if(session.state!=='running'||decision||watching)return;
+    // (Not in a decision test nor while watching: the car drives itself and no control is used. Nor in a guided introduction, which shows the controls one by one.)
+    if(session.state!=='running'||decision||watching||parkedOnly())return;
     // (Nor behind the loading screen: its seconds would be up on a slow phone before it could be read.)
     if(!busyBox.hidden){tipTimer=window.setTimeout(()=>showTip(tries),200);return}
     // Not over the tour (it shows every control) or a Tell me question: after it, or not at all.
     if(tutorial.active||!byId('hud-question').hidden){if(tries<20)tipTimer=window.setTimeout(()=>showTip(tries+1),1500);return}
     const input=tipInput();
-    tipText=nextTip(input,steeringNow(),input==='gamepad'||input==='headset'?controllerNames():undefined);
+    tipText||=nextTip(input,steeringNow(),input==='gamepad'||input==='headset'?controllerNames():undefined);
     byId('hud-tip-text').textContent=tipText;
     // (In the headset it is on the start panel instead.)
     byId('hud-tip').hidden=viewer.active;

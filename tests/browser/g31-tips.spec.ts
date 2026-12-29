@@ -48,3 +48,17 @@ test('G31: a control tip at the start of each drive',async({page},testInfo)=>{
   await expect(page.locator('#hud-tip')).toBeHidden({timeout:15_000});
   expect(errors).toEqual([]);
 });
+
+test.describe('at a keyboard',()=>{
+  test.use({viewport:{width:1280,height:720},hasTouch:false,isMobile:false});
+  test('G31: a key pressed before the drive does not make the keyboard a controller with no buttons set',async({page})=>{
+    test.setTimeout(240_000);
+    await page.goto('./');
+    await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
+    await page.keyboard.press('KeyW');
+    await pick(page,'goodmayes','free');
+    await page.click('#start-practice');
+    await expect(page.locator('#hud-tip')).toBeVisible({timeout:120_000});
+    expect((await read(page,'tip()')).text).toContain('Hold Q or E');
+  });
+});
