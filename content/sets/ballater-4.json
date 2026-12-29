@@ -77,7 +77,7 @@
       "quiet": [[240,-565,18],[212,-552,14]],
       "place": {"approach":{"pause":["stop",240.1,-565.1],"when":["old-station-place-right-car",211.7,-551.9],"frame":[60,40,4],"state":"At the end of Hawthorn Grove, at the edge of Old Station Place."},"clear":{"pause":["stop",240.1,-565.1],"when":["old-station-place-right-car",240.7,-599.9],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"Old Station Place was clear","The Burroughs and Church Road":"Old Station Place","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Old Station Place","Church Road":"Old Station Place","blue van":"white car","for the van":"for the white car"}},
+      "names": {"Look right, left and right again, then go: the road was clear both ways":"Look right, left and right again, then go: the road was clear both ways, and the red and blue cars on the left are parked","The Burroughs and Church Road were clear":"Old Station Place was clear","The Burroughs and Church Road":"Old Station Place","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Old Station Place","Church Road":"Old Station Place","blue van":"white car","for the van":"for the white car"}},
     {"id": "station-square-left-walker",
       "turn": "left",
       "title": "Left turn, someone crossing the side road",

@@ -329,7 +329,7 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the blue car had gone by.'
+          explain:'Look right again, then go: the blue car had gone by, and the car on the right is parked.'
         }
       ]
     },

@@ -76,6 +76,14 @@ export function gapBetween(a:Box,b:Box):number{
   return Math.min(...pts(a).map(p=>inside(p,b)),...pts(b).map(p=>inside(p,a)));
 }
 
+/** How near one of the traffic came, as the drives count it, and in words. (A bus, its rigid length swinging wide round a mini-roundabout past the car waiting
+ * there, may come within a hand's width: counted as 0.2 m further off, so measured against a tenth of a metre rather than three. The words say both: read
+ * as it stood, .28 m from a bus was .08, and .2 was a touch.) */
+export function nearness(kind:string,gap:number):{counted:number;words:string}{
+  const counted=kind==='bus'?gap+.2:gap;
+  return {counted,words:kind==='bus'?` (${counted.toFixed(2)} m counted, ${gap.toFixed(2)} m real)`:''};
+}
+
 /** A route as the app drives it: standing at its lines, traffic waited for closer in, along the car's planned way. */
 export async function asDriven(route:DecisionRoute):Promise<DecisionRoute>{
   const {place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear);
@@ -91,7 +99,9 @@ export async function asDriven(route:DecisionRoute):Promise<DecisionRoute>{
 const CAR_FRONT=2.2;
 
 /** `skip`: Skip ahead pressed whenever it is offered (as the app does it: the car put there at a standstill, traffic brought in again). */
-export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false){
+export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false,late?:{at:{x:number;z:number};seconds:number}){
+  // (`late`: the learner held up that long as they come to a place.)
+  let heldUp=0;
   const {place,layout,signs,kerb,keepClear,obstacles,works}=await loadScene(written);
   const path=decisionPath(place,written,keepClear)!;
   // (Standing at its lines, as the app has it: nothing more to do where the caller has done it.)
@@ -229,7 +239,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     if(to){car={position:{x:to.x,y:0,z:to.z},heading:to.heading,speed:0,steerAngle:0};runner.skipped();background?.reset();skips++}
     const before=car;
     const ctl=runner.controls();
-    car=stepVehicle(car,ctl,LEARNER_CAR,DT);
+    if(late&&heldUp<late.seconds&&Math.hypot(car.position.x-late.at.x,car.position.z-late.at.z)<3){heldUp+=DT;car={...car,speed:0}}
+    else car=stepVehicle(car,ctl,LEARNER_CAR,DT);
     {const w=car.steerAngle,d=w-wheelPeak;if(Math.abs(d)>Math.PI/180){const dir=Math.sign(d);if(wheelDir&&dir!==wheelDir&&car.speed>2)wheelReversals++;wheelDir=dir;wheelPeak=w}else if(Math.sign(d)===wheelDir&&Math.abs(w)>Math.abs(wheelPeak))wheelPeak=w}
     if(car.speed>2&&runner.state==='drive'){
       let best=Infinity,bi=pathIndex;
@@ -247,10 +258,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       const reach=(q:{x:number;z:number},w:number,l:number)=>Math.hypot(q.x-c.pose.position.x,q.z-c.pose.position.z)-Math.hypot(w,l)-Math.hypot(c.halfWidth,c.halfLength);
       const box={x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength};
       const far=reach(me,me.halfWidth,me.halfLength),g=far>1&&far>closestTraffic?far:gapBetween(me,box);
-      // (A bus, its rigid length swinging wide round a mini-roundabout past the car waiting there, may come within a
-      // hand's width: counted as 0.2 m further off, so measured against a tenth of a metre rather than three.)
-      const counted=c.kind==='bus'?g+.2:g;
-      if(counted<closestTraffic){closestTraffic=counted;closestTrafficWho=`${c.kind} ${c.id} at ${t.toFixed(1)} s (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) heading ${Math.round(c.pose.heading*180/Math.PI)} ${c.speed.toFixed(1)} m/s (${background!.reasons().find(x=>x.id===c.id)?.why}); the car (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)}) heading ${Math.round(car.heading*180/Math.PI)} ${car.speed.toFixed(1)} m/s`}
+      const {counted,words}=nearness(c.kind,g);
+      if(counted<closestTraffic){closestTraffic=counted;closestTrafficWho=`${c.kind} ${c.id}${words} at ${t.toFixed(1)} s (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) heading ${Math.round(c.pose.heading*180/Math.PI)} ${c.speed.toFixed(1)} m/s (${background!.reasons().find(x=>x.id===c.id)?.why}); the car (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)}) heading ${Math.round(car.heading*180/Math.PI)} ${car.speed.toFixed(1)} m/s`}
       if(g<1)met++;
       for(const a of actors.values())if(a.present&&reach(a.pose.position,a.size.halfWidth,a.size.halfLength)<.05&&gapBetween({x:a.pose.position.x,z:a.pose.position.z,heading:a.pose.heading,...a.size},box)<.05){
         met++;if(metWho.length<3)metWho.push(`${c.kind} ${c.id} heading ${Math.round(c.pose.heading*180/Math.PI)} (${background!.reasons().find(x=>x.id===c.id)?.why}) and ${a.id} at ${t.toFixed(1)} s (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) and (${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)})`)}

@@ -85,7 +85,7 @@
       "quiet": [[1120,516,16],[1121,530,14],[1119,534,18]],
       "place": {"approach":{"pause":["stop",1120.1,516.2],"when":["harvey-right-walker-pedestrian",1123,532.1],"frame":[20,40,4],"state":"Waiting to turn right into the side road."},"clear":{"pause":["stop",1120.1,516.2],"when":["harvey-right-walker-pedestrian",1120.1,529.4],"frame":[30,32],"state":"Still waiting to turn right."}},
       "like": "northampton-2/merthyr-turn",
-      "names": {"Merthyr Road": "the side road","Dallington Road":"Harvey Road"}},
+      "names": {"Look into Merthyr Road and along Dallington Road, then go: the pedestrian was across":"Look into the side road and along Harvey Road, then go: the pedestrian was across, and the blue car ahead is parked","Merthyr Road": "the side road","Dallington Road":"Harvey Road"}},
     {"id": "kingsway-right",
       "turn": "right",
       "title": "Emerging, right turn",

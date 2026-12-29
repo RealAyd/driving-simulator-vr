@@ -132,6 +132,9 @@ test('G6: the guided introduction keeps the car parked (Go does nothing) and off
   expect((await read(page,'vehicle()')).speed).toBe(0);
   await go(page,false);
   await expect(page.locator('#hud-task')).toContainText('Interior mirror');
+  // (It says which button to press: no general tip over the mirrors as well.)
+  await page.waitForTimeout(1500);
+  await expect(page.locator('#hud-tip')).toBeHidden();
   await page.click('#hud-pause');
   await page.click('#end-button');
   await expect(page.locator('#next-button')).toHaveText('Start Moving off safely');
