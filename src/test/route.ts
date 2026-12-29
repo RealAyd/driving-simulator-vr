@@ -513,7 +513,7 @@ export class RoadNetwork{
    * directions alone, a way out most of the way round could read as "the first exit, to the left".)
    */
   private wayRound(at:Vec2,pos:RoadPos,o:Option):{exit:number;exits:number;turn:Turn}|null{
-    const j=this.location.junctions.find(j=>Math.hypot(j.position.x-at.x,j.position.z-at.z)<.5),r=j&&ringLanes(j);
+    const r=this.bigRing(at);
     if(!r)return null;
     const {from,own}=this.outOf(r,pos,o);
     const outs=r.exits.map(e=>roundFrom(r,from,e)).filter(d=>d>RING_NEAR&&d<r.length-RING_NEAR),exit=outs.filter(d=>d<own-RING_NEAR).length+1,share=own/r.length;
@@ -529,9 +529,15 @@ export class RoadNetwork{
     return {from,own:own<BESIDE_IN&&(off.x-on.x)*way.z-(off.z-on.z)*way.x<=0?own+r.length:own};
   }
 
+  /** The lanes round a roundabout bigger than a mini, if there is one here. */
+  private bigRing(at:Vec2):RingLanes|undefined{
+    const j=this.location.junctions.find(j=>Math.hypot(j.position.x-at.x,j.position.z-at.z)<.5);
+    return j&&ringLanes(j);
+  }
+
   /** Whether a way off a roundabout is right beside the way in, on its left. */
   private hardBy(at:Vec2,pos:RoadPos,o:Option):boolean{
-    const j=this.location.junctions.find(j=>Math.hypot(j.position.x-at.x,j.position.z-at.z)<.5),r=j&&ringLanes(j);
+    const r=this.bigRing(at);
     return !!r&&this.outOf(r,pos,o).own<BESIDE_IN;
   }
 
@@ -556,10 +562,13 @@ export class RoadNetwork{
     if(o.kerb)return false;
     // (Nor back by a slip road, through the gap in a dual carriageway: no way to lengthen a test. Stoke, Newcastle Road.)
     if(b.into&&this.links){const p=pointAtAlong(o.road,o.from),q=pointAtAlong(o.road,Math.max(0,Math.min(len(o.road),o.from+o.dir*20)));if(Math.abs(turnAngle(b.into,{x:q.x-p.x,z:q.z-p.z}))>U_TURN)return false}
-    if(d.roundabout)return !this.hardBy(d.at,pos,o);
     const soon=Math.abs(d.along-pos.along)<ONE_AFTER;
+    const gets=()=>canTurn([...soon&&b.leg?[b.leg]:[],{road:pos.road,dir:pos.dir,from:pos.along,to:d.along},{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]);
+    // (Round a mini and back the way it came, off by the other half of a split road: its corner can be too tight. Hendon, Lismore Boulevard. A bigger
+    // one is gone right round: there is room.)
+    if(d.roundabout)return !this.hardBy(d.at,pos,o)&&(!pos.road.oneway||!o.road.oneway||Math.abs(o.angle)<=SHARP||!!this.bigRing(d.at)||gets());
     if(Math.abs((soon?b.swing:0)+o.angle)<=HAIRPIN&&Math.abs(o.angle)<=SHARP)return true;
-    return canTurn([...soon&&b.leg?[b.leg]:[],{road:pos.road,dir:pos.dir,from:pos.along,to:d.along},{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]);
+    return gets();
   }
 
   /**
