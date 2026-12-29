@@ -1,5 +1,5 @@
 commit 78a3b25924b7cae21c92001ac86d617341b627cd
-routes late@312938925cbb41d20a60d8dc4a0dd4dd20a5e9a8@9a8dfdfac2de5fd2b91fbb214a384812cbd46cdf@af99ed75d8873bef02375d8cf009217e53246032@ea0dc9819a39c3c802f23b2335be833cb5f95281@449e171286fda85e5579d39e09cd099a6cc01d0f
-others watch
+routes g61-next-set
+others browser
 machines 1
-note when each mirror is on screen, by halves (extra)
+note the next set after another, on the final version again
