@@ -611,6 +611,9 @@ const SHORT_OF_IT=2;
 /** The learner has stood in one place this long (seconds): whoever has too, within so far of its nose (metres), is in its way, whatever for. It is
  * then asked by the same rule, first when it has stood JAM_AFTER. */
 const STOOD_LONG=JAM_AFTER-RETIRE_AFTER,BEFORE_NOSE=5;
+/** Nobody within so far of its nose (metres) for so long (seconds) since it stopped: it stands there of its own will, and whoever comes by it later is not what
+ * keeps it. */
+const FREE_AHEAD=12,OF_ITS_OWN=5;
 /** A road goes on at least this far either side of where another crosses it (metres), or it ends there; and lights this near are for it. */
 const OPEN_ROAD=8,LIT=25;
 /** Backed this far to make room (metres), the learner is somewhere else. */
@@ -933,13 +936,17 @@ export class Traffic implements SimModule{
   private clearJam(learner:{pose:Pose;speed:number},fwd:Vec2,atRed:boolean,dt:Seconds,redAt=atRed?0:Infinity):void{
     const p=learner.pose.position,from=this.jamAt;
     // (Having backed to make room, the learner is no further on: until well back from there.)
-    if(!from||Math.hypot(p.x-from.x,p.z-from.z)>(this.jam.asked&&(p.x-from.x)*fwd.x+(p.z-from.z)*fwd.z<0?BACKED_OFF:STOOD_BY)){this.jamAt={x:p.x,z:p.z};this.jamWith=null;this.jam.over()}
+    if(!from||Math.hypot(p.x-from.x,p.z-from.z)>(this.jam.asked&&(p.x-from.x)*fwd.x+(p.z-from.z)*fwd.z<0?BACKED_OFF:STOOD_BY)){this.jamAt={x:p.x,z:p.z};this.jamWith=null;this.jam.over();this.freeAhead=0}
     for(const d of this.drivers){
       const q=d.car.pose.position,was=this.stoodAt.get(d);
       if(was&&d.car.visible&&Math.hypot(q.x-was.x,q.z-was.z)<=STOOD_BY)was.s+=dt;else this.stoodAt.set(d,{x:q.x,z:q.z,s:0});
     }
     const begun=this.jam.asked>0;
-    const long=this.learnerIdle>STOOD_LONG,nose={x:p.x+fwd.x*HALF_LENGTH,z:p.z+fwd.z*HALF_LENGTH};
+    const nose={x:p.x+fwd.x*HALF_LENGTH,z:p.z+fwd.z*HALF_LENGTH};
+    // (Cars that turned round and queued about a learner standing at a road's end for minutes were gone one after another, 5 to 10 m in front of it.
+    // Goodmayes, Gartmore Road.)
+    if(Math.abs(learner.speed)<1&&!atRed&&!this.drivers.some(({car:c})=>c.visible&&(c.pose.position.x-p.x)*fwd.x+(c.pose.position.z-p.z)*fwd.z>0&&pointToBox(nose.x,nose.z,c.pose,c.halfWidth,c.halfLength)<FREE_AHEAD))this.freeAhead+=dt;
+    const long=this.learnerIdle>STOOD_LONG&&this.freeAhead<OF_ITS_OWN;
     if(Math.abs(learner.speed)>1||(long?false:begun?atRed:this.learnerQueued))return;
     const why=(id:string)=>{const d=this.drivers.find(q=>q.car.id===id&&q.car.visible);return d&&(d.why??'')};
     let held:Driver|null=null,near=Infinity;
@@ -977,6 +984,8 @@ export class Traffic implements SimModule{
    * learner standing there of its own will, and waits its turn, holds up nobody.) */
   private stoodAlso(d:Driver):boolean{return (this.stoodAt.get(d)?.s??0)>STOOD_LONG}
   private readonly stoodAt=new WeakMap<Driver,{x:number;z:number;s:number}>();
+  /** How long nobody has been ahead of the learner since it stopped here (seconds). */
+  private freeAhead=0;
   private readonly jam=new Jam();
   /** Who the learner stands nose to nose with. */
   private jamWith:Driver|null=null;
