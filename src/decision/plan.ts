@@ -27,7 +27,7 @@ import type {DecisionRoute} from './route';
 
 /** The roads a route drives, in order: planned through its points, as a mock test route is. */
 function*routeLegsSteps(place:Location,route:DecisionRoute):Steps<Route|null>{
-  const net=new RoadNetwork(place),start=net.locate(route.start.x,route.start.z,route.start.headingDeg*Math.PI/180);
+  const net=new RoadNetwork(place,true),start=net.locate(route.start.x,route.start.z,route.start.headingDeg*Math.PI/180);
   // (Searched as far as a long route needs: a test route runs to several kilometres.)
   yield;
   return start&&(yield*net.planThroughSteps(start,route.through,20,PLAN_REACH));
@@ -36,14 +36,19 @@ const routeLegs=(place:Location,route:DecisionRoute)=>inOneGo(routeLegsSteps(pla
 
 type Planned=ReturnType<typeof routeLegs>;
 
+type Gate=ReturnType<typeof planLanes>['gates'][number]&{road:Location['roads'][number];dir:1|-1;x:number;z:number};
 /** Every line and turn on a route: where, which way the car goes on from it, and the lane it should be in (tools/centres/lanes.mjs). */
-export function laneGates(place:Location,route:DecisionRoute,planned:Planned=routeLegs(place,route)){
-  const legs=planned?.legs??[];
-  return planLanes(legs,drivingView(place).junctions,linesOf(place),inOneGo(toldOn(place,route,planned))).gates.map(g=>{
+export function laneGates(place:Location,route:DecisionRoute,planned:Planned=routeLegs(place,route)):Gate[]{
+  const had=planned&&gatesOf.get(planned);if(had)return had;
+  const legs=planned?.legs??[],gates=planLanes(legs,drivingView(place).junctions,linesOf(place),inOneGo(toldOn(place,route,planned))).gates.map(g=>{
     const leg=legs[g.leg]!,start=legs.slice(0,g.leg).reduce((n,l)=>n+Math.abs(l.to-l.from),0),p=pointAtAlong(leg.road,leg.from+(g.s-start)*leg.dir);
     return {...g,road:leg.road,dir:leg.dir,x:p.x,z:p.z};
   });
+  if(planned)gatesOf.set(planned,gates);
+  return gates;
 }
+/** (The same each time the way is laid past other parked cars: by the plan, which is one route's on one place.) */
+const gatesOf=new WeakMap<Route,Gate[]>();
 
 const gated=new WeakMap<DecisionRoute,ReturnType<typeof laneGates>>();
 /** The lane the car takes at the line a scenario is about: the outside one on either side, or one between; null where the road
@@ -165,8 +170,10 @@ export function ringWays(place:Location,path:readonly Vec2[]):RingWay[]{
   const s=[0];
   for(let i=1;i<path.length;i++)s.push(s[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
   const wrap=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a)),way=(a:Vec2,b:Vec2)=>Math.atan2(b.x-a.x,-(b.z-a.z));
+  /** The first point no less than so far along. */
+  const from=(d:number)=>{let a=0,b=s.length-1;while(a<b){const m=(a+b)>>1;if(s[m]!>=d)b=m;else a=m+1}return a};
   /** The way it is going at `d` metres along, over a car's length. */
-  const point=(d:number)=>{const k=Math.max(1,Math.min(path.length-1,s.findIndex(v=>v>=Math.min(d,s.at(-1)!)))),t=Math.max(0,Math.min(1,(d-s[k-1]!)/(s[k]!-s[k-1]!||1))),a=path[k-1]!,b=path[k]!;return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}};
+  const point=(d:number)=>{const k=Math.max(1,Math.min(path.length-1,from(Math.min(d,s.at(-1)!)))),t=Math.max(0,Math.min(1,(d-s[k-1]!)/(s[k]!-s[k-1]!||1))),a=path[k-1]!,b=path[k]!;return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}};
   const heading=(d:number)=>way(point(Math.max(0,d-4)),point(d+4));
   for(let i=0;i<path.length;i++){
     const found=junctions.find(x=>x.near(path[i]!)&&onRing(x.ring,path[i]!,.5)),r=found?.ring;

@@ -13,8 +13,8 @@ import {engine,cumOf,at,project,dist,roadAt,hdg,sceneFeatures} from './draft/lib
 
 /** What a sheet is worked out with; `E`: draft/lib.mjs's engine, or the set builder's own. */
 export async function sheetKit(E){
-  const [{samples,metresToMeet},{prepareRoundabouts}]=await Promise.all([E.L('/src/decision/gap.ts'),E.L('/src/world/roundabouts.ts')]);
-  return {E,samples,metresToMeet,prepareRoundabouts};
+  const [{samples,metresToMeet},{prepareRoundabouts},{placeRoutePoints}]=await Promise.all(['/src/decision/gap.ts','/src/world/roundabouts.ts','/src/decision/routePoints.ts'].map(p=>E.L(p)));
+  return {E,samples,metresToMeet,prepareRoundabouts,placeRoutePoints};
 }
 
 const r0=Math.round,wrap=d=>((d+540)%360)-180;
@@ -39,16 +39,17 @@ const side=b=>Math.abs(b)<25?'ahead':Math.abs(b)>155?'behind':b>0?(b>110?'behind
 
 /** A route's sheet, and each thing in it to look at with its scenario. `path`: its way, where that is planned already;
  * `numbered`: each different marking by its number in sets.md. */
-export async function sheet({E,samples,metresToMeet,prepareRoundabouts},route,{path:planned=null,scene=null,numbered=false}={}){
+export async function sheet({E,samples,metresToMeet,prepareRoundabouts,placeRoutePoints},route,{path:planned=null,scene=null,numbered=false}={}){
   const id=route.id,{place:asMapped,keepClear}=scene??await E.loadScene(route),place=prepareRoundabouts?.(asMapped)??asMapped,found=[];
   const path=planned??E.decisionPath(asMapped,route,keepClear),cum=cumOf(path),F=sceneFeatures(E,asMapped);
   const stops=(asMapped.furniture??[]).filter(f=>f.kind==='bus-stop');
   const known=new Set(asMapped.roads.map(r=>r.name).filter(Boolean));
   const road=s=>roadAt(asMapped.roads,at(path,cum,s))?.road,head=s=>{const q=at(path,cum,s);return hdg(q.dx,q.dz)};
   const out=[`# ${id}: ${route.title}`,`${route.challenges.length} scenarios, ${(cum.at(-1)/1000).toFixed(1)} km. Briefing: ${short(route.briefing).slice(0,160)}`,''];
-  let from=0;
+  // (Where each direction is said, as the app places it: looked for 2500 m ahead at most, one after a longer gap was put at the wrong place, and all after it.)
+  const points=placeRoutePoints(route,path);
   route.challenges.forEach((c,n)=>{
-    const flags=[],sI=project(path,cum,c.instructAt,from,from+2500).s;from=Math.max(0,sI-5);
+    const flags=[],sI=points.get(c.instructAt);
     const p0=c.place[c.stages[0].id].pause.at,sP=project(path,cum,p0,sI-5,sI+900).s,sE=Math.max(sP+4,project(path,cum,c.endAt,sP,sP+900).s);
     const said=short(c.instruction),turning=wrap(head(Math.min(cum.at(-1),sE))-head(Math.max(0,sP-12)));
     const way=turning>30?'right':turning<-30?'left':'ahead',own=road(sI),there=road(sP-3),into=road(Math.min(cum.at(-1),sE));

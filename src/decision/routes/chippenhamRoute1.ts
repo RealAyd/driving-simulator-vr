@@ -45,7 +45,7 @@ export const CHIPPENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'bristol-road-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BRISTOL_ROAD_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(BRISTOL_ROAD_CYCLIST)},
     {id:'woodlands-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(WOODLANDS_CAR)},
-    {id:'bristol-road-car',name:'grey car',colour:'#555b63',speed:8,path:pts(BRISTOL_ROAD_CAR)},
+    {id:'bristol-road-car',name:'grey car',colour:'#555b63',speed:13,path:pts(BRISTOL_ROAD_CAR)},
     {id:'bristol-road-east-pedestrian',name:'pedestrian',colour:'#be123c',speed:1.3,kind:'pedestrian',path:pts(BRISTOL_ROAD_EAST_PEDESTRIAN)},
     {id:'bristol-road-west-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',path:pts(BRISTOL_ROAD_WEST_PEDESTRIAN)}
   ],
