@@ -54,6 +54,12 @@ const ROAD_AFTER=20;
  * where every way does, there is none (no steps, no legs).
  */
 export function planMock(net:RoadNetwork,pos:RoadPos,length:number,seed:number,room=0):Route{
+  const own=longest(net,pos,length,seed,room),links=own.score<length*GOOD?net.withLinks():null;
+  // (Too short by the streets alone: by the short slip roads between them too, if that is longer. Wakefield, Albert Drive, no left turn at its end.)
+  const by=links&&longest(links,pos,length,seed,room);
+  return (by?.route&&by.score>own.score&&by.route.length>=(own.route?.length??0)?by.route:own.route)??(room>0?{steps:[],legs:[],length:0}:net.plan(pos,length,seed));
+}
+function longest(net:RoadNetwork,pos:RoadPos,length:number,seed:number,room:number):{route:Route|null;score:number}{
   let best:Route|null=null,most=-Infinity;
   for(let k=0;k<TRIES;k++){
     // (The usual mix first, no street again: in most towns that is a whole test.)
@@ -63,7 +69,7 @@ export function planMock(net:RoadNetwork,pos:RoadPos,length:number,seed:number,r
     if(score>most){best=route;most=score}
     if(most>=length*GOOD)break;
   }
-  return best??(room>0?{steps:[],legs:[],length:0}:net.plan(pos,length,seed));
+  return {route:best,score:most};
 }
 /** A route up to where it is best ended, and what it is worth (metres). */
 function ended(net:RoadNetwork,route:Route):{route:Route;score:number}{

@@ -25,6 +25,8 @@ export interface CarModelSpec{
    * pink).
    */
   livery?:string;
+  /** How wide it is drawn for its length (1: as the model is). */
+  across?:number;
   /** Model size in its own units (metres): length, width (with mirrors) and height. */
   length:number;
   width:number;
@@ -158,9 +160,12 @@ const BUS_RED='#c8150f';
  * scaled to the bus's collision length, and their wheels-rolling clip (one turn in 2 s, 0.47 m wheels) turns the
  * wheels backwards for forward travel, hence the negative distance per loop. No paint material: they stay red.
  */
+/** The models are 2.76 m wide over their wheel arches, 2.82 at the bus's length: drawn at the 2.55 m of a real bus and of its body in traffic (BUS_SIZE), so that one
+ * that goes by the learner with a hand's width to spare looks so (the mirrors stand out, over a car's roof). */
+export const BUS_BODY=2.76,BUS_ACROSS=.904;
 export const BUS_MODELS={
-  single:{id:'batch-a-bus-single-decker-red',url:'assets/models/vehicles/batch-a-bus-single-decker-red.glb',parkedUrl:'assets/models/vehicles/batch-a-bus-single-decker-red.glb',paintMaterial:'(none)',livery:BUS_RED,yawOffset:0,wheelLoopMetres:-2.953,glassShell:true,length:11.26,width:3.12,height:3.2},
-  double:{id:'batch-a-bus-double-decker-red',url:'assets/models/vehicles/batch-a-bus-double-decker-red.glb',parkedUrl:'assets/models/vehicles/batch-a-bus-double-decker-red.glb',paintMaterial:'(none)',livery:BUS_RED,yawOffset:0,wheelLoopMetres:-2.953,glassShell:true,length:11.26,width:3.12,height:4.21}
+  single:{id:'batch-a-bus-single-decker-red',url:'assets/models/vehicles/batch-a-bus-single-decker-red.glb',parkedUrl:'assets/models/vehicles/batch-a-bus-single-decker-red.glb',paintMaterial:'(none)',livery:BUS_RED,yawOffset:0,wheelLoopMetres:-2.953,glassShell:true,across:BUS_ACROSS,length:11.26,width:3.12,height:3.2},
+  double:{id:'batch-a-bus-double-decker-red',url:'assets/models/vehicles/batch-a-bus-double-decker-red.glb',parkedUrl:'assets/models/vehicles/batch-a-bus-double-decker-red.glb',paintMaterial:'(none)',livery:BUS_RED,yawOffset:0,wheelLoopMetres:-2.953,glassShell:true,across:BUS_ACROSS,length:11.26,width:3.12,height:4.21}
 } as const satisfies Record<string,CarModelSpec>;
 
 /**

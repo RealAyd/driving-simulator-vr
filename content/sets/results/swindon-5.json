@@ -2,8 +2,8 @@
  "id": "swindon-5",
  "ready": true,
  "check_route": "pass",
- "km": 8.8,
- "known_roads": 76,
+ "km": 7.3,
+ "known_roads": 71,
  "known_junctions": 3,
  "scenarios": 8,
  "word_checks": "pass",
@@ -32,6 +32,5 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 2.5,
- "code": "3ac13b6a1b63eee34b95b81612ccfc82ac743b90"
+ "minutes": 21
 }

@@ -3999,7 +3999,7 @@
   ]
  },
  "sevenoaks-3": {
-  "share": 0.56,
+  "share": 0.5,
   "known": 2,
   "challenges": [
    "london-pull-up",
@@ -4205,8 +4205,9 @@
  },
  "monmouth-4": {
   "share": 0.63,
-  "known": 1,
+  "known": 2,
   "challenges": [
+   "monnow-crossing",
    "dixton-pedestrian"
   ]
  },
@@ -4357,7 +4358,7 @@
   ]
  },
  "swindon-5": {
-  "share": 0.76,
+  "share": 0.71,
   "known": 3,
   "challenges": [
    "peatmoor-roundabout",
@@ -4486,7 +4487,7 @@
   ]
  },
  "crawley-2": {
-  "share": 0.72,
+  "share": 0.68,
   "known": 1,
   "challenges": [
    "brighton-roundabout"
@@ -5329,7 +5330,7 @@
   ]
  },
  "carmarthen-2": {
-  "share": 0.58,
+  "share": 0.55,
   "known": 2,
   "challenges": [
    "bronwydd-pedestrian",
@@ -5449,6 +5450,13 @@
    "warley-hill-pedestrian",
    "drive-meeting",
    "drive-left-walker"
+  ]
+ },
+ "oswestry-5": {
+  "share": 0.63,
+  "known": 1,
+  "challenges": [
+   "shrewsbury-left"
   ]
  }
 }

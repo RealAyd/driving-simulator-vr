@@ -25,11 +25,11 @@ const requestFor=(name:string)=>centreRequest(TEST_CENTRES.find(c=>c.name===name
 const quarter=(k:number)=>MAPPED_CENTRES.filter((_,i)=>i%4===k);
 
 describe('test centres driven on a bigger map',()=>{
-  it('are on the list, each once with a scene there is',async()=>{
+  it('are on the list, each once with a scene there is, or only a start on their own map (Mallusk)',async()=>{
     const {existsSync}=await node('node:fs');
     for(const c of MAPPED_CENTRES){
       expect(TEST_CENTRES.some(t=>t.name===c),c).toBe(true);
-      expect(existsSync(`public/scenes/${centreMap(c)!.scene}.json.gz`),c).toBe(true);
+      const {scene}=centreMap(c)!;if(scene)expect(existsSync(`public/scenes/${scene}.json.gz`),c).toBe(true);
     }
     expect(centreMap('Brentwood (London)')).toBeUndefined();
     expect(centreMap(undefined)).toBeUndefined();
@@ -38,7 +38,7 @@ describe('test centres driven on a bigger map',()=>{
     const fetcher=await files();
     for(const c of quarter(k)){
       const map=centreMap(c)!,{location:l,mockTest,onMap}=await buildArea({...requestFor(c),map},()=>{},fetcher);
-      expect([onMap,l.id,l.name,l.placeName],c).toEqual([true,mockTest.locationId,`${c} test centre`,c]);
+      expect([onMap,l.id,l.name,l.placeName],c).toEqual([!!map.scene,mockTest.locationId,`${c} test centre`,c]);
       finishPlace(l,{passing:onMap});clearStart(l);
       const {position:{x,z},headingDeg,roadId}=l.spawn,heading=degToRad(headingDeg);
       expect([Math.hypot(x-map.start[0],z-map.start[1])<.1,roadId],c).toEqual([true,map.start[3]]);
@@ -54,6 +54,13 @@ describe('test centres driven on a bigger map',()=>{
   for(const k of [0,1,2,3])it(`the car stands in its lane, clear of junctions, posts and parked cars (${k+1} of 4)`,async()=>{
     for(const c of quarter(k))expect(auditStart(await openFreeDrive(c,centreMap(c))),c).toEqual([]);
   },240_000);
+  it('with no scene, its own streets from the start kept for it, and the lessons from its own (Mallusk)',async()=>{
+    const fetcher=await files(),map=centreMap('Mallusk')!,own=await buildArea(requestFor('Mallusk'),()=>{},fetcher),from=await buildArea({...requestFor('Mallusk'),map},()=>{},fetcher);
+    expect([map.scene,from.onMap]).toEqual([undefined,false]);
+    expect([from.location.spawn.position.x,from.location.spawn.position.z,from.location.spawn.headingDeg,from.location.spawn.roadId]).toEqual(map.start);
+    expect({...from.location,spawn:null}).toEqual({...own.location,spawn:null});
+    expect(own.location.spawn).not.toEqual(from.location.spawn);
+  });
   it('has its own streets, start and all, where the bigger map does not come',async()=>{
     const own=await buildArea(requestFor('Chester'),()=>{},await files()),without=await buildArea({...requestFor('Chester'),map:centreMap('Chester')!},()=>{},await files('scenes/'));
     expect(without.onMap).toBe(false);
