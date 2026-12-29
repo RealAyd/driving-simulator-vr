@@ -1235,13 +1235,6 @@ export class Traffic implements SimModule{
     }
     return true;
   }
-  /** Whether a car's next turn is into the road the learner waits at the end of: across its nose and by its side, however far apart their lines are.
-   * With the way straight on closed, a bus took that one as the only one to meet nobody, as "go" was asked (Widnes 2, Ditchfield Road). */
-  private turnsInBy(from:Leg,to:Leg|null|undefined,learner:{pose:Pose}):boolean{
-    if(!from.road||!to?.road||Math.abs(turnBetween(endDir(from),startDir(to)))<BEND_TURN)return false;
-    const {position:p,heading}=learner.pose,at=sampleRoad(to.road,p.x,p.z),start=sampleRoad(to.road,to.points[0]!.x,to.points[0]!.z).along,past=(at.along-start)*to.dir;
-    return at.distance<=roadHalfWidth(to.road)&&past>=0&&past<=JUST_ROUND&&(at.direction.x*Math.sin(heading)-at.direction.z*Math.cos(heading))*to.dir<-.5;
-  }
   /** Whether a car may go on through the circles kept clear, as its way is now (worked out a few times a second). */
   private goesOn(d:Driver,learner:{pose:Pose}):boolean{
     // (Nothing tall goes by a question, however clear its way: it would stand between the learner and what is asked about.)
@@ -1255,7 +1248,7 @@ export class Traffic implements SimModule{
         d.upcoming=this.choose(d.leg,d.car.kind,learner,d.car.pose);
         d.signal=this.signalFor(d.leg,d.upcoming);
       }
-      if(d.upcoming===null&&kept||!this.knowsWay(d,learner)||this.turnsInBy(d.leg,d.upcoming,learner)){d.goes='meets';d.goesAge=0;return false}
+      if(d.upcoming===null&&kept||!this.knowsWay(d,learner)){d.goes='meets';d.goesAge=0;return false}
       // (One held is let on only with a little more room. Its way and the learner's just about 2.6 m apart, the answer changed several times a
       // second, and at each "never" it crept on, until it stood in the circle with nothing to hold it: Malton 1, Peasey Hills Road.)
       // (And one let in is stopped only by that much less: a cyclist going by 2 m off was one that meets the learner once it was beside it. Chertsey 1.)
@@ -1664,7 +1657,7 @@ export class Traffic implements SimModule{
     // went three quarters of the way round a roundabout, across the learner's front as the question came. Stornoway 1, Perceval Road.)
     if(this.options.ways&&this.inQuiet(end)){
       const size=sizeOf(kind);
-      const ways=pick.map(o=>{const to=o.make(),d={leg,s:Math.max(0,leg.lengths.at(-1)!-20),upcoming:to} as unknown as Driver;return {to,goes:this.turnsInBy(leg,to,learner)?'meets' as const:this.meeting(this.wayAhead(d,THROUGH_REACH),size,leg.cruise,Math.max(leg.cruise,1))}});
+      const ways=pick.map(o=>{const to=o.make(),d={leg,s:Math.max(0,leg.lengths.at(-1)!-20),upcoming:to} as unknown as Driver;return {to,goes:this.meeting(this.wayAhead(d,THROUGH_REACH),size,leg.cruise,Math.max(leg.cruise,1))}});
       const by=ways.filter(w=>w.goes==='never'),from=by.length?by:ways;
       return this.inItsLane(leg,from[Math.floor(this.rand()*from.length)]!.to,kind,learner);
     }

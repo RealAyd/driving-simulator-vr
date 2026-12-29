@@ -18,26 +18,6 @@ async function widnes(){
   return {traffic,learner,zones,ways,from,on,d};
 }
 
-it('nobody is let in to turn into the road the learner waits at the end of, across its nose; straight on, it is',async()=>{
-  const {traffic,learner,on,d}=await widnes();
-  Object.assign(d,{upcoming:on('Everite Road'),goes:undefined});expect(traffic.goesOn(d,learner)).toBe(false);
-  Object.assign(d,{upcoming:on('Ditchfield Road'),goes:undefined,via:undefined});expect(traffic.goesOn(d,learner)).toBe(true);
-  // (The learner not there yet, 60 m back up it: it turns in.)
-  learner.pose.position={x:200,y:0,z:35};
-  Object.assign(d,{upcoming:on('Everite Road'),goes:undefined,via:undefined});expect(traffic.goesOn(d,learner)).toBe(true);
-},60_000);
-
-it('with the way straight on closed too, the learner\'s own road is not chosen as the one that meets nobody',async()=>{
-  const {traffic,learner,zones,ways,from,d}=await widnes();
-  // (The learner's next junction, at the end of that way, is kept clear for it; its way goes there.)
-  zones.push({x:143,z:-41,radius:12});ways.push(...[0,10,20,30,40,50].map(k=>({x:200-k,z:-31-k*.16,t:0})));
-  for(let i=0;i<20;i++){
-    const to=traffic.choose(from,'car',learner);
-    Object.assign(d,{upcoming:to,goes:undefined,via:undefined});
-    if(to)expect(traffic.goesOn(d,learner),`let in, to ${to.road!.name}`).toBe(false);
-  }
-},60_000);
-
 it('one let in by a hair is not one that meets the learner once it is beside it (Chertsey 1)',async()=>{
   const {traffic,learner,ways,on,d}=await widnes();
   Object.assign(d,{upcoming:on('Ditchfield Road'),goes:undefined,via:undefined,s:d.leg.lengths.at(-1)!-10});traffic.place(d);
