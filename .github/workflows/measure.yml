@@ -1,6 +1,6 @@
-name: Bench of two rules
+name: Bench of the bend rule
 
-# For this branch only, and taken out again: the bench's 55 sets on 52, 61 and 77, with the rule for the learner's car off its way (L), and with those for buses that swing out (B).
+# For this branch only, and taken out again: the bench's 55 sets on 52, 61 and 77 with the rules for buses that swing out.
 on:
   push:
     branches: [claude/looks-pavements]
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1,2,3]
+        part: [1,2,3,4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,14 +29,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: tools/measure/bench.sh "$PART" 3
+      - run: tools/measure/bench.sh "$PART" 4
         env:
           PART: ${{matrix.part}}
           OUT: /tmp/measure
-          VERSIONS: L B
+          VERSIONS: B
           SEEDS: 52,61,77
-          L: 47adb443735cb60de9a555915e2ffe1fc9417b6f
-          B: 7bc59bac81c7b68ccf91c4849bad2fa98a66289f
+          B: 7baa42afa6cb45f76fafdebecf7d21587056644b
       - uses: actions/upload-artifact@v4
         if: always()
         with:
