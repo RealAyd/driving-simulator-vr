@@ -79,7 +79,8 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The test centre\'s way out, right on to Courteney Road',
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
       instructAt:p(354.6,823.1),
-      starts:[{actor:'courteney-van',at:p(354.6,823.1),delay:0},{actor:'courteney-car',at:p(354.6,823.1),delay:0}],
+      // (The blue car sets off only as the car comes to the line, from nearer by: however late that is, it comes after the van has gone by.)
+      starts:[{actor:'courteney-van',at:p(354.6,823.1),delay:0},{actor:'courteney-car',at:p(339.1,820.8),delay:0.6}],
       endAt:p(329.3,798.8),
       // The way out, Courteney Road to the right (north), where the blue van comes from, and to the left.
       quiet:[{x:336,z:820,radius:14},{x:333,z:790,radius:24},{x:328,z:852,radius:26}],

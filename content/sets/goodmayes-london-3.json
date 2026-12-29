@@ -87,7 +87,7 @@
       "quiet": [[314,379,18],[316,407,14]],
       "place": {"approach":{"pause":["stop",313.9,378.6],"when":["arundel-right-car",316.4,407.5],"frame":[60,40,4],"state":"At the end of Cardigan Gardens, at the edge of Arundel Gardens."},"clear":{"pause":["stop",313.9,378.6],"when":["arundel-right-car",298.3,350.6],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"The Burroughs and Church Road were clear":"Arundel Gardens was clear","The Burroughs and Church Road":"Arundel Gardens","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Arundel Gardens","Church Road":"Arundel Gardens","blue van":"black car","for the van":"for the black car"}},
+      "names": {"Look right, left and right again, then go: the road was clear both ways":"Look right, left and right again, then go: the road was clear both ways, and the cars along the kerb on the left are parked","The Burroughs and Church Road were clear":"Arundel Gardens was clear","The Burroughs and Church Road":"Arundel Gardens","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Arundel Gardens","Church Road":"Arundel Gardens","blue van":"black car","for the van":"for the black car"}},
     {"id": "eynsford-left-walker",
       "turn": "left",
       "title": "Left turn, someone crossing the side road",

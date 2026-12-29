@@ -62,6 +62,8 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // pavement); pulled in to the kerb on Raeburn Avenue, short of the Elgar Avenue crossroads (room for the cyclist to pass).
   // (A little wider round the hairpin left out of Hollyfield Road: the car's middle touched the pavement.)
   shifts:[{from:p(-446.4,75.4),to:p(-446.7,78.9),left:-.3,ease:6},{from:p(511.2,433.2),to:p(512.4,423.8),left:-.6},{from:p(581.1,177.2),to:p(587.1,136.2),left:.5}],
+  // Where the learner crosses King Charles' Road from Alexandra Drive to Hollyfield Road: cars met in the middle and held it a minute and a half.
+  clear:[{x:-153,z:-74,radius:24,from:p(16.7,-107.4),to:p(-171.9,-71.4)}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     // On the signal crossing by Red Lion Road, from the pavement on the left across to the far one.
