@@ -94,6 +94,7 @@ import data from './kerbClear.json';
  * bedford-route-1 (-359.3, 12), (-355.5, 21.5), (-350.1, 35.8), at Manton Lane;
  * bradford-thornbury-route-1 (-535.8, -492.1), at Grenfell Road;
  * cumnock-route-1 (-575.8, -694.1), (-579.9, -691.7), at Holmhead Road;
+ * telford-route-1 (588.7, -56.2), behind the learner in Hortonwood 37.
  */
 const SCENES=data as unknown as Record<string,([number,number]|[number,number,number,number])[]>;
 export const kerbClear=(scene:string):Array<Vec2&{to?:Vec2}>=>(SCENES[scene]??[]).map(([x,z,...to])=>({x,z,...(to.length?{to:{x:to[0]!,z:to[1]!}}:{})}));
