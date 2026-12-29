@@ -1,5 +1,5 @@
 commit 78a3b25924b7cae21c92001ac86d617341b627cd
-routes !next@78a3b25924b7cae21c92001ac86d617341b627cd~nofirst
+routes setcard3@78a3b25924b7cae21c92001ac86d617341b627cd~nofirst@449e171286fda85e5579d39e09cd099a6cc01d0f
 others watch
 machines 1
-note the next set after another, with the first drawings off
+note how long a set takes to open: final, without the first drawings, live
