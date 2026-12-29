@@ -60,7 +60,10 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // on the bend in traffic, the car stood with its middle over the kerb on the right.
   shifts:[{from:p(-1174,-605.2),to:p(-1183,-593.6),left:.6},{from:p(149,172.2),to:p(155,175.5),left:0.63}],
   // (The blue car's own road to the Station Road mini-roundabout, kept clear a little sooner: an everyday car behind it met it coming back.)
-  clear:[{x:-862,z:-261,radius:42,from:p(-1061.2,-400.2),to:p(-885.5,-254.3)}],
+  // (And the way from the Wharf Road lights through the next junction: a row ahead of the car stood there with it, 189 s. And the
+  // lower end of Somerby Hill: an everyday car close behind touched the question's grey car as the car pulled up.)
+  clear:[{x:-862,z:-261,radius:42,from:p(-1061.2,-400.2),to:p(-885.5,-254.3)},{x:-930,z:-595,radius:75,from:p(-692.2,-427.7),to:p(-968.2,-594.6)},
+    {x:-1183,z:-598,radius:28,from:p(-1019.1,-597.8),to:p(-1172.5,-564.9)},{x:40,z:105,radius:55,from:p(-305.9,-7.4),to:p(153.2,174.5)}],
   actors:[
     {id:'gate-car',name:'white car',colour:'#e5e7eb',speed:14,path:pts(GATE_CAR)},
     {id:'springfield-car',name:'green car',colour:'#15803d',speed:9,path:pts(SPRINGFIELD_CAR)},
