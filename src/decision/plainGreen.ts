@@ -12,5 +12,17 @@ export function plainGreen(c:ChallengeLogic,stage:string):boolean{
   return place.lights==='red'&&!place.when||c.stages[k-1]!.safe==='wait'&&c.place?.[c.stages[k-1]!.id]?.lights==='red';
 }
 
+/**
+ * Whether a stage is only the way being clear again after the wait that was asked at lights as they turned green, someone on the crossing round the
+ * corner: the car turns in, waits short of them, and goes by itself (Tottenham 1, Wilbury Way). At lights one thing is decided.
+ */
+function acrossAtGreen(c:ChallengeLogic,stage:string):boolean{
+  const k=c.stages.findIndex(s=>s.id===stage),before=c.stages[k-1];
+  return !!before&&before.safe==='wait'&&c.stages[k]!.safe==='go'&&c.stages[k]!.next.go==='done'&&c.place?.[stage]?.pause?.kind==='stop'&&c.place[before.id]?.lights==='green';
+}
+
+/** Whether nothing is asked at a stage: the car goes on by itself there. */
+export const unasked=(c:ChallengeLogic,stage:string):boolean=>plainGreen(c,stage)||acrossAtGreen(c,stage);
+
 /** The questions a challenge puts to the learner, in order. */
-export const asked=(c:ChallengeLogic):Stage[]=>c.stages.filter(s=>!plainGreen(c,s.id));
+export const asked=(c:ChallengeLogic):Stage[]=>c.stages.filter(s=>!unasked(c,s.id));
