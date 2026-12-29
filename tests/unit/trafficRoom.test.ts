@@ -71,7 +71,9 @@ describe('An everyday car meeting the learner\'s car',()=>{
     expect(r.parked).toBeGreaterThan(.1);
   },120_000);
   // Two one-way roads drawn to meet a two-way one at a point: both ways pinch in to it.
-  it.each([['tilbury-1','Marshfoot Road',{x:394,z:-674.2},'marshfoot-road-103581677',26,10],['stafford-2','Doxey Road',{x:-336.2,z:224.7},'doxey-road-39358380',24,7.5]] as const)('moves over where the two ways run closer than their lanes (%s, %s: stopped 0.1 m apart)',async(id,_,at,road,far,speed)=>{
+  it.each([['tilbury-1','Marshfoot Road',{x:394,z:-674.2},'marshfoot-road-103581677',26,10],['stafford-2','Doxey Road',{x:-336.2,z:224.7},'doxey-road-39358380',24,7.5],
+    // (Where a one-way half runs into the two-way road: it stood .3 m off letting the learner by, who waited for it, 40 s.)
+    ['bristol-kingswood-5','Station Road Link',{x:255.3,z:427.7},'station-road-link-4907930',24,8]] as const)('moves over where the two ways run closer than their lanes (%s, %s: stopped 0.1 m apart)',async(id,_,at,road,far,speed)=>{
     const r=await meet(id,at,0,road,far,speed);
     expect(r.by).toBe(true);
     expect(r.gap).toBeGreaterThan(.3);
