@@ -26,6 +26,8 @@ test('G48: Drive: choose a test centre once; its mock test, free drive and Scena
   await page.click('#drive-browser summary >> text=A–D');
   await page.click('#drive-browser button:has(b:text-is("Brentwood (London)"))');
   await expect(page.locator('#exercise-detail')).toBeVisible({timeout:120_000});
+  // (Its sheet is there behind the loading screen already, and the button has its words as that goes.)
+  await expect(page.locator('#busy')).toBeHidden({timeout:120_000});
   await expect(page.locator('#exercise-back')).toHaveText('← Drive');
   await page.click('#exercise-back');
   await expect(page.locator('#drive-centre-name')).toHaveText('Brentwood (London)');

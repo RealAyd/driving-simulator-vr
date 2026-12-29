@@ -64,6 +64,8 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
     // Pulled in to the kerb on Westerhouse Road, past the bus stop.
     {from:p(346,-355.1),to:p(339.7,-356.5),left:.35}
   ],
+  // Lochend Road off Westerhouse Road: a bus turning into it across the car's way stopped half round for the car, its tail in the car's lane.
+  clear:[{x:-72,z:-455,radius:18,from:p(146.7,-399.8),to:p(-113.4,-458.4)}],
   actors:[
     {id:'parkway-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(PARKWAY_CAR)},
     {id:'lights-cyclist',name:'cyclist',colour:'#15803d',speed:5,kind:'cyclist',waits:true,path:pts(LIGHTS_CYCLIST)},

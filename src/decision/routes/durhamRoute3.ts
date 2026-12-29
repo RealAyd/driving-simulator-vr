@@ -58,6 +58,10 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Browney Lane roundabout, Browney Lane and St. John's Road towards the test centre.
   through:pts([[-1148.5,663.7],[-1304.8,461.9],[-1347.8,91.9],[-870.8,-604.1],[-269,-1519],[48,-1883],[452,-2072],[592,-2048],[746,-1735],
     [1012,-1408],[1108,-1145],[628,-461],[307,95],[340.1,1525.9],[369.1,2075.9],[-47,2243],[-1314,1409],[-1112.8,1087.9]]),
+  // The lights at the end of Crossgate Peth: everyday traffic from three sides stood locked in the middle of them, the car behind it.
+  clear:[{x:602,z:-2171,radius:15,from:p(48,-1883),to:p(604,-2158)},
+    // The way on to the Browney Lane roundabout: a bus beside the car and the car each stood for the other.
+    {x:354,z:2170,radius:14,from:p(355,1800),to:p(361,2192)}],
   // Pulled in to the kerb on Quarry Heads Lane, between Pimlico and the Quarryheads Lane roundabout (no cars parked).
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
   shifts:[{from:p(804.6,-1624.7),to:p(812.3,-1606.3),left:.6},
