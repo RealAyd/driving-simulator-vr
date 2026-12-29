@@ -58,6 +58,8 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[23,721],[-86,-115],[-802,-555],[-539,-1066],[128,-985],[156,-577],[3,755],[148,1151]]),
   // Pulled in to the kerb on Melbourne Avenue, past Pines Road.
   shifts:[{from:p(-756.3,-1024.2),to:p(-745.3,-1025.4),left:1.3}],
+  // (The end of Primrose Hill, kept clear from well before: a cyclist ahead went down to it at a walk, and the car behind them came to the question late.)
+  clear:[{x:176,z:-36,radius:32,from:p(332.4,290.5),to:p(179.5,-30.9)}],
   actors:[
     // Crossing the end of Primrose Hill, left to right, as the car comes to turn out of it.
     {id:'primrose-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[171.8,-29.2],[177.4,-39.6]])},
