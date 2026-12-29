@@ -24,6 +24,7 @@ node tools/routes/sets.mjs --export lanark-1    # a TypeScript route in the form
 1. `content/sets/<centre>-<number>.json`, as below. The centre's key must be in `routeCentres.ts` and, for a set on offer, in `list.json`.
 2. `npm run sets`.
 3. The checks take it by its id like any other route: `node tools/centres/check_route.mjs <id>`, `CENTRE=<centre> npx vitest run tests/unit/decisionDrive.centre.test.ts`, `ALONE=<id> npx vitest run tests/unit/decisionDrive.alone.test.ts`. After a change to a road user's path or the way: `KERB=<id> npx vitest run tests/unit/kerbClear.test.ts`.
+4. After new set files come in, `routeEvidence` ("entry for routes only") and `sets` ("has every set in order") can fail falsely: vitest remembers the old list of files. `npx vitest run --fsModuleCache=false` shows the true result.
 
 Positions are scene metres (x east, z south), kept to 0.1 m. What each field means is in `src/decision/route.ts`; the exact shape is `WrittenSet` in `src/decision/sets/build.ts`.
 

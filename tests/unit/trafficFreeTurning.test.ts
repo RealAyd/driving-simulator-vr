@@ -51,3 +51,11 @@ it('no one goes by a cyclist with the learner coming round the bend ahead (Warwi
 it('the free drives\' own driver does not roll on into one beside it where the road narrows (Worcester, Woodgreen Drive)',async()=>{
   expect(await touched('Worcester',[1],58)).toEqual([]);
 },120_000);
+
+it('one at its stop line sees the learner come along the road it joins, on from the short piece of that at its end (Galashiels, Greenbank Street)',async()=>{
+  expect(await touched('Galashiels',[1],70)).toEqual([]);
+},120_000);
+
+it('a free drive begins where the map has a road of no length (Camborne; Hereford)',async()=>{
+  for(const c of ['Camborne','Hereford'])expect((await openFreeDrive(c,centreMap(c)).then(fd=>auditDrive(fd,1,5))).metres).toBeGreaterThan(0);
+},120_000);

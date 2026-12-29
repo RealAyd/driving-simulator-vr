@@ -10,7 +10,7 @@ import {pointAt} from './passing';
 import {comingNear,laneAhead,type Passer} from './comingNear';
 import {counted} from './marks';
 import type {Moment} from '../actors/traffic';
-import {plainGreen} from './plainGreen';
+import {plainGreen,unasked} from './plainGreen';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import type {Subject} from './framing';
 import {colourOf,type ColourName} from '../actors/colourNames';
@@ -1678,7 +1678,7 @@ export class DecisionRunner{
     this.nearing=0;
     this.clearing=0;
     // (Its signal goes off after the turn, as after an answer: nothing took it off, and it flashed on to the next question, up to a kilometre.)
-    if(plainGreen(c,this.stage)){this.released=true;this.offAt=this.signalOff();return}
+    if(unasked(c,this.stage)){this.released=true;this.offAt=this.signalOff();return}
     if(this.notYetGreen(c,place))return;
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
@@ -2133,7 +2133,7 @@ export class DecisionRunner{
     const next=this.only===null?this.route.challenges[this.challenge+1]:undefined,last=c.place[c.stages.at(-1)!.id],first=next?.place[next.stages[0]!.id];
     const stages=[...c.stages.slice(Math.max(0,c.stages.findIndex(x=>x.id===this.stage))).map(st=>({c,st})),...(next&&last&&first&&Math.abs(this.s(first.pause.at)-this.s(last.pause.at))<SAME_PLACE?next.stages.map(st=>({c:next,st})):[])];
     for(const {c:q,st} of stages){
-      const place=q.place[st.id];if(!place||plainGreen(q,st.id))continue;
+      const place=q.place[st.id];if(!place||unasked(q,st.id))continue;
       const w=place.when,x=w&&this.scene.actor(w.actor),def=w&&this.route.actors.find(a=>a.id===w.actor);
       const theirs=x?.started&&def?Math.max(0,(this.mark(place)-x.travelled)/def.speed):0;
       due=Math.max(out.length?due+NEXT_ASKED:0,this.carIn(place,s),theirs);

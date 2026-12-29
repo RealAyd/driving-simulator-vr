@@ -159,6 +159,14 @@ function slide(route,who,by){
   fs.writeFileSync(file,text);return true;
 }
 
+/** What is odd about where a scenario's someone on foot steps out, as a list of words; empty: anyone would there. `actor` theirs. */
+export function oddSpot(place,G,rings,c,actor,explain='',parked=[]){
+  const s=spot(place,G,rings,actor.path,parked);if(!s)return ['comes to no road'];
+  s.lights=!!c.lights;s.turn=c.turn??null;
+  const on=s.crossing&&s.crossing.off<=ON_IT;if(on)return [];
+  return [...(SAID.test(`${c.title} ${Object.values(c.place).map(p=>p.state).join(' ')} ${explain}`)?['said to be on a crossing: there is none']:[]),...against(s)];
+}
+
 async function main(){
   const args=process.argv.slice(2),opt=k=>{const i=args.indexOf(k);return i<0?undefined:args[i+1]},[part,of]=(opt('--part')??'1/1').split('/').map(Number),ids=args.filter((a,i)=>!a.startsWith('--')&&!['--part','--json','--within'].includes(args[i-1]));
   if(!ids.length){console.log('node tools/centres/foot_spots.mjs <route ids|all> [--part 1/3] [--json file] [--odd] [--osm]');process.exit(1)}

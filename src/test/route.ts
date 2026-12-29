@@ -4,6 +4,7 @@ import {leftLane} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {joinsJunction} from '../world/miniRoundabout';
+import {bannedAt,bannedNext,wayKeyOf,type Banned} from '../world/bannedTurns';
 import runsOut from '../../content/freeDriveWays.json';
 import {ahead as roundFrom,project,ringLanes,type RingLanes} from '../world/roundaboutLanes';
 import {Boxes,Spots} from '../world/spots';
@@ -27,8 +28,6 @@ export interface RoadPos{road:Road;dir:1|-1;along:number;
   fit?:{distance:number;alignment:number};
   /** Come on to it by the first turn of a banned way of two or more (a turn back over a gap between two carriageways): what may not follow. */
   next?:Banned|undefined}
-/** Ways on that are banned, by the way (wayKey): `true`, or what may not follow it. */
-type Banned=ReadonlyMap<string,Banned|true>;
 export interface RouteStep{
   /** What the examiner says. */
   say:string;
@@ -85,6 +84,8 @@ const RECENT=3;
 /** A junction this near the last one is one with it to the car (metres). Turned by more than this over the two, or by one sharp turn
  * (radians; 150 and 112 degrees), whether it gets round is looked into. */
 const ONE_AFTER=16,HAIRPIN=2.6,SHARP=1.95;
+/** And by one turn of this much (100 degrees) from one one-way road to another: round the tip where a road splits in two. */
+const ROUND_TIP=1.75;
 /** A road square across the car's way counts as this much further off (metres): locate, `along`. */
 const ASKEW=6;
 /** Driving a start leaves before the first junction (metres). */
@@ -93,14 +94,17 @@ const START_ROOM=60;
 const LINE_BACK=60;
 /** An unnamed road at least this long is a street a route may take (shorter: a link or a stub). */
 const UNNAMED_MIN=40;
+/** A short slip road between two roads, by the map's own kind of it. */
+const isShortLink=(road:Road)=>!road.name&&/^(motorway|trunk|primary|secondary|tertiary)-link-/.test(road.id)&&len(road)<UNNAMED_MIN;
 /** Nor more than twice, plus this many times for each 3 km of route (a small town is driven round, not again and
  * again; a long test in a small area has to go back over some streets). */
 const TURNS_INTO_PER_3KM=2;
 
 /** How far the way has turned over the last junctions, each straight after the one before (radians), and the leg to the last. */
-export interface Behind{swing:number;leg?:RouteLeg}
+/** (`into`: on short slip roads, and any road as short straight after one, the way it was going before them.) */
+export interface Behind{swing:number;leg?:RouteLeg;into?:Vec2}
 /** A way taken at a junction: the road, the way along it and where it is joined. */
-export const wayKey=(o:{road:Road;dir:1|-1;from:number})=>`${o.road.id}|${o.dir}|${Math.round(o.from)}`;
+export const wayKey=(o:{road:Road;dir:1|-1;from:number})=>wayKeyOf(o.road,o.dir,o.from);
 const NONE:ReadonlySet<string>=new Set();
 /** Ways a free drive does not take of itself, by place: the road and the direction driven (content/freeDriveWays.json). A signal for one is followed. */
 const RUNS_OUT=runsOut as Readonly<Record<string,readonly string[]>>;
@@ -114,7 +118,9 @@ interface Option{road:Road;dir:1|-1;from:number;angle:number;
   next?:Banned}
 interface Decision{road:Road;dir:1|-1;along:number;at:Vec2;kind:'side'|'end';options:Option[];roundabout:boolean;straight:Option|null;crossroads:boolean;
   /** The junction as it is, where a turn there is banned and so not among the options: the learner sees that road all the same. */
-  whole?:Decision}
+  whole?:Decision;
+  /** Short slip roads at a road's end: the way on where the turns there that are allowed leave no other. */
+  links?:Option[]}
 /** Where a car is that has just taken a way on. */
 const onTo=(o:Option):RoadPos=>({road:o.road,dir:o.dir,along:o.from,...(o.next?{next:o.next}:{})});
 
@@ -131,17 +137,11 @@ export class RoadNetwork{
   /** The place as driven: a roundabout's ring is one junction (drivingView). */
   readonly location:Location;
   /** (And as it is built.) */
-  constructor(readonly place:Location){
+  /** `asWritten`: with the turns that are banned, for a set's way, which is its own, and to settle a place. */
+  /** `links`: with short slip roads as ways to take, wherever there are any (`withLinks`). */
+  constructor(readonly place:Location,asWritten=false,private readonly links=false){
     const location=this.location=drivingView(place);
-    // (Each a junction and the ways on from there, in turn: from which road, where along it, then each road taken.)
-    for(const way of place.bannedTurns??[]){
-      let at=this.banned as Map<string,Banned|true>;
-      for(const [i,k] of way.entries()){
-        if(i===way.length-1){at.set(k,true);break}
-        const on=at.get(k);if(on===true)break;
-        const next=(on??new Map()) as Map<string,Banned|true>;at.set(k,next);at=next;
-      }
-    }
+    if(!asWritten)this.banned=bannedAt(place.bannedTurns);
     for(const j of location.junctions){this.nodes.push({x:j.position.x,z:j.position.z,junction:true,radius:j.radius});this.ends.push([])}
     const NODE=3,met=new Spots<Vec2&{i:number}>(NODE);
     const nodeAt=(p:Vec2)=>{
@@ -188,6 +188,12 @@ export class RoadNetwork{
 
   length(road:Road){return len(road)}
 
+  /** The same roads with the short slip roads as ways to take too, where a route without them is too short; null where there are none. */
+  withLinks():RoadNetwork|null{
+    return this.linked??=this.links||!this.location.roads.some(isShortLink)?null:new RoadNetwork(this.place,false,true);
+  }
+  private linked:RoadNetwork|null=null;
+
   /** Where a car at (x, z) heading `heading` is: the nearest road, and which way along it. */
   /** `along`: the road it is driving along, where another it is just passing the end of is as near. */
   locate(x:number,z:number,heading:number,along=false):RoadPos|null{
@@ -221,11 +227,12 @@ export class RoadNetwork{
   private allowed(d:Decision,next?:Banned):Decision{
     const here=this.banned.get(wayKey({road:d.road,dir:d.dir,from:d.along})),rules=[here,next].filter((r):r is Banned=>r instanceof Map);
     if(!rules.length)return d;
-    const options=d.options.flatMap(o=>{
-      const on=rules.map(r=>r.get(wayKey(o))).filter(r=>r!==undefined);
-      if(on.includes(true))return [];
-      return on.length?[{...o,next:new Map(on.flatMap(r=>[...(r as Banned)]))}]:[o];
+    const left=(os:Option[])=>os.flatMap(o=>{
+      const next=bannedNext(rules,wayKey(o));
+      return next===true?[]:next?[{...o,next}]:[o];
     });
+    let options=left(d.options);
+    if(d.options.length&&!options.length)options=left(d.links??[]);
     if(options.length===d.options.length&&options.every((o,i)=>o===d.options[i]))return d;
     const straight=d.straight&&options.find(o=>wayKey(o)===wayKey(d.straight!))||null;
     return {...d,options,straight,whole:d};
@@ -234,10 +241,10 @@ export class RoadNetwork{
   after(legs:readonly RouteLeg[]):Banned|undefined{
     let next:Banned|undefined;
     for(let i=1;this.banned.size&&i<legs.length;i++){
-      const a=legs[i-1]!,b=legs[i]!,k=wayKey({road:b.road,dir:b.dir,from:b.from}),on=[this.banned.get(wayKey({road:a.road,dir:a.dir,from:a.to})),next].flatMap(r=>{const m=r instanceof Map?r.get(k):undefined;return m instanceof Map?[...m]:[]});
+      const a=legs[i-1]!,b=legs[i]!,k=wayKey({road:b.road,dir:b.dir,from:b.from}),on=bannedNext([this.banned.get(wayKey({road:a.road,dir:a.dir,from:a.to})),next],k);
       // (The same road in two pieces, up to here and on: still on it.)
       if(a.road===b.road&&a.dir===b.dir)continue;
-      next=on.length?new Map(on):undefined;
+      next=on===true?undefined:on;
     }
     return next;
   }
@@ -278,10 +285,11 @@ export class RoadNetwork{
     }
     const n=this.nodes[node]!;
     // At a mini-roundabout every exit counts (they are numbered); elsewhere no doubling back.
+    const links=n.junction?[]:options.filter(o=>!this.fit(o)&&this.fit(o,true));
     if(!n.junction)for(let k=options.length-1;k>=0;k--)if(!this.fit(options[k]!))options.splice(k,1);
     const straight=options.filter(o=>Math.abs(o.angle)<.6).sort((a,b)=>Math.abs(a.angle)-Math.abs(b.angle))[0]??null;
     const crossroads=!!straight&&options.some(o=>o.angle<-.6)&&options.some(o=>o.angle>.6);
-    out.push({road,dir,along:endAlong,at:n.junction?{x:n.x,z:n.z}:{x:end.x,z:end.z},kind:'end',options,roundabout:n.junction,straight,crossroads});
+    out.push({road,dir,along:endAlong,at:n.junction?{x:n.x,z:n.z}:{x:end.x,z:end.z},kind:'end',options,roundabout:n.junction,straight,crossroads,...(links.length?{links}:{})});
     return out;
   }
 
@@ -322,16 +330,21 @@ export class RoadNetwork{
         const ds=this.decisions(pos).map(d=>{
           if(!gets)return d;
           const left=d.options.filter(o=>this.canGo(back,from,d,o,gets));
-          return left.length===d.options.length?d:{...d,options:left,straight:d.straight&&left.includes(d.straight)?d.straight:null};
+          return left.length===d.options.length?d:{...d,options:left,straight:d.straight&&left.includes(d.straight)?d.straight:null,...(back.into?{whole:d.whole??d}:{})};
         }).filter(d=>d.kind==='end'||d.options.length>0);
         // A road that ends in a dead end (the edge of the area): the last side road off it is the way on.
-        const end=ds.at(-1),deadEnd=!!end&&end.kind==='end'&&!end.options.some(o=>this.leadsOn(o));
+        // (Only looked for where it is asked about: a way through given roads never does, and how far every road leads on is long work.)
+        const end=ds.at(-1);let found:Decision|null|undefined;
         // (Where nothing leads on far, as on a few streets with no loops: the side road that goes furthest, if it
         // goes further than the way on at the end.)
         const furthest=(os:Option[])=>Math.max(0,...os.map(o=>this.reach(o)));
         const sides=ds.filter(d=>d.kind==='side');
-        const lastSide=!deadEnd?undefined:[...sides].reverse().find(d=>this.leadsOn(d.options[0]!))
-          ??sides.filter(d=>this.reach(d.options[0]!)>furthest(end!.options)+50).sort((a,b)=>this.reach(b.options[0]!)-this.reach(a.options[0]!))[0];
+        const lastSide=()=>{
+          if(found!==undefined)return found;
+          const deadEnd=!!end&&end.kind==='end'&&!end.options.some(o=>this.leadsOn(o));
+          return found=!deadEnd?null:[...sides].reverse().find(d=>this.leadsOn(d.options[0]!))
+            ??sides.filter(d=>this.reach(d.options[0]!)>furthest(end.options)+50).sort((a,b)=>this.reach(b.options[0]!)-this.reach(a.options[0]!))[0]??null;
+        };
         let taken:{d:Decision;o:Option}|null=null;
         // Again and again if need be: any way off this road from which one can drive on for ever (where none can, the furthest), the
         // least driven of them.
@@ -358,7 +371,7 @@ export class RoadNetwork{
             // Not straight after the last manoeuvre (room to signal), and not every road: more often when a lesson
             // wants this turn.
             const o=d.options[0]!,keen=want(d,o)>0;
-            if(d===lastSide){
+            if(d===lastSide()){
               // Forced (the road ahead is a dead end), but not round the same block again: the route ends here.
               if(key(o.road)!==key(pos.road)&&lately(o.road)){ok=steps.length>0||distance>=MIN_ONWARD;stuck=true;break}
               taken={d,o};break;
@@ -435,8 +448,9 @@ export class RoadNetwork{
           say=`At the junction, turn ${turn}.`;
         }else if(turn==='ahead'){
           // Only where there is a real choice and a different road ahead; the same road carrying on is "follow the road".
-          const sameRoad=!!o.road.name&&o.road.name===pos.road.name;
-          say=as.options.length>1&&!sameRoad?'At the junction, go straight ahead.':'';
+          // (On to a slip road where another way goes ahead too: which side of that one it is.)
+          const sameRoad=!!o.road.name&&o.road.name===pos.road.name,beside=isShortLink(o.road)?as.options.find(x=>wayKey(x)!==wayKey(o)&&Math.abs(x.angle)<.6):undefined;
+          say=beside?`Bear ${o.angle>beside.angle?'right':'left'}.`:as.options.length>1&&!sameRoad?'At the junction, go straight ahead.':'';
         }else{
           say=`At the end of the road, turn ${turn}.`;
         }
@@ -460,10 +474,10 @@ export class RoadNetwork{
   /**
    * Whether a turn suits a test route: not one that doubles back (a sharp angle, or a lane that bends round to run
    * back beside the road just left), and not onto a short unnamed road (a link or stub; the examiner names none, so
-   * a longer unnamed street, common on industrial estates, is fine).
+   * a longer unnamed street, common on industrial estates, is fine), but for a slip road where `links`.
    */
-  private fit(o:Option):boolean{
-    return Math.abs(o.angle)<=SHARPEST&&Math.abs(o.overall)<=SHARPEST&&(!!o.road.name||len(o.road)>=UNNAMED_MIN);
+  private fit(o:Option,links=this.links):boolean{
+    return Math.abs(o.angle)<=SHARPEST&&Math.abs(o.overall)<=SHARPEST&&(!!o.road.name||len(o.road)>=UNNAMED_MIN||links&&isShortLink(o.road));
   }
 
   /** Lights at a junction that face the way in to it: the learner comes to their line on the way, not only somewhere round the
@@ -501,7 +515,7 @@ export class RoadNetwork{
    * directions alone, a way out most of the way round could read as "the first exit, to the left".)
    */
   private wayRound(at:Vec2,pos:RoadPos,o:Option):{exit:number;exits:number;turn:Turn}|null{
-    const j=this.location.junctions.find(j=>Math.hypot(j.position.x-at.x,j.position.z-at.z)<.5),r=j&&ringLanes(j);
+    const r=this.bigRing(at);
     if(!r)return null;
     const {from,own}=this.outOf(r,pos,o);
     const outs=r.exits.map(e=>roundFrom(r,from,e)).filter(d=>d>RING_NEAR&&d<r.length-RING_NEAR),exit=outs.filter(d=>d<own-RING_NEAR).length+1,share=own/r.length;
@@ -517,9 +531,25 @@ export class RoadNetwork{
     return {from,own:own<BESIDE_IN&&(off.x-on.x)*way.z-(off.z-on.z)*way.x<=0?own+r.length:own};
   }
 
+  /** The ways on to a few metres of road with both ends at the one junction: part of it, not a way out of it. (Taken for one, the way jumped 12 m
+   * across the junction and the car went over the pavement. Hereford, Newtown Road.) */
+  get scraps():ReadonlySet<string>{
+    return this.inOne??=new Set(this.location.roads.flatMap(road=>{
+      const [a,b]=this.roadNodes.get(road)!,L=len(road);
+      return a===b&&L<ONE_AFTER?[wayKey({road,dir:1,from:0}),wayKey({road,dir:-1,from:L})]:[];
+    }));
+  }
+  private inOne?:ReadonlySet<string>;
+
+  /** The lanes round a roundabout bigger than a mini, if there is one here. */
+  private bigRing(at:Vec2):RingLanes|undefined{
+    const j=this.location.junctions.find(j=>Math.hypot(j.position.x-at.x,j.position.z-at.z)<.5);
+    return j&&ringLanes(j);
+  }
+
   /** Whether a way off a roundabout is right beside the way in, on its left. */
   private hardBy(at:Vec2,pos:RoadPos,o:Option):boolean{
-    const j=this.location.junctions.find(j=>Math.hypot(j.position.x-at.x,j.position.z-at.z)<.5),r=j&&ringLanes(j);
+    const r=this.bigRing(at);
     return !!r&&this.outOf(r,pos,o).own<BESIDE_IN;
   }
 
@@ -534,17 +564,25 @@ export class RoadNetwork{
 
   /** What is behind the car once it has gone from `pos` through `d` by `o`. */
   private past(b:Behind,pos:RoadPos,d:Decision,o:Option):Behind{
-    return {swing:d.roundabout?0:(Math.abs(d.along-pos.along)<ONE_AFTER?b.swing:0)+o.angle,leg:{road:pos.road,dir:pos.dir,from:pos.along,to:d.along}};
+    return {swing:d.roundabout?0:(Math.abs(d.along-pos.along)<ONE_AFTER?b.swing:0)+o.angle,leg:{road:pos.road,dir:pos.dir,from:pos.along,to:d.along},
+      ...(isShortLink(o.road)||b.into&&len(o.road)<UNNAMED_MIN?{into:b.into??dirAt(pos.road,d.along,pos.dir)}:{})};
   }
   /** Whether the car can go that way: not over a kerb; not off a roundabout right beside the way on to it, on its left (the car went
    * on round the ring and off it over the grass, again and again); and where it is sharp, or brings it back the way it came, only if
    * there is room to get round. */
   private canGo(b:Behind,pos:RoadPos,d:Decision,o:Option,canTurn:(legs:readonly RouteLeg[])=>boolean):boolean{
-    if(o.kerb)return false;
-    if(d.roundabout)return !this.hardBy(d.at,pos,o);
+    if(o.kerb||this.scraps.has(wayKey(o)))return false;
+    // (Nor back by a slip road, through the gap in a dual carriageway: no way to lengthen a test. Stoke, Newcastle Road.)
+    if(b.into&&this.links){const p=pointAtAlong(o.road,o.from),q=pointAtAlong(o.road,Math.max(0,Math.min(len(o.road),o.from+o.dir*20)));if(Math.abs(turnAngle(b.into,{x:q.x-p.x,z:q.z-p.z}))>U_TURN)return false}
     const soon=Math.abs(d.along-pos.along)<ONE_AFTER;
-    if(Math.abs((soon?b.swing:0)+o.angle)<=HAIRPIN&&Math.abs(o.angle)<=SHARP)return true;
-    return canTurn([...soon&&b.leg?[b.leg]:[],{road:pos.road,dir:pos.dir,from:pos.along,to:d.along},{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]);
+    const gets=()=>canTurn([...soon&&b.leg?[b.leg]:[],{road:pos.road,dir:pos.dir,from:pos.along,to:d.along},{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]);
+    const halves=pos.road.oneway&&o.road.oneway;
+    // (Round a mini and back the way it came, off by the other half of a split road: its corner can be too tight. Hendon, Lismore Boulevard. A bigger
+    // one is gone right round: there is room.)
+    if(d.roundabout)return !this.hardBy(d.at,pos,o)&&(!halves||Math.abs(o.angle)<=SHARP||!!this.bigRing(d.at)||gets());
+    // (At the tip of a split road the car went over the pavement, turned by 105 degrees. Hartlepool, Church Street.)
+    if(Math.abs((soon?b.swing:0)+o.angle)<=HAIRPIN&&Math.abs(o.angle)<=(halves?ROUND_TIP:SHARP))return true;
+    return gets();
   }
 
   /**
@@ -608,8 +646,10 @@ export class RoadNetwork{
       }
       return k;
     };
-    type State={pos:RoadPos;cost:number;wp:number;way:Array<{road:Road;dir:1|-1}>};
-    const open:State[]=[{pos:start,cost:0,wp:0,way:[]}];
+    // (Each with the road before it, not the whole way there: only the one that arrives is written out.)
+    type Taken={road:Road;dir:1|-1;before:Taken|null};
+    type State={pos:RoadPos;cost:number;wp:number;way:Taken|null};
+    const open:State[]=[{pos:start,cost:0,wp:0,way:null}];
     const seen=new Map<string,number>();
     // (Kept in order as each is put in, after those that cost the same: sorting them all again each time took seconds.)
     const put=(s:State)=>{let a=0,b=open.length;while(a<b){const m=(a+b)>>1;if(open[m]!.cost<=s.cost)a=m+1;else b=m}open.splice(a,0,s)};
@@ -619,7 +659,8 @@ export class RoadNetwork{
       const L=len(s.pos.road),toEnd=s.pos.dir>0?L:0;
       if(passes(s.pos.road,s.pos.dir,s.pos.along,toEnd,s.wp)===through.length){
         // (Planned to the last junction taken: the plan then runs on along the last road.)
-        const route=this.plan(start,Math.max(1e-3,s.cost),1,{forced:s.way});
+        const forced:Array<{road:Road;dir:1|-1}>=[];for(let w=s.way;w;w=w.before)forced.push({road:w.road,dir:w.dir});
+        const route=this.plan(start,Math.max(1e-3,s.cost),1,{forced:forced.reverse()});
         return route.legs.length?route:null;
       }
       for(const d of this.decisions(s.pos)){
@@ -628,7 +669,7 @@ export class RoadNetwork{
           const k=`${this.stateKey(o.road,o.dir,o.from,o.next)}|${wp}`;
           if((seen.get(k)??Infinity)<=cost)continue;
           seen.set(k,cost);
-          put({pos:onTo(o),cost,wp,way:[...s.way,{road:o.road,dir:o.dir}]});
+          put({pos:onTo(o),cost,wp,way:{road:o.road,dir:o.dir,before:s.way}});
         }
       }
     }
