@@ -91,7 +91,9 @@ export async function asDriven(route:DecisionRoute):Promise<DecisionRoute>{
 const CAR_FRONT=2.2;
 
 /** `skip`: Skip ahead pressed whenever it is offered (as the app does it: the car put there at a standstill, traffic brought in again). */
-export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false){
+export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false,late?:{at:{x:number;z:number};seconds:number}){
+  // (`late`: the learner held up that long as they come to a place.)
+  let heldUp=0;
   const {place,layout,signs,kerb,keepClear,obstacles,works}=await loadScene(written);
   const path=decisionPath(place,written,keepClear)!;
   // (Standing at its lines, as the app has it: nothing more to do where the caller has done it.)
@@ -230,7 +232,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     if(to){car={position:{x:to.x,y:0,z:to.z},heading:to.heading,speed:0,steerAngle:0};runner.skipped();background?.reset();skips++}
     const before=car;
     const ctl=runner.controls();
-    car=stepVehicle(car,ctl,LEARNER_CAR,DT);
+    if(late&&heldUp<late.seconds&&Math.hypot(car.position.x-late.at.x,car.position.z-late.at.z)<3){heldUp+=DT;car={...car,speed:0}}
+    else car=stepVehicle(car,ctl,LEARNER_CAR,DT);
     {const w=car.steerAngle,d=w-wheelPeak;if(Math.abs(d)>Math.PI/180){const dir=Math.sign(d);if(wheelDir&&dir!==wheelDir&&car.speed>2)wheelReversals++;wheelDir=dir;wheelPeak=w}else if(Math.sign(d)===wheelDir&&Math.abs(w)>Math.abs(wheelPeak))wheelPeak=w}
     if(car.speed>2&&runner.state==='drive'){
       let best=Infinity,bi=pathIndex;

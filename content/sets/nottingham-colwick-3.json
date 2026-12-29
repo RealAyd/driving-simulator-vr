@@ -50,7 +50,7 @@
       "quiet": [[160,-442,16],[174,-444,14],[178,-443,18]],
       "place": {"approach":{"pause":["stop",160.3,-442.1],"when":["asper-right-walker-pedestrian",173.4,-443.5],"frame":[20,40,4],"state":"Waiting to turn right into Asper Street."},"clear":{"pause":["stop",160.3,-442.1],"when":["asper-right-walker-pedestrian",176.4,-447.5],"frame":[30,32],"state":"Still waiting to turn right."}},
       "like": "northampton-2/merthyr-turn",
-      "names": {"Merthyr Road":"Asper Street","Dallington Road":"Curzon Street"}},
+      "names": {"Look into Merthyr Road and along Dallington Road, then go: the pedestrian was across":"Look into Asper Street and along Curzon Street, then go: the pedestrian was across, and the light blue car ahead is parked","Merthyr Road":"Asper Street","Dallington Road":"Curzon Street"}},
     {"id": "victoria-mini",
       "turn": "right",
       "title": "Mini-roundabout, turn right",

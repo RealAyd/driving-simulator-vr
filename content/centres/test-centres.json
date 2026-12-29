@@ -324,12 +324,12 @@
 },
 {
 "name": "Berwick-On-Tweed",
-"lat": 55.76324,
-"lon": -2.01632,
+"lat": 55.75624,
+"lon": -2.00885,
 "passRate": 54.3,
 "tests": 667,
 "located": "centre",
-"postcode": "TD15 2UY"
+"postcode": "TD15 2AS"
 },
 {
 "name": "Birmingham (Cocks Moors Woods Leisure Centre)",
@@ -756,12 +756,12 @@
 },
 {
 "name": "Chelmsford (Hanbury Road)",
-"lat": 51.80693,
-"lon": 0.64663,
+"lat": 51.72879,
+"lon": 0.4582,
 "passRate": 44.7,
 "tests": 10758,
 "located": "centre",
-"postcode": "CM8 3DR"
+"postcode": "CM1 2GL"
 },
 {
 "name": "Cheltenham",
@@ -927,8 +927,8 @@
 },
 {
 "name": "Darlington",
-"lat": 54.51636,
-"lon": -1.50941,
+"lat": 54.51868,
+"lon": -1.51228,
 "passRate": 49.2,
 "tests": 6828,
 "located": "centre",
@@ -2193,8 +2193,8 @@
 },
 {
 "name": "Northampton",
-"lat": 52.25327,
-"lon": -0.91594,
+"lat": 52.25181,
+"lon": -0.91241,
 "passRate": 50.4,
 "tests": 12825,
 "located": "centre",
@@ -2364,12 +2364,12 @@
 },
 {
 "name": "Pitlochry",
-"lat": 56.70562,
-"lon": -3.73326,
+"lat": 56.70172,
+"lon": -3.73000,
 "passRate": null,
 "tests": 0,
 "located": "centre",
-"postcode": "PH16 5EA"
+"postcode": "PH16 5BX"
 },
 {
 "name": "Plymouth",
@@ -2453,8 +2453,8 @@
 },
 {
 "name": "Redhill Aerodrome",
-"lat": 51.21602,
-"lon": -0.13835,
+"lat": 51.21785,
+"lon": -0.14365,
 "passRate": 49.4,
 "tests": 4619,
 "located": "centre",
@@ -3072,12 +3072,12 @@
 },
 {
 "name": "Workington",
-"lat": 54.63488,
-"lon": -3.56942,
+"lat": 54.64712,
+"lon": -3.55124,
 "passRate": 48.3,
 "tests": 3015,
 "located": "centre",
-"postcode": "CA14 3YT"
+"postcode": "CA14 3YJ"
 },
 {
 "name": "Worksop",
