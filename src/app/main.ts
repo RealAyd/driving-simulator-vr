@@ -73,7 +73,7 @@ import {DRIVE_TOUR,DECISION_TOUR,SCENARIO_VIEW_TOUR,HOME_TOUR,PLACE_TOUR,SCENARI
 import {nextTip,type ControllerNames,type TipInput} from '../ui/controlTips';
 import {LESSONS,planLesson,type Lesson} from '../lessons/syllabus';
 import {CORRECTIONS,Instructor} from '../lessons/instructor';
-import {DIFFICULTIES,savedDifficulty,saveDifficulty,type Difficulty} from './difficulty';
+import {DIFFICULTIES,SET_TRAFFIC,savedDifficulty,saveDifficulty,type Difficulty} from './difficulty';
 import type {ExaminerListener} from '../test/examiner';
 import {setupIllustrations} from '../ui/routeIllustration';
 import {Examiner,planMock} from '../test/examiner';
@@ -104,6 +104,7 @@ import {ALL_MIRRORS,Mirror} from '../cockpit/mirror';
 import {lookDone,sweepFor,sweepKind,sweepPlan,type SweepUser} from '../cockpit/lookAround';
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
 import {DriverHead,SHOULDER_POINTS} from '../cockpit/seat';
+import {shareAlike} from '../engine/oneProgram';
 import {warmUp} from '../engine/warm';
 import {applyPose,configureScene,groundAt,onGround,setGround} from '../engine/babylonAdapter';
 import {Camera,Engine,FreeCamera,Matrix,Quaternion,Scene,TransformNode,Vector3} from '../engine/babylon';
@@ -213,9 +214,7 @@ const SIM_STEP=1/60;
 const flashTime=()=>performance.now()/1000;
 /** On every set's button in Scenarios. */
 const DECISION_ICON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-/** Background road users on a decision test's streets (busier than a drive's: nothing else needs the phone's time). */
-const DECISION_TRAFFIC={cars:26,buses:2,cycles:2};
-/** And kept within this far of the car (metres): a car further off comes back nearer, out of sight. */
+/** A set's everyday traffic is kept within this far of the car (metres): a car further off comes back nearer, out of sight. */
 const DECISION_RANGE=180;
 /** A place with roads further than this from its middle (metres; over 2 km across) builds its scenery near the car only. */
 const LARGE_AREA=1000;
@@ -441,6 +440,7 @@ export async function boot():Promise<void>{
     // cuts the built world to its strip is registered before any material is made.)
     if(tilesWanted)registerCorridor();
     engine=new Engine(canvas,quality.antialias,{stencil:true,preserveDrawingBuffer:false,useHighPrecisionMatrix:tilesWanted},true);
+    shareAlike(engine);
     // (Without WebGL 2 the houses are drawn black.)
     if(engine.webGLVersion<2){engine.dispose();throw new Error('No WebGL 2')}
   }catch(error){
@@ -1259,7 +1259,7 @@ export async function boot():Promise<void>{
     // Background traffic on generated areas' roads: solid, never assessed.
     // (A decision test's streets are busier: the car drives itself, and the traffic is what is to be read.)
     const decisionStreets=onDecisionPlace(scenario);
-    const level=decisionStreets?{...DIFFICULTIES[difficulty],traffic:DECISION_TRAFFIC}:DIFFICULTIES[difficulty];
+    const level=decisionStreets?{...DIFFICULTIES[difficulty],traffic:SET_TRAFFIC}:DIFFICULTIES[difficulty];
     const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
     // (A lollipop person outside a school, by day: in a free drive only, never in a set.)
     const patrols:SchoolPatrols|null=hasPatrols({freeDrive:driveKind(scenario.id)==='free drive',set:decisionStreets,day:conditions.time==='day'})?schoolPatrols(scene,place,{obstacles:staticObstacles,works:works.flatMap(w=>w.things),learner:learnerFootprint,traffic:()=>traffic,groundAt:(x,z)=>surfaceAt(place,x,z)?.height??0}):null;

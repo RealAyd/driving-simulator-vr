@@ -18,6 +18,11 @@ const LINE=3.5;
 /** Same length: within this (metres). A crossing already there is within NEAR of it; its lights are the set within LIGHTS of it. */
 const SAME=.6,NEAR=6,LIGHTS=45;
 
+/** How the id of a set of lights put here for a crossing alone in mid-street (`alone`) begins. */
+const ALONE='lights-';
+/** Whether a set of lights is only of such crossings: no ways cross in it, whatever its streets are called. */
+export const onlyCrossings=(group:Location['signals'][number]):boolean=>group.kind==='crossing'&&group.crossings.length>0&&group.id.startsWith(ALONE);
+
 export function addMappedCrossings(location:Location):Location{
   for(const road of location.roads)for(const c of [MAPPED[road.id]??[]].flat() as Mapped[]){
     const line=road.centreline;let long=0,at=line[0]!;
@@ -34,7 +39,7 @@ export function addMappedCrossings(location:Location):Location{
       const stops=(road.oneway?[1] as const:[1,-1] as const).map(dir=>({roadId:road.id,along:Math.max(.6,Math.min(long-.6,c.along-dir*LINE)),dir,line:true}));
       // (The other half of the road has its own already: they are one set, red for both together.)
       if(lights?.kind==='crossing'){lights.stops.push(...stops);if(!lights.crossings.includes(id))lights.crossings.push(id)}
-      else location.signals.push({id:`lights-${c.node}`,kind:'crossing',position:{x:at.x,z:at.z},stops,crossings:[id]});
+      else location.signals.push({id:`${ALONE}${c.node}`,kind:'crossing',position:{x:at.x,z:at.z},stops,crossings:[id]});
       continue;
     }
     if(!lights||c.lights==='joined')continue;

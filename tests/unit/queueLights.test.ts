@@ -100,6 +100,24 @@ describe('standing in a queue',()=>{
     // (Not while it is still at its own.)
     expect(stand(1).after).not.toMatchObject(r.next);
   });
+  // Grantham Somerby 2, Station Road: held green from first to last, with the junction full of those who waited for another way in, red for as
+  // long. And never let go where a question comes at those lights: it would be asked with them red.
+  it.each([['lets lights held green for it go as they would, once it has stood behind others that long',-350,false],['but not where a question comes at them',-20,true]] as const)('%s',(_,asked,kept)=>{
+    const real=ALL_ROUTES.find(r=>r.id==='brentwood-1')!,first=real.challenges[0]!,on=(z:number)=>({x:0,z});
+    const far={...first,instructAt:on(asked+15),endAt:on(asked-30),quietUntil:undefined,lights:undefined,starts:[],place:Object.fromEntries(first.stages.map(q=>[q.id,{...first.place[q.id]!,when:undefined,pause:{kind:'stop' as const,at:on(asked)}}]))};
+    const route={...real,start:{x:0,z:0,headingDeg:0},challenges:[far],actors:[]} as unknown as typeof real;
+    const own={id:'own',group:'a',lane:{x:0,z:-18},heading:0,state:'red'};let green:Vec2|null=null,z=0,alone=false;const still=()=>{};
+    const one=(id:string,at:number,why:string)=>({id,x:0,z:at,heading:0,speed:0,halfWidth:.9,halfLength:2.15,why});
+    const scene={car:()=>({x:0,z,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,signals:()=>[own],traffic:()=>alone?[]:[one('a',-6.5,'behind b'),one('b',-13,'lights')],
+      holdLights:(at:Vec2|null)=>{green=at;own.state=at?'green':'red'},setSignal:still,say:still,freeze:still,paused:still,finished:still} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,[{x:0,z:1},{x:0,z:-400}],LEARNER_CAR,scene);runner.begin(null);
+    const stand=(seconds:number)=>{for(let i=0;i<seconds*60;i++){runner.controls();runner.update()}return green};
+    expect(stand(14)).toMatchObject(own.lane);
+    // (And not taken in hand again a few seconds on: the other ways in have their green first.)
+    for(let t=0;t<4;t++)if(kept)expect(stand(14)).toMatchObject(own.lane);else expect(stand(14)).toBeNull();
+    // (Those ahead gone and the car at the line itself, red: green for it after a while, as at any lights.)
+    alone=true;z=-12;stand(2);expect(stand(13)).toMatchObject(own.lane);
+  });
   // (Each waiting for the next: only the nearest was taken off, and the next came up, as stuck as it was.)
   it('stood long behind a queue that does not move, takes it off the road from the one at its head, until the car is free',()=>{
     const real=ALL_ROUTES.find(r=>r.id==='brentwood-1')!,first=real.challenges[0]!,on=(z:number)=>({x:0,z});

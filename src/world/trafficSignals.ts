@@ -1,4 +1,5 @@
 import type {Location,Road,Seconds,SignalGroup,SimModule} from '../contracts';
+import {onlyCrossings} from '../contracts/mappedCrossings';
 import {pointAtAlong,roadHalfWidth} from './roadGeometry';
 import {dividerOf} from './roadLanes';
 import {follows} from './signalLines';
@@ -95,7 +96,9 @@ export class TrafficSignals implements SimModule{
       const apart=(a:number,b:number)=>{const d=Math.abs(a-b)%Math.PI;return Math.min(d,Math.PI-d)};
       // (A crossing on one road stops both ways along it at once, though the road bends there.)
       const street=(r:Road)=>r.name??r.id.replace(/-\d+$/,'');
-      const together=group.kind==='crossing'&&live.every(s=>street(s.road)===street(live[0]!.road));
+      // (And crossings of two streets near one another in one set, where no ways cross: taking turns, each was red 45 s in 67, and the traffic stood
+      // back to the junction behind. Bishop's Stortford, Station Road and Anchor Street. Not every set the map calls a crossing: some are junctions.)
+      const together=group.kind==='crossing'&&(onlyCrossings(group)||live.every(s=>street(s.road)===street(live[0]!.road)));
       const split=live.map(s=>{
         if(together){axes[0]??=[];return 0}
         const a=((s.heading%Math.PI)+Math.PI)%Math.PI;
