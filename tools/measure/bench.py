@@ -16,7 +16,7 @@ r("""      const r=await drive({},null,30,seed,route);
         // (And everyday traffic within 40 m that loses over 3 m/s in one step: when, how far off, from what speed to what, and its own reason.)
         const v=new Map<string,number>();for(const q of x.traffic){v.set(q.id,q.speed);const was=speeds.get(q.id);if(was!==undefined&&was-q.speed>3&&now.get(q.id)![0]<40)hard.push([q.id,+x.t.toFixed(1),Math.round(now.get(q.id)![0]),+was.toFixed(1),+q.speed.toFixed(1),String(q.why??'').slice(0,60)])}
         speeds=v};
-      const began=Date.now(),r=await drive({},null,30,seed,route);
+      const began=Date.now(),r=await drive({},null,Number(env('TRAFFIC')??30),seed,route);
       let why='';
       try{drivenRight(r,route,await endOf(route));trafficRight(r)}catch(e){why=String((e as Error).message).split('\\n')[0]!.slice(0,260)}
       {const {appendFileSync}=await import('node:fs' as string);appendFileSync(env('ROWS')!,JSON.stringify({set:route.id,pattern:seed,why,stand:+r.longestStand.toFixed(1),standAt:r.standAt,gap:+r.closestTraffic.toFixed(2),gapWho:r.closestTrafficWho,seconds:Math.round(r.driven),took:Math.round((Date.now()-began)/1000),
