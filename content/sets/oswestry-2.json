@@ -106,7 +106,7 @@
       "instructAt": [-574.5,-377.3],
       "starts": [["victoria-right-car",-574.5,-377.3,0]],
       "endAt": [-457.4,-454.7],
-      "quiet": [[-502,-474,18],[-521,-496,14]],
+      "quiet": [[-502,-474,18],[-521,-496,14],[-541,-509,14],[-554,-518,14]],
       "place": {"approach":{"pause":["stop",-502.2,-473.5],"when":["victoria-right-car",-520.7,-496.1],"frame":[60,40,4],"state":"At the end of Victoria Street, at the edge of Victoria Road."},"clear":{"pause":["stop",-502.2,-473.5],"when":["victoria-right-car",-470.7,-463.6],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
       "names": {"The Burroughs and Church Road were clear":"Victoria Road was clear","The Burroughs and Church Road":"Victoria Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Victoria Road","Church Road":"Victoria Road","blue van":"grey car","for the van":"for the grey car"}}
