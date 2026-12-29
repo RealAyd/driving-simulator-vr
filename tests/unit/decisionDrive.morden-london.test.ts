@@ -6,7 +6,7 @@ import {TURN_BUTTONS} from '../../src/decision/turnButtons';
 import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
 import {published} from './routesWanted';
-import {asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
+import {EVERYDAY,asDriven,drive,loadScene,segDistance,misplaced} from './decisionDrive';
 
 /** As learners get them. */
 const MORDEN_ROUTE_1=published('morden-london-1'),MORDEN_ROUTE_2=published('morden-london-2');
@@ -137,13 +137,13 @@ describe('Morden routes, driven',()=>{
       expect(r.said).toContain(TO_NEXT);
     },900_000);
     for(const seed of [4,14])it(`${route.id}: with background traffic (pattern ${seed})`,async()=>{
-      const r=await drive({},null,30,seed,await asDriven(route));
+      const r=await drive({},null,EVERYDAY,seed,await asDriven(route));
       console.log(`${route.id} pattern ${seed}: closest traffic ${r.closestTraffic.toFixed(2)} ${r.closestTrafficWho}; stand ${r.longestStand.toFixed(1)} ${r.standAt}`);
       drivenRight(r,route);
       trafficRight(r);
     },1_500_000);
     it(`${route.id}: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted`,async()=>{
-      const r=await drive({},null,30,4,await asDriven(route),true);
+      const r=await drive({},null,EVERYDAY,4,await asDriven(route),true);
       console.log(`${route.id} with skips: ${r.skips} skips, ${Math.round(r.driven)} s driven`);
       expect(r.skips).toBeGreaterThan(1);
       drivenRight(r,route);
