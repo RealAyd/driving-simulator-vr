@@ -22,3 +22,21 @@ it.each([['sheffield-handsworth-4',143,809,3],['lanark-2',-883,-565,1],['luton-1
   const [who,long]=[...held].sort((a,b)=>b[1]-a[1])[0]??['',0];
   expect(long,`${who} (s)`).toBeLessThan(30);
 },120_000);
+
+it('one that backed off the learner\'s way is not told to go back for another',async()=>{
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='lanark-2')!),learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:0};
+  const told=(tries?:number)=>{
+    const traffic=new Traffic(place,{count:2,buses:0,cycles:0,motorbikes:false,parked:[],learner:()=>learner,seed:4,range:400});
+    const inside=traffic as unknown as {drivers:Array<Record<string,unknown>&{car:Traffic['cars'][number]}>;settle(dt:number):void};
+    traffic.fixedUpdate(1/30);
+    const [a,b]=inside.drivers as [typeof inside.drivers[0],typeof inside.drivers[0]];
+    if(tries!==undefined)a.yieldTo={for:'learner',waited:0,tries};
+    for(let k=0;k<12*30;k++){
+      for(const [d,o] of [[a,b],[b,a]] as const){d.car.visible=true;d.car.speed=0;d.waited=9;d.why=`blocked by ${o.car.id}`}
+      inside.settle(1/30);
+    }
+    return inside.drivers.some(d=>d.gives!==undefined);
+  };
+  expect(told()).toBe(true);
+  expect(told(0)).toBe(false);
+},60_000);
