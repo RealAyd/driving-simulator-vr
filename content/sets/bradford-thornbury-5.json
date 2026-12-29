@@ -95,7 +95,7 @@
       "instructAt": [-278.3,-208.6],
       "starts": [["leeds-right-car",-278.3,-208.6,0]],
       "endAt": [-239.2,-55.4],
-      "quiet": [[-220,-103,18],[-201,-121,14]],
+      "quiet": [[-220,-103,18],[-201,-121,14],[-231,-72,14],[-240,-57,14],[-248,-43,14]],
       "place": {"approach":{"pause":["stop",-220.2,-102.8],"when":["leeds-right-car",-201,-120.9],"frame":[60,40,4],"state":"At the end of Thornbury Drive, at the edge of Leeds Road."},"clear":{"pause":["stop",-220.2,-102.8],"when":["leeds-right-car",-231.2,-69.4],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
       "names": {"The Burroughs and Church Road were clear":"Leeds Road was clear","The Burroughs and Church Road":"Leeds Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Leeds Road","Church Road":"Leeds Road","blue van":"blue car","for the van":"for the blue car"}},
