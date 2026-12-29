@@ -117,7 +117,7 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     type Way={road:{id:string};dir:1|-1;make():object};
     for(const [file,close,head,comesRound] of [
       ['centres/swindon','lomond-close-11101929','lomond-close-142657238',false],['centres/atherton-manchester','knights-close-731532786','residential-796919969',false],
-      ['centres/haddington','gourlaybank-4891215','gourlaybank-1190212578',false],['centres/berwick-on-tweed','osborne-crescent-79683279','osborne-crescent-1225853447',true],
+      ['centres/haddington','gourlaybank-4891215','gourlaybank-1190212578',false],['centres/aberfeldy','duntaylor-avenue-33387627','duntaylor-avenue-210554235',true],
     ] as const){
       const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/${file}.json.gz`)).toString()).location);
       prepareRoundabouts(loc);
@@ -229,14 +229,34 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/scenes/hawick-route-1.json.gz')).toString()).location);
     prepareRoundabouts(loc);
     type Driver={car:{visible:boolean;parked?:boolean;pose:{position:{x:number;y:number;z:number};heading:number}};leg:object;s:number;lat:number};
-    const traffic=new Traffic(loc,{count:2,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {drivers:Driver[];probe(road:object,dir:1|-1):object;place(d:Driver):void;throughSingle(d:Driver,road:object):Driver|undefined};
+    const traffic=new Traffic(loc,{count:2,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {drivers:Driver[];probe(road:object,dir:1|-1):object;place(d:Driver):void;throughSingle(d:Driver,road:object):string|undefined};
     const road=(id:string)=>loc.roads.find(r=>r.id===id)!,[me,them]=traffic.drivers as [Driver,Driver],narrow=road('wilton-hill-297088722');
     me.leg=traffic.probe(road('wilton-hill-782866883'),-1);me.s=1;
     // (On the far piece of it, coming this way; then going away.)
     for(const [dir,who] of [[1,them],[-1,undefined]] as const){
       them.leg=traffic.probe(road('wilton-hill-130469427'),dir);them.s=10;them.lat=0;them.car.visible=true;them.car.parked=false;traffic.place(them);
-      expect(traffic.throughSingle(me,narrow)).toBe(who);
+      expect(traffic.throughSingle(me,narrow)).toBe((who as {car:{id?:string}}|undefined)?.car.id);
     }
+  },60_000);
+
+  // Before: one after another came in to meet the learner there, and none could back out for those behind it, for seven minutes.
+  it('nor with the learner coming along it, on a drive of its own; with it going away, pulled up there or out of it they do (Rothesay, Gallowgate)',async()=>{
+    const {place,kerb}=await openFreeDrive('Rothesay'),road=(id:string)=>place.roads.find(r=>r.id===id)!,lane=road('gallowgate-26774850'),[a,b]=[lane.centreline[0]!,lane.centreline.at(-1)!];
+    const learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:3},at=(k:number,back=false)=>{learner.pose={position:{x:a.x+(b.x-a.x)*k,y:0,z:a.z+(b.z-a.z)*k},heading:Math.atan2(b.x-a.x,a.z-b.z)+(back?Math.PI:0)}};
+    const made=(set:boolean)=>new Traffic(place,{count:1,buses:0,cycles:0,parked:kerb,learner:()=>learner,seed:1,motorbikes:false,...(set?{learnerWay:()=>null}:{})}) as unknown as {drivers:{leg:object;s:number;car:{speed:number;visible:boolean;pose:{position:{x:number;z:number}}}}[];learnerIdle:number;probe(r:object,dir:1|-1):{points:{x:number;z:number}[]};throughSingle(d:object,r:object):string|undefined};
+    at(.3);
+    const traffic=made(false),me=traffic.drivers[0]!;
+    // (On the street before it, about to turn on to the few metres of two lanes at the far end of it: it waited on those, in the learner's way out.)
+    const piece=road('gallowgate-1491684334'),out=piece.centreline.at(-1)!,street=place.roads.find(r=>r!==piece&&r!==lane&&[r.centreline[0]!,r.centreline.at(-1)!].some(e=>Math.hypot(e.x-out.x,e.z-out.z)<1)&&!r.oneway)!;
+    const near=Math.hypot(street.centreline.at(-1)!.x-out.x,street.centreline.at(-1)!.z-out.z)<1;me.leg=traffic.probe(street,near?1:-1);me.s=1;
+    expect(traffic.throughSingle(me,piece)).toBe('learner');
+    // (Already on them, it goes on out of the way.)
+    const was=me.leg;me.leg=traffic.probe(piece,-1);expect(traffic.throughSingle(me,lane)).toBeUndefined();me.leg=was;
+    traffic.learnerIdle=61;expect(traffic.throughSingle(me,piece)).toBeUndefined();traffic.learnerIdle=0;
+    at(.3,true);expect(traffic.throughSingle(me,piece)).toBeUndefined();
+    at(-1.5);expect(traffic.throughSingle(me,piece)).toBeUndefined();
+    // (On the learner's planned way in a set, its narrow places see to it.)
+    at(.3);const set=made(true),one=set.drivers[0]!;one.leg=set.probe(street,near?1:-1);one.s=1;expect(set.throughSingle(one,piece)).toBeUndefined();
   },60_000);
 });
 
