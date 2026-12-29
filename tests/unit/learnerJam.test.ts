@@ -43,6 +43,8 @@ it('nor does one stay for good before a learner who backs to make room, comes on
   const fd=await openFreeDrive('Ayr'),h=fd.start.heading,f={x:Math.sin(h),z:-Math.cos(h)},at={...fd.start.position},pose={position:{...at},heading:h};let speed=0;
   const traffic=new Traffic(fd.place,{count:1,parked:[],learner:()=>({pose,speed}),seed:1});
   const inner=traffic as unknown as {drivers:Array<{car:TrafficCar;why?:string;backing?:unknown;yieldTo?:unknown}>;clearJam(l:object,f:object,atRed:boolean,dt:number):void},d=inner.drivers[0]!;
+  const asked:number[]=[],was=traffic.retire.bind(traffic);
+  traffic.retire=(...a)=>{was(...a);asked.push(time)};
   d.car.visible=true;let time=0,back=0;
   // (17 s at the front, 7 m back at a walk, 9 s there, and on again: as the learner did there.)
   for(;time<180&&d.car.visible;time+=DT){
@@ -51,9 +53,9 @@ it('nor does one stay for good before a learner who backs to make room, comes on
     d.car.pose={position:{x:at.x+f.x*7,y:0,z:at.z+f.z*7},heading:h+Math.PI};d.car.speed=0;d.backing=d.yieldTo=undefined;d.why='learner';
     inner.clearJam({pose,speed},f,false,DT);
   }
-  expect(d.car.visible).toBe(false);
-  // (Not at once either: it is asked to make way first.)
-  expect(time).toBeGreaterThan(RETIRE_AFTER);
+  // (Asked to make way in good time, and again while it is still there; how it does that, and when it goes at last, is retire()'s.)
+  expect(asked[0]).toBeGreaterThan(RETIRE_AFTER);expect(asked[0]).toBeLessThan(90);
+  expect(asked.length).toBeGreaterThan(1);
 },60_000);
 it('nobody is asked where the two do not hold each other up',async()=>{
   for(const [name,at,options] of [
