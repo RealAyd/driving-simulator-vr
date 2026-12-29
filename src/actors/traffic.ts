@@ -1639,7 +1639,10 @@ export class Traffic implements SimModule{
     // moment, in the picture (Morden 2 at Churston Drive and the Cannon Hill Lane lights, Salisbury 1 at Bishopdown).
     // (Whatever is kept clear beyond: with every other way out closed, two cyclists went all the way round a roundabout, and the
     // question waited for them to come by again. Durham 2, Cock o' the North.)
-    const leading=!!from&&!!this.options.keepClear&&this.inQuiet(end)&&this.leadsLearner(from,learner);
+    // (A roundabout by any of its way round, not by where the road up to it ends: that was .3 m outside the circle, and it went three quarters of the way
+    // round by lot, across the learner's front as the question came. Stornoway 1, Perceval Road.)
+    const ring=leg.endNode>=0?this.ringAt(leg.endNode):undefined;
+    const leading=!!from&&!!this.options.keepClear&&(this.inQuiet(end)||!!ring&&ring.line.some(p=>this.inQuiet(p)))&&this.leadsLearner(from,learner);
     if(leading){
       const dir=endDir(leg);
       const ahead=pick.filter(o=>{const t=pointAtAlong(o.road,o.at??(o.dir>0?0:roadLength(o.road))).direction;return Math.abs(turnBetween(dir,{x:t.x*o.dir,z:t.z*o.dir}))<SIGNAL_TURN});
@@ -1660,7 +1663,7 @@ export class Traffic implements SimModule{
     // Any other at a junction kept clear: by a way that never comes near the learner's or a scenario road user's, where
     // there is one (it then goes on through, rather than wait at the edge). (One leading the learner, too, with no way straight on: by lot, it
     // went three quarters of the way round a roundabout, across the learner's front as the question came. Stornoway 1, Perceval Road.)
-    if(this.options.ways&&this.inQuiet(end)){
+    if(this.options.ways&&(leading||this.inQuiet(end))){
       const size=sizeOf(kind);
       const ways=pick.map(o=>{const to=o.make(),d={leg,s:Math.max(0,leg.lengths.at(-1)!-20),upcoming:to} as unknown as Driver;return {to,goes:this.meeting(this.wayAhead(d,THROUGH_REACH),size,leg.cruise,Math.max(leg.cruise,1))}});
       const by=ways.filter(w=>w.goes==='never'),from=by.length?by:ways;
