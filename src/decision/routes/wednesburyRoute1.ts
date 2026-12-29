@@ -120,7 +120,7 @@ export const WEDNESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by and Brunswick Park Road was clear.'
+          explain:'Look right and left again, then go: the white car had gone by and Brunswick Park Road was clear. The blue car on the right is parked.'
         }
       ]
     },
