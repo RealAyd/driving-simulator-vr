@@ -44,6 +44,7 @@
 "Isle of Skye (Portree)":{"scene":"isle-of-skye-portree-route-1","start":[-417.46,-371.21,230.13,"ionad-na-liseagaraidh-35259477"]},
 "Kettering":{"scene":"kettering-route-1","start":[34.75,14.92,139.38,"orion-way-97223370"]},
 "Kings Lynn":{"scene":"kings-lynn-route-1","start":[-403.8,128.32,207.35,"oldmedow-road-28512835"]},
+"Lairg":{"scene":"lairg-route-1","start":[222.07,339.55,280.98,"main-street-670254789"]},
 "Lanark":{"scene":"lanark-route-1","start":[932.8,566.97,109.38,"hyndford-road-153044972"]},
 "Leighton Buzzard (Stanbridge Road)":{"scene":"leighton-buzzard-stanbridge-road-route-1","start":[-1.23,-92.68,270.62,"commerce-way-39093141"]},
 "Livingston":{"scene":"livingston-route-1","start":[4.21,18.75,243.72,"driving-test-centre-71506709"]},
