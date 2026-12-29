@@ -50,6 +50,13 @@ describe('Everyday cars and a cyclist ahead of them',()=>{
     const over=drive(150,-30,18,undefined,-40);
     expect(over.out).toBeGreaterThan(.3);expect(over.past).toBeGreaterThan(5);
   });
+  // (Southend 1, London Road: off round one 53 m short of red lights, it stood beside them there, out in the learner's way.)
+  it('nor one riding up to a queue, or to red lights, too near to stop after',()=>{
+    const queue=drive(45,-12,20);
+    expect(queue.out).toBeLessThan(.1);expect(queue.stoodOut).toBe(0);
+    const red=drive(150,-12,20,{at:36,state:'red'});
+    expect(red.out).toBeLessThan(.1);expect(red.stoodOut).toBe(0);
+  });
   it('one with the road clear ahead is',()=>{
     const r=drive(150,-60,16);
     expect(r.out).toBeGreaterThan(.3);expect(r.stoodOut).toBe(0);expect(r.past).toBeGreaterThan(5);
