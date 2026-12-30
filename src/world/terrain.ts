@@ -66,7 +66,8 @@ export function drape(root:TransformNode,terrain:Terrain):void{
       positions[i+1]=ly+terrain.heightAt(x,z)/sy;
     }
     mesh.setVerticesData(VertexBuffer.PositionKind,positions,false);
-    mesh.refreshBoundingInfo();
+    // (Without this the engine keeps an object for every vertex: some 300 MB at Goodmayes, enough for a phone to close the page.)
+    mesh.refreshBoundingInfo({updatePositionsArray:false});
     if(frozen){mesh.unfreezeWorldMatrix();mesh.computeWorldMatrix(true);mesh.freezeWorldMatrix()}
   }
 }
