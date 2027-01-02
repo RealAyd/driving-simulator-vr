@@ -45,7 +45,8 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[126,29],[94,256],[234,335],[336,255],[234,335],[94,256],[126,29],[90,-144],[161,-216],[148,-291],[156,-288],[161,-216],[90,-144]]),
   // (The end of Gortrush Industrial Estate: a queue there went out ahead of the learner and was still at the roundabout as that was asked about. From the first time the
   // learner is on the estate's road on: later, the queue is there already.)
-  clear:[{x:157,z:-172,radius:12,from:p(111,8.6),to:p(165.5,-178)}],
+  // (And the estate's road beyond where someone steps out: a car turned in there and came by the learner as they stood for the pedestrian.)
+  clear:[{x:157,z:-172,radius:12,from:p(111,8.6),to:p(165.5,-178)},{x:92,z:256,radius:32,from:p(62,98),to:p(50.3,194.2)}],
   shifts:[{from:p(229.8,336.5),to:p(249.6,321.2),left:.5}],
   actors:[
     {id:'mullaghmenagh-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MULLAGHMENAGH_RIGHT_CAR),signals:[{from:p(50.3,-73.7),to:p(45.4,-123.1),side:'off'}]},
