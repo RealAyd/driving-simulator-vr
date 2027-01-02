@@ -3,6 +3,7 @@
 //
 //   node tools/centres/sets/run.mjs --list 3/20 --out <folder> [--push] [--side 3] [--skip lanark,worksop] [--lights]
 //   node tools/centres/sets/run.mjs --centres lanark,worksop --out <folder> [--push]
+//   node tools/centres/sets/run.mjs --list 3/8 --one --add 2 --out <folder> [--push]      two more sets each, at the centres with one on offer
 //   node tools/centres/sets/run.mjs --lists 20                                            what is in each list, and how long it takes
 //
 // Each centre done is one commit here (--push: pushed too; [skip ci]: what joins them all is tested whole): its sets (content/sets/<id>.json), their results (content/sets/results) and
@@ -19,23 +20,29 @@ const args=process.argv.slice(2),has=k=>args.includes(`--${k}`),opt=(k,d)=>{cons
 const ROOT=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),room=JSON.parse(fs.readFileSync(path.join(ROOT,'tools/centres/sets/room.json'),'utf8'));
 /** The lights of roads split in two are in this commit: the centres that waited for them need not. */
 const LIT=has('lights')||fs.existsSync(path.join(ROOT,'content/lights.json'));
+const INDEX=JSON.parse(fs.readFileSync(path.join(ROOT,'src/decision/sets/index.json'),'utf8')).centres;
 /** How many sets a centre has: by the last number of those the app comes with. */
-const has_=new Map(JSON.parse(fs.readFileSync(path.join(ROOT,'src/decision/sets/index.json'),'utf8')).centres.map(c=>[c.key,Math.max(...c.sets.map(([n])=>n))]));
+const has_=new Map(INDEX.map(c=>[c.key,Math.max(...c.sets.map(([n])=>n))]));
+/** --one: only centres with one set on offer (a set's fourth field: held, unlisted or retired). --add 2: no more than so many new ones each, and no more than MOST in all. */
+const ONE=has('one')?new Set(INDEX.filter(c=>c.sets.filter(([,,,state])=>!state||!/^(held|unlisted|retired)$/.test(state)).length===1).map(c=>c.key)):null,ADD=+opt('add',MOST);
+if(!(ADD>=1))throw new Error('--add takes a number, 1 or more');
+/** The sets a centre is to have when this run is done with it. */
+const goal=k=>Math.max(has_.get(k),Math.min(MOST,has_.get(k)+ADD));
 /** Minutes: to look at a centre's streets, and a set made, checked and driven (one of three side by side, on 4 processors). */
 const LOOK=8,A_SET=33;
 /** What one builder may take (MB): three fit in 15 GB, with the checks. */
 const MEMORY=3300;
 /** A set that fails its checks is made again, without the scenario that failed, this often. */
 const AGAIN=2;
-const work=k=>LOOK+room[k].room*A_SET,
+const work=k=>LOOK+Math.min(room[k].room,ADD<MOST?ADD:Infinity)*A_SET,
   /** How many sets are still to be made there: no more than it may have for now. */
-  most=k=>Math.max(0,Math.min(room[k].room,MOST-room[k].have));
+  most=k=>Math.max(0,Math.min(room[k].room,MOST-room[k].have,ADD));
 /** The centres in `n` lists (but those made apart, first, and one not on offer) of about equal work: in the order of content/centres/BUILD_ALL.md (`order`; 0: built
  * before that list), each to the list with least. In a list, those with a `turn` come first, in that order,
  * and last those whose map gets more traffic lights (`lights`): --list leaves these out where the lights are not in yet (content/lights.json), but for --lights. One not on offer (`off`: not in content/sets/list.json, the owner's decision) is in none, and moves no other. Who is in which list never changes: shared out by all the sets a centre has room for, whatever it may have for now. */
 export function lists(n){
   const out=Array.from({length:n},()=>({centres:[],minutes:0}));
-  for(const k of Object.keys(room).filter(k=>!room[k].apart&&!room[k].held&&room[k].have<10).sort((a,b)=>room[a].order-room[b].order||work(b)-work(a)||(a<b?-1:1))){const l=out.reduce((a,b)=>b.minutes<a.minutes?b:a);l.centres.push(k);l.minutes+=work(k)}
+  for(const k of Object.keys(room).filter(k=>!room[k].apart&&!room[k].held&&room[k].have<10&&(!ONE||ONE.has(k))).sort((a,b)=>room[a].order-room[b].order||work(b)-work(a)||(a<b?-1:1))){const l=out.reduce((a,b)=>b.minutes<a.minutes?b:a);l.centres.push(k);l.minutes+=work(k)}
   const last=k=>room[k].lights?100:room[k].turn??99;for(const l of out)l.centres.sort((a,b)=>last(a)-last(b));
   for(const l of out){l.centres=l.centres.filter(k=>room[k].have<MOST&&!room[k].off);l.minutes=l.centres.reduce((n,k)=>n+LOOK+most(k)*A_SET,0)}
   return out;
@@ -104,7 +111,7 @@ async function centre(k,w){
   const spare=path.join(dir,'paused'),files=d=>fs.existsSync(d)?fs.readdirSync(d).filter(f=>/-\d+\.json$/.test(f)).map(f=>f.slice(0,-5)).sort((a,b)=>num(a)-num(b)):[],move=(id,from,to)=>{fs.mkdirSync(to,{recursive:true});for(const f of [`${id}.json`,`${id}.json.keys`])if(fs.existsSync(path.join(from,f)))fs.renameSync(path.join(from,f),path.join(to,f))};
   const on=onto(w),code=execFileSync('git',['-C',w,'rev-parse','HEAD:src'],{encoding:'utf8'}).trim(),sets=()=>files(dir),result=id=>path.join(dir,'results',`${id}.json`),clean=()=>{for(const a of [['checkout','-q','--','.'],['clean','-fdq','content','src','public']])execFileSync('git',['-C',w,...a])};
   // (A result counts for the app it was made on: moved to a later commit, the centre's sets are checked again.)
-  const ready=id=>fs.existsSync(result(id))&&read(result(id)).code===code,need=Math.max(0,MOST-has_.get(k));
+  const ready=id=>fs.existsSync(result(id))&&read(result(id)).code===code,need=goal(k)-has_.get(k);
   // (Begun on another machine: on from the sets it had made. The builder works out again what each of them has.)
   if(!fs.existsSync(log))for(const f of waiting(k))fs.copyFileSync(path.join(ROOT,WAITS,f),path.join(dir,f));
   // (Paused ones in the repository that this folder does not know, put there by hand say: known from now on, so none is cleared away.)
@@ -176,7 +183,7 @@ async function centre(k,w){
   if(has('push'))try{git('push','-q','-u','origin','HEAD')}catch(e){say(`${k}: not pushed (${String(e.message).slice(0,160)}): the next one tries again`)}
   const line=`${k}: ${good.length} made, ${has_.get(k)+good.length} in all; ${st.left.filter(l=>!l.room).length} failed${paused.length?`, ${paused.length} paused`:''}; ${Math.round(st.minutes)} minutes`;
   // (Short of what it may have: what would make more, by the ways round looked at for the first set that was not made. For the owner to decide; no rule is loosened.)
-  const short=has_.get(k)+good.length<MOST&&st.left.find(l=>l.room?.ways!==undefined)?.room,more=short?`${k}: ${good.length} fit; of ${short.ways+short.out} ways round, another set fits on ${short.as_is} as the rules are, on ${short.none_known} with none at a known junction, on ${short.two_shared??'?'} if two sets might share two turns, on ${short.repeats} if a scenario might come twice`:null;
+  const short=has_.get(k)+good.length<goal(k)&&st.left.find(l=>l.room?.ways!==undefined)?.room,more=short?`${k}: ${good.length} fit; of ${short.ways+short.out} ways round, another set fits on ${short.as_is} as the rules are, on ${short.none_known} with none at a known junction, on ${short.two_shared??'?'} if two sets might share two turns, on ${short.repeats} if a scenario might come twice`:null;
   for(const l of [line,...(more?[more]:[])]){fs.appendFileSync(path.join(OUT,'done.txt'),`${l}\n`);say(l)}
   return null;
 }

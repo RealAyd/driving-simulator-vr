@@ -93,6 +93,16 @@ Then stop.
 
 ---
 
+## Two more at the centres with one (the owner, 2 January 2027)
+
+"Prioritise adding more routes to centers with only one test route. Start with extra 2. For those with 5-6 routes or more - don't build more yet." The same brief, with this in place of its command:
+
+```sh
+nohup node tools/centres/sets/run.mjs --list N/8 --one --add 2 --skip east-kilbride,hastings-ore,warwick-wedgenock-house --out <scratch>/run --push > <scratch>/run.log 2>&1 &
+```
+
+Branch `claude/two-more-N`, a list takes about 10 hours. Left out: three centres whose map is too small or in the wrong place. Short of two at a centre is right where its streets have no more: no rule is loosened. The traffic's rules still change after START, so section 4 (driven again on the final commit) counts here too.
+
 ## For the session that starts them
 
 - `node tools/centres/sets/run.mjs --lists 20` prints the lists and how long each takes. They come from `room.json` and do not change as centres are done. Those with a `turn` come first in a list, in that order; those whose map gets more traffic lights in the next release are left out where START has no `content/lights.json` (once these are in, they come last); any number of lists will do (`--lists 40`, `--list 3/40`). A finished centre is a commit of its own on its branch: take them as they come. No centre is in two lists, and no two lists write the same file.
