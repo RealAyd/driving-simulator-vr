@@ -11,11 +11,12 @@
 // - round: a mini-roundabout called a roundabout, or the other way round; none near.
 // - on: the car on another road than the words say. still: "stopped" or "waiting" on the move, "approaching" at a stand.
 // - beside: a side road said to be on the left, ahead or behind that is not; past one that is still to come.
+// - line: the crossing just ahead, in front of you or still at, and another stop line is between the car and it (a junction's, before it).
 // - thing: a parked car, or one ahead or behind, that is not there.
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {engine,cumOf,project,dist} from './draft/lib.mjs';
+import {engine,at,cumOf,project,dist} from './draft/lib.mjs';
 
 const RAD=180/Math.PI,wrap=d=>((d+540)%360)-180,r0=Math.round,plain=t=>t.normalize('NFD').replace(/\p{M}/gu,'').replace(/\bSaint\b/g,'St').replace(/’/g,"'").toLowerCase().replace(/^the /,'').replace(/(.)\1+/g,'$1');
 const COLOURS='silver|grey|white|black|blue|red|green|yellow|orange|brown|purple|beige|gold|maroon|pink',NAMED=new RegExp(`\\b(${COLOURS}) (car|van|lorry|bus|taxi)\\b`,'g');
@@ -58,6 +59,8 @@ export function misfits({s,q,who,on,foot,roadNames,loop=false}){
       if(main.speed<.2&&/was crossing|stepping|is crossing/.test(own))flag('foot',`"${/was crossing|stepping|is crossing/.exec(own)[0]}": stands still`);
     }
   }
+  const close=/crossing just ahead|crossing in front of you|[Ss]till at the crossing/.exec(`${state} ${s.explain}`);
+  if(close&&foot?.line!=null)flag('line',`"${close[0]}": a junction's stop line is ${r0(foot.line)} m ahead, the one on foot ${r0(foot.meets)} m`);
   // The lights that face the car, the nearest ahead of it.
   const lamps=q.lights.map(l=>({...l,...seen(car,l),turn:Math.abs(wrap((l.heading-car.heading)*RAD)),off:s.lightsAt?dist(l,s.lightsAt):99}));
   // (The scenario's own, by the place it names, round a bend too; or the nearest facing the car.)
@@ -108,6 +111,20 @@ function crosses(way,cum,car,walk){
   return best;
 }
 
+/** The first stop line that faces the car on its way to where a walker crosses, more than BEFORE short of it: not the crossing's own
+ * (metres on from the car's front; null: none). */
+const BEFORE=12,FRONT=2;
+function lineBefore(place,way,cum,car,meets){
+  if(!(meets>0))return null;
+  const from=project(way,cum,car).s;let first=null;
+  for(const stop of place.signals.flatMap(g=>g.stops)){
+    const line=place.roads.find(o=>o.id===stop.roadId)?.centreline;if(!line)continue;
+    const along=cumOf(line),p=at(line,along,stop.along),on=project(way,cum,p,from,from+meets),w=at(way,cum,on.s);
+    if(on.d<5&&(p.dx*w.dx+p.dz*w.dz)*stop.dir>.7&&on.s>from+FRONT&&from+meets-on.s>BEFORE&&(first===null||on.s-from-FRONT<first))first=on.s-from-FRONT;
+  }
+  return first;
+}
+
 /** What the words say of side roads against where they are: `near` gives a named road's points as seen from the car, `pulls` how far on
  * its end the stop of a pull-up is past the road's mouth (metres; null: it is not on the way). */
 export function besideMisfits(state,explain,near,pulls){
@@ -142,6 +159,7 @@ async function main(){
       const pl=c.place[q.stage],s={state:pl.state??'',when:pl.when,safe:st.safe,explain:st.explain,messages:st.rules.map(x=>x.fault?.message),instruction:c.still??c.instruction,lightsAt:c.lights};
       const on=[...new Set(place.roads.map(o=>({o,d:to(o,q.car)?.d??99})).filter(x=>x.d<G.roadHalfWidth(x.o)+1).flatMap(x=>[x.o.name]).filter(n=>n&&!/^[AB]\d+$/i.test(n)).map(plain))];
       const p=pl.when&&q.actors[pl.when.actor],foot=p&&who.get(pl.when.actor)?.kind==='pedestrian'?{off:Math.min(...place.roads.map(o=>(to(o,p)?.d??99)-G.roadHalfWidth(o))),way:project(way,cum,p,...(k=>[k,k+30])(project(way,cum,q.car).s))?.d??null,meets:crosses(way,cum,q.car,who.get(pl.when.actor).path)}:null;
+      if(foot)foot.line=lineBefore(place,way,cum,q.car,foot.meets);
       // (A wide one-way circle, which the app does not know for a roundabout: Blyth 1, Broadway Circle.)
       const loop=place.roads.filter(o=>o.oneway&&(to(o,q.car)?.d??99)<30).length>=3;
       const named=n=>place.roads.filter(o=>o.name&&plain(o.name)===plain(n)),near=n=>named(n).flatMap(o=>o.centreline.flatMap((p,i,l)=>i?[0,.25,.5,.75,1].map(u=>seen(q.car,{x:l[i-1].x+(p.x-l[i-1].x)*u,z:l[i-1].z+(p.z-l[i-1].z)*u})):[]));

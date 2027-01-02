@@ -93,7 +93,7 @@ export function gonePast(car,who,next){
   return Math.abs(now)>STILL&&Math.abs(then)>Math.abs(now)&&now*then>0?Math.abs(now):null;
 }
 /** The give way and stop lines of a place, each in the middle of its lane. */
-const linesIn=(K,place)=>K.clearKit.controls.junctionMouths(place).map(m=>{const q=K.clearKit.controls.mouthPoint(m,0,m.road.oneway?0:m.road.lanes.width/2);return {x:q.x,z:q.z,heading:Math.atan2(q.dir.x,-q.dir.z)}});
+export const linesIn=(K,place)=>K.clearKit.controls.junctionMouths(place).map(m=>{const q=K.clearKit.controls.mouthPoint(m,0,m.road.oneway?0:m.road.lanes.width/2);return {x:q.x,z:q.z,heading:Math.atan2(q.dir.x,-q.dir.z)}});
 /** What is wrong as one question comes. */
 export function pauseWrong(K,p,traffic,path,route,lines){
   const out=[],f=(check,text)=>out.push(fault(p.at.challenge.id,check,text)),w=K.D.misplaced(p),colour=K.D.miscoloured(p);

@@ -119,7 +119,7 @@ export const FOLKESTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by, and the green car on the right is parked.'
+          explain:'Look right and left again, then go: the white car had gone by.'
         }
       ]
     },

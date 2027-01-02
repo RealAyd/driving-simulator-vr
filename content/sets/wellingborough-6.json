@@ -38,7 +38,7 @@
       "quiet": [[766,504,18],[800,516,14]],
       "place": {"approach":{"pause":["stop",765.7,503.8],"when":["lea-right-car",800,515.9],"frame":[-50,40,4],"state":"At the end of Western Way, at the edge of Lea Way."},"clear":{"pause":["stop",765.7,503.8],"when":["lea-right-car",761.5,495.2],"frame":[-10,26],"state":"Still at the give way line."}},
       "like": "brentwood-3/crescent-emerge",
-      "names": {"Look right and left again, then go: the white car had gone by and Crescent Road was clear":"Look right and left again, then go: the red car had gone by and Lea Way was clear. The car along the kerb on the right is parked","white car":"red car","Crescent Road":"Lea Way"}},
+      "names": {"Look right and left again, then go: the white car had gone by and Crescent Road was clear":"Look right and left again, then go: the red car had gone by and Lea Way was clear","white car":"red car","Crescent Road":"Lea Way"}},
     {"id": "northampton-pull-up",
       "turn": "left",
       "title": "Pulling up on the left",
