@@ -2,10 +2,15 @@
  "centre": "heckmondwike",
  "scene": "heckmondwike-route-1",
  "had": 1,
- "made": 2,
+ "made": 1,
  "sevens": 0,
  "cars": [],
- "left": [],
+ "left": [
+  {
+   "set": "heckmondwike-3",
+   "why": "driven again on the final commit: in pattern 14 the learner stands 47 s at the end of Trueman Avenue (chapel-left), the red car nose to nose with an everyday car on Chapel Lane; with that road kept clear it stands as long in pattern 2"
+  }
+ ],
  "minutes": 46,
  "on": "50407c0bc"
 }
