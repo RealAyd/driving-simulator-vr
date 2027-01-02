@@ -1,7 +1,7 @@
 // The parked cars that read as the next car coming: the learner at the end of a road, asked to go, and a car parked a little way along
 // with its nose towards them, in a lane they wait for. To the left at the far kerb, turning right (Shrewsbury 2, Letchworth 3); to the
 // right at the near kerb, whichever way they turn (Belfast 2). And waiting in the road to turn right into another: ahead, at the far kerb
-// (Pitlochry 3, Barrow-in-Furness 3).
+// (Pitlochry 3, Barrow-in-Furness 3). One alone reads as coming; a row reads as parked, and may stay (Lerwick 6: left, looked at).
 //
 //   node tools/centres/far_kerb.mjs <route ids|all, or files of sets> [--part 1/3] [--put]      (--put: taken out, in src/decision/kerbClear.json)
 import fs from 'node:fs';
