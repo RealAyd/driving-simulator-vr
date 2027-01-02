@@ -1,0 +1,29 @@
+{
+ "centre": "bury-st-edmunds",
+ "scene": "bury-st-edmunds-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   -276.8,
+   498.9
+  ]
+ ],
+ "left": [
+  {
+   "set": "bury-st-edmunds-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "pull_up_junctions",
+     "what": [
+      "bury-st-edmunds-3/risbygate-pull-up no junction choice asked"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 47,
+ "on": "50407c0bc"
+}
