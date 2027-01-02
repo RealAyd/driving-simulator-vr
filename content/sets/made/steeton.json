@@ -1,0 +1,26 @@
+{
+ "centre": "steeton",
+ "scene": "steeton-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "steeton-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "solidWays",
+     "what": [
+      "station-pedestrian: wall bus-stop-5: 0.23 m, 9 to 9 m along",
+      "× steeton-3 3126ms",
+      "AssertionError: expected [ Array(1) ] to deeply equal []"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 49,
+ "on": "50407c0bc"
+}
