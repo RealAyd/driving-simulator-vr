@@ -1,0 +1,24 @@
+{
+ "centre": "wrexham",
+ "scene": "wrexham-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "wrexham-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "arrivals",
+     "what": [
+      "7.5 wrexham-2                  croesnewydd-move-off/check: Moving off  cyclist -13 m ahead, 2 m right, 6.5 m/s"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 48,
+ "on": "0141aed15"
+}
