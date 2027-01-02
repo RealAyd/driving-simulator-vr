@@ -1,0 +1,24 @@
+{
+ "centre": "thurso",
+ "scene": "thurso-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "thurso-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "pull_up_junctions",
+     "what": [
+      "thurso-2/sinclair-pull-up no junction choice asked"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 36,
+ "on": "50407c0bc"
+}
