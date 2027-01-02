@@ -1,6 +1,6 @@
 {
  "id": "bishopbriggs-2",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 5.9,
  "known_roads": 97,
@@ -38,5 +38,16 @@
  ],
  "drive without traffic": "pass",
  "minutes": 8.2,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "87ecd79",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 14: crosshill-meeting [pause] approach: at 0.00 m/s",
+   "pattern 14: crosshill-meeting [traffic] approach: car traffic-26 in front, 15 m on in its junction"
+  ]
+ }
 }
