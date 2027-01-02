@@ -1,0 +1,24 @@
+{
+ "centre": "hexham",
+ "scene": "hexham-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "hexham-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "said_late",
+     "what": [
+      "hexham-2/alemouth-pull-up\t1.3 s left\tsaid 5.1 s before, at p(662.4,195.1) 7.9 m/s; words 3.7 s\tthe first\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 48,
+ "on": "50407c0bc"
+}
