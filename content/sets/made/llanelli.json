@@ -1,0 +1,27 @@
+{
+ "centre": "llanelli",
+ "scene": "llanelli-route-1",
+ "had": 1,
+ "made": 1,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "llanelli-3",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 261,
+    "out": 0,
+    "as_is": 1,
+    "none_known": 75,
+    "any_distance": 1,
+    "repeats": 1,
+    "two_shared": 1,
+    "faulty": 1
+   },
+   "tries": 3
+  }
+ ],
+ "minutes": 25,
+ "on": "50407c0bc"
+}
