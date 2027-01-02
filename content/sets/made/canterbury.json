@@ -1,0 +1,24 @@
+{
+ "centre": "canterbury",
+ "scene": "canterbury-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "canterbury-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "pull_up_junctions",
+     "what": [
+      "canterbury-3/new-dover-pull-up passes a junction no choice"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 48,
+ "on": "2acc9c373"
+}
