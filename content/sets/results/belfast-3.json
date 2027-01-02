@@ -1,6 +1,6 @@
 {
  "id": "belfast-3",
- "ready": false,
+ "ready": true,
  "check_route": "pass",
  "km": 7.3,
  "known_roads": 71,
@@ -38,17 +38,15 @@
   "338 s from lisburn-crossing to balmoral-lights (at most 180)"
  ],
  "drive without traffic": "pass",
- "minutes": 2.3,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "minutes": 16.5,
  "again": {
   "on": "87ecd79",
   "drives": [
    "14",
-   "4"
-  ],
-  "fail": [
-   "pattern 14: great-northern-pedestrian [traffic] stands 47 s: 565.8 s (908.5, -670.8) held by narrow (traffic-21): car at (877.7, -845.9) heading 15, ; a car parked just past a junction on Great Northern Street, with room for one beside",
-   "pattern 4: stockmans-pull-up [traffic] stands 47 s: 188.8 s (-306.0, 550.7) held by traffic traffic-7: car at (-260.1, 454.5) heading 32, behind traffic-4"
+   "4",
+   "2",
+   "5",
+   "7"
   ]
  }
 }

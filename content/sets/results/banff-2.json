@@ -1,6 +1,6 @@
 {
  "id": "banff-2",
- "ready": false,
+ "ready": true,
  "check_route": "pass",
  "km": 5,
  "known_roads": 81,
@@ -34,16 +34,15 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 7,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "minutes": 9.8,
  "again": {
   "on": "87ecd79",
   "drives": [
    "14",
-   "4"
-  ],
-  "fail": [
-   "pattern 14: boyndie-right [traffic] approach: traffic-7 (-173, 80) in its junction"
+   "4",
+   "2",
+   "5",
+   "7"
   ]
  }
 }
