@@ -122,10 +122,16 @@ export class Tutorial{
     this.show();
   }
 
+  /** Whether a tour that runs the first time only is still to come on this device. */
+  due(key:string):boolean{
+    if(navigator.webdriver)return false;
+    try{return !localStorage.getItem(`dp-tour-${key}`)}catch{return false}
+  }
+
   /** Runs a tour the first time only (remembered on this device). Never in automated browsers (tests). */
   startOnce(key:string,steps:readonly TourStep[],onEnd:()=>void=()=>{}):boolean{
-    if(navigator.webdriver)return false;
-    try{if(localStorage.getItem(`dp-tour-${key}`))return false;localStorage.setItem(`dp-tour-${key}`,'seen')}catch{return false}
+    if(!this.due(key))return false;
+    try{localStorage.setItem(`dp-tour-${key}`,'seen')}catch{return false}
     this.start(steps,onEnd);
     return true;
   }
