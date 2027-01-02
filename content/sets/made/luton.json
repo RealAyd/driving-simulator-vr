@@ -1,0 +1,29 @@
+{
+ "centre": "luton",
+ "scene": "luton-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   33.8,
+   188
+  ]
+ ],
+ "left": [
+  {
+   "set": "luton-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "arrivals",
+     "what": [
+      "7.1 luton-2                    stuart-lights/green: Traffic lights, turn left  stuart-lights-pedestrian 6 m ahead, 1 m right, 0 m/s"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 77,
+ "on": "50407c0bc"
+}
