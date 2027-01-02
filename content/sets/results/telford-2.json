@@ -37,13 +37,13 @@
   "182 s from new-trench-lights to hortonwood-33-right (at most 180)"
  ],
  "drive without traffic": "pass",
- "minutes": 6.4,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "minutes": 24.2,
  "again": {
-  "on": "1510d19",
+  "on": "510ff24",
   "drives": [
    "14",
-   "4"
+   "4",
+   "skip"
   ]
  }
 }

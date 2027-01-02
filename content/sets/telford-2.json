@@ -83,7 +83,7 @@
       "instructAt": [665.2,607.6],
       "starts": [["wombridge-right-car",665.2,607.6,0]],
       "endAt": [522.2,571],
-      "quiet": [[546,613,18],[550,641,14]],
+      "quiet": [[546,613,18],[550,641,14],[563,669,24],[573,703,24],[582,737,24]],
       "place": {"approach":{"pause":["stop",545.7,612.6],"when":["wombridge-right-car",550.5,641.2],"frame":[60,40,4],"state":"At the end of Broadway Avenue, at the edge of Wombridge Road."},"clear":{"pause":["stop",545.7,612.6],"when":["wombridge-right-car",526.8,586.5],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
       "names": {"The Burroughs and Church Road were clear":"Wombridge Road was clear","The Burroughs and Church Road":"Wombridge Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Wombridge Road","Church Road":"Wombridge Road","blue van":"white car","for the van":"for the white car"}},
