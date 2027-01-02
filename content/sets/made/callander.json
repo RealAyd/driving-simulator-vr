@@ -1,0 +1,24 @@
+{
+ "centre": "callander",
+ "scene": "callander-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "callander-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "said_late",
+     "what": [
+      "callander-2/glenartney-pull-up\t1.8 s left\tsaid 5.6 s before, at p(-213.5,-153.5) 7.2 m/s; words 3.7 s\tthe first\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 50,
+ "on": "2acc9c373"
+}
