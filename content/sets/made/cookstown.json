@@ -5,7 +5,12 @@
  "made": 2,
  "sevens": 0,
  "cars": [],
- "left": [],
+ "left": [
+  {
+   "set": "cookstown-2",
+   "why": "looked at: a bus of the everyday traffic stands beside the learner's car as the first question (drum-meeting) is asked, and hides the parked van it is about; the same each time the scenario is practised by itself"
+  }
+ ],
  "minutes": 35,
  "on": "2acc9c373"
 }
