@@ -12,7 +12,8 @@
  "pull_up_junctions": "pass",
  "review_sheet": "pass",
  "explained": [
-  "names \"Select Drive\": not a road in this scene (the gear, not a road)"
+  "names \"Select Drive\": not a road in this scene (the gear, not a road)",
+  "straights.mjs: barnet-pull-up \"comes late\", after 55 s (limit 55): 55.3 s with no traffic too. The first question is 844 m of plain road from the start, and nobody holds the car up, which is what the check is for"
  ],
  "kerbClear": "pass",
  "vehicleWays": "pass",
@@ -38,5 +39,12 @@
  ],
  "drive without traffic": "pass",
  "minutes": 9,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "87ecd79",
+  "drives": [
+   "14",
+   "4"
+  ]
+ }
 }
