@@ -1,0 +1,24 @@
+{
+ "centre": "abergavenny",
+ "scene": "abergavenny-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "abergavenny-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "said_late",
+     "what": [
+      "abergavenny-3/cross-pull-up\t1.4 s left\tsaid 5.1 s before, at p(-198.2,-123.9) 8 m/s; words 3.7 s\t51.9 s after the last question\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 43,
+ "on": "50407c0bc"
+}
