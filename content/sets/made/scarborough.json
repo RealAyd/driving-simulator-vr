@@ -1,0 +1,20 @@
+{
+ "centre": "scarborough",
+ "scene": "scarborough-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 1,
+ "cars": [],
+ "left": [
+  {
+   "set": "scarborough-2",
+   "why": "looked at: goes over, and names, roads the map calls by a racing circuit's names (Farm Bends, Start/Finish Straight, Bottom Straight)"
+  },
+  {
+   "set": "scarborough-3",
+   "why": "looked at: pulls up on, and names, a road the map calls by a racing circuit's name (Start/Finish Straight)"
+  }
+ ],
+ "minutes": 26,
+ "on": "843cd196c"
+}
