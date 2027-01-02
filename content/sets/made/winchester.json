@@ -2,15 +2,27 @@
  "centre": "winchester",
  "scene": "winchester-route-1",
  "had": 1,
- "made": 1,
+ "made": 2,
  "sevens": 0,
  "cars": [],
  "left": [
   {
    "set": "winchester-2",
    "why": "driven again on 9af3ccec3: pattern 14: saint-james-left [traffic] approach: traffic-9 (181, -296) in its junction | pattern 4: saint-james-left [traffic] approach: traffic-13 (181, -296) in its junction"
+  },
+  {
+   "set": "winchester-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "said_late",
+     "what": [
+      "winchester-2/saint-james-pull-up\t0.9 s left\tsaid 4.6 s before, at p(170.3,-299.9) 8.4 m/s; words 3.7 s\tthe first\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
   }
  ],
- "minutes": 56,
- "on": "2acc9c373"
+ "minutes": 133,
+ "on": "d83cb465c"
 }

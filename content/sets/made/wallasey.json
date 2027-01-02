@@ -2,7 +2,7 @@
  "centre": "wallasey",
  "scene": "wallasey-route-1",
  "had": 1,
- "made": 1,
+ "made": 2,
  "sevens": 0,
  "cars": [],
  "left": [
@@ -11,6 +11,6 @@
    "why": "driven again on 9af3ccec3: pattern 14: hale-move-off [traffic] stands 47 s: 723.9 s (-475.8, -1188.1) held by road user"
   }
  ],
- "minutes": 34,
- "on": "2acc9c373"
+ "minutes": 74,
+ "on": "d83cb465c"
 }

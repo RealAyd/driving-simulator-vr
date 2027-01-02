@@ -2,8 +2,8 @@
  "centre": "scarborough",
  "scene": "scarborough-route-1",
  "had": 1,
- "made": 1,
- "sevens": 1,
+ "made": 2,
+ "sevens": 2,
  "cars": [],
  "left": [
   {
@@ -19,6 +19,6 @@
    "why": "driven again on 9af3ccec3: pattern 14: lismore-lights [at go] clear: car traffic-8 on its way in 4.1 s, 44.3 m off at 25 mph p(70.3,35.9), not seen by the app"
   }
  ],
- "minutes": 26,
- "on": "843cd196c"
+ "minutes": 49,
+ "on": "d83cb465c"
 }

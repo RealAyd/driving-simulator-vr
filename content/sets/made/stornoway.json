@@ -2,7 +2,7 @@
  "centre": "stornoway",
  "scene": "stornoway-route-1",
  "had": 1,
- "made": 1,
+ "made": 2,
  "sevens": 0,
  "cars": [
   [
@@ -16,6 +16,6 @@
    "why": "driven again on 9af3ccec3: pattern 14: rathad-mhicamhlaidh-roundabout [traffic] touching: cycle traffic-2 heading 8 () and rathad-mhicamhlaidh-roundabout-car at 185.5 s (-248.6, -353.3) and (-247.2, -351.9)"
   }
  ],
- "minutes": 36,
- "on": "2acc9c373"
+ "minutes": 72,
+ "on": "d83cb465c"
 }
