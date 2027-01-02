@@ -109,6 +109,6 @@
       "quiet": [[117,406,18],[103,432,14]],
       "place": {"approach":{"pause":["stop",117.3,406.2],"when":["stanwell-right-car",103.2,432.3],"frame":[60,40,4],"state":"At the end of Scott Road, at the edge of Stanwell Way."},"clear":{"pause":["stop",117.3,406.2],"when":["stanwell-right-car",118.5,374.7],"frame":[-20,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
-      "names": {"Look right, left and right again, then go: the road was clear both ways":"Look right, left and right again, then go: the road was clear both ways, and the car along the kerb on the left is parked","The Burroughs and Church Road were clear":"Stanwell Way was clear","The Burroughs and Church Road":"Stanwell Way","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Stanwell Way","Church Road":"Stanwell Way","blue van":"red car","for the van":"for the red car"}}
+      "names": {"Look right, left and right again, then go: the road was clear both ways":"Look right, left and right again, then go: the road was clear both ways","The Burroughs and Church Road were clear":"Stanwell Way was clear","The Burroughs and Church Road":"Stanwell Way","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Stanwell Way","Church Road":"Stanwell Way","blue van":"red car","for the van":"for the red car"}}
   ]
 }

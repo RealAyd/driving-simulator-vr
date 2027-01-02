@@ -239,7 +239,33 @@ export function* crowdSteps(location:Location,layout:StreetLayout|null,signs:Sig
   giveThings(people,(p,r)=>!blocked(p,r+.02)&&!solid.at(p).some(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<b.far&&pointToBox(p.x,p.z,b.pose,b.w,b.d)<r)&&!nearBuilding(p,r+.05)&&!inShelter(p,r)
     &&onPavement(p)&&paved(p.x+r,p.z)&&paved(p.x-r,p.z)&&paved(p.x,p.z+r)&&paved(p.x,p.z-r));
   people.push(...more);
-  return people;
+  return aroundStanders(location,people);
+}
+
+/** Nobody walks through somebody standing still (waiting for a bus, or stopped to talk): this near to their way they are on it, and a
+ * stretch ends this far short of them (metres). */
+const SHOULDER=.6,SHORT_OF_THEM=1;
+/** The people with each stretch that has somebody standing on it cut to the longer part beside them; one with too little left is not
+ * walked. Last of all, so that everybody else is who and where they were. (Whoever has a pram or a dog was given the room for it on this very stretch: not cut.) */
+function aroundStanders(location:Location,people:Person[]):Person[]{
+  const standers=people.filter((p):p is Stander=>p.kind==='stander'),gone=new Set<Person>();
+  // (Two abreast set off together: what one of them has to be cut by, both are.)
+  const together=new Map<string,Walker[]>();
+  for(const p of people)if(p.kind==='walker'){const k=isWith(p)?p.id:`${p.offset}|${p.speed}`;together.set(k,[...together.get(k)??[],p])}
+  for(const group of together.values()){
+    const {a,b,out}=group[0]!,L=Math.hypot(b.x-a.x,b.z-a.z),u={x:(b.x-a.x)/L,z:(b.z-a.z)/L},by:number[]=[];
+    for(const p of group)for(const s of standers){
+      const x=s.x-p.a.x,z=s.z-p.a.z,along=x*u.x+z*u.z;
+      if(along>-SHOULDER&&along<L+SHOULDER&&Math.abs(x*-u.z+z*u.x)<SHOULDER)by.push(along);
+    }
+    if(!by.length)continue;
+    if(isWith(group[0]!)){gone.add(group[0]!);continue}
+    const ends=[-SHORT_OF_THEM,...by.sort((p,q)=>p-q),L+SHORT_OF_THEM];
+    let part:[number,number]=[0,0];for(let i=1;i<ends.length;i++){const from=Math.max(0,ends[i-1]!+SHORT_OF_THEM),to=Math.min(L,ends[i]!-SHORT_OF_THEM);if(to-from>part[1]-part[0])part=[from,to]}
+    const run=shortOfRoads(location,s=>({x:a.x+u.x*s,z:a.z+u.z*s}),...part,STRETCH.least,-out.x*u.z+out.z*u.x>=0?1:-1);
+    for(const p of group)if(run){const from=p.a;p.a={x:from.x+u.x*run[0],z:from.z+u.z*run[0]};p.b={x:from.x+u.x*run[1],z:from.z+u.z*run[1]}}else gone.add(p);
+  }
+  return gone.size?people.filter(p=>!gone.has(p)):people;
 }
 
 /** Someone's looks, or a child's (four to twelve years old, by height). */
