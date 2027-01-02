@@ -1,0 +1,29 @@
+{
+ "centre": "ullapool",
+ "scene": "ullapool-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   -131.6,
+   389.9
+  ]
+ ],
+ "left": [
+  {
+   "set": "ullapool-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "said_late",
+     "what": [
+      "ullapool-2/argyle-pull-up\t2 s left\tsaid 5.7 s before, at p(355.5,348.1) 7.1 m/s; words 3.7 s\t30.9 s after the last question\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 31,
+ "on": "50407c0bc"
+}
