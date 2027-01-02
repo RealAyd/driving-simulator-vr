@@ -5458,5 +5458,3056 @@
   "challenges": [
    "shrewsbury-left"
   ]
+ },
+ "sheffield-middlewood-road-3": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "middlewood-pedestrian",
+   "grove-left-walker"
+  ]
+ },
+ "sheffield-middlewood-road-4": {
+  "share": 0.7,
+  "known": 2,
+  "challenges": [
+   "middlewood-right",
+   "langsett-right"
+  ]
+ },
+ "pontefract-3": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "colorado-pedestrian",
+   "whistler-pull-up"
+  ]
+ },
+ "pontefract-4": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "colorado-pedestrian",
+   "whistler-meeting"
+  ]
+ },
+ "bristol-avonmouth-3": {
+  "share": 0.81,
+  "known": 2,
+  "challenges": [
+   "kings-weston-pedestrian",
+   "kings-weston-roundabout"
+  ]
+ },
+ "bristol-avonmouth-4": {
+  "share": 0.86,
+  "known": 2,
+  "challenges": [
+   "kings-weston-pedestrian",
+   "kings-weston-roundabout"
+  ]
+ },
+ "bredbury-manchester-3": {
+  "share": 0.75,
+  "known": 2,
+  "challenges": [
+   "ashton-pull-up",
+   "ashton-roundabout"
+  ]
+ },
+ "bredbury-manchester-4": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "lingard-pedestrian",
+   "lingard-lights"
+  ]
+ },
+ "paisley-2": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "linwood-roundabout",
+   "west-roundabout"
+  ]
+ },
+ "paisley-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "linwood-roundabout-2",
+   "west-roundabout"
+  ]
+ },
+ "rothesay-2": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "mountstuart-meeting",
+   "mountstuart-pedestrian"
+  ]
+ },
+ "rothesay-3": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "high-pull-up",
+   "high-move-off",
+   "mountstuart-pedestrian"
+  ]
+ },
+ "pitlochry-2": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "west-moulin-mini",
+   "atholl-lights"
+  ]
+ },
+ "pitlochry-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "west-moulin-lights",
+   "atholl-pedestrian"
+  ]
+ },
+ "leeds-colton-mill-2": {
+  "share": 0.68,
+  "known": 4,
+  "challenges": [
+   "stile-hill-pull-up",
+   "stile-hill-move-off",
+   "ring-road-halton-left",
+   "colton-road-east-mini"
+  ]
+ },
+ "leeds-colton-mill-3": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "bullerthorpe-mini",
+   "stile-hill-pedestrian"
+  ]
+ },
+ "nottingham-chilwell-2": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "high-pedestrian",
+   "nottingham-lights"
+  ]
+ },
+ "nottingham-chilwell-3": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "nottingham-pedestrian",
+   "high-lights"
+  ]
+ },
+ "swansea-2": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "langdon-pedestrian",
+   "langdon-pedestrian-2"
+  ]
+ },
+ "swansea-3": {
+  "share": 0.5,
+  "known": 1,
+  "challenges": [
+   "langdon-move-off"
+  ]
+ },
+ "lee-on-the-solent-2": {
+  "share": 0.86,
+  "known": 2,
+  "challenges": [
+   "broom-pull-up",
+   "stubbington-pedestrian"
+  ]
+ },
+ "lee-on-the-solent-3": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "stubbington-pedestrian",
+   "stubbington-right"
+  ]
+ },
+ "slough-london-2": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "london-pedestrian",
+   "langley-roundabout"
+  ]
+ },
+ "slough-london-3": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "station-pull-up",
+   "station-pedestrian"
+  ]
+ },
+ "watford-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "bushey-mill-lights",
+   "bushey-mill-pull-up"
+  ]
+ },
+ "watford-3": {
+  "share": 0.62,
+  "known": 2,
+  "challenges": [
+   "hartspring-left",
+   "hartspring-meeting"
+  ]
+ },
+ "gosforth-2": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "great-north-pull-up",
+   "coach-lights"
+  ]
+ },
+ "gosforth-3": {
+  "share": 0.69,
+  "known": 2,
+  "challenges": [
+   "great-north-pedestrian",
+   "coach-lights"
+  ]
+ },
+ "sale-2": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "hope-right",
+   "hope-move-off"
+  ]
+ },
+ "sale-3": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "marsland-lights",
+   "washway-right"
+  ]
+ },
+ "plymouth-2": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "ernesettle-pedestrian",
+   "victoria-roundabout"
+  ]
+ },
+ "plymouth-3": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "victoria-roundabout",
+   "ernesettle-roundabout"
+  ]
+ },
+ "darlington-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "estoril-left-walker",
+   "yarm-crossing"
+  ]
+ },
+ "darlington-3": {
+  "share": 0.56,
+  "known": 4,
+  "challenges": [
+   "yarm-pedestrian",
+   "yarm-meeting",
+   "byway-right",
+   "mcmullen-right"
+  ]
+ },
+ "bishops-stortford-2": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "south-pull-up",
+   "london-mini"
+  ]
+ },
+ "bishops-stortford-3": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "south-pedestrian",
+   "crescent-right-walker"
+  ]
+ },
+ "glasgow-shieldhall-2": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "renfrew-left",
+   "bogmoor-left-walker"
+  ]
+ },
+ "glasgow-shieldhall-3": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "renfrew-bus",
+   "fifty-pitches-lights"
+  ]
+ },
+ "airdrie-2": {
+  "share": 0.55,
+  "known": 3,
+  "challenges": [
+   "mulvey-right",
+   "alexander-pull-up",
+   "north-bridge-lights"
+  ]
+ },
+ "airdrie-3": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "aitchison-pedestrian",
+   "deedes-pull-up"
+  ]
+ },
+ "nuneaton-2": {
+  "share": 0.58,
+  "known": 3,
+  "challenges": [
+   "vernons-right",
+   "beaumont-right",
+   "beaumont-mini"
+  ]
+ },
+ "nuneaton-3": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "tomkinson-meeting",
+   "barpool-pedestrian"
+  ]
+ },
+ "stoke-on-trent-newcastle-under-lyme-2": {
+  "share": 0.61,
+  "known": 3,
+  "challenges": [
+   "clayton-meeting",
+   "windermere-right-walker",
+   "clayton-roundabout"
+  ]
+ },
+ "stoke-on-trent-newcastle-under-lyme-3": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "clayton-left-walker",
+   "newcastle-lights"
+  ]
+ },
+ "speke-liverpool-2": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "banks-pull-up",
+   "skyhawk-right-walker"
+  ]
+ },
+ "speke-liverpool-3": {
+  "share": 0.68,
+  "known": 3,
+  "challenges": [
+   "banks-pull-up",
+   "banks-move-off",
+   "banks-pedestrian"
+  ]
+ },
+ "taunton-2": {
+  "share": 0.57,
+  "known": 3,
+  "challenges": [
+   "venture-right",
+   "venture-pull-up",
+   "crown-right"
+  ]
+ },
+ "taunton-3": {
+  "share": 0.53,
+  "known": 3,
+  "challenges": [
+   "priorswood-roundabout",
+   "priorswood-meeting",
+   "venture-pedestrian"
+  ]
+ },
+ "bridgend-2": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "park-pedestrian",
+   "park-left"
+  ]
+ },
+ "bridgend-3": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "angel-pull-up",
+   "angel-move-off",
+   "heol-y-nant-left"
+  ]
+ },
+ "st-albans-2": {
+  "share": 0.57,
+  "known": 3,
+  "challenges": [
+   "st-peters-crossing",
+   "st-peters-mini",
+   "upper-lattimore-right"
+  ]
+ },
+ "st-albans-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "hatfield-pull-up",
+   "catherine-roundabout"
+  ]
+ },
+ "southport-liverpool-2": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "eastbank-crossing",
+   "cemetery-meeting"
+  ]
+ },
+ "southport-liverpool-3": {
+  "share": 0.73,
+  "known": 2,
+  "challenges": [
+   "eastbank-pedestrian",
+   "eastbank-crossing"
+  ]
+ },
+ "rugby-2": {
+  "share": 0.73,
+  "known": 3,
+  "challenges": [
+   "lawford-mini",
+   "may-lights",
+   "somers-left-walker"
+  ]
+ },
+ "rugby-3": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "addison-left",
+   "addison-mini"
+  ]
+ },
+ "york-2": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "malton-pull-up",
+   "jockey-mini"
+  ]
+ },
+ "york-3": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "jockey-zebra",
+   "new-bus"
+  ]
+ },
+ "newport-gwent-2": {
+  "share": 0.62,
+  "known": 2,
+  "challenges": [
+   "stephenson-meeting",
+   "stephenson-pedestrian"
+  ]
+ },
+ "newport-gwent-3": {
+  "share": 0.72,
+  "known": 2,
+  "challenges": [
+   "stephenson-pull-up",
+   "stephenson-right-walker"
+  ]
+ },
+ "worthing-2": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "shaftesbury-meeting",
+   "goring-crossing"
+  ]
+ },
+ "worthing-3": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "trent-left-walker",
+   "shaftesbury-pedestrian"
+  ]
+ },
+ "barnsley-2": {
+  "share": 0.7,
+  "known": 2,
+  "challenges": [
+   "pogmoor-pull-up",
+   "west-left-walker"
+  ]
+ },
+ "barnsley-3": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "pogmoor-left",
+   "pogmoor-pedestrian"
+  ]
+ },
+ "chippenham-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "west-cepen-roundabout",
+   "bristol-move-off"
+  ]
+ },
+ "leighton-buzzard-stanbridge-road-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "hockliffe-pull-up",
+   "leighton-bus"
+  ]
+ },
+ "leighton-buzzard-stanbridge-road-3": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "stanbridge-mini",
+   "fraserfields-meeting"
+  ]
+ },
+ "gateshead-2": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "wellington-pull-up",
+   "dunston-bank-pedestrian"
+  ]
+ },
+ "gateshead-3": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "dunston-meeting",
+   "whickham-highway-left"
+  ]
+ },
+ "chester-3": {
+  "share": 0.5,
+  "known": 1,
+  "challenges": [
+   "chester-gates-move-off"
+  ]
+ },
+ "doncaster-2": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "leger-pull-up",
+   "boundary-right"
+  ]
+ },
+ "doncaster-3": {
+  "share": 0.68,
+  "known": 4,
+  "challenges": [
+   "thorne-roundabout",
+   "thorne-right",
+   "barnby-dun-mini",
+   "thorne-pedestrian"
+  ]
+ },
+ "edinburgh-musselburgh-2": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "newhailes-meeting",
+   "newhailes-roundabout"
+  ]
+ },
+ "edinburgh-musselburgh-3": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "newhailes-meeting",
+   "centre-right"
+  ]
+ },
+ "chorley-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "harpers-roundabout",
+   "eaves-pedestrian"
+  ]
+ },
+ "chorley-3": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "harpers-pull-up",
+   "preston-roundabout"
+  ]
+ },
+ "grimsby-coldwater-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "woad-left",
+   "estate-road-no-1-right-walker"
+  ]
+ },
+ "yeovil-2": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "preston-move-off",
+   "thorne-mini"
+  ]
+ },
+ "yeovil-3": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "preston-pedestrian",
+   "thorne-meeting"
+  ]
+ },
+ "hartlepool-2": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "burn-crossing",
+   "stockton-move-off"
+  ]
+ },
+ "hartlepool-3": {
+  "share": 0.6,
+  "known": 3,
+  "challenges": [
+   "stockton-roundabout",
+   "stockton-crossing",
+   "burn-pedestrian"
+  ]
+ },
+ "telford-2": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "hortonwood-37-pedestrian",
+   "new-trench-lights"
+  ]
+ },
+ "telford-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "hortonwood-30-roundabout",
+   "hortonwood-35-right"
+  ]
+ },
+ "dundee-2": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "kings-cross-meeting",
+   "kilspindie-place-right"
+  ]
+ },
+ "dundee-3": {
+  "share": 0.6,
+  "known": 3,
+  "challenges": [
+   "dunsinane-left",
+   "coupar-angus-roundabout",
+   "dunsinane-right"
+  ]
+ },
+ "eastbourne-2": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "lottbridge-drove-pull-up",
+   "churchdale-right"
+  ]
+ },
+ "eastbourne-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "royal-parade-pedestrian",
+   "lottbridge-drove-meeting"
+  ]
+ },
+ "hamilton-2": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "union-pull-up",
+   "auchincampbell-crossing"
+  ]
+ },
+ "hamilton-3": {
+  "share": 0.58,
+  "known": 3,
+  "challenges": [
+   "tuphall-pedestrian",
+   "union-lights",
+   "graham-right"
+  ]
+ },
+ "blackpool-2": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "amy-johnson-roundabout",
+   "st-annes-pull-up"
+  ]
+ },
+ "blackpool-3": {
+  "share": 0.75,
+  "known": 3,
+  "challenges": [
+   "amy-johnson-left",
+   "st-annes-pedestrian",
+   "amy-johnson-lights"
+  ]
+ },
+ "loughton-london-2": {
+  "share": 0.62,
+  "known": 2,
+  "challenges": [
+   "borders-pull-up",
+   "alderton-hill-mini"
+  ]
+ },
+ "loughton-london-3": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "high-zebra",
+   "church-hill-meeting"
+  ]
+ },
+ "camborne-2": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "wilson-roundabout",
+   "higher-pumpfield-row-right-walker"
+  ]
+ },
+ "camborne-3": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "wilson-right",
+   "agar-pedestrian"
+  ]
+ },
+ "nelson-2": {
+  "share": 0.54,
+  "known": 4,
+  "challenges": [
+   "hibson-pull-up",
+   "hibson-move-off",
+   "netherfield-roundabout",
+   "netherfield-mini"
+  ]
+ },
+ "lincoln-2": {
+  "share": 0.68,
+  "known": 3,
+  "challenges": [
+   "kingsley-left",
+   "kingsley-left-walker",
+   "earlsfield-right"
+  ]
+ },
+ "lincoln-3": {
+  "share": 0.53,
+  "known": 3,
+  "challenges": [
+   "doddington-left",
+   "doddington-crossing",
+   "earlsfield-left-walker"
+  ]
+ },
+ "maidstone-2": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "loose-pull-up",
+   "plains-left-walker"
+  ]
+ },
+ "hornchurch-london-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "mavis-grove-left-walker",
+   "lodge-court-right"
+  ]
+ },
+ "hornchurch-london-3": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "station-pull-up",
+   "abbs-cross-pedestrian"
+  ]
+ },
+ "cheltenham-2": {
+  "share": 0.5,
+  "known": 3,
+  "challenges": [
+   "prestbury-pull-up",
+   "pittville-circus-roundabout",
+   "hewlett-crossing"
+  ]
+ },
+ "cheltenham-3": {
+  "share": 0.58,
+  "known": 3,
+  "challenges": [
+   "pittville-circus-roundabout",
+   "hewlett-mini",
+   "prestbury-roundabout"
+  ]
+ },
+ "stoke-on-trent-cobridge-2": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "hot-left-walker",
+   "nile-left"
+  ]
+ },
+ "stoke-on-trent-cobridge-3": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "north-pedestrian",
+   "elder-right-walker"
+  ]
+ },
+ "heysham-2": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "trumacar-roundabout",
+   "penrod-right"
+  ]
+ },
+ "heysham-3": {
+  "share": 0.67,
+  "known": 3,
+  "challenges": [
+   "port-left",
+   "rothesay-meeting",
+   "middleton-roundabout"
+  ]
+ },
+ "merthyr-tydfil-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "merthyr-pedestrian",
+   "merthyr-meeting"
+  ]
+ },
+ "merthyr-tydfil-3": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "merthyr-meeting",
+   "merthyr-pull-up"
+  ]
+ },
+ "carlisle-2": {
+  "share": 0.51,
+  "known": 3,
+  "challenges": [
+   "port-road-business-park-move-off",
+   "port-pedestrian",
+   "caldcotes-roundabout"
+  ]
+ },
+ "carlisle-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "caldcotes-left",
+   "wigton-pull-up"
+  ]
+ },
+ "ludlow-2": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "sheet-pedestrian",
+   "weeping-cross-right"
+  ]
+ },
+ "ludlow-3": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "temeside-move-off",
+   "weeping-cross-meeting"
+  ]
+ },
+ "skipton-2": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "keighley-meeting",
+   "keighley-pedestrian"
+  ]
+ },
+ "skipton-3": {
+  "share": 0.86,
+  "known": 2,
+  "challenges": [
+   "keighley-pull-up",
+   "upper-union-lights"
+  ]
+ },
+ "wrexham-2": {
+  "share": 0.69,
+  "known": 3,
+  "challenges": [
+   "croesnewydd-meeting",
+   "rhyd-broughton-roundabout",
+   "croesnewydd-left-walker"
+  ]
+ },
+ "wrexham-3": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "croesnewydd-pedestrian",
+   "ruthin-meeting"
+  ]
+ },
+ "steeton-2": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "steeton-grove-move-off",
+   "steeton-grove-pedestrian"
+  ]
+ },
+ "steeton-3": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "mill-left-walker",
+   "station-pedestrian"
+  ]
+ },
+ "winchester-2": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "romsey-move-off",
+   "christchurch-left"
+  ]
+ },
+ "winchester-3": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "christchurch-pedestrian",
+   "upper-high-mini"
+  ]
+ },
+ "boston-2": {
+  "share": 0.84,
+  "known": 2,
+  "challenges": [
+   "spalding-pull-up",
+   "london-crossing"
+  ]
+ },
+ "boston-3": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "spalding-roundabout",
+   "linley-right-walker"
+  ]
+ },
+ "dunfermline-vine-2": {
+  "share": 0.65,
+  "known": 3,
+  "challenges": [
+   "halbeath-pedestrian",
+   "garvock-bank-pull-up",
+   "garvock-bank-move-off"
+  ]
+ },
+ "dunfermline-vine-3": {
+  "share": 0.72,
+  "known": 2,
+  "challenges": [
+   "scotland-left-walker",
+   "halbeath-pedestrian"
+  ]
+ },
+ "folkestone-2": {
+  "share": 0.9,
+  "known": 2,
+  "challenges": [
+   "cheriton-bus",
+   "jointon-left-walker"
+  ]
+ },
+ "folkestone-3": {
+  "share": 0.94,
+  "known": 2,
+  "challenges": [
+   "sandgate-roundabout",
+   "trinity-right"
+  ]
+ },
+ "stirling-2": {
+  "share": 0.89,
+  "known": 3,
+  "challenges": [
+   "lennox-right-walker",
+   "randolph-terrace-crossing",
+   "st-ninians-meeting"
+  ]
+ },
+ "stirling-3": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "newhouse-pedestrian",
+   "st-ninians-pull-up"
+  ]
+ },
+ "galashiels-2": {
+  "share": 0.53,
+  "known": 4,
+  "challenges": [
+   "paterson-right",
+   "croft-left",
+   "abbotsford-crossing",
+   "thornbank-right"
+  ]
+ },
+ "galashiels-3": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "currie-pull-up",
+   "station-brae-pedestrian"
+  ]
+ },
+ "elgin-2": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "alexandra-move-off",
+   "cumming-pedestrian"
+  ]
+ },
+ "elgin-3": {
+  "share": 0.78,
+  "known": 3,
+  "challenges": [
+   "haugh-pedestrian",
+   "cumming-pull-up",
+   "cumming-move-off"
+  ]
+ },
+ "crewe-2": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "nantwich-pedestrian",
+   "nile-left-walker"
+  ]
+ },
+ "crewe-3": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "cotterill-left-walker",
+   "nelson-left"
+  ]
+ },
+ "heckmondwike-2": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "high-bus",
+   "regent-lights"
+  ]
+ },
+ "west-didsbury-manchester-2": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "barlow-moor-pull-up",
+   "barlow-moor-pedestrian"
+  ]
+ },
+ "west-didsbury-manchester-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "ashwood-move-off",
+   "barlow-moor-pedestrian"
+  ]
+ },
+ "perth-arran-road-2": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "arran-move-off",
+   "dunkeld-roundabout"
+  ]
+ },
+ "perth-arran-road-3": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "dunkeld-pull-up",
+   "arran-pedestrian"
+  ]
+ },
+ "trowbridge-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "county-move-off",
+   "county-roundabout"
+  ]
+ },
+ "trowbridge-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "halve-mini",
+   "union-mini"
+  ]
+ },
+ "melton-mowbray-2": {
+  "share": 0.66,
+  "known": 2,
+  "challenges": [
+   "scalford-pedestrian",
+   "nottingham-pedestrian"
+  ]
+ },
+ "melton-mowbray-3": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "nottingham-crossing",
+   "scalford-meeting"
+  ]
+ },
+ "northallerton-2": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "bullamoor-pull-up",
+   "high-roundabout"
+  ]
+ },
+ "northallerton-3": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "bullamoor-pedestrian",
+   "bullamoor-crossing"
+  ]
+ },
+ "armagh-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "drumadd-terrace-pedestrian",
+   "hamiltonsbawn-pull-up"
+  ]
+ },
+ "armagh-3": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "drumadd-terrace-right",
+   "barrack-hill-pedestrian"
+  ]
+ },
+ "cookstown-2": {
+  "share": 0.67,
+  "known": 3,
+  "challenges": [
+   "drum-meeting",
+   "westland-road-south-pull-up",
+   "westland-road-south-move-off"
+  ]
+ },
+ "cookstown-3": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "drum-pull-up",
+   "drum-pedestrian"
+  ]
+ },
+ "enniskillen-2": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "coa-move-off",
+   "drumclay-link-left-walker"
+  ]
+ },
+ "enniskillen-3": {
+  "share": 0.84,
+  "known": 2,
+  "challenges": [
+   "irvinestown-roundabout",
+   "coa-pedestrian"
+  ]
+ },
+ "larne-2": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "antiville-pull-up",
+   "donaghys-right-walker"
+  ]
+ },
+ "larne-3": {
+  "share": 0.5,
+  "known": 1,
+  "challenges": [
+   "antiville-pedestrian"
+  ]
+ },
+ "newtownards-2": {
+  "share": 0.53,
+  "known": 3,
+  "challenges": [
+   "comber-lights",
+   "comber-pull-up",
+   "comber-move-off"
+  ]
+ },
+ "newtownards-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "jubilee-move-off",
+   "south-pedestrian"
+  ]
+ },
+ "belfast-3": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "stockmans-pull-up",
+   "balmoral-lights"
+  ]
+ },
+ "ballymena-2": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "larne-pull-up",
+   "larne-pedestrian"
+  ]
+ },
+ "ballymena-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "larne-meeting",
+   "pennybridge-industrial-estate-pedestrian"
+  ]
+ },
+ "newry-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "crieve-pull-up",
+   "rathfriland-roundabout"
+  ]
+ },
+ "newry-3": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "hilltown-pedestrian",
+   "rathfriland-meeting"
+  ]
+ },
+ "downpatrick-2": {
+  "share": 0.79,
+  "known": 2,
+  "challenges": [
+   "ardglass-bus",
+   "killough-meeting"
+  ]
+ },
+ "downpatrick-3": {
+  "share": 0.59,
+  "known": 3,
+  "challenges": [
+   "ballynoe-pull-up",
+   "ardglass-right-walker",
+   "flying-horse-right-walker"
+  ]
+ },
+ "redhill-aerodrome-2": {
+  "share": 0.66,
+  "known": 2,
+  "challenges": [
+   "kings-mill-left-walker",
+   "kings-mill-pedestrian"
+  ]
+ },
+ "redhill-aerodrome-3": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "masons-bridge-pull-up",
+   "kings-mill-pedestrian"
+  ]
+ },
+ "ashfield-2": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "coxmoor-move-off",
+   "hamilton-pedestrian"
+  ]
+ },
+ "ashfield-3": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "hamilton-meeting",
+   "coxmoor-pull-up"
+  ]
+ },
+ "llantrisant-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "ffordd-cefn-yr-hendy-pull-up",
+   "school-pedestrian"
+  ]
+ },
+ "llantrisant-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "ffordd-cefn-yr-hendy-pedestrian",
+   "school-pedestrian"
+  ]
+ },
+ "poole-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "nuffield-pull-up",
+   "harwell-right-walker"
+  ]
+ },
+ "poole-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "nuffield-meeting",
+   "harwell-left-walker"
+  ]
+ },
+ "exeter-2": {
+  "share": 0.62,
+  "known": 3,
+  "challenges": [
+   "silverton-left",
+   "hennock-crossing",
+   "thorverton-right-walker"
+  ]
+ },
+ "exeter-3": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "bad-homburg-move-off",
+   "bad-homburg-meeting"
+  ]
+ },
+ "tunbridge-wells-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "grosvenor-right",
+   "upper-grosvenor-meeting"
+  ]
+ },
+ "tunbridge-wells-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "upper-grosvenor-meeting",
+   "upper-grosvenor-move-off"
+  ]
+ },
+ "basildon-2": {
+  "share": 0.85,
+  "known": 2,
+  "challenges": [
+   "cranes-farm-lights",
+   "honywood-meeting"
+  ]
+ },
+ "basildon-3": {
+  "share": 0.68,
+  "known": 5,
+  "challenges": [
+   "gardiners-lane-south-left",
+   "gardiners-lane-south-move-off",
+   "honywood-pedestrian",
+   "gardiners-lane-south-right",
+   "paycocke-left-walker"
+  ]
+ },
+ "southend-on-sea-2": {
+  "share": 0.79,
+  "known": 4,
+  "challenges": [
+   "victoria-lights",
+   "victoria-pull-up",
+   "sutton-roundabout",
+   "tickfield-left-walker"
+  ]
+ },
+ "southend-on-sea-3": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "east-crossing",
+   "east-roundabout"
+  ]
+ },
+ "redditch-2": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "clive-meeting",
+   "hewell-mini"
+  ]
+ },
+ "redditch-3": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "prospect-hill-pull-up",
+   "clive-right-walker",
+   "clive-left-walker"
+  ]
+ },
+ "abergavenny-2": {
+  "share": 0.56,
+  "known": 3,
+  "challenges": [
+   "cross-left-walker",
+   "monk-crossing",
+   "station-left-walker"
+  ]
+ },
+ "abergavenny-3": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "lower-monk-right",
+   "monmouth-pedestrian"
+  ]
+ },
+ "cambridge-brookmount-court-2": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "kings-hedges-meeting",
+   "milton-pull-up"
+  ]
+ },
+ "cambridge-brookmount-court-3": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "ramsden-square-right",
+   "kirkwood-left-walker"
+  ]
+ },
+ "chingford-london-2": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "kings-pull-up",
+   "station-zebra"
+  ]
+ },
+ "chingford-london-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "scholars-right",
+   "rangers-pedestrian"
+  ]
+ },
+ "horsforth-2": {
+  "share": 0.62,
+  "known": 2,
+  "challenges": [
+   "low-zebra",
+   "low-pull-up"
+  ]
+ },
+ "horsforth-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "broadway-meeting",
+   "broadway-pedestrian"
+  ]
+ },
+ "bolton-manchester-2": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "manchester-crossing",
+   "rishton-mini"
+  ]
+ },
+ "bolton-manchester-3": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "grecian-mini",
+   "rishton-mini"
+  ]
+ },
+ "portsmouth-2": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "northern-pedestrian",
+   "southampton-roundabout"
+  ]
+ },
+ "burgess-hill-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "jane-murray-meeting",
+   "charles-roundabout"
+  ]
+ },
+ "burgess-hill-3": {
+  "share": 0.57,
+  "known": 3,
+  "challenges": [
+   "jane-murray-roundabout",
+   "york-pedestrian",
+   "charles-roundabout"
+  ]
+ },
+ "peterborough-2": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "fengate-mini",
+   "bishops-crossing"
+  ]
+ },
+ "peterborough-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "bishops-mini",
+   "fengate-pedestrian"
+  ]
+ },
+ "bromley-london-2": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "burnt-ash-move-off",
+   "burnt-ash-pedestrian"
+  ]
+ },
+ "bromley-london-3": {
+  "share": 0.6,
+  "known": 3,
+  "challenges": [
+   "burnt-ash-pull-up",
+   "burnt-ash-move-off",
+   "burnt-ash-pedestrian"
+  ]
+ },
+ "cheetham-hill-manchester-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "queens-meeting",
+   "waterloo-bus"
+  ]
+ },
+ "cheetham-hill-manchester-3": {
+  "share": 0.62,
+  "known": 2,
+  "challenges": [
+   "elizabeth-move-off",
+   "queens-pedestrian"
+  ]
+ },
+ "ipswich-2": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "ransomes-pull-up",
+   "ransomes-pedestrian"
+  ]
+ },
+ "ipswich-3": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "ransomes-roundabout",
+   "bluestem-roundabout"
+  ]
+ },
+ "worcester-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "cotswold-roundabout",
+   "brindley-roundabout"
+  ]
+ },
+ "worcester-3": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "cotswold-roundabout",
+   "stanier-right"
+  ]
+ },
+ "rochdale-manchester-2": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "church-right",
+   "kingsway-lights"
+  ]
+ },
+ "rochdale-manchester-3": {
+  "share": 0.69,
+  "known": 2,
+  "challenges": [
+   "kingsway-meeting",
+   "crawford-mini"
+  ]
+ },
+ "barnet-london-2": {
+  "share": 0.91,
+  "known": 4,
+  "challenges": [
+   "great-north-pull-up",
+   "meadway-meeting",
+   "potters-right",
+   "station-right"
+  ]
+ },
+ "barnet-london-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "warwick-pull-up",
+   "station-meeting"
+  ]
+ },
+ "birmingham-shirley-2": {
+  "share": 0.77,
+  "known": 2,
+  "challenges": [
+   "longmore-bus",
+   "union-right"
+  ]
+ },
+ "birmingham-shirley-3": {
+  "share": 0.59,
+  "known": 3,
+  "challenges": [
+   "union-meeting",
+   "bellamy-farm-right",
+   "union-crossing"
+  ]
+ },
+ "middlesbrough-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "telford-right",
+   "maxwell-right-walker"
+  ]
+ },
+ "middlesbrough-3": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "south-bank-pedestrian",
+   "sotherby-left"
+  ]
+ },
+ "blackburn-with-darwen-2": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "blackburn-zebra",
+   "mary-leaver-roundabout"
+  ]
+ },
+ "blackburn-with-darwen-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "blackburn-pedestrian",
+   "blackburn-crossing"
+  ]
+ },
+ "birmingham-kings-heath-2": {
+  "share": 0.77,
+  "known": 2,
+  "challenges": [
+   "druids-pull-up",
+   "maypole-crossing"
+  ]
+ },
+ "birmingham-kings-heath-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "alcester-road-south-pedestrian",
+   "maypole-pull-up"
+  ]
+ },
+ "bury-st-edmunds-2": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "tayfen-mini",
+   "centre-right"
+  ]
+ },
+ "bury-st-edmunds-3": {
+  "share": 0.6,
+  "known": 3,
+  "challenges": [
+   "tayfen-pedestrian",
+   "risbygate-roundabout",
+   "st-andrews-street-north-left"
+  ]
+ },
+ "wednesbury-2": {
+  "share": 0.71,
+  "known": 3,
+  "challenges": [
+   "walsall-pull-up",
+   "walsall-move-off",
+   "walsall-left"
+  ]
+ },
+ "wednesbury-3": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "brunswick-park-right",
+   "knowles-left-walker"
+  ]
+ },
+ "luton-2": {
+  "share": 0.56,
+  "known": 4,
+  "challenges": [
+   "stuart-left",
+   "dunstable-place-left-walker",
+   "castle-pedestrian",
+   "hastings-mini"
+  ]
+ },
+ "luton-3": {
+  "share": 0.69,
+  "known": 6,
+  "challenges": [
+   "windsor-left-walker",
+   "castle-left",
+   "adelaide-pedestrian",
+   "inkerman-lights",
+   "adelaide-right-walker",
+   "hastings-mini"
+  ]
+ },
+ "banbury-2": {
+  "share": 0.65,
+  "known": 4,
+  "challenges": [
+   "bath-right",
+   "broughton-left",
+   "queensway-roundabout",
+   "mewburn-pull-up"
+  ]
+ },
+ "banbury-3": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "mewburn-pedestrian",
+   "woodgreen-roundabout"
+  ]
+ },
+ "bury-manchester-2": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "wash-lights",
+   "st-pauls-right"
+  ]
+ },
+ "bury-manchester-3": {
+  "share": 0.76,
+  "known": 3,
+  "challenges": [
+   "taylor-mini",
+   "parsonage-pull-up",
+   "badger-right-walker"
+  ]
+ },
+ "southall-london-2": {
+  "share": 0.63,
+  "known": 3,
+  "challenges": [
+   "mornington-mini",
+   "ruislip-right",
+   "allenby-right"
+  ]
+ },
+ "southall-london-3": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "ruislip-right",
+   "purcell-right-walker"
+  ]
+ },
+ "wanstead-london-2": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "woodford-bus",
+   "new-wanstead-lights"
+  ]
+ },
+ "wanstead-london-3": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "high-pedestrian",
+   "hollybush-hill-meeting"
+  ]
+ },
+ "mill-hill-london-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "bunns-mini",
+   "broadway-crossing"
+  ]
+ },
+ "mill-hill-london-3": {
+  "share": 0.62,
+  "known": 2,
+  "challenges": [
+   "bunns-zebra",
+   "bunns-mini"
+  ]
+ },
+ "coventry-2": {
+  "share": 0.69,
+  "known": 2,
+  "challenges": [
+   "bayton-roundabout",
+   "hall-green-left-walker"
+  ]
+ },
+ "coventry-3": {
+  "share": 0.74,
+  "known": 2,
+  "challenges": [
+   "bayton-move-off",
+   "coventry-road-exhall-bus"
+  ]
+ },
+ "dudley-2": {
+  "share": 0.56,
+  "known": 1,
+  "challenges": [
+   "second-right-walker"
+  ]
+ },
+ "reading-2": {
+  "share": 0.79,
+  "known": 2,
+  "challenges": [
+   "hartland-pedestrian",
+   "basingstoke-left"
+  ]
+ },
+ "reading-3": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "hartland-right-walker",
+   "basingstoke-pedestrian"
+  ]
+ },
+ "norwich-peachman-way-2": {
+  "share": 0.6,
+  "known": 3,
+  "challenges": [
+   "cranley-pull-up",
+   "poppy-roundabout",
+   "cranley-roundabout"
+  ]
+ },
+ "norwich-peachman-way-3": {
+  "share": 0.51,
+  "known": 4,
+  "challenges": [
+   "broadland-meeting",
+   "poppy-roundabout",
+   "broadland-roundabout",
+   "peachman-pull-up"
+  ]
+ },
+ "rotherham-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "greasbrough-meeting",
+   "mangham-right-walker"
+  ]
+ },
+ "rotherham-3": {
+  "share": 0.75,
+  "known": 2,
+  "challenges": [
+   "mangham-pull-up",
+   "greasbrough-right"
+  ]
+ },
+ "macclesfield-2": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "sunderland-left",
+   "park-roundabout",
+   "green-right-walker"
+  ]
+ },
+ "macclesfield-3": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "brook-right",
+   "green-pull-up"
+  ]
+ },
+ "halifax-2": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "moor-end-pull-up",
+   "pellon-new-pedestrian"
+  ]
+ },
+ "halifax-3": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "stretchgate-right",
+   "rye-right"
+  ]
+ },
+ "letchworth-2": {
+  "share": 0.58,
+  "known": 3,
+  "challenges": [
+   "birds-hill-meeting",
+   "works-bus",
+   "baldock-pedestrian"
+  ]
+ },
+ "kirkcaldy-2": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "randolph-roundabout",
+   "randolph-place-pull-up"
+  ]
+ },
+ "kirkcaldy-3": {
+  "share": 0.67,
+  "known": 3,
+  "challenges": [
+   "randolph-place-meeting",
+   "randolph-place-pull-up",
+   "randolph-place-move-off"
+  ]
+ },
+ "shrewsbury-2": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "hussey-roundabout",
+   "knights-pull-up"
+  ]
+ },
+ "shrewsbury-3": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "knights-pedestrian",
+   "knights-roundabout"
+  ]
+ },
+ "weston-super-mare-2": {
+  "share": 0.65,
+  "known": 3,
+  "challenges": [
+   "brighton-move-off",
+   "drove-meeting",
+   "drove-crossing"
+  ]
+ },
+ "weston-super-mare-3": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "brighton-right",
+   "drove-left-2"
+  ]
+ },
+ "northwich-2": {
+  "share": 0.51,
+  "known": 3,
+  "challenges": [
+   "moss-right",
+   "winnington-crossing",
+   "penrhyn-right"
+  ]
+ },
+ "northwich-3": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "winnington-pedestrian",
+   "moss-crossing"
+  ]
+ },
+ "dumfries-2": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "annan-pull-up",
+   "annan-move-off",
+   "lockerbie-left"
+  ]
+ },
+ "dumfries-3": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "brooms-move-off",
+   "annan-crossing"
+  ]
+ },
+ "scarborough-2": {
+  "share": 0.67,
+  "known": 4,
+  "challenges": [
+   "asquith-left",
+   "mount-view-left-walker",
+   "rosebery-right",
+   "hinderwell-right-walker"
+  ]
+ },
+ "scarborough-3": {
+  "share": 0.79,
+  "known": 4,
+  "challenges": [
+   "seamer-right",
+   "seamer-move-off",
+   "hinderwell-pedestrian",
+   "hinderwell-left-walker"
+  ]
+ },
+ "bridlington-2": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "bessingby-meeting",
+   "bessingby-pull-up",
+   "bessingby-move-off"
+  ]
+ },
+ "bridlington-3": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "quay-roundabout",
+   "bessingby-roundabout"
+  ]
+ },
+ "bradford-heaton-2": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "scotchman-right",
+   "jesmond-right"
+  ]
+ },
+ "bradford-heaton-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "westfield-left-walker",
+   "scotchman-left-walker"
+  ]
+ },
+ "greenford-horsenden-lane-2": {
+  "share": 0.58,
+  "known": 3,
+  "challenges": [
+   "robin-hood-left-walker",
+   "whitton-avenue-east-mini",
+   "melville-pedestrian"
+  ]
+ },
+ "greenford-horsenden-lane-3": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "rise-mini",
+   "horsenden-lane-north-lights"
+  ]
+ },
+ "borehamwood-london-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "barnet-pull-up",
+   "barnet-meeting"
+  ]
+ },
+ "borehamwood-london-3": {
+  "share": 0.62,
+  "known": 2,
+  "challenges": [
+   "furzehill-meeting",
+   "barnet-roundabout"
+  ]
+ },
+ "glasgow-anniesland-2": {
+  "share": 0.62,
+  "known": 2,
+  "challenges": [
+   "wykeham-pedestrian",
+   "southbrae-left-walker"
+  ]
+ },
+ "glasgow-anniesland-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "anniesland-right",
+   "lincoln-lights"
+  ]
+ },
+ "pinner-london-2": {
+  "share": 0.7,
+  "known": 2,
+  "challenges": [
+   "tolcarne-pull-up",
+   "chamberlain-left-walker"
+  ]
+ },
+ "pinner-london-3": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "tolcarne-pedestrian",
+   "cuckoo-hill-meeting"
+  ]
+ },
+ "aberdeen-south-cove-3": {
+  "share": 0.6,
+  "known": 3,
+  "challenges": [
+   "cove-bus",
+   "wellington-pull-up",
+   "cove-pedestrian"
+  ]
+ },
+ "aberdeen-south-cove-4": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "wellington-meeting",
+   "cove-right-walker"
+  ]
+ },
+ "aberdeen-north-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "scotstown-pedestrian",
+   "broadfold-left-walker"
+  ]
+ },
+ "aberdeen-north-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "parkway-pedestrian",
+   "scotstown-meeting"
+  ]
+ },
+ "greenock-2": {
+  "share": 0.51,
+  "known": 4,
+  "challenges": [
+   "kelly-right",
+   "patrick-lights",
+   "dalrymple-crossing",
+   "robertson-left-walker"
+  ]
+ },
+ "greenock-3": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "grey-place-crossing",
+   "patrick-pedestrian"
+  ]
+ },
+ "ashford-kent-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "station-pedestrian",
+   "new-roundabout"
+  ]
+ },
+ "ashford-kent-3": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "station-pull-up",
+   "magazine-left"
+  ]
+ },
+ "hinckley-2": {
+  "share": 0.66,
+  "known": 2,
+  "challenges": [
+   "rugby-meeting",
+   "rugby-pedestrian"
+  ]
+ },
+ "hinckley-3": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "rugby-move-off",
+   "rugby-pedestrian"
+  ]
+ },
+ "buxton-3": {
+  "share": 0.55,
+  "known": 3,
+  "challenges": [
+   "london-lights",
+   "dale-pull-up",
+   "dale-move-off"
+  ]
+ },
+ "hereford-2": {
+  "share": 0.69,
+  "known": 2,
+  "challenges": [
+   "grandstand-left",
+   "faraday-left-walker"
+  ]
+ },
+ "hereford-3": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "grandstand-bus",
+   "red-barn-left-walker"
+  ]
+ },
+ "rhyl-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "ffordd-las-crossing",
+   "victoria-left-walker"
+  ]
+ },
+ "rhyl-3": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "ffordd-las-pull-up",
+   "ffordd-las-pedestrian"
+  ]
+ },
+ "canterbury-2": {
+  "share": 0.5,
+  "known": 1,
+  "challenges": [
+   "rhodaus-town-roundabout"
+  ]
+ },
+ "canterbury-3": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "new-dover-pedestrian",
+   "watling-roundabout"
+  ]
+ },
+ "kendal-oxenholme-road-2": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "burton-pedestrian",
+   "oxenholme-meeting",
+   "helme-right"
+  ]
+ },
+ "kendal-oxenholme-road-3": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "oxenholme-pull-up",
+   "oxenholme-pedestrian"
+  ]
+ },
+ "skegness-2": {
+  "share": 0.8,
+  "known": 2,
+  "challenges": [
+   "queens-right",
+   "castleton-boulevard-lights"
+  ]
+ },
+ "skegness-3": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "wainfleet-pedestrian",
+   "burgh-bus"
+  ]
+ },
+ "ayr-2": {
+  "share": 0.62,
+  "known": 3,
+  "challenges": [
+   "heathfield-bus",
+   "heathfield-roundabout",
+   "forbes-left-walker"
+  ]
+ },
+ "ayr-3": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "heathfield-left",
+   "heathfield-meeting"
+  ]
+ },
+ "newtown-2": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "lower-canal-left-walker",
+   "y-ffrydd-left-walker"
+  ]
+ },
+ "newtown-3": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "canal-pull-up",
+   "canal-move-off",
+   "canal-right"
+  ]
+ },
+ "barrow-in-furness-2": {
+  "share": 0.69,
+  "known": 2,
+  "challenges": [
+   "devonshire-roundabout",
+   "ironworks-lights"
+  ]
+ },
+ "barrow-in-furness-3": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "walney-meeting",
+   "devonshire-pull-up"
+  ]
+ },
+ "haddington-2": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "dunbar-pedestrian",
+   "dunbar-pedestrian-2"
+  ]
+ },
+ "haddington-3": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "market-lights",
+   "dunbar-pull-up"
+  ]
+ },
+ "dumbarton-2": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "stirling-roundabout",
+   "a813-pedestrian"
+  ]
+ },
+ "dumbarton-3": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "strathleven-roundabout",
+   "stirling-pedestrian"
+  ]
+ },
+ "bangor-2": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "ffordd-llandegai-pull-up",
+   "ffordd-llandegai-pedestrian"
+  ]
+ },
+ "bangor-3": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "ffordd-llandegai-pedestrian",
+   "ffordd-llandegai-move-off"
+  ]
+ },
+ "llanelli-2": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "corporation-pedestrian",
+   "toft-place-right-walker"
+  ]
+ },
+ "brecon-2": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "heol-gouesnou-pull-up",
+   "watton-mini"
+  ]
+ },
+ "brecon-3": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "cerrigcochion-lights",
+   "cerrigcochion-pedestrian"
+  ]
+ },
+ "pwllheli-2": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "stryd-moch-left",
+   "ffordd-y-cob-pedestrian"
+  ]
+ },
+ "pwllheli-3": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "lon-dywod-mini",
+   "ffordd-y-cob-meeting"
+  ]
+ },
+ "bala-2": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "y-stryd-fawr-crossing",
+   "heol-arenig-left",
+   "heol-plasey-left-walker"
+  ]
+ },
+ "bala-3": {
+  "share": 0.51,
+  "known": 3,
+  "challenges": [
+   "y-stryd-fawr-crossing",
+   "b4391-right-walker",
+   "heol-aran-right"
+  ]
+ },
+ "penzance-2": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "penalverne-left-walker",
+   "alverton-mini"
+  ]
+ },
+ "penzance-3": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "penalverne-move-off",
+   "alverton-pedestrian"
+  ]
+ },
+ "castle-douglas-2": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "queen-right",
+   "king-bus"
+  ]
+ },
+ "castle-douglas-3": {
+  "share": 0.51,
+  "known": 4,
+  "challenges": [
+   "queen-right",
+   "king-pedestrian",
+   "queen-right-2",
+   "king-pull-up"
+  ]
+ },
+ "wallasey-2": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "king-pedestrian",
+   "brighton-left"
+  ]
+ },
+ "wallasey-3": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "brighton-pedestrian",
+   "brighton-pull-up"
+  ]
+ },
+ "hexham-2": {
+  "share": 0.69,
+  "known": 3,
+  "challenges": [
+   "corbridge-pedestrian",
+   "station-pull-up",
+   "station-move-off"
+  ]
+ },
+ "hexham-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "station-mini",
+   "priestpopple-crossing"
+  ]
+ },
+ "alness-2": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "high-pull-up",
+   "high-move-off",
+   "teaninich-roundabout"
+  ]
+ },
+ "alness-3": {
+  "share": 0.63,
+  "known": 3,
+  "challenges": [
+   "high-pedestrian",
+   "high-bus",
+   "fyrish-right-walker"
+  ]
+ },
+ "peebles-2": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "edinburgh-roundabout",
+   "march-pedestrian"
+  ]
+ },
+ "peebles-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "edinburgh-meeting",
+   "march-right-walker"
+  ]
+ },
+ "malton-2": {
+  "share": 0.62,
+  "known": 2,
+  "challenges": [
+   "wheelgate-move-off",
+   "old-malton-pedestrian"
+  ]
+ },
+ "malton-3": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "town-street-old-malton-pull-up",
+   "old-malton-meeting"
+  ]
+ },
+ "louth-2": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "wood-pull-up",
+   "kenwick-pedestrian"
+  ]
+ },
+ "louth-3": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "laburnum-left-walker",
+   "stewton-right-walker",
+   "stewton-pedestrian"
+  ]
+ },
+ "montrose-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "basin-view-crossing",
+   "garrison-pedestrian"
+  ]
+ },
+ "montrose-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "basin-view-pedestrian",
+   "basin-view-roundabout"
+  ]
+ },
+ "berwick-on-tweed-2": {
+  "share": 0.71,
+  "known": 3,
+  "challenges": [
+   "northumberland-roundabout",
+   "cornhill-right",
+   "northumberland-bus"
+  ]
+ },
+ "berwick-on-tweed-3": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "cemetery-right",
+   "cornhill-move-off"
+  ]
+ },
+ "whitby-2": {
+  "share": 0.5,
+  "known": 3,
+  "challenges": [
+   "new-bridge-meeting",
+   "spital-bridge-pedestrian",
+   "ropery-left-walker"
+  ]
+ },
+ "whitby-3": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "spital-bridge-pedestrian",
+   "green-pull-up"
+  ]
+ },
+ "peterhead-2": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "meethill-left",
+   "kinmundy-move-off"
+  ]
+ },
+ "peterhead-3": {
+  "share": 0.62,
+  "known": 2,
+  "challenges": [
+   "meethill-roundabout",
+   "meethill-pedestrian"
+  ]
+ },
+ "alnwick-2": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "bondgate-without-pedestrian",
+   "clayport-left"
+  ]
+ },
+ "alnwick-3": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "alnmouth-roundabout",
+   "fenkle-right"
+  ]
+ },
+ "inverurie-2": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "blackhall-mini",
+   "blackhall-roundabout",
+   "burghmuir-meeting"
+  ]
+ },
+ "inverurie-3": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "burghmuir-pedestrian",
+   "west-high-crossing"
+  ]
+ },
+ "kelso-2": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "rotary-roundabout",
+   "hunters-bridge-meeting"
+  ]
+ },
+ "kelso-3": {
+  "share": 0.57,
+  "known": 4,
+  "challenges": [
+   "rotary-roundabout",
+   "bridge-pedestrian",
+   "bridge-right",
+   "yetholm-roundabout"
+  ]
+ },
+ "stornoway-2": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "rathad-pheirseabhail-move-off",
+   "sraid-sheumais-pedestrian"
+  ]
+ },
+ "stornoway-3": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "rathad-shanndabhaig-meeting",
+   "rathad-mhicamhlaidh-crossing"
+  ]
+ },
+ "forfar-2": {
+  "share": 0.98,
+  "known": 2,
+  "challenges": [
+   "south-mini",
+   "new-lights"
+  ]
+ },
+ "forfar-3": {
+  "share": 0.73,
+  "known": 2,
+  "challenges": [
+   "west-high-crossing",
+   "lowson-roundabout"
+  ]
+ },
+ "orkney-2": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "ayre-meeting",
+   "scotts-left-walker"
+  ]
+ },
+ "orkney-3": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "ayre-pull-up",
+   "ayre-pedestrian"
+  ]
+ },
+ "arbroath-2": {
+  "share": 0.7,
+  "known": 2,
+  "challenges": [
+   "westway-bus",
+   "centre-right"
+  ]
+ },
+ "arbroath-3": {
+  "share": 0.77,
+  "known": 2,
+  "challenges": [
+   "arbirlot-pedestrian",
+   "viewfield-left"
+  ]
+ },
+ "oban-2": {
+  "share": 0.81,
+  "known": 2,
+  "challenges": [
+   "soroba-zebra",
+   "glencruitten-move-off"
+  ]
+ },
+ "oban-3": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "lochavullin-pull-up",
+   "albany-roundabout"
+  ]
+ },
+ "banff-2": {
+  "share": 0.81,
+  "known": 2,
+  "challenges": [
+   "whinhill-meeting",
+   "sandyhill-mini"
+  ]
+ },
+ "girvan-2": {
+  "share": 0.57,
+  "known": 3,
+  "challenges": [
+   "montgomerie-right",
+   "vicarton-crossing",
+   "bridge-move-off"
+  ]
+ },
+ "girvan-3": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "glendoune-pull-up",
+   "knockcushan-pedestrian"
+  ]
+ },
+ "newton-stewart-2": {
+  "share": 0.84,
+  "known": 2,
+  "challenges": [
+   "wigtown-roundabout",
+   "queen-meeting"
+  ]
+ },
+ "newton-stewart-3": {
+  "share": 0.83,
+  "known": 3,
+  "challenges": [
+   "wigtown-pedestrian",
+   "st-couans-pull-up",
+   "st-couans-move-off"
+  ]
+ },
+ "thurso-2": {
+  "share": 0.86,
+  "known": 2,
+  "challenges": [
+   "cowie-left-walker",
+   "pennyland-right"
+  ]
+ },
+ "thurso-3": {
+  "share": 0.61,
+  "known": 3,
+  "challenges": [
+   "castlegreen-pull-up",
+   "smith-terrace-meeting",
+   "smith-terrace-crossing"
+  ]
+ },
+ "lochgilphead-3": {
+  "share": 0.97,
+  "known": 2,
+  "challenges": [
+   "poltalloch-meeting",
+   "manse-brae-pull-up"
+  ]
+ },
+ "callander-3": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "stirling-right",
+   "bridge-pull-up"
+  ]
+ },
+ "isle-of-skye-portree-2": {
+  "share": 0.79,
+  "known": 2,
+  "challenges": [
+   "bridge-lights",
+   "somerled-square-right"
+  ]
+ },
+ "isle-of-skye-portree-3": {
+  "share": 0.76,
+  "known": 2,
+  "challenges": [
+   "bridge-pedestrian",
+   "dunvegan-crossing"
+  ]
+ },
+ "crieff-2": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "broich-terrace-pull-up",
+   "king-left"
+  ]
+ },
+ "crieff-3": {
+  "share": 0.77,
+  "known": 2,
+  "challenges": [
+   "addison-terrace-right",
+   "king-crossing"
+  ]
+ },
+ "campbeltown-2": {
+  "share": 0.83,
+  "known": 4,
+  "challenges": [
+   "main-crossing",
+   "esplanade-pull-up",
+   "princes-left",
+   "hall-roundabout"
+  ]
+ },
+ "campbeltown-3": {
+  "share": 0.87,
+  "known": 3,
+  "challenges": [
+   "princes-right-walker",
+   "high-pull-up",
+   "high-move-off"
+  ]
+ },
+ "ullapool-3": {
+  "share": 0.83,
+  "known": 3,
+  "challenges": [
+   "argyle-right-walker",
+   "west-argyle-pull-up",
+   "moss-mini"
+  ]
+ },
+ "high-wycombe-2": {
+  "share": 0.83,
+  "known": 2,
+  "challenges": [
+   "john-hall-roundabout",
+   "marlow-crossing"
+  ]
+ },
+ "high-wycombe-3": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "john-hall-pull-up",
+   "marlow-pedestrian"
+  ]
+ },
+ "portsmouth-3": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "northern-roundabout",
+   "spur-roundabout"
+  ]
  }
 }

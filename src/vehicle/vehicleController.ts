@@ -47,7 +47,8 @@ export class VehicleController implements SimModule{
     private readonly surface:SurfaceQuery,
     private readonly collisions:CollisionQuery,
     private readonly events:EventSink,
-    readonly params:VehicleParams=LEARNER_CAR
+    /** The car as it drives; a lesson on a motorway gives it that lesson's own (kinematics.ts: MOTORWAY_CAR). */
+    public params:VehicleParams=LEARNER_CAR
   ){
     this.state=this.initialState();
     this.previous=this.state;

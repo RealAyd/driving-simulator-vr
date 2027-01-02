@@ -1,0 +1,51 @@
+{
+ "id": "winchester-3",
+ "ready": true,
+ "check_route": "pass",
+ "km": 7.3,
+ "known_roads": 56,
+ "known_junctions": 2,
+ "scenarios": 8,
+ "word_checks": "pass",
+ "exits": "pass",
+ "first_exits": "pass",
+ "pull_up_junctions": "pass",
+ "review_sheet": "pass",
+ "kerbClear": "pass",
+ "vehicleWays": "pass",
+ "solidWays": "pass",
+ "arrivals": "pass",
+ "in_picture": "pass",
+ "gone_from_picture": [
+  "beaufort-left/clear: not in the picture on a phone",
+  "beaufort-left/clear: not in the picture on a computer"
+ ],
+ "car_line": "pass",
+ "stops": "pass",
+ "word_reads": "pass",
+ "foot_spots": "pass",
+ "passed_names": "pass",
+ "over_at_line": "pass",
+ "crossing_way": "pass",
+ "stand_clear": "pass",
+ "banned_turns": "pass",
+ "fair": "pass",
+ "give_way": "pass",
+ "said_late": "pass",
+ "alone": "pass",
+ "drives": "pass",
+ "long_waits": [
+  "130 s after the last question (at most 120)"
+ ],
+ "drive without traffic": "pass",
+ "minutes": 2,
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "87ecd79",
+  "drives": [
+   "14",
+   "4",
+   "skip"
+  ]
+ }
+}

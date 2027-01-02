@@ -20,6 +20,8 @@ import {CellStream,type StreamRange} from './cellStream';
 import {carParkMarkings} from './carParkMesh';
 import {roadWords} from './roadWords';
 import {all,type Steps} from './steps';
+import {motorwayOf} from '../motorway/layout';
+import {motorwaySteps,type BuiltMotorway} from '../motorway/draw';
 
 export interface BuiltWorld{
   root:TransformNode;
@@ -29,6 +31,8 @@ export interface BuiltWorld{
   sun:DirectionalLight;
   /** A large area's roads, built near the car only (null: all built). */
   roads:CellStream|null;
+  /** The motorway, at a place with one. */
+  motorway?:BuiltMotorway;
   dispose():void;
 }
 
@@ -169,7 +173,7 @@ export function* worldSteps(scene:Scene,location:Location,quality:QualityProfile
   // 2 cm below then shows through the road (seen in software rendering from some viewpoints).
   // As far as the haze in every direction from any road (a test route's area can be several kilometres across: a plane
   // 2 km square round the middle ended in sky a hundred metres from some of its roads). Squares about 50 m across.
-  const xs=location.roads.flatMap(r=>r.centreline.map(p=>p.x)),zs=location.roads.flatMap(r=>r.centreline.map(p=>p.z));
+  const lines=[...location.roads.map(r=>r.centreline),...(location.motorway?[location.motorway.driven,location.motorway.other]:[])],xs=lines.flatMap(l=>l.map(p=>p.x)),zs=lines.flatMap(l=>l.map(p=>p.z));
   const [gx0,gx1,gz0,gz1]=xs.length?[Math.min(...xs)-GROUND_MARGIN,Math.max(...xs)+GROUND_MARGIN,Math.min(...zs)-GROUND_MARGIN,Math.max(...zs)+GROUND_MARGIN]:[-1000,1000,-1000,1000];
   const groundY=location.ground==='paved'?-.06:-.02;
   // (By the sea, cut away where the water is: sea.ts.)
@@ -341,6 +345,8 @@ export function* worldSteps(scene:Scene,location:Location,quality:QualityProfile
     for(const {part,mesh} of bridges){mesh.parent=root;add(of[part],mesh)}
   }
 
+  const along=motorwayOf(location),motorway=along?yield* motorwaySteps(scene,along,root,tarmac,white):null;
+
   const occluders:Mesh[]=[];
   const blockColours:Record<string,Color3>={
     building:new Color3(.66,.45,.36),
@@ -385,8 +391,9 @@ export function* worldSteps(scene:Scene,location:Location,quality:QualityProfile
     occluders,
     sun,
     roads,
+    ...(motorway?{motorway}:{}),
     dispose(){
-      roads?.dispose();
+      roads?.dispose();motorway?.dispose();
       root.dispose(false,true);
       // (Those nothing here is drawn with too.)
       for(const m of [black,amber,yellow])m.dispose();

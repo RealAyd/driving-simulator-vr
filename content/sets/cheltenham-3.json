@@ -94,7 +94,7 @@
       "starts": [["whaddon-right-car",360.2,-272.5,0]],
       "endAt": [228.7,-190.2],
       "quiet": [[278,-193,18],[304,-180,14]],
-      "place": {"approach":{"pause":["stop",277.6,-192.5],"when":["whaddon-right-car",303.6,-179.5],"frame":[60,40,4],"state":"At the end of Wyman's Road, at the edge of Whaddon Road."},"clear":{"pause":["stop",277.6,-192.5],"when":["whaddon-right-car",244.6,-187.8],"frame":[-20,26],"state":"Still at the give way line."}},
+      "place": {"approach":{"pause":["stop",277.6,-192.5],"when":["whaddon-right-car",303.6,-179.5],"frame":[60,40,4],"state":"At the end of Wyman's Road, at the edge of Whaddon Road."},"clear":{"pause":["stop",277.6,-192.5],"when":["whaddon-right-car",244.6,-187.8],"frame":[150,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
       "names": {"The Burroughs and Church Road were clear":"Whaddon Road was clear","The Burroughs and Church Road":"Whaddon Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Whaddon Road","Church Road":"Whaddon Road","blue van":"grey car","for the van":"for the grey car"}},
     {"id": "prestbury-roundabout",

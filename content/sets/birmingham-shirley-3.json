@@ -72,7 +72,7 @@
       "instructAt": [-390.8,-291.5],
       "starts": [["hurdis-right-walker-pedestrian",-390.8,-291.5,0]],
       "endAt": [-526,-255.5],
-      "quiet": [[-498,-235,16],[-512,-239,14],[-515,-241,18]],
+      "quiet": [[-498,-235,16],[-512,-239,14],[-515,-241,18],[-527,-224,18],[-545,-216,20],[-567,-207,22],[-590,-198,22]],
       "place": {"approach":{"pause":["stop",-497.6,-235.4],"when":["hurdis-right-walker-pedestrian",-511.1,-239.4],"frame":[20,40,4],"state":"Waiting to turn right into Hurdis Road."},"clear":{"pause":["stop",-497.6,-235.4],"when":["hurdis-right-walker-pedestrian",-515.2,-236.3],"frame":[30,32],"state":"Still waiting to turn right."}},
       "like": "northampton-2/merthyr-turn",
       "names": {"Merthyr Road":"Hurdis Road","Dallington Road":"Bills Lane"}},

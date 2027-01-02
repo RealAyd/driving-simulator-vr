@@ -18,6 +18,9 @@ export interface SweepMoment{
   /** Moving off from where it was parked (the start, a pull-up) or in a manoeuvre: the only times the blind spots
    * are checked (the owner's rule). Stopped in traffic, at a junction or at lights it is the mirrors only. */
   parked:boolean;
+  /** On a motorway: the side the next lane is on. Whoever is beside the car there is coming past, so the blind spot is looked at
+   * too before going right (The Highway Code, 133, 259 and 267). */
+  lane?:'left'|'right'|null;
 }
 
 /** Slower than this the car is taken as standing (m/s). */
@@ -28,6 +31,7 @@ const STANDING=.3;
  * mirror on the side the car is going (the owner's rule): the last look is the one that matters for the turn.
  */
 export function sweepFor(m:SweepMoment):ViewTarget[]{
+  if(m.lane&&!m.reversing)return ['interior',`${m.lane}-door`,...(m.lane==='right'?['right-shoulder' as const]:[])];
   // Reversing: all round, ending over the right shoulder.
   if(m.reversing)return ['left-shoulder','left-door','interior','right-door','right-shoulder'];
   // The side: the signal given, else the turn coming, else the right (moving off, or out round something).

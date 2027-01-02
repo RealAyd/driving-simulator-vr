@@ -86,7 +86,7 @@
       "starts": [["bersham-right-car",-882.8,-591.5,0]],
       "endAt": [-973.4,-715.8],
       "quiet": [[-978,-666,18],[-991,-641,14]],
-      "place": {"approach":{"pause":["stop",-978.1,-665.6],"when":["bersham-right-car",-990.9,-641.4],"frame":[60,40,4],"state":"At the end of Weston Road, at the edge of Bersham Road."},"clear":{"pause":["stop",-978.1,-665.6],"when":["bersham-right-car",-977.2,-699.5],"frame":[-20,26],"state":"Still at the give way line."}},
+      "place": {"approach":{"pause":["stop",-978.1,-665.6],"when":["bersham-right-car",-990.9,-641.4],"frame":[60,40,4],"state":"At the end of Weston Road, at the edge of Bersham Road."},"clear":{"pause":["stop",-978.1,-665.6],"when":["bersham-right-car",-977.2,-699.5],"frame":[-140,26],"state":"Still at the give way line."}},
       "like": "hendon-london-1/church-end-emerge",
       "names": {"The Burroughs and Church Road were clear":"Bersham Road was clear","The Burroughs and Church Road":"Bersham Road","close, going on down The Burroughs in the lane":"close, in the lane","The Burroughs":"Bersham Road","Church Road":"Bersham Road","blue van":"red car","for the van":"for the red car"}},
     {"id": "berse-bus",

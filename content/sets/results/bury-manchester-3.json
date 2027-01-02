@@ -1,0 +1,46 @@
+{
+ "id": "bury-manchester-3",
+ "ready": true,
+ "check_route": "pass",
+ "km": 3.7,
+ "known_roads": 76,
+ "known_junctions": 3,
+ "scenarios": 8,
+ "word_checks": "pass",
+ "exits": "pass",
+ "first_exits": "pass",
+ "pull_up_junctions": "pass",
+ "review_sheet": "pass",
+ "explained": [
+  "names \"Select Drive\": not a road in this scene (the gear, not a road)"
+ ],
+ "kerbClear": "pass",
+ "vehicleWays": "pass",
+ "solidWays": "pass",
+ "arrivals": "pass",
+ "in_picture": "pass",
+ "car_line": "pass",
+ "stops": "pass",
+ "word_reads": "pass",
+ "foot_spots": "pass",
+ "passed_names": "pass",
+ "over_at_line": "pass",
+ "crossing_way": "pass",
+ "stand_clear": "pass",
+ "banned_turns": "pass",
+ "fair": "pass",
+ "give_way": "pass",
+ "said_late": "pass",
+ "alone": "pass",
+ "drives": "pass",
+ "drive without traffic": "pass",
+ "minutes": 2.4,
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "87ecd79",
+  "drives": [
+   "14",
+   "4"
+  ]
+ }
+}

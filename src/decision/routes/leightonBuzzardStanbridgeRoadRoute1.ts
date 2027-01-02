@@ -39,6 +39,8 @@ export const LEIGHTON_BUZZARD_STANBRIDGE_ROAD_ROUTE_1:DecisionRoute=withTurnButt
   briefing:'Leighton Buzzard: Leighton Road and Stanbridge Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-30,z:-94.5,headingDeg:270},
   through:pts([[-90,0],[-300,25],[-650,-110],[-900,-150],[-1012,-80],[-900,-150],[-650,-110],[-300,25],[-90,0],[-40,-90]]),
+  // (Stanbridge Road past the three cars parked on the learner's side: a queue the other way and a car ahead of the learner stood nose to nose there.)
+  clear:[{x:-940,z:39,radius:34,from:p(-1010,-29),to:p(-921,28)}],
   shifts:[{from:p(-884.3,2.6),to:p(-882.2,-9.2),left:-0.75},{from:p(-442.5,-4.3),to:p(-409.8,0.1),left:.5}],
   actors:[
     {id:'leighton-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEIGHTON_CAR)},

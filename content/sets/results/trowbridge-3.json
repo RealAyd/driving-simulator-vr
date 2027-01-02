@@ -1,0 +1,51 @@
+{
+ "id": "trowbridge-3",
+ "ready": true,
+ "check_route": "pass",
+ "km": 8.5,
+ "known_roads": 50,
+ "known_junctions": 2,
+ "scenarios": 8,
+ "word_checks": "pass",
+ "exits": "pass",
+ "first_exits": "pass",
+ "pull_up_junctions": "pass",
+ "review_sheet": "pass",
+ "kerbClear": "pass",
+ "vehicleWays": "pass",
+ "solidWays": "pass",
+ "arrivals": "pass",
+ "in_picture": "pass",
+ "car_line": "pass",
+ "stops": "pass",
+ "word_reads": "pass",
+ "foot_spots": "pass",
+ "passed_names": "pass",
+ "over_at_line": "pass",
+ "crossing_way": "pass",
+ "stand_clear": "pass",
+ "banned_turns": "pass",
+ "fair": "pass",
+ "give_way": "pass",
+ "said_late": "pass",
+ "alone": "pass",
+ "drives": "pass",
+ "long_waits": [
+  "270 s from county-meeting to county-roundabout (at most 180)",
+  "184 s from county-roundabout to castle-zebra (at most 180)",
+  "130 s after the last question (at most 120)"
+ ],
+ "drive without traffic": "pass",
+ "minutes": 26.8,
+ "code": "152caf6fb58b08627046e47b54260c49c07971e5",
+ "again": {
+  "on": "87ecd79",
+  "drives": [
+   "4",
+   "14",
+   "2",
+   "5",
+   "7"
+  ]
+ }
+}
