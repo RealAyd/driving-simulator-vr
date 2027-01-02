@@ -1,0 +1,33 @@
+{
+ "centre": "peebles",
+ "scene": "peebles-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   -393.1,
+   -45.8
+  ],
+  [
+   -398.8,
+   -45.8
+  ]
+ ],
+ "left": [
+  {
+   "set": "peebles-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "said_late",
+     "what": [
+      "peebles-2/march-pull-up\t1.5 s left\tsaid 5.3 s before, at p(294.7,213.1) 7.7 m/s; words 3.7 s\t31.3 s after the last question\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 41,
+ "on": "2acc9c373"
+}
