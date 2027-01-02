@@ -26,7 +26,7 @@
       "starts": [["granton-left-car",380.9,140.9,0]],
       "endAt": [305.1,199.3],
       "quiet": [[301,152,18],[289,129,14]],
-      "place": {"approach":{"pause":["stop",301.2,152.2],"when":["granton-left-car",288.8,129.4],"frame":[-45,40],"state":"At the end of Kildowan Road, at the edge of Granton Road."},"clear":{"pause":["stop",301.2,152.2],"when":["granton-left-car",301.7,184],"frame":[10,26],"state":"Still at the give way line."}},
+      "place": {"approach":{"pause":["stop",301.2,152.2],"when":["granton-left-car",288.8,129.4],"frame":[-45,40],"state":"At the end of Kildowan Road, at the edge of Granton Road."},"clear":{"pause":["stop",301.2,152.2],"when":["granton-left-car",301.7,184],"frame":[-85,20],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
       "names": {"Look right and left again, then go: the white car had gone by":"Look right and left again, then go: the white car had gone by","Main Street":"Granton Road"}},
     {"id": "breamore-mini",
