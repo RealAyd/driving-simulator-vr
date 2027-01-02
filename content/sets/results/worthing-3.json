@@ -1,0 +1,47 @@
+{
+ "id": "worthing-3",
+ "ready": true,
+ "check_route": "pass",
+ "km": 8.4,
+ "known_roads": 55,
+ "known_junctions": 2,
+ "scenarios": 8,
+ "word_checks": "pass",
+ "exits": "pass",
+ "first_exits": "pass",
+ "pull_up_junctions": "pass",
+ "review_sheet": "pass",
+ "kerbClear": "pass",
+ "vehicleWays": "pass",
+ "solidWays": "pass",
+ "arrivals": "pass",
+ "in_picture": "pass",
+ "car_line": "pass",
+ "stops": "pass",
+ "word_reads": "pass",
+ "foot_spots": "pass",
+ "passed_names": "pass",
+ "over_at_line": "pass",
+ "crossing_way": "pass",
+ "stand_clear": "pass",
+ "banned_turns": "pass",
+ "fair": "pass",
+ "give_way": "pass",
+ "said_late": "pass",
+ "alone": "pass",
+ "drives": "pass",
+ "long_waits": [
+  "165 s to the first question, goring-meeting (at most 120)",
+  "196 s from goring-bus to drive-right (at most 180)"
+ ],
+ "drive without traffic": "pass",
+ "minutes": 3.2,
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "9af3cce",
+  "drives": [
+   "14",
+   "4"
+  ]
+ }
+}

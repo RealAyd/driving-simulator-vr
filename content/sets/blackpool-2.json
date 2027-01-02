@@ -72,7 +72,7 @@
       "instructAt": [-582.3,-748.8],
       "starts": [["st-annes-left-car",-582.3,-748.8,0]],
       "endAt": [-689.1,-666.1],
-      "quiet": [[-697,-713,18],[-709,-736,14]],
+      "quiet": [[-697,-713,18],[-709,-736,14],[-718,-768,24],[-727,-802,24],[-737,-836,24]],
       "place": {"approach":{"pause":["stop",-697.2,-712.9],"when":["st-annes-left-car",-709.2,-735.9],"frame":[-45,40],"state":"At the end of Lostock Gardens, at the edge of St Annes Road."},"clear":{"pause":["stop",-697.2,-712.9],"when":["st-annes-left-car",-693.6,-682],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
       "names": {"Main Street":"St Annes Road"}},

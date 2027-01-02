@@ -46,7 +46,7 @@ export function renderResults(result:AttemptResult,eventTime:(id:string)=>number
   title.classList.toggle('verdict-fail',!!mock&&mock.finished&&!mock.passed);
   const worst=result.findings[0]?.severity;
   document.getElementById('results-summary')!.textContent=lesson
-    ?`${lesson.junctions} junction${lesson.junctions===1?'':'s'} · ${lesson.good} done well · ${lesson.improve} to work on`
+    ?`${lesson.junctions} ${lesson.lane?'hazard':'junction'}${lesson.junctions===1?'':'s'} · ${lesson.good} done well · ${lesson.improve} to work on`
     :mock
     ?`${mock.driving} driving fault${mock.driving===1?'':'s'} · ${mock.serious} serious · ${mock.dangerous} dangerous${result.outcome!=='completed'?` · ${OUTCOME_TEXT[result.outcome].replace('Stopped: ','stopped: ')}`:''}`
     :result.findings.length===0?'No findings recorded for this attempt.'

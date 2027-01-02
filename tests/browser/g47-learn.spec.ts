@@ -14,7 +14,7 @@ test('G47: Learn: chapters with progress, a chapter page with Next, back to wher
   await page.click('[data-tab=learn]');
   await expect(page.locator('[data-tab=learn]')).toHaveAttribute('aria-pressed','true');
   const chapters=page.locator('#chapter-list .learn-row');
-  await expect(chapters).toHaveCount(6);
+  await expect(chapters).toHaveCount(8);
   await expect(chapters.nth(0)).toContainText('1 of 2 done');
   await expect(chapters.nth(1)).toContainText('Junctions');
   await expect(chapters.nth(1)).toContainText('1 of 5 done');
@@ -33,7 +33,7 @@ test('G47: Learn: chapters with progress, a chapter page with Next, back to wher
   await page.click('#exercise-back');
   await expect(page.locator('#chapter-title')).toBeVisible();
   await page.click('#chapter-back');
-  await expect(chapters).toHaveCount(6);
+  await expect(chapters).toHaveCount(8);
   // Home: Next up opens the next one; Back comes home.
   await page.click('[data-tab=home]');
   await page.click('#next-up');

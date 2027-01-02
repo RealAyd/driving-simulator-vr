@@ -67,6 +67,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   // bollard, where the exit's kerb juts out just short of it).
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
   // (Out to the left round the end of the side road's middle line, which it cut by up to 2 m.)
+  clear:[{x:322,z:225,radius:38,from:p(414.6,50.8),to:p(339,230.5)}],
   shifts:[{from:p(-350.7,-401.1),to:p(-344.7,-393.2),left:0.8,ease:10},{from:p(136.8,404.8),to:p(139.3,401),left:.6},{from:p(103.9,-161.5),to:p(133.1,-142.2),left:.6},
     {from:p(447.9,116.9),to:p(445.1,120.5),left:1.4},
     

@@ -94,7 +94,7 @@
       "instructAt": [-277.9,98.6],
       "starts": [["york-left-car",-277.9,98.6,0]],
       "endAt": [-307.6,229.1],
-      "quiet": [[-344,200,18],[-370,191,14]],
+      "quiet": [[-344,200,18],[-370,191,14],[-396,173,24],[-426,154,24]],
       "place": {"approach":{"pause":["stop",-343.7,199.8],"when":["york-left-car",-369.7,191.2],"frame":[-45,40],"state":"At the end of Lyon Street, at the edge of York Street."},"clear":{"pause":["stop",-343.7,199.8],"when":["york-left-car",-322.2,220.9],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
       "names": {"white car":"silver car","Main Street":"York Street"}},
