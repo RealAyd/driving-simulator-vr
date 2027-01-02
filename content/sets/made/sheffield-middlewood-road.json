@@ -1,0 +1,38 @@
+{
+ "centre": "sheffield-middlewood-road",
+ "scene": "sheffield-middlewood-road-route-1",
+ "had": 2,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "sheffield-middlewood-road-4",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "pull_up_junctions",
+     "what": [
+      "sheffield-middlewood-road-4/middlewood-pull-up no junction choice asked"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "sheffield-middlewood-road-4",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "solidWays",
+     "what": [
+      "middlewood-pedestrian: wall bus-stop-42: 0.09 m, 1 to 1 m along",
+      "× sheffield-middlewood-road-4 5823ms",
+      "AssertionError: expected [ Array(1) ] to deeply equal []"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 126,
+ "on": "50407c0bc"
+}
