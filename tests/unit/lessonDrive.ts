@@ -10,6 +10,7 @@ import {streetFurniture} from '../../src/decision/plan';
 import {Way,linesOn,type LineOnWay} from '../../src/decision/stopLines';
 import {Instructor,type RoutineStep} from '../../src/lessons/instructor';
 import {LESSONS,planLesson} from '../../src/lessons/syllabus';
+import {driveLane} from './laneDrive';
 import {Examiner} from '../../src/test/examiner';
 import {atRedLight} from '../../src/test/pullUp';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
@@ -99,6 +100,11 @@ export async function lessonPlace(name:string):Promise<Place>{
 
 export async function driveLesson(place:Place,id:string,o:{seed?:number;mistakes?:Mistakes;only?:ManoeuvreKind;traffic?:number;limit?:number;watch?:(s:{t:number;car:VehicleState;phase:string;why:string;v:number;others:readonly TrafficCar[];assist:SteeringAssist;s:number;length:number;own:boolean})=>void;reminders?:boolean}={}):Promise<LessonRun>{
   const {location,parked,obstacles,furniture}=place,seed=o.seed??1,wrong=o.mistakes??{},lesson=LESSONS.find(l=>l.id===id)!,seconds=await clipSeconds();
+  // (A country lane has its own driver, who meets its own road users: laneDrive.ts.)
+  if(lesson.lane){
+    const r=driveLane(location,obstacles,id,{seed,...(o.reminders===undefined?{}:{reminders:o.reminders})});
+    return {finished:r.finished,why:r.finished?'done':'time limit',seconds:r.seconds,metres:0,planned:0,steps:[],said:r.said.flatMap(t=>sentences(t)).map(text=>({at:0,text,by:'instructor' as const,from:null,to:null})),manoeuvres:[],crossings:0,notes:r.notes,counts:r.counts,findings:[],hits:r.hits,offRoad:r.offRoad,stood:[],missing:false,moveOffTicks:[]};
+  }
   let time=0;const events=new EventLog(()=>time);
   const sp=location.spawn;
   let car:VehicleState={position:{x:sp.position.x,y:0,z:sp.position.z},heading:sp.headingDeg*Math.PI/180,speed:0,steerAngle:0};

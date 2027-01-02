@@ -82,7 +82,8 @@ export class LaneCoach{
     if(this.asked&&!this.asked.holds())this.input.unsay(this.asked.text);
     this.asked={text,holds};this.input.say(text);
   }
-  private praise(){const now=this.input.now();if(now-this.praised<25||this.meeting()&&this.input.has('meeting'))return;this.praised=now;this.input.say(this.tally.well%2?'Well done, that was good.':'Good.')}
+  /** (Every meeting has its word; bends, now and then.) */
+  private praise(every=25){const now=this.input.now();if(now-this.praised<every||this.meeting()&&this.input.has('meeting'))return;this.praised=now;this.input.say(this.tally.well%2?'Well done, that was good.':'Good.')}
   private fault(advice:string,safety:boolean,say=true){this.input.workOn(advice,safety);if(say&&this.input.now()-this.praised>6){this.praised=this.input.now();this.input.say(`Next time, ${advice}.`)}}
 
   /** The one coming the other way that is being met. */
@@ -147,7 +148,7 @@ export class LaneCoach{
       }
       const who={car:'a car',van:'a van',tractor:'a tractor',cyclist:'a cyclist',walker:'someone on foot'}[u.body];
       if(faults.length)for(const [k,x] of faults.entries())this.fault(x,true,k===0);
-      else{this.tally.well++;this.input.good(`${meets?'Meeting':'Patient with'} ${who}${meets?'':', with room'}.`);this.praise()}
+      else{this.tally.well++;this.input.good(`${meets?'Meeting':'Patient with'} ${who}${meets?'':', with room'}.`);this.praise(4)}
     }
 
     // Mud.

@@ -7,12 +7,12 @@ import {TAPER,laneWay,type LaneWay} from './way';
 
 /**
  * A country lane's banks as drawn (banks.ts says where): earth and grass up to the hedge, the hedge above it, its top ragged
- * against the sky; the tarmac of the passing places, field gates, and mud. One mesh a material for each stretch of bank, so that
+ * against the sky; the tarmac of the passing places, field gates, and mud. One mesh a material for each square of ground, so that
  * those out of sight cost nothing; the materials are shared.
  */
 
-/** Pieces of bank in one mesh: about 60 m. */
-const CHUNK=40;
+/** The banks in one square of this many metres are one mesh a material; each run of bank is shared out in pieces of so many points (15 m). */
+const CELL=90,PIECE=10;
 /** Metres of hedge one picture covers. */
 const LEAVES=1.7;
 
@@ -60,7 +60,8 @@ function strip(f:Faces,run:BankRun,from:number,to:number,section:readonly Sectio
   for(let k=1;k<rows.length;k++)for(let j=1;j<section.length;j++)f.quad(rows[k-1]![j-1]!,rows[k]![j-1]!,rows[k]![j]!,rows[k-1]![j]!,run.side<0);
   // Its ends closed.
   for(const [at,flip] of [[from,false],[to,true]] as const)if(at===0||at===run.points.length-1){
-    const row=rows[at-from]!;
+    // (Its own corners: the picture laid across it, not drawn out to one point.)
+    const p=run.points[at]!,row=rows[at-from]!.map(i=>{const x=f.p[i*3]!,y=f.p[i*3+1]!,z=f.p[i*3+2]!;return f.point(x,y,z,((x-p.at.x)*p.out.x+(z-p.at.z)*p.out.z)/repeat,y/repeat,[.72,.76,.68])});
     for(let j=1;j+1<row.length;j++)if(flip===(run.side<0))f.i.push(row[0]!,row[j+1]!,row[j]!);else f.i.push(row[0]!,row[j]!,row[j+1]!);
   }
 }
@@ -69,6 +70,8 @@ function strip(f:Faces,run:BankRun,from:number,to:number,section:readonly Sectio
 function shoots(f:Faces,normals:number[],run:BankRun,from:number,to:number){
   for(let k=from;k<to;k++){
     const a=run.points[k]!,b=run.points[k+1]!;
+    // (None where the hedge is rounded down at its end.)
+    if(k<2||k>run.points.length-4)continue;
     for(let n=0;n<6;n++){
       const t=(n+rough(k,n,a.at.x))/6,r=rough(a.at.z,k,n),face=n%2===1,low=n===5;
       const x=a.at.x+(b.at.x-a.at.x)*t,z=a.at.z+(b.at.z-a.at.z)*t,top=a.top+(b.top-a.top)*t,bank=a.bank+(b.bank-a.bank)*t;
@@ -189,11 +192,14 @@ export function buildLane(scene:Scene,location:Location,parent:TransformNode):Bu
   moss.diffuseTexture=mossTexture(scene);moss.useAlphaFromDiffuseTexture=true;moss.zOffset=-1;moss.zOffsetUnits=-3;
   mud.diffuseTexture=mudTexture(scene);mud.useAlphaFromDiffuseTexture=true;mud.zOffset=-1;mud.zOffsetUnits=-4;
   timber.backFaceCulling=tarmac.backFaceCulling=mud.backFaceCulling=moss.backFaceCulling=false;earth.backFaceCulling=hedge.backFaceCulling=false;
-  for(const [r,run] of laneBanks(location).entries())for(let k=0;k+1<run.points.length;k+=CHUNK){
-    const to=Math.min(run.points.length-1,k+CHUNK),e=new Faces(),h=new Faces(),s=new Faces(),n:number[]=[];
-    strip(e,run,k,to,BANK_SECTION,1.4);strip(h,run,k,to,HEDGE_SECTION,LEAVES);shoots(s,n,run,k,to);
-    e.mesh(`lane-bank-${r}-${k}`,scene,root,earth);h.mesh(`lane-hedge-${r}-${k}`,scene,root,hedge);s.mesh(`lane-shoots-${r}-${k}`,scene,root,leaves,n);
+  const cells=new Map<string,{e:Faces;h:Faces;s:Faces;n:number[]}>();
+  for(const run of laneBanks(location))for(let k=0;k+1<run.points.length;k+=PIECE){
+    const to=Math.min(run.points.length-1,k+PIECE),at=run.points[(k+to)>>1]!.at,key=`${Math.floor(at.x/CELL)},${Math.floor(at.z/CELL)}`;
+    let c=cells.get(key);
+    if(!c)cells.set(key,c={e:new Faces(),h:new Faces(),s:new Faces(),n:[]});
+    strip(c.e,run,k,to,BANK_SECTION,1.4);strip(c.h,run,k,to,HEDGE_SECTION,LEAVES);shoots(c.s,c.n,run,k,to);
   }
+  for(const [key,c] of cells){c.e.mesh(`lane-bank-${key}`,scene,root,earth);c.h.mesh(`lane-hedge-${key}`,scene,root,hedge);c.s.mesh(`lane-shoots-${key}`,scene,root,leaves,c.n)}
   const wide=new Faces();
   for(const p of location.lane!.places){
     const from=p.at-p.length/2-TAPER,to=p.at+p.length/2+TAPER,edge=(s:number)=>way.edge(s,p.side)+.02;
@@ -202,7 +208,7 @@ export function buildLane(scene:Scene,location:Location,parent:TransformNode):Bu
   for(const g of location.lane!.gates)if(g.open){const sign=g.side==='left'?-1:1,near=sign*(way.half-.1),far=sign*(way.half+7);floor(wide,way,g.at-g.width/2+.3,g.at+g.width/2-.3,()=>Math.min(near,far),()=>Math.max(near,far),.003)}
   const t=wide.mesh('lane-places',scene,root,tarmac,up(wide));
   if(t)mapWorldUVs(t,'asphalt');
-  for(let from=0;from<way.length;from+=60){const g=new Faces();floor(g,way,from,Math.min(way.length,from+60),()=>-.62,()=>.62,.005,2.5);g.mesh(`lane-moss-${from}`,scene,root,moss,up(g))}
+  for(let from=0;from<way.length;from+=120){const g=new Faces();floor(g,way,from,Math.min(way.length,from+120),()=>-.62,()=>.62,.005,2.5);g.mesh(`lane-moss-${from}`,scene,root,moss,up(g))}
   const m=new Faces();
   for(const q of location.lane!.mud)floor(m,way,q.at-q.length/2,q.at+q.length/2,()=>-way.half+.1,()=>way.half-.1,.006);
   m.mesh('lane-mud',scene,root,mud,up(m));

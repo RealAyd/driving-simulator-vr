@@ -203,7 +203,7 @@ export const LESSONS:readonly Lesson[]=[
     coaching:['routine','signals'],length:2400,score:()=>1,manoeuvres:['emergency-stop','pull-up-right','parallel-park']},
   {id:'country-bends',number:12,lane:true,scene:'country-lane-bends',title:'Bends and speed',summary:'Narrow, winding and closed in: slow enough to stop in what you can see.',
     objective:'Drive a narrow, winding country lane at a speed from which you can always stop well within the distance you can see to be clear.',
-    say:'Let\'s drive a narrow country lane. The speed limit is not a target. Slow down before each bend, so you can stop in what you see.',
+    say:'Let\'s drive a narrow country lane. The speed limit is not a target: slow down before every bend.',
     steps:['60 is the limit here, not a target','Slow down before the bend, not in it','Be able to stop in half of what you can see','Expect someone round every bend'],
     briefing:[
       'This lane is wide enough for one car, and its high banks hide what is round each bend. The national speed limit is 60, but the limit is the most you may do, not what is safe. Most of this lane is safe at 15 to 30 miles an hour.',

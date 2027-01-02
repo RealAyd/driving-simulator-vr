@@ -20,9 +20,10 @@ const lesson=(id:string)=>LESSONS.find(l=>l.id===id)!;
 const plan=(id:string)=>{const l=lesson(id);return planLesson(net,l,goodmayes,start,l.length,1)};
 
 describe('lessons: routes chosen for the topic',()=>{
-  it('eleven lessons (the last the manoeuvres), numbered in order, each with a briefing and the Highway Code rules',()=>{
-    expect(LESSONS.map(l=>l.number)).toEqual([1,2,3,4,5,6,7,8,9,10,11]);
-    expect(LESSONS.at(-1)!.manoeuvres).toEqual(['emergency-stop','pull-up-right','parallel-park']);
+  it('numbered in order, the manoeuvres one of them, each with a briefing and the Highway Code rules',()=>{
+    expect(LESSONS.map(l=>l.number)).toEqual(LESSONS.map((_,i)=>i+1));
+    expect(LESSONS.length).toBeGreaterThanOrEqual(14);
+    expect(lesson('manoeuvres').manoeuvres).toEqual(['emergency-stop','pull-up-right','parallel-park']);
     for(const l of LESSONS){expect(l.briefing.length).toBeGreaterThan(0);expect(l.steps.length).toBeGreaterThan(2);expect(l.say.split(' ').length).toBeLessThan(25);expect(l.rules).toMatch(/Highway Code/)}
   });
   it('turning left: a route with several left turns into side roads',()=>{
