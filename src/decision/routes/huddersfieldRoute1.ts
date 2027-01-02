@@ -58,7 +58,9 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {from:p(248.5,-103.8),to:p(260,-117.7),left:.5}],
   // Where Dewhurst Road comes on to Bradford Road: everyday cars came out there ahead of the car, and one was in the junction as the lights were asked about.
   // Where Woodhouse Hill comes out on Ashbrow Road: a bus and a queue of everyday cars stood locked in its mouth and on both sides of it, the car behind them.
-  clear:[{x:-450,z:244,radius:12,from:p(-471,-60),to:p(-467,238)},{x:208,z:-58,radius:14,from:p(5,185),to:p(212,-62)}],
+  clear:[{x:-450,z:244,radius:12,from:p(-471,-60),to:p(-467,238)},{x:208,z:-58,radius:14,from:p(5,185),to:p(212,-62)},
+    // (A bus ahead of the car stopped in the mouth of the test centre's road, and the black car touched it.)
+    {x:225,z:-75,radius:40,from:p(72,108),to:p(257.4,-114.6)}],
   actors:[
     {id:'sheepridge-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SHEEPRIDGE_CAR)},
     // Behind the car along Bradley Boulevard, past it at the kerb, and on.
