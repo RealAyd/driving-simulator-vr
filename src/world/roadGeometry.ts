@@ -1,3 +1,4 @@
+import {motorwayOf} from '../motorway/layout';
 import {islandAt} from './roundaboutIslands';
 import {trafficIslandAt} from './trafficIslands';
 import type {Location,Road,Vec2} from '../contracts';
@@ -281,6 +282,7 @@ const within=({position:p,radius}:Location['junctions'][number],x:number,z:numbe
  * meshes, so the vehicle cannot snap onto roofs or decorative objects.
  */
 export function surfaceAt(location:Location,x:number,z:number):{height:number;kind:SurfaceKind;roadId:string}|null{
+  if(location.motorway&&motorwayOf(location)!.under(x,z))return {height:0,kind:'carriageway',roadId:location.motorway.ref};
   let result:{height:number;kind:SurfaceKind;roadId:string}|null=null;
   const by=closeTo(location,x,z);
   for(const junction of by.junctions)

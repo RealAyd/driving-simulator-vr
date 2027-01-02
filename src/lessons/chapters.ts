@@ -37,7 +37,9 @@ export const CHAPTERS:readonly Chapter[]=[
     {kind:'manoeuvre',manoeuvre:'reverse-bay',title:'Reverse bay park',summary:'Reverse into a bay in a car park'},
     lesson('manoeuvres')]},
   {id:'test-ready',title:'Test ready',summary:'Everything on one drive',colour:'#22d3ee',items:[
-    lesson('mixed')]}
+    lesson('mixed')]},
+  {id:'motorways',title:'Motorways',summary:'Joining, driving along and leaving',colour:'#3b82f6',items:[
+    lesson('motorway-joining'),lesson('motorway-driving'),lesson('motorway-leaving')]}
 ];
 
 /** The key a manoeuvre on its own is kept under with the drills driven to their end. */

@@ -25,7 +25,7 @@ test('G49: Me, signed in: the account, drives left, progress, history, invite, s
   await expect(page.locator('#me-board')).toHaveCount(0);
   await expect(page.locator('#board-home')).toBeHidden();
   await expect(page.locator('#me-drives')).toContainText('4 drives left');
-  await expect(page.locator('#me-progress')).toContainText('2 of 11 lessons');
+  await expect(page.locator('#me-progress')).toContainText('2 of 14 lessons');
   await expect(page.locator('#home-menu')).toBeVisible();
   // Your drives and History open the account screen; History opened at the list.
   await page.click('#me-drives');

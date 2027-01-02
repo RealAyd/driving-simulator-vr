@@ -1,4 +1,5 @@
 import type {Location} from '../contracts';
+import {motorwayOf} from '../motorway/layout';
 import {pavementWidthAt,roadHalfWidth,sampleRoad} from './roadGeometry';
 
 /**
@@ -13,6 +14,8 @@ export function placeLabel(location:Location,x:number,z:number,previousRoad:stri
     ?{text:'Practice car park · representative, not a real place',road:null,speedLimitMph:null,title:'A made-up car park for practice: its layout does not reproduce a real one.'}
     :{text:'Practice street · representative, not a real place',road:null,speedLimitMph:null,
       title:'A made-up street for practice: its layout does not reproduce a real road.'};
+  const motorway=motorwayOf(location)?.under(x,z)?location.motorway!:null;
+  if(motorway)return {text:`${motorway.ref} · ${location.placeName} · ${motorway.speedLimitMph} mph`,road:motorway.ref,speedLimitMph:motorway.speedLimitMph,title:'Speed limit from map data; not checked on the ground.'};
   // In a junction keep the street the car came from, so the label does not flicker between arms.
   if(previousRoad&&location.junctions.some(j=>Math.hypot(x-j.position.x,z-j.position.z)<=j.radius+1)){
     const road=location.roads.find(r=>r.name===previousRoad);
