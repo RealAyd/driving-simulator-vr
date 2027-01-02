@@ -1,0 +1,41 @@
+{
+ "centre": "bradford-heaton",
+ "scene": "bradford-heaton-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   -130.8,
+   266.8
+  ]
+ ],
+ "left": [
+  {
+   "set": "bradford-heaton-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "exits",
+     "what": [
+      "bradford-heaton-2 toller-roundabout: says third, the way out is the second (Toller Lane) | leaves at 162 | exits Duckworth Lane@146, Toller Lane@161, Lilycroft Road@325, Toller Lane@340 | <<< CHECK"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "bradford-heaton-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "exits",
+     "what": [
+      "bradford-heaton-2 toller-roundabout: says third, the way out is the second (Toller Lane) | leaves at 162 | exits Duckworth Lane@146, Toller Lane@161, Lilycroft Road@325, Toller Lane@340 | <<< CHECK"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 79,
+ "on": "50407c0bc"
+}
