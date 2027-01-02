@@ -1,6 +1,6 @@
 {
  "id": "wanstead-london-2",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 5.7,
  "known_roads": 52,
@@ -37,10 +37,14 @@
  "minutes": 10,
  "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
  "again": {
-  "on": "87ecd79",
+  "on": "11bfcc9",
   "drives": [
    "14",
-   "4"
+   "4",
+   "skip"
+  ],
+  "fail": [
+   "pattern skip: leicester-right [traffic] touching: bus traffic-1 heading 249 (crossing leicester-right-car) and leicester-right-car at 258.9 s (423.7, -94.4) and (424.6, -97.1)"
   ]
  }
 }
