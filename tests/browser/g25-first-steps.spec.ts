@@ -49,7 +49,7 @@ test('G25: home: three cards, the menu, guided practice with lessons and drills,
 
   // Guided Practice: the drills, and the lessons at Goodmayes; lesson 1 on the easy level with assisted steering.
   await page.click('[data-drive-mode=lesson]');
-  await expect(page.locator('#chapter-list .learn-row')).toHaveCount(6);
+  await expect(page.locator('#chapter-list .learn-row')).toHaveCount(7);
   await page.click('#learn-places');
   await expect(page.locator('#place-title')).toHaveText('Guided Practice');
   await expect(page.locator('#drills [data-exercise]')).toHaveCount(4);

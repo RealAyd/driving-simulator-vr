@@ -4,6 +4,7 @@ import {CORRECTIONS} from '../lessons/instructor';
 import {LESSONS} from '../lessons/syllabus';
 import {MANOEUVRE_COACHING,MANOEUVRE_SENTENCES} from '../test/manoeuvres';
 import {DECISION_ROUTES} from '../decision/routes';
+import {MOTORWAY_NEXT,MOTORWAY_SAYS} from '../motorway/coach';
 import {phraseFile,phraseKey,sentences} from './clips';
 import {BACK_TO_CENTRE,TO_NEXT} from '../decision/runner';
 
@@ -69,6 +70,7 @@ function instructor():string[]{
   out.push(...next.map(n=>`Next time, ${n}.`),...MANOEUVRE_COACHING.map(n=>`Next time, ${n}.`));
   for(const [rule,c] of Object.entries(CORRECTIONS))for(const severity of rule==='traffic-lights'?['minor','serious']:['minor'])
     for(const limit of rule==='speed-limit'?[20,30,40,50,60,70]:[30])out.push(c(severity,limit).say);
+  out.push(...Object.values(MOTORWAY_SAYS),...MOTORWAY_NEXT.map(n=>`Next time, ${n}.`));
   return out;
 }
 

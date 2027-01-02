@@ -294,6 +294,27 @@ export const StreetscapeSchema=z.object({
   noDrivesAt:z.array(point).default([])
 }).strict();
 
+/**
+ * A stretch of motorway (src/motorway, tools/scenes/build_motorway.mjs): a place that has one is driven along it, from one
+ * junction's slip road on to the next one's slip road off. It is not among `roads`: those are the streets.
+ */
+export const MotorwaySchema=z.object({
+  /** Its number, as on its signs ("M5"). */
+  ref:z.string(),
+  speedLimitMph:z.number().int().min(20).max(70),
+  /** The middle of the carriageway driven, the way it is driven, and of the other one, the way that one is. */
+  driven:z.array(point).min(2),other:z.array(point).min(2),
+  lanes:z.number().int().min(2).max(4),
+  laneWidth:z.number().min(3).max(4),
+  /** The hard shoulder's width (metres). */
+  shoulder:z.number().min(2).max(4),
+  /** The slip roads, from the junction on and off to the junction; what the signs say of where it leads. */
+  on:z.object({ref:z.string(),line:z.array(point).min(2)}).strict(),
+  off:z.object({ref:z.string(),line:z.array(point).min(2),to:z.array(z.string()),roads:z.array(z.string())}).strict(),
+  /** Roads over it: where, which way, and how wide. */
+  bridges:z.array(z.object({x:z.number(),z:z.number(),headingDeg:z.number(),width:z.number()}).strict()).default([])
+}).strict();
+
 export const LocationSchema=z.object({
   /** v2 adds junctions, one-way roads, building outlines and trees. */
   schemaVersion:z.union([z.literal(1),z.literal(2)]),
@@ -355,6 +376,7 @@ export const LocationSchema=z.object({
   bannedTurns:z.array(z.array(z.string()).min(2)).optional(),
   models:z.array(PlacedModelSchema).default([]),
   bays:z.array(BaySchema).default([]),
+  motorway:MotorwaySchema.optional(),
   streetscape:StreetscapeSchema.optional(),
   spawn:z.object({position:point,headingDeg:z.number(),roadId:z.string()}).strict()
 }).strict().superRefine((location,ctx)=>{

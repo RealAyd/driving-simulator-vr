@@ -3,6 +3,7 @@ import type {Location,Road} from '../contracts';
 import type {Behind,JunctionChoice,RoadNetwork,RoadPos,Route,RouteLeg} from '../test/route';
 import {canTurn} from '../test/canTurn';
 import {endsWithRoom} from '../test/examiner';
+import type {MotorwayLesson} from '../motorway/coach';
 
 /**
  * Driving lessons: one topic each, in the order a learner usually meets them, taught to the UK standard (The
@@ -60,6 +61,8 @@ export interface Lesson{
   scene?:string;
   /** What the lesson needs from the area, said when the area has none. */
   needs?:string;
+  /** Driven on its scene's motorway, with the motorway's own instructor (src/motorway/coach.ts), and nowhere else. */
+  motorway?:MotorwayLesson;
   /** Manoeuvres asked for along the drive (manoeuvres.ts). */
   manoeuvres?:readonly ManoeuvreKind[];
 }
@@ -194,7 +197,44 @@ export const LESSONS:readonly Lesson[]=[
       'Pulling up on the right: mirrors and a right signal first, and wait for oncoming traffic to pass before you cross.'
     ],
     rules:'Highway Code rules 117–126 (stopping), 200–203 (reversing) and 239–243 (parking).',
-    coaching:['routine','signals'],length:2400,score:()=>1,manoeuvres:['emergency-stop','pull-up-right','parallel-park']}
+    coaching:['routine','signals'],length:2400,score:()=>1,manoeuvres:['emergency-stop','pull-up-right','parallel-park']},
+  {id:'motorway-joining',number:12,scene:'m5-j27-j28',motorway:'join',title:'Joining a motorway',summary:'Down the slip road, up to speed, and into a safe gap.',
+    objective:'Join a motorway from a slip road at the speed of the traffic, in a safe gap, without making anyone brake or swerve.',
+    say:'Let\'s practise joining a motorway. Use the slip road to build up speed, then join in a safe gap.',
+    steps:['Build up speed on the slip road','Interior mirror, then right mirror','Signal right','Quick look over your right shoulder','Join in a gap, then stay in the left lane'],
+    briefing:[
+      'This lesson is about joining a motorway from a slip road. The traffic already on the motorway goes first. Use the slip road to match its speed, so that you fit into a gap in the left lane without anyone having to brake or swerve.',
+      'Check your interior mirror and your right mirror early, signal right, and look for your gap. Just before you move over, take a quick look over your right shoulder: a vehicle there is in neither mirror. If someone is alongside, adjust your speed and go in behind them.',
+      'Do not cross the solid white lines at the end of the slip road, and do not drive along the hard shoulder. Once you have joined, cancel your signal and stay in the left lane until you are used to the speed.',
+      'With assisted steering the car keeps to its lane. Press the steering once towards the lane you want, when it is safe, and the car moves over one lane.',
+      'You can only drive on a motorway as a learner with an approved driving instructor, in a car with dual controls and L plates.'
+    ],
+    rules:'Highway Code rules 253, 254 and 259 (motorways; joining), 133 (changing lane).',
+    coaching:[],length:1800,score:()=>0},
+  {id:'motorway-driving',number:13,scene:'m5-j27-j28',motorway:'drive',title:'Driving on a motorway',summary:'Keep left, keep your distance, overtake on the right, obey the signs.',
+    objective:'Drive along a motorway in the left lane with a safe gap, overtake on the right and move back in, and obey the signs.',
+    say:'Let\'s practise driving on a motorway. Keep to the left lane, and leave at least two seconds to the vehicle in front.',
+    steps:['Keep to the left lane unless overtaking','Stay two seconds or more behind','Mirrors, signal, look, then overtake on the right','Move back to the left once you are past','Obey the signs over the lanes'],
+    briefing:[
+      'This lesson is about driving along a motorway. Keep to the left lane unless you are overtaking, and leave at least two seconds to the vehicle in front: twice that in the wet, and much more on ice. The limit for a car is 70 miles an hour.',
+      'Overtaking: only on the right. Check your mirrors in good time, signal, take a quick look into the blind spot, and move out while you are still well back. Move back to the left when you can see the whole front of the vehicle you passed in your interior mirror, so that you do not cut in.',
+      'Signs over the lanes: a number in a red circle is a limit you must keep to. A red X means that lane is closed: you must not drive in it. Move out of it in good time, and stay out until a sign shows that the restriction has ended.',
+      'The hard shoulder is for emergencies only. Never stop on a motorway, reverse or turn round. If you feel tired, leave at the next exit or stop at a service area.'
+    ],
+    rules:'Highway Code rules 126 (stopping distances), 257 to 264 and 267 to 271 (motorways).',
+    coaching:[],length:5000,score:()=>0},
+  {id:'motorway-leaving',number:14,scene:'m5-j27-j28',motorway:'leave',title:'Leaving a motorway',summary:'Read the signs early, signal at 300 yards, slow down on the slip road.',
+    objective:'Leave a motorway at the right exit: in the left lane in good time, signalling early, and slowing down on the slip road.',
+    say:'Let\'s practise leaving a motorway. Read the signs early, and keep your speed up until you are on the slip road.',
+    steps:['Read the signs a mile and half a mile before','Be in the left lane in good time','Interior mirror, then left mirror','Signal left at the 300 yard marker','Slow down on the slip road, not before it'],
+    briefing:[
+      'This lesson is about leaving a motorway. Signs tell you about your exit a mile before it, and again at half a mile. Be in the left lane well before you reach it.',
+      'The markers with three, two and one white bars stand at 300, 200 and 100 yards before the slip road begins. Check your mirrors, signal left at the 300 yard marker, and move into the leaving lane as soon as it is there.',
+      'Do not slow down on the motorway itself: others behind are still at full speed. Slow down once you are on the slip road, and look at your speedometer. After a while on a motorway, 50 miles an hour can feel like 30.',
+      'Slip roads can bend sharply, and end at a junction. Be ready to give way. If you miss your exit, carry on to the next one: never reverse or turn round.'
+    ],
+    rules:'Highway Code rules 263, 266, 273 and 274 (motorways; leaving).',
+    coaching:[],length:2500,score:()=>0}
 ];
 
 /** A route with nowhere to pull up at its end counts this much less: as one of the lesson's junctions or so. */

@@ -137,6 +137,10 @@ import {bayReading} from '../examiner/rules';
 import {markSheet,type SheetExtras} from '../ui/markSheet';
 import type {SimModule} from '../contracts';
 import {SteeringAssist} from '../vehicle/steeringAssist';
+import {barrierBlocks,motorwayOf} from '../motorway/layout';
+import {MotorwayTraffic} from '../motorway/traffic';
+import {MotorwayAssist} from '../motorway/steering';
+import {MotorwayCoach,startOf} from '../motorway/coach';
 import {VehicleController,type ControlSource} from '../vehicle/vehicleController';
 import {buildWorld,worldSteps} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
@@ -264,7 +268,7 @@ interface ExerciseRuntime{
   familiarisation:boolean;
   modules:SimModule[];
   /** A lesson's instructor. */
-  instructor:Instructor|null;
+  instructor:Instructor|MotorwayCoach|null;
   runner:ScenarioRunner;
   zones:ZoneTracker;
   assist:SteeringAssist|null;
@@ -276,7 +280,7 @@ interface ExerciseRuntime{
   follower:FollowingVehicle|null;
   passers:PassingVehicle[];
   buses:Bus[];
-  traffic:Traffic|null;
+  traffic:Traffic|MotorwayTraffic|null;
   /** Mock test: the examiner (directions; the Task button repeats the last). */
   examiner:Examiner|null;
   /** Traffic lights running at this location (generated areas), or null. */
@@ -579,6 +583,7 @@ export async function boot():Promise<void>{
     yield* settleSteps(l);
   }
   const spawnOf=(l:typeof place):Pose=>{
+    if(l.motorway)return startOf(motorwayOf(l)!,'join').pose;
     all(settleStart(l));
     return {position:{x:l.spawn.position.x,y:0,z:l.spawn.position.z},heading:degToRad(l.spawn.headingDeg)};
   };
@@ -757,7 +762,7 @@ export async function boot():Promise<void>{
     for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),...(p.kind==='walker'&&p.extra?{extra:true}:{}),...(isWith(p)?{with:p.with}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
       visible:()=>!leftOut.has(personId(p.id))&&(p.kind!=='stander'||(boarding?.visible(p.id)??true))});
     yield;
-    const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders,...(sea?seaColliders(sea):[])];
+    const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders,...(motorwayOf(place)?barrierBlocks(motorwayOf(place)!):[]),...(sea?seaColliders(sea):[])];
     staticObstacles=new StaticObstacles(colliders);
     // (A set's roadworks are part of its streets; a drive's come and go with the drive, on these.)
     works=placeWorks(place,standsThere);
@@ -896,6 +901,8 @@ export async function boot():Promise<void>{
       c.throttle=Math.max(c.throttle,pad.values.accelerate);
       c.brake=Math.max(c.brake,pad.values.brake);
     }
+    // On a motorway assisted steering keeps the lane, and a press to a side goes over one (motorway/steering.ts).
+    if(mode==='assist'&&runtime?.assist instanceof MotorwayAssist){runtime.assist.press(c.steer,vehicle.pose,vehicle.state.speed);c.steer=0}
     // The driver's own button/key steering always overrides tilt and the assistance.
     // Assisted steering follows the lane forwards only; reversing is steered by the driver (straight back otherwise).
     if(mode==='assist'&&runtime?.freeAssist&&c.steer===0)runtime.freeAssist.update(vehicle.pose,vehicle.indicators.state,vehicle.state.speed);
@@ -1170,7 +1177,7 @@ export async function boot():Promise<void>{
     // (The turn coming: the examiner's last direction, said in the last half minute.)
     const said=[...events.events].reverse().find(e=>e.type==='examiner.direction'&&clock.time-e.time<TURN_FRESH);
     const turn=said?.payload['turn']==='left'||said?.payload['turn']==='right'?said.payload['turn'] as 'left'|'right':null;
-    const views=sweepFor({speed:Math.abs(vehicle.state.speed),reversing:input.reverse,indicator:vehicle.indicators.state,turn,
+    const views=sweepFor({lane:runtime?.instructor instanceof MotorwayCoach?runtime.instructor.side:null,speed:Math.abs(vehicle.state.speed),reversing:input.reverse,indicator:vehicle.indicators.state,turn,
       parked:carParked||runtime?.examiner?.phase==='manoeuvre'});
     const seen:string[]=[];
     sweeping=true;lookButton.classList.add('selected');lookButton.setAttribute('aria-pressed','true');
@@ -1267,7 +1274,10 @@ export async function boot():Promise<void>{
     const patrols:SchoolPatrols|null=hasPatrols({freeDrive:driveKind(scenario.id)==='free drive',set:decisionStreets,day:conditions.time==='day'})?schoolPatrols(scene,place,{obstacles:staticObstacles,works:works.flatMap(w=>w.things),learner:learnerFootprint,traffic:()=>traffic,groundAt:(x,z)=>surfaceAt(place,x,z)?.height??0}):null;
     dynamicFootprints.push(...patrols?.footprints??[]);
     const unseen=outOfSight(tall),pictured=picturedAt(tall,{halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*canvas.clientHeight/canvas.clientWidth)});
-    const traffic:Traffic|null=place.streetParking>0?new Traffic(place,{count:level.traffic.cars+level.traffic.buses+level.traffic.cycles,buses:level.traffic.buses,cycles:level.traffic.cycles,busStops,
+    const motorway=motorwayOf(place),motorwayLesson=motorway&&scenario.rubricId==='lesson'&&!familiarisation?LESSONS.find(l=>l.id===chosenLessonId)?.motorway??'join':null;
+    world.motorway?.showSignals(motorwayLesson==='drive');
+    const traffic:Traffic|MotorwayTraffic|null=motorway?new MotorwayTraffic(motorway,{count:{easy:10,standard:16,test:24}[difficulty],...(routeSeed?{seed:routeSeed}:{}),pace:()=>trafficPace(conditions),
+      learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed,indicator:vehicle.indicators.state}),signals:()=>coach?.signals??null}):place.streetParking>0?new Traffic(place,{count:level.traffic.cars+level.traffic.buses+level.traffic.cycles,buses:level.traffic.buses,cycles:level.traffic.cycles,busStops,
       parked:kerbCars.filter(c=>!('works' in c)),works,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],pace:()=>trafficPace(conditions),
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
@@ -1281,7 +1291,7 @@ export async function boot():Promise<void>{
       wants:p.wants?{step:p.wants,for:p.wanting}:null,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
       ahead:()=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(Math.max(10,p.speed*5))}))]}):null;
-    boarding=traffic&&level.traffic.buses>0?new BusStopBoarding(busStops,crowd.filter(p=>p.kind==='stander')):null;
+    boarding=traffic&&!motorway&&level.traffic.buses>0?new BusStopBoarding(busStops,crowd.filter(p=>p.kind==='stander')):null;
     // (The stop level with its front, on its left: the one across the road may be nearer, and people came over the road to get on.)
     const stopOf=({position:p,heading:h}:Pose,half:number)=>{
       let best=-1,least=12;
@@ -1332,7 +1342,7 @@ export async function boot():Promise<void>{
     // Mock test: the examiner's route and directions, and the marking.
     // A lesson runs the same route, directions and marking as a mock test, with an instructor coaching on top.
     const lesson:Lesson|null=scenario.rubricId==='lesson'&&!familiarisation?LESSONS.find(l=>l.id===chosenLessonId)??LESSONS[0]!:null;
-    const mock=(scenario.rubricId==='mock-test'||!!lesson)&&!familiarisation;
+    const mock=(scenario.rubricId==='mock-test'||!!lesson)&&!familiarisation&&!motorway;
     // The examiner speaks on a mock test, the instructor in a lesson.
     // (And on a decision test: it is a mock test, the examiner's directions.)
     const decisionDrive=onDecisionPlace(scenario);
@@ -1357,7 +1367,11 @@ export async function boot():Promise<void>{
     // Assisted steering follows the examiner's route in the left lane (src/test/routePath.ts), and the new route
     // after a wrong turn.
     let routeAssist:SteeringAssist|null=null;
-    const instructor=lesson?new Instructor({location:place,lesson,events,now:()=>clock.time,
+    const coach:MotorwayCoach|null=motorway&&motorwayLesson?new MotorwayCoach({road:motorway,lesson:motorwayLesson,words:lesson?.say??'',events,now:()=>clock.time,traffic:traffic as MotorwayTraffic,reminders:level.reminders,
+      learner:()=>({pose:vehicle.pose,speed:Math.abs(vehicle.state.speed),indicator:vehicle.indicators.state}),
+      say:text=>{examinerVoice.say(text,true);hud.setTask(text)},unsay:text=>{examinerVoice.unsay(text);if(byId('hud-task').textContent===text)hud.setTask('',false)},
+      finish:how=>runner.finish(how)}):null;
+    const instructor=lesson&&!motorway?new Instructor({location:place,lesson,events,now:()=>clock.time,
       learner:()=>({x:vehicle.state.position.x,z:vehicle.state.position.z,heading:vehicle.state.heading,speed:Math.abs(vehicle.state.speed),indicator:vehicle.indicators.state}),
       traffic:()=>(traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
       signals:()=>trafficSignals?.stops??[],parked:kerbCars,
@@ -1431,7 +1445,7 @@ export async function boot():Promise<void>{
       ?`There are no ${lesson.needs} on these streets, so we'll practise the routine on the junctions there are. Try a test centre that has some.`:null;
     if(lessonMissing&&lessonWords)lessonWords.briefing+=` ${lessonMissing}`;
     const zones=new ZoneTracker(place,scenario.zones,()=>({x:vehicle.state.position.x,z:vehicle.state.position.z,speed:vehicle.state.speed}),events);
-    const assist=scenario.assistPath?new SteeringAssist(scenario.assistPath,vehicle.params):routeAssist;
+    const assist=motorway?new MotorwayAssist(motorway,vehicle.params,startOf(motorway,motorwayLesson??'join').pose):scenario.assistPath?new SteeringAssist(scenario.assistPath,vehicle.params):routeAssist;
     // Free driving (no route): the assistance keeps to the lane, past parked cars and islands' bollards, and takes the turning signalled.
     const inWay=[...kerbCars,...furniture],freeAssist=assist?null:new FreeDriveAssist(net,inWay,vehicle.params);
     const afterRoute=routeAssist&&assist===routeAssist?new FreeDriveAssist(net,inWay,vehicle.params):null;
@@ -1468,20 +1482,20 @@ export async function boot():Promise<void>{
       learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed,halfWidth:vehicle.halfWidth,halfLength:vehicle.halfLength,indicator:vehicle.indicators.state}),
       roadUsers:passers,now:()=>clock.time
     },movingOffRubric,events):null;
-    const practice=assessor||route||movingOff?null:new ViewPracticeSummary(()=>events.events);
+    const practice=assessor||route||movingOff||coach?null:new ViewPracticeSummary(()=>events.events);
 
     // The car's controls: off at the start of each attempt (and any question card closed).
     const controlsModule:SimModule={id:'car-controls',fixedUpdate:dt=>carControls.update(dt),
       reset:()=>{carControls.reset();hideQuestion();controlsPanel.open(false);viewerTellMe=null;viewerShowMe=null},dispose(){}};
     const modules:SimModule[]=[
-      controlsModule,...(trafficSignals?[trafficSignals]:[]),...(instructor?[instructor]:[]),
+      controlsModule,...(trafficSignals?[trafficSignals]:[]),...(instructor?[instructor]:[]),...(coach?[coach]:[]),
       ...(pedestrian?[pedestrian]:[]),...(follower?[follower]:[]),...passers,...patrols?.modules??[],...buses,...(traffic?[traffic]:[]),
       zones,runner,observation,...(examiner?[examiner]:[]),...(mockAssessor?[mockAssessor]:[]),...(assessor?[assessor]:[]),...(practice?[practice]:[]),...(route?[route]:[]),...(movingOff?[movingOff]:[])
     ];
     const names=Object.fromEntries(passers.map(p=>[p.id,p.name]));
     let variant:Scenario['variants'][number]|null=null;
     return {
-      scenario,familiarisation,modules,instructor,runner,zones,assist:assist??freeAssist?.assist??null,freeAssist,afterRoute,pedestrian,follower,passers,buses,traffic,examiner,trafficSignals,
+      scenario,familiarisation,modules,instructor:coach??instructor,runner,zones,assist:assist??freeAssist?.assist??null,freeAssist,afterRoute,pedestrian,follower,passers,buses,traffic,examiner,trafficSignals,
       get variant(){return variant},
       chooseVariant(forced){
         // A different timing each attempt (or a forced one for tests), applied before the modules reset.
@@ -1501,7 +1515,8 @@ export async function boot():Promise<void>{
       },
       finish(outcome){
         examinerVoice.stop();
-        const base=mockAssessor?lessonResult(mockAssessor.finish(scenario.id,outcome,runner.elapsed)):assessor?assessor.finish(scenario.id,outcome,runner.elapsed)
+        const base:AttemptResult=coach&&lesson?{scenarioId:scenario.id,rubricVersion:'lesson-0.1',outcome,findings:[],notes:coach.notes(),durationSeconds:runner.elapsed,finishedAt:new Date().toISOString(),
+          lesson:{number:lesson.number,title:lesson.title,junctions:coach.counts.manoeuvres,good:coach.counts.good,improve:coach.counts.improve}}:mockAssessor?lessonResult(mockAssessor.finish(scenario.id,outcome,runner.elapsed)):assessor?assessor.finish(scenario.id,outcome,runner.elapsed)
           :movingOff?movingOff.finish(scenario.id,outcome,runner.elapsed):{
           scenarioId:scenario.id,rubricVersion:'none (practice)',outcome,findings:[],
           notes:route?route.notes():practice!.notes(),durationSeconds:runner.elapsed,finishedAt:new Date().toISOString()
@@ -1575,6 +1590,9 @@ export async function boot():Promise<void>{
       runtime.chooseVariant(forcedVariant);
     }
     vehicle.reset();
+    // (A lesson on a motorway can begin on the way, at the traffic's speed.)
+    const under=runtime?motorwayOf(place):null;
+    if(under){const at=startOf(under,LESSONS.find(l=>l.id===chosenLessonId)?.motorway??'join');vehicle.setSpawn(at.pose);vehicle.reset();vehicle.state={...vehicle.state,speed:at.speed};if(runtime?.assist instanceof MotorwayAssist)runtime.assist.begin(at.pose)}
     carParked=true;
     setGear(false);
     for(const m of runtime?.modules??[])m.reset();
@@ -2608,6 +2626,7 @@ export async function boot():Promise<void>{
     "roundabouts":"<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect width=\"64\" height=\"64\" fill=\"#86efac\" opacity=\".35\"/><rect x=\"22\" y=\"0\" width=\"20\" height=\"64\" fill=\"#4a525d\"/><rect x=\"0\" y=\"22\" width=\"64\" height=\"20\" fill=\"#4a525d\"/><circle cx=\"32\" cy=\"32\" r=\"18\" fill=\"#4a525d\"/><circle cx=\"32\" cy=\"32\" r=\"7\" fill=\"#86efac\" stroke=\"#f8fafc\" stroke-width=\"1.6\"/><path d=\"M27 48 C20 40 22 22 36 21 C44 22 46 28 46 32\" fill=\"none\" stroke=\"#f8fafc\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 4.2\"/><g transform=\"translate(27 55) rotate(0)\"><rect x=\"-5\" y=\"-8.5\" width=\"10\" height=\"17\" rx=\"3.2\" fill=\"#2878d8\"/><rect x=\"-3.6\" y=\"-5.2\" width=\"7.2\" height=\"4\" rx=\"1.2\" fill=\"#0f172a\" opacity=\".55\"/><rect x=\"-3.6\" y=\"3.4\" width=\"7.2\" height=\"2.4\" rx=\"1\" fill=\"#0f172a\" opacity=\".4\"/></g></svg>",
     "lights-crossings":"<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect width=\"64\" height=\"64\" fill=\"#86efac\" opacity=\".35\"/><rect x=\"0\" y=\"16\" width=\"64\" height=\"32\" fill=\"#4a525d\"/><path d=\"M14 19v26M20 19v26M26 19v26M32 19v26M38 19v26\" stroke=\"#f8fafc\" stroke-width=\"3.4\"/><g transform=\"translate(54 40) rotate(-90)\"><rect x=\"-5\" y=\"-8.5\" width=\"10\" height=\"17\" rx=\"3.2\" fill=\"#2878d8\"/><rect x=\"-3.6\" y=\"-5.2\" width=\"7.2\" height=\"4\" rx=\"1.2\" fill=\"#0f172a\" opacity=\".55\"/><rect x=\"-3.6\" y=\"3.4\" width=\"7.2\" height=\"2.4\" rx=\"1\" fill=\"#0f172a\" opacity=\".4\"/></g><rect x=\"48\" y=\"2\" width=\"9\" height=\"13\" rx=\"2\" fill=\"#0f172a\"/><circle cx=\"52.5\" cy=\"5.5\" r=\"1.8\" fill=\"#ef4444\"/><circle cx=\"52.5\" cy=\"11\" r=\"1.8\" fill=\"#22c55e\" opacity=\".5\"/><circle cx=\"26\" cy=\"55\" r=\"3.2\" fill=\"#fbbf24\"/><path d=\"M26 58v4\" stroke=\"#fbbf24\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>",
     "manoeuvres":"<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect width=\"64\" height=\"64\" fill=\"#4a525d\"/><path d=\"M4 4v28M20 4v28M36 4v28M52 4v28\" stroke=\"#f8fafc\" stroke-width=\"2\"/><g transform=\"translate(28 18) rotate(0)\"><rect x=\"-5\" y=\"-8.5\" width=\"10\" height=\"17\" rx=\"3.2\" fill=\"#94a3b8\"/><rect x=\"-3.6\" y=\"-5.2\" width=\"7.2\" height=\"4\" rx=\"1.2\" fill=\"#0f172a\" opacity=\".55\"/><rect x=\"-3.6\" y=\"3.4\" width=\"7.2\" height=\"2.4\" rx=\"1\" fill=\"#0f172a\" opacity=\".4\"/></g><g transform=\"translate(44 52) rotate(90)\"><rect x=\"-5\" y=\"-8.5\" width=\"10\" height=\"17\" rx=\"3.2\" fill=\"#2878d8\"/><rect x=\"-3.6\" y=\"-5.2\" width=\"7.2\" height=\"4\" rx=\"1.2\" fill=\"#0f172a\" opacity=\".55\"/><rect x=\"-3.6\" y=\"3.4\" width=\"7.2\" height=\"2.4\" rx=\"1\" fill=\"#0f172a\" opacity=\".4\"/></g><path d=\"M36 50 C18 48 12 42 12 24\" fill=\"none\" stroke=\"#f8fafc\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 4.2\"/><path d=\"m9 27 3 -5 3 5\" fill=\"none\" stroke=\"#f8fafc\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "motorways":"<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect width=\"64\" height=\"64\" fill=\"#86efac\" opacity=\".35\"/><path d=\"M12 64L26 0H30V64zM52 64L38 0H34V64z\" fill=\"#4a525d\"/><path d=\"M21 62L27.5 4M43 62L36.5 4\" stroke=\"#f8fafc\" stroke-width=\"1.6\" stroke-dasharray=\"5 5\"/><rect x=\"0\" y=\"16\" width=\"64\" height=\"7\" fill=\"#3b82f6\"/></svg>",
     "test-ready":"<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect width=\"64\" height=\"64\" fill=\"#86efac\" opacity=\".35\"/><path d=\"M0 46 C18 40 30 58 64 44V64H0z\" fill=\"#4a525d\"/><rect x=\"16\" y=\"6\" width=\"32\" height=\"40\" rx=\"4\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"25\" y=\"3\" width=\"14\" height=\"6\" rx=\"2\" fill=\"#0f172a\"/><path d=\"M22 18h20M22 25h20M22 32h12\" stroke=\"#94a3b8\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"m36 35 4 4 8-9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
   };
   const menu=byId('home-menu');
@@ -2762,7 +2781,9 @@ export async function boot():Promise<void>{
     box.prepend(steps);byId('briefing-more').hidden=false;
   };
   lessonBack.addEventListener('click',()=>showLesson(null));
-  lessonList.replaceChildren(...LESSONS.map(l=>{
+  // (The motorway lessons are on their motorway only: opened from their chapter.)
+  const streetLessons=LESSONS.filter(l=>!l.motorway);
+  lessonList.replaceChildren(...streetLessons.map(l=>{
     const b=document.createElement('button');b.type='button';b.dataset['lesson']=l.id;b.setAttribute('role','listitem');
     const n=document.createElement('span');n.className='n';n.textContent=String(l.number);
     const t=document.createElement('b');t.textContent=l.title;
@@ -2810,7 +2831,7 @@ export async function boot():Promise<void>{
     if(entry?.notice)byId('exercise-briefing').hidden=true;
     if(lessons){
       // Lessons done are ticked; the next one stands out.
-      const done=lessonsDone(),next=LESSONS.find(l=>!done.includes(l.id));
+      const done=lessonsDone(),next=streetLessons.find(l=>!done.includes(l.id));
       for(const b of lessonList.querySelectorAll<HTMLButtonElement>('[data-lesson]')){
         b.classList.toggle('done',done.includes(b.dataset['lesson']!));b.classList.toggle('next',b.dataset['lesson']===next?.id);
       }
@@ -2982,7 +3003,10 @@ export async function boot():Promise<void>{
       else{
         // (Streets with plenty of what the lesson is about. Not reached, offline say: Goodmayes.)
         at=await openArea({label:'',lat:0,lon:0,scene:l.scene!,testCentre:true});
-        if(at)lessonScenes.set(l.scene!,locations.get(at)!);else showExercise('goodmayes');
+        if(at)lessonScenes.set(l.scene!,locations.get(at)!);
+        // (There is no motorway at Goodmayes: back to the chapter, with why it did not open.)
+        else if(l.motorway){leaveSheet();return}
+        else showExercise('goodmayes');
       }
       showLesson(l);
       // (One lesson, opened from Learn: no list of the others.)
