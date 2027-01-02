@@ -37,5 +37,13 @@
   "189 s from berryknowes-lights to hardgate-pull-up (at most 180)"
  ],
  "drive without traffic": "pass",
- "minutes": 16.3
+ "minutes": 16.3,
+ "again": {
+  "on": "510ff24f6",
+  "drives": [
+   "14",
+   "4",
+   "skip"
+  ]
+ }
 }

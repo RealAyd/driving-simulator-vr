@@ -34,5 +34,13 @@
   "195 s from burghead-place-left to arklet-zebra (at most 180)"
  ],
  "drive without traffic": "pass",
- "minutes": 15
+ "minutes": 15,
+ "again": {
+  "on": "510ff24f6",
+  "drives": [
+   "14",
+   "4",
+   "skip"
+  ]
+ }
 }
