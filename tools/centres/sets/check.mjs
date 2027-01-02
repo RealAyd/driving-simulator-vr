@@ -68,7 +68,9 @@ for(const id of ids){
   {const r=all('tools/centres/foot_spots.mjs',...ids,'--odd'),l=lines(r.text.replaceAll('\t',' '),id);note('foot_spots',r.ok&&!l.length&&/^\d+ on foot: /m.test(r.text),l)}
   for(const k of ['passed_names','over_at_line','crossing_way','stand_clear']){const r=all(`tools/centres/${k}.mjs`,...ids),l=lines(r.text,id);note(k,r.ok&&!l.length,l)}
   // No turn the map bans for cars.
-  {const r=all('tools/centres/banned_turns.mjs',...ids),l=lines(r.text,id);note('banned_turns',r.ok&&!l.length&&/^\d+ sets, /m.test(r.text),l)}
+  {const r=all('tools/centres/banned_turns.mjs',...ids),l=r.text.split('\n').filter(x=>x.startsWith(`${id}: `)).map(x=>x.slice(id.length+2));
+    // (Not by how it ended: that is for all the sets together, and a good one was refused for the other's.)
+    note('banned_turns',!l.length&&/^\d+ sets, /m.test(r.text),l)}
   {const r=all('tools/centres/sets/fair.mjs',...ids),l=lines(r.text,id);note('fair',!l.length&&/^\d+ sets, /m.test(r.text),l)}
   {const r=all('tools/centres/give_way.mjs',...ids),l=r.text.split('\n').filter(x=>x.startsWith(`app ${id}/`));note('give_way',!l.length&&/ in the app$/m.test(r.text),l)}
   {const r=all('tools/centres/said_late.mjs',...ids,'--out',shared('late'),'--again','--under',String(HEARD)),l=lines(r.text,id).filter(x=>!/"(?:Follow the road|Move off|Drive on)/.test(x));note('said_late',r.ok&&!l.length&&fs.existsSync(`${shared('late')}/${id}.json`),l)}

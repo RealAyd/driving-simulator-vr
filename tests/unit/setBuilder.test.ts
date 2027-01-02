@@ -35,6 +35,9 @@ describe('the set builder',()=>{
     const {net,banned}=withoutBans(B,RoadNetwork,place,data),ways=(graphOf({net,start}) as Graph).nodes.get(from)!.on.map(e=>e.k);
     expect(there.on.map(e=>e.k)).toContain(one.k);expect(ways).not.toContain(one.k);expect(ways).toContain(other.k);
     expect(banned(legs(one))).toHaveLength(1);expect(banned(legs(other))).toEqual([]);
+    // (Nor one that is right as it was meant, and by the points the set has of it comes out over the ban: Leeds (Colton Mill), Selby Road.)
+    const {bannedAsWritten}=await node('../../tools/centres/sets/loops.mjs'),by=(plan:RouteLeg[]|null)=>bannedAsWritten({start,end:start,banned,written:{locate:()=>({}),planThrough:()=>plan&&{legs:plan}}},{legs:legs(other)});
+    expect([by(legs(one)),by(legs(other)),by(null),bannedAsWritten({written:null},{legs:[]})]).toEqual([true,false,true,false]);
   },120_000);
   it('sees the sets of a centre opened again that the commit it works on still has as finished',async()=>{
     const {finishedThere}=await node('../../tools/centres/sets/number.mjs'),files=['made','results','leeds-1.json','leeds-old-fire-station-2.json','leeds-10.json','leeds-3.json','leeds-2.json'];
