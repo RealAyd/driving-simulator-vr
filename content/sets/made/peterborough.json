@@ -1,0 +1,25 @@
+{
+ "centre": "peterborough",
+ "scene": "peterborough-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "peterborough-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "check_route",
+     "what": [
+      "NOT MET: under half of the length is on confirmed or likely roads",
+      "NOT MET: 49% on confirmed or likely roads (at least 50%) (the bar for routes built from 12 December 2026)"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 56,
+ "on": "2acc9c373"
+}
