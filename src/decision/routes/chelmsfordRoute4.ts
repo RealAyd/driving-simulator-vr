@@ -58,6 +58,8 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   // 1.6 m left round the small roundabout at Parkinson Drive on Writtle Road (as planned, the car cut over the corner of its island); pulled in to the kerb on Writtle Road (room for the cyclist to pass); and 1.8 m out from the Army & Navy's island (in the right-hand lane the line ran over the chevron posts on the island's edge).
   // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
   shifts:[{from:p(-614.8,-85.5),to:p(-588.1,-77.3),left:.5}],
+  // (One ahead stood at the edge of the circle the pull-up keeps quiet.)
+  clear:[{x:-557,z:-66,radius:22,from:p(-958,-117),to:p(-588.1,-77.3)}],
   actors:[
     // Along Writtle Road from behind the car at the kerb, past it, and on east.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
