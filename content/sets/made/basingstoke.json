@@ -1,0 +1,29 @@
+{
+ "centre": "basingstoke",
+ "scene": "basingstoke-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   301.1,
+   -887
+  ]
+ ],
+ "left": [
+  {
+   "set": "basingstoke-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "check_route",
+     "what": [
+      "NOT MET: kelvin-hill-left-walker: \"next road on the left\" is said before unclassified-191841351 (on the left), not the road taken"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 84,
+ "on": "50407c0bc"
+}
