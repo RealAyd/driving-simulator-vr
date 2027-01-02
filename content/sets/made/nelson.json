@@ -2,10 +2,15 @@
  "centre": "nelson",
  "scene": "nelson-route-1",
  "had": 1,
- "made": 2,
+ "made": 1,
  "sevens": 0,
  "cars": [],
- "left": [],
+ "left": [
+  {
+   "set": "nelson-3",
+   "why": "driven again on the final commit: pattern 14: lomeshaye-lights [at go] clear: car traffic-13 on the first metres of its way, 7.5 m off at 2 mph, not seen by the app; the same with the junction kept clear 45 m round"
+  }
+ ],
  "minutes": 45,
  "on": "50407c0bc"
 }
