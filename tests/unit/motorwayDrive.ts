@@ -100,9 +100,7 @@ export async function driveMotorway(lesson:MotorwayLesson,o:{seed?:number;count?
     for(const x of a){run.minGap=Math.min(run.minGap,x!.gap);const time2=wrong.tailgates?.8:2.1;pull=Math.min(pull,(x!.v-car.speed)*.55+(x!.gap-3-car.speed*time2)*.07)}
     const throttle=pull>0?Math.min(1,Math.max(0,pull/Math.max(.25,2.6*(1-car.speed/31.3))+.12)):pull>-.3?.1:0,brake=pull<-.35?Math.min(1,(-pull-.35)/7.5):0;
     // (The assisted steering eases off for a bend too, as in main.ts.)
-    const eased=assist.brakeFor(pose(),car.speed);
-    // (But for the real bend up to the junction at the top of the slip road off.)
-    if(!off||off.s<road.off.length-60)run.eased=Math.max(run.eased,eased);
+    const eased=assist.brakeFor(pose(),car.speed);run.eased=Math.max(run.eased,eased);
     car=stepVehicle(car,{throttle:brake||eased?0:throttle,brake:Math.max(brake,eased),steer:assist.steer({...pose(),steerAngle:car.steerAngle} as Pose,car.speed)},LEARNER_CAR,DT);
     traffic?.fixedUpdate(DT);time+=DT;const before=coach.state.joined;coach.fixedUpdate(DT);
     if(!before&&coach.state.joined)run.joinMph=car.speed*2.237;

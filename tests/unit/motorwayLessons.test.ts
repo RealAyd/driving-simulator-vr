@@ -52,6 +52,8 @@ describe('what the instructor notices',()=>{
   for(const [name,lesson,wrong,bad,good,count=16] of CASES)it(name,async()=>{
     const done=await driveMotorway(lesson,{seed:3,count}),not=await driveMotorway(lesson,{seed:3,count,wrong});
     expect(notes(done)).not.toMatch(bad);expect(notes(not)).toMatch(bad);
+    // (What the car did was the learner's doing, not the steering's.)
+    expect(not.eased).toBeLessThan(.2);
     if(good){expect(notes(done)).toMatch(good);expect(notes(not)).not.toMatch(good)}
   },60_000);
 

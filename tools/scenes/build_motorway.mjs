@@ -50,8 +50,9 @@ const join=ids=>{
   return out;
 };
 const PAST=1300;let driven=join(ask.driven),other=join(ask.other);const on=join(ask.on.ways),off=join(ask.off.ways);
-// (The map's slip road off runs to the middle of the road it meets: here up to that road's edge.)
-{const a=off.at(-2),b=off.at(-1),l=Math.hypot(b.x-a.x,b.z-a.z),t=Math.max(.1,(l-ask.off.meets.edge)/l);off[off.length-1]={x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}}
+// (Where the map splits it into two short links at the top, straight on as it was, up to the edge of the road it meets. The links' own
+// bend is so tight that the assisted steering began to brake for it at the other end of the slip road: slowing down is the learner's.)
+{const a=off.at(-2),b=off.at(-1),l=Math.hypot(b.x-a.x,b.z-a.z),more=ask.off.meets.on;off.push({x:b.x+(b.x-a.x)/l*more,z:b.z+(b.z-a.z)/l*more})}
 for(const id of ask.driven){const t=ways.get(String(id)).tags;if(t.lanes!==String(ask.lanes)||!/^70/.test(t.maxspeed??''))throw new Error(`way ${id}: ${t.lanes} lanes, ${t.maxspeed}`)}
 
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
