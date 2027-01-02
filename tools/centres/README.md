@@ -33,6 +33,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    `node tools/centres/car_line.mjs <ids>` (the learner's whole car in its lane; the planner sees to it, `src/decision/inLane.ts`),
    `node tools/centres/lanes.mjs <ids>` (the lane it is in at each line, of two or more: `src/world/roadLanes.ts`; the map's lanes and arrows
    are in `content/roadLanes.json`: run `lane_tags.py` after making a scene); road ends closed to cars are in `content/closedEnds.json`: run `closed_ends.mjs`, `--check` says when there are new ones; those that join a real road, not looked into yet, are in `closed_ends_join.json`, by place,
+   `node tools/centres/far_kerb.mjs <ids|all> [--put]` (a parked car that reads as the next one coming where the answer is go; `--put` takes it out of the map, for every set on it) and after it
+   `node tools/centres/parked_words.mjs <ids|all>` (words that say a car is parked where none is now: run it over every set on the same map),
    `node tools/centres/banned_turns.mjs <ids|all>` (turns the map says are banned, no way may make one; `--fetch` and then `--app` after making a scene or a centre: `--app` writes what mock tests and the free drive's guide leave out;
    what it finds stays out of the repository, which is public),
    the same as it is really driven: `DRIVEN=<ids> OUT=<folder> … drivenLine.test.ts`, then `car_line.mjs <ids> --driven <folder>`

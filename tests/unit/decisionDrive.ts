@@ -45,7 +45,7 @@ const DT=1/60;
  * route parks. */
 export function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true):ReturnType<typeof laidOut>{
   // (The last one kept: a route's checks each ask for the same scene, and a large one takes seconds to lay out.)
-  const key=JSON.stringify([route.scene,route.parked??[],route.works??[],clear&&kerbClear(route.scene)]);
+  const key=JSON.stringify([ALL_ROUTES.some(r=>r.id===route.id)?'':route.id,route.scene,route.parked??[],route.works??[],clear&&kerbClear(route.scene)]);
   if(kept?.key!==key){const scene=laidOut(route,clear);kept={key,scene};scene.catch(()=>{kept=null})}
   return kept!.scene;
 }
@@ -59,7 +59,9 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   const banned=await loadBannedTurns(route.scene);if(banned)place.bannedTurns=banned;
   place.blocks.push(...routeBlocks(route));
   if(route.works)place.works=route.works.map(w=>({...w}));
-  finishPlace(place,{scene:route.scene,routes:ALL_ROUTES.filter(r=>r.scene===route.scene),clear});
+  // (A set still being built is not among them yet: with it, its roads get the give way lines the app paints for it.)
+  const there=ALL_ROUTES.filter(r=>r.scene===route.scene);
+  finishPlace(place,{scene:route.scene,routes:there.some(r=>r.id===route.id)?there:[...there,route],clear});
   // (The start settled first, as the app does: which cars keep clear of it decides where all the others stand.)
   settleSpawn(place);
   // (As the app has them: parked cars, and the fixed things the car must not touch.)
