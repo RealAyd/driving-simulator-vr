@@ -1,0 +1,42 @@
+{
+ "centre": "fraserburgh",
+ "scene": null,
+ "had": 1,
+ "made": 0,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "fraserburgh-2",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 294,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 162,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 0
+   },
+   "tries": 1
+  },
+  {
+   "set": "fraserburgh-3",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 294,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 162,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 0
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 5,
+ "on": "2acc9c373"
+}
