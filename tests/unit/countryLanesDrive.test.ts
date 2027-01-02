@@ -17,7 +17,7 @@ describe('a careful driver, whoever comes and when',()=>{
     expect(r.stood,r.standing).toBeLessThan(25);expect(r.seconds).toBeLessThan(330);
     expect(r.tally.slow).toBe(r.tally.bends);expect(r.tally.met).toBe(places.get(id)!.location.lane!.users.length);
     for(const m of r.met)expect(m.room,m.id).toBeGreaterThan(.05);
-    expect(r.said).not.toContain(LANE_WORDS.bend);
+    expect(r.said.some(t=>t.startsWith(LANE_WORDS.bend))).toBe(false);
   },60000);
   it('meeting: into a place on the left, beside one on the right, and back to one for the tractor',()=>{
     const r=drive('country-meeting',2),asked=Object.fromEntries(r.met.map(m=>[m.id,m.asked]));

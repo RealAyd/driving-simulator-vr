@@ -89,7 +89,8 @@ export function bankColliders(location:Location):Block[]{
     const a=run.points[i]!,b=run.points[i+1]!,l=Math.hypot(b.at.x-a.at.x,b.at.z-a.at.z);
     if(l<.05)continue;
     const d={x:(b.at.x-a.at.x)/l,z:(b.at.z-a.at.z)/l},o={x:-d.z*run.side,z:d.x*run.side},m=SOFT+THICK/2;
-    out.push({id:`lane-bank-${r}-${i}`,kind:'hedge',position:{x:(a.at.x+b.at.x)/2+o.x*m,z:(a.at.z+b.at.z)/2+o.z*m},headingDeg:headingFromDirection(d)*180/Math.PI,
+    // (One thing from end to end: along it is one touch, not one for each piece.)
+    out.push({id:`lane-bank-${r}`,kind:'hedge',position:{x:(a.at.x+b.at.x)/2+o.x*m,z:(a.at.z+b.at.z)/2+o.z*m},headingDeg:headingFromDirection(d)*180/Math.PI,
       size:{width:THICK,depth:l,height:(a.top+b.top)/2},occludes:true,shape:'box'});
   }
   for(const [k,g] of laneGates(location).entries())if(!g.open)

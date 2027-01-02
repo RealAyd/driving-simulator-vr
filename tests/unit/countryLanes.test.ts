@@ -4,13 +4,15 @@ import {EventLog} from '../../src/app/eventLog';
 import {allPhrases,sentences} from '../../src/audio/phrases';
 import {phraseKey} from '../../src/audio/clips';
 import {Instructor} from '../../src/lessons/instructor';
-import {LANE_COACHING,LANE_WORDS} from '../../src/lessons/laneCoach';
+import {BEND_MPH,LANE_COACHING,LANE_WORDS,bendWords} from '../../src/lessons/laneCoach';
 import {lanePath} from '../../src/lessons/lanePath';
 import {LESSONS} from '../../src/lessons/syllabus';
 import {bankColliders,laneBanks} from '../../src/world/lanes/banks';
 import {LaneSight,speedToStopIn,stoppingDistance} from '../../src/world/lanes/sight';
 import {laneWay} from '../../src/world/lanes/way';
 import {onRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {SteeringAssist} from '../../src/vehicle/steeringAssist';
+import {VehicleController} from '../../src/vehicle/vehicleController';
 import {driveLane,type LaneMistakes} from './laneDrive';
 import {lessonPlace,type Place} from './lessonDrive';
 
@@ -88,14 +90,38 @@ describe('each thing coached is noticed when it is not done',()=>{
       return {said,tally:i.lane!.tally,notes:i.notes()};
     };
     const fast=at(13.4),slow=at(4);
-    expect(fast.said.filter(t=>t===LANE_WORDS.bend).length).toBeGreaterThanOrEqual(7);
+    expect(fast.said.filter(t=>t.startsWith(LANE_WORDS.bend)).length).toBeGreaterThanOrEqual(7);
     expect(fast.tally.bends-fast.tally.slow).toBeGreaterThanOrEqual(7);expect(improve(fast.notes)[0]).toMatch(advice(LANE_COACHING.bend));
-    expect(slow.said).not.toContain(LANE_WORDS.bend);expect(slow.tally.slow).toBe(slow.tally.bends);expect(improve(slow.notes)).toEqual([]);
+    // The speed named goes by what is seen there: 10 mph at the blindest, more where more is seen, never more than stops in half of it.
+    const named=at(20).said.flatMap(t=>/(\d+) mph would do here/.exec(t)?.[1]??[]).map(Number);
+    expect(Math.min(...named)).toBe(10);expect(new Set(named).size).toBeGreaterThanOrEqual(3);
+    for(const b of new LaneSight(way).bends(50,1310))expect(stoppingDistance(Number(/(\d+) mph/.exec(bendWords(speedToStopIn(b.sight/2)))![1])*.44704)).toBeLessThan(b.sight/2+.1);
+    expect(slow.said.some(t=>t.startsWith(LANE_WORDS.bend))).toBe(false);expect(slow.tally.slow).toBe(slow.tally.bends);expect(improve(slow.notes)).toEqual([]);
+  });
+});
+
+describe('into the bank',()=>{
+  it.each([[-1,.25],[1,.25],[-1,.06],[1,.06]] as const)('side %i, turned %f: stopped by it, one touch, said; backs off it and drives on',(side,turned)=>{
+    const {location,obstacles}=places.get('country-bends')!,way=laneWay(location)!;let time=0;
+    const events=new EventLog(()=>time),p=way.point(160),controls={throttle:0,brake:0,steer:0,reverse:false};
+    const car=new VehicleController({position:{x:p.x,y:0,z:p.z},heading:way.heading(160)+side*turned},{read:()=>controls} as never,
+      {surfaceHeightAt:()=>0,surfaceKindAt:(x:number,z:number)=>surfaceAt(location,x,z)?.kind==='carriageway'?'carriageway':'none'} as never,obstacles,events);
+    car.reset();
+    const run=(seconds:number,c:Partial<typeof controls>)=>{Object.assign(controls,{throttle:0,brake:0,steer:0,reverse:false},c);for(let k=0;k<seconds*60;k++){time+=1/60;car.fixedUpdate(1/60)}},at=()=>way.find(car.state.position.x,car.state.position.z)!;
+    run(7,{throttle:.5,steer:side*.1});
+    const hits=()=>events.events.filter(e=>e.type==='vehicle.collision').length,s0=at().s;
+    expect(hits()).toBe(1);expect(Math.abs(car.state.speed)).toBeLessThan(.5);
+    run(2.2,{throttle:.4,reverse:true,steer:0});run(1,{brake:1});
+    expect(at().s).toBeLessThan(s0-.8);
+    // On, turned away from it and then along the lane.
+    const assist=new SteeringAssist(lanePath(way),car.params);
+    for(let k=0;k<60*8;k++)run(1/60,{throttle:car.state.speed<3?.4:0,steer:assist.steer({position:car.state.position,heading:car.state.heading,steerAngle:car.state.steerAngle},car.state.speed)});
+    expect(at().s).toBeGreaterThan(s0+10);expect(hits()).toBe(1);
   });
 });
 
 it('what is said on the lanes is in the list to record, with no long dashes',()=>{
-  const list=new Set(allPhrases().map(phraseKey)),said=[...Object.values(LANE_WORDS),...Object.values(LANE_COACHING).map(c=>`Next time, ${c}.`),...ids.map(id=>lessonOf(id).say)];
+  const list=new Set(allPhrases().map(phraseKey)),said=[...Object.values(LANE_WORDS),...BEND_MPH.map(v=>bendWords(v/2.236)),...Object.values(LANE_COACHING).map(c=>`Next time, ${c}.`),...ids.map(id=>lessonOf(id).say)];
   for(const t of said)for(const s of sentences(t))expect(list.has(phraseKey(s)),s).toBe(true);
   for(const id of ids){const l=lessonOf(id);for(const t of [...said,l.title,l.summary,l.objective,l.rules,...l.steps,...l.briefing])expect(t).not.toMatch(/[—–]/)}
 });

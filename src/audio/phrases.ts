@@ -1,7 +1,7 @@
 import {BRIEFING,END,PULL_UP,REDIRECT,TELL_ME_INTRO} from '../test/examiner';
 import {SHOW_ME,TELL_ME} from '../test/vehicleChecks';
 import {CORRECTIONS} from '../lessons/instructor';
-import {LANE_COACHING,LANE_WORDS} from '../lessons/laneCoach';
+import {BEND_MPH,LANE_COACHING,LANE_WORDS} from '../lessons/laneCoach';
 import {LESSONS} from '../lessons/syllabus';
 import {MANOEUVRE_COACHING,MANOEUVRE_SENTENCES} from '../test/manoeuvres';
 import {DECISION_ROUTES} from '../decision/routes';
@@ -53,7 +53,7 @@ function instructor():string[]{
     'That\'s the end of the lesson route.','Pull up on the left at the next safe place, please.','Well done.','Let\'s go through how it went.',
     ...['crossroads','mini-roundabouts','traffic lights','pedestrian crossings','narrow country lanes'].map(n=>`There are no ${n} on these streets, so we'll practise the routine on the junctions there are.`),
     'Try a test centre that has some.',
-    ...Object.values(LANE_WORDS),...Object.values(LANE_COACHING).map(n=>`Next time, ${n}.`)
+    ...Object.values(LANE_WORDS),...BEND_MPH.map(v=>`${v} mph would do here.`),...Object.values(LANE_COACHING).map(n=>`Next time, ${n}.`)
   ];
   // "Next time, …": what went wrong at a junction.
   const next=[

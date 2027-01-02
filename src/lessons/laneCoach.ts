@@ -36,6 +36,10 @@ export const LANE_WORDS={
   mud:'Mud on the road: slow down, and brake gently.',
   end:'That\'s the end of the lane. Pull into the lay-by on the left, please.'
 } as const;
+/** The speeds named for a bend (mph): what can be seen there says which. */
+export const BEND_MPH=[10,15,20,25,30,35] as const;
+/** What to say at a bend, with the speed that would do for the least that is seen in it (m/s, rounded down to five). */
+export const bendWords=(speed:number)=>`${LANE_WORDS.bend} ${BEND_MPH.reduce<number>((n,v)=>speed*2.237>=v?v:n,BEND_MPH[0])} mph would do here.`;
 /** What to work on, said as "Next time, …" (and in the report). */
 export const LANE_COACHING={
   bend:'slow down before the bend: be able to stop in half the distance you can see',
@@ -110,7 +114,8 @@ export class LaneCoach{
       if(l.s>b.from-4&&l.speed>see.speed(l.s)*OVER+OVER_BY)this.over+=dt;
       // (Said where the speed it has will be too much soon, and it is not braking for it enough.)
       const soon=AHEAD.some(t=>{const d=l.speed*t,v=see.speed(l.s+d);return l.s+d>b.from-2&&l.s+d<b.to&&l.speed>v+1&&(l.speed*l.speed-v*v)/(2*Math.max(3,d))>FIRM});
-      if(soon&&this.input.has('bends')){const from=l.speed;this.tell(`bend-${b.from}`,LANE_WORDS.bend,()=>{const q=this.input.learner();return !!q&&q.s<b.to&&q.speed>from*.7})}
+      // (Or in it, and too fast for what is seen there.)
+      if((soon||this.over>.25)&&this.input.has('bends')){const from=l.speed;this.tell(`bend-${b.from}`,bendWords(see.speed(Math.max(l.s,b.worst))),()=>{const q=this.input.learner();return !!q&&q.s<b.to&&q.speed>from*.7})}
     }
 
     // One coming the other way.
