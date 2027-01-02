@@ -1,6 +1,6 @@
 {
  "id": "west-didsbury-manchester-2",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 7.5,
  "known_roads": 50,
@@ -35,5 +35,15 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 8.3,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "87ecd79",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 14: barlow-moor-pull-up [traffic] stands 47 s: 791.0 s (-275.2, 129.9) held by traffic traffic-3: cycle at (-277.6, 136.6) heading 222, behind traffic-8"
+  ]
+ }
 }

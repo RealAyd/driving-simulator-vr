@@ -1,6 +1,6 @@
 {
  "id": "redditch-3",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 7.5,
  "known_roads": 54,
@@ -35,5 +35,15 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 2.8,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "87ecd79",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 14: salters-right [traffic] clear: traffic-15 (-606, -434) in its junction"
+  ]
+ }
 }
