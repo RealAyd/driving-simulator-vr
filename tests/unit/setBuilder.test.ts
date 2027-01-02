@@ -35,6 +35,9 @@ describe('the set builder',()=>{
     const {net,banned}=withoutBans(B,RoadNetwork,place,data),ways=(graphOf({net,start}) as Graph).nodes.get(from)!.on.map(e=>e.k);
     expect(there.on.map(e=>e.k)).toContain(one.k);expect(ways).not.toContain(one.k);expect(ways).toContain(other.k);
     expect(banned(legs(one))).toHaveLength(1);expect(banned(legs(other))).toEqual([]);
+    // (Nor one that is right as it was meant, and by the points the set has of it comes out over the ban: Leeds (Colton Mill), Selby Road.)
+    const {bannedAsWritten}=await node('../../tools/centres/sets/loops.mjs'),by=(plan:RouteLeg[]|null)=>bannedAsWritten({start,end:start,banned,written:{locate:()=>({}),planThrough:()=>plan&&{legs:plan}}},{legs:legs(other)});
+    expect([by(legs(one)),by(legs(other)),by(null),bannedAsWritten({written:null},{legs:[]})]).toEqual([true,false,true,false]);
   },120_000);
   it('sees the sets of a centre opened again that the commit it works on still has as finished',async()=>{
     const {finishedThere}=await node('../../tools/centres/sets/number.mjs'),files=['made','results','leeds-1.json','leeds-old-fire-station-2.json','leeds-10.json','leeds-3.json','leeds-2.json'];
@@ -220,7 +223,8 @@ describe('the set builder',()=>{
   it('refuses a turn with one after another coming, and has it with the lane kept clear (Grantham Somerby 5)',async()=>{
     const {spawnSync}=await node('node:child_process'),go=(...a:string[])=>spawnSync('node',['--max-old-space-size=2500','tools/centres/sets/practise.mjs','tools/centres/sets/cases/grantham-somerby-5.json','hill-left','--patterns','app,1,2',...a],{encoding:'utf8'});
     const as=go(),clear=go('--clear');
-    expect(as.status,as.stdout+as.stderr).toBe(1);expect(as.stdout).toMatch(/^app: .* s, .* m off at \d+ mph/m);
+    // (In whichever of the three the car comes: with which pattern it does changes with the traffic's rules.)
+    expect(as.status,as.stdout+as.stderr).toBe(1);expect(as.stdout).toMatch(/^(app|1|2): .* s, .* m off at \d+ mph/m);
     expect(clear.stdout,clear.stderr).toBe('app: nobody\n1: nobody\n2: nobody\n');expect(clear.status).toBe(0);
   },400_000);
 });
