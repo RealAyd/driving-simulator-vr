@@ -18,7 +18,7 @@ const WANT={'cases/sheffield-handsworth-4':['meetinghouse-right-walker','meeting
   'cases/bradford-thornbury-3':['dick-pedestrian hidden'],
   'cases/birmingham-kingstanding-5':['birdbrook-left skip ahead'],
   'cases/oxford-cowley-3':['glebelands-right-walker far short of the turn'],
-  'cases/oswestry-4':['salop-left a STOP line'],
+  'cases/oswestry-4':['salop-left a STOP line','salop-left no give way line'],
   'cases/omagh-3':['derry-pedestrian-2 twice at one place'],
   'cases/lerwick-3':['knab-mini snaps round','scalloway-left-2 skip ahead'],
   'cases/ayr-2':['semple-pull-up pull-up'],
