@@ -101,6 +101,7 @@
       "starts": [["tomkinson-left-car",-147.6,442.6,0]],
       "endAt": [-130.3,336.7],
       "quiet": [[-83,341,18],[-58,330,14]],
+      "laneClear": true,
       "place": {"approach":{"pause":["stop",-83,340.8],"when":["tomkinson-left-car",-58.3,330.4],"frame":[-45,40],"state":"At the end of Granby Road, at the edge of Tomkinson Road."},"clear":{"pause":["stop",-83,340.8],"when":["tomkinson-left-car",-113.8,337.1],"frame":[10,26],"state":"Still at the give way line."}},
       "like": "islay-island-1/main-left",
       "names": {"white car":"black car","Main Street":"Tomkinson Road"}},

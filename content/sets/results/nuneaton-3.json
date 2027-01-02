@@ -1,6 +1,6 @@
 {
  "id": "nuneaton-3",
- "ready": false,
+ "ready": true,
  "check_route": "pass",
  "km": 3.7,
  "known_roads": 53,
@@ -34,16 +34,12 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 2,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "minutes": 16.5,
  "again": {
   "on": "87ecd79",
   "drives": [
    "14",
    "4"
-  ],
-  "fail": [
-   "pattern 14: tomkinson-left [at go] clear: car traffic-16 on its way in 1.9 s, 6.7 m off at 8 mph p(-77.9,336.5), not seen by the app"
   ]
  }
 }
