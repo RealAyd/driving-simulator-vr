@@ -4,6 +4,8 @@ import {crowdOptions,layoutCrowd,personPose} from '../../src/world/crowd';
 import {layoutTownscape} from '../../src/world/townscape';
 import {layoutSignage} from '../../src/world/signage';
 import {surfaceAt} from '../../src/world/roadGeometry';
+import {ALL_ROUTES} from '../../src/decision/routes';
+import {loadScene} from './decisionDrive';
 
 /** People on the pavements (crowd.ts): on a scenario route, gathered round each scenario. */
 describe('people round a scenario',()=>{
@@ -90,3 +92,13 @@ describe('people round a scenario',()=>{
     for(const p of talking){const at=personPose(p,0);expect(talking.some(o=>o!==p&&(q=>Math.hypot(q.x-at.x,q.z-at.z)<1)(personPose(o,0)))).toBe(true)}
   });
 });
+
+it('nobody walks through somebody waiting for a bus or stopped to talk (Peterhead, Downpatrick)',async()=>{
+  for(const id of ['peterhead-1','downpatrick-1']){
+    const {place}=await loadScene(ALL_ROUTES.find(r=>r.id===id)!),layout=layoutTownscape(place),people=layoutCrowd(place,layout,layoutSignage(place,layout));
+    const standing=people.flatMap(p=>p.kind==='stander'?[p]:[]),through=new Set<string>();
+    expect(standing.length).toBeGreaterThan(20);
+    for(const p of people)if(p.kind==='walker')for(let t=0;t<120;t+=.25){const q=personPose(p,t);for(const s of standing)if(Math.hypot(s.x-q.x,s.z-q.z)<.45)through.add(`${p.id} ${s.id}`)}
+    expect([...through],id).toEqual([]);
+  }
+},120000);

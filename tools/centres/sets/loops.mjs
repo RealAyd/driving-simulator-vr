@@ -73,16 +73,26 @@ export function throughOf(C,round){
   return out;
 }
 
+/** Whether the app, going by the points a set has of this way, makes a turn that is banned: it takes any road within 20 m of a point, and a
+ * banned way through that runs close beside the right one is often shorter (Leeds (Colton Mill), Selby Road: three ways in four). No other
+ * place for the points mends it, so the way is not used. */
+export function bannedAsWritten(C,round){
+  if(!C.written)return false;
+  const from=C.written.locate(C.start.x,C.start.z,C.start.headingDeg*Math.PI/180),p=from&&C.written.planThrough(from,throughOf(C,round),20,12000);
+  return !p||C.banned(p.legs).length>0;
+}
+
 /** Many different ways round, `min` to `max` metres, at least `share` of each on known roads. */
 export function loops(C,G,{seed=1,tries=3000,want=150,min=2300,max=8800,share=.5}={}){
   const rand=random(seed),roads=[...G.nodes.values()].map(n=>n.pos).filter(p=>lengthOf(p.road)>35);
   const list=[...new Map(roads.map(p=>[`${p.road.id}|${p.dir}`,p])).values()],w=list.map(p=>(C.knownRoads.has(p.road.id)?4:1)*Math.min(3,lengthOf(p.road)/80)),sum=w.reduce((a,b)=>a+b,0);
   const draw=()=>{let r=rand()*sum;for(let i=0;i<w.length;i++)if((r-=w[i])<0)return list[i];return list.at(-1)};
-  const out=new Map();
+  const out=new Map(),not=new Set();
   for(let n=0;n<tries&&out.size<want;n++){
     const r=loop(C,G,Array.from({length:1+Math.floor(rand()*4)},draw),rand,{unknown:1.4+rand()*2.5});
     if(!r||r.length<min||r.length>max||r.share<share)continue;
-    const k=r.way.map(e=>e.k).join('>');if(!out.has(k))out.set(k,r);
+    const k=r.way.map(e=>e.k).join('>');if(out.has(k)||not.has(k))continue;
+    if(bannedAsWritten(C,r))not.add(k);else out.set(k,r);
   }
   return [...out.values()];
 }
