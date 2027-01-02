@@ -1,0 +1,42 @@
+{
+ "centre": "erith-london",
+ "scene": null,
+ "had": 1,
+ "made": 0,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "erith-london-2",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 0,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 0
+   },
+   "tries": 1
+  },
+  {
+   "set": "erith-london-3",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 0,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 0
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 0,
+ "on": "50407c0bc"
+}
