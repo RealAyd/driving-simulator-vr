@@ -47,7 +47,7 @@
       "where": "Alderman Road at the roundabout, ahead",
       "instruction": "At the roundabout, take the second exit, please.",
       "instructAt": [-323.1,-258.7],
-      "starts": [["alderman-roundabout-car",-323.1,-258.7,0]],
+      "starts": [["alderman-roundabout-car",-278.1,-260.3,8]],
       "endAt": [-163.1,-235.7],
       "quiet": [[-190,-259,16],[-221,-266,14]],
       "place": {"approach":{"pause":["stop",-202.8,-267.1],"when":["alderman-roundabout-car",-187.9,-249.1],"frame":[-60,40,2],"state":"At the give way line of the roundabout."},"clear":{"pause":["stop",-202.8,-267.1],"when":["alderman-roundabout-car",-196.2,-278.1],"frame":[-10,28],"state":"Still at the give way line."}},

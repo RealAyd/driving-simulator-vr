@@ -72,7 +72,7 @@
       "where": "The end of St Mark's Street, right on to Sidney Street",
       "instruction": "At the end of the road, turn right, please.",
       "instructAt": [-313.6,-179.1],
-      "starts": [["sidney-right-car",-313.6,-179.1,0]],
+      "starts": [["sidney-right-car",-276.4,-204.4,0]],
       "endAt": [-180.7,-211.7],
       "quiet": [[-214,-247,18],[-223,-275,14]],
       "place": {"approach":{"pause":["stop",-213.6,-246.7],"when":["sidney-right-car",-222.8,-274.7],"frame":[60,40,4],"state":"At the end of St Mark's Street, at the edge of Sidney Street."},"clear":{"pause":["stop",-213.6,-246.7],"when":["sidney-right-car",-189.6,-225.1],"frame":[-20,26],"state":"Still at the give way line."}},
