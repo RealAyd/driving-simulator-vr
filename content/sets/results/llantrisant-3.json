@@ -1,0 +1,42 @@
+{
+ "id": "llantrisant-3",
+ "ready": true,
+ "check_route": "pass",
+ "km": 6.5,
+ "known_roads": 52,
+ "known_junctions": 2,
+ "scenarios": 8,
+ "word_checks": "pass",
+ "exits": "pass",
+ "first_exits": "pass",
+ "pull_up_junctions": "pass",
+ "review_sheet": "pass",
+ "explained": [
+  "names \"Select Drive\": not a road in this scene (the gear, not a road)"
+ ],
+ "kerbClear": "pass",
+ "vehicleWays": "pass",
+ "solidWays": "pass",
+ "arrivals": "pass",
+ "in_picture": "pass",
+ "car_line": "pass",
+ "stops": "pass",
+ "word_reads": "pass",
+ "foot_spots": "pass",
+ "passed_names": "pass",
+ "over_at_line": "pass",
+ "crossing_way": "pass",
+ "stand_clear": "pass",
+ "banned_turns": "pass",
+ "fair": "pass",
+ "give_way": "pass",
+ "said_late": "pass",
+ "alone": "pass",
+ "drives": "pass",
+ "long_waits": [
+  "199 s to the first question, ffordd-cefn-yr-hendy-pedestrian (at most 120)"
+ ],
+ "drive without traffic": "pass",
+ "minutes": 1.8,
+ "code": "3f6117ed6f71c20570f739d1f7654222eb97b814"
+}
