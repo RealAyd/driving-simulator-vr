@@ -19,9 +19,11 @@ const ids:string[]=(readdirSync('content/sets') as string[]).filter(f=>/-\d+\.js
 const centre=(id:string)=>id.replace(/-\d+$/,'');
 /** Two scenarios are in one place within this (metres). */
 const SAME=9;
-/** Pairs of older sets, not the builder's, that were in the app before this was looked for at their centres: three of them the way out of the test centre. No new set is to be here. */
+/** Pairs of older sets, not the builder's, that were in the app before this was looked for at their centres: most of them the way out of the test centre. No new set is to be here. */
 const OLDER=new Set(['bedford-1 leave-test-centre and bedford-2 leave-test-centre','bedford-1 brickhill-lights and bedford-2 test-centre-lights',
-  'birmingham-kingstanding-1 leave-test-centre and birmingham-kingstanding-4 leave-test-centre','birmingham-kingstanding-2 leave-test-centre and birmingham-kingstanding-3 leave-test-centre']);
+  'birmingham-kingstanding-1 leave-test-centre and birmingham-kingstanding-4 leave-test-centre','birmingham-kingstanding-2 leave-test-centre and birmingham-kingstanding-3 leave-test-centre',
+  // (Aberdeen Cove and Pontefract had no set of the builder's until now, so their first two were not looked at.)
+  'aberdeen-south-cove-1 wellington-roundabout and aberdeen-south-cove-2 leave-test-centre','aberdeen-south-cove-1 wellington-emerge and aberdeen-south-cove-2 wellington-emerge','pontefract-1 leave-test-centre and pontefract-2 leave-test-centre']);
 interface Asked{route:string;id:string;x:number;z:number;what:string}
 const asked=(r:DecisionRoute):Asked[]=>r.challenges.filter(c=>!/^Moving off/.test(c.title)).map(c=>{
   const at=c.place[c.stages.at(-1)!.id]!.pause.at,who=(c.starts[0]&&r.actors.find(a=>a.id===c.starts[0]!.actor)?.kind)??'car';

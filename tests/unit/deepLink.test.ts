@@ -61,7 +61,9 @@ describe('links straight into training',()=>{
     expect(nextRoute(routes,'brentwood-6')).toBeNull();
     expect(nextRoute(routes,'bodmin-1')).toBe('bodmin-2');
     expect(nextRoute(routes,'pontefract-1')).toBe('pontefract-2');
-    expect(nextRoute(routes,'pontefract-2')).toBeNull();
+    expect(nextRoute(routes,'pontefract-2')).toBe('pontefract-3');
+    expect(nextRoute(routes,'pontefract-3')).toBe('pontefract-4');
+    expect(nextRoute(routes,'pontefract-4')).toBeNull();
   });
 });
 
