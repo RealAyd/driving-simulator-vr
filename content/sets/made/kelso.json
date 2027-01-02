@@ -1,0 +1,24 @@
+{
+ "centre": "kelso",
+ "scene": "kelso-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "kelso-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "arrivals",
+     "what": [
+      "7.9 kelso-2                    rotary-move-off/check: Moving off  cyclist -13 m ahead, 3 m right, 6.5 m/s"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 62,
+ "on": "2acc9c373"
+}
