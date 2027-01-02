@@ -154,9 +154,9 @@ async function unseen(K,route,run){
   return out;
 }
 
-/** What a set asks, whatever its number, and the app's code it was driven on: its drives stand for it as long as this is the same. */
+/** What a set asks, whatever its number, the app's code it was driven on and the rules here: its drives stand for it as long as this is the same. */
 let code=null;
-export const mark=set=>createHash('sha256').update(JSON.stringify({...set,id:''})).update(code??=execFileSync('git',['rev-parse','HEAD:src'],{encoding:'utf8'}).trim()).digest('hex').slice(0,16);
+export const mark=set=>createHash('sha256').update(JSON.stringify({...set,id:''})).update(code??=execFileSync('git',['rev-parse','HEAD:src','HEAD:tools/centres/sets/judge.mjs'],{encoding:'utf8'}).trim()).digest('hex').slice(0,16);
 /** The three drives with everyday traffic (tests/unit/decisionDrive.centre.test.ts has the same three, and the same rules): the one most sets fail in first. */
 export const TRAFFIC=['4','14','skip'];
 
@@ -185,7 +185,7 @@ export async function driven(K,route,how){
   }
   // (With traffic a drive takes minutes: it ends at the first thing wrong, by the same rules. Only one that goes to its end can pass.)
   const seed=how==='plain'?undefined:how==='skip'?4:+how;if(Number.isNaN(seed))throw new Error(`${how}: no such drive (plain, alone, skip, or a traffic pattern's number)`);
-  const traffic=how==='plain'?0:30,rules={traffic:traffic>0,skip:how==='skip',lines:linesIn(K,place)};let asked=0,cut=false;
+  const traffic=how==='plain'?0:D.EVERYDAY,rules={traffic:traffic>0,skip:how==='skip',lines:linesIn(K,place)};let asked=0,cut=false;
   const wrong=s=>{const now=s.wrong||s.closest<=2.2||s.closestTraffic<=.25||s.longestStand>=47||s.pauses.slice(asked).some(p=>pauseWrong(K,p,true,path,as,rules.lines).length);asked=s.pauses.length;return cut=!!now};
   const r=await D.drive({},null,traffic,seed,as,how==='skip',undefined,traffic?wrong:undefined);
   if(how==='plain')K.waits=longWaits(r.pauses.map(p=>({id:p.at.challenge.id,t:p.t})),r.driven);
