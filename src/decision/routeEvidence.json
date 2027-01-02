@@ -8509,5 +8509,53 @@
    "northern-roundabout",
    "spur-roundabout"
   ]
+ },
+ "belfast-2": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "balmoral-lights",
+   "stockmans-pull-up"
+  ]
+ },
+ "featherstone-2": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "northycote-pedestrian",
+   "cat-and-kittens-meeting"
+  ]
+ },
+ "basingstoke-2": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "brighton-mini",
+   "hatch-warren-left"
+  ]
+ },
+ "basingstoke-3": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "brighton-mini",
+   "hatch-warren-meeting"
+  ]
+ },
+ "buxton-2": {
+  "share": 0.56,
+  "known": 2,
+  "challenges": [
+   "byron-left-walker",
+   "london-pedestrian"
+  ]
+ },
+ "banff-3": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "kingswell-right-walker",
+   "castle-meeting"
+  ]
  }
 }

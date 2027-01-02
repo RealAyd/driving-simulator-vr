@@ -86,6 +86,9 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'bedford-4/plover-left-walker/approach',
   'bedford-5/plover-right-walker/approach',
   'belfast-1/boucher-lights-crossing/green',
+  'belfast-2/balmoral-lights/green',
+  'belfast-2/boucher-place-left-walker/approach',
+  'belfast-2/lisburn-crossing/green',
   'belfast-3/balmoral-lights/green',
   'belfast-3/windsor-left-walker/approach',
   'berwick-on-tweed-2/parkside-left-walker/approach',
@@ -188,6 +191,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'bury-manchester-3/badger-right-walker/approach',
   'bury-st-edmunds-2/st-andrews-street-north-crossing/green',
   'buxton-1/london-crossing/green',
+  'buxton-2/high-crossing/green',
   'buxton-3/london-pedestrian/approach',
   'callander-1/glen-left/approach',
   'camborne-2/druids-lights/green',
@@ -305,6 +309,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'exeter-3/hennock-pedestrian/approach',
   'farnborough-1/aerospace-zebra/approach',
   'farnborough-2/aerospace-zebra/approach',
+  'featherstone-2/springfield-left-walker/approach',
   'folkestone-1/cheriton-crossing/approach',
   'folkestone-2/beachborough-lights/green',
   'folkestone-2/jointon-left-walker/approach',
@@ -613,6 +618,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'portsmouth-1/northern-crossing/approach',
   'portsmouth-1/southampton-crossing/green',
   'portsmouth-2/credenhill-left-walker/approach',
+  'portsmouth-3/northern-crossing/green',
   'preston-2/pedders-crossing/approach',
   'reading-1/basingstoke-crossing/green',
   'reading-3/basingstoke-pedestrian/approach',
@@ -820,5 +826,6 @@ export const NOT_YET_IN_ROAD:ReadonlySet<string>=new Set([
   'atherton-manchester-2/test-centre-turn/approach',
   'brentwood-1/leave-test-centre/footway',
   'chadderton-2/eaves-crossing/approach',
-  'colchester-2/leave-test-centre/line'
+  'colchester-2/leave-test-centre/line',
+  'wood-green-london-2/lordship-lights/approach'
 ]);
