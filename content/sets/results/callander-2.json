@@ -1,6 +1,6 @@
 {
  "id": "callander-2",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 4.6,
  "known_roads": 58,
@@ -35,5 +35,15 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 6.6,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "87ecd79",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 4: main-meeting [pause] approach: at 0.00 m/s"
+  ]
+ }
 }
