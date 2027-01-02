@@ -1,6 +1,6 @@
 {
  "id": "peterborough-2",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 5,
  "known_roads": 64,
@@ -38,5 +38,16 @@
  ],
  "drive without traffic": "pass",
  "minutes": 7.1,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "1510d19",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 14: boongate-meeting [pause] approach: at 0.00 m/s",
+   "pattern 14: boongate-meeting [traffic] approach: car traffic-7 in front, 9 m on in its junction"
+  ]
+ }
 }
