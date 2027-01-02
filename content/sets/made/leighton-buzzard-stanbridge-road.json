@@ -1,0 +1,20 @@
+{
+ "centre": "leighton-buzzard-stanbridge-road",
+ "scene": "leighton-buzzard-stanbridge-road-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   -651.5,
+   216.6
+  ],
+  [
+   -507.6,
+   310.5
+  ]
+ ],
+ "left": [],
+ "minutes": 48,
+ "on": "50407c0bc"
+}
