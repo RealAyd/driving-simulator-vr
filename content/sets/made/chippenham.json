@@ -2,10 +2,15 @@
  "centre": "chippenham",
  "scene": "chippenham-route-1",
  "had": 1,
- "made": 2,
+ "made": 1,
  "sevens": 0,
  "cars": [],
- "left": [],
+ "left": [
+  {
+   "set": "chippenham-3",
+   "why": "looked at: the words say at the give way line of the roundabout (Bristol Road, bumpers-roundabout), and no such line is there: that way in has traffic lights, their stop line about 15 m behind where the car waits"
+  }
+ ],
  "minutes": 60,
  "on": "50407c0bc"
 }
