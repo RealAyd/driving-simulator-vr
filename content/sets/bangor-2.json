@@ -72,7 +72,7 @@
       "instructAt": [-880.4,-578],
       "starts": [["ffordd-deiniol-mini-car",-880.4,-578,0]],
       "endAt": [-935.1,-467.3],
-      "quiet": [[-918,-495,19],[-904,-520,14]],
+      "quiet": [[-918,-495,19],[-904,-520,14],[-924,-521,24],[-927,-556,24],[-928,-591,24],[-930,-626,24]],
       "place": {"approach":{"pause":["stop",-911.5,-503.9],"when":["ffordd-deiniol-mini-car",-923.8,-518.3],"frame":[-60,40,2],"state":"At the give way line of the mini-roundabout."},"clear":{"pause":["stop",-911.5,-503.9],"when":["ffordd-deiniol-mini-car",-905.6,-488.4],"frame":[-10,28],"state":"Still at the give way line."}},
       "like": "nuneaton-1/black-a-tree-mini",
       "names": {"white car":"blue car"}},

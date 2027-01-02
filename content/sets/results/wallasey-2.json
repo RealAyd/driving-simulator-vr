@@ -35,5 +35,13 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 10.5,
- "code": "152caf6fb58b08627046e47b54260c49c07971e5"
+ "code": "152caf6fb58b08627046e47b54260c49c07971e5",
+ "again": {
+  "on": "510ff24",
+  "drives": [
+   "14",
+   "4",
+   "skip"
+  ]
+ }
 }
