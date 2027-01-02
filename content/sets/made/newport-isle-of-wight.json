@@ -1,0 +1,42 @@
+{
+ "centre": "newport-isle-of-wight",
+ "scene": null,
+ "had": 1,
+ "made": 0,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "newport-isle-of-wight-2",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 43,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 1
+   },
+   "tries": 2
+  },
+  {
+   "set": "newport-isle-of-wight-3",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 43,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 2
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 1,
+ "on": "50407c0bc"
+}
