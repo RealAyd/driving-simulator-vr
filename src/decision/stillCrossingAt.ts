@@ -108,7 +108,6 @@ export const STILL_CROSSING:ReadonlyMap<string,readonly [number,number,boolean?]
   ['wolverhampton-1/millfields-crossing',[169.5,-92.6]],
   ['wolverhampton-2/birmingham-new-road-crossing',[-439,911.5,true]],
   ['wolverhampton-2/walton-lights',[-1084.1,189.2]],
-  ['wood-green-london-2/lordship-lights',[126.3,158.9]],
   ['worcester-1/berkeley-crossing',[153.5,60.6,true]],
   ['worthing-1/shaftesbury-crossing',[-11.6,506.2,true]],
   ['yeovil-1/larkhill-crossing',[415.2,-298.6,true]]
