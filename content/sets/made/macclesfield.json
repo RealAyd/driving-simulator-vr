@@ -1,0 +1,24 @@
+{
+ "centre": "macclesfield",
+ "scene": "macclesfield-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "macclesfield-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "arrivals",
+     "what": [
+      "7.2 macclesfield-3             buxton-move-off/check: Moving off  buxton-car -13 m ahead, 3 m right, 8 m/s"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 78,
+ "on": "2acc9c373"
+}
