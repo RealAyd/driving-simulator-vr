@@ -900,7 +900,7 @@ export async function boot():Promise<void>{
       c.brake=Math.max(c.brake,pad.values.brake);
     }
     // On a motorway assisted steering keeps the lane, and a press to a side goes over one (motorway/steering.ts).
-    if(mode==='assist'&&runtime?.assist instanceof MotorwayAssist){runtime.assist.press(c.steer,vehicle.pose,vehicle.state.speed);c.steer=0}
+    if(mode==='assist'&&runtime?.assist instanceof MotorwayAssist){runtime.assist.press(c.steer||(headset?controllerState?.steerButtons||controllerState?.stick||0:0),vehicle.pose,vehicle.state.speed);c.steer=0}
     // The driver's own button/key steering always overrides tilt and the assistance.
     // Assisted steering follows the lane forwards only; reversing is steered by the driver (straight back otherwise).
     if(mode==='assist'&&runtime?.freeAssist&&c.steer===0)runtime.freeAssist.update(vehicle.pose,vehicle.indicators.state,vehicle.state.speed);
@@ -2532,7 +2532,7 @@ export async function boot():Promise<void>{
     // Not over the tour (it shows every control) or a Tell me question: after it, or not at all.
     if(tutorial.active||!byId('hud-question').hidden){if(tries<20)tipTimer=window.setTimeout(()=>showTip(tries+1),1500);return}
     const input=tipInput();
-    tipText||=nextTip(input,steeringNow(),input==='gamepad'||input==='headset'?controllerNames():undefined);
+    tipText||=place.motorway&&steeringNow()==='assist'?'The car keeps to its lane. Press Steer once to go over one.':nextTip(input,steeringNow(),input==='gamepad'||input==='headset'?controllerNames():undefined);
     byId('hud-tip-text').textContent=tipText;
     // (In the headset it is on the start panel instead.)
     byId('hud-tip').hidden=viewer.active;
@@ -3299,6 +3299,8 @@ export async function boot():Promise<void>{
       if(p.def.body==='pedestrian')lookFirst(p,place,{learner:()=>({pose:vehicle.pose,halfLength:vehicle.halfLength,speed:vehicle.state.speed}),learnerWay:()=>decision?.runner.way()??null,traffic:()=>traffic,lights:()=>runtime?.trafficSignals?.stops??[]});
       p.traffic=traffic&&(()=>traffic.cars.filter(c=>c.visible).map(c=>({pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength,speed:c.speed})));
     }
+    // (On a motorway the steering buttons are there with assisted steering too: a press goes over a lane.)
+    document.body.classList.toggle('lanes',!!place.motorway);
     document.body.classList.toggle('decision',!!decision);if(!decision)document.body.classList.remove('deciding');
     runtime.runner.drivenForLearner=!!decision;
     attachRunner();
@@ -4535,6 +4537,8 @@ export async function boot():Promise<void>{
     /** Roadworks on this drive, with everything that stands there. */
     works:()=>works.map(({road,...w})=>({...w,road:road.name??road.id})),
     signals:()=>runtime?.trafficSignals?.stops.map(s=>({id:s.id,road:s.road.name??s.road.id,state:s.state}))??[],
+    /** A motorway lesson: where the car is on it, and how the lesson stands. */
+    motorway:()=>runtime?.instructor instanceof MotorwayCoach?{...runtime.instructor.state,join:motorwayOf(place)!.join,leave:motorwayOf(place)!.leave}:null,
     examiner:()=>runtime?.examiner?{phase:runtime.examiner.phase,index:runtime.examiner.index,manoeuvre:runtime.examiner.manoeuvre?{kind:runtime.examiner.manoeuvre.kind,phase:runtime.examiner.manoeuvre.phase,faults:runtime.examiner.manoeuvre.faults.map(f=>f.rule),notes:[...runtime.examiner.manoeuvre.notes],waiting:runtime.examiner.manoeuvre.waiting,
       bay:runtime.examiner.manoeuvre.bay?.id??null,fit:runtime.examiner.manoeuvre.fit(),corrections:runtime.examiner.manoeuvre.corrections,chip:document.getElementById('hud-bay')?.hidden?null:document.getElementById('hud-bay')?.textContent??null}:null,lastSaid:runtime.examiner.lastSaid,steps:runtime.examiner.steps.map(s=>({say:s.say,at:s.at,to:s.to.road.name??s.to.road.id}))}:null,
     meshMaterials:(pattern:string)=>scene.meshes.filter(m=>new RegExp(pattern).test(m.name)).slice(0,60).map(m=>({name:m.name,material:m.material?.name??null,alpha:m.material?.alpha??null,diffuse:(m.material as unknown as {diffuseColor?:{asArray():number[]}}|null)?.diffuseColor?.asArray()??null,enabled:m.isEnabled(),at:m.getAbsolutePosition().asArray().map(v=>Math.round(v*10)/10),visible:m.isVisible})),
