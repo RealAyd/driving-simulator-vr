@@ -373,12 +373,14 @@ export async function boot():Promise<void>{
   };
   // ---- Tutorial: the home and driving tours, first time by themselves, and from the Tutorial buttons ----
   const tutorial=new Tutorial();
+  /** A first Scenarios drive whose own tour (the camera button) is still to come: the driving tour waits for it. */
+  let viewTourToCome=false;
   /** The driving tour with the drive held still (the clock stops until it is finished). */
   const driveTour=(once:boolean)=>{
     // (Not in a headset: the tour is on the page, which cannot be seen there.)
     if(session.state!=='running'||tutorial.active||viewer.active||xr.wanted)return;
     // (Behind the loading screen, nothing it points at can be seen yet.)
-    if(once&&!busyBox.hidden){setTimeout(()=>driveTour(true),200);return}
+    if(once&&(!busyBox.hidden||viewTourToCome)){setTimeout(()=>driveTour(true),200);return}
     clock.hold('tour');
     const done=()=>clock.hold('tour',false);
     if(!once)tutorial.start(DRIVE_TOUR,done);else if(!tutorial.startOnce('drive',DRIVE_TOUR,done))done();
@@ -3938,9 +3940,11 @@ export async function boot():Promise<void>{
     decision.runner.begin(decision.practice,from);
     // (The first Scenarios drive: the camera button, and that the driver's seat is there for the choosing.)
     // (Still behind the loading screen by then: as that goes, before the driving tour, which waits for it too.)
+    viewTourToCome=tutorial.due('scenario-view');
     const viewTour=()=>{
-      if(!busyBox.hidden)whenShown.push(viewTour);
-      else if(decision&&!decision.frozen&&session.state==='running'&&!tutorial.active)tutorial.startOnce('scenario-view',SCENARIO_VIEW_TOUR);
+      if(!busyBox.hidden){whenShown.push(viewTour);return}
+      viewTourToCome=false;
+      if(decision&&!decision.frozen&&session.state==='running'&&!tutorial.active)tutorial.startOnce('scenario-view',SCENARIO_VIEW_TOUR);
     };
     setTimeout(viewTour,1500);
     // (Background traffic brought in again round where the car now starts, clear of the junctions in hand.)
