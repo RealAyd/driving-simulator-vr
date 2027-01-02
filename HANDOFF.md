@@ -118,8 +118,8 @@ unit suite, the browser suite, and a round of pictures looked at by eye.
 - **Red test on the next version:** `tests/unit/setBuilder.test.ts`, "refuses a turn with one after another
   coming" (Grantham Somerby 5). 1 failed, 25,562 passed in the last full run (on `5dba75b36`). The mend is
   `7a801b48b` with `f28fe0e98`, not yet joined. No full run has been read on the head `28768aeb3`.
-- **Parallel parking crash:** the owner reported the browser crashing. A memory fault was found and fixed, but the
-  cause was never proven on the owner's own device. Waiting to hear whether it still happens.
+- Parallel parking crash: settled. The memory fault was mended in `fefee9577` and the owner confirmed on 2 January
+  2027 that it works.
 - Nobody crosses at crossings in free drives, mock tests and lessons; only in scenario sets.
 - Other cars sometimes vanish from view, and sometimes stand too long at small roundabouts. Cures exist (above)
   but are not joined.
@@ -138,12 +138,11 @@ unit suite, the browser suite, and a round of pictures looked at by eye.
 
 ## 7. What is next
 
-1. Hear from the owner on the parallel parking crash.
-2. When the owner says to restart work: join the three approved changes (section 4), then the ready list, a few
+1. When the owner says to restart work: join the three approved changes (section 4), then the ready list, a few
    at a time, bench between each.
-3. Mend the red test, run the full suite on the new head, then drives, browser tests and pictures.
-4. Staging, the owner's look, and only then the owner's yes for live.
-5. Later, each needing the owner's word: how the learner's car drives; the centre-list questions in section 6;
+2. Mend the red test, run the full suite on the new head, then drives, browser tests and pictures.
+3. Staging, the owner's look, and only then the owner's yes for live.
+4. Later, each needing the owner's word: how the learner's car drives; the centre-list questions in section 6;
    people crossing in free drives; screen recordings of every part of the test; Ireland and other countries (the
    UK is to be finished first); making this repository private.
 
