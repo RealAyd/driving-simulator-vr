@@ -14,7 +14,12 @@
    406.2
   ]
  ],
- "left": [],
+ "left": [
+  {
+   "set": "featherstone-3",
+   "why": "driven again on the final commit: the learner stands 47 s at northwood-park-left, waiting for the car the question is about (pattern 14); with that car setting off 45 m later, still so"
+  }
+ ],
  "minutes": 37,
  "on": "50407c0bc"
 }
