@@ -1,6 +1,6 @@
 {
  "id": "ullapool-3",
- "ready": false,
+ "ready": true,
  "check_route": "pass",
  "km": 4.5,
  "known_roads": 83,
@@ -34,16 +34,5 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 1.1,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
- "again": {
-  "on": "87ecd7933",
-  "drives": [
-   "14",
-   "4"
-  ],
-  "fail": [
-   "pattern 14: moss-mini [traffic] approach: traffic-12 (164, -173) in its junction"
-  ]
- }
+ "minutes": 10.4
 }

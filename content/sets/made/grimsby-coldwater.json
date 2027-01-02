@@ -5,7 +5,12 @@
  "made": 2,
  "sevens": 0,
  "cars": [],
- "left": [],
+ "left": [
+  {
+   "set": "grimsby-coldwater-2",
+   "why": "taken out after it was made: with the junction kept clear, whoever turns left at Estate Road No 5 can still wait 47 s for the car on it, and a drive touches a lamp post on the way back"
+  }
+ ],
  "minutes": 23,
  "on": "50407c0bc"
 }
