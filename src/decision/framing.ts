@@ -169,7 +169,7 @@ const SEEN=.1,SEEN_WIDE=.055,SEEN_COST=1.3,TINY=.75,TINY_COST=2.5;
  * more than `fill` for what fills the picture; without the sky line (`sky`: how far down the free part) where there was one; with more of it
  * posts than there was, over `posts` (`across`: of its width); or with them not `least` times as high. */
 const FOOT={big:1.4,cost:8,spare:.3,posts:.0399,across:.05,least:1.08,fill:.02,sky:.045};
-/** TRIAL. Still under `under` (about 24 pixels high on a phone; of `SEEN`), they are looked for once more, with a longer lens and from lower down;
+/** Still under `under` (about 24 pixels high on a phone; of `SEEN`), they are looked for once more, with a longer lens and from lower down;
  * so many cameras are tried, and so many of them looked at closely (as `MOUTH.looks`). A light that could be read stays whole and readable. */
 const SMALL={under:1.045,lens:[.3,.22],lensCost:[.9,1.1],pitch:[8,11,14],turns:[5,-5,15,-15],spare:.3,fill:.02,sky:.045,least:1.15,across:.05,posts:.0399,looks:12000,tries:100};
 /** And there, anywhere in the picture, the part under the question too: no post, sign or trunk this near the camera (metres), nor before any part of
