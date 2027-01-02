@@ -2,10 +2,15 @@
  "centre": "tunbridge-wells",
  "scene": "tunbridge-wells-route-1",
  "had": 1,
- "made": 2,
+ "made": 1,
  "sevens": 0,
  "cars": [],
- "left": [],
+ "left": [
+  {
+   "set": "tunbridge-wells-3",
+   "why": "looked at: the motorcyclist coming past at the move-off rides through the side of the set's own parked van, 11 m from where the car pulls up (stand_clear.mjs refuses it since 0141aed15)"
+  }
+ ],
  "minutes": 46,
  "on": "2acc9c373"
 }
