@@ -1,0 +1,24 @@
+{
+ "centre": "greenock",
+ "scene": "greenock-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "greenock-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "pull_up_junctions",
+     "what": [
+      "greenock-2/campbell-pull-up no junction choice asked"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 72,
+ "on": "50407c0bc"
+}
