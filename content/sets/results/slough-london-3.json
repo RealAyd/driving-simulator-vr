@@ -1,6 +1,6 @@
 {
  "id": "slough-london-3",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 4.4,
  "known_roads": 63,
@@ -37,10 +37,14 @@
  "minutes": 1.8,
  "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
  "again": {
-  "on": "87ecd79",
+  "on": "11bfcc9",
   "drives": [
    "14",
-   "4"
+   "4",
+   "skip"
+  ],
+  "fail": [
+   "pattern 4: common-left [traffic] 0.23 m: car traffic-11 at 403.7 s (776.5, 812.3) heading 155 0.0 m/s (learner); the car (773.7, 810.1) heading 192 1.0 m/s"
   ]
  }
 }
