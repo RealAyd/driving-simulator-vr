@@ -1,6 +1,6 @@
 {
  "id": "castle-douglas-3",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 5,
  "known_roads": 51,
@@ -40,10 +40,14 @@
  "minutes": 1.4,
  "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
  "again": {
-  "on": "87ecd79",
+  "on": "11bfcc9",
   "drives": [
    "14",
-   "4"
+   "4",
+   "skip"
+  ],
+  "fail": [
+   "pattern skip: st-andrew-left [at go] clear: car traffic-9 on its way in 1.6 s, 13.2 m off at 19 mph p(431.8,-696.0), the waiting for it ran out"
   ]
  }
 }
