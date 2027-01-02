@@ -1,0 +1,30 @@
+{
+ "centre": "melton-mowbray",
+ "scene": "melton-mowbray-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "melton-mowbray-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "arrivals",
+     "what": [
+      "8 melton-mowbray-2           scalford-move-off/check: Moving off  motorbike -13 m ahead, 3 m right, 8 m/s"
+     ]
+    },
+    {
+     "check": "crossing_way",
+     "what": [
+      "melton-mowbray-2 nottingham-pedestrian nottingham-pedestrian 10 m in a road 6 m wide (38.4, 504.8) | Pedestrian stepping out"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 68,
+ "on": "2acc9c373"
+}
