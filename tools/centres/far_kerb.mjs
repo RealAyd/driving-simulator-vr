@@ -9,8 +9,8 @@ import {pathToFileURL} from 'node:url';
 
 /** This far to the left of the learner, and this far over the end of the road (metres). Further off they read as a parked row. */
 const LEFT=[1,30],OVER=[3,16];
-/** And to the right, at the kerb on the learner's own side: this far over (metres). */
-const RIGHT=[1,30],NEAR=[-2,7];
+/** And to the right, at the kerb on the learner's own side: this far over (metres; 7.1 and 7.8 at a wide mouth, Callander 2). */
+const RIGHT=[1,30],NEAR=[-2,8.5];
 /** And ahead of it, this far, and this far to the right (metres). */
 const ON=[3,35],BESIDE=[.5,8];
 const INTO=c=>/^right turn\b/i.test(c.title);
