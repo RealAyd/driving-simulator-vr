@@ -1,0 +1,16 @@
+{
+ "centre": "newtown",
+ "scene": "newtown-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   -6.1,
+   -441.4
+  ]
+ ],
+ "left": [],
+ "minutes": 26,
+ "on": "50407c0bc"
+}
