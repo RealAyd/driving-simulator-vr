@@ -1,0 +1,54 @@
+{
+ "centre": "barra",
+ "scene": "barra-route-1",
+ "had": 1,
+ "made": 0,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "barra-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "check_route",
+     "what": [
+      "NOT MET: rathad-naomh-bhrianan-left-walker: \"next road on the left\" is said before The Square (on the left), not the road taken"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "barra-2",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 240,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 43
+   },
+   "tries": 2
+  },
+  {
+   "set": "barra-3",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 240,
+    "out": 0,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 43
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 28,
+ "on": "0141aed15"
+}
