@@ -1,0 +1,30 @@
+{
+ "centre": "montrose",
+ "scene": "montrose-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "montrose-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "arrivals",
+     "what": [
+      "7.2 montrose-2                 wharf-move-off/check: Moving off  motorbike -13 m ahead, 3 m right, 8 m/s"
+     ]
+    },
+    {
+     "check": "said_late",
+     "what": [
+      "montrose-2/wharf-pull-up\t0.7 s left\tsaid 4.5 s before, at p(-801.4,-65.7) 9.5 m/s; words 3.7 s\t89.8 s after the last question\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 47,
+ "on": "50407c0bc"
+}
