@@ -29,6 +29,8 @@ describe('words read against what is there (tools/centres/word_reads.mjs)',()=>{
     const walker={x:-2,z:-15,heading:Math.PI/2,speed:1.3},foot=(off:number)=>({kind:'pedestrian',foot:{off,way:3,meets:12}});
     expect(await read('Wait: the pedestrian was on the crossing in front of you.',walker,foot(-1))).toEqual([]);
     expect(await read('Wait: the pedestrian was on the crossing in front of you.',walker,foot(2))).toEqual(['foot']);
+    // (A junction's stop line between the car and the crossing: two are ahead, and the words name the nearer.)
+    expect(await read('Wait: the pedestrian was on the crossing in front of you.',walker,{kind:'pedestrian',foot:{off:-1,way:3,meets:35,line:8}})).toEqual(['line']);
     const lights=[{x:0,z:-20,heading:0,state:'red'}];
     expect(await read('',right,{state:'On High Street. The lights are red.',lights,on:['high street']})).toEqual([]);
     expect(await read('',right,{state:'On High Street. The lights are green.',lights,on:['mill lane']})).toEqual(['lights','on']);
