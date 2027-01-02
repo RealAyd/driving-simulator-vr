@@ -34,5 +34,13 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 8.6
+ "minutes": 8.6,
+ "again": {
+  "on": "11bfcc9",
+  "drives": [
+   "14",
+   "4",
+   "skip"
+  ]
+ }
 }
