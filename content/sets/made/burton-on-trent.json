@@ -1,0 +1,42 @@
+{
+ "centre": "burton-on-trent",
+ "scene": null,
+ "had": 2,
+ "made": 0,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "burton-on-trent-3",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 0,
+    "out": 77,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 0
+   },
+   "tries": 6
+  },
+  {
+   "set": "burton-on-trent-4",
+   "why": "nothing the streets have left makes another set",
+   "room": {
+    "ways": 0,
+    "out": 77,
+    "as_is": 0,
+    "none_known": 0,
+    "any_distance": 0,
+    "repeats": 0,
+    "two_shared": 0,
+    "faulty": 0
+   },
+   "tries": 1
+  }
+ ],
+ "minutes": 7,
+ "on": "2cb73725b"
+}
