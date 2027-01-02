@@ -76,7 +76,7 @@ for(const route of list){
         }
       }
     };
-    const r=await D.drive({},null,seed===null?0:30,seed??undefined,ready);sum.drives++;
+    const r=await D.drive({},null,seed===null?0:D.EVERYDAY,seed??undefined,ready);sum.drives++;
     const asked=ready.challenges.reduce((n,c)=>n+c.stages.length,0);if(r.pauses.length<asked||!r.result?.passed){sum.missed++;all.push({route:route.id,seed,questions:`${r.pauses.length} of ${asked}`,passed:!!r.result?.passed,heldBy:r.heldBy})}
     for(const q of r.pauses)if(q.at.place.when&&!q.at.challenge.passed){const m=D.misplaced(q);if(m){sum.misplaced++;all.push({route:route.id,seed,misplaced:m})}}
     if(r.metWho.length||r.redRun){sum.touched++;all.push({route:route.id,seed,met:r.metWho[0]??'',red:r.redRun})}
