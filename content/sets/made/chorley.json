@@ -1,0 +1,29 @@
+{
+ "centre": "chorley",
+ "scene": "chorley-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   -727.4,
+   179.9
+  ]
+ ],
+ "left": [
+  {
+   "set": "chorley-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "said_late",
+     "what": [
+      "chorley-2/stump-pull-up\t0.9 s left\tsaid 4.6 s before, at p(-49.5,115.8) 7.7 m/s; words 3.7 s\t102.3 s after the last question\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 45,
+ "on": "2acc9c373"
+}
