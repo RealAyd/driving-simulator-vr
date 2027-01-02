@@ -1,0 +1,52 @@
+{
+ "centre": "barnet-london",
+ "scene": "barnet-london-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "barnet-london-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "banned_turns",
+     "what": []
+    }
+   ]
+  },
+  {
+   "set": "barnet-london-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "banned_turns",
+     "what": []
+    }
+   ]
+  },
+  {
+   "set": "barnet-london-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "banned_turns",
+     "what": []
+    }
+   ]
+  },
+  {
+   "set": "barnet-london-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "banned_turns",
+     "what": []
+    }
+   ]
+  }
+ ],
+ "minutes": 133,
+ "on": "50407c0bc"
+}
