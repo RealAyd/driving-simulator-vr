@@ -1,0 +1,24 @@
+{
+ "centre": "sale",
+ "scene": "sale-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "sale-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "arrivals",
+     "what": [
+      "7.1 sale-3                     washway-move-off/check: Moving off  motorbike -13 m ahead, 3 m right, 8 m/s"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 61,
+ "on": "50407c0bc"
+}
