@@ -37,10 +37,9 @@
   "265 s from hortonwood-30-pedestrian to trench-meeting (at most 180)"
  ],
  "drive without traffic": "pass",
- "minutes": 1.6,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "minutes": 13.1,
  "again": {
-  "on": "1510d19",
+  "on": "87ecd79",
   "drives": [
    "14",
    "4"
