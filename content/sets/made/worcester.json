@@ -1,0 +1,16 @@
+{
+ "centre": "worcester",
+ "scene": "worcester-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "worcester-2",
+   "why": "driven again on 1510d190b: cranham-right, an everyday bus touches the car asked about in pattern 4, and again with the parked car past the junction taken out"
+  }
+ ],
+ "minutes": 58,
+ "on": "aa43cbc4b"
+}
