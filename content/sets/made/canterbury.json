@@ -17,6 +17,10 @@
      ]
     }
    ]
+  },
+  {
+   "set": "canterbury-2",
+   "why": "looked at: pulls up on New Dover Road 10.3 m from its own parked van, across the road; the car coming past squeezes between the two (stand_clear of 0141aed15 refuses it)"
   }
  ],
  "minutes": 48,
