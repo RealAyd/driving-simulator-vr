@@ -1,6 +1,6 @@
 {
  "id": "glasgow-shieldhall-2",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 7.4,
  "known_roads": 52,
@@ -38,5 +38,15 @@
  ],
  "drive without traffic": "pass",
  "minutes": 8.6,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "87ecd7933",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 14: hardgate-pull-up [traffic] stands 47 s: 883.5 s (-216.6, 84.6) held by traffic traffic-1: bus at (-209.6, 76.0) heading 207, lights; a car parked just past a junction on Hardgate Road, with room for one beside"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "grimsby-coldwater-2",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 5.6,
  "known_roads": 65,
@@ -35,5 +35,15 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 7.7,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "87ecd7933",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 4: estate-road-no-5-left [traffic] stands 47 s: 255.0 s (-621.7, -311.9) held by stop (waiting for estate-road-no-5-left-car); a car parked just past a junction on Estate Road No 5, with room for one beside"
+  ]
+ }
 }
