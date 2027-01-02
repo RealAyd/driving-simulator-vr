@@ -76,6 +76,40 @@ describe('what the instructor notices',()=>{
   });
 });
 
+describe('what the instructor notices when the learner steers for themselves',()=>{
+  type Near={gap:number;v:number;id:string}|null;
+  /** Half a minute or so placed by hand: where the car is (along, across), how fast, and who is beside it in a lane. */
+  const placed=(lesson:MotorwayLesson,seconds:number,at:(t:number)=>{s:number;lat:number;v:number},beside:(t:number,s:number,lane:number)=>{ahead:Near;behind:Near}=()=>({ahead:null,behind:null}))=>{
+    let time=0,now=at(0);const said:string[]=[],events=new EventLog(()=>time);
+    const coach=new MotorwayCoach({road,lesson,events,now:()=>time,say:t=>said.push(t),finish:()=>{},traffic:{beside:(s,lane)=>beside(time,s,lane),forced:new Map(),lead:()=>null,release:()=>{},placeOf:()=>null},
+      learner:()=>{const p=road.driven.point(now.s,now.lat);return {pose:{position:{x:p.x,y:0,z:p.z},heading:p.heading},speed:now.v,indicator:'off'}}});
+    for(;time<seconds;time+=1/60){now=at(time);coach.fixedUpdate(1/60)}
+    return {said,notes:coach.notes().join('\n')};
+  };
+  const [l0,l1]=road.middles as [number,number],from=road.join.taper+300;
+  const CASES:Array<[string,RegExp,()=>{notes:string},()=>{notes:string}]>=[
+    ['along the hard shoulder',/Keep off the hard shoulder/,()=>placed('leave',8,t=>({s:from+28*t,lat:road.left-1.8,v:28})),()=>placed('leave',8,t=>({s:from+28*t,lat:l0,v:28}))],
+    ['over the solid lines before the joining lane',/until the solid white lines end/,()=>placed('join',6,t=>({s:road.join.nose-130+22*t,lat:road.slipAt(road.join.nose-130+22*t)+Math.min(4.6,t*3),v:22})),
+      ()=>placed('join',6,t=>({s:road.join.nose-130+22*t,lat:road.slipAt(road.join.nose-130+22*t),v:22}))],
+    ['stopped on the motorway',/Never stop on a motorway/,()=>placed('leave',14,t=>({s:from+28*Math.min(t,5),lat:l0,v:t<5?28:0})),()=>placed('leave',14,t=>({s:from+28*t,lat:l0,v:28}))],
+    ['crawling along a clear motorway',/going too slowly on a motorway is dangerous/,()=>placed('leave',30,t=>({s:from+16*t,lat:l0,v:16})),()=>placed('leave',30,t=>({s:from+28*t,lat:l0,v:28}))],
+    // (Not for going slowly behind somebody who is.)
+    ['slowly, but behind somebody',/going too slowly on a motorway is dangerous/,()=>placed('leave',30,t=>({s:from+16*t,lat:l0,v:16})),()=>placed('leave',30,t=>({s:from+16*t,lat:l0,v:16}),(_,__,lane)=>({ahead:lane===0?{gap:40,v:16,id:'a'}:null,behind:null}))],
+    ['passing somebody on the left',/Overtake only on the right/,()=>placed('leave',24,t=>({s:from+30*t,lat:l0,v:30}),(t,_,lane)=>{const gap=36-4*t;return lane===1?{ahead:gap>0?{gap,v:26,id:'b'}:null,behind:gap<=0?{gap:-gap,v:26,id:'b'}:null}:{ahead:null,behind:null}}),
+      ()=>placed('leave',24,t=>({s:from+30*t,lat:l0,v:30}),(t,_,lane)=>lane===1?{ahead:{gap:30+t,v:31,id:'b'},behind:null}:{ahead:null,behind:null})],
+    ['cutting in on the one behind',/more room in front of whoever is behind/,()=>placed('leave',12,t=>({s:from+28*t,lat:t<6?l1:Math.max(l0,l1-(t-6)*1.5),v:28}),(_,__,lane)=>({ahead:null,behind:lane===0?{gap:3,v:27,id:'c'}:null})),
+      ()=>placed('leave',12,t=>({s:from+28*t,lat:t<6?l1:Math.max(l0,l1-(t-6)*1.5),v:28}),(_,__,lane)=>({ahead:null,behind:lane===0?{gap:40,v:27,id:'c'}:null}))],
+    ['sitting in the middle lane',/Keep to the left lane unless/,()=>placed('leave',30,t=>({s:from+28*t,lat:l1,v:28})),()=>placed('leave',30,t=>({s:from+28*t,lat:l1,v:28}),(_,__,lane)=>({ahead:lane===0?{gap:30,v:24,id:'d'}:null,behind:null}))],
+    ['off the road',/Keep to the road/,()=>placed('leave',6,t=>({s:from+25*t,lat:road.left-road.shoulder-2,v:25})),()=>placed('leave',6,t=>({s:from+25*t,lat:l0,v:25}))]
+  ];
+  for(const [name,what,wrong,right] of CASES)it(name,()=>{expect(wrong().notes).toMatch(what);expect(right().notes).not.toMatch(what)});
+  it('a collision ends the lesson, and is said first',()=>{
+    let time=0,how='';const events=new EventLog(()=>time),coach=new MotorwayCoach({road,lesson:'join',events,now:()=>time,say:()=>{},finish:h=>{how=h},traffic:null,learner:()=>{const p=road.driven.point(from,l0);return {pose:{position:{x:p.x,y:0,z:p.z},heading:p.heading},speed:20,indicator:'off'}}});
+    for(;time<8;time+=1/60){if(Math.abs(time-2)<1/120)events.emit('vehicle.collision',{obstacleId:'x',speed:20});coach.fixedUpdate(1/60)}
+    expect(how).toBe('collision');expect(coach.notes()[0]).toMatch(/You hit something/);
+  });
+});
+
 describe('the chapter and its words',()=>{
   it('has the three lessons, on the motorway and nowhere else',()=>{
     const ids=CHAPTERS.find(c=>c.id==='motorways')!.items.map(i=>i.kind==='lesson'?i.id:'');
