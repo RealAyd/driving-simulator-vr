@@ -75,9 +75,10 @@ async function shoot(browser,id,place,folder){
   const settle=()=>run(async STILL=>{
     const c=window.__clock;for(let i=0;i<14;i++)await c.step(100);
     c.drawing=true;await c.step(STILL);c.drawing=false;
+    // (Seen dark first: lit already as this begins, how long it has been is not known, and it may go dark in the step drawn.)
     // (Indicators flash: on to where the learner's and everyone else's (3 half flashes a second, actorVisuals.ts) are both lit, and still are one step on.)
     const side=window.__drivingPractice.vehicle().indicator,lamp=side==='off'?null:document.querySelector(`#hud-ind-${side}`);
-    for(let i=0,lit=0;i<400;i++){lit=!lamp?1:lamp.classList.contains('lit')?lit+1:0;if(lit>0&&lit<11&&performance.now()/1000*3%2<.6)break;await c.step(16)}
+    for(let i=0,lit=11;i<800;i++){lit=!lamp?1:lamp.classList.contains('lit')?lit+1:0;if(lit>0&&lit<11&&performance.now()/1000*3%2<.6)break;await c.step(16)}
     c.drawing=true;await c.step(STILL);c.drawing=false;
   },STILL);
   /** The screen turned: not gone on from until the app has heard of it (its canvas is cleared then: a picture drawn before would be blank). */
