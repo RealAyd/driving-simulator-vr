@@ -182,7 +182,7 @@ import {HeadTracker,PhoneViewer} from '../xr/phoneViewer';
 import {MENU,ViewerHud,type GazeItem} from '../xr/viewerHud';
 import {ControllerInput,DRIVE_ACTIONS,DRIVE_ACTION_LABEL,STANDARD_EXTRA,type PadLike,EXTRA_ACTIONS,EXTRA_ACTION_LABEL,describeBinding,loadBindings,loadCheckedDevice,saveBindings,saveCheckedDevice,storageWorks,type ControllerState,type DriveAction,type ExtraAction} from '../xr/controllerInput';
 import {SETTINGS_LIMITS,VIEWER_SLOTS,activeSettings,applySettings,clampSettings,defaultSettings,loadViewers,saveViewers,type ViewerSettings} from '../xr/viewerSettings';
-import type {Controls} from '../vehicle/kinematics';
+import {LEARNER_CAR,MOTORWAY_CAR,type Controls} from '../vehicle/kinematics';
 import {VIEWER_PROFILES,estimatedScreenWidthMm,type ScreenInfo} from '../xr/viewerProfiles';
 import {EventLog} from './eventLog';
 import {Session} from './session';
@@ -1222,6 +1222,8 @@ export async function boot():Promise<void>{
       ?{...source,stationary:true,rubricId:'none',end:{...source.end,completeAfterSeconds:source.end.completeAfterSeconds??180}}
       :source;
     dynamicFootprints.length=0;
+    // (A motorway lesson's car gets to the traffic's speed, and past the limit if the learner lets it.)
+    vehicle.params=place.motorway?MOTORWAY_CAR:LEARNER_CAR;
     const pedDef=scenario.actors.find((a):a is PedestrianActorDef=>a.kind==='pedestrian');
     const followerDef=scenario.actors.find((a):a is FollowingVehicleActorDef=>a.kind==='following-vehicle');
     const pedestrian=pedDef?new Pedestrian(pedDef,events,(p,r)=>pointToBox(p.x,p.z,vehicle.pose,vehicle.halfWidth,vehicle.halfLength)<r):null;
@@ -2314,9 +2316,10 @@ export async function boot():Promise<void>{
     const brake=c?c.values.brake:0;
     const accelerate=accelArmed&&c?c.values.accelerate:0;
     const aid=runtime.scenario.controllerDriving;
-    const limit=aid.assistedSpeedMph/2.237,speed=vehicle.state.speed,p=vehicle.params;
+    // (On a motorway it is as on the screen: as fast as the learner goes.)
+    const limit=place.motorway?Infinity:aid.assistedSpeedMph/2.237,most=place.motorway?vehicle.params.acceleration:aid.accelerationLimit,speed=vehicle.state.speed,p=vehicle.params;
     // Full throttle would give p.acceleration·(1 − v/vmax): scale it to the exercise's acceleration limit.
-    let throttle=brake>0||accelerate===0?0:Math.min(1,accelerate*aid.accelerationLimit/Math.max(.1,p.acceleration*(1-speed/p.maxSpeed)));
+    let throttle=brake>0||accelerate===0?0:Math.min(1,accelerate*most/Math.max(.1,p.acceleration*(1-speed/p.maxSpeed)));
     if(speed>=limit)throttle=0;
     else if(speed>limit-.5)throttle*=(limit-speed)/.5;
     if(brake>0&&brakeAppliedAt<brakeInputAt)brakeAppliedAt=clock.time;
@@ -2390,7 +2393,7 @@ export async function boot():Promise<void>{
         // (No gaze buttons while driving with a controller: everything is on the controller.)
         menu=['Look straight ahead','To start: press Accelerate or Brake.',
           `Steering ◀ ${VIEWER_STEERING_LABEL[viewerSteering]} ▶ (Signal left/right): ${viewerSteeringHelp()}.`,
-          `Accelerate (${describeBinding(controller.bindings.accelerate)}): hold to move. Brake (${describeBinding(controller.bindings.brake)}): at once. Up to ${runtime?.scenario.controllerDriving.assistedSpeedMph??15} mph.`,
+          `Accelerate (${describeBinding(controller.bindings.accelerate)}): hold to move. Brake (${describeBinding(controller.bindings.brake)}): at once.${place.motorway?'':` Up to ${runtime?.scenario.controllerDriving.assistedSpeedMph??15} mph.`}`,
           extraBinding('view')?`Change view (${controlName('view')}): seat or behind the car.`:'Change view: set its button on the controller screen.',
           ...(tipText?[`Tip: ${tipText}`]:[])];
         wrapMenu=true;
@@ -4342,7 +4345,7 @@ export async function boot():Promise<void>{
     drawnWheel=easeWheel(drawnWheel.turn,vehicle.state.steerAngle*STEERING_RATIO,dt,drawnWheel.movingBy);
     cockpit.setWheel(drawnWheel.turn);
     if(driverBody&&!behind)driverBody.update(cockpit.grips());
-    cockpit.setInstruments(Math.round(Math.abs(vehicle.state.speed)*2.237),vehicle.indicators.state,signalLit());
+    cockpit.setInstruments(Math.round(Math.abs(vehicle.state.speed)*2.237),vehicle.indicators.state,signalLit(),place.motorway?100:70);
     // The wipers, and what the weather brings besides the light (extraWeather.ts).
     cockpit.setWipers(extraWeather!.update({dt,time:performance.now()/1000,camera:camera.position,eye:head.eyeWorld(flat),car:{...vehicle.state.position,speed:vehicle.state.speed},
       wipers:{on:carControls.isOn('wipers'),washing:carControls.isOn('front-wash')},vehicles:onTheRoad,lamps:lampsAbout,tall}));

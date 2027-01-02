@@ -4,9 +4,12 @@ import {motorwayOf,barrierBlocks} from '../../src/motorway/layout';
 import {MotorwayTraffic} from '../../src/motorway/traffic';
 import {MotorwayAssist} from '../../src/motorway/steering';
 import {signalPlaces,startOf} from '../../src/motorway/coach';
+import {EventLog} from '../../src/app/eventLog';
+import {SteerRamp} from '../../src/input/steerRamp';
+import {VehicleController} from '../../src/vehicle/vehicleController';
 import {buildCentre} from '../../src/generator/buildCentre.js';
 import {sweepFor} from '../../src/cockpit/lookAround';
-import {LEARNER_CAR} from '../../src/vehicle/kinematics';
+import {LEARNER_CAR,MOTORWAY_CAR,stepVehicle,stoppingDistance,type VehicleState} from '../../src/vehicle/kinematics';
 import {placeLabel} from '../../src/world/placeLabel';
 import {surfaceAt} from '../../src/world/roadGeometry';
 import goodmayes from '../../content/locations/goodmayes.json';
@@ -19,7 +22,7 @@ const DT=1/60;
 describe('the M5 from junction 27 to 28',()=>{
   it('has the lanes, the length and the slip roads the map gives, long enough for the car to reach the traffic\'s speed',()=>{
     expect(road.lanes).toBe(3);expect(road.place.speedLimitMph).toBe(70);
-    // (About 410 m from a stand to 60 mph: kinematics.ts.)
+    // (About 190 m from a stand to 60 mph, 300 to 70: MOTORWAY_CAR, below.)
     expect(road.on.find(...xz(road.join.nose,road.beside),undefined,30)!.s).toBeGreaterThan(420);
     expect(road.join.end-road.join.nose).toBeGreaterThanOrEqual(150);
     expect(road.leave.taper-road.join.taper).toBeGreaterThan(5000);
@@ -107,6 +110,29 @@ describe('assisted steering',()=>{
     const start=startOf(road,'join').pose,a=new MotorwayAssist(road,LEARNER_CAR,start),p=road.on.point(300);
     expect(a.press(.5,{position:{x:p.x,y:0,z:p.z},heading:p.heading},20)).toBe(false);a.press(0,start,20);
     expect(a.press(.5,at(road.join.nose+20,road.beside),26)).toBe(true);expect(a.lane).toBe(0);
+  });
+});
+
+describe('the car in the motorway lessons',()=>{
+  const from=(speed:number):VehicleState=>({position:{x:0,y:0,z:0},heading:0,speed,steerAngle:0});
+  /** With the accelerator held: when and how far on it gets to `mph`. */
+  const reaches=(mph:number,params=MOTORWAY_CAR)=>{let c=from(0),t=0;while(c.speed*2.237<mph&&t<120){c=stepVehicle(c,{throttle:1,brake:0,steer:0},params,DT);t+=DT}return {t,on:-c.position.z,mph:c.speed*2.237}};
+  it('pulls like a small car: 60 in 11 to 13 s, 70 on the slip road, and well past it if the accelerator is held',()=>{
+    expect(reaches(60).t).toBeGreaterThan(11);expect(reaches(60).t).toBeLessThan(13);
+    expect(reaches(70).on).toBeLessThan(road.on.find(...xz(road.join.nose,road.beside),undefined,30)!.s);
+    expect(reaches(200).mph).toBeGreaterThan(95);expect(reaches(200).mph).toBeLessThan(100);
+  });
+  it('stops from 70 in about the Highway Code\'s 96 m, thinking and braking',()=>{const v=70/2.237,all=v*.67+stoppingDistance(MOTORWAY_CAR,v);expect(all).toBeGreaterThan(93);expect(all).toBeLessThan(99)});
+  it('steers calmly at speed: a tap of a button or a key is a nudge, and steering held is a change of lane, not a swerve',()=>{
+    for(const mph of [70,90]){
+      const press=(seconds:number)=>{let c=from(mph/2.237);const ramp=new SteerRamp();for(let t=0;t<2;t+=DT)c=stepVehicle(c,{throttle:0,brake:0,steer:ramp.update(t<seconds?1:0,DT)},MOTORWAY_CAR,DT);return Math.abs(c.position.x)};
+      expect(press(.2),`${mph} mph, a tap`).toBeLessThan(1);expect(press(2),`${mph} mph, held`).toBeLessThan(7);expect(press(2)).toBeGreaterThan(2);
+    }
+  });
+  it('is the car of these lessons only: every other drive has the one it had, which tops out at 70',()=>{
+    expect(LEARNER_CAR).toEqual({wheelbase:2.6,maxSpeed:31.3,maxReverseSpeed:2.7,acceleration:2.6,reverseAcceleration:1.1,brakeDeceleration:7.5,rollingDeceleration:.35,maxSteerAngle:.55,steerRate:1.1,maxLateralAccel:4.5});
+    const other=new VehicleController(learnerAt(3000,0,0).pose,{read:()=>({throttle:0,brake:0,steer:0})},{surfaceHeightAt:()=>0,groundHeight:0},{firstCollision:()=>null},new EventLog(()=>0));
+    expect(other.params).toBe(LEARNER_CAR);expect(reaches(200,LEARNER_CAR).mph).toBeLessThan(70.1);
   });
 });
 

@@ -43,6 +43,10 @@ export class MotorwayAssist extends SteeringAssist{
     this.setPath(way,pose);
   }
 
+  /** Never slowed for a bend, as the streets' assistance does: how fast the car goes on a motorway and its slip roads is the
+   * learner's doing, and slowing down for the junction is what the lesson on leaving is about. */
+  override brakeFor():number{return 0}
+
   /** The learner's own steering (−1 to 1): a press takes the car over a lane, where there is one. Returns whether it did. */
   press(steer:number,pose:Pose,speed:number):boolean{
     if(Math.abs(steer)<PRESS){this.held=false;return false}
