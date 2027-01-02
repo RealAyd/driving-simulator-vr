@@ -1,6 +1,6 @@
 {
  "id": "louth-3",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 5.5,
  "known_roads": 52,
@@ -35,5 +35,15 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 1.7,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "87ecd79",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 14: laburnum-left-walker [traffic] 0.25 m: car traffic-9 at 111.4 s (-119.9, 114.4) heading 119 0.0 m/s (backing for traffic-23); the car (-121.3, 117.2) heading 330 1.9 m/s"
+  ]
+ }
 }
