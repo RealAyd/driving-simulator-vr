@@ -1,0 +1,16 @@
+{
+ "centre": "stornoway",
+ "scene": "stornoway-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   64.1,
+   -48
+  ]
+ ],
+ "left": [],
+ "minutes": 36,
+ "on": "2acc9c373"
+}
