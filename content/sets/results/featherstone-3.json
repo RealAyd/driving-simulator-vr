@@ -1,6 +1,6 @@
 {
  "id": "featherstone-3",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 5.4,
  "known_roads": 62,
@@ -35,5 +35,15 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 1.9,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "87ecd79",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 14: northwood-park-left [traffic] stands 47 s: 270.7 s (-76.3, 793.1) held by stop (waiting for northwood-park-left-car)"
+  ]
+ }
 }
