@@ -227,4 +227,12 @@ describe('the set builder',()=>{
     expect(as.status,as.stdout+as.stderr).toBe(1);expect(as.stdout).toMatch(/^(app|1|2): .* s, .* m off at \d+ mph/m);
     expect(clear.stdout,clear.stderr).toBe('app: nobody\n1: nobody\n2: nobody\n');expect(clear.status).toBe(0);
   },400_000);
+  it('sees who stands before what a question is about, practised by itself (Cookstown 2: a bus before the parked van), and nobody in a good one (Brentwood 2)',async()=>{
+    const {spawnSync}=await node('node:child_process'),{mkdtempSync,readFileSync}=await node('node:fs'),{tmpdir}=await node('node:os'),{join}=await node('node:path'),dir=mkdtempSync(join(tmpdir(),'straights-'));
+    const go=(set:string,name:string)=>{const r=spawnSync('node',['--max-old-space-size=2500','tools/centres/sets/straights.mjs',set,'--out',join(dir,name),'--patterns','2,5'],{encoding:'utf8'});return {status:r.status,said:r.stdout+r.stderr,lines:readFileSync(join(dir,name),'utf8') as string}};
+    // (In either of the two: with which pattern it comes changes with the traffic's rules.)
+    const wrong=go('tools/centres/sets/cases/cookstown-2.json','wrong');expect(wrong.status,wrong.said).toBe(1);
+    expect(wrong.lines).toMatch(/^FOUND cookstown-2 drum-meeting [25]: \[at a stand\] approach: meant on the move, asked at 0 mph, behind bus /m);expect(wrong.lines).toMatch(/^FOUND cookstown-2 drum-meeting [25]: \[hidden\] approach: bus \S+ stands before the parked van/m);
+    const good=go('brentwood-2','good');expect(good.lines).not.toMatch(/FOUND/);expect(good.status,good.said).toBe(0);
+  },400_000);
 });
