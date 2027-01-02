@@ -4,7 +4,7 @@ import {CHAPTERS} from '../../src/lessons/chapters';
 import {LESSONS} from '../../src/lessons/syllabus';
 import {EventLog} from '../../src/app/eventLog';
 import {motorwayOf} from '../../src/motorway/layout';
-import {MOTORWAY_SAYS,MotorwayCoach,type MotorwayLesson} from '../../src/motorway/coach';
+import {MOTORWAY_SAYS,MotorwayCoach,signalPlaces,type MotorwayLesson} from '../../src/motorway/coach';
 import {driveMotorway,motorwayPlace,type Wrong} from './motorwayDrive';
 
 // The motorway lessons, headless (tests/unit/motorwayDrive.ts): each thing the instructor looks for, noticed when it is done and
@@ -53,7 +53,7 @@ describe('what the instructor notices',()=>{
     const done=await driveMotorway(lesson,{seed:3,count}),not=await driveMotorway(lesson,{seed:3,count,wrong});
     expect(notes(done)).not.toMatch(bad);expect(notes(not)).toMatch(bad);
     // (What the car did was the learner's doing, not the steering's.)
-    expect(not.eased).toBeLessThan(.2);
+    expect(not.eased).toBe(0);
     if(good){expect(notes(done)).toMatch(good);expect(notes(not)).not.toMatch(good)}
   },60_000);
 
@@ -103,6 +103,26 @@ describe('what the instructor notices when the learner steers for themselves',()
     ['off the road',/Keep to the road/,()=>placed('leave',6,t=>({s:from+25*t,lat:road.left-road.shoulder-2,v:25})),()=>placed('leave',6,t=>({s:from+25*t,lat:l0,v:25}))]
   ];
   for(const [name,what,wrong,right] of CASES)it(name,()=>{expect(wrong().notes).toMatch(what);expect(right().notes).not.toMatch(what)});
+  it('over the limit: marked once each time, with how fast; not at 70, nor within the margin',()=>{
+    const MPH=1/2.237,told=(r:{said:string[]})=>r.said.filter(t=>/^Check your speed/.test(t)).length,at=(mph:(t:number)=>number,lesson:MotorwayLesson='leave',s0=from)=>placed(lesson,30,t=>({s:s0+30*t,lat:l0,v:mph(t)*MPH}));
+    for(const ok of [68,70,72.5]){const r=at(()=>ok);expect(r.notes,`${ok}`).not.toMatch(/speed limit/);expect(told(r)).toBe(0)}
+    // (For a moment only: not marked.)
+    expect(at(t=>t>10&&t<11.5?76:70).notes).not.toMatch(/speed limit/);
+    const once=at(t=>t>5?84:70);expect(once.notes).toMatch(/Keep to the speed limit \(70 mph\): you reached 84 mph\./);expect(told(once)).toBe(1);
+    const twice=at(t=>t>5&&t<12||t>18?80:69);expect(twice.notes).toMatch(/you reached 80 mph \(2 times over it\)/);expect(told(twice)).toBe(2);
+    // Under the signs for 50: 52 is not marked, 58 is.
+    const zone=signalPlaces(road)[0]+20;
+    expect(at(()=>52,'drive',zone).notes).not.toMatch(/speed limit/);expect(at(()=>58,'drive',zone).notes).toMatch(/Keep to the speed limit \(50 mph\): you reached 58 mph/);
+  });
+  it('the accelerator held down the whole way: well over 70, marked for it, on the road to the end; into whoever is ahead is a collision',async()=>{
+    for(const lesson of LESSON)for(const count of [0,16]){
+      const r=await driveMotorway(lesson,{seed:3,count,wrong:{flat:true}}),where=`${lesson} ${count}`;
+      expect(r.topMph,where).toBeGreaterThan(85);expect(notes(r),where).toMatch(/Keep to the speed limit \(70 mph\): you reached (8|9)\d mph/);expect(r.bumps,where).toEqual([]);
+      expect(r.finished,where).toBe(r.hits.length?'collision':'completed');if(!count)expect(r.hits,where).toEqual([]);
+      // (Far too fast at the top of the slip road off: over the line, and ended there.)
+      expect(r.offRoad,where).toBeLessThan(.3);if(lesson==='leave'&&!count)expect(notes(r)).toMatch(/Slow down more on the slip road/);
+    }
+  },60_000);
   it('a collision ends the lesson, and is said first',()=>{
     let time=0,how='';const events=new EventLog(()=>time),coach=new MotorwayCoach({road,lesson:'join',events,now:()=>time,say:()=>{},finish:h=>{how=h},traffic:null,learner:()=>{const p=road.driven.point(from,l0);return {pose:{position:{x:p.x,y:0,z:p.z},heading:p.heading},speed:20,indicator:'off'}}});
     for(;time<8;time+=1/60){if(Math.abs(time-2)<1/120)events.emit('vehicle.collision',{obstacleId:'x',speed:20});coach.fixedUpdate(1/60)}

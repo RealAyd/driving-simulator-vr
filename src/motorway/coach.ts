@@ -110,7 +110,7 @@ export class MotorwayCoach implements SimModule{
   reset():void{
     this.looks=[];this.said.clear();this.good=[];this.improve.clear();this.apart=[];this.lastSaid=-99;this.moved=false;this.signal='off';this.signalAt=null;this.change=null;
     this.joined=null;this.earlyOut=this.left=this.missed=false;this.held.clear();this.lead=null;this.passed=this.overtook=this.out=false;
-    this.signed=this.signJudged=this.closedSeen=this.ended=false;this.slowest=Infinity;this.slowedFor=false;this.finishing=null;this.crashed=false;this.rightOf=null;this.undertakings=0;this.asked=null;this.junctions=0;this.lastChange=null;this.watched=null;this.lastWhat='';this.close=false;this.opened=false;this.slipJudged=false;this.slipSlow=true;this.gapClear=false;this.passedAt=0;
+    this.signed=this.signJudged=this.closedSeen=this.ended=false;this.slowest=Infinity;this.slowedFor=false;this.finishing=null;this.crashed=false;this.rightOf=null;this.undertakings=0;this.asked=null;this.junctions=0;this.lastChange=null;this.fast=null;this.sped.clear();this.watched=null;this.lastWhat='';this.close=false;this.opened=false;this.slipJudged=false;this.slipSlow=true;this.gapClear=false;this.passedAt=0;
     this.begun=this.input.now();this.s=0;this.lane=-1;this.part=null;
     const last=this.input.events.events.at(-1);this.lastEvent=last?Number(last.id.slice(3)):0;
     this.find();
@@ -249,7 +249,18 @@ export class MotorwayCoach implements SimModule{
   private always(now:number,speed:number):void{
     const road=this.input.road,on=this.joined!==null&&!this.left,zone=this.signals,inZone=!!zone&&this.s>zone.from&&this.s<zone.to;
     const limit=inZone?SIGNAL_LIMIT:road.place.speedLimitMph;
-    if(this.lasting('fast',speed>(limit+(inZone&&this.s<zone!.from+120?8:3))*MPH,1.5)){const c=CORRECTIONS['speed-limit']!('minor',limit);this.correct(`speed-${limit}`,c.say,c.lesson)}
+    // Over the limit: a fault as the marking has it everywhere (mockTest.ts: more than 3 mph over for more than 2 s, and the same one
+    // until the car is back within 1). Nothing holds the car; it is said once each time, and how fast it got is in the report.
+    const over=mph(speed)-limit;
+    if(this.fast&&(over<1||this.fast.limit!==limit))this.fast=null;
+    if(over>3){
+      this.fast??={since:now,limit,worst:0,told:false};this.fast.worst=Math.max(this.fast.worst,mph(speed));
+      if(now-this.fast.since>2){
+        const was=this.sped.get(limit)??{count:0,worst:0};
+        if(!this.fast.told){this.fast.told=true;was.count++;this.say(CORRECTIONS['speed-limit']!('minor',limit).say)}
+        was.worst=Math.max(was.worst,this.fast.worst);this.sped.set(limit,was);
+      }
+    }
     if(inZone&&this.lasting('closed',this.lane===zone!.closed[0]&&this.lat>road.right-road.lane+.3,.6))this.correct('red-x',MOTORWAY_SAYS.redX,'never drive in a lane under a red X');
     if(this.lasting('shoulder',this.part==='shoulder'&&this.moved&&this.s>road.join.nose-200,1))this.correct('hard-shoulder',MOTORWAY_SAYS.hard,'keep off the hard shoulder: it is for emergencies only');
     if(this.lasting('off',this.part===null&&this.moved&&this.s>road.join.start&&this.s<road.leave.end-5,.8)){
@@ -300,6 +311,8 @@ export class MotorwayCoach implements SimModule{
     if(s>j.end-75&&l.speed>3)this.prompt('ending',MOTORWAY_SAYS.ending,()=>this.joined!==null);
   }
   private gapClear=false;
+  /** Over the limit now, and the times it has been, by limit. */
+  private fast:{since:number;limit:number;worst:number;told:boolean}|null=null;private sped=new Map<number,{count:number;worst:number}>();
 
   private staying(now:number,l:{speed:number}):void{
     if(this.lane>0&&!this.earlyOut&&now-this.joined!<20){this.earlyOut=true;this.workOn('stay in the left lane after joining until you are used to the speed');this.say(MOTORWAY_SAYS.early)}
@@ -384,12 +397,13 @@ export class MotorwayCoach implements SimModule{
       else this.workOn('slow down more on the slip road before you reach the end');
       if(this.signal==='left'&&this.signalMark()==='good')this.praise('Signalled at the 300 yard marker.');
       if(!ok)this.say('Next time, slow down more on the slip road before you reach the end.');
-      this.over();
+      this.over(l.speed>LINE_SPEED);
     }
   }
   private opened=false;private slipJudged=false;private slipSlow=true;
 
-  private over():void{if(this.finishing===null){this.finishing=this.input.now()+5;this.say(MOTORWAY_SAYS.over)}}
+  /** `soon`: at once, or nearly: far too fast at the line, the car would be across the road there and into the trees. */
+  private over(soon=false):void{if(this.finishing===null){this.finishing=this.input.now()+(soon?.4:5);this.say(MOTORWAY_SAYS.over)}}
 
   /** The steps for what is coming up, ticked as they are done (as the streets' instructor shows them). */
   routine():RoutineStep[]|null{
@@ -421,12 +435,13 @@ export class MotorwayCoach implements SimModule{
   /** What went well, less what also went wrong. */
   private get praised(){return this.good.filter(g=>!(this.close&&g.startsWith('A two-second gap')))}
   notes():string[]{
+    const sped=[...this.sped].map(([limit,w])=>`${IMPROVE}Keep to the speed limit (${limit} mph): you reached ${Math.round(w.worst)} mph${w.count>1?` (${w.count} times over it)`:''}.`);
     const work=[...this.improve].sort(([,a],[,b])=>Number(b.safety)-Number(a.safety)||b.count-a.count).map(([line,w])=>`${IMPROVE}${line}${w.count>1?` (${w.count} times)`:''}.`);
-    const out=[...work,...this.praised,...this.apart];
+    const out=[...sped,...work,...this.praised,...this.apart];
     if(!out.length)out.push(`${INFO}The lesson ended before the motorway was reached.`);
     return out;
   }
-  get counts(){return {manoeuvres:this.junctions,good:this.praised.length,improve:this.improve.size}}
+  get counts(){return {manoeuvres:this.junctions,good:this.praised.length,improve:this.improve.size+this.sped.size}}
   /** Diagnostics: where the lesson stands. */
   get state(){return {s:this.s,lane:this.lane,lat:this.lat,part:this.part,joined:this.joined!==null,joinedS:this.joinedS,lead:this.lead,passed:this.passed,overtook:this.overtook,out:this.out,left:this.left,missed:this.missed,undertakings:this.undertakings,slowest:this.slowest,clear:this.gapClear}}
   dispose():void{}

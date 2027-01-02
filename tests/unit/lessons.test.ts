@@ -21,8 +21,8 @@ const plan=(id:string)=>{const l=lesson(id);return planLesson(net,l,goodmayes,st
 
 describe('lessons: routes chosen for the topic',()=>{
   it('fourteen lessons (eleven on the streets, the last of them the manoeuvres; then three on a motorway), numbered in order, each with a briefing and the Highway Code rules',()=>{
-    expect(LESSONS.map(l=>l.number)).toEqual([1,2,3,4,5,6,7,8,9,10,11,12,13,14]);
-    expect(LESSONS.filter(l=>l.motorway).map(l=>l.number)).toEqual([12,13,14]);
+    expect(LESSONS.map(l=>l.number)).toEqual([1,2,3,4,5,6,7,8,9,10,11,15,16,17]);
+    expect(LESSONS.filter(l=>l.motorway).map(l=>l.number)).toEqual([15,16,17]);
     expect(LESSONS.filter(l=>!l.motorway).at(-1)!.manoeuvres).toEqual(['emergency-stop','pull-up-right','parallel-park']);
     for(const l of LESSONS){expect(l.briefing.length).toBeGreaterThan(0);expect(l.steps.length).toBeGreaterThan(2);expect(l.say.split(' ').length).toBeLessThan(25);expect(l.rules).toMatch(/Highway Code/)}
   });

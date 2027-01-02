@@ -5,7 +5,7 @@ import {motorwayOf} from '../../src/motorway/layout';
 import {MotorwayTraffic} from '../../src/motorway/traffic';
 import {MotorwayAssist} from '../../src/motorway/steering';
 import {MotorwayCoach,startOf,type MotorwayLesson} from '../../src/motorway/coach';
-import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
+import {MOTORWAY_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {boxesOverlap,type Box} from '../../src/world/obstacles';
 
 /**
@@ -20,12 +20,14 @@ export interface Wrong{
   brakeEarly?:number;
   /** Not slowing on the slip road off. */
   fastOff?:boolean;
+  /** The accelerator held down the whole way. */
+  flat?:boolean;
   neverOvertake?:boolean;staysOut?:boolean;closedLane?:boolean;ignoresSigns?:boolean;missExit?:boolean;tailgates?:boolean;
   /** Out of the left lane straight after joining. */
   outAtOnce?:boolean;lateSignal?:boolean;keepsSignal?:boolean;
 }
 export interface MotorwayRun{finished:string|null;seconds:number;said:Array<{at:number;s:number;text:string}>;notes:string[];counts:{manoeuvres:number;good:number;improve:number};
-  hits:string[];bumps:string[];forced:number;joinMph:number|null;minGap:number;offRoad:number;/** The most the assisted steering braked for a bend. */eased:number;lanes:number[];state:MotorwayCoach['state'];ticks:string[]}
+  hits:string[];bumps:string[];forced:number;joinMph:number|null;/** Fastest (mph), how far from its line across the steering let it get (metres), and the speed where the joining lane begins. */topMph:number;noseMph:number;minGap:number;offRoad:number;/** The most the assisted steering braked for a bend. */eased:number;lanes:number[];state:MotorwayCoach['state'];ticks:string[]}
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
 let place:Location|null=null;
@@ -45,15 +47,15 @@ export async function driveMotorway(lesson:MotorwayLesson,o:{seed?:number;count?
   let car:VehicleState={position:{...from.pose.position},heading:from.pose.heading,speed:from.speed,steerAngle:0};
   const pose=():Pose=>({position:car.position,heading:car.heading}),learner=()=>({pose:pose(),speed:car.speed,indicator});
   const traffic=(o.count??16)>0?new MotorwayTraffic(road,{count:o.count??16,seed:o.seed??1,learner,signals:()=>coach?.signals??null}):null;
-  const assist=new MotorwayAssist(road,LEARNER_CAR,from.pose);
+  const assist=new MotorwayAssist(road,MOTORWAY_CAR,from.pose);
   const said:MotorwayRun['said']=[];
   const coach:MotorwayCoach=new MotorwayCoach({road,lesson,events,now:()=>time,learner,traffic,say:text=>said.push({at:time,s:coach?.state.s??0,text}),finish:how=>{finished=how},reminders:o.reminders??true});
-  const run:MotorwayRun={finished,seconds:0,said,notes:[],counts:coach.counts,hits:[],bumps:[],forced:0,joinMph:null,minGap:Infinity,offRoad:0,eased:0,lanes:[],state:coach.state,ticks:[]};
+  const run:MotorwayRun={finished,seconds:0,said,notes:[],counts:coach.counts,hits:[],bumps:[],forced:0,joinMph:null,topMph:0,noseMph:0,minGap:Infinity,offRoad:0,eased:0,lanes:[],state:coach.state,ticks:[]};
   const look=(target:string)=>events.emit('observation.dwell',{target,seconds:.4});
   let press=0,pressed=0,plan=null as Plan|null,quiet=0;const hit=new Set<string>();
   /** Mirrors, signal, a look, then over when it is clear. */
   const change=(side:'left'|'right',go:()=>boolean)=>{if(!plan&&time>quiet)plan={side,go,at:time,step:0}};
-  const clear=(lane:number)=>{const b=traffic?.beside(coach.state.s,lane);return !b||(!b.ahead||b.ahead.gap>Math.max(9,car.speed*.8+(car.speed-b.ahead.v)*4))&&(!b.behind||b.behind.gap>Math.max(9,b.behind.v*.6+(b.behind.v-car.speed)*5))};
+  const clear=(lane:number)=>{const b=traffic?.beside(coach.state.s,lane);return !b||(!b.ahead||b.ahead.gap>Math.max(9,car.speed*.8+(car.speed-b.ahead.v)*4))&&(!b.behind||b.behind.gap>Math.max(9,b.behind.v*.6+(b.behind.v-car.speed)*7))};
   while(!finished&&time<(o.limit??420)){
     const st=coach.state,{join:j,leave:v}=road,zone=coach.signals;
     // ---- What to do next ----
@@ -82,7 +84,7 @@ export async function driveMotorway(lesson:MotorwayLesson,o:{seed?:number;count?
     if(time-pressed>.3)press=0;
     const over=assist.press(press,pose(),car.speed);void over;
     // ---- The pedals: up to the limit, two seconds behind, slower for the slip road off ----
-    let want=Math.min(68,wrong.slow??99)*MPH;
+    let want=Math.min(70,wrong.slow??99)*MPH;
     if(zone&&st.s>zone.from-250&&st.s<zone.to&&!wrong.ignoresSigns)want=Math.min(want,48.5*MPH);
     if(wrong.brakeEarly&&lesson==='leave'&&!st.left&&st.s>v.taper-400)want=wrong.brakeEarly*MPH;
     const p=pose().position,off=st.left?road.off.find(p.x,p.z,undefined,30):null;
@@ -98,10 +100,12 @@ export async function driveMotorway(lesson:MotorwayLesson,o:{seed?:number;count?
     if(beside&&beside.gap<30&&beside.v>20)want=Math.min(want,beside.v-1);
     let pull=(want-car.speed)*.6;
     for(const x of a){run.minGap=Math.min(run.minGap,x!.gap);const time2=wrong.tailgates?.8:2.1;pull=Math.min(pull,(x!.v-car.speed)*.55+(x!.gap-3-car.speed*time2)*.07)}
-    const throttle=pull>0?Math.min(1,Math.max(0,pull/Math.max(.25,2.6*(1-car.speed/31.3))+.12)):pull>-.3?.1:0,brake=pull<-.35?Math.min(1,(-pull-.35)/7.5):0;
-    // (The assisted steering eases off for a bend too, as in main.ts.)
-    const eased=assist.brakeFor(pose(),car.speed);run.eased=Math.max(run.eased,eased);
-    car=stepVehicle(car,{throttle:brake||eased?0:throttle,brake:Math.max(brake,eased),steer:assist.steer({...pose(),steerAngle:car.steerAngle} as Pose,car.speed)},LEARNER_CAR,DT);
+    if(wrong.flat)pull=99;
+    const throttle=pull>0?Math.min(1,pull/(MOTORWAY_CAR.acceleration*(1-car.speed/MOTORWAY_CAR.maxSpeed))):0,brake=pull<-.35?Math.min(1,(-pull-.35)/MOTORWAY_CAR.brakeDeceleration):0;
+    // (The assisted steering eases off for a bend in the streets, as in main.ts: here it never may.)
+    const eased=assist.brakeFor();run.eased=Math.max(run.eased,eased);
+    car=stepVehicle(car,{throttle:brake||eased?0:throttle,brake:Math.max(brake,eased),steer:assist.steer({...pose(),steerAngle:car.steerAngle} as Pose,car.speed)},MOTORWAY_CAR,DT);
+    run.topMph=Math.max(run.topMph,car.speed/MPH);if(st.s<j.nose)run.noseMph=car.speed/MPH;
     traffic?.fixedUpdate(DT);time+=DT;const before=coach.state.joined;coach.fixedUpdate(DT);
     if(!before&&coach.state.joined)run.joinMph=car.speed*2.237;
     const lane=coach.state.lane;if(run.lanes.at(-1)!==lane)run.lanes.push(lane);
@@ -132,8 +136,8 @@ export function drivenWell(lesson:MotorwayLesson):void{
         expect(r.offRoad,where).toBe(0);
         expect(r.notes.filter(n=>n.startsWith('To improve')),where).toEqual([]);
         if(lesson==='leave')expect(r.state.left,where).toBe(true);else expect(r.joinMph!,where).toBeGreaterThan(48);
-        // (At the traffic's speed: the steering never holds the car back for a bend that is not there.)
-        expect(r.eased,where).toBeLessThan(.2);
+        // (How fast is the learner's doing: the steering never slows the car; and at 70 nothing is marked.)
+        expect(r.eased,where).toBe(0);expect(r.topMph,where).toBeGreaterThan(65);expect(r.topMph,where).toBeLessThan(71);
         if(lesson==='drive')expect(r.state.overtook,where).toBe(true);
       }
     },120_000);

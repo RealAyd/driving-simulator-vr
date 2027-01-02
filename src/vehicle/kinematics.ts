@@ -44,6 +44,20 @@ export const LEARNER_CAR:Readonly<VehicleParams>=Object.freeze({
   maxLateralAccel:4.5
 });
 
+/**
+ * The learner's car in the motorway lessons, and nowhere else (the owner's decision, 2 January 2027: it gets to 70 there and can go
+ * past it, which is the learner's fault to make). About 12 s from rest to 60 mph, between a small car of 75 hp (13 to 15 s) and
+ * one of 100 hp (10 to 11 s), and 70 in about 16; its pull fades towards 98 mph, not 70. Full braking from 70 takes the Highway
+ * Code's 75 m (rule 126), and full steering at speed is a firm change of lane, not a swerve.
+ */
+export const MOTORWAY_CAR:Readonly<VehicleParams>=Object.freeze({
+  ...LEARNER_CAR,
+  maxSpeed:44,              // 98 mph
+  acceleration:3.45,
+  brakeDeceleration:6.53,
+  maxLateralAccel:3
+});
+
 export interface VehicleState{
   position:Vec3;
   heading:Radians;

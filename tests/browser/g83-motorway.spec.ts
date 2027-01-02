@@ -62,7 +62,7 @@ test('G83: joining a motorway: down the slip road, over in a gap, and the report
   await feet.stop();
   await expect(page.locator('#results-title')).toHaveText('Joining a motorway');
   const r=await read(page,'result()');
-  expect(r.outcome).toBe('completed');expect(r.lesson).toMatchObject({number:12,junctions:1});
+  expect(r.outcome).toBe('completed');expect(r.lesson).toMatchObject({number:15,junctions:1});
   expect(r.notes.join('\n')).toMatch(/Stayed in the left lane after joining/);expect(r.notes.join('\n')).toMatch(/Joining the motorway: mirrors, signal and a safe gap/);
   await page.screenshot({path:testInfo.outputPath('g83-report.png')});
   // Done: ticked in its chapter.
@@ -84,6 +84,31 @@ test('G83: driving on a motorway: the lane signals are up, and are not there in 
   await expect(page.locator('#screen-results')).toBeVisible({timeout:30_000});
   await open(page,0);await start(page);
   expect(await up()).toBe(false);
+  // The car of these lessons goes past 70; the one of every other drive is as it was.
+  const top=()=>page.evaluate(()=>(window as any).__drivingPractice.stillScene().vehicle.params.maxSpeed);
+  expect(await top()).toBeGreaterThan(40);
+  await page.click('#hud-pause');await page.click('#end-button');
+  await expect(page.locator('#screen-results')).toBeVisible({timeout:30_000});
+  // (On from the results, the page as it is: nothing of it stays on.)
+  await page.click('#menu-button');await expect(page.locator('#screen-start')).toBeVisible();
+  await page.evaluate(()=>{const b=document.getElementById('exercise-back');if(b?.offsetParent)b.click()});
+  await page.click('[data-tab=learn]');await page.locator('#chapter-list .learn-row').first().click();await page.locator('#chapter-items .learn-row').first().click();
+  await expect(page.locator('#exercise-title')).toHaveText('Moving off and stopping',{timeout:90_000});await start(page);
+  expect(await top()).toBe(31.3);await expect(page.locator('#steer-buttons')).toBeHidden();
+});
+
+test('G83: over 70 with the accelerator held: said once, shown, and in the report',async({page},testInfo)=>{
+  test.setTimeout(240_000);
+  await open(page,2);await start(page);
+  await page.keyboard.down('KeyW');
+  await until(page,'v.speed*2.237>78');
+  await expect(page.locator('#hud-task')).toContainText('Check your speed: the limit here is 70.',{timeout:20_000});
+  await expect(page.locator('#hud-limit')).toHaveClass(/over/);
+  await page.screenshot({path:testInfo.outputPath('g83-speeding.png')});
+  await page.keyboard.up('KeyW');
+  await page.click('#hud-pause');await page.click('#end-button');
+  await expect(page.locator('#screen-results')).toBeVisible({timeout:30_000});
+  expect((await read(page,'result()')).notes.join('\n')).toMatch(/Keep to the speed limit \(70 mph\): you reached (7|8|9)\d mph/);
 });
 
 test('G83: leaving a motorway: begun on the way at 60, off at the exit, and down to the line',async({page},testInfo)=>{
