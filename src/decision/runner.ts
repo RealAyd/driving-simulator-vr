@@ -371,7 +371,7 @@ const BUS_SPEED=6.3,BY_BUS=9;
 /** Going on by itself once the lights are green and the way is clear, the driver looks right, then left, each this long (seconds). */
 const LOOK_EACH=.8;
 /** A signal given no later than this past a turn, or off no sooner than this before it, is the one for it (metres); a road the question calls straight on bends no further than this (radians). */
-const TURN_NEAR=10,ENDS_BY=3,BENDS_ON=1;
+const TURN_NEAR=10,ENDS_BY=3,BENDS_ON=1,CHANGES_BY=1;
 /** Whether a question has the signal among its answers. */
 const asksSignal=(q:Stage):boolean=>q.buttons.some(b=>ACTION_SIGNAL[b]!==undefined);
 /** Turning at lights that change too late for a question to ask for the signal, the car gives it this far before the line (metres). */
@@ -627,10 +627,13 @@ export class DecisionRunner{
       if((t.by<BENDS_ON||t.unsaid)&&spans.some(c=>c.ahead&&c.from-TURN_NEAR<=t.at&&c.to+TURN_NEAR>=t.at))return [];
       // (Off by the next question that asks for a signal, or says to follow the road ahead. Boston 1, the zebra as the bend ends.)
       const before=[...answers,...rings.filter(r=>r.side!==t.side&&(r.on===undefined||r.on<t.at))].filter(a=>a.from<t.at).map(a=>a.to);
-      const from=Math.max(t.from,...before),to=Math.min(t.to,...[...asks,...ahead].filter(a=>a>t.at));
+      // (Another turn the other way straight after: its own signal is on as the car begins it. Camborne 2.)
+      const next=turns.find(u=>u.side!==t.side&&u.at>t.at),close=turns.some(u=>u.side!==t.side&&u.at<t.at&&u.to>t.at-CHANGES_BY);
+      const from=Math.max(close?Math.min(t.from,t.at-CHANGES_BY):t.from,...before),to=Math.min(t.to,...[...asks,...ahead].filter(a=>a>t.at),...next?[Math.max(t.at,next.at-CHANGES_BY)]:[]);
       return from<to?[{from,to,side:t.side,turn:t.at}]:[];
     });
-    return [...rings,...own];
+    // (A turn the other way just before a roundabout: its signal first, and the roundabout's as the car comes out of it. Luton 3.)
+    return [...rings.map(r=>({...r,from:Math.max(r.from,...own.filter(t=>r.on!==undefined&&t.side!==r.side&&t.turn>r.from&&t.turn<r.on).map(t=>Math.min(t.to,Math.max(t.turn,r.on!-TURN_NEAR))))})),...own];
   }
 
   /** Path metres of a route point: placed in route order (placeRoutePoints), any other point by its nearest. */
@@ -2681,7 +2684,12 @@ export class DecisionRunner{
     if(c.selfCancel===false)return null;
     // (Out round a bus: once the car is beside it.)
     const bus=c.passes&&this.route.actors.find(a=>a.id===c.passes);
-    if(bus)return this.s(bus.path[0]!);
+    if(bus){
+      // (Beside it on this pass: the way may come by that stop again, straight through where the bus stood. York 3, Newport 2.)
+      const p=bus.path[0]!,far=(s:number)=>{const q=this.assist.pointAt(s);return Math.hypot(q.x-p.x,q.z-p.z)},end=Math.max(this.s(c.endAt),this.s(c.quietUntil??c.endAt));
+      let best=this.s(c.place[stage]!.pause.at);for(let s=best;s<=end;s+=.5)if(far(s)<far(best))best=s;
+      return best;
+    }
     const from=this.s(c.place[stage]!.pause.at),to=this.s(c.endAt),ring=this.rings.find(r=>r.off>from&&r.on<to);
     const turned=c.turn?signalOffAt(s=>this.assist.pointAt(s),from,to,c.turn,/^moving off/i.test(c.title)):null;
     return ring&&(turned===null||turned>ring.on)?ring.off+LEAVE_OFF:turned??to;

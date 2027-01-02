@@ -88,7 +88,7 @@
       "quiet": [[-91,-278,14],[-78,-306,22],[-124,-205,16]],
       "place": {"approach":{"pause":["stop",-91,-277.7],"when":["lower-monk-right-cyclist",-78.3,-305.9],"frame":[-10,40,-4],"state":"Waiting to turn right into Lower Monk Street."},"clear":{"pause":["stop",-91,-277.7],"when":["lower-monk-right-cyclist",-86.9,-278.2],"frame":[40,32],"state":"Still waiting to turn right."}},
       "like": "bradford-thornbury-1/rushton-right",
-      "names": {"Leeds Road":"Hereford Road","Lower Rushton Road":"Lower Monk Street"}},
+      "names": {"Leeds Road":"Monk Street","Lower Rushton Road":"Lower Monk Street"}},
     {"id": "park-lights",
       "title": "Pedestrian crossing",
       "where": "Hereford Road, the lights at Park Road",
