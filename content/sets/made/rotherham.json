@@ -2,10 +2,15 @@
  "centre": "rotherham",
  "scene": "rotherham-route-1",
  "had": 1,
- "made": 2,
+ "made": 1,
  "sevens": 0,
  "cars": [],
- "left": [],
+ "left": [
+  {
+   "set": "rotherham-2",
+   "why": "practised by itself, greasbrough-pull-up comes after 77 s (pattern app) and 73 s (2)"
+  }
+ ],
  "minutes": 31,
  "on": "50407c0bc"
 }

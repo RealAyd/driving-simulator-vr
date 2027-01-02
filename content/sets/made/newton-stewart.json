@@ -2,7 +2,7 @@
  "centre": "newton-stewart",
  "scene": "newton-stewart-route-1",
  "had": 1,
- "made": 2,
+ "made": 1,
  "sevens": 0,
  "cars": [
   [
@@ -10,7 +10,12 @@
    -370.6
   ]
  ],
- "left": [],
+ "left": [
+  {
+   "set": "newton-stewart-3",
+   "why": "practised by itself, st-couans-pull-up comes after 74 s (pattern 5)"
+  }
+ ],
  "minutes": 27,
  "on": "2acc9c373"
 }

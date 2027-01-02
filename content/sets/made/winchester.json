@@ -2,10 +2,15 @@
  "centre": "winchester",
  "scene": "winchester-route-1",
  "had": 1,
- "made": 2,
+ "made": 1,
  "sevens": 0,
  "cars": [],
- "left": [],
+ "left": [
+  {
+   "set": "winchester-2",
+   "why": "driven again on 9af3ccec3: pattern 14: saint-james-left [traffic] approach: traffic-9 (181, -296) in its junction | pattern 4: saint-james-left [traffic] approach: traffic-13 (181, -296) in its junction"
+  }
+ ],
  "minutes": 56,
  "on": "2acc9c373"
 }

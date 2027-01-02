@@ -2,7 +2,7 @@
  "centre": "luton",
  "scene": "luton-route-1",
  "had": 1,
- "made": 2,
+ "made": 1,
  "sevens": 0,
  "cars": [
   [
@@ -22,6 +22,10 @@
      ]
     }
    ]
+  },
+  {
+   "set": "luton-3",
+   "why": "driven again on 9af3ccec3: pattern 4: latimer-right [traffic] stands 47 s: 348.6 s (500.1, 217.1) held by stop (waiting for latimer-right-car); 2 cars parked just past a junction on Latimer Road, with room for one beside"
   }
  ],
  "minutes": 77,

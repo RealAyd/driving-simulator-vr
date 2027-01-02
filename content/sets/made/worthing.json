@@ -2,7 +2,7 @@
  "centre": "worthing",
  "scene": "worthing-route-1",
  "had": 1,
- "made": 2,
+ "made": 1,
  "sevens": 0,
  "cars": [
   [
@@ -18,7 +18,12 @@
    123.9
   ]
  ],
- "left": [],
+ "left": [
+  {
+   "set": "worthing-3",
+   "why": "driven again on 9af3ccec3: pattern 4: goring-meeting [pause] approach: at 0.00 m/s | pattern 4: goring-meeting [traffic] approach: bus traffic-0 in front, 4 m on in its junction"
+  }
+ ],
  "minutes": 48,
  "on": "50407c0bc"
 }

@@ -2,7 +2,7 @@
  "centre": "scarborough",
  "scene": "scarborough-route-1",
  "had": 1,
- "made": 2,
+ "made": 1,
  "sevens": 1,
  "cars": [],
  "left": [
@@ -13,6 +13,10 @@
   {
    "set": "scarborough-3",
    "why": "looked at: pulls up on, and names, a road the map calls by a racing circuit's name (Start/Finish Straight)"
+  },
+  {
+   "set": "scarborough-2",
+   "why": "driven again on 9af3ccec3: pattern 14: lismore-lights [at go] clear: car traffic-8 on its way in 4.1 s, 44.3 m off at 25 mph p(70.3,35.9), not seen by the app"
   }
  ],
  "minutes": 26,
