@@ -74,18 +74,17 @@ Branch `claude/realism-next-5`, head `28768aeb3`. Not on staging, not live. It h
 waits and fewer knots between other cars, busier streets, right-turning cars that judge the learner's speed, six
 centres moved to their right addresses, faster opening, a drive on a phone starting 2 to 2.5 s sooner, one more set.
 
-Approved by the owner for this version but **not yet joined**:
+Joined on 2 January 2027, on `claude/blissful-cerf-mtp4uo` (this branch goes on from `claude/realism-next-5`): Morden 1 and Heckmondwike 1
+(their known-road figures are 49 % and 47 %), the 26 right turns at lights, and the closer camera in questions about people on foot.
 
-1. Two sets just under the 50 % known-roads bar, allowed by name: Morden 1 (`375cbd300`) and Heckmondwike 1
-   (`5c8624d7f`), both on `claude/ten-02`.
-2. Right turns at lights in 26 places: `claude/looks-q2` at `776ff696d` (the turns only).
-3. A closer camera in questions about people on foot: four commits of `claude/looks-framing`, in order
-   `54d2f1cc6`, `d7ebd8853`, `7b3d663f5`, `5b19695ad`. Take out the word TRIAL.
+**More sets at the centres with one** (the owner, 2 January 2027: two more each; centres with five or six are left alone). 204 centres have one set on
+offer; 201 are being done, on `claude/two-more-1` to `-8` (`tools/centres/sets/BRIEF.md`, "Two more at the centres with one"). Left out: East Kilbride,
+Hastings and Warwick, whose maps are too small or in the wrong place. They are made on `50407c0bc` and have to be driven again once the traffic's rules are final.
 
 Ready after those, each to be tried on the bench first: the lane-shift fix `358d87a4e`; the cure for cars that
 vanish `18ee38d7e`; right turns and the queue rule `180308ae6`, `61c4963f0`, `3acf598f7`, `7a801b48b`, `e71b98761`;
-Dudley `6a64b56dc`; room beyond a junction `074e1b9e5`; right turns in sets `9f1b1f1c6`; parked cars `8265a9b4c`;
-213 more signal crossings `63277e490`.
+Dudley `6a64b56dc`; room beyond a junction `074e1b9e5`; right turns in sets `9f1b1f1c6`; parked cars `8265a9b4c`.
+(The 213 signal crossings of `63277e490` are in already.)
 
 **Never merge a helper branch whole. Pick the named commits.** Many commits on those branches were tried and dropped.
 
@@ -139,8 +138,8 @@ unit suite, the browser suite, and a round of pictures looked at by eye.
 ## 7. What is next
 
 1. Hear from the owner on the parallel parking crash.
-2. When the owner says to restart work: join the three approved changes (section 4), then the ready list, a few
-   at a time, bench between each.
+2. The ready list (section 4), by the bench, then the new sets of `claude/two-more-*`: driven again on that commit, then joined
+   (`tools/centres/sets/gather.mjs`).
 3. Mend the red test, run the full suite on the new head, then drives, browser tests and pictures.
 4. Staging, the owner's look, and only then the owner's yes for live.
 5. Later, each needing the owner's word: how the learner's car drives; the centre-list questions in section 6;
