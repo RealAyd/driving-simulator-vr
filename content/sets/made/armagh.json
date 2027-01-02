@@ -1,0 +1,26 @@
+{
+ "centre": "armagh",
+ "scene": "armagh-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 2,
+ "cars": [],
+ "left": [
+  {
+   "set": "armagh-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "solidWays",
+     "what": [
+      "barrack-hill-bus-car: parked-vehicle route-parked-0: 0.81 m, 230 to 230 m along",
+      "× armagh-2 3749ms",
+      "AssertionError: expected [ Array(1) ] to deeply equal []"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 46,
+ "on": "2acc9c373"
+}
