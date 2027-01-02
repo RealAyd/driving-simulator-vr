@@ -5,7 +5,12 @@
  "made": 2,
  "sevens": 2,
  "cars": [],
- "left": [],
+ "left": [
+  {
+   "set": "chester-2",
+   "why": "driven again on the final commit: pattern 14, dunkirk-meeting, 47 s and more behind an oncoming queue; with the road kept clear asked at 1.5 m/s with the other car 4 m from its place (one cure tried)"
+  }
+ ],
  "minutes": 55,
  "on": "50407c0bc"
 }
