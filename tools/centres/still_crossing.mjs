@@ -9,14 +9,17 @@
 import fs from 'node:fs';
 import {engine} from './draft/lib.mjs';
 const flag=n=>process.argv.includes(n),fresh=new Set(process.argv.slice(2).filter(a=>!a.startsWith('--')));
+/** Off an island on the way over, the lights stay red until they step out the second time, and so long after (seconds; runner.ts redNow): by more than BY (metres) past the
+ * car's way by then, they are gone. */
+const GREEN_AFTER=2,BY=1;
 /** Metres: at the car's own line, at most this far past it; walked in the road by the time they are in front of the car, at least; and this
  * far short of the middle of its way there; and no further from a marked crossing. */
 const AT_LINE=14,WALKED=3.2,SHORT=.4,CROSSING=8;
-const E=await engine(),{atRed}=await E.L('/src/decision/routes/index.ts'),{Way}=await E.L('/src/decision/stopLines.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{samples}=await E.L('/src/decision/gap.ts'),{STILL_CROSSING}=await E.L('/src/decision/stillCrossingAt.ts'),{surfaceAt,sampleRoad,roadHalfWidth}=await E.L('/src/world/roadGeometry.ts');
+const E=await engine(),{atRed}=await E.L('/src/decision/routes/index.ts'),{Way}=await E.L('/src/decision/stopLines.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{samples}=await E.L('/src/decision/gap.ts'),{STILL_CROSSING}=await E.L('/src/decision/stillCrossingAt.ts'),{surfaceAt,sampleRoad,roadHalfWidth}=await E.L('/src/world/roadGeometry.ts'),{stepsOut}=await E.L('/src/actors/stepOut.ts');
 const out=[],no=new Map();let all=0,near=0;
 for(const r of atRed()){
-  // (The builder's sets have theirs written as they are to be, and were driven so.)
-  if(fs.existsSync(`content/sets/results/${r.id}.json`))continue;
+  // (The builder's sets have theirs written as they are to be, and were driven so; but for those that were here before they became data.)
+  if(fs.existsSync(`content/sets/results/${r.id}.json`)&&![...STILL_CROSSING.keys()].some(k=>k.startsWith(`${r.id}/`)))continue;
   const could=r.challenges.filter(c=>c.lights&&!c.turn&&(c.stages.length===2&&c.stages[0].safe==='wait'&&c.place[c.stages[0].id].lights==='red'&&r.actors.find(a=>a.id===c.place[c.stages[0].id].when?.actor)?.kind==='pedestrian'));
   if(!could.length)continue;
   const place=E.loadRoads(r),path=E.decisionPath(place,r);if(!path)continue;
@@ -43,6 +46,8 @@ for(const r of atRed()){
     }
     const kerb=walk.findIndex(q=>surfaceAt(place,q.x,q.z)?.kind==='carriageway');
     if(kerb<0||cross.k-kerb<WALKED){skip('too short a way in the road before they are in front of the car');continue}
+    const steps=stepsOut(place,walk).filter(q=>q.lights);
+    if(steps.length>1&&steps.at(-1).at+GREEN_AFTER*(r.actors.find(a=>a.id===who).speed??1.3)>cross.k+BY){skip('off an island, past the car by the time it is green');continue}
     if(!STILL_CROSSING.has(id)&&(!fresh.has(r.id)||turned&&near++%2)){skip('stays at red');continue}
     // (Told of a turn or an exit to come, the car may signal for it already, and the question says it goes straight on.)
     if(!/follow the road ahead/i.test(c.still??c.instruction)){skip('told of a turn just after it');continue}
