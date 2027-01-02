@@ -119,6 +119,8 @@ unit suite, the browser suite, and a round of pictures looked at by eye.
   `7a801b48b` with `f28fe0e98`, not yet joined. No full run has been read on the head `28768aeb3`.
 - **Hartlepool 1, `burn-road-crossing`:** the words say "the crossing just ahead", but a stop line comes first (24 m on) and the
   person on foot is 55 m off. Found by `word_reads.mjs`'s new `line` check; its picture is still to be looked at, then the words mended.
+- **Macclesfield 1, `green-pull-up`:** pulls up 14 m from a car parked over the road (`stand_clear.mjs`'s new rule asks 20 m of new sets,
+  since Ayr 2 stopped right opposite a van). Its picture is still to be looked at.
 - **Parallel parking crash:** the owner reported the browser crashing. A memory fault was found and fixed, but the
   cause was never proven on the owner's own device. Waiting to hear whether it still happens.
 - Nobody crosses at crossings in free drives, mock tests and lessons; only in scenario sets.

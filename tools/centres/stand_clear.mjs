@@ -2,6 +2,7 @@
 // where it is not turning right (begun to go out round something it is to wait behind); stopped at the kerb on or by a school's KEEP CLEAR
 // or a crossing's zigzags, or waiting on them where the wait could be elsewhere; and someone on a crossing that is not drawn there, or that ends on no pavement.
 // Where it waits at a turn is on the road the words turn out of. Nobody steps off the kerb close to a crossing.
+// Pulled up, it is well away from the set's own parked vehicles, on either side.
 // None of the set's own parked vehicles stands before who a question is about, but where that is what it is about.
 //
 //   node tools/centres/stand_clear.mjs <route ids, or files of sets: content/sets/unchecked/*.json> [--list]
@@ -18,6 +19,8 @@ import {overKit} from './over_at_line.mjs';
 const HALF=.875,LONG=2.15,FROM_MIDDLE=.4,NEARLY=.05;
 /** A car at the kerb is this far from the ends of such markings (metres), and this far to the side of them. */
 const ROOM=5,ASIDE=.5;
+/** Pulled up, this far along the road from a parked vehicle of the set's own, on the other side too (metres), and that one this near to the side. */
+const APART=20,BESIDE=12;
 /** Someone crossing is on the marks of a crossing drawn within this (metres). */
 const DRAWN=3;
 /** Half a parked vehicle across and along (metres). */
@@ -69,6 +72,9 @@ export function standClear(K,r,{place},path){
   for(const c of app.challenges)if(/pull(ing)? up/i.test(c.title)&&c.place.stopped){
     const s=points.get(c.place.stopped.pause.at),m=at(path,cum,s),f=way.dir(s),k=on(m.x,m.z,Math.atan2(f.x,-f.z),HALF,LONG);
     if(k)out.push({challenge:c.id,check:'pull-up',text:`stops on, or within ${ROOM} m of, ${NAME[k.kind]} p(${r1(m.x)},${r1(m.z)})`});
+    // (Ayr 2: opposite the van of a meeting, passed again the other way, and a cyclist came between the two.)
+    const v=(r.parked??[]).find(v=>{const dx=v.x-m.x,dz=v.z-m.z;return Math.abs(dx*f.x+dz*f.z)<APART&&Math.abs(dx*f.z-dz*f.x)<BESIDE});
+    if(v)out.push({challenge:c.id,check:'pull-up',text:`stops ${Math.hypot(v.x-m.x,v.z-m.z).toFixed(1)} m from a parked ${v.kind??'car'} of the set's own p(${r1(v.x)},${r1(v.z)})`});
   }
   // (Any other question that has it standing: at a crossing, lights or a junction the road tells it where; for somebody in the road it stops where it is.)
   for(const c of app.challenges)if(!/pull(ing)? up|crossing|lights|stepping out|emerging|turn|roundabout/i.test(c.title)){
