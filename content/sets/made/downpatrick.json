@@ -5,7 +5,12 @@
  "made": 2,
  "sevens": 0,
  "cars": [],
- "left": [],
- "minutes": 33,
+ "left": [
+  {
+   "set": "downpatrick-3",
+   "why": "taken out after it was made: turned from Bishop's Brae Avenue into a street the map had misspelt, of the same name"
+  }
+ ],
+ "minutes": 54,
  "on": "2acc9c373"
 }
