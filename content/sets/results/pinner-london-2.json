@@ -1,6 +1,6 @@
 {
  "id": "pinner-london-2",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 5.2,
  "known_roads": 70,
@@ -37,10 +37,14 @@
  "minutes": 6.1,
  "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
  "again": {
-  "on": "1510d19",
+  "on": "510ff24",
   "drives": [
    "14",
-   "4"
+   "4",
+   "skip"
+  ],
+  "fail": [
+   "pattern 14: wiltshire-right [at go] clear: car traffic-10 coming near, 11.8 m off at 12 mph p(-567.9,89.3), the waiting for it ran out"
   ]
  }
 }
