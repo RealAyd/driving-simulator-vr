@@ -206,7 +206,7 @@ export const LESSONS:readonly Lesson[]=[
       'This lesson is about joining a motorway from a slip road. The traffic already on the motorway goes first. Use the slip road to match its speed, so that you fit into a gap in the left lane without anyone having to brake or swerve.',
       'Check your interior mirror and your right mirror early, signal right, and look for your gap. Just before you move over, take a quick look over your right shoulder: a vehicle there is in neither mirror. If someone is alongside, adjust your speed and go in behind them.',
       'Do not cross the solid white lines at the end of the slip road, and do not drive along the hard shoulder. Once you have joined, cancel your signal and stay in the left lane until you are used to the speed.',
-      'With assisted steering the car keeps to its lane. Press the steering once towards the lane you want, when it is safe, and the car moves over one lane.',
+      'With assisted steering the car keeps to its lane. When it is safe, press Steer once towards the lane you want, and the car goes over one lane.',
       'You can only drive on a motorway as a learner with an approved driving instructor, in a car with dual controls and L plates.'
     ],
     rules:'Highway Code rules 253, 254 and 259 (motorways; joining), 133 (changing lane).',

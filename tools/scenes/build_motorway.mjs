@@ -49,7 +49,9 @@ const join=ids=>{
   }
   return out;
 };
-const PAST=1300;let driven=join(ask.driven),other=join(ask.other);const on=join(ask.on.ways),off=[...join(ask.off.ways)];
+const PAST=1300;let driven=join(ask.driven),other=join(ask.other);const on=join(ask.on.ways),off=join(ask.off.ways);
+// (The map's slip road off runs to the middle of the road it meets: here up to that road's edge.)
+{const a=off.at(-2),b=off.at(-1),l=Math.hypot(b.x-a.x,b.z-a.z),t=Math.max(.1,(l-ask.off.meets.edge)/l);off[off.length-1]={x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}}
 for(const id of ask.driven){const t=ways.get(String(id)).tags;if(t.lanes!==String(ask.lanes)||!/^70/.test(t.maxspeed??''))throw new Error(`way ${id}: ${t.lanes} lanes, ${t.maxspeed}`)}
 
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
@@ -69,6 +71,8 @@ for(const w of ways.values()){
   for(let i=1;i<l.length;i++){
     const a=beside(l[i-1]),b=beside(l[i]);if(!a||!b||a.lat*b.lat>0||Math.abs(a.lat-b.lat)>150)continue;
     const t=a.lat/(a.lat-b.lat),h=Math.atan2(l[i].x-l[i-1].x,-(l[i].z-l[i-1].z))*180/Math.PI;
+    // (Not the one the slip road off comes up to: on flat ground its bank would stand across the junction.)
+    if(l.some(p=>Math.hypot(p.x-off.at(-1).x,p.z-off.at(-1).z)<60))continue;
     bridges.push({x:r2(l[i-1].x+(l[i].x-l[i-1].x)*t),z:r2(l[i-1].z+(l[i].z-l[i-1].z)*t),headingDeg:r2((h+360)%360),width:WIDE[w.tags.highway]});
   }
 }
@@ -89,7 +93,7 @@ const clear=(p,room)=>{
   const o=otherWay.find(p.x,p.z,undefined,600);if(o&&Math.abs(o.lat)<9+room)return false;
   return [draft.on,draft.off].every(l=>{const s=l.find(p.x,p.z,undefined,200);return !s||Math.abs(s.lat)>9+room})&&!ends.some(e=>e.find(p.x,p.z,undefined,200)&&Math.abs(e.find(p.x,p.z,undefined,200).lat)<6+room);
 };
-const top=ask.off.meets,topLine=top.points.map(([x,z])=>({x:off.at(-1).x+x,z:off.at(-1).z+z})),ends=[new Line(curve(topLine))];
+const top=ask.off.meets,topLine=top.points.map(([x,z])=>({x,z})),ends=[new Line(curve(topLine))];
 for(const w of ways.values()){
   const l=lineOf(w),closed=w.points[0]===w.points.at(-1)&&l.length>3;
   if(l.length<2)continue;
@@ -118,6 +122,8 @@ for(const w of ways.values()){
       roof:(use==='residential'||use==='utility')&&poly.length===4?'pitched':'flat',detail:Math.min(...near.map(q=>Math.abs(q.lat)))>90?'low':'full'});
   }
 }
+// (A hedge across the end of the road at the top, where the bridge that carries it on is left out.)
+{const l=ends[0],a=l.point(.3,-5.5),b=l.point(.3,5.5);boundaries.push({kind:'hedge',height:1.6,line:[at(a),at(b)]})}
 const start=draft.on.point(4),label=ask.label;
 const location={
   schemaVersion:2,id:`area-${label.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`,name:label,placeName:ask.place,

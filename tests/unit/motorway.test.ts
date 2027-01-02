@@ -36,6 +36,10 @@ describe('the M5 from junction 27 to 28',()=>{
       const a=line.point(s-15),b=line.point(s+15),turn=Math.abs(Math.atan2(Math.sin(b.heading-a.heading),Math.cos(b.heading-a.heading)));
       expect(30/Math.max(turn,1e-6),`at ${s}`).toBeGreaterThan(400);
     }
+    // (Nor a corner where a slip road comes beside the motorway: the assisted steering brakes for one, and the car joined at 33 mph.)
+    for(const line of [road.on,road.off])for(let s=line===road.on?160:5;s<line.length-(line===road.on?8:60);s+=3){
+      const a=line.point(s-3),b=line.point(s+3);expect(Math.abs(Math.atan2(Math.sin(b.heading-a.heading),Math.cos(b.heading-a.heading))),`${line===road.on?'on':'off'} ${s}`).toBeLessThan(.06);
+    }
     for(const line of [road.on,road.off])for(let s=1;s<line.length-1;s+=2){const p=line.point(s);expect(surfaceAt(place,p.x,p.z)?.kind,`${line===road.on?'on':'off'} ${s}`).toBe('carriageway')}
   });
   it('has nobody on foot, nothing parked, no crossing and no lights on it',()=>{

@@ -18,6 +18,10 @@ const LEAVE_TAPER=75,LEAVE_LANE=150;
 const YARD=.9144,MILE=1609.34;
 const STEP=5;
 
+/** The slip roads ease into the lane beside the left lane, and out of it, over about EASES metres each side of the nose: a corner
+ * there is one the assisted steering brakes for. `BLEND`: how softly (metres across). */
+const EASES=120,BLEND=1.2;
+const under=(top:number,v:number)=>top-BLEND*Math.log1p(Math.exp(Math.min(40,(top-v)/BLEND)));
 const smooth=(t:number)=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)};
 const hyp=(a:Vec2,b:Vec2)=>Math.hypot(b.x-a.x,b.z-a.z);
 
@@ -121,7 +125,7 @@ export class MotorwayLayout{
     this.beside=this.left-this.lane/2;
     const across=(line:readonly Vec2[])=>curve(line).map(p=>this.driven.find(p.x,p.z)).filter((p):p is {s:number;lat:number}=>!!p);
     const reading=(list:Array<{s:number;lat:number}>)=>(s:number)=>{
-      const i=Math.max(1,list.findIndex(p=>p.s>=s)),j=i<0?list.length-1:i,a=list[j-1]!,b=list[j]!;
+      const i=list.findIndex(p=>p.s>=s),j=i<0?list.length-1:Math.max(1,i),a=list[j-1]!,b=list[j]!;
       return a.lat+(b.lat-a.lat)*Math.max(0,Math.min(1,(s-a.s)/((b.s-a.s)||1)));
     };
     const on=across(place.on.line),off=across(place.off.line);
@@ -131,12 +135,12 @@ export class MotorwayLayout{
     this.leave={taper:away-LEAVE_LANE-LEAVE_TAPER,lane:away-LEAVE_LANE,nose:away,end:off[off.length-1]!.s};
     const way=(from:number,to:number,line:readonly Vec2[],first:boolean)=>{
       // (Its own line where it is a road of its own, and beside the left lane from the nose on.)
-      const own=curve(line).filter(p=>{const q=this.driven.find(p.x,p.z);return !!q&&(first?q.s<this.join.nose-10:q.s>this.leave.nose+10)});
+      const own=curve(line).filter(p=>{const q=this.driven.find(p.x,p.z);return !!q&&(first?q.s<this.join.nose-EASES-3:q.s>this.leave.nose+EASES+3)});
       const lanes:Vec2[]=[];for(let s=from;s<=to;s+=STEP)lanes.push(this.driven.point(s,this.slipAt(s)));
       return new Line(curve(first?[...own,...lanes]:[...lanes,...own]));
     };
-    this.on=way(this.join.nose,this.join.taper,place.on.line,true);
-    this.off=way(this.leave.taper,this.leave.nose,place.off.line,false);
+    this.on=way(this.join.nose-EASES,this.join.taper,place.on.line,true);
+    this.off=way(this.leave.taper,this.leave.nose+EASES,place.off.line,false);
     // Signs on the verge, left of the hard shoulder.
     const verge=this.left-this.shoulder-2.6,t=this.leave.taper;
     this.signs=[{kind:'start',s:this.join.nose-120,lat:this.onLat(this.join.nose-120)-this.lane/2-this.shoulder-2},
@@ -148,20 +152,19 @@ export class MotorwayLayout{
   /** The middle of the slip road's lane at `s` (joining or leaving): its own way, then beside the left lane, and in by its taper. */
   slipAt(s:number):number{
     const {join:j,leave:l}=this,into=this.middles[0]!;
-    if(s<=j.nose)return Math.min(this.beside,this.onLat(s));
-    if(s<=j.end)return this.beside;
+    if(s<=j.end)return s<j.nose-EASES?this.onLat(s):under(this.beside,this.onLat(s));
     if(s<=j.taper)return this.beside+(into-this.beside)*smooth((s-j.end)/JOIN_TAPER);
     if(s<l.taper)return into;
     if(s<l.lane)return into+(this.beside-into)*smooth((s-l.taper)/LEAVE_TAPER);
-    return s<=l.nose?this.beside:Math.min(this.beside,this.offLat(s));
+    return s>l.nose+EASES?this.offLat(s):under(this.beside,this.offLat(s));
   }
   /** Whether the joining or the leaving lane runs beside the left lane at `s` (so that it can be changed from or to). */
   hasBeside(s:number):boolean{return s>=this.join.nose&&s<this.join.end||s>=this.leave.lane&&s<this.leave.nose}
   /** The left edge of the running lanes at `s`, the joining or leaving lane counted. */
   edgeAt(s:number):number{
     const {join:j,leave:l}=this,w=this.lane;
-    if(s>=j.nose&&s<=j.taper)return this.left-w*(s<=j.end?1:1-(s-j.end)/JOIN_TAPER);
-    if(s>=l.taper&&s<=l.nose)return this.left-w*(s>=l.lane?1:(s-l.taper)/LEAVE_TAPER);
+    if(s>=j.nose&&s<=j.taper)return s<=j.end?this.slipAt(s)-w/2:this.left-w*(1-(s-j.end)/JOIN_TAPER);
+    if(s>=l.taper&&s<=l.nose)return s>=l.lane?this.slipAt(s)-w/2:this.left-w*(s-l.taper)/LEAVE_TAPER;
     return this.left;
   }
   /** Which lane someone `lat` across is in: −1 beside the left lane (joining, leaving, or the hard shoulder), up to the last lane. */

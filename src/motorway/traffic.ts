@@ -106,7 +106,7 @@ export class MotorwayTraffic implements SimModule{
   private first(d:Driver):number{const r=this.next();return d.car.kind==='lorry'?0:d.wish>67*MPH?r<.25?0:r<.8?1:2:r<.55?0:1}
   /** Nobody within `time` seconds of `s` in the lane. */
   private clear(d:Driver,s:number,lane:number,time:number):boolean{
-    return !this.drivers.some(o=>o!==d&&o.way===d.way&&(o.lane===lane)&&Math.abs(o.s-s)<d.car.halfLength+o.car.halfLength+Math.max(o.v,d.v)*time);
+    return !this.drivers.some(o=>o!==d&&o.way===d.way&&this.lanesOf(o).includes(lane)&&Math.abs(o.s-s)<d.car.halfLength+o.car.halfLength+Math.max(o.v,d.v)*time);
   }
   private put(d:Driver):void{
     const line=this.line(d),inside=d.s>1&&d.s<line.length-1,p=line.point(Math.max(0,Math.min(line.length,d.s)),d.lat);
