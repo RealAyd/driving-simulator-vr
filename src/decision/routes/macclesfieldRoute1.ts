@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'green-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(42.3,-194.2)},when:{actor:'green-left-car',at:p(70.0,-191.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Green Street, at the edge of Buxton Road.'}},
-  'hibel-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-318.4,-593.7)},lights:'red',when:{actor:'hibel-crossing-pedestrian',at:p(-364.4,-583.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'hibel-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-318.4,-593.7)},lights:'red',when:{actor:'hibel-crossing-pedestrian',at:p(-364.8,-587.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Hibel Road, the crossing just ahead.'}},
   'union-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-447.8,181.7)},when:{actor:'union-roundabout-car',at:p(-455.1,205.8)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
@@ -49,7 +49,7 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Macclesfield: Hibel Road and The Silk Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-9.6,z:59.4,headingDeg:128},
   through:pts([[8,33],[45,-200],[-60,-250],[-190,-560],[-300,-606],[-526,-70],[-370,260],[-200,225],[-20,180],[-85,-60],[-60,-265],[40,-190],[20,-100],[-17,50]]),
-  parked:[{x:11.4,z:-24.9,headingDeg:5,kind:'car'},{x:9.85,z:-9,headingDeg:5,kind:'car'},{x:7.5,z:15.9,headingDeg:5,kind:'car'}],
+  parked:[{x:11.4,z:-24.9,headingDeg:5,kind:'car'}],
   // (At the lights where Park Green parts in two: over to the left, so that one behind it for the other way gets by to its own lights. A bus stood there
   // against its tail, each waiting for the other, 50 s.)
   shifts:[{from:p(14.4,-19.8),to:p(12.6,5.1),left:.5},{from:p(-112.5,356.2),to:p(-103.5,363),left:.5}],
@@ -143,7 +143,7 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
         approach:{pause:{kind:'moving',at:p(-318.4,-593.7)},lights:'red',frame:{yaw:0,pitch:24},state:'On Hibel Road, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-354.2,-590.7)},lights:'red',when:{actor:'hibel-crossing-pedestrian',at:p(-365.0,-588.7)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-354.2,-590.7)},lights:'red',when:{actor:'hibel-crossing-pedestrian',at:p(-366.0,-596.1)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-354.2,-590.7)},lights:'red',when:{actor:'hibel-crossing-pedestrian',at:p(-365.6,-593.2)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
