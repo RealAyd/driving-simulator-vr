@@ -1,0 +1,37 @@
+{
+ "centre": "canterbury",
+ "scene": "canterbury-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   -394.8,
+   43.9
+  ],
+  [
+   -388.1,
+   58.6
+  ]
+ ],
+ "left": [
+  {
+   "set": "canterbury-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "pull_up_junctions",
+     "what": [
+      "canterbury-3/new-dover-pull-up passes a junction no choice"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "canterbury-2",
+   "why": "taken out after it was made: looked at: it pulls up close to the set's own parked van, and whoever comes past squeezes between the two"
+  }
+ ],
+ "minutes": 76,
+ "on": "0141aed15"
+}
