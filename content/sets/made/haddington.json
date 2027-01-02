@@ -1,0 +1,30 @@
+{
+ "centre": "haddington",
+ "scene": "haddington-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "haddington-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "arrivals",
+     "what": [
+      "9.1 haddington-3               dunbar-move-off/check: Moving off  motorbike -13 m ahead, 3 m right, 8 m/s"
+     ]
+    },
+    {
+     "check": "said_late",
+     "what": [
+      "haddington-3/dunbar-pull-up\t0.9 s left\tsaid 4.7 s before, at p(648.9,276.2) 7.2 m/s; words 3.7 s\t95.5 s after the last question\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 64,
+ "on": "0141aed15"
+}
