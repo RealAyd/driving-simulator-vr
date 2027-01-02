@@ -18,6 +18,9 @@ const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{
 const O=['','first','second','third','fourth','fifth','sixth','seventh'],T=2*Math.PI,turn=d=>((d%T)+T)%T,deg=a=>Math.round(a*180/Math.PI);
 const args=process.argv.slice(2),pi=args.indexOf('--part'),[part,of]=pi<0?[1,1]:args.splice(pi,2)[1].split('/').map(Number);
 const routes=(args.includes('all')?ALL_ROUTES:args.map(s=>ALL_ROUTES.find(q=>q.id===s||q.id===s+'-1')??(console.log(s,'not wired'),null)).filter(Boolean)).filter((_,i)=>i%of===part-1);
+/** On a roundabout within this much of its middle (metres): on a ring of roads out to the far side of its own, where the way keeps to an early first exit
+ * (Spur Road Roundabout, Portsmouth: never within 2.4 m of the ring's line, and no roundabout was found). */
+const reach=j=>j.radius+(j.id.startsWith('ring-')?4:1.5);
 let asked=0,wrong=0;
 for(const r of routes){
   const named=r.challenges.filter(c=>/take the (\w+) exit/.test(c.instruction));if(!named.length)continue;
@@ -26,9 +29,9 @@ for(const r of routes){
     asked++;const says=/take the (\w+) exit/.exec(c.instruction)[1],s0=placed.get(c.instructAt)??project(path,cum,c.instructAt).s,known=IN_LIFE[`${r.id}/${c.id}`];
     const say=(ok,text)=>{if(!ok&&!known)wrong++;console.log(`${r.id} ${c.id}: says ${says}, ${text} ${ok?'ok':known?`ok in life: ${known}`:'<<< CHECK'}`)};
     // (The roundabout the way comes into next, and where it leaves it for good: a big one's way can swing wide between two arms.)
-    let j=null,i0=0;for(let i=1;i<path.length&&!j&&cum[i]<s0+1000;i++)if(cum[i]>s0){j=view.junctions.find(q=>dist(path[i],q.position)<q.radius+1.5);i0=i}
+    let j=null,i0=0;for(let i=1;i<path.length&&!j&&cum[i]<s0+1000;i++)if(cum[i]>s0){j=view.junctions.find(q=>dist(path[i],q.position)<reach(q));i0=i}
     if(!j){say(false,'no roundabout found on the way');continue}
-    let i1=i0;for(let i=i0;i<path.length&&cum[i]<cum[i1]+70;i++)if(dist(path[i],j.position)<j.radius+1.5)i1=i;
+    let i1=i0;for(let i=i0;i<path.length&&cum[i]<cum[i1]+70;i++)if(dist(path[i],j.position)<reach(j))i1=i;
     const ang=p=>Math.atan2(p.x-j.position.x,-(p.z-j.position.z)),inAt=ang(path[Math.max(0,i0-2)]),out=turn(ang(path[Math.min(path.length-1,i1+3)])-inAt);
     // Each road that can be driven away from it, by how far round it is from the way in.
     const ways=view.roads.flatMap(q=>{const l=q.centreline;return [[l[0],l[1]],...(q.oneway?[]:[[l.at(-1),l.at(-2)]])].filter(([e])=>joinsJunction(j,e))

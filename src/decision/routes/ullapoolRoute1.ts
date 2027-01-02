@@ -48,6 +48,8 @@ export const ULLAPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:129.8,z:194.3,headingDeg:340},
   through:pts([[81.5,59.4],[99.7,-100.2],[69.5,-322.1],[179.4,-292.4],[324.3,242.6],[227.7,419.1],[64.6,450.2],[-31.8,448.2],[-321.4,243.8],[-200,59.9],[-29.3,210.5],[50,255]]),
   shifts:[{from:p(78,481.5),to:p(73.8,476.5),left:-0.5,ease:6},{from:p(55.5,432.2),to:p(48.2,428.3),left:-0.4},{from:p(190.3,-271.1),to:p(200.7,-248.3),left:0.5}],
+  // (Two ahead of the car were still on the mini-roundabout as its question came.)
+  clear:[{x:118,z:-128,radius:38,from:p(81.5,59.4),to:p(149.2,-168.3)}],
   actors:[
     {id:'moss-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(MOSS_MINI_CAR)},
     {id:'north-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(NORTH_RIGHT_CAR)},
