@@ -7,6 +7,10 @@ order of work in `docs/WORKING-PROCEDURE.md`, the server in `server/README.md`, 
 This repository is public. Nothing private belongs in it: no secrets, no customer data, no marked routes or
 coordinates of learners' ways, no list of who asked for which centre. Still pictures and films live elsewhere.
 
+**Not for staging yet.** 368 new sets are in (two more at the centres that had one), and 132 parked cars are out of the
+maps they share with older sets. Every set keeps the rules, but the new ones were driven with 30 everyday road users, and
+the app has 34 (`cc69e6d4d` mends the tool). They, and the older sets on those maps, are being driven again.
+
 ## 1. What this is
 
 A browser simulator for the UK practical driving test (`vr.drivingpractice.live`). A learner picks a test centre and
