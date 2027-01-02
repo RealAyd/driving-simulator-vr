@@ -36,6 +36,8 @@ export const CHAPTERS:readonly Chapter[]=[
     {kind:'manoeuvre',manoeuvre:'forward-bay',title:'Forward bay park',summary:'Into a bay, then reverse out'},
     {kind:'manoeuvre',manoeuvre:'reverse-bay',title:'Reverse bay park',summary:'Reverse into a bay in a car park'},
     lesson('manoeuvres')]},
+  {id:'country-roads',title:'Country roads',summary:'Narrow lanes, blind bends and passing places',colour:'#a3e635',items:[
+    lesson('country-bends'),lesson('country-meeting'),lesson('country-users')]},
   {id:'test-ready',title:'Test ready',summary:'Everything on one drive',colour:'#22d3ee',items:[
     lesson('mixed')]}
 ];

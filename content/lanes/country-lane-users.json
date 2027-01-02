@@ -1,0 +1,142 @@
+{
+ "label": "A lane near Lanreath",
+ "lat": 50.396015,
+ "lon": -4.571832,
+ "half": 800,
+ "date": "2027-01-02",
+ "way": [
+  {
+   "way": 43376232,
+   "back": true
+  }
+ ],
+ "places": [
+  {
+   "id": "start",
+   "kind": "start",
+   "at": 26,
+   "side": "left",
+   "length": 16,
+   "depth": 2.6
+  },
+  {
+   "id": "p1",
+   "at": 160,
+   "side": "right",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p2",
+   "at": 455,
+   "side": "right",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p3",
+   "at": 690,
+   "side": "left",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p4",
+   "at": 790,
+   "side": "right",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p5",
+   "at": 1140,
+   "side": "right",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "at": 1345,
+   "side": "left",
+   "length": 20,
+   "depth": 2.6
+  }
+ ],
+ "gates": [
+  {
+   "at": 120,
+   "side": "right",
+   "width": 5
+  },
+  {
+   "at": 345,
+   "side": "left",
+   "width": 5
+  },
+  {
+   "at": 560,
+   "side": "right",
+   "width": 5
+  },
+  {
+   "at": 905,
+   "side": "right",
+   "width": 5
+  },
+  {
+   "at": 1010,
+   "side": "left",
+   "width": 5,
+   "open": true
+  },
+  {
+   "at": 1170,
+   "side": "left",
+   "width": 5,
+   "open": true
+  },
+  {
+   "at": 1245,
+   "side": "right",
+   "width": 5
+  }
+ ],
+ "mud": [
+  {
+   "at": 1008,
+   "length": 44
+  },
+  {
+   "at": 1244,
+   "length": 22
+  }
+ ],
+ "users": [
+  {
+   "kind": "walker",
+   "id": "walker",
+   "when": 268,
+   "to": 345,
+   "from": 352
+  },
+  {
+   "kind": "ahead",
+   "id": "cyclist",
+   "body": "cyclist",
+   "when": 400,
+   "mph": 11,
+   "to": 690,
+   "from": 460
+  },
+  {
+   "kind": "ahead",
+   "id": "tractor",
+   "body": "tractor",
+   "when": 940,
+   "mph": 12,
+   "to": 1170,
+   "from": 1010
+  }
+ ]
+}

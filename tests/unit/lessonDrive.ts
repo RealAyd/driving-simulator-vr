@@ -28,6 +28,7 @@ import {oneStopLine} from '../../src/world/signalLines';
 import {layoutSignage} from '../../src/world/signage';
 import {layoutStreetscape} from '../../src/world/streetscape';
 import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
+import {bankColliders} from '../../src/world/lanes/banks';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import goodmayesJson from '../../content/locations/goodmayes.json';
 import carParkJson from '../../content/locations/practice-car-park.json';
@@ -90,7 +91,7 @@ export async function lessonPlace(name:string):Promise<Place>{
     finishPlace(location,{...(scene?{scene}:{}),routes});
     settleSpawn(location);
   }else if(name==='goodmayes')settleSpawn(location);
-  const layout=layoutStreetscape(location)??layoutTownscape(location),signs=layoutSignage(location,layout),solid=[...location.blocks,...(layout?.colliders??[]),...signs.colliders];
+  const layout=layoutStreetscape(location)??layoutTownscape(location),signs=layoutSignage(location,layout),solid=[...location.blocks,...(layout?.colliders??[]),...signs.colliders,...bankColliders(location)];
   const furniture=streetFurniture(location,solid);
   const parked=[...kerbFootprints(layout),...location.blocks.filter(b=>b.id.startsWith('bay-car-')).map(b=>({x:b.position.x,z:b.position.z,heading:b.headingDeg*Math.PI/180,halfWidth:b.size.width/2,halfLength:b.size.depth/2}))];
   return {location,parked,obstacles:new StaticObstacles(solid),furniture};

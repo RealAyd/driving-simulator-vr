@@ -3,6 +3,8 @@ import type {Location,Road} from '../contracts';
 import type {Behind,JunctionChoice,RoadNetwork,RoadPos,Route,RouteLeg} from '../test/route';
 import {canTurn} from '../test/canTurn';
 import {endsWithRoom} from '../test/examiner';
+import {laneWay} from '../world/lanes/way';
+import {pointAtAlong} from '../world/roadGeometry';
 
 /**
  * Driving lessons: one topic each, in the order a learner usually meets them, taught to the UK standard (The
@@ -28,7 +30,9 @@ export type Coaching=
   /** When to signal and when not to (straight ahead: no signal). */
   |'signals'
   /** Pulling up on the left and moving off again, several times. */
-  |'stops';
+  |'stops'
+  /** Country lanes (laneCoach.ts): slow enough for each bend; meeting those coming the other way; who else is on the lane, and mud. */
+  |'bends'|'meeting'|'road-users';
 
 export interface Lesson{
   id:string;
@@ -58,6 +62,8 @@ export interface Lesson{
   routeScore?:(route:Route,location:Location)=>number;
   /** A built scene (public/scenes/) with plenty of the lesson's junctions; without one, the lesson is at Goodmayes. */
   scene?:string;
+  /** It is about a country lane (Location.lane): offered only where there is one. */
+  lane?:true;
   /** What the lesson needs from the area, said when the area has none. */
   needs?:string;
   /** Manoeuvres asked for along the drive (manoeuvres.ts). */
@@ -194,17 +200,70 @@ export const LESSONS:readonly Lesson[]=[
       'Pulling up on the right: mirrors and a right signal first, and wait for oncoming traffic to pass before you cross.'
     ],
     rules:'Highway Code rules 117–126 (stopping), 200–203 (reversing) and 239–243 (parking).',
-    coaching:['routine','signals'],length:2400,score:()=>1,manoeuvres:['emergency-stop','pull-up-right','parallel-park']}
+    coaching:['routine','signals'],length:2400,score:()=>1,manoeuvres:['emergency-stop','pull-up-right','parallel-park']},
+  {id:'country-bends',number:12,lane:true,scene:'country-lane-bends',title:'Bends and speed',summary:'Narrow, winding and closed in: slow enough to stop in what you can see.',
+    objective:'Drive a narrow, winding country lane at a speed from which you can always stop well within the distance you can see to be clear.',
+    say:'Let\'s drive a narrow country lane. The speed limit is not a target. Slow down before each bend, so you can stop in what you see.',
+    steps:['60 is the limit here, not a target','Slow down before the bend, not in it','Be able to stop in half of what you can see','Expect someone round every bend'],
+    briefing:[
+      'This lane is wide enough for one car, and its high banks hide what is round each bend. The national speed limit is 60, but the limit is the most you may do, not what is safe. Most of this lane is safe at 15 to 30 miles an hour.',
+      'Slow down before a bend, while the car is straight: country bends can be sharper than they appear. Drive at a speed that lets you stop well within the distance you can see to be clear. On a lane with room for one, make it half that distance: someone coming the other way needs the other half.',
+      'On a right-hand bend keep well to the left: you see further round it. As the lane opens out again, you can speed up.'
+    ],
+    rules:'Highway Code rules 125 and 126 (speed limits, stopping distances), 146 (adapt your driving), 154 (country roads) and 160 (right-hand bends).',
+    coaching:['bends'],length:1300,score:()=>0,routeScore:(_,l)=>l.lane?1:0,needs:'narrow country lanes'},
+  {id:'country-meeting',number:13,lane:true,scene:'country-lane-meeting',title:'Meeting other traffic',summary:'Passing places: pull in on your left, or wait opposite one on your right.',
+    objective:'Meet oncoming vehicles on a single-track road safely, using passing places, and reverse to one when you need to.',
+    say:'Let\'s practise meeting traffic on a lane with room for one. Look for the passing places as you go.',
+    steps:['Remember where the last passing place was','On your left: pull into it','On your right: stop opposite it','No place between you: one of you reverses','Never park in a passing place'],
+    briefing:[
+      'A single-track road is only wide enough for one vehicle. If you see a vehicle coming towards you, pull into a passing place on your left, or wait opposite a passing place on your right, so the other driver can go round by it. Use a passing place too if the driver behind wants to overtake.',
+      'Notice each passing place as you go by it. If you meet someone where there is none between you, one of you has to reverse to the last one. It is easier for the one who is nearer to it, and hard for a tractor. Look all round first, and reverse slowly, looking behind.',
+      'Give way to road users coming uphill whenever you can. Passing places are for passing: never park in one.'
+    ],
+    rules:'Highway Code rules 155 and 156 (single-track roads, passing places), 202 (reversing).',
+    coaching:['meeting','bends'],length:1400,score:()=>0,routeScore:(_,l)=>l.lane?1:0,needs:'narrow country lanes'},
+  {id:'country-users',number:14,lane:true,scene:'country-lane-users',title:'Round the next bend',summary:'People walking, cyclists, farm vehicles and mud.',
+    objective:'Expect and deal safely with people walking, cyclists, farm vehicles and mud on a narrow country lane.',
+    say:'Let\'s see who else uses a lane like this. Be ready for someone round every bend.',
+    steps:['People walking: 10 mph or less, and plenty of room','Cyclists and tractors: hold back until they pull in','Mud on the road: slow down early, brake gently','A gateway: someone may pull out'],
+    briefing:[
+      'On country roads be prepared for people walking, horse riders, cyclists, slow-moving farm vehicles and mud on the road. With no pavement, people walk on the right, facing the traffic: that is your side. Slow down, be ready to stop, and give them plenty of room as you drive past.',
+      'A cyclist may ride in the middle of a narrow lane, for their own safety. Hold back, be patient, and pass only where there is room, slowly.',
+      'Turnings and gateways may be partly hidden, and a tractor may pull out of one. Mud on the road means farm vehicles use the gateway by it. Slow down before the mud and brake gently: it is slippery.',
+      'If you meet a horse, slow down to 10 miles an hour at most, leave at least 2 metres, and do not sound your horn or rev your engine.'
+    ],
+    rules:'Highway Code rules 154 (country roads), 2 and 206 (people walking), 163 and 213 (cyclists) and 215 (horses).',
+    coaching:['road-users','bends'],length:1000,score:()=>0,routeScore:(_,l)=>l.lane?1:0,needs:'narrow country lanes'}
 ];
 
 /** A route with nowhere to pull up at its end counts this much less: as one of the lesson's junctions or so. */
 const NO_ROOM=5;
+/** So far before the lay-by a country lane ends in, pulling into it is asked for (metres). */
+const LAY_BY_AHEAD=95;
+/** Along a country lane to there, with no directions: null where there is no lane, or the car is past that. */
+function laneRoute(location:Location,start:RoadPos):Route|null{
+  const way=laneWay(location),end=location.lane?.places.find(p=>p.kind==='end');
+  if(!way||!end)return null;
+  const p=pointAtAlong(start.road,start.along),from=way.find(p.x,p.z)?.s;
+  if(from===undefined)return null;
+  const legs:RouteLeg[]=[];
+  let s=0;
+  for(const w of location.lane!.way){
+    const road=location.roads.find(r=>r.id===w.roadId)!,length=road.centreline.reduce((n,q,i,l)=>i?n+Math.hypot(q.x-l[i-1]!.x,q.z-l[i-1]!.z):0,0);
+    if(s+length>from)legs.push(w.dir>0?{road,dir:1,from:Math.max(0,from-s),to:length}:{road,dir:-1,from:length-Math.max(0,from-s),to:0});
+    s+=length;
+  }
+  return {steps:[],legs,length:Math.max(1,end.at-LAY_BY_AHEAD-from)};
+}
 /**
  * The route for a lesson: by the shortest way to a junction of the lesson's kind, then on to the next one (up to
  * six, each a different junction), then on as usual, favouring its topic. A lesson with no particular junction
  * (moving off, signals) has the usual route, favouring its topic.
  */
 export function planLesson(net:RoadNetwork,lesson:Lesson,location:Location,start:RoadPos,target:number,seed:number):Route{
+  const lane=lesson.lane&&laneRoute(location,start);
+  if(lane)return lane;
   const goal=lesson.goal??(lesson.score({kind:'side',turn:'left',crossroads:false,at:{x:0,z:0}})>=4||lesson.score({kind:'side',turn:'right',crossroads:false,at:{x:0,z:0}})>=4||lesson.score({kind:'end',turn:'left',crossroads:false,at:{x:0,z:0}})>=4
     ?(j:JunctionChoice)=>lesson.score(j)>=4:null);
   const gets=(legs:readonly RouteLeg[])=>canTurn(net,legs);
