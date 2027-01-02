@@ -2,10 +2,15 @@
  "centre": "lochgilphead",
  "scene": "lochgilphead-route-1",
  "had": 1,
- "made": 2,
+ "made": 1,
  "sevens": 0,
  "cars": [],
- "left": [],
+ "left": [
+  {
+   "set": "lochgilphead-2",
+   "why": "driven again on the final commit: in pattern 14 an everyday car comes within 0.25 m of the learner at the crossroads after Union Street (union-right); with that crossroads kept clear, in pattern 4 an everyday car touches bishopton-car (bishopton-pull-up)"
+  }
+ ],
  "minutes": 38,
  "on": "2acc9c373"
 }
