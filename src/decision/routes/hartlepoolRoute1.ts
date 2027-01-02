@@ -36,8 +36,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Stockton Road. They are red.'}},
   'southburn-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-492.2,108.3)},when:{actor:'southburn-car',at:p(-452.2,99.3)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Southburn Terrace, at the edge of Stockton Road.'}},
-  'burn-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-194.7,143.1)},lights:'red',when:{actor:'burn-road-crossing-pedestrian',at:p(-140.8,157.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Burn Road, the crossing just ahead.'}}
+  'burn-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-194.7,143.1)},lights:'red',when:{actor:'burn-road-crossing-pedestrian',at:p(-140.6,154.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+    state:'On Burn Road, two crossings ahead.'}}
 };
 
 export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -368,11 +368,11 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-100.7,155.9),
       quiet:[{x:-140,z:152,radius:18},{x:-166,z:150,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-194.7,143.1)},lights:'red',frame:{yaw:0,pitch:24},state:'On Burn Road, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-194.7,143.1)},lights:'red',frame:{yaw:0,pitch:24},state:'On Burn Road, two crossings ahead.'},
         line:{pause:{kind:'stop',at:p(-170.2,147.9)},lights:'red',when:{actor:'burn-road-crossing-pedestrian',at:p(-140.5,152.9)},frame:{yaw:0,pitch:30},
-          state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-170.2,147.9)},lights:'red',when:{actor:'burn-road-crossing-pedestrian',at:p(-140.0,145.4)},frame:{yaw:0,pitch:30},
-          state:'Still at the crossing.'}
+          state:'Stopped at the first crossing.'},
+        clear:{pause:{kind:'stop',at:p(-170.2,147.9)},lights:'red',when:{actor:'burn-road-crossing-pedestrian',at:p(-140.2,147.8)},frame:{yaw:0,pitch:30},
+          state:'Still at the first crossing.'}
       },
       stages:[
         {
@@ -383,14 +383,14 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
               message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
-              message:'The crossing lights were red. Slow down in good time to stop at the line.'}},
+              message:'The lights at both crossings were red. Slow down in good time to stop at the first line.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Sped up at a crossing',
               message:'Someone was crossing. Speeding up to get through first puts them at risk.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down: the crossing lights were red.'
+          explain:'Interior mirror, then slow down: the lights at both crossings were red.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -398,12 +398,12 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left'],
           rules:[
             {kind:'unsafe',id:'line',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on with someone crossing',
-              message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'}},
+              message:'The lights were red and the pedestrian was on the second crossing. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the pedestrian was on the crossing in front of you.'
+          explain:'Wait at the first line: the pedestrian was on the second crossing.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
