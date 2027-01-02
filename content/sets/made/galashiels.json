@@ -1,0 +1,24 @@
+{
+ "centre": "galashiels",
+ "scene": "galashiels-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "galashiels-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "said_late",
+     "what": [
+      "galashiels-2/abbotsford-terrace-pull-up\t1.6 s left\tsaid 5.4 s before, at p(81.5,632.2) 7.6 m/s; words 3.7 s\t38.3 s after the last question\t\"Pull up on the left at a convenient place, please.\""
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 48,
+ "on": "50407c0bc"
+}
