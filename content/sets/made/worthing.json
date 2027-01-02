@@ -1,0 +1,24 @@
+{
+ "centre": "worthing",
+ "scene": "worthing-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   -873.2,
+   97.5
+  ],
+  [
+   -904.8,
+   120.6
+  ],
+  [
+   -684.5,
+   123.9
+  ]
+ ],
+ "left": [],
+ "minutes": 48,
+ "on": "50407c0bc"
+}
