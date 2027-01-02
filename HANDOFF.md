@@ -81,10 +81,11 @@ Joined on 2 January 2027, on `claude/blissful-cerf-mtp4uo` (this branch goes on 
 offer; 201 are being done, on `claude/two-more-1` to `-8` (`tools/centres/sets/BRIEF.md`, "Two more at the centres with one"). Left out: East Kilbride,
 Hastings and Warwick, whose maps are too small or in the wrong place. They are made on `50407c0bc` and have to be driven again once the traffic's rules are final.
 
-Ready after those, each to be tried on the bench first: the lane-shift fix `358d87a4e`; the cure for cars that
-vanish `18ee38d7e`; right turns and the queue rule `180308ae6`, `61c4963f0`, `3acf598f7`, `7a801b48b`, `e71b98761`;
-Dudley `6a64b56dc`; room beyond a junction `074e1b9e5`; right turns in sets `9f1b1f1c6`; parked cars `8265a9b4c`.
-(The 213 signal crossings of `63277e490` are in already.)
+The traffic fixes are joined (2 January 2027, ten commits up to `1510d190b`), after a bench of 165 drives a side: none red against three, longest stand 46.6 s
+against 78.4. Not joined: the cure for cars that vanish (`18ee38d7e`), which brought close passes.
+
+52 parked cars that read as the next one coming are out of 43 sets on offer (`tools/centres/far_kerb.mjs`), and the words that spoke of them (`parked_words.mjs`).
+Run both over every new set as it is joined, and `parked_words.mjs` over every set on the same map.
 
 **Never merge a helper branch whole. Pick the named commits.** Many commits on those branches were tried and dropped.
 
@@ -142,11 +143,11 @@ unit suite, the browser suite, and a round of pictures looked at by eye.
 ## 7. What is next
 
 1. Hear from the owner on the parallel parking crash.
-2. The ready list (section 4), by the bench, then the new sets of `claude/two-more-*`: driven again on that commit, then joined
-   (`tools/centres/sets/gather.mjs`).
-3. Mend the red test, run the full suite on the new head, then drives, browser tests and pictures.
-4. Staging, the owner's look, and only then the owner's yes for live.
-5. Later, each needing the owner's word: how the learner's car drives; the centre-list questions in section 6;
+2. The new sets of `claude/two-more-*`: driven again on the joined traffic, then joined (`tools/centres/sets/gather.mjs`).
+3. The full suite, every set on offer driven once, browser tests and pictures.
+4. Staging, as soon as those are green: the owner asked for it on 2 January 2027. Live still needs the owner's own yes.
+5. Then third and fourth sets for the centres with fewer than four (the owner, the same day); those with more are left alone.
+6. Later, each needing the owner's word: how the learner's car drives; the centre-list questions in section 6;
    people crossing in free drives; screen recordings of every part of the test; Ireland and other countries (the
    UK is to be finished first); making this repository private.
 
