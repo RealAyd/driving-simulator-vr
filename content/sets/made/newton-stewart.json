@@ -1,0 +1,16 @@
+{
+ "centre": "newton-stewart",
+ "scene": "newton-stewart-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [
+  [
+   -275.7,
+   -370.6
+  ]
+ ],
+ "left": [],
+ "minutes": 27,
+ "on": "2acc9c373"
+}
