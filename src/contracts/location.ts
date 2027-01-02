@@ -315,6 +315,33 @@ export const MotorwaySchema=z.object({
   bridges:z.array(z.object({x:z.number(),z:z.number(),headingDeg:z.number(),width:z.number()}).strict()).default([])
 }).strict();
 
+/**
+ * A country lane driven from one end to the other (Guided practice, Country roads): single track, no pavement or kerb, a
+ * bank with a hedge on it on both sides (world/lanes). Only the scenes made for those lessons have one; nothing of it
+ * is done anywhere else. Distances are metres along `way`; left and right are the learner's.
+ */
+const laneSide=z.enum(['left','right']);
+export const LaneSchema=z.object({
+  /** The roads driven, in order, each along its centreline (1) or against it (-1). */
+  way:z.array(z.object({roadId:z.string(),dir:z.union([z.literal(1),z.literal(-1)])}).strict()).min(1),
+  /** Where the lane is wider: passing places, and the lay-bys the drive begins and ends in. `at`: the middle. */
+  places:z.array(z.object({id:z.string().regex(/^[a-z0-9-]+$/),kind:z.enum(['passing','start','end']).default('passing'),at:z.number(),side:laneSide,
+    length:z.number().min(8).max(40),depth:z.number().min(1.5).max(4)}).strict()),
+  /** Ways into fields and farms, gaps in the bank. `open`: no gate across it. */
+  gates:z.array(z.object({at:z.number(),side:laneSide,width:z.number().min(3).max(10),open:z.boolean().default(false)}).strict()).default([]),
+  /** Mud off the fields on the road. */
+  mud:z.array(z.object({at:z.number(),length:z.number().min(3).max(60)}).strict()).default([]),
+  /** Who is met on the way, each once the learner is as far as `when` (actors/laneUsers.ts). */
+  users:z.array(z.discriminatedUnion('kind',[
+    /** One coming the other way. `backs`: it can back up (not with a trailer, but when nothing else is left). */
+    z.object({kind:z.literal('oncoming'),id:z.string(),body:z.enum(['car','van','tractor']),when:z.number(),from:z.number(),mph:z.number().min(5).max(40),backs:z.boolean().default(true)}).strict(),
+    /** One going the learner's way, slower: out of the gate at `from` if there is one there, off the road at `to`. */
+    z.object({kind:z.literal('ahead'),id:z.string(),body:z.enum(['cyclist','tractor']),when:z.number(),from:z.number(),mph:z.number().min(3).max(25),to:z.number()}).strict(),
+    /** Someone on foot on the learner's side, facing the traffic (Highway Code rule 2). */
+    z.object({kind:z.literal('walker'),id:z.string(),when:z.number(),from:z.number(),to:z.number()}).strict()
+  ])).default([])
+}).strict();
+
 export const LocationSchema=z.object({
   /** v2 adds junctions, one-way roads, building outlines and trees. */
   schemaVersion:z.union([z.literal(1),z.literal(2)]),
@@ -378,6 +405,7 @@ export const LocationSchema=z.object({
   bays:z.array(BaySchema).default([]),
   motorway:MotorwaySchema.optional(),
   streetscape:StreetscapeSchema.optional(),
+  lane:LaneSchema.optional(),
   spawn:z.object({position:point,headingDeg:z.number(),roadId:z.string()}).strict()
 }).strict().superRefine((location,ctx)=>{
   const roadIds=new Set(location.roads.map(r=>r.id));
@@ -396,6 +424,9 @@ export const LocationSchema=z.object({
 });
 
 export type Location=z.infer<typeof LocationSchema>;
+export type Lane=z.infer<typeof LaneSchema>;
+export type LanePlace=Lane['places'][number];
+export type LaneUserDef=Lane['users'][number];
 export type Road=z.infer<typeof RoadSchema>;
 export type Block=z.infer<typeof BlockSchema>;
 export type Bay=z.infer<typeof BaySchema>;

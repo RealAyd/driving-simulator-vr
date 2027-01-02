@@ -11,6 +11,8 @@ import {drivingView} from '../world/roundabouts';
 import {laneAt,lanesFor,onRing,ringLanes,type RingLanes} from '../world/roundaboutLanes';
 import type {LiveStop} from '../world/trafficSignals';
 import type {Coaching,Lesson} from './syllabus';
+import type {LaneUsers} from '../actors/laneUsers';
+import {LaneCoach} from './laneCoach';
 
 /**
  * The driving instructor on a lesson. The route and directions come from the examiner module (with a lesson's
@@ -58,6 +60,8 @@ export interface InstructorInput{
   reminders?:boolean;
   /** Told when the learner has pulled up on the left as asked (the next move off is from parked). */
   pulledUp?:()=>void;
+  /** Who is met on a country lane, and the lane (a lesson on one). */
+  lane?:LaneUsers;
   /** Where the next junction on the way is, whether told yet or not (null: none to come). */
   next?:()=>Vec2|null;
   /** Assisted steering is on: where the car is across the road is not the learner's doing, so it is not coached. */
@@ -157,6 +161,8 @@ export class Instructor implements SimModule,ExaminerListener{
   private readonly lines:GiveWayLine[];
 
   constructor(private readonly input:InstructorInput){this.junctions=junctionsOf(input.location);this.lines=giveWayLines(input.location);this.reset()}
+  /** On a country lane: what is coached there. */
+  lane:LaneCoach|null=null;
 
   /** Pulling up, stopped, or only just off again: the signals are for that, not for the next junction. */
   private pullingUp(now:number){return this.stopPhase!=='driving'||now-this.offAgain<SIGNAL_OUT}
@@ -167,6 +173,9 @@ export class Instructor implements SimModule,ExaminerListener{
   private has(c:Coaching){return this.input.lesson.coaching.includes(c)}
 
   reset():void{
+    const users=this.input.lane;
+    this.lane=users?new LaneCoach({way:users.way,users,learner:users.learner,looked:()=>judgeMoveOff(this.looks,this.input.now(),this.input.now()-LOOKS_BEFORE).allRound,now:this.input.now,has:c=>this.has(c),reminders:this.input.reminders!==false,say:t=>this.input.say(t),unsay:t=>this.input.unsay?.(t),
+      good:t=>this.good.push(t),workOn:(advice,safety)=>this.workOn(advice,undefined,safety)}):null;
     this.watch=null;this.looks=[];this.lastPrompt=-99;this.good=[];this.apart=[];this.improve.clear();this.moved=this.stood=false;this.asked=null;this.corrections.clear();this.lastTurn=null;this.manoeuvres=0;
     this.crossingsWarned.clear();this.lightsWarned.clear();this.mistakes=[];
     this.sinceStop=0;this.stops=0;this.manoeuvring=null;this.stopPhase='driving';this.stoppedFor=0;this.stoppedAt=0;this.offAgain=-Infinity;this.turnedAt=-Infinity;
@@ -319,6 +328,7 @@ export class Instructor implements SimModule,ExaminerListener{
 
   pullUp():void{}
   pulledUp():void{
+    if(this.lane){this.lane.pulledUp();return}
     const l=this.input.learner();
     const faults=judgePullUp(this.input.location,this.junctions,this.input.parked,l.x,l.z,l.heading);
     if(faults.length===0)this.good.push('Final pull-up: close to the kerb, in a safe place.');
@@ -355,6 +365,7 @@ export class Instructor implements SimModule,ExaminerListener{
     const fwd={x:Math.sin(l.heading),z:-Math.cos(l.heading)};
     if(l.speed<.3)this.stood=true;
     if(l.speed>.5&&!this.moved){this.moved=true;if(this.stood)this.judgeOff(-Infinity,'at the start')}
+    this.lane?.update(dt);
 
     const w=this.watch;
     if(w){
@@ -516,12 +527,12 @@ export class Instructor implements SimModule,ExaminerListener{
     // (Safety first, then what was needed most often.)
     const work=[...this.improve].sort(([,a],[,b])=>Number(b.safety)-Number(a.safety)||b.count-a.count)
       .map(([line,w])=>`${IMPROVE}${line}${w.count>1?` (${w.count} times)`:w.places.length?` (${w.places[0]})`:''}.`);
-    const out=[...work,...this.good,...this.apart];
+    const out=[...work,...this.lane?.summary()??[],...this.good,...this.apart];
     if(this.manoeuvres===0&&this.stops===0&&out.length===0)out.push(`${INFO}The lesson ended before any junctions were reached.`);
     return out;
   }
 
-  get counts(){return {manoeuvres:this.manoeuvres,good:this.good.length,improve:this.improve.size}}
+  get counts(){return {manoeuvres:this.lane?this.lane.tally.bends*Number(this.has('bends'))+this.lane.tally.met:this.manoeuvres,good:this.good.length,improve:this.improve.size}}
 
   /**
    * The routine for what is coming up, step by step, as it stands: looking round before moving off, or the mirrors,
@@ -541,6 +552,7 @@ export class Instructor implements SimModule,ExaminerListener{
       if(m.allRound&&!m.fresh)steps.at(-2)!.state='next';
       return steps;
     }
+    if(this.lane)return this.lane.steps();
     const w=this.watch;
     if(!w)return null;
     const s=w.step,turn=s.turn,d=Math.max(0,Math.hypot(l.x-s.at.x,l.z-s.at.z)-w.edge);

@@ -3,6 +3,7 @@ import {islandAt} from './roundaboutIslands';
 import {trafficIslandAt} from './trafficIslands';
 import type {Location,Road,Vec2} from '../contracts';
 import {atCorner} from './kerbCorners';
+import {laneWay} from './lanes/way';
 
 export interface RoadSample{
   roadId:string;
@@ -284,6 +285,9 @@ const within=({position:p,radius}:Location['junctions'][number],x:number,z:numbe
 export function surfaceAt(location:Location,x:number,z:number):{height:number;kind:SurfaceKind;roadId:string}|null{
   if(location.motorway&&motorwayOf(location)!.under(x,z))return {height:0,kind:'carriageway',roadId:location.motorway.ref};
   let result:{height:number;kind:SurfaceKind;roadId:string}|null=null;
+  // (A country lane's passing places.)
+  const lane=laneWay(location);
+  if(lane?.widened(x,z))return {height:0,kind:'carriageway',roadId:location.lane!.way[0]!.roadId};
   const by=closeTo(location,x,z);
   for(const junction of by.junctions)
     if(within(junction,x,z,0))
@@ -322,6 +326,7 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
 
 /** Whether a place is on a carriageway: `surfaceAt` there is one, asked without all it finds out about the pavements. */
 export function onRoad(location:Location,x:number,z:number):boolean{
+  if(laneWay(location)?.widened(x,z))return true;
   const by=closeTo(location,x,z);
   for(const junction of by.junctions)if(within(junction,x,z,0))return true;
   const island=islandAt(location,x,z);

@@ -20,10 +20,11 @@ const lesson=(id:string)=>LESSONS.find(l=>l.id===id)!;
 const plan=(id:string)=>{const l=lesson(id);return planLesson(net,l,goodmayes,start,l.length,1)};
 
 describe('lessons: routes chosen for the topic',()=>{
-  it('fourteen lessons (eleven on the streets, the last of them the manoeuvres; then three on a motorway), numbered in order, each with a briefing and the Highway Code rules',()=>{
-    expect(LESSONS.map(l=>l.number)).toEqual([1,2,3,4,5,6,7,8,9,10,11,15,16,17]);
+  it('seventeen lessons, numbered in order (the streets, the manoeuvres last of them; three on country lanes; three on a motorway), each with a briefing and the Highway Code rules',()=>{
+    expect(LESSONS.map(l=>l.number)).toEqual(LESSONS.map((_,i)=>i+1));
+    expect(LESSONS.filter(l=>l.lane).map(l=>l.number)).toEqual([12,13,14]);
     expect(LESSONS.filter(l=>l.motorway).map(l=>l.number)).toEqual([15,16,17]);
-    expect(LESSONS.filter(l=>!l.motorway).at(-1)!.manoeuvres).toEqual(['emergency-stop','pull-up-right','parallel-park']);
+    expect(LESSONS.filter(l=>!l.lane&&!l.motorway).at(-1)!.manoeuvres).toEqual(['emergency-stop','pull-up-right','parallel-park']);
     for(const l of LESSONS){expect(l.briefing.length).toBeGreaterThan(0);expect(l.steps.length).toBeGreaterThan(2);expect(l.say.split(' ').length).toBeLessThan(25);expect(l.rules).toMatch(/Highway Code/)}
   });
   it('turning left: a route with several left turns into side roads',()=>{

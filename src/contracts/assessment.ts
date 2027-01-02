@@ -37,7 +37,7 @@ export interface AttemptResult{
   conditions?:AttemptConditions;
   /** Mock driving test: the verdict and the fault counts (driving faults are the 'minor' findings). */
   /** A driving lesson: which one, and how it went (no pass or fail). */
-  lesson?:{number:number;title:string;junctions:number;good:number;improve:number};
+  lesson?:{number:number;title:string;junctions:number;good:number;improve:number;/** On a country lane: what it counts are hazards (bends, those met), not junctions. */lane?:true};
   /** A decision mock test (decision/report.ts): each challenge, what was chosen and how it was marked. */
   decision?:import('../decision/report').DecisionReport;
   mockTest?:{passed:boolean;driving:number;serious:number;dangerous:number;
