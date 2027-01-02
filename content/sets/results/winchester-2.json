@@ -1,6 +1,6 @@
 {
  "id": "winchester-2",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 6.2,
  "known_roads": 60,
@@ -35,5 +35,16 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 8,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "9af3cce",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 14: saint-james-left [traffic] approach: traffic-9 (181, -296) in its junction",
+   "pattern 4: saint-james-left [traffic] approach: traffic-13 (181, -296) in its junction"
+  ]
+ }
 }

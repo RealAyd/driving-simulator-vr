@@ -1,6 +1,6 @@
 {
  "id": "scarborough-2",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 2.8,
  "known_roads": 67,
@@ -35,5 +35,15 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 5.6,
- "code": "a49c31cf5cc36cdeaa59ac2cb3ac66951658726c"
+ "code": "a49c31cf5cc36cdeaa59ac2cb3ac66951658726c",
+ "again": {
+  "on": "9af3cce",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 14: lismore-lights [at go] clear: car traffic-8 on its way in 4.1 s, 44.3 m off at 25 mph p(70.3,35.9), not seen by the app"
+  ]
+ }
 }

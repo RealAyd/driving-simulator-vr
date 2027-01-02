@@ -1,6 +1,6 @@
 {
  "id": "worthing-3",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 8.4,
  "known_roads": 55,
@@ -36,5 +36,16 @@
  ],
  "drive without traffic": "pass",
  "minutes": 3.2,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "9af3cce",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 4: goring-meeting [pause] approach: at 0.00 m/s",
+   "pattern 4: goring-meeting [traffic] approach: bus traffic-0 in front, 4 m on in its junction"
+  ]
+ }
 }

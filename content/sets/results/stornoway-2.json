@@ -1,6 +1,6 @@
 {
  "id": "stornoway-2",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 6.6,
  "known_roads": 53,
@@ -38,5 +38,15 @@
  ],
  "drive without traffic": "pass",
  "minutes": 10.4,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "9af3cce",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 14: rathad-mhicamhlaidh-roundabout [traffic] touching: cycle traffic-2 heading 8 () and rathad-mhicamhlaidh-roundabout-car at 185.5 s (-248.6, -353.3) and (-247.2, -351.9)"
+  ]
+ }
 }

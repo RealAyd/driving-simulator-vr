@@ -1,6 +1,6 @@
 {
  "id": "wallasey-2",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 5.4,
  "known_roads": 54,
@@ -35,5 +35,15 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 8.8,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "9af3cce",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 14: hale-move-off [traffic] stands 47 s: 723.9 s (-475.8, -1188.1) held by road user"
+  ]
+ }
 }
