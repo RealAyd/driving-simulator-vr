@@ -702,6 +702,8 @@ const MAKE_WAY=6,ASKED_AGAIN=25;
 /** Nose to nose with the learner: no more than this between them (metres), and this much beside its own half width at the most, so that
  * neither goes by. */
 const FACE_TO_FACE=5,BY_SIDE=1.6;
+/** A long one aslant before the learner, its middle well to the side: its nearest side or corner is this near the learner's nose (metres). */
+const ASLANT_NEAR=3;
 /** And one turned across: its middle and theirs no more than this beyond the half lengths of the two (metres). */
 const SHORT_OF_IT=2;
 /** The learner has stood in one place this long (seconds): whoever has too, within so far of its nose (metres), is in its way, whatever for. It is
@@ -1058,11 +1060,13 @@ export class Traffic implements SimModule{
       // (Stood long, the learner waits for a red light only if its line is nearer than this one.)
       if(!c.visible||c.speed>1||on<=0||on>=near||long&&on>redAt)continue;
       if(long&&this.stoodAlso(d)&&pointToBox(nose.x,nose.z,c.pose,c.halfWidth,c.halfLength)<BEFORE_NOSE&&!/^(lights|stop line)/.test(why(headOf(c.id,why))??'')){held=d;near=on;continue}
-      if(on>c.halfLength+HALF_LENGTH+FACE_TO_FACE||Math.abs(dx*fwd.z-dz*fwd.x)>c.halfWidth+BY_SIDE)continue;
+      // (A bus to and fro across the learner's road, its middle 6 m to the side, was not counted as in the way for 40 s. Wanstead, Spratt Hall Road.)
+      const aslant=isLong(c.kind)&&pointToBox(nose.x,nose.z,c.pose,c.halfWidth,c.halfLength)<ASLANT_NEAR;
+      if(!aslant&&(on>c.halfLength+HALF_LENGTH+FACE_TO_FACE||Math.abs(dx*fwd.z-dz*fwd.x)>c.halfWidth+BY_SIDE))continue;
       if(begun){if(/^(lights|stop line)/.test(why(headOf(c.id,why))??''))continue}
       else{
         // (Facing the learner with them in its way; or turning across in front of them, stopped just short of them.)
-        const turned=Math.cos(c.pose.heading-learner.pose.heading),faces=turned<-.5&&this.inWay(d,p,c.halfLength+HALF_LENGTH+FACE_TO_FACE,BY_SIDE);
+        const turned=Math.cos(c.pose.heading-learner.pose.heading),faces=turned<-.5&&(aslant||this.inWay(d,p,c.halfLength+HALF_LENGTH+FACE_TO_FACE,BY_SIDE));
         if(!faces&&(turned>.5||Math.hypot(dx,dz)>c.halfLength+HALF_LENGTH+SHORT_OF_IT))continue;
         // (Once they do, each time it comes on again too.)
         if((d.backing??d.yieldTo)?.for!=='learner'&&!/^(learner|kept off)/.test(d.why??'')&&(this.jamWith!==d||/^(lights|behind)/.test(d.why??'')))continue;
@@ -1074,7 +1078,8 @@ export class Traffic implements SimModule{
     this.jam.stood+=dt;
     const who=this.jam.next(held.car.id,id=>headOf(id,why));
     if(who===null)return;
-    this.retire(who,lastSeconds(this.jam.stood),undefined,!long);
+    // (Nor is one gone in sight of a learner who stood there long with the road free, of their own will: it is asked for room. Goodmayes, Gartmore Road.)
+    this.retire(who,lastSeconds(this.jam.stood)&&this.freeAhead<STOOD_LONG,undefined,!long);
     // (The queue behind it backs as far: without room behind, it came on again at once.)
     for(let back=this.drivers.find(d=>d.car.id===who),k=0;back?.car.visible&&back.backing&&k<QUEUE_BACKS;k++){
       const id:string=back.car.id,way=back.car.pose.heading;
