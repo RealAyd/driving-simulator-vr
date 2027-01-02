@@ -1,6 +1,6 @@
 {
  "id": "letchworth-3",
- "ready": true,
+ "ready": false,
  "check_route": "pass",
  "km": 6.7,
  "known_roads": 52,
@@ -35,5 +35,15 @@
  "drives": "pass",
  "drive without traffic": "pass",
  "minutes": 2.1,
- "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e",
+ "again": {
+  "on": "87ecd79",
+  "drives": [
+   "14",
+   "4"
+  ],
+  "fail": [
+   "pattern 14: avenue-one-right [traffic] stands 47 s: 908.2 s (551.3, -76.6) held by stop (waiting for avenue-one-right-car)"
+  ]
+ }
 }
