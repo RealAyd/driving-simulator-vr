@@ -1,0 +1,84 @@
+{
+ "centre": "aberdeen-north",
+ "scene": "aberdeen-north-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "aberdeen-north-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "exits",
+     "what": [
+      "aberdeen-north-2 king-roberts-roundabout: says first, the way out is the second (North Donside Road) | leaves at 122 | exits Ellon Road@15, North Donside Road@118, Ellon Road@209, King Robert's Way@304 | <<< CHECK"
+     ]
+    },
+    {
+     "check": "arrivals",
+     "what": [
+      "8.7 aberdeen-north-2           king-roberts-roundabout/approach: Roundabout, turn left (first exit)  king-roberts-roundabout-car -6 m ahead, 12 m right, 8 m/s"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "aberdeen-north-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "exits",
+     "what": [
+      "aberdeen-north-3 ellon-roundabout: says first, no roundabout found on the way <<< CHECK"
+     ]
+    },
+    {
+     "check": "arrivals",
+     "what": [
+      "8.6 aberdeen-north-3           ellon-roundabout/approach: Roundabout, turn left (first exit)  ellon-roundabout-car 4 m ahead, 13 m right, 0 m/s"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "aberdeen-north-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "exits",
+     "what": [
+      "aberdeen-north-2 king-roberts-roundabout: says first, the way out is the second (North Donside Road) | leaves at 122 | exits Ellon Road@15, North Donside Road@118, Ellon Road@209, King Robert's Way@304 | <<< CHECK"
+     ]
+    },
+    {
+     "check": "arrivals",
+     "what": [
+      "11.3 aberdeen-north-2           king-roberts-roundabout/approach: Roundabout, turn left (first exit)  king-roberts-roundabout-cyclist -6 m ahead, 12 m right, 5.8 m/s"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "aberdeen-north-3",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "exits",
+     "what": [
+      "aberdeen-north-3 ellon-roundabout: says first, no roundabout found on the way <<< CHECK"
+     ]
+    },
+    {
+     "check": "arrivals",
+     "what": [
+      "9.3 aberdeen-north-3           ellon-roundabout/approach: Roundabout, turn left (first exit)  ellon-roundabout-cyclist 4 m ahead, 12 m right, 0 m/s"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 114,
+ "on": "2acc9c373"
+}
