@@ -538,7 +538,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       // (Set going as the direction is given, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'mini-n-car',at:p(-18.8,-428.1),delay:0}],
       endAt:p(54.9,-497.9),
-      quiet:[{x:42,z:-481,radius:16},{x:75,z:-460,radius:22},{x:58,z:-505,radius:16}],
+      quiet:[{x:42,z:-481,radius:16},{x:75,z:-460,radius:28},{x:58,z:-505,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(5.9,-459.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(30.4,-476.4)},when:{actor:'mini-n-car',at:p(52.1,-463.4)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},

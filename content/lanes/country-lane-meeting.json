@@ -1,0 +1,168 @@
+{
+ "label": "A lane near Lanreath",
+ "lat": 50.400866,
+ "lon": -4.566195,
+ "half": 900,
+ "date": "2027-01-02",
+ "way": [
+  {
+   "way": 43376184,
+   "back": true
+  }
+ ],
+ "places": [
+  {
+   "id": "start",
+   "kind": "start",
+   "at": 26,
+   "side": "left",
+   "length": 16,
+   "depth": 2.6
+  },
+  {
+   "id": "p1",
+   "at": 150,
+   "side": "left",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p2",
+   "at": 310,
+   "side": "right",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p3",
+   "at": 430,
+   "side": "left",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p4",
+   "at": 585,
+   "side": "right",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p5",
+   "at": 705,
+   "side": "left",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p6",
+   "at": 840,
+   "side": "right",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p7",
+   "at": 955,
+   "side": "right",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p8",
+   "at": 1120,
+   "side": "right",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p9",
+   "at": 1195,
+   "side": "left",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "p10",
+   "at": 1310,
+   "side": "right",
+   "length": 14,
+   "depth": 2.7
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "at": 1480,
+   "side": "left",
+   "length": 20,
+   "depth": 2.6
+  }
+ ],
+ "gates": [
+  {
+   "at": 100,
+   "side": "right",
+   "width": 5
+  },
+  {
+   "at": 255,
+   "side": "left",
+   "width": 5
+  },
+  {
+   "at": 535,
+   "side": "left",
+   "width": 5
+  },
+  {
+   "at": 765,
+   "side": "left",
+   "width": 5
+  },
+  {
+   "at": 1010,
+   "side": "left",
+   "width": 5
+  },
+  {
+   "at": 1390,
+   "side": "right",
+   "width": 5
+  }
+ ],
+ "users": [
+  {
+   "kind": "oncoming",
+   "id": "car-1",
+   "body": "car",
+   "when": 383,
+   "mph": 18,
+   "from": 520
+  },
+  {
+   "kind": "oncoming",
+   "id": "van",
+   "body": "van",
+   "when": 783,
+   "mph": 18,
+   "from": 905
+  },
+  {
+   "kind": "oncoming",
+   "id": "tractor",
+   "body": "tractor",
+   "when": 968,
+   "mph": 14,
+   "backs": false,
+   "from": 1038
+  },
+  {
+   "kind": "oncoming",
+   "id": "car-2",
+   "body": "car",
+   "when": 1143,
+   "mph": 20,
+   "from": 1262
+  }
+ ]
+}

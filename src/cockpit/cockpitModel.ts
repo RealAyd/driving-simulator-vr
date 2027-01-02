@@ -44,7 +44,8 @@ export interface Cockpit{
   /** The hands' current angle on the rim (radians, clockwise positive), for checks. */
   readonly handsTurn:number;
   /** Speedometer and indicator tell-tales in the instrument binnacle (redrawn only when they change). */
-  setInstruments(mph:number,indicator:'off'|'left'|'right',lit:boolean):void;
+  /** `top`: the speedometer's last mark. */
+  setInstruments(mph:number,indicator:'off'|'left'|'right',lit:boolean,top?:number):void;
   /** Where each hand holds the rim now (left, right), with the wheel's centre, top and the column's axis, in world space. */
   grips():[Grip,Grip];
   /** Hides the simple arms (a driver model's arms reach the hands instead). */
@@ -316,18 +317,18 @@ export function buildCockpit(scene:Scene,vehicleNode:TransformNode,seat:SeatConf
   }
 
   let drawn='';
-  const setInstruments=(mph:number,indicator:'off'|'left'|'right',lit:boolean)=>{
-    const key=`${mph}|${indicator}|${lit}`;
+  const setInstruments=(mph:number,indicator:'off'|'left'|'right',lit:boolean,top=70)=>{
+    const key=`${mph}|${indicator}|${lit}|${top}`;
     if(key===drawn)return;
     drawn=key;
     const ctx=dialTexture.getContext() as unknown as CanvasRenderingContext2D;
     ctx.fillStyle='#07090c';ctx.fillRect(0,0,512,176);
-    // Speedometer arc 0–70 mph.
+    // Speedometer arc, 0 to 70 mph (100 on a motorway).
     const cx=256,cy=150,r=120,a0=Math.PI*1.1,a1=Math.PI*1.9;
     ctx.strokeStyle='#4b5563';ctx.lineWidth=6;ctx.beginPath();ctx.arc(cx,cy,r,a0,a1);ctx.stroke();
     ctx.strokeStyle='#cbd5e1';ctx.lineWidth=3;
-    for(let v=0;v<=70;v+=10){const a=a0+(a1-a0)*v/70;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*(r-14),cy+Math.sin(a)*(r-14));ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.stroke()}
-    const a=a0+(a1-a0)*Math.min(70,mph)/70;
+    for(let v=0;v<=top;v+=10){const a=a0+(a1-a0)*v/top;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*(r-14),cy+Math.sin(a)*(r-14));ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.stroke()}
+    const a=a0+(a1-a0)*Math.min(top,mph)/top;
     ctx.strokeStyle='#f97316';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*(r-6),cy+Math.sin(a)*(r-6));ctx.stroke();
     ctx.fillStyle='#f8fafc';ctx.font='bold 46px sans-serif';ctx.textAlign='center';ctx.fillText(String(mph),cx,cy-28);
     ctx.font='20px sans-serif';ctx.fillStyle='#94a3b8';ctx.fillText('mph',cx,cy-4);

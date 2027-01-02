@@ -1,6 +1,7 @@
 import {beforeAll,describe,expect,it} from 'vitest';
 import {LESSONS} from '../../src/lessons/syllabus';
 import {driveLesson,lessonPlace,type LessonRun,type Place} from './lessonDrive';
+import {driveMotorway,type MotorwayRun} from './motorwayDrive';
 
 /**
  * Every lesson driven to its end (lessonDrive.ts), by a careful driver (one who makes the mistakes: lessonMistakes.test.ts): it
@@ -10,14 +11,20 @@ const places=new Map<string,Promise<Place>>();
 const placeOf=(id:string)=>{const at=LESSONS.find(l=>l.id===id)!.scene??'goodmayes';let p=places.get(at);if(!p)places.set(at,p=lessonPlace(at));return p};
 // (Without other traffic: what others do is not the lesson's. tests/stress and the mock test drives have them.)
 const drive=async(id:string):Promise<LessonRun>=>driveLesson(await placeOf(id),id,{seed:1,traffic:0});
-const improve=(r:LessonRun)=>r.notes.filter(n=>n.startsWith('To improve: ')).map(n=>n.slice(12));
+const improve=(r:{notes:string[]})=>r.notes.filter(n=>n.startsWith('To improve: ')).map(n=>n.slice(12));
 /** The least a lesson meets of what it is about, and how soon (seconds). */
 const TOPIC:Record<string,[least:number,soon:number]>={'left-turns':[5,60],'right-turns':[4,60],emerging:[5,90],crossroads:[5,60],'mini-roundabouts':[4,60],'traffic-lights':[5,90],signals:[3,90]};
 
 describe('every lesson, a careful driver',()=>{
-  const runs=new Map<string,LessonRun>();
-  beforeAll(async()=>{for(const l of LESSONS)runs.set(l.id,await drive(l.id))},300000);
+  const runs=new Map<string,LessonRun>(),motorway=new Map<string,MotorwayRun>();
+  beforeAll(async()=>{for(const l of LESSONS)if(l.motorway)motorway.set(l.id,await driveMotorway(l.motorway,{seed:1,count:0}));else runs.set(l.id,await drive(l.id))},300000);
   it.each(LESSONS.map(l=>l.id))('%s: ends by itself in time, with nothing wrong to report',id=>{
+    // (A motorway has no streets or junctions: its lessons have a driver of their own, and the same is asked of them.)
+    const m=motorway.get(id);
+    if(m){
+      expect(m.finished).toBe('completed');expect(m.seconds).toBeLessThan(700);expect({hits:m.hits,off:m.offRoad}).toEqual({hits:[],off:0});
+      expect(improve(m)).toEqual([]);expect(m.notes.length).toBeGreaterThan(1);return;
+    }
     const r=runs.get(id)!;
     expect(r.why).toBe('done');expect(r.seconds).toBeLessThan(700);expect(r.missing).toBe(false);
     expect({hits:r.hits,off:r.offRoad.filter(o=>o!=='on')}).toEqual({hits:[],off:[]});
