@@ -22,6 +22,7 @@ const WANT={'cases/sheffield-handsworth-4':['meetinghouse-right-walker','meeting
   'cases/omagh-3':['derry-pedestrian-2 twice at one place'],
   'cases/lerwick-3':['knab-mini snaps round','scalloway-left-2 skip ahead'],
   'cases/ayr-2':['semple-pull-up pull-up'],
+  'cases/chippenham-3':['bumpers-roundabout no give way line'],
   'cases/crawley-2':['horsham-pull-up pulls up at a junction'],
   'cases/oxford-cowley-3-first':['glebelands-right far short of the turn','glebelands-right too far off'],
   'brentwood-1':[],'brentwood-2':[],'loughborough-1':[],'loughborough-2':[],'grantham-somerby-4':[]};

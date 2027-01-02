@@ -2,6 +2,7 @@
 // where it is not turning right (begun to go out round something it is to wait behind); stopped at the kerb on or by a school's KEEP CLEAR
 // or a crossing's zigzags, or waiting on them where the wait could be elsewhere; and someone on a crossing that is not drawn there, or that ends on no pavement.
 // Where it waits at a turn is on the road the words turn out of. Nobody steps off the kerb close to a crossing.
+// Said to be at the give way line, there is one painted in front of it.
 // Pulled up, it is well away from the set's own parked vehicles, on either side.
 // None of the set's own parked vehicles stands before who a question is about, but where that is what it is about.
 //
@@ -19,6 +20,8 @@ import {overKit} from './over_at_line.mjs';
 const HALF=.875,LONG=2.15,FROM_MIDDLE=.4,NEARLY=.05;
 /** A car at the kerb is this far from the ends of such markings (metres), and this far to the side of them. */
 const ROOM=5,ASIDE=.5;
+/** A line the car is at is this far from its front (metres). */
+const AT=4;
 /** Pulled up, this far along the road from a parked vehicle of the set's own, on the other side too (metres), and that one this near to the side. */
 const APART=20,BESIDE=12;
 /** Someone crossing is on the marks of a crossing drawn within this (metres). */
@@ -100,6 +103,12 @@ export function standClear(K,r,{place},path){
   for(const c of app.challenges)for(const st of c.stages){
     const q=c.place[st.id];if(q.pause.kind!=='stop'||!/waiting in the junction/i.test(q.state))continue;
     const s=points.get(q.pause.at),l=K.over.linesOn(place,way).find(l=>l.s>s+LONG&&l.s<s+8);if(l){out.push({challenge:c.id,check:'behind the line',text:`${st.id}: "in the junction", but the line is ${(l.s-s-LONG).toFixed(1)} m in front of the car`});break}
+  }
+  // (Chippenham 3: on to a roundabout by a way in with lights of its own and no give way line, and said to be at one.)
+  for(const c of app.challenges)for(const st of c.stages){
+    const q=c.place[st.id];if(q.pause.kind!=='stop'||!/\bat the give way line/i.test(q.state??''))continue;
+    const s=points.get(q.pause.at),near=K.over.linesOn(place,way).filter(l=>l.s>s-LONG&&l.s<s+LONG+AT);if(near.some(l=>l.line.kind==='give-way'||l.line.kind==='mini'))continue;
+    out.push({challenge:c.id,check:'no give way line',text:`${st.id}: "${q.state}" none painted there${near.length?` (${[...new Set(near.map(l=>l.line.kind))].join(', ')})`:''} p(${r1(q.pause.at.x)},${r1(q.pause.at.z)})`});break;
   }
   // (Nobody steps off the kerb near a crossing on the road the learner is on: they would cross there.)
   for(const c of app.challenges)if(/stepping out/i.test(c.title)){
