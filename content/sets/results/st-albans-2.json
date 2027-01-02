@@ -1,0 +1,42 @@
+{
+ "id": "st-albans-2",
+ "ready": true,
+ "check_route": "pass",
+ "km": 6.8,
+ "known_roads": 57,
+ "known_junctions": 3,
+ "scenarios": 8,
+ "word_checks": "pass",
+ "exits": "pass",
+ "first_exits": "pass",
+ "pull_up_junctions": "pass",
+ "review_sheet": "pass",
+ "kerbClear": "pass",
+ "vehicleWays": "pass",
+ "solidWays": "pass",
+ "arrivals": "pass",
+ "in_picture": "pass",
+ "gone_from_picture": [
+  "st-peters-left/clear: not in the picture on a phone"
+ ],
+ "car_line": "pass",
+ "stops": "pass",
+ "word_reads": "pass",
+ "foot_spots": "pass",
+ "passed_names": "pass",
+ "over_at_line": "pass",
+ "crossing_way": "pass",
+ "stand_clear": "pass",
+ "banned_turns": "pass",
+ "fair": "pass",
+ "give_way": "pass",
+ "said_late": "pass",
+ "alone": "pass",
+ "drives": "pass",
+ "long_waits": [
+  "197 s from upper-lattimore-right to belmont-hill-left-walker (at most 180)"
+ ],
+ "drive without traffic": "pass",
+ "minutes": 7.8,
+ "code": "37bf5da1c69a13faf1f75f6460da6850af0d9c4e"
+}

@@ -1,0 +1,24 @@
+{
+ "centre": "st-albans",
+ "scene": "st-albans-route-1",
+ "had": 1,
+ "made": 2,
+ "sevens": 0,
+ "cars": [],
+ "left": [
+  {
+   "set": "st-albans-2",
+   "why": "failed its checks",
+   "faults": [
+    {
+     "check": "arrivals",
+     "what": [
+      "7.1 st-albans-2                victoria-lights/green: Traffic lights, turn left  victoria-lights-pedestrian 7 m ahead, 0 m right, 0 m/s"
+     ]
+    }
+   ]
+  }
+ ],
+ "minutes": 70,
+ "on": "2acc9c373"
+}
