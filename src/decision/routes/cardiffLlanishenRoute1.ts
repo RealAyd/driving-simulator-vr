@@ -65,6 +65,8 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   // coming in from Tŷ Glas Road and from Caerphilly Road (the line cut the noses).
   shifts:[{from:p(38,670.1),to:p(72.1,649.1),left:.35},{from:p(-261.1,849),to:p(-256,853),left:-1},
     {from:p(-469.6,-684.6),to:p(-470.8,-691.1),left:-1.4}],
+  // (One ahead of the car came on to the Morrisons roundabout and stood there, kept off the circles beyond: the black car could not come.)
+  clear:[{x:-415,z:-712,radius:35,from:p(-266,-873),to:p(-446.5,-691.9)}],
   actors:[
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // On the crossing over Caerphilly Road at the Birchgrove lights, from the left-hand kerb across the car's lane, late on the lights.
