@@ -32,5 +32,12 @@
  "alone": "pass",
  "drives": "pass",
  "drive without traffic": "pass",
- "minutes": 14.9
+ "minutes": 14.9,
+ "again": {
+  "on": "1510d19",
+  "drives": [
+   "14",
+   "4"
+  ]
+ }
 }
